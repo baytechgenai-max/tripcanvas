@@ -414,17 +414,17 @@
   },
   {
     "id": "dubai-deira-souks",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Sources disagree by about 600 m: latitude.to gives 25.2697, 55.2925 and Wikidata (Q5310547) 25.2717, 55.2986. The shared search budget stopped a cross-check, so the value is unchanged; both points are inside the Al Ras / Gold Souq area."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dubai_Gold_Souk",
+    "note": "Wikipedia 'Dubai Gold Souk' gives 25.2717, 55.2986, about 150 m from the file point; Wikidata Q5310547: bazaar; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "dubai-burj-al-arab",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Burj_Al_Arab",
+    "note": "Wikipedia 'Burj Al Arab' gives 25.1414, 55.1853, about 20 m from the file point; Wikidata Q62939: tower block, hotel; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "dubai-desert-conservation-reserve",
@@ -435,352 +435,352 @@
   },
   {
     "id": "dubai-jumeirah-mosque",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jumeirah_Mosque",
+    "note": "Wikipedia 'Jumeirah Mosque' gives 25.234, 55.2655, about 10 m from the file point; Wikidata Q2298717: mosque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "dubai-museum-of-the-future",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museum_of_the_Future",
+    "note": "Wikipedia 'Museum of the Future' gives 25.2191, 55.2821, about 20 m from the file point; Wikidata Q22948398: museum, built structure; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "dubai-the-dubai-mall",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dubai_Mall",
+    "note": "Wikipedia 'Dubai Mall' gives 25.1975, 55.2792, about 120 m from the file point; Wikidata Q1133309: shopping center; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "dubai-marina-walk",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dubai_Marina",
+    "note": "Wikipedia 'Dubai Marina' (matched by a reviewed alias: 'Dubai Marina') gives 25.0814, 55.1441, about 390 m from the file point; Wikidata Q1135647: neighborhood; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "dubai-the-view-at-the-palm",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Palm_Jumeirah",
+    "note": "Wikipedia 'Palm Jumeirah' (matched by a reviewed alias: 'Palm Jumeirah') gives 25.1181, 55.1333, about 750 m from the file point; Wikidata Q277294: artificial island, archipelago, land reclamation; Wikidata P625 is 145 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
   },
   {
     "id": "dubai-kite-beach",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Kite Beach Dubai\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Dubai', 'Burj Al Arab', 'Beach Soccer Intercontinental Cup', 'Meraas'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
   },
   {
     "id": "dubai-frame",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dubai_Frame",
+    "note": "Wikipedia 'Dubai Frame' gives 25.2355, 55.3003, about 5 m from the file point; Wikidata Q20386392: work of art, built structure; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "dubai-etihad-museum",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Etihad_Museum",
+    "note": "Wikipedia 'Etihad Museum' gives 25.2414, 55.2692, about 195 m from the file point; Wikidata Q28736367: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "petra-treasury",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Al-Khazneh",
+    "note": "Wikipedia 'Al-Khazneh' gives 30.3221, 35.4515, about 20 m from the file point; Wikidata Q1259626: archaeological site, tomb; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "petra-siq",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Siq",
+    "note": "Wikipedia 'Siq' gives 30.3222, 35.4517, about 610 m from the file point; Wikidata Q2118373: entrance, canyon; Wikidata P625 is 470 m from the Wikipedia point; within the 1.0 km tolerance for an area."
   },
   {
     "id": "petra-monastery",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ed-Deir,_Petra",
+    "note": "Wikipedia 'Ed-Deir, Petra' (matched by a reviewed alias: 'Ed-Deir, Petra') gives 30.3378, 35.4311, about 45 m from the file point; Wikidata Q345467: tomb; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "petra-royal-tombs",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Royal Tombs Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Petra', 'Tomb', 'Nefesh', 'Ed-Deir, Petra'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
   },
   {
     "id": "petra-high-place-of-sacrifice",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jebel_al-Madhbah",
+    "note": "Wikipedia 'Jebel al-Madhbah' (matched by a reviewed alias: 'Jebel al-Madhbah') gives 30.3219, 35.4475, about 330 m from the file point; Wikidata Q16849904: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
   },
   {
     "id": "petra-little-petra",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2284751",
+    "note": "Wikidata Q2284751 (P625, for Wikipedia 'Little Petra') (matched by a reviewed alias: 'Little Petra') gives 30.3753, 35.4514, about 45 m from the file point; Wikidata Q2284751: archaeological site; within the 400 m tolerance for a single site."
   },
   {
     "id": "petra-by-night",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked. Running evenings and the 20:30 startTime were not verified."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Petra by Night Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Petra', 'The Bitter Tears of Petra von Kant', 'Petra (band)', 'Petra Haden'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked. Running evenings and the 20:30 startTime were not verified."
   },
   {
     "id": "petra-wadi-musa-restaurants",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Wadi_Musa",
+    "note": "Wikipedia 'Wadi Musa' (matched by a reviewed alias: 'Wadi Musa') gives 30.32, 35.4783, about 105 m from the file point; Wikidata Q2739446: human settlement; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
   },
   {
     "id": "petra-al-khubtha-trail",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Al-Khubtha Trail (Treasury Viewpoint) Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Mount Hor', 'Al-Khazneh', 'Jebel al-Madhbah', 'Siq'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
   },
   {
     "id": "petra-colonnaded-street",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Great_Temple_(Petra)",
+    "note": "Wikipedia 'Great Temple (Petra)' (matched by a reviewed alias: 'Great Temple (Petra)') gives 30.3288, 35.4423, about 30 m from the file point; Wikidata Q20395818: temple; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "petra-theatre",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Street of Facades and Theatre Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'A Little Night Music', 'Petra', 'Kosančićev Venac', 'Nabataean architecture'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
   },
   {
     "id": "petra-byzantine-church",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2408771",
+    "note": "Wikidata Q2408771 (P625, for Wikipedia 'Byzantine Church (Petra)') gives 30.3307, 35.4444, about 90 m from the file point; Wikidata Q2408771: church building, religious building; within the 400 m tolerance for a single site."
   },
   {
     "id": "petra-shobak-castle",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1362749",
+    "note": "Wikidata Q1362749 (P625, for Wikipedia 'Montreal (castle)') (matched by a reviewed alias: 'Montreal (castle)') gives 30.5314, 35.5608, about 20 m from the file point; Wikidata Q1362749: castle, crusader castle; within the 400 m tolerance for a single site."
   },
   {
     "id": "petra-museum",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Petra Museum Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Petra', 'Petra Jaya', 'Ed-Deir, Petra', 'Little Petra'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
   },
   {
     "id": "sydney-opera-house",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-14",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
+    "note": "Wikipedia 'Sydney Opera House' gives -33.8568, 151.2151, about 15 m from the file point; Wikidata Q45178: opera house, architectural landmark, historical cultural heritage site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "sydney-harbour-bridge",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge",
+    "note": "Wikipedia 'Sydney Harbour Bridge' gives -33.8522, 151.2106, about 25 m from the file point; Wikidata Q54495: through arch bridge, steel bridge, road-rail bridge; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "sydney-bondi-beach",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bondi_Beach",
+    "note": "Wikipedia 'Bondi Beach' gives -33.8911, 151.2742, about 35 m from the file point; Wikidata Q673418: suburb; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
   },
   {
     "id": "sydney-royal-botanic-garden",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Royal_Botanic_Garden,_Sydney",
+    "note": "Wikipedia 'Royal Botanic Garden, Sydney' gives -33.8639, 151.2169, about 45 m from the file point; Wikidata Q54489: botanical garden; Wikidata P625 is 190 m from the Wikipedia point; within the 1.0 km tolerance for an area."
   },
   {
     "id": "sydney-the-rocks",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/The_Rocks,_New_South_Wales",
+    "note": "Wikipedia 'The Rocks, New South Wales' gives -33.8598, 151.209, about 5 m from the file point; Wikidata Q14210737: suburb; Wikidata P625 is 355 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
   },
   {
     "id": "sydney-manly-ferry",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Manly_Beach",
+    "note": "Wikipedia 'Manly Beach' gives -33.7897, 151.2878, about 810 m from the file point; Wikidata Q3271969: beach; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "sydney-taronga-zoo",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Taronga_Zoo",
+    "note": "Wikipedia 'Taronga Zoo' gives -33.8433, 151.2411, about 40 m from the file point; Wikidata Q1064813: zoo; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "sydney-paddys-markets",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Paddy's_Markets",
+    "note": "Wikipedia 'Paddy's Markets' gives -33.8797, 151.2042, about 30 m from the file point; Wikidata Q7123382: building, market; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "sydney-art-gallery-of-nsw",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Art_Gallery_of_New_South_Wales",
+    "note": "Wikipedia 'Art Gallery of New South Wales' gives -33.8686, 151.2172, about 30 m from the file point; Wikidata Q705551: art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "sydney-watsons-bay",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Watsons_Bay",
+    "note": "Wikipedia 'Watsons Bay' gives -33.8427, 151.2813, about 180 m from the file point; Wikidata Q1002650: suburb, suburb; Wikidata P625 is 280 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
   },
   {
     "id": "sydney-blue-mountains",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2007217",
+    "note": "Wikidata Q2007217 (P625, for Wikipedia 'Three Sisters (Australia)') (matched by a reviewed alias: 'Three Sisters (Australia)') gives -33.7356, 150.3144, about 420 m from the file point; Wikidata Q2007217: rock formation; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
   },
   {
     "id": "sydney-queen-victoria-building",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Queen_Victoria_Building",
+    "note": "Wikipedia 'Queen Victoria Building' gives -33.8718, 151.2067, about 5 m from the file point; Wikidata Q54518: shopping center; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "sydney-st-marys-cathedral",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/St_Mary's_Cathedral,_Sydney",
+    "note": "Wikipedia 'St Mary's Cathedral, Sydney' gives -33.8711, 151.2133, about 10 m from the file point; Wikidata Q971514: cathedral, minor basilica, nonprofit organization; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "sydney-chinese-garden-of-friendship",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Chinese_Garden_of_Friendship",
+    "note": "Wikipedia 'Chinese Garden of Friendship' gives -33.8765, 151.2028, about 10 m from the file point; Wikidata Q1068032: Chinese garden; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "queenstown-skyline-gondola",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Skyline Gondola (Bob's Peak) Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Skyline Enterprises', 'Queenstown, New Zealand', 'List of aerial tramways', 'Ben Lomond (Otago)'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
   },
   {
     "id": "queenstown-kawarau-bridge-bungy",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kawarau_Gorge_Suspension_Bridge",
+    "note": "Wikipedia 'Kawarau Gorge Suspension Bridge' (matched by a reviewed alias: 'Kawarau Gorge Suspension Bridge') gives -45.009, 168.899, about 0 m from the file point; Wikidata Q6379691: suspension bridge; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "queenstown-tss-earnslaw",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "note": "Wikipedia/Wikidata search (title lookup, \"TSS Earnslaw Steamship Cruise Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'TSS Earnslaw', 'Queenstown, New Zealand', 'Steamboat', 'Les Hutchins'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
   },
   {
     "id": "queenstown-shotover-jet",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Shotover Jet Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Queenstown, New Zealand', 'Shotover River', 'Skippers Canyon', 'Edith Cavell Bridge'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
   },
   {
     "id": "queenstown-fergburger",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fergburger",
+    "note": "Wikipedia 'Fergburger' gives -45.0317, 168.6595, about 80 m from the file point; Wikidata Q5444130: restaurant; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "queenstown-arrowtown",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Arrowtown",
+    "note": "Wikipedia 'Arrowtown' gives -44.9425, 168.8358, about 230 m from the file point; Wikidata Q703016: locality; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
   },
   {
     "id": "queenstown-glenorchy",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Glenorchy,_New_Zealand",
+    "note": "Wikipedia 'Glenorchy, New Zealand' gives -44.8503, 168.3883, about 110 m from the file point; Wikidata Q2784207: locality; Wikidata P625 is 395 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
   },
   {
     "id": "queenstown-gardens",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Queenstown_Gardens",
+    "note": "Wikipedia 'Queenstown Gardens' gives -45.0377, 168.6598, about 250 m from the file point; Wikidata Q7271100: botanical garden; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "queenstown-hill-time-walk",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Queenstown_Hill",
+    "note": "Wikipedia 'Queenstown Hill' (matched by a reviewed alias: 'Queenstown Hill') gives -45.0083, 168.6928, about 1.2 km from the file point; Wikidata Q7271102: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
   },
   {
     "id": "queenstown-wanaka",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q930344",
+    "note": "Wikidata Q930344 (P625, for Wikipedia 'Wānaka') gives -44.7081, 169.1239, about 1.5 km from the file point; Wikidata Q930344: town; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
   },
   {
     "id": "queenstown-lake-hayes",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "note": "Wikipedia 'Lake Hayes' gives -44.9833, 168.8, about 725 m from the file point; Wikidata Q1800948: lake; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
   },
   {
     "id": "queenstown-gibbston-valley-wineries",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Gibbston Valley Wineries Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Queenstown, New Zealand', 'Central Otago wine region', 'New Zealand wine', 'The Amazing Race Asia 1'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
   },
   {
     "id": "queenstown-kiwi-park",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Kiwi Park Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'List of zoos by country', 'Queenstown, New Zealand', 'Wānaka', 'List of shopping centres in New Zealand'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
   },
   {
     "id": "queenstown-onsen-hot-pools",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Onsen Hot Pools Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Naturism', 'Nude recreation', 'Edith Cavell Bridge', 'Queenstown Hill'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
   }
 ]

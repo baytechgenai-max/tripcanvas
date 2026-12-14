@@ -25,7 +25,7 @@ _Last updated: 2026-12-15 (reference-App launch pieces: live browser demo, fork 
 | Layout | green | 128 overflow cases (320/390/768/1100 px, light + dark, three layouts, placeholder, over-budget and rail-with-changes fixtures) + 4 auto-pick cases; 5.5–6 s, contexts side by side (was 13–17 s, 171 s before round 1) |
 | Accessibility | green | axe-core 32/32, no violations (three layouts, placeholder, over-budget and rail fixtures); over-budget badge ~7:1 dark / 5.45:1 light; forced colours 6/6: a chosen switch is filled differently from the rest (was 0/6: identical in every layout); 6–7 s (was 12–14) |
 | Visual regression | green | panel 36/36 identical to `.ui-snapshot/record-2026-12-12-cpu.json` (the script's default; saved from the loop 5 build), 15 of 15 runs. The 1-in-8-runs pixel flake was GPU rasterization (11 of 2880 GPU captures off by 1–2 levels on corner pixels, 0 of 3240 on the CPU); snapshots now rasterize on the CPU, ~8 s (was 15). The 12-11 `record.json` is retired (Chrome 159 draws selects 4 px wider) |
-| Data | amber | 66 cities / 888 sights validate; verified still 485/888 (55%), 18 corrected; verification deferred by the owner, unverified sights and rail times ship labelled as estimates |
+| Data | amber | 66 cities / 888 sights validate; verified 798/888 (90%, was 485), 20 corrected; checked 2026-12-15 against Wikipedia/Wikidata by `scripts/verify-wikidata.mjs` ([log](logs/2026-12-15-data-verification.md)); 90 sights and all rail times still ship labelled as estimates |
 | Engine speed | green | plan 0.10–0.44 ms (12-12 round 2, alternating A/B vs the previous resolver, load ~15): max trip 0.79–0.92 → 0.33–0.44 ms, 8 cities 0.61–0.67 → 0.33–0.39 ms (name lookup cached and bounded); a 90 kB destination 5.6 s → 12 ms over HTTP; round 3 fuzz (6000 engine calls, hostile input): max 86 → 21 ms, no call over 50 ms, responses at most 14 kB (was 1.9 MB) |
 | View speed | green | main thread per second (A/B vs loop 5, 12-12): settled 12-city trip 21.5 → 12.3 ms, settled Explore and reduced motion ~6 → 0.0 ms, waiting spin 121 → 64 ms; 40-day re-render about a fifth faster; first paint flat (FCP 52 → 48 ms, globe first frame 28.5 → 30.5 ms, ranges overlap) |
 | Package | amber | real `npm pack -w backend` (12-12 round 2): 238.2 kB, 15 files, view byte-identical with all three layouts, tarball smoke + examples OK; packed before the server fixes of rounds 2 and 3, so re-pack at release |
@@ -53,11 +53,19 @@ _Last updated: 2026-12-15 (reference-App launch pieces: live browser demo, fork 
   colours (Windows High Contrast) the chosen switches use the system highlight.
 - **MCP surface:** `plan_trip`, `explore_destinations`, `get_destination`, `export_trip`, two
   prompts, stdio and stateless HTTP transports. Every result's text ends with the data note
-  ("485 of 888 sights are checked against a source; the rest, and all train times, are unverified
+  ("798 of 888 sights are checked against a source; the rest, and all train times, are unverified
   estimates") and its `structuredContent` carries `dataQuality`.
 
 ## Recent changes
 
+- **2026-12-15, data verification** — 485 → 798 of 888 sights verified (90%). `scripts/verify-wikidata.mjs`
+  checks open sights against the Wikipedia REST/action APIs and Wikidata (P625, P31), cached and
+  rate-limited; matching rules in `scripts/verify/match.mjs` with 17 offline tests on recorded
+  evidence. Tolerances: 400 m for a single site, 1 km for an area, 3 km for a town, island or park;
+  GCJ-02 shifts and coarse source points are flagged, never confirmed. 311 confirmed, 2 corrected
+  (Bou Inania Madrasa 405 m, Tianzifang GCJ-02), 90 unconfirmed with a reason each. 62 reviewed
+  aliases in `scripts/verify/aliases.json`. Rail times untouched (still estimates).
+  [Log](logs/2026-12-15-data-verification.md), [decision](key_decisions/2026-12-15-wikidata-verification.md).
 - **2026-12-15, the reference MCP App (decision D6)** — no change to the server, engine or view.
   README gains "The reference MCP App" (each pattern with the files to read) and links the live
   browser demo and the hosted MCP endpoint. `docs/FORK_AS_TEMPLATE.md`: start from a generated
@@ -191,15 +199,12 @@ _Last updated: 2026-12-15 (reference-App launch pieces: live browser demo, fork 
 
 ## Known gaps / next
 
-1. **Data verification deferred (known gap)** — 485/888 (55%). The owner chose on 12-11 to ship
-   unverified sights and rail times labelled as estimates and to verify later. No web search on this
-   backend (`WebSearch` returns 400), `WebFetch` could not reach any domain, and `curl` was
-   denied; nothing is logged from memory because each entry needs a real source. The resumable
-   slices are listed in the [data log](logs/2026-12-11-data-engine-stream.md) (`npm run
-   verification -- --list`): asia-east 10 (Shanghai/Beijing need a GCJ-02 check), asia-extra 19,
-   americas-extra 20, then americas 71, europe-east 70, asia-south 70, africa-me-oceania 52,
-   europe-extra 49, africa-me-oceania-extra 41, europe-west 1 (403 total). Resuming needs a
-   search route.
+1. **Data verification: 90 sights left (known gap)** — 798/888 (90%) after the 12-15 Wikipedia/Wikidata
+   pass. The rest have no Wikipedia page with coordinates (67: experiences, small bars and markets),
+   a source point too coarse to judge (11), sources that disagree or name a bigger place (10), one
+   GCJ-02 suspect (Nanjing Road) and one namesake. Each log entry says which. They need OpenStreetMap
+   or a person who knows the city; `node scripts/verify-wikidata.mjs --review` lists them, and a
+   reviewed alias or correction plus a rerun (cached) records the result.
 2. **Release blockers** ([readiness review](reviews/2026-12-11-release-readiness.md)):
    - no repository yet: nothing to tag; `backend/package.json` `repository` / `homepage` / `bugs`
      and the `backend/README.md` source link use the `ORG-TBD` placeholder until the org is named;
@@ -227,7 +232,7 @@ _Last updated: 2026-12-15 (reference-App launch pieces: live browser demo, fork 
   default. Revisit with real-host feedback. [ADR §2–3](key_decisions/2026-12-11-ui-isolation-narrow-default-compact.md#2-the-narrow-host-rule-timeline-at-480-px-or-less-below-every-explicit-setting)
 - **CSS:** strict per-layout isolation (~35 duplicated rules), no shared primitives sheet. [ADR §1](key_decisions/2026-12-11-ui-isolation-narrow-default-compact.md#1-strict-style-isolation-duplicate-rules-rather-than-share-a-primitives-sheet)
 - **Data verification:** skipped for now; unverified sights and rail durations ship labelled as
-  estimates with the verified share shown (485/888). Kept as known gaps 1 and 3.
+  estimates with the verified share shown (485/888 then; 798/888 after the 12-15 pass). Kept as known gaps 1 and 3.
 - **Rail thresholds:** the train leads up to 7 h, offered up to 12 h.
 - **Rail graph:** stays in the engine for 0.1; moves to `data/` once verified.
 - **Release:** 0.1.0 is the first published version, under a GitHub organization; copyright

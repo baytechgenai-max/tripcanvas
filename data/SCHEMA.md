@@ -89,6 +89,13 @@ array with one entry per sight:
 `npm run verification` prints the coverage and checks the logs; `--strict` fails on malformed logs
 (this runs in CI), `--fix` merges duplicates, and `--list` prints the ids still to check.
 
+`node scripts/verify-wikidata.mjs` checks the ids still to check against Wikipedia and Wikidata and,
+with `--write`, records the results (tolerances: 400 m for a single site, 1 km for an area, 3 km
+for a town, island or park; rules in `scripts/verify/match.mjs`). It confirms only with a source
+URL and the date it was retrieved. Names that do not match their article go in
+`scripts/verify/aliases.json`; a sight is moved only when a person lists it in
+`scripts/verify/corrections.json`. See `logs/2026-12-15-data-verification.md`.
+
 ## Rail timetable (in the engine, not in `data/`)
 
 Train times come from a small graph of direct services in `backend/src/engine/rail.ts`:

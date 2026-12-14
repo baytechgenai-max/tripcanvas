@@ -36,31 +36,31 @@
   },
   {
     "id": "melbourne-hosier-lane",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Search summary gave -37.8166, 144.9691 (same as the file) but did not attribute the figure to a named page."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Hosier Lane Melbourne\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Hosier Lane', 'Street art in Melbourne', 'Lanes and arcades of Melbourne', 'Culture Kings'. Value left unchanged. Earlier note (2026-12-03): Search summary gave -37.8166, 144.9691 (same as the file) but did not attribute the figure to a named page."
   },
   {
     "id": "melbourne-mcg-tour",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Search summary gave -37.819954, 144.983398 and 37°49′12″S 144°59′0″E (within 20 m of the file) but did not attribute the figures to a named page."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Melbourne_Cricket_Ground",
+    "note": "Wikipedia 'Melbourne Cricket Ground' (matched by a reviewed alias: 'Melbourne Cricket Ground') gives -37.82, 144.9833, about 15 m from the file point; Wikidata Q330136: stadium, cricket field, historical cultural heritage site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "melbourne-eureka-skydeck",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Search summary gave -37.8217, 144.9644 and -37.821327, 144.964554 (within 50 m of the file) but did not attribute the figures to a named page."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Eureka_Tower",
+    "note": "Wikipedia 'Eureka Tower' (Wikipedia redirects 'Eureka Skydeck' here) gives -37.8217, 144.9644, about 40 m from the file point; Wikidata Q270407: tower block; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "melbourne-st-kilda-beach",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Search summary gave two unattributed figures, -37.86784, 144.97397 and -37.8638, 144.9657; the file is about 350 m and 830 m from them."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/St_Kilda_Pier",
+    "note": "Wikipedia 'St Kilda Pier' gives -37.8647, 144.9678, about 650 m from the file point; Wikidata Q55633842: pier; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "melbourne-brighton-bathing-boxes",
@@ -75,5 +75,264 @@
     "status": "confirmed",
     "source": "https://www.findlatitudeandlongitude.com/l/306+Lygon+Street%2C+Carlton/524519/",
     "note": "306 Lygon Street, Carlton is at -37.799819, 144.967115, about 60 m from the file (street)."
+  },
+  {
+    "id": "melbourne-torquay-bells-beach",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q627886",
+    "note": "Wikidata Q627886 (P625, for Wikipedia 'Bells Beach') gives -38.3669, 144.2847, about 125 m from the file point; Wikidata Q627886: locality; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "auckland-sky-tower",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sky_Tower_(Auckland)",
+    "note": "Wikipedia 'Sky Tower (Auckland)' gives -36.8485, 174.7623, about 60 m from the file point; Wikidata Q722125: television tower; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "auckland-war-memorial-museum",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Auckland_War_Memorial_Museum",
+    "note": "Wikipedia 'Auckland War Memorial Museum' gives -36.8603, 174.7778, about 65 m from the file point; Wikidata Q758657: museum, military museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "auckland-waiheke-island",
+    "checked": "2026-12-15",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikidata Q909136 (P625, for Wikipedia 'Waiheke Island') gives -36.8, 175.1, about 7.5 km from the file point; Wikidata Q909136: island; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged."
+  },
+  {
+    "id": "auckland-devonport",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mount_Victoria_(Auckland)",
+    "note": "Wikipedia 'Mount Victoria (Auckland)' gives -36.8266, 174.799, about 320 m from the file point; Wikidata Q1950774: volcano, hill; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "auckland-viaduct-harbour",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q16903758",
+    "note": "Wikidata Q16903758 (P625, for Wikipedia 'Wynyard Quarter') gives -36.8412, 174.756, about 185 m from the file point; Wikidata Q16903758: suburb; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "auckland-fish-market",
+    "checked": "2026-12-15",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Auckland Fish Market Auckland\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Bishop Auckland', 'South Auckland', 'Auckland Castle', 'Torbay, New Zealand'. Value left unchanged."
+  },
+  {
+    "id": "auckland-mount-eden",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mount_Eden",
+    "note": "Wikipedia 'Mount Eden' gives -36.877, 174.764, about 75 m from the file point; Wikidata Q477145: suburb; Wikidata P625 is 890 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "auckland-one-tree-hill",
+    "checked": "2026-12-15",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Maungakiekie / One Tree Hill' gives -36.9, 174.7831, about 105 m from the file point; Wikidata Q1723186: mountain; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged."
+  },
+  {
+    "id": "auckland-art-gallery",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Auckland_Art_Gallery",
+    "note": "Wikipedia 'Auckland Art Gallery' (Wikipedia redirects 'Auckland Art Gallery Toi o Tāmaki' here) gives -36.8514, 174.7663, about 30 m from the file point; Wikidata Q4819492: art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "auckland-mission-bay",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mission_Bay,_New_Zealand",
+    "note": "Wikipedia 'Mission Bay, New Zealand' gives -36.8482, 174.8306, about 140 m from the file point; Wikidata Q3316720: suburb; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "auckland-ponsonby-road",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ponsonby,_New_Zealand",
+    "note": "Wikipedia 'Ponsonby, New Zealand' (Wikipedia redirects 'Ponsonby Road' here) gives -36.852, 174.739, about 675 m from the file point; Wikidata Q7227974: suburb; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "auckland-kelly-tarltons",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kelly_Tarlton's_Sea_Life_Aquarium",
+    "note": "Wikipedia 'Kelly Tarlton's Sea Life Aquarium' gives -36.8458, 174.8172, about 35 m from the file point; Wikidata Q28897: public aquarium; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "fez-el-bali-medina",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fes_el_Bali",
+    "note": "Wikipedia 'Fes el Bali' (matched by a reviewed alias: 'Fes el Bali') gives 34.0625, -4.9725, about 420 m from the file point; Wikidata Q29080943: old town; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "fez-bou-inania-madrasa",
+    "checked": "2026-12-15",
+    "status": "corrected",
+    "source": "https://en.wikipedia.org/wiki/Bou_Inania_Madrasa",
+    "note": "lat/lon 34.0624, -4.9784 -> 34.0619, -4.9828. Wikipedia 'Bou Inania Madrasa' (Wikidata Q29660) gives 34.0619, -4.9828; the old point was about 405 m away. Wikipedia and Wikidata agree on the point, which sits on Talaa Kebira about 100 m from Bab Bou Jeloud (itself confirmed within 40 m); the old point was about 400 m further east along the street."
+  },
+  {
+    "id": "fez-al-attarine-madrasa",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Al-Attarine_Madrasa",
+    "note": "Wikipedia 'Al-Attarine Madrasa' gives 34.0651, -4.9737, about 25 m from the file point; Wikidata Q4702240: madrasa; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "fez-chouara-tannery",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Chouara_Tannery",
+    "note": "Wikipedia 'Chouara Tannery' gives 34.0661, -4.971, about 70 m from the file point; Wikidata Q48815525: tannery; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "fez-bab-bou-jeloud",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bab_Bou_Jeloud",
+    "note": "Wikipedia 'Bab Bou Jeloud' gives 34.0617, -4.9839, about 40 m from the file point; Wikidata Q2881543: city gate; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "fez-souk-el-attarine",
+    "checked": "2026-12-15",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Souk el-Attarine Fez\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Tunis', 'Fes el Bali', 'Landmarks of Marrakesh', 'Al-Attarine Madrasa'. Value left unchanged."
+  },
+  {
+    "id": "fez-jnan-sbil",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jnan_Sbil_Gardens",
+    "note": "Wikipedia 'Jnan Sbil Gardens' gives 34.059, -4.988, about 655 m from the file point; Wikidata Q12206205: public garden; Wikidata P625 is 135 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "fez-marinid-tombs",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Marinid_Tombs",
+    "note": "Wikipedia 'Marinid Tombs' gives 34.0698, -4.9792, about 210 m from the file point; Wikidata Q9276395: mausoleum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "fez-el-jdid-royal-palace",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Royal_Palace_of_Fez",
+    "note": "Wikipedia 'Royal Palace of Fez' (matched by a reviewed alias: 'Royal Palace of Fez') gives 34.055, -4.9933, about 235 m from the file point; Wikidata Q3042276: royal palace; Wikidata P625 is 205 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "fez-al-qarawiyyin",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/University_of_al-Qarawiyyin",
+    "note": "Wikipedia 'University of al-Qarawiyyin' gives 34.0644, -4.9733, about 15 m from the file point; Wikidata Q378014: university, Moroccan public institution; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "fez-cooking-class",
+    "checked": "2026-12-15",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Medina Cooking Class Fez\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Camel', 'Casablanca', 'Culture of Morocco', 'Moroccans'. Value left unchanged."
+  },
+  {
+    "id": "fez-volubilis",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Volubilis",
+    "note": "Wikipedia 'Volubilis' gives 34.0711, -5.5536, about 375 m from the file point; Wikidata Q391215: Carthaginian archaeological site, ancient city, Roman archaeological site; Wikidata P625 is 3.6 km from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "jerusalem-old-city",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Old_City_of_Jerusalem",
+    "note": "Wikipedia 'Old City of Jerusalem' gives 31.7767, 35.2342, about 210 m from the file point; Wikidata Q213274: old town, administrative territorial entity, quarter; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "jerusalem-holy-sepulchre",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Church_of_the_Holy_Sepulchre",
+    "note": "Wikipedia 'Church of the Holy Sepulchre' gives 31.7783, 35.2297, about 10 m from the file point; Wikidata Q187702: minor basilica, patriarchal basilica, cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "jerusalem-western-wall",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Western_Wall",
+    "note": "Wikipedia 'Western Wall' gives 31.7767, 35.2345, about 20 m from the file point; Wikidata Q134821: wall, archaeological site, sacred place; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "jerusalem-dome-of-the-rock",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dome_of_the_Rock",
+    "note": "Wikipedia 'Dome of the Rock' (matched by a reviewed alias: 'Dome of the Rock') gives 31.778, 35.2354, about 10 m from the file point; Wikidata Q172077: dome, mosque; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "jerusalem-mount-of-olives",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mount_of_Olives",
+    "note": "Wikipedia 'Mount of Olives' gives 31.7783, 35.2439, about 140 m from the file point; Wikidata Q205976: mountain, biblical place, New Testament place associated with Jesus; Wikidata P625 is 175 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "jerusalem-via-dolorosa",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Via_Dolorosa",
+    "note": "Wikipedia 'Via Dolorosa' gives 31.7794, 35.2321, about 5 m from the file point; Wikidata Q214077: thoroughfare; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "jerusalem-israel-museum",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Israel_Museum",
+    "note": "Wikipedia 'Israel Museum' gives 31.7725, 35.2042, about 80 m from the file point; Wikidata Q46815: art museum, national museum, nonprofit organization; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "jerusalem-yad-vashem",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Yad_Vashem",
+    "note": "Wikipedia 'Yad Vashem' gives 31.7742, 35.1756, about 5 m from the file point; Wikidata Q156591: research institute, archives, documentation centre; Wikidata P625 is 165 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "jerusalem-mahane-yehuda",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2918531",
+    "note": "Wikidata Q2918531 (P625, for Wikipedia 'Mahane Yehuda Market') gives 31.7856, 35.2122, about 65 m from the file point; Wikidata Q2918531: market hall; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "jerusalem-tower-of-david",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tower_of_David",
+    "note": "Wikipedia 'Tower of David' gives 31.7761, 35.2278, about 25 m from the file point; Wikidata Q1177765: citadel, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "jerusalem-ben-yehuda",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ben_Yehuda_Street_(Jerusalem)",
+    "note": "Wikipedia 'Ben Yehuda Street (Jerusalem)' gives 31.7815, 35.2176, about 160 m from the file point; Wikidata Q2916849: street; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "jerusalem-dead-sea",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ein_Bokek",
+    "note": "Wikipedia 'Ein Bokek' gives 31.2, 35.3625, about 35 m from the file point; Wikidata Q679158: seaside resort, destination spa, resort town; Wikidata P625 is 130 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
   }
 ]

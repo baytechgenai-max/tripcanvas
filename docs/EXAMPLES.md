@@ -3,7 +3,7 @@
 These are real outputs from the built server, captured through MCP calls on 2026-12-03. They are
 what a host shows when it does no rendering at all; with MCP Apps the same data drives the globe and
 itinerary view. Costs and times are planning estimates, not live prices. Each text result ends with
-a one-line note saying so (485 of 888 sights checked against a source; the rest, and all train
+a one-line note saying so (798 of 888 sights checked against a source; the rest, and all train
 times, unverified estimates); the blocks below leave that line out.
 
 ## `plan_trip`: 4 days in Lisbon, 10 May 2027, two travelers, food lovers, $2,000

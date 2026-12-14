@@ -176,17 +176,17 @@
   },
   {
     "id": "vienna-kahlenberg",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "searched: result summary gives about 48.2764, 16.3331 and says sources range 16.333 to 16.345 E depending on summit, transmitter or viewing platform, with no figure attributed to a named page; file point 48.2752, 16.3370 is inside that range (about 320 m from the summary figure); value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q697119",
+    "note": "Wikidata Q697119 (P625, for Wikipedia 'Kahlenberg') (matched by a reviewed alias: 'Kahlenberg') gives 48.2761, 16.3333, about 290 m from the file point; Wikidata Q697119: mountain; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
   },
   {
     "id": "vienna-cafe-central",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "searched: result summary gives 48.2103, 16.3653 (Herrengasse 14), about 15 m from the file point, but the figure was not attributed to a named page; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Caf%C3%A9_Central",
+    "note": "Wikipedia 'Café Central' gives 48.2103, 16.3653, about 15 m from the file point; Wikidata Q694757: Viennese coffee house; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "vienna-hundertwasserhaus",
@@ -211,10 +211,10 @@
   },
   {
     "id": "budapest-szechenyi-baths",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "searched: result summary gives 47.5186, 19.0819 (Allatkerti korut 9-11), about 55 m from the file point, but the figure was not attributed to a named page; value left unchanged"
+    "checked": "2026-12-14",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sz%C3%A9chenyi_thermal_bath",
+    "note": "Wikipedia 'Széchenyi thermal bath' gives 47.5186, 19.0819, about 50 m from the file point; Wikidata Q194783: bathhouse, spa, thermal bath; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "budapest-buda-castle",
@@ -232,10 +232,10 @@
   },
   {
     "id": "budapest-great-market-hall",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "searched: result summary gives 47.4867, 19.0589 (Vamhaz korut 1-3), about 40 m from the file point, but the figure was not attributed to a named page; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Great_Market_Hall",
+    "note": "Wikipedia 'Great Market Hall' gives 47.4867, 19.0589, about 45 m from the file point; Wikidata Q195344: market hall; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "budapest-dohany-synagogue",
@@ -260,38 +260,38 @@
   },
   {
     "id": "budapest-matthias-church",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "searched: result summary gives 47.5019, 19.0342 (Szentharomsag ter 2), matching the file point, but the figure was not attributed to a named page; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Matthias_Church",
+    "note": "Wikipedia 'Matthias Church' gives 47.5019, 19.0342, about 5 m from the file point; Wikidata Q493133: parish church, cathedral, Catholic church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "budapest-gellert-hill",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Liberty_Statue_(Budapest)",
+    "note": "Wikipedia 'Liberty Statue (Budapest)' gives 47.4864, 19.0481, about 25 m from the file point; Wikidata Q933182: sculpture; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "budapest-margaret-island",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Margaret_Island",
+    "note": "Wikipedia 'Margaret Island' gives 47.5275, 19.0475, about 65 m from the file point; Wikidata Q18816: river island; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
   },
   {
     "id": "budapest-house-of-terror",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/House_of_Terror",
+    "note": "Wikipedia 'House of Terror' gives 47.5069, 19.0651, about 0 m from the file point; Wikidata Q372376: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "budapest-szentendre",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia 'Szentendre' gives 47.7044, 19.0686, about 4.0 km from the file point; Wikidata Q390798: town in Hungary; Wikidata P625 is 3.5 km from the Wikipedia point; outside the 3.0 km tolerance. Value left unchanged; needs review. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "istanbul-hagia-sophia",
@@ -302,94 +302,94 @@
   },
   {
     "id": "istanbul-blue-mosque",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-14",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Blue_Mosque,_Istanbul",
+    "note": "Wikipedia 'Blue Mosque, Istanbul' gives 41.0053, 28.9769, about 20 m from the file point; Wikidata Q80541: mosque, historic building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "istanbul-topkapi-palace",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Topkap%C4%B1_Palace",
+    "note": "Wikipedia 'Topkapı Palace' (Wikipedia redirects 'Topkapi Palace' here) gives 41.013, 28.984, about 175 m from the file point; Wikidata Q170495: palace, building or structure under construction, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "istanbul-grand-bazaar",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Grand_Bazaar,_Istanbul",
+    "note": "Wikipedia 'Grand Bazaar, Istanbul' gives 41.0106, 28.9679, about 15 m from the file point; Wikidata Q505954: bazaar, market hall; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "istanbul-basilica-cistern",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Basilica_Cistern",
+    "note": "Wikipedia 'Basilica Cistern' gives 41.0081, 28.9778, about 40 m from the file point; Wikidata Q216511: palace, ancient Roman cistern; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "istanbul-galata-tower",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q91274",
+    "note": "Wikidata Q91274 (P625, for Wikipedia 'Galata Tower') gives 41.0256, 28.9742, about 5 m from the file point; Wikidata Q91274: tower, museum; within the 400 m tolerance for a single site."
   },
   {
     "id": "istanbul-bosphorus-ferry",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia/Wikidata search (title lookup, \"Bosphorus Ferry Cruise Istanbul\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Bosporus', 'Ferry', 'Orient Express', 'Beykoz'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "istanbul-kadikoy-market",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia/Wikidata search (title lookup, \"Kadikoy Market Istanbul\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Kadıköy', 'Istanbul', 'Istanbul University State Conservatory', 'Kadıköy Haldun Taner Stage'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "istanbul-suleymaniye-mosque",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/S%C3%BCleymaniye_Mosque",
+    "note": "Wikipedia 'Süleymaniye Mosque' gives 41.0161, 28.9639, about 15 m from the file point; Wikidata Q178643: mosque, historic building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "istanbul-dolmabahce-palace",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dolmabah%C3%A7e_Palace",
+    "note": "Wikipedia 'Dolmabahçe Palace' gives 41.0394, 29.0017, about 100 m from the file point; Wikidata Q274141: palace; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "istanbul-spice-bazaar",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Spice_Bazaar",
+    "note": "Wikipedia 'Spice Bazaar' gives 41.0164, 28.9706, about 25 m from the file point; Wikidata Q668641: bazaar; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "istanbul-istiklal-avenue",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/%C4%B0stiklal_Avenue",
+    "note": "Wikipedia 'İstiklal Avenue' gives 41.0342, 28.9789, about 75 m from the file point; Wikidata Q344348: street; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "istanbul-balat-fener",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fener",
+    "note": "Wikipedia 'Fener' gives 41.0289, 28.9519, about 250 m from the file point; Wikidata Q985842: quarter; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "istanbul-buyukada",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/B%C3%BCy%C3%BCkada",
+    "note": "Wikipedia 'Büyükada' (matched by a reviewed alias: 'Büyükada') gives 40.8578, 29.12, about 2.0 km from the file point; Wikidata Q989883: island; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
   },
   {
     "id": "athens-acropolis",
@@ -400,94 +400,94 @@
   },
   {
     "id": "athens-acropolis-museum",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Acropolis_Museum",
+    "note": "Wikipedia 'Acropolis Museum' gives 37.9691, 23.7283, about 80 m from the file point; Wikidata Q421084: archaeological museum, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "athens-ancient-agora",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ancient_Agora_of_Athens",
+    "note": "Wikipedia 'Ancient Agora of Athens' gives 37.975, 23.7225, about 55 m from the file point; Wikidata Q395367: archaeological site, Samian Ware Discovery Site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "athens-plaka",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Plaka",
+    "note": "Wikipedia 'Plaka' gives 37.9722, 23.7306, about 70 m from the file point; Wikidata Q1231816: neighborhood; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "athens-national-archaeological-museum",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Archaeological_Museum,_Athens",
+    "note": "Wikipedia 'National Archaeological Museum, Athens' gives 37.9892, 23.7322, about 45 m from the file point; Wikidata Q637187: national museum, archaeological museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "athens-central-market",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia/Wikidata search (title lookup, \"Varvakios Central Market Athens\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Varvakeion High School', 'Athens', 'Bank of Greece', 'National Bank of Greece'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "athens-lycabettus",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mount_Lycabettus",
+    "note": "Wikipedia 'Mount Lycabettus' gives 37.9778, 23.7417, about 480 m from the file point; Wikidata Q1357713: mountain, hill; Wikidata P625 is 745 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
   },
   {
     "id": "athens-panathenaic-stadium",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Panathenaic_Stadium",
+    "note": "Wikipedia 'Panathenaic Stadium' gives 37.9683, 23.7411, about 5 m from the file point; Wikidata Q208811: Ancient Greek stadium, multi-purpose stadium, monument; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "athens-syntagma-national-garden",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Syntagma_Square",
+    "note": "Wikipedia 'Syntagma Square' gives 37.9756, 23.7347, about 145 m from the file point; Wikidata Q1137997: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "athens-temple-of-olympian-zeus",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Temple_of_Olympian_Zeus,_Athens",
+    "note": "Wikipedia 'Temple of Olympian Zeus, Athens' gives 37.9694, 23.7331, about 10 m from the file point; Wikidata Q1123019: ancient Greek temple, archaeological site, ruins; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "athens-monastiraki-flea-market",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Monastiraki",
+    "note": "Wikipedia 'Monastiraki' (matched by a reviewed alias: 'Monastiraki') gives 37.9764, 23.7236, about 185 m from the file point; Wikidata Q1235440: square, neighborhood; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "athens-philopappos-hill",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Philopappos_Monument",
+    "note": "Wikipedia 'Philopappos Monument' (Wikipedia redirects 'Philopappos Hill' here) gives 37.9674, 23.7212, about 65 m from the file point; Wikidata Q1760491: mausoleum, archaeological site; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "athens-benaki-museum",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q816669",
+    "note": "Wikidata Q816669 (P625, for Wikipedia 'Benaki Museum') gives 37.9759, 23.7404, about 10 m from the file point; Wikidata Q816669: art museum, museum, library; within the 400 m tolerance for a single site."
   },
   {
     "id": "athens-cape-sounion",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Temple_of_Poseidon,_Sounion",
+    "note": "Wikipedia 'Temple of Poseidon, Sounion' gives 37.6502, 24.0246, about 5 m from the file point; Wikidata Q21705206: ancient Greek temple, organized archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "santorini-oia",
@@ -498,94 +498,94 @@
   },
   {
     "id": "santorini-fira-oia-hike",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia/Wikidata search (title lookup, \"Fira to Oia Caldera Trail Santorini\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Santorini', 'Fira', 'Minoan eruption', 'Nea Kameni'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "santorini-akrotiri",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Akrotiri_(prehistoric_city)",
+    "note": "Wikipedia 'Akrotiri (prehistoric city)' (matched by a reviewed alias: 'Akrotiri (prehistoric city)') gives 36.3514, 25.4036, about 35 m from the file point; Wikidata Q421232: ancient city, archaeological site; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "santorini-red-beach",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Red_Beach_(Santorini)",
+    "note": "Wikipedia 'Red Beach (Santorini)' gives 36.3473, 25.3946, about 145 m from the file point; Wikidata Q25161949: beach; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "santorini-nea-kameni",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia 'Nea Kameni' (matched by a reviewed alias: 'Nea Kameni') gives 36.4, 25.4, about 615 m from the file point; Wikidata Q1547142: island, volcano; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "santorini-skaros-rock",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q55641768",
+    "note": "Wikidata Q55641768 (P625, for Wikipedia 'Skaros') gives 36.4317, 25.4175, about 95 m from the file point; Wikidata Q55641768: archaeological site; within the 400 m tolerance for a single site."
   },
   {
     "id": "santorini-santo-wines",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia/Wikidata search (title lookup, \"Santo Wines Winery Santorini\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Santorini', 'List of wine-producing regions', 'Straw wine', 'Santorini (wine)'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "santorini-perissa-beach",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia/Wikidata search (title lookup, \"Perissa Black Sand Beach Santorini\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Santorini', 'MIT Daedalus', 'Sand', 'Santorini International Airport'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "santorini-fira",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fira",
+    "note": "Wikipedia 'Fira' (matched by a reviewed alias: 'Fira') gives 36.42, 25.4317, about 385 m from the file point; Wikidata Q617169: town, village; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
   },
   {
     "id": "santorini-pyrgos",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pyrgos_Kallistis",
+    "note": "Wikipedia 'Pyrgos Kallistis' (matched by a reviewed alias: 'Pyrgos Kallistis') gives 36.3831, 25.4494, about 50 m from the file point; Wikidata Q7263523: village; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
   },
   {
     "id": "santorini-ancient-thera",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ancient_Thera",
+    "note": "Wikipedia 'Ancient Thera' gives 36.3646, 25.4779, about 110 m from the file point; Wikidata Q433004: archaeological site, polis; Wikidata P625 is 110 m from the Wikipedia point; within the 400 m tolerance for a single site."
   },
   {
     "id": "santorini-kamari-beach",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia/Wikidata search (title lookup, \"Kamari Beach Santorini\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Santorini', 'Paros', 'Amorgos', 'Oia, Greece'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "santorini-prehistoric-thera-museum",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia 'Museum of Prehistoric Thera' gives 36.4185, 25.437, about 525 m from the file point; Wikidata Q16895556: archaeological museum; Wikidata P625 is 470 m from the Wikipedia point; outside the 400 m tolerance. Value left unchanged; needs review. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "santorini-akrotiri-lighthouse",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Akrotiri_Lighthouse",
+    "note": "Wikipedia 'Akrotiri Lighthouse' gives 36.3578, 25.3571, about 15 m from the file point; Wikidata Q60750512: lighthouse; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "dubrovnik-city-walls",
@@ -596,94 +596,94 @@
   },
   {
     "id": "dubrovnik-stradun",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Stradun_(street)",
+    "note": "Wikipedia 'Stradun (street)' gives 42.6414, 18.1081, about 50 m from the file point; Wikidata Q1818100: thoroughfare; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "dubrovnik-mount-srd",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia 'Srđ' (matched by a reviewed alias: 'Srđ') gives 42.65, 18.11, about 150 m from the file point; Wikidata Q130591: mountain; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "dubrovnik-fort-lovrijenac",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q3396134",
+    "note": "Wikidata Q3396134 (P625, for Wikipedia 'Lovrijenac') (Wikipedia redirects 'Fort Lovrijenac' here) gives 42.6407, 18.1044, about 25 m from the file point; Wikidata Q3396134: fortress; within the 400 m tolerance for a single site."
   },
   {
     "id": "dubrovnik-lokrum",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q277389",
+    "note": "Wikidata Q277389 (P625, for Wikipedia 'Lokrum') (matched by a reviewed alias: 'Lokrum') gives 42.6272, 18.1194, about 355 m from the file point; Wikidata Q277389: island; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
   },
   {
     "id": "dubrovnik-rectors-palace",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Rector's_Palace,_Dubrovnik",
+    "note": "Wikipedia 'Rector's Palace, Dubrovnik' gives 42.6403, 18.1108, about 15 m from the file point; Wikidata Q2497590: museum, building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "dubrovnik-gundulic-market",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia/Wikidata search (title lookup, \"Gundulic Square Market Dubrovnik\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Croatia', 'Dubrovnik', 'Republic of Ragusa', 'Croatian National Theatre, Zagreb'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "dubrovnik-banje-beach",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia/Wikidata search (title lookup, \"Banje Beach Dubrovnik\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Dubrovnik', 'Stari Grad, Užice', 'Dubrovnik-Neretva County', 'Diocese of Dubrovnik'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "dubrovnik-franciscan-monastery",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia/Wikidata search (title lookup, \"Franciscan Monastery and Old Pharmacy Dubrovnik\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Ljubljana', 'Dubrovnik', 'Vukovar', 'Pharmacy'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "dubrovnik-buza-bar",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia/Wikidata search (title lookup, \"Buza Bar Dubrovnik\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'The Amazing Race 38', 'Dubrovnik', 'Dubrovnik-Neretva County', 'Diocese of Dubrovnik'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "dubrovnik-cathedral",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dubrovnik_Cathedral",
+    "note": "Wikipedia 'Dubrovnik Cathedral' (matched by a reviewed alias: 'Dubrovnik Cathedral') gives 42.6399, 18.1104, about 15 m from the file point; Wikidata Q584428: cathedral, church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "dubrovnik-lapad-bay",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia/Wikidata search (title lookup, \"Lapad Bay Dubrovnik\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Dubrovnik', 'Koločep', 'Siege of Dubrovnik', 'Croatian art'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "dubrovnik-cavtat",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cavtat",
+    "note": "Wikipedia 'Cavtat' gives 42.5794, 18.2208, about 290 m from the file point; Wikidata Q221350: settlement in Croatia; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "dubrovnik-gruz-market",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia/Wikidata search (title lookup, \"Gruz Market Dubrovnik\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Dubrovnik', 'Saint Blaise', 'Republic of Ragusa', 'Siege of Dubrovnik'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "copenhagen-nyhavn",
@@ -722,65 +722,65 @@
   },
   {
     "id": "copenhagen-torvehallerne",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia/Wikidata search (title lookup, \"Torvehallerne Copenhagen\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Smørrebrød', 'Marketplace', 'Sett (paving)', 'Timeline of Copenhagen'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "copenhagen-round-tower",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1140534",
+    "note": "Wikidata Q1140534 (P625, for Wikipedia 'Rundetaarn') (matched by a reviewed alias: 'Rundetaarn') gives 55.6814, 12.5758, about 5 m from the file point; Wikidata Q1140534: observation tower, museum, astronomical observatory; within the 400 m tolerance for a single site."
   },
   {
     "id": "copenhagen-louisiana-museum",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Louisiana_Museum_of_Modern_Art",
+    "note": "Wikipedia 'Louisiana Museum of Modern Art' gives 55.9694, 12.5431, about 55 m from the file point; Wikidata Q1410617: art museum, sculpture garden; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "copenhagen-amalienborg",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Amalienborg",
+    "note": "Wikipedia 'Amalienborg' (Wikipedia redirects 'Amalienborg Palace' here) gives 55.684, 12.5933, about 20 m from the file point; Wikidata Q211053: royal palace, museum building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "copenhagen-church-of-our-saviour",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Church_of_Our_Saviour,_Copenhagen",
+    "note": "Wikipedia 'Church of Our Saviour, Copenhagen' gives 55.6728, 12.5939, about 15 m from the file point; Wikidata Q29157: church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "copenhagen-glyptotek",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ny_Carlsberg_Glyptotek",
+    "note": "Wikipedia 'Ny Carlsberg Glyptotek' gives 55.6725, 12.5719, about 35 m from the file point; Wikidata Q1140507: glyptotheque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "copenhagen-assistens-jaegersborggade",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Assistens_Cemetery_(Copenhagen)",
+    "note": "Wikipedia 'Assistens Cemetery (Copenhagen)' gives 55.6911, 12.5494, about 70 m from the file point; Wikidata Q742670: cemetery; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "copenhagen-frederiksberg-gardens",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Frederiksberg_Gardens",
+    "note": "Wikipedia 'Frederiksberg Gardens' gives 55.675, 12.525, about 55 m from the file point; Wikidata Q513382: park; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "copenhagen-kodbyen",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/K%C3%B8dbyen",
+    "note": "Wikipedia 'Kødbyen' (matched by a reviewed alias: 'Kødbyen') gives 55.6675, 12.5597, about 40 m from the file point; Wikidata Q6454070: neighborhood, gay village; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
   }
 ]

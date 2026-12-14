@@ -1,0 +1,900 @@
+[
+ {
+  "poi": {
+   "id": "sydney-opera-house",
+   "name": "Sydney Opera House",
+   "lat": -33.8568,
+   "lon": 151.2153,
+   "category": "landmark",
+   "durationHours": 1.5,
+   "costUSD": 30,
+   "bestTime": "any",
+   "tags": [
+    "architecture",
+    "culture",
+    "music"
+   ],
+   "neighborhood": "Circular Quay",
+   "blurb": "Jorn Utzon's sail-roofed performance hall; the one-hour guided tour gets you inside if you are not seeing a show."
+  },
+  "dest": {
+   "name": "Sydney",
+   "lat": -33.8688,
+   "lon": 151.2093,
+   "countryCode": "AU",
+   "region": "oceania"
+  },
+  "retrieved": "2026-12-14",
+  "candidates": [
+   {
+    "title": "Sydney Opera House",
+    "qid": "Q45178",
+    "lat": -33.85681,
+    "lon": 151.21514,
+    "description": "Performing arts centre in Australia",
+    "disambiguation": false,
+    "via": "title",
+    "redirectFrom": "Sydney Opera House",
+    "wikidata": {
+     "lat": -33.857058,
+     "lon": 151.214897,
+     "p31": [
+      "opera house",
+      "architectural landmark",
+      "historical cultural heritage site"
+     ],
+     "website": "https://sydneyoperahouse.com"
+    }
+   }
+  ]
+ },
+ {
+  "poi": {
+   "id": "edinburgh-castle",
+   "name": "Edinburgh Castle",
+   "lat": 55.9486,
+   "lon": -3.1999,
+   "category": "landmark",
+   "durationHours": 2,
+   "costUSD": 27,
+   "bestTime": "morning",
+   "tags": [
+    "history",
+    "architecture",
+    "photography"
+   ],
+   "neighborhood": "Old Town",
+   "blurb": "Castle on a volcanic crag holding the crown jewels and Mons Meg; book online and arrive at opening."
+  },
+  "dest": {
+   "name": "Edinburgh",
+   "lat": 55.9533,
+   "lon": -3.1883,
+   "countryCode": "GB",
+   "region": "europe"
+  },
+  "retrieved": "2026-12-14",
+  "candidates": [
+   {
+    "title": "Edinburgh Castle",
+    "qid": "Q212065",
+    "lat": 55.94861111,
+    "lon": -3.20083333,
+    "description": "Historic castle in Edinburgh, Scotland",
+    "disambiguation": false,
+    "via": "title",
+    "redirectFrom": "Edinburgh Castle",
+    "wikidata": {
+     "lat": 55.9487,
+     "lon": -3.20073,
+     "p31": [
+      "castle",
+      "museum",
+      "archaeological site",
+      "building complex",
+      "château"
+     ],
+     "website": "https://www.edinburghcastle.scot/"
+    }
+   }
+  ]
+ },
+ {
+  "poi": {
+   "id": "budapest-szechenyi-baths",
+   "name": "Szechenyi Thermal Bath",
+   "lat": 47.5186,
+   "lon": 19.0826,
+   "category": "experience",
+   "durationHours": 3,
+   "costUSD": 35,
+   "bestTime": "afternoon",
+   "tags": [
+    "wellness",
+    "culture"
+   ],
+   "neighborhood": "City Park",
+   "blurb": "Grand 1913 thermal bath complex with outdoor pools at 38C; bring flip-flops and a towel to avoid rental fees."
+  },
+  "dest": {
+   "name": "Budapest",
+   "lat": 47.4979,
+   "lon": 19.0402,
+   "countryCode": "HU",
+   "region": "europe"
+  },
+  "retrieved": "2026-12-14",
+  "candidates": [
+   {
+    "title": "Spa",
+    "qid": "Q1341387",
+    "description": "Location where mineral-rich spring water is used to give medicinal baths",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "City Park (Budapest)",
+    "qid": "Q427016",
+    "lat": 47.51388889,
+    "lon": 19.08472222,
+    "description": "Public park in Budapest, Hungary",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "Széchenyi thermal bath",
+    "qid": "Q194783",
+    "lat": 47.51861111,
+    "lon": 19.08194444,
+    "description": "Historic site in Budapest, Hungary",
+    "disambiguation": false,
+    "via": "search",
+    "wikidata": {
+     "lat": 47.518333333333,
+     "lon": 19.082222222222,
+     "p31": [
+      "bathhouse",
+      "spa",
+      "thermal bath"
+     ],
+     "website": "http://www.szechenyifurdo.hu/"
+    }
+   },
+   {
+    "title": "M1 (Budapest Metro)",
+    "qid": "Q1078111",
+    "description": "Rapid transit line in Budapest, Hungary",
+    "disambiguation": false,
+    "via": "search"
+   }
+  ]
+ },
+ {
+  "poi": {
+   "id": "petra-treasury",
+   "name": "The Treasury (Al-Khazneh)",
+   "lat": 30.3222,
+   "lon": 35.4517,
+   "category": "landmark",
+   "durationHours": 1,
+   "costUSD": 70,
+   "bestTime": "morning",
+   "tags": [
+    "history",
+    "architecture",
+    "photography"
+   ],
+   "neighborhood": "Petra Archaeological Park",
+   "blurb": "Petra's 40 m carved facade at the end of the Siq; best light is around 9 to 11am. Cost shown is the one-day park ticket."
+  },
+  "dest": {
+   "name": "Petra",
+   "lat": 30.3206,
+   "lon": 35.4792,
+   "countryCode": "JO",
+   "region": "middle-east"
+  },
+  "retrieved": "2026-12-15",
+  "candidates": [
+   {
+    "title": "Petra",
+    "qid": "Q5788",
+    "description": "Ancient rock-cut historical city in Jordan",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "Al-Khazneh",
+    "qid": "Q1259626",
+    "lat": 30.32208,
+    "lon": 35.45154,
+    "description": "Ancient temple in Petra, Jordan",
+    "disambiguation": false,
+    "via": "search",
+    "wikidata": {
+     "lat": 30.32206,
+     "lon": 35.45145,
+     "p31": [
+      "archaeological site",
+      "tomb"
+     ]
+    }
+   },
+   {
+    "title": "Siq",
+    "qid": "Q2118373",
+    "lat": 30.32222222,
+    "lon": 35.45166667,
+    "description": "Main entrance to city of Petra",
+    "disambiguation": false,
+    "via": "search",
+    "wikidata": {
+     "lat": 30.323006,
+     "lon": 35.456491,
+     "p31": [
+      "entrance",
+      "canyon"
+     ]
+    }
+   },
+   {
+    "title": "Treasury (disambiguation)",
+    "qid": "Q4208424",
+    "description": "Topics referred to by the same term",
+    "disambiguation": true,
+    "via": "search",
+    "wikidata": {
+     "p31": [
+      "Wikimedia disambiguation page"
+     ]
+    }
+   },
+   {
+    "title": "Ed-Deir, Petra",
+    "qid": "Q345467",
+    "lat": 30.33777778,
+    "lon": 35.43111111,
+    "description": "Building carved out of rock in Petra, Jordan",
+    "disambiguation": false,
+    "via": "search",
+    "wikidata": {
+     "lat": 30.338228,
+     "lon": 35.430927,
+     "p31": [
+      "tomb"
+     ]
+    }
+   },
+   {
+    "title": "Great Temple (Petra)",
+    "qid": "Q20395818",
+    "lat": 30.3288,
+    "lon": 35.4423,
+    "description": "Temple complex in Jordan",
+    "disambiguation": false,
+    "via": "search",
+    "wikidata": {
+     "lat": 30.328718,
+     "lon": 35.4423,
+     "p31": [
+      "temple"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "poi": {
+   "id": "munich-hofbrauhaus",
+   "name": "Hofbrauhaus",
+   "lat": 48.1378,
+   "lon": 11.5798,
+   "category": "food",
+   "durationHours": 2,
+   "costUSD": 30,
+   "bestTime": "evening",
+   "tags": [
+    "food",
+    "nightlife",
+    "history"
+   ],
+   "neighborhood": "Altstadt",
+   "blurb": "Brewery tavern since 1589 with long shared tables and a brass band; order a Mass and the roast pork."
+  },
+  "dest": {
+   "name": "Munich",
+   "lat": 48.1351,
+   "lon": 11.582,
+   "countryCode": "DE",
+   "region": "europe"
+  },
+  "retrieved": "2026-12-15",
+  "alias": "Hofbräuhaus am Platzl",
+  "candidates": [
+   {
+    "title": "Hofbräuhaus am Platzl",
+    "qid": "Q152971",
+    "lat": 48.1375,
+    "lon": 11.57972222,
+    "description": "Beer hall in the city center of Munich, Bavaria, Germany",
+    "disambiguation": false,
+    "via": "title",
+    "redirectFrom": "Hofbräuhaus am Platzl",
+    "wikidata": {
+     "lat": 48.137777777778,
+     "lon": 11.579722222222,
+     "p31": [
+      "beer hall"
+     ],
+     "website": "http://www.hofbraeuhaus.de/"
+    }
+   }
+  ]
+ },
+ {
+  "poi": {
+   "id": "venice-gondola-ride",
+   "name": "Gondola Ride",
+   "lat": 45.4339,
+   "lon": 12.3369,
+   "category": "experience",
+   "durationHours": 0.75,
+   "costUSD": 95,
+   "bestTime": "evening",
+   "tags": [
+    "romance",
+    "architecture",
+    "photography"
+   ],
+   "neighborhood": "San Marco",
+   "blurb": "Half-hour loop through the small canals near San Marco; agree the price and route before stepping in."
+  },
+  "dest": {
+   "name": "Venice",
+   "lat": 45.4408,
+   "lon": 12.3155,
+   "countryCode": "IT",
+   "region": "europe"
+  },
+  "retrieved": "2026-12-15",
+  "candidates": [
+   {
+    "title": "Venice",
+    "qid": "Q641",
+    "lat": 45.4375,
+    "lon": 12.33583333,
+    "description": "City in Veneto, Italy",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "Gondola",
+    "qid": "Q182916",
+    "description": "Type of boat",
+    "disambiguation": false,
+    "via": "search",
+    "wikidata": {
+     "p31": [
+      "boat type"
+     ]
+    }
+   },
+   {
+    "title": "Grand Canal (Venice)",
+    "qid": "Q309243",
+    "description": "Water channel in Venice, Italy",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "Tow boat ride",
+    "qid": "Q2836966",
+    "description": "Water ride",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "Piazza San Marco",
+    "qid": "Q217527",
+    "lat": 45.43388889,
+    "lon": 12.33805556,
+    "description": "Square in Venice, Italy",
+    "disambiguation": false,
+    "via": "geo",
+    "wikidata": {
+     "lat": 45.434,
+     "lon": 12.338,
+     "p31": [
+      "square",
+      "architectural ensemble"
+     ]
+    }
+   },
+   {
+    "title": "St Mark's Basilica",
+    "qid": "Q172988",
+    "lat": 45.43444444,
+    "lon": 12.33972222,
+    "description": "Cathedral church in Venice, Italy",
+    "disambiguation": false,
+    "via": "geo",
+    "wikidata": {
+     "lat": 45.434444444444,
+     "lon": 12.339722222222,
+     "p31": [
+      "cathedral",
+      "minor basilica"
+     ],
+     "website": "http://www.basilicasanmarco.it/"
+    }
+   },
+   {
+    "title": "Caffè Florian",
+    "qid": "Q960610",
+    "lat": 45.43361111,
+    "lon": 12.33805556,
+    "description": "Oldest coffee house in the world, located in Italy",
+    "disambiguation": false,
+    "via": "geo",
+    "wikidata": {
+     "lat": 45.433675,
+     "lon": 12.338208333333334,
+     "p31": [
+      "café"
+     ],
+     "website": "https://www.caffeflorian.com/en/"
+    }
+   }
+  ]
+ },
+ {
+  "poi": {
+   "id": "jerusalem-mahane-yehuda",
+   "name": "Mahane Yehuda Market",
+   "lat": 31.785,
+   "lon": 35.212,
+   "category": "market",
+   "durationHours": 2,
+   "costUSD": 20,
+   "bestTime": "evening",
+   "closedDays": [
+    6
+   ],
+   "tags": [
+    "food",
+    "nightlife",
+    "culture"
+   ],
+   "neighborhood": "Mahane Yehuda",
+   "blurb": "Produce market by day that turns into a bar and restaurant scene at night; closed from Friday afternoon for Shabbat."
+  },
+  "dest": {
+   "name": "Jerusalem",
+   "lat": 31.7683,
+   "lon": 35.2137,
+   "countryCode": "IL",
+   "region": "middle-east"
+  },
+  "retrieved": "2026-12-15",
+  "candidates": [
+   {
+    "title": "Mahane Yehuda Market",
+    "qid": "Q2918531",
+    "description": "Marketplace in Jerusalem",
+    "disambiguation": false,
+    "via": "title",
+    "redirectFrom": "Mahane Yehuda Market",
+    "wikidata": {
+     "lat": 31.78555556,
+     "lon": 35.21222222,
+     "p31": [
+      "market hall"
+     ],
+     "website": "http://www.machne.co.il"
+    }
+   },
+   {
+    "title": "Marketplace",
+    "qid": "Q330284",
+    "description": "Space in which a market operates",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "1997 Mahane Yehuda Market bombings",
+    "qid": "Q4592598",
+    "description": "Suicide bombing by Hamas in Jerusalem",
+    "disambiguation": false,
+    "via": "search",
+    "wikidata": {
+     "lat": 31.784586,
+     "lon": 35.212486,
+     "p31": [
+      "suicide attack"
+     ]
+    }
+   },
+   {
+    "title": "2002 Mahane Yehuda Market bombing",
+    "qid": "Q4600245",
+    "lat": 31.78472222,
+    "lon": 35.2125,
+    "description": "Terrorist attack in Jerusalem",
+    "disambiguation": false,
+    "via": "search",
+    "wikidata": {
+     "lat": 31.784586111111,
+     "lon": 35.212486111111,
+     "p31": [
+      "suicide attack"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "poi": {
+   "id": "miami-coconut-grove",
+   "name": "Coconut Grove",
+   "lat": 25.7286,
+   "lon": -80.242,
+   "category": "neighborhood",
+   "durationHours": 2,
+   "costUSD": 0,
+   "bestTime": "afternoon",
+   "tags": [
+    "city",
+    "food",
+    "nature"
+   ],
+   "neighborhood": "Coconut Grove",
+   "blurb": "Shaded old neighborhood of cafes and sailboats around Peacock Park; best explored on foot."
+  },
+  "dest": {
+   "name": "Miami",
+   "lat": 25.7617,
+   "lon": -80.1918,
+   "countryCode": "US",
+   "region": "americas"
+  },
+  "retrieved": "2026-12-15",
+  "candidates": [
+   {
+    "title": "Coconut Grove",
+    "qid": "Q1018680",
+    "lat": 25.71666667,
+    "lon": -80.25,
+    "description": "Neighborhood of Miami, Florida, United States",
+    "disambiguation": false,
+    "via": "title",
+    "redirectFrom": "Coconut Grove (Miami)",
+    "wikidata": {
+     "lat": 25.716666666667,
+     "lon": -80.25,
+     "p31": [
+      "neighborhood"
+     ],
+     "website": "http://www.coconutgrove.com/"
+    }
+   },
+   {
+    "title": "Dinner Key",
+    "qid": "Q584126",
+    "description": "Marina, former sea plane base, in Miami",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "Coconut Grove Convention Center",
+    "qid": "Q16890459",
+    "lat": 25.728391,
+    "lon": -80.236465,
+    "description": "Indoor arena and exhibition hall in Miami",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "Coconut Grove Playhouse",
+    "qid": "Q5139828",
+    "lat": 25.726,
+    "lon": -80.2449,
+    "description": "Theatre in Miami, Florida, United States",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "Phillip and Patricia Frost Museum of Science",
+    "qid": "Q3307880",
+    "lat": 25.7853,
+    "lon": -80.1878,
+    "description": "Science museum in Miami, Florida, US",
+    "disambiguation": false,
+    "via": "search",
+    "wikidata": {
+     "lat": 25.78527777777778,
+     "lon": -80.18777777777778,
+     "p31": [
+      "science museum"
+     ],
+     "website": "http://www.miamisci.org/"
+    }
+   },
+   {
+    "title": "First Coconut Grove Schoolhouse",
+    "qid": "Q5452755",
+    "lat": 25.723515,
+    "lon": -80.247809,
+    "description": "United States historic place",
+    "disambiguation": false,
+    "via": "geo",
+    "wikidata": {
+     "lat": 25.723515,
+     "lon": -80.247809,
+     "p31": [
+      "one-room school"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "poi": {
+   "id": "fez-bou-inania-madrasa",
+   "name": "Bou Inania Madrasa",
+   "lat": 34.0624,
+   "lon": -4.9784,
+   "category": "landmark",
+   "durationHours": 1,
+   "costUSD": 3,
+   "bestTime": "morning",
+   "tags": [
+    "architecture",
+    "history",
+    "art"
+   ],
+   "neighborhood": "Fes el-Bali",
+   "blurb": "14th-century Marinid college with carved cedar, stucco and zellij, opposite an old water clock; quietest at opening."
+  },
+  "dest": {
+   "name": "Fez",
+   "lat": 34.0331,
+   "lon": -5.0003,
+   "countryCode": "MA",
+   "region": "africa"
+  },
+  "retrieved": "2026-12-15",
+  "candidates": [
+   {
+    "title": "Bou Inania Madrasa",
+    "qid": "Q29660",
+    "lat": 34.06194444,
+    "lon": -4.98277778,
+    "description": "Madrasa, mosque in Fez, Morocco",
+    "disambiguation": false,
+    "via": "title",
+    "redirectFrom": "Bou Inania Madrasa",
+    "wikidata": {
+     "lat": 34.062208,
+     "lon": -4.982733,
+     "p31": [
+      "madrasa"
+     ]
+    }
+   },
+   {
+    "title": "Ben Youssef Madrasa",
+    "qid": "Q1560540",
+    "lat": 31.63194444,
+    "lon": -7.98619444,
+    "description": "Madrasa in Marrakesh, Morocco",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "Fes el Bali",
+    "qid": "Q29080943",
+    "lat": 34.0625,
+    "lon": -4.9725,
+    "description": "UNESCO World Heritage Site in Fez, Morocco",
+    "disambiguation": false,
+    "via": "search",
+    "wikidata": {
+     "lat": 34.0625,
+     "lon": -4.9725,
+     "p31": [
+      "old town"
+     ]
+    }
+   },
+   {
+    "title": "Bab Bou Jeloud",
+    "qid": "Q2881543",
+    "lat": 34.06166667,
+    "lon": -4.98388889,
+    "description": "City gate in Fez, Morocco",
+    "disambiguation": false,
+    "via": "search",
+    "wikidata": {
+     "lat": 34.061692,
+     "lon": -4.984029,
+     "p31": [
+      "city gate"
+     ]
+    }
+   },
+   {
+    "title": "University of al-Qarawiyyin",
+    "qid": "Q378014",
+    "lat": 34.06444444,
+    "lon": -4.97333333,
+    "description": "University in Fez, Morocco",
+    "disambiguation": false,
+    "via": "geo",
+    "wikidata": {
+     "lat": 34.064444444444,
+     "lon": -4.9733333333333,
+     "p31": [
+      "university",
+      "Moroccan public institution"
+     ],
+     "website": "http://uaq.ma/"
+    }
+   },
+   {
+    "title": "Al-Attarine Madrasa",
+    "qid": "Q4702240",
+    "lat": 34.06508333,
+    "lon": -4.97369444,
+    "description": "Historic madrasa in Fez, Morocco",
+    "disambiguation": false,
+    "via": "geo",
+    "wikidata": {
+     "lat": 34.065138888889,
+     "lon": -4.9736111111111,
+     "p31": [
+      "madrasa"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "poi": {
+   "id": "shanghai-tianzifang",
+   "name": "Tianzifang",
+   "lat": 31.2088,
+   "lon": 121.4692,
+   "category": "neighborhood",
+   "durationHours": 1.5,
+   "costUSD": 0,
+   "bestTime": "afternoon",
+   "tags": [
+    "shopping",
+    "art",
+    "photography"
+   ],
+   "neighborhood": "Dapuqiao",
+   "blurb": "Maze of old lane houses turned into craft shops, cafes and small bars off Taikang Road; Dapuqiao metro, calmer on weekdays."
+  },
+  "dest": {
+   "name": "Shanghai",
+   "lat": 31.2304,
+   "lon": 121.4737,
+   "countryCode": "CN",
+   "region": "asia"
+  },
+  "retrieved": "2026-12-15",
+  "candidates": [
+   {
+    "title": "Tianzifang",
+    "qid": "Q7800264",
+    "lat": 31.210011,
+    "lon": 121.464668,
+    "description": "Neighbourhood in Shanghai, China",
+    "disambiguation": false,
+    "via": "title",
+    "redirectFrom": "Tianzifang",
+    "wikidata": {
+     "lat": 31.210228,
+     "lon": 121.46413,
+     "p31": [
+      "neighborhood"
+     ],
+     "website": "http://www.tianzifang.cn/"
+    }
+   },
+   {
+    "title": "Shanghai",
+    "qid": "Q8686",
+    "lat": 31.2325,
+    "lon": 121.46916667,
+    "description": "Municipality and largest city in China",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "Shanghai Metro",
+    "qid": "Q462201",
+    "description": "Metro system in Shanghai, China",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "Shanghai International Settlement",
+    "qid": "Q2170587",
+    "description": "Merged conceded territories (1863–1941)",
+    "disambiguation": false,
+    "via": "search"
+   }
+  ]
+ },
+ {
+  "poi": {
+   "id": "mumbai-juhu-beach",
+   "name": "Juhu Beach",
+   "lat": 19.0971,
+   "lon": 72.8269,
+   "category": "beach",
+   "durationHours": 1.5,
+   "costUSD": 3,
+   "bestTime": "evening",
+   "tags": [
+    "food",
+    "family",
+    "city"
+   ],
+   "neighborhood": "Juhu",
+   "blurb": "Long suburban beach of bhelpuri stalls and sunset crowds; the water is not clean enough for swimming."
+  },
+  "dest": {
+   "name": "Mumbai",
+   "lat": 19.076,
+   "lon": 72.8777,
+   "countryCode": "IN",
+   "region": "asia"
+  },
+  "retrieved": "2026-12-15",
+  "candidates": [
+   {
+    "title": "Juhu",
+    "qid": "Q674362",
+    "lat": 19.1,
+    "lon": 72.83,
+    "description": "Place in Maharashtra, India",
+    "disambiguation": false,
+    "via": "title",
+    "redirectFrom": "Juhu Beach",
+    "wikidata": {
+     "lat": 19.1,
+     "lon": 72.83,
+     "p31": [
+      "suburb"
+     ]
+    }
+   },
+   {
+    "title": "Mumbai",
+    "qid": "Q1156",
+    "lat": 19.07611111,
+    "lon": 72.8775,
+    "description": "Capital of Maharashtra, India",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "List of tourist attractions in Mumbai",
+    "qid": "Q6643509",
+    "description": "",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "Navi Mumbai",
+    "qid": "Q61445",
+    "description": "City in Maharashtra, India",
+    "disambiguation": false,
+    "via": "search"
+   }
+  ]
+ }
+]

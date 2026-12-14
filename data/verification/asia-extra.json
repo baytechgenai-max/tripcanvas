@@ -201,5 +201,138 @@
     "status": "confirmed",
     "source": "https://en.wikipedia.org/wiki/Dhobi_Ghat_(Mumbai)",
     "note": "Wikipedia gives 18.982922, 72.825408, about 27 m from the dataset point."
+  },
+  {
+    "id": "busan-jagalchi-market",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jagalchi_Market",
+    "note": "Wikipedia 'Jagalchi Market' gives 35.0967, 129.03, about 5 m from the file point; Wikidata Q490809: market; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "busan-haedong-yonggungsa",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Haedong_Yonggungsa",
+    "note": "Wikipedia 'Haedong Yonggungsa' (matched by a reviewed alias: 'Haedong Yonggungsa') gives 35.1883, 129.2233, about 5 m from the file point; Wikidata Q2494268: Korean Buddhist temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "busan-gwangalli-beach",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Gwangalli_Beach",
+    "note": "Wikipedia 'Gwangalli Beach' gives 35.1542, 129.1206, about 5 m from the file point; Wikidata Q495370: beach; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "busan-taejongdae",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q490572",
+    "note": "Wikidata Q490572 (P625, for Wikipedia 'Taejongdae') (matched by a reviewed alias: 'Taejongdae') gives 35.05, 129.083, about 10 m from the file point; Wikidata Q490572: urban park; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "busan-biff-square",
+    "checked": "2026-12-15",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"BIFF Square Busan\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Busan Cinema Center', '22nd Busan International Film Festival', '28th Busan International Film Festival', '29th Busan International Film Festival'. Value left unchanged."
+  },
+  {
+    "id": "busan-beomeosa",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Beomeosa",
+    "note": "Wikipedia 'Beomeosa' (matched by a reviewed alias: 'Beomeosa') gives 35.2839, 129.0681, about 5 m from the file point; Wikidata Q487662: Korean Buddhist temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "busan-tower",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Yongdusan_Park",
+    "note": "Wikipedia 'Yongdusan Park' gives 35.1006, 129.0328, about 85 m from the file point; Wikidata Q483056: park; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "busan-songdo-skywalk",
+    "checked": "2026-12-15",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Songdo Skywalk Busan\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: '30 Hudson Yards', 'Songdo Beach', 'Dongju College', 'Diocese of Busan (Catholic)'. Value left unchanged."
+  },
+  {
+    "id": "busan-gukje-market",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Gukje_Market",
+    "note": "Wikipedia 'Gukje Market' gives 35.101, 129.028, about 0 m from the file point; Wikidata Q12585885: international marketplace; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "busan-dongbaekseom",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dongbaekseom",
+    "note": "Wikipedia 'Dongbaekseom' (Wikipedia redirects 'Dongbaekseom Island' here) gives 35.1538, 129.1521, about 0 m from the file point; Wikidata Q18999434: island; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "mumbai-taj-mahal-palace",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Taj_Mahal_Palace_Hotel",
+    "note": "Wikipedia 'Taj Mahal Palace Hotel' gives 18.922, 72.8333, about 0 m from the file point; Wikidata Q19104: hotel; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "mumbai-csmt",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Chhatrapati_Shivaji_Terminus",
+    "note": "Wikipedia 'Chhatrapati Shivaji Terminus' (matched by a reviewed alias: 'Chhatrapati Shivaji Terminus') gives 18.9399, 72.8354, about 5 m from the file point; Wikidata Q235884: station located on surface, last station, dead-end railway station; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "mumbai-marine-drive",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Marine_Drive,_Mumbai",
+    "note": "Wikipedia 'Marine Drive, Mumbai' gives 18.944, 72.823, about 160 m from the file point; Wikidata Q985828: thoroughfare, promenade; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "mumbai-colaba-causeway",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q5141858",
+    "note": "Wikidata Q5141858 (P625, for Wikipedia 'Colaba Causeway') gives 18.9235, 72.8318, about 335 m from the file point; Wikidata Q5141858: thoroughfare; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "mumbai-csmvs",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1071500",
+    "note": "Wikidata Q1071500 (P625, for Wikipedia 'Chhatrapati Shivaji Maharaj Vastu Sangrahalaya') gives 18.9267, 72.8322, about 5 m from the file point; Wikidata Q1071500: museum, museum building; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "mumbai-haji-ali-dargah",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Haji_Ali_Dargah",
+    "note": "Wikipedia 'Haji Ali Dargah' gives 18.985, 72.81, about 0 m from the file point; Wikidata Q542756: dargah; Wikidata P625 is 305 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "mumbai-siddhivinayak",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Siddhivinayak_Temple,_Mumbai",
+    "note": "Wikipedia 'Siddhivinayak Temple, Mumbai' gives 19.0169, 72.8304, about 0 m from the file point; Wikidata Q13115097: Hindu temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "mumbai-juhu-beach",
+    "checked": "2026-12-15",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Juhu' (Wikipedia redirects 'Juhu Beach' here) gives 19.1, 72.83, about 460 m from the file point; Wikidata Q674362: suburb; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged."
+  },
+  {
+    "id": "mumbai-bandra-worli-sea-link",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bandra%E2%80%93Worli_Sea_Link",
+    "note": "Wikipedia 'Bandra–Worli Sea Link' gives 19.0364, 72.8172, about 0 m from the file point; Wikidata Q314572: road bridge, cable-stayed bridge; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   }
 ]

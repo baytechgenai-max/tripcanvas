@@ -736,10 +736,10 @@
   },
   {
     "id": "reykjavik-baejarins-beztu",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Only one source gave a coordinate pair, a travel blog: 64.1478511, -21.9399183 (Tryggvagata 1), flagged approximate and not corroborated against Wikidata or OSM because the search budget ran out. Value unchanged."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/B%C3%A6jarins_Beztu_Pylsur",
+    "note": "Wikipedia 'Bæjarins Beztu Pylsur' (Wikipedia redirects 'Baejarins Beztu Pylsur' here) gives 64.1481, -21.9378, about 45 m from the file point; Wikidata Q1794068: company; within the 400 m tolerance for a single site."
   },
   {
     "id": "reykjavik-national-museum",

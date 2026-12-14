@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { allDestinations } from '../src/data.js';
+import { allDestinations, getDestinationById } from '../src/data.js';
+import { haversineKm } from '../src/engine/geo.js';
 import { planTrip } from '../src/engine/planner.js';
 import { resolveDestination } from '../src/engine/search.js';
 
@@ -43,8 +44,15 @@ test('rail corridors use the train, long hops fly, and routes are untangled', ()
 test('a lone short sight in town borrows a neighbour from a fuller day', () => {
   for (const [id, days] of [['munich', 3], ['fez', 3], ['bali', 7]] as const) {
     const t = planTrip({ destinations: [id], days, pace: 'packed' });
-    const last = t.days[t.days.length - 1];
-    assert.ok(last.stops.length >= 2, `${id}: the last day has ${last.stops.length} stop(s)`);
+    // No day is left with one short sight in town. A day trip on its own is fine: since the
+    // 12-15 data pass moved Bou Inania onto its Wikipedia point, Fez's third day is Volubilis.
+    for (const d of t.days) {
+      if (d.stops.length !== 1) continue;
+      const dest = getDestinationById(id)!;
+      const poi = dest.pois.find((p) => p.id === d.stops[0].poiId)!;
+      const dayTrip = poi.durationHours >= 4 || haversineKm(dest, poi) > 15;
+      assert.ok(dayTrip, `${id}: a day has only ${poi.id}`);
+    }
     const ids = t.days.flatMap((d) => d.stops.map((s) => s.poiId));
     assert.equal(new Set(ids).size, ids.length, `${id}: a sight is scheduled twice`);
   }

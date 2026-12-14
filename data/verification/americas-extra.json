@@ -99,10 +99,10 @@
   },
   {
     "id": "los-angeles-walk-of-fame",
-    "checked": "2026-12-03",
-    "status": "unconfirmed",
-    "source": "https://www.latlong.net/place/hollywood-walk-of-fame-ca-usa-27229.html",
-    "note": "Sources centre the Walk at Hollywood and Vine (34.1016, -118.3267), about 1.3 km east of the file point (34.1022, -118.3409), which sits on Hollywood Boulevard near the Chinese Theatre end named in the blurb. Over the 1 km allowance for a street but not clearly wrong; left unchanged for human review."
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q71719",
+    "note": "Wikidata Q71719 (P625, for Wikipedia 'Hollywood Walk of Fame') gives 34.1014, -118.345, about 385 m from the file point; Wikidata Q71719: monument, hall of fame, walk of fame; within the 1.0 km tolerance for an area."
   },
   {
     "id": "los-angeles-universal-studios",
@@ -201,5 +201,138 @@
     "status": "confirmed",
     "source": "https://www.atlasobscura.com/places/callejon-de-hamel",
     "note": "Atlas Obscura gives 23.138609, -82.375676, about 70 m away; Mapcarta gives 23.13842, -82.37625, about 6 m away."
+  },
+  {
+    "id": "miami-art-deco-historic-district",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Miami_Beach_Architectural_District",
+    "note": "Wikipedia 'Miami Beach Architectural District' (matched by a reviewed alias: 'Miami Beach Architectural District') gives 25.7858, -80.1342, about 710 m from the file point; Wikidata Q3307877: historic district in the United States; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "miami-little-havana",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Little_Havana",
+    "note": "Wikipedia 'Little Havana' gives 25.7726, -80.2146, about 935 m from the file point; Wikidata Q665413: neighborhood; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "miami-vizcaya",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Vizcaya_Museum_and_Gardens",
+    "note": "Wikipedia 'Vizcaya Museum and Gardens' gives 25.7436, -80.2103, about 80 m from the file point; Wikidata Q2095464: botanical garden, estate, museum; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "miami-lincoln-road",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lincoln_Road",
+    "note": "Wikipedia 'Lincoln Road' gives 25.7906, -80.1364, about 90 m from the file point; Wikidata Q3241310: street; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "miami-beach-boardwalk",
+    "checked": "2026-12-15",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Miami Beach Boardwalk Miami\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Delray Beach, Florida', 'Miami-Dade County, Florida', 'Citi Bike Miami', 'Transportation in South Florida'. Value left unchanged."
+  },
+  {
+    "id": "miami-frost-science",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Phillip_and_Patricia_Frost_Museum_of_Science",
+    "note": "Wikipedia 'Phillip and Patricia Frost Museum of Science' (matched by a reviewed alias: 'Phillip and Patricia Frost Museum of Science') gives 25.7853, -80.1878, about 45 m from the file point; Wikidata Q3307880: science museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "miami-bayside-marketplace",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bayside_Marketplace",
+    "note": "Wikipedia 'Bayside Marketplace' gives 25.7783, -80.1865, about 5 m from the file point; Wikidata Q4874837: market; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "miami-versailles",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Versailles_(restaurant)",
+    "note": "Wikipedia 'Versailles (restaurant)' (Wikipedia redirects 'Versailles Restaurant' here) gives 25.7651, -80.2526, about 125 m from the file point; Wikidata Q7922622: restaurant; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "miami-coconut-grove",
+    "checked": "2026-12-15",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Coconut Grove' gives 25.7167, -80.25, about 1.6 km from the file point; Wikidata Q1018680: neighborhood; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged."
+  },
+  {
+    "id": "miami-bill-baggs-cape-florida",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bill_Baggs_Cape_Florida_State_Park",
+    "note": "Wikipedia 'Bill Baggs Cape Florida State Park' gives 25.6736, -80.1594, about 5 m from the file point; Wikidata Q4907986: Florida state park; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "havana-malecon",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Malec%C3%B3n,_Havana",
+    "note": "Wikipedia 'Malecón, Havana' gives 23.1417, -82.3681, about 5 m from the file point; Wikidata Q12597: boulevard, seafront; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "havana-la-cabana",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/La_Caba%C3%B1a",
+    "note": "Wikipedia 'La Cabaña' (Wikipedia redirects 'La Cabana Fortress' here) gives 23.1472, -82.35, about 255 m from the file point; Wikidata Q1757628: fort; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "havana-plaza-de-la-revolucion",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Plaza_de_la_Revoluci%C3%B3n",
+    "note": "Wikipedia 'Plaza de la Revolución' gives 23.1226, -82.3865, about 50 m from the file point; Wikidata Q2099152: municipality of Cuba, human settlement; Wikidata P625 is 205 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "havana-capitolio",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Capitol_of_Cuba",
+    "note": "Wikipedia 'National Capitol of Cuba' (Wikipedia redirects 'El Capitolio' here) gives 23.1353, -82.3594, about 10 m from the file point; Wikidata Q1352908: parliament building, capitol building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "havana-museo-de-la-revolucion",
+    "checked": "2026-12-15",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Museo de la Revolucion Havana\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Museum of the Revolution', 'Havana', 'Vought OS2U Kingfisher', 'Hawker Sea Fury'. Value left unchanged."
+  },
+  {
+    "id": "havana-catedral",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q15043487",
+    "note": "Wikidata Q15043487 (P625, for Wikipedia 'Havana Cathedral') (matched by a reviewed alias: 'Havana Cathedral') gives 23.1414, -82.3519, about 305 m from the file point; Wikidata Q15043487: cathedral, church building; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "havana-bodeguita-del-medio",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bodeguita_del_medio",
+    "note": "Wikipedia 'Bodeguita del medio' gives 23.1408, -82.3522, about 65 m from the file point; Wikidata Q2425162: bar, restaurant; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "havana-fabrica-de-arte-cubano",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/F%C3%A1brica_de_Arte_Cubano",
+    "note": "Wikipedia 'Fábrica de Arte Cubano' gives 23.1275, -82.4099, about 5 m from the file point; Wikidata Q43081073: built structure; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "havana-finca-vigia",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Finca_Vig%C3%ADa",
+    "note": "Wikipedia 'Finca Vigía' (matched by a reviewed alias: 'Finca Vigía') gives 23.0677, -82.2964, about 5 m from the file point; Wikidata Q5449801: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   }
 ]
