@@ -2,7 +2,8 @@
 
 **Plan a trip on a live globe, inside your AI chat.** TripCanvas is a travel MCP App: ask for a
 trip and get a day-by-day itinerary, a route on a draggable globe and a budget you can retune with
-one tap, rendered right in the conversation.
+one tap, built to render right in the conversation in MCP Apps hosts (so far tested in the official
+AppBridge in headless Chrome, not yet in a real chat app).
 
 No API keys. No accounts. No network calls. It plans from a curated offline dataset.
 
@@ -206,7 +207,7 @@ npm run verification     # how much of the dataset is checked against outside so
 npm run report           # dataset summary: cities, sights, categories, costs
 npm run smoke            # the built server over real MCP on stdio
 npm run examples         # docs/EXAMPLES.md still matches what the server returns
-npm run e2e              # the built view inside a real AppBridge host in headless Chrome
+npm run e2e              # the built view inside the AppBridge test host in headless Chrome
 npm run demo             # the browser host with a form in place of the model
 npm run web:build && npm run web:check   # the static demo: leak scan + headless Chrome
 npm run skeleton:check   # the fork skeleton builds and passes its own e2e
