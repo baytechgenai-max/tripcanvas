@@ -31,7 +31,7 @@ test('the skeleton has the harness, its own name and nothing of the travel domai
     // The host is TripCanvas's own, so the skeleton tests with exactly what TripCanvas tests with.
     const ours = readFileSync(new URL('../e2e/host.ts', import.meta.url), 'utf8');
     const theirs = readFileSync(join(out, 'scripts/e2e/host.ts'), 'utf8');
-    assert.ok(theirs.includes(ours.slice(ours.indexOf('bridge.oncalltool'), ours.indexOf('const ready'))), 'host.ts should be copied, not rewritten');
+    assert.ok(theirs.includes(ours.slice(ours.indexOf('bridge.oncalltool'), ours.indexOf('const downloads'))), 'host.ts should be copied, not rewritten');
     assert.ok(theirs.includes("'quiz-app-test-host'"));
   } finally {
     rmSync(tmp, { recursive: true, force: true });
