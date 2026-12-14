@@ -1,0 +1,210 @@
+#!/usr/bin/env node
+// Checks the static web demo (scripts/build-web-demo.mjs) the way a visitor gets it:
+//   1. the leak scan (no local paths, secrets, source maps or personal identifiers) and size budgets;
+//   2. the folder served as static files with its own _headers (so the CSP is enforced), opened in
+//      headless Chrome: the MCP server in the page lists its four tools, the starter trip renders in
+//      the real view, the presets, Explore and a typed trip work, a switch inside the view re-plans
+//      through the in-page server and updates the model's context, and nothing at all is fetched
+//      from anywhere but the page's own folder (no CSP violations, no page errors).
+// Usage: npm run web:build && npm run web:check [-- <dir>] [--url <deployed site>] [--shot <file.png>]
+//   --url runs step 2 against a deployed copy instead of a local server (step 1 still scans <dir>).
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { extname, join, normalize, resolve, sep, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
+import { chromium } from 'playwright-core';
+import { scanForLeaks } from './web-demo/leaks.mjs';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const args = process.argv.slice(2);
+const opt = (name) => {
+  const i = args.indexOf(name);
+  return i >= 0 ? args.splice(i, 2)[1] : undefined;
+};
+const remote = opt('--url');
+const shot = opt('--shot');
+const dir = resolve(args[0] ?? join(root, '.web-demo'));
+if (!existsSync(join(dir, 'index.html'))) {
+  console.error(`No web demo in ${dir}. Run: npm run build && npm run web:build`);
+  process.exit(1);
+}
+
+// ---------- 1. what would be published ----------
+const leaks = scanForLeaks(dir);
+assert.deepEqual(leaks, [], `the web demo would publish things it must not: ${JSON.stringify(leaks, null, 1)}`);
+const gz = (f) => gzipSync(readFileSync(join(dir, f))).length / 1024;
+// Budgets with headroom over today's sizes (host.js ~305 kB gzip: SDK client + server + zod 140,
+// the dataset ~95, the engine and host ~70; view.html ~103).
+const budgets = { 'host.js': 360, 'view.html': 115, 'index.html': 6 };
+for (const [f, max] of Object.entries(budgets)) assert.ok(gz(f) <= max, `${f} is ${gz(f).toFixed(1)} kB gzipped, over the ${max} kB budget`);
+assert.equal(
+  readFileSync(join(dir, 'view.html'), 'utf8'),
+  readFileSync(join(root, 'frontend', 'dist', 'index.html'), 'utf8'),
+  'view.html should be the built view, byte for byte (the same resource a chat host gets)',
+);
+console.log(`published files: no leaks; gzip host.js ${gz('host.js').toFixed(1)} kB, view.html ${gz('view.html').toFixed(1)} kB, index.html ${gz('index.html').toFixed(1)} kB`);
+
+// ---------- 2. the page in a browser ----------
+/** The `/*` block of _headers, the way Cloudflare Pages applies it. */
+function pagesHeaders() {
+  const lines = readFileSync(join(dir, '_headers'), 'utf8').split('\n');
+  const out = {};
+  let inAll = false;
+  for (const line of lines) {
+    if (!line.startsWith(' ')) inAll = line.trim() === '/*';
+    else if (inAll && line.includes(':')) out[line.slice(0, line.indexOf(':')).trim()] = line.slice(line.indexOf(':') + 1).trim();
+  }
+  return out;
+}
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
+
+let web;
+let base = remote?.replace(/\/$/, '');
+if (!base) {
+  const headers = pagesHeaders();
+  assert.match(headers['Content-Security-Policy'] ?? '', /connect-src 'none'/, '_headers should forbid every fetch');
+  web = createServer((req, res) => {
+    const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    const file = normalize(join(dir, path === '/' ? 'index.html' : path));
+    if (!file.startsWith(dir + sep) || !existsSync(file) || !statSync(file).isFile() || file.endsWith(`${sep}_headers`)) {
+      res.writeHead(404).end();
+      return;
+    }
+    res.writeHead(200, { ...headers, 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(readFileSync(file));
+  });
+  await new Promise((r) => web.listen(0, '127.0.0.1', r));
+  base = `http://127.0.0.1:${web.address().port}`;
+}
+
+let browser;
+let code = 0;
+const problems = [];
+try {
+  browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const page = await browser.newPage(shot ? { viewport: { width: 1200, height: 900 }, deviceScaleFactor: 2 } : { viewport: { width: 1000, height: 1000 } });
+  page.setDefaultTimeout(20_000);
+  page.on('pageerror', (e) => problems.push(`page error: ${e}`));
+  page.on('console', (m) => {
+    // A CSP violation is reported as a console error ("Refused to ..."); so is any failed load.
+    if (m.type() === 'error') problems.push(`console: ${m.text()}`);
+  });
+  const external = [];
+  page.on('request', (r) => {
+    const url = r.url();
+    if (!url.startsWith(`${base}/`) && !url.startsWith('data:') && !url.startsWith('blob:')) external.push(url);
+  });
+  page.on('websocket', (ws) => external.push(ws.url()));
+
+  const res = await page.goto(`${base}/`);
+  assert.equal(res.status(), 200);
+  if (remote) {
+    const csp = res.headers()['content-security-policy'] ?? '';
+    assert.match(csp, /connect-src 'none'/, `the deployed site should send the CSP from _headers, got "${csp}"`);
+  }
+  await page.waitForFunction(() => window.host && window.HOST_SERVER);
+  await page.evaluate(() => window.host.ready);
+  const tools = await page.evaluate(async () => (await window.HOST_SERVER.listTools()).tools.map((t) => t.name).sort());
+  assert.deepEqual(tools, ['explore_destinations', 'export_trip', 'get_destination', 'plan_trip']);
+  // Cloudflare Pages answers /view.html with a 308 to /view (its pretty URLs), so match either.
+  const view = page.frames().find((f) => f.parentFrame() === page.mainFrame() && /\/view(\.html)?$/.test(new URL(f.url()).pathname));
+  assert.ok(view, `the view iframe should load view.html, frames: ${page.frames().map((f) => f.url()).join(', ')}`);
+  const h1 = () => view.evaluate(() => document.querySelector('h1')?.textContent ?? '');
+  const notBusy = () => view.waitForFunction(() => !document.getElementById('app').classList.contains('busy'));
+  const titled = (re) => view.waitForFunction((src) => new RegExp(src).test(document.querySelector('h1')?.textContent ?? ''), re.source);
+
+  // The starter trip from the form, planned by the in-page server on load.
+  await titled(/^8 days: Tokyo/);
+  await page.waitForFunction(() => /485 of 888 sights/.test(document.getElementById('model-text').textContent));
+  const meta = await page.textContent('#model-meta');
+  assert.match(meta, /^plan_trip: text [\d.]+ kB, structuredContent [\d.]+ kB/);
+  console.log(`starter trip: "${await h1()}"; model panel: ${meta}`);
+
+  // A switch inside the view: the view calls the server through the host, re-renders, tells the model.
+  await notBusy();
+  const before = await view.textContent('.budget .total');
+  await view.locator('.seg button', { hasText: 'Luxury' }).click();
+  await view.waitForFunction(() => document.querySelector('.seg button.on')?.textContent?.startsWith('Luxury'));
+  await page.waitForFunction(() => window.host.contexts.length >= 1);
+  await notBusy();
+  const after = await view.textContent('.budget .total');
+  assert.notEqual(after, before, 'the total should follow the tier');
+  const calls = await page.evaluate(() => window.host.calls.map((c) => [c.name, c.arguments.style]));
+  assert.deepEqual(calls.at(-1), ['plan_trip', 'luxury']);
+  await page.waitForFunction(() => /luxury/.test(document.getElementById('context-text').textContent));
+  console.log(`view re-plan: ${before} -> ${after}, model context updated`);
+
+  // The presets.
+  for (const [id, re] of [['rail', /Madrid/], ['october', /Lisbon/], ['japan', /^8 days: Tokyo/]]) {
+    await page.click(`#${id}`);
+    await titled(re);
+    await page.waitForFunction(() => document.getElementById('status').textContent === '' && document.getElementById('days').value !== '');
+    console.log(`preset ${id}: "${await h1()}"`);
+  }
+  // The rail preset asked for trains: its legs say so in the text the model gets.
+  await page.click('#rail');
+  await titled(/Madrid/);
+  await page.waitForFunction(() => /\[train from/.test(document.getElementById('model-text').textContent));
+
+  // Explore, then a trip typed by the visitor (with a typo the resolver forgives).
+  await page.click('#explore');
+  await view.waitForFunction(() => document.querySelector('h1')?.textContent === 'Where to go');
+  const cards = await view.locator('button.cta').count();
+  assert.ok(cards >= 3, `explore should list destinations, got ${cards}`);
+  await page.fill('#dest', 'Lisbn, Porto');
+  await page.fill('#days', '5');
+  await page.fill('#int', 'history');
+  await page.click('button[type=submit]');
+  await titled(/^5 days\b.*Lisbon/);
+  console.log(`explore: ${cards} cards; typed trip: "${await h1()}"`);
+
+  // A request the schema refuses comes back as an error the page and the view both show.
+  // (The form splits on commas, so this is one 201-character city name: the per-name limit.)
+  await page.fill('#dest', 'x'.repeat(201));
+  await page.click('button[type=submit]');
+  await page.waitForFunction(() => /destinations\.0: at most 200 characters/.test(document.getElementById('model-text').textContent));
+  await page.waitForFunction(() => /error/.test(document.getElementById('status').textContent));
+  assert.match(await page.textContent('#model-meta'), /^plan_trip \(error\): /);
+  console.log('oversized input: refused by the schema, shown as an error');
+
+  // The demo page's own markup (the view is scanned by npm run a11y): axe-core, light and dark.
+  for (const scheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.click('#model summary');
+    await page.addScriptTag({ path: join(root, 'node_modules', 'axe-core', 'axe.min.js') });
+    const found = await page.evaluate(async () =>
+      (await window.axe.run({ include: [['main']], exclude: [['iframe']] }, { runOnly: ['wcag2a', 'wcag2aa', 'best-practice'] })).violations.map(
+        (v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`,
+      ),
+    );
+    await page.click('#model summary');
+    assert.deepEqual(found, [], `axe on the demo page (${scheme}): ${found.join('; ')}`);
+  }
+  await page.emulateMedia({ colorScheme: 'light' });
+  console.log('demo page: axe-core, no violations in light or dark');
+
+  if (shot) {
+    await page.fill('#dest', 'Tokyo, Kyoto, Osaka');
+    await page.fill('#int', 'food');
+    await page.click('#japan');
+    await titled(/^8 days: Tokyo/);
+    await notBusy();
+    await page.waitForTimeout(2500); // let the globe settle on the trip
+    await page.screenshot({ path: shot });
+    console.log(`screenshot: ${shot}`);
+  }
+
+  assert.deepEqual(external, [], `the demo fetched outside its own folder: ${external.join(', ')}`);
+  // The oversized request is meant to fail; anything else in the console is a problem.
+  assert.deepEqual(problems, [], problems.join('\n'));
+  console.log(`web demo OK (${remote ? base : 'local static copy with its _headers'}): no outside requests, no CSP violations, no page errors`);
+} catch (e) {
+  code = 1;
+  console.error(e);
+  if (problems.length) console.error(`page problems:\n${problems.join('\n')}`);
+} finally {
+  await browser?.close();
+  web?.close();
+}
+process.exit(code);

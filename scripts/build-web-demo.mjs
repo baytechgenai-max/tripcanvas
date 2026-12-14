@@ -1,0 +1,102 @@
+#!/usr/bin/env node
+// Builds the static web demo: the real view and the real MCP server, both running in a plain
+// browser page with no backend, ready for any static host (Cloudflare Pages, GitHub Pages, a folder).
+//   index.html  the demo page (scripts/web-demo/page.mjs): a form in place of the model
+//   host.js     the AppBridge host (scripts/e2e/host.ts) plus the MCP server and the dataset,
+//               connected to an MCP client over the SDK's in-memory transport
+//   view.html   frontend/dist/index.html, byte for byte: the same ui:// resource a chat host gets
+//   _headers    security headers for Cloudflare Pages (CSP: no network requests at all)
+// Usage: npm run build && npm run web:build [-- <out-dir>]   (default .web-demo/)
+// Check it with `npm run web:check` (leak scan + the page in headless Chrome).
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
+import { TOTAL_SIGHTS, VERIFIED_SIGHTS } from '../backend/src/engine/provenance.ts';
+import { scanForLeaks } from './web-demo/leaks.mjs';
+import { demoPage } from './web-demo/page.mjs';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const out = resolve(process.argv[2] ?? join(root, '.web-demo'));
+const viewPath = join(root, 'frontend', 'dist', 'index.html');
+if (!existsSync(viewPath)) {
+  console.error('Build the view first: npm run build');
+  process.exit(1);
+}
+
+const dataDir = join(root, 'data', 'destinations');
+const dataFiles = readdirSync(dataDir).filter((f) => f.endsWith('.json')).sort();
+const cities = new Set(dataFiles.flatMap((f) => JSON.parse(readFileSync(join(dataDir, f), 'utf8')).map((d) => d.id))).size;
+
+/** Swaps the file-system pieces of the server for in-page ones; everything else is the real code. */
+const inBrowser = {
+  name: 'tripcanvas-in-browser',
+  setup(b) {
+    // backend/src/data.ts reads the dataset from disk: use the bundled stand-in with the same exports.
+    b.onResolve({ filter: /^\.\.?\/data\.js$/ }, (args) =>
+      args.importer.includes(`${join('backend', 'src')}`) ? { path: join(root, 'scripts', 'web-demo', 'data.ts') } : undefined,
+    );
+    b.onResolve({ filter: /^tripcanvas:destinations$/ }, () => ({ path: 'destinations', namespace: 'tripcanvas' }));
+    b.onLoad({ filter: /.*/, namespace: 'tripcanvas' }, () => ({
+      contents: `export default [${dataFiles.map((f) => readFileSync(join(dataDir, f), 'utf8')).join(',')}];`,
+      loader: 'js',
+    }));
+    // server.ts reads the built view for resources/read; the demo hands view.html to the iframe itself.
+    b.onResolve({ filter: /^node:fs$/ }, () => ({ path: 'fs', namespace: 'tripcanvas-stub' }));
+    b.onLoad({ filter: /.*/, namespace: 'tripcanvas-stub' }, () => ({
+      contents: `export function readFileSync() { throw new Error('No file system in the browser demo.'); }`,
+      loader: 'js',
+    }));
+  },
+};
+
+const bundle = await build({
+  stdin: {
+    // The server first: it sets window.HOST_CALL before the host starts taking the view's calls.
+    contents: `import './web-demo/in-page-server.ts';\nimport './e2e/host.ts';\n`,
+    resolveDir: join(root, 'scripts'),
+    sourcefile: 'web-demo-entry.ts',
+    loader: 'ts',
+  },
+  bundle: true,
+  format: 'esm',
+  platform: 'browser',
+  target: 'es2022',
+  minify: true,
+  // Licence comments of the bundled packages go to the end of the file, as the MIT licence asks.
+  legalComments: 'eof',
+  write: false,
+  logLevel: 'warning',
+  plugins: [inBrowser],
+});
+
+rmSync(out, { recursive: true, force: true });
+mkdirSync(out, { recursive: true });
+writeFileSync(join(out, 'host.js'), bundle.outputFiles[0].text);
+cpSync(viewPath, join(out, 'view.html'));
+writeFileSync(join(out, 'index.html'), demoPage({ inBrowser: true, cities, sights: { verified: VERIFIED_SIGHTS, total: TOTAL_SIGHTS } }));
+// Cloudflare Pages reads _headers. connect-src 'none' is the offline promise made checkable: the
+// page, the server in it and the view cannot fetch anything. Inline scripts and styles are needed
+// because the view is a single self-contained HTML file (that is what an MCP Apps resource is).
+writeFileSync(
+  join(out, '_headers'),
+  [
+    '/*',
+    "  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; frame-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'",
+    '  X-Content-Type-Options: nosniff',
+    '  Referrer-Policy: no-referrer',
+    '  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()',
+    '',
+  ].join('\n'),
+);
+writeFileSync(join(out, 'robots.txt'), 'User-agent: *\nAllow: /\n');
+
+const leaks = scanForLeaks(out);
+if (leaks.length) {
+  console.error(`The web demo would publish ${leaks.length} thing(s) it must not:`);
+  for (const l of leaks) console.error(`  ${l.file}: ${l.rule}: ${l.sample}`);
+  rmSync(out, { recursive: true, force: true });
+  process.exit(1);
+}
+const kb = (f) => (readFileSync(join(out, f)).length / 1024).toFixed(1);
+console.log(`web demo: ${out} (index.html ${kb('index.html')} kB, host.js ${kb('host.js')} kB, view.html ${kb('view.html')} kB; no leaks)`);

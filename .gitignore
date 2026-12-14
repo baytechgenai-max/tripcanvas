@@ -7,3 +7,4 @@ backend/assets/
 .env
 .preview-extremes/
 .ui-snapshot/
+.web-demo/

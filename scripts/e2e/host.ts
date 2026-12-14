@@ -1,10 +1,12 @@
 // Minimal MCP Apps host for end-to-end tests: embeds the built view in an iframe and bridges
 // it to the real server through the test runner's /call endpoint (see scripts/e2e-host.mjs).
+// The browser demos reuse it: `npm run demo` (same /call endpoint) and the static web demo
+// (scripts/build-web-demo.mjs), which runs the MCP server inside the page through HOST_CALL.
 import { AppBridge, PostMessageTransport } from '@modelcontextprotocol/ext-apps/app-bridge';
 
 type Json = Record<string, unknown>;
 
-async function call(params: Json): Promise<any> {
+async function fetchCall(params: Json): Promise<any> {
   const res = await fetch('/call', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -12,6 +14,18 @@ async function call(params: Json): Promise<any> {
   });
   if (!res.ok) throw new Error(`call failed: ${res.status} ${await res.text()}`);
   return res.json();
+}
+
+/**
+ * One tool call to the server. The static web demo hands in its in-page MCP client as HOST_CALL
+ * (scripts/web-demo/in-page-server.ts); the tests and `npm run demo` use the runner's /call.
+ * Each result is also announced as a `host:result` event, for the demo's "what the model sees".
+ */
+async function call(params: Json): Promise<any> {
+  const inPage = (window as any).HOST_CALL as ((p: Json) => Promise<any>) | undefined;
+  const result = await (inPage ?? fetchCall)(params);
+  window.dispatchEvent(new CustomEvent('host:result', { detail: { name: params.name, arguments: params.arguments, result } }));
+  return result;
 }
 
 const iframe = document.getElementById('view') as HTMLIFrameElement;
@@ -37,6 +51,7 @@ bridge.oncalltool = async (params) => {
 };
 bridge.onupdatemodelcontext = async (params) => {
   contexts.push(params as Json);
+  window.dispatchEvent(new CustomEvent('host:context', { detail: params }));
   return {};
 };
 
@@ -74,7 +89,8 @@ const ready = new Promise<void>((resolve) => {
 
 // Listen before the view loads, so its ui/initialize request is not missed.
 await bridge.connect(new PostMessageTransport(iframe.contentWindow!, iframe.contentWindow!));
-iframe.src = '/view.html';
+// Relative, so a static copy of the demo works from any folder (scripts/build-web-demo.mjs).
+iframe.src = 'view.html';
 
 (window as any).host = {
   ready,
