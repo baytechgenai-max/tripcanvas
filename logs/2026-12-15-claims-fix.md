@@ -36,7 +36,12 @@ Built and run from an APFS copy in `/tmp` (the worktree is under `~/Documents`),
 - `node scripts/quickstart-check.mjs --list`: the same 7 commands as before
 - `node infra/remote/check-remote.mjs` with no URL: usage, exit 2
 
-CI on the PR: see the PR (draft into `main`).
+CI on draft PR #3 (https://github.com/baytechgenai-max/tripcanvas/pull/3), run 49377042362 on ecf1b8c:
+all four jobs green (test 20 and 22: 95/98/29/5; browser: E2E OK, layout 128 + 4, A11Y OK;
+quickstart: 7 README commands and 4 checks passed).
+
+Not edited: `CLAUDE.md` still says to copy the CI workflow to enable it (CLAUDE.md edits are the
+owner's call; listed with the other stale lines in STATUS.md Known gaps 4).
 
 ## Baseline numbers cited
 
