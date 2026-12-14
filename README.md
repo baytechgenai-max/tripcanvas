@@ -20,9 +20,6 @@ Three layouts, here at phone width with a train that changes in London (more in 
 server both run in the page (no backend, no network requests after load), with a form in place
 of the AI model.
 
-**Or connect a client with nothing installed:** a hosted copy of the server answers at
-`https://tripcanvas-mcp.baytech-genai.workers.dev/mcp` (Streamable HTTP, stateless, no account,
-rate-limited; see [infra/remote/README.md](infra/remote/README.md)).
 
 ## The reference MCP App
 

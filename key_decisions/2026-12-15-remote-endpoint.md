@@ -3,6 +3,16 @@
 **Status:** Decided by Claude (agent host-kit) for the owner, pending owner review. Reversible:
 `npx wrangler@4 delete tripcanvas-mcp` removes it.
 
+**Update 2026-12-15 01:00 HKT (lead): taken down.** The security review of tonight's public
+deployments (finding H1) showed that every request to this Worker, including ones it refuses,
+counts toward the account's shared free quota of 100,000 Worker requests a day. The same account
+runs the owner's other Workers, including the engine that serves live websites, and they already
+use about 41,000 a day. One client could exhaust the rest in under an hour and take those sites
+down until 00:00 UTC. The Worker was deleted (`/health` now 404). The hardening from the review
+(batches refused, streamed byte cap) is merged in `infra/cloudflare/worker.ts`. To bring it back:
+deploy it in its own Cloudflare account, or on a custom domain with a WAF rate-limit rule so
+blocked requests never reach the Worker; then update `ALLOWED_HOSTS` and the URL.
+
 **What.** TripCanvas runs as a public, unauthenticated MCP endpoint at
 `https://tripcanvas-mcp.baytech-genai.workers.dev/mcp` on the baytech.genai Cloudflare account,
 free plan. Purpose: the D4 launch gate (one run in Claude, ChatGPT and VS Code) becomes "paste a

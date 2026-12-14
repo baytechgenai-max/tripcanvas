@@ -2,7 +2,7 @@
 
 A public HTTPS endpoint anyone can add to a chat app in a minute, with nothing to install:
 
-**`https://tripcanvas-mcp.baytech-genai.workers.dev/mcp`**
+**Not running.** It was taken down on 2026-12-15 (it shared the account's daily Workers quota with live sites; see `key_decisions/2026-12-15-remote-endpoint.md`). It used to answer at `https://tripcanvas-mcp.baytech-genai.workers.dev/mcp`.
 
 Streamable HTTP, stateless, read-only, no authentication, no API keys, no storage. It runs the same
 server as `tripcanvas-mcp --http` (`backend/src/server.ts`, unchanged) on Cloudflare Workers (free
