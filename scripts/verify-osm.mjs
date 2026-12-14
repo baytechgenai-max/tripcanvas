@@ -8,6 +8,8 @@
 //   node scripts/verify-osm.mjs --review              print each decision with its note
 //   node scripts/verify-osm.mjs --offline             decide from the cache only, no requests
 //   node scripts/verify-osm.mjs --evidence out.json   save the evidence each decision used
+//   node scripts/verify-osm.mjs --recheck --ids a,b   look up sights that are already verified (read-only),
+//                                                     as a second opinion on an older record
 //
 // Nominatim usage policy (https://operations.osmfoundation.org/policies/nominatim/): at most one
 // request per second, one at a time, a descriptive User-Agent, results cached, no bulk geocoding.
@@ -33,6 +35,8 @@ const cacheDir = arg('--cache') || join(tmpdir(), 'tripcanvas-osm-cache');
 const onlyIds = arg('--ids')?.split(',');
 const WRITE = process.argv.includes('--write');
 const OFFLINE = process.argv.includes('--offline');
+const RECHECK = process.argv.includes('--recheck');
+if (RECHECK && (WRITE || !onlyIds)) throw new Error('--recheck is read-only and needs --ids');
 const UA = 'TripCanvas-data-verifier/0.1 (offline travel dataset coordinate check; sequential, cached, max 1 request per second)';
 const MIN_GAP_MS = 1100;
 // Reviewed: OSM objects a person found are not the sight ({ "<id>": { "osm": ["node/1"], "why" } }, beside the Wikipedia titles).
@@ -76,7 +80,7 @@ for (const file of files) {
   const done = new Set(log.filter((x) => x.status !== 'unconfirmed').map((x) => x.id));
   for (const dest of JSON.parse(readFileSync(join(dataDir, file), 'utf8')))
     for (const poi of dest.pois)
-      if (!done.has(poi.id) && (!onlyIds || onlyIds.includes(poi.id)))
+      if ((RECHECK || !done.has(poi.id)) && (!onlyIds || onlyIds.includes(poi.id)))
         open.push({ file, poi, dest: { name: dest.name, lat: dest.lat, lon: dest.lon, countryCode: dest.countryCode } });
 }
 

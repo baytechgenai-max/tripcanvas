@@ -99,6 +99,27 @@ URL and the date it was retrieved. Names that do not match their article go in
 island it is in. See `logs/2026-12-15-data-verification.md` and the audit in
 `reviews/2026-12-15-data-verification-audit.md`.
 
+`node scripts/verify-osm.mjs` is the second source for sights Wikipedia does not settle: it searches
+OpenStreetMap through Nominatim (at most one request per second, one at a time, every response
+cached, per the [Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/))
+and, with `--write`, records a confirmation that cites the OSM object
+(`https://www.openstreetmap.org/node|way|relation/<id>`) and the date it was retrieved. The rules
+are in `scripts/verify/osm-match.mjs`: the same name rules and tolerances as the Wikipedia pass,
+plus an OSM kind that fits the sight's category (a beach is `natural=beach`, never the suburb of
+the same name, a bus stop or a car park). OSM objects a person found are not the sight go in
+`scripts/verify/rejections.json` under `osm`. The OSM pass never moves a sight: coordinates in
+`data/destinations/` are not taken from OpenStreetMap. See `logs/2026-12-15-osm-recheck.md`.
+
+To re-check older records, `node scripts/verify-wikidata.mjs --recheck --report out.json` runs the
+matcher over the sights verified before 2026-12-14 and lists where it disagrees, and
+`node scripts/verify-osm.mjs --recheck --ids a,b` gives OpenStreetMap's view of given sights. Both
+are read-only: a disagreement is for a person to judge, not a downgrade.
+
+Records whose `source` is an `openstreetmap.org` URL cite OpenStreetMap data, © OpenStreetMap
+contributors, available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
+(see <https://www.openstreetmap.org/copyright>). Their notes quote the OSM object's name, tags
+and point as evidence.
+
 ## Rail timetable (in the engine, not in `data/`)
 
 Train times come from a small graph of direct services in `backend/src/engine/rail.ts`:

@@ -28,7 +28,7 @@ _Last updated: 2026-12-15 (claims fix: docs and numbers matched to the code and 
 | Layout | green | 128 overflow cases (320/390/768/1100 px, light + dark, three layouts, placeholder, over-budget and rail-with-changes fixtures) + 4 auto-pick cases; 5.5–6 s, contexts side by side (was 13–17 s, 171 s before round 1) |
 | Accessibility | green | axe-core 32/32, no violations (three layouts, placeholder, over-budget and rail fixtures); over-budget badge ~7:1 dark / 5.45:1 light; forced colours 6/6: a chosen switch is filled differently from the rest (was 0/6: identical in every layout); 6–7 s (was 12–14) |
 | Visual regression | green | panel 36/36 identical to `.ui-snapshot/record-2026-12-12-cpu.json` (the script's default; saved from the loop 5 build), 15 of 15 runs. The 1-in-8-runs pixel flake was GPU rasterization (11 of 2880 GPU captures off by 1–2 levels on corner pixels, 0 of 3240 on the CPU); snapshots now rasterize on the CPU, ~8 s (was 15). The 12-11 `record.json` is retired (Chrome 159 draws selects 4 px wider) |
-| Data | amber | 66 cities / 888 sights validate; verified 786/888 (89%, was 485), 20 corrected; checked 2026-12-15 against Wikipedia/Wikidata by `scripts/verify-wikidata.mjs` ([log](logs/2026-12-15-data-verification.md)), independently audited the same night ([review](reviews/2026-12-15-data-verification-audit.md): 12 wrong confirmations downgraded, matcher fixed); 102 sights and all rail times still ship labelled as estimates |
+| Data | amber | 66 cities / 888 sights validate; verified 826/888 (93%, was 485), 20 corrected; checked 2026-12-15 against Wikipedia/Wikidata by `scripts/verify-wikidata.mjs` ([log](logs/2026-12-15-data-verification.md)), independently audited the same night ([review](reviews/2026-12-15-data-verification-audit.md): 12 wrong confirmations downgraded, matcher fixed), then OpenStreetMap as a second source (41 confirmed) and a re-check of the 485 older records (1 downgraded, 1 re-sourced; [log](logs/2026-12-15-osm-recheck.md)); 62 sights and all rail times still ship labelled as estimates |
 | Engine speed | green | plan under a millisecond: 0.15–0.75 ms rerun under load by the 12-15 claims audit; 0.10–0.44 ms in 12-12 round 2 (alternating A/B vs the previous resolver, load ~15): max trip 0.79–0.92 → 0.33–0.44 ms, 8 cities 0.61–0.67 → 0.33–0.39 ms (name lookup cached and bounded); a 90 kB destination 5.6 s → 12 ms over HTTP; round 3 fuzz (6000 engine calls, hostile input): max 86 → 21 ms, no call over 50 ms, responses at most 14 kB (was 1.9 MB) |
 | View speed | green | main thread per second (A/B vs loop 5, 12-12): settled 12-city trip 21.5 → 12.3 ms, settled Explore and reduced motion ~6 → 0.0 ms, waiting spin 121 → 64 ms; 40-day re-render about a fifth faster; first paint flat (FCP 52 → 48 ms, globe first frame 28.5 → 30.5 ms, ranges overlap) |
 | Package | amber | real `npm pack -w backend` (12-12 round 2): 238.2 kB, 15 files, view byte-identical with all three layouts, tarball smoke + examples OK; packed before the server fixes of rounds 2 and 3, so re-pack at release |
@@ -57,11 +57,21 @@ _Last updated: 2026-12-15 (claims fix: docs and numbers matched to the code and 
   colours (Windows High Contrast) the chosen switches use the system highlight.
 - **MCP surface:** `plan_trip`, `explore_destinations`, `get_destination`, `export_trip`, two
   prompts, stdio and stateless HTTP transports. Every result's text ends with the data note
-  ("786 of 888 sights are checked against a source; the rest, and all train times, are unverified
+  ("826 of 888 sights are checked against a source; the rest, and all train times, are unverified
   estimates") and its `structuredContent` carries `dataQuality`.
 
 ## Recent changes
 
+- **2026-12-15, OpenStreetMap pass and re-check** — 786 → 826 of 888 sights verified (93%).
+  `scripts/verify-osm.mjs` checks the sights Wikipedia did not settle against OpenStreetMap
+  (Nominatim, 1 request/s, cached; rules in `scripts/verify/osm-match.mjs`: same name rules and
+  tolerances plus an OSM kind that fits the category; 9 offline tests on recorded responses): 41 of
+  102 confirmed, citing the OSM object; no sight moved. Seeded self-check of 20 of them against the
+  OSM editing API: 0 wrong. The 485 records verified before 12-15 were re-run through the audited
+  matcher: 116 disagreements, each looked up by hand (Wikipedia, Wikidata, OSM): 114 supported, 1
+  re-sourced (Brickfields), 1 downgraded (Groot Constantia, 700 m from the estate in two agreeing
+  sources). ODbL credit added to `data/SCHEMA.md` and the README.
+  [Log](logs/2026-12-15-osm-recheck.md), [decision](key_decisions/2026-12-15-openstreetmap-source.md).
 - **2026-12-15, claims fix** — docs only, no code path changed except `check-remote.mjs` (now needs
   a URL) and the Worker's `ALLOWED_HOSTS` (a placeholder). From the
   [claims audit](logs/2026-12-15-claims-fix.md): the placeholder org `ORG-TBD` (a real third-party
@@ -224,14 +234,14 @@ _Last updated: 2026-12-15 (claims fix: docs and numbers matched to the code and 
 
 ## Known gaps / next
 
-1. **Data verification: 102 sights left (known gap)** — 786/888 (89%) after the 12-15 Wikipedia/Wikidata
-   pass and its audit. Of the 102: 12 the audit downgraded (the pass confirmed them, but the source
-   was too coarse or named a bigger place; [review](reviews/2026-12-15-data-verification-audit.md)),
-   and 90 the pass left unconfirmed: no Wikipedia page with coordinates (67: experiences, small bars
-   and markets), a source point too coarse to judge (11), sources that disagree or name a bigger
-   place (10), one GCJ-02 suspect (Nanjing Road) and one namesake. Each log entry says which. They need OpenStreetMap
-   or a person who knows the city; `node scripts/verify-wikidata.mjs --review` lists them, and a
-   reviewed alias or correction plus a rerun (cached) records the result.
+1. **Data verification: 62 sights left (known gap)** — 826/888 (93%) after the 12-15 Wikipedia/Wikidata
+   pass, its audit, the OpenStreetMap pass and the re-check of the older records. The 62: 61 that
+   neither Wikipedia nor OSM settles (mostly experiences, small bars, markets and beaches with no
+   page or OSM object of a fitting kind; 8 where OSM names the sight but puts it outside the
+   tolerance or shows a GCJ-02 shift, such as Waiheke Island, Coconut Grove and Nanjing Road) and
+   Groot Constantia, downgraded by the re-check. Each log entry says why. They need a person who
+   knows the city (or a reviewed alias / correction plus a cached rerun of either script);
+   `node scripts/verify-osm.mjs --review` lists them.
 2. **Release blockers** ([readiness review](reviews/2026-12-11-release-readiness.md)):
    - done 12-15: private repository `baytechgenai-max/tripcanvas`; CI enabled and green (run
      49372930526); `backend/package.json` `repository` / `homepage` / `bugs` and the
@@ -262,7 +272,7 @@ _Last updated: 2026-12-15 (claims fix: docs and numbers matched to the code and 
   default. Revisit with real-host feedback. [ADR §2–3](key_decisions/2026-12-11-ui-isolation-narrow-default-compact.md#2-the-narrow-host-rule-timeline-at-480-px-or-less-below-every-explicit-setting)
 - **CSS:** strict per-layout isolation (~35 duplicated rules), no shared primitives sheet. [ADR §1](key_decisions/2026-12-11-ui-isolation-narrow-default-compact.md#1-strict-style-isolation-duplicate-rules-rather-than-share-a-primitives-sheet)
 - **Data verification:** skipped for now; unverified sights and rail durations ship labelled as
-  estimates with the verified share shown (485/888 then; 786/888 after the 12-15 pass and audit). Kept as known gaps 1 and 3.
+  estimates with the verified share shown (485/888 then; 826/888 after the 12-15 passes, audit and re-check). Kept as known gaps 1 and 3.
 - **Rail thresholds:** the train leads up to 7 h, offered up to 12 h.
 - **Rail graph:** stays in the engine for 0.1; moves to `data/` once verified.
 - **Release:** 0.1.0 is the first published version, under a GitHub organization; copyright

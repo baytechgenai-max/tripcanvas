@@ -78,10 +78,10 @@
   },
   {
     "id": "kuala-lumpur-little-india-brickfields",
-    "checked": "2026-12-03",
+    "checked": "2026-12-15",
     "status": "confirmed",
-    "source": "https://en.wikipedia.org/wiki/Brickfields,_Kuala_Lumpur",
-    "note": ""
+    "source": "https://www.openstreetmap.org/relation/14402570",
+    "note": "Re-check 2026-12-15 (logs/2026-12-15-osm-recheck.md): re-sourced. The cited Wikipedia article 'Brickfields, Kuala Lumpur' gives 3.0578, 101.7505, about 10.8 km from the file point, so it does not support this record. OpenStreetMap relation 14402570 'Brickfields' (also named 'Little India', boundary=administrative, wikidata tag Q8280759) gives 3.1289, 101.6846, about 65 m from the file point; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier source (2026-12-03): https://en.wikipedia.org/wiki/Brickfields,_Kuala_Lumpur."
   },
   {
     "id": "ho-chi-minh-city-ben-thanh-market",

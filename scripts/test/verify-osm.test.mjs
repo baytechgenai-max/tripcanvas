@@ -38,7 +38,7 @@ test('alternative names count, and the note gives the primary one', () => {
 });
 
 test('a same-named object of the wrong kind never confirms', () => {
-  // A booking office, a service road to the fort, a bay (the water, not the beach), a shop with an extra word.
+  // A booking office, a service road to the fort, a bay (the water, not the beach), a name with an extra word.
   for (const id of ['queenstown-shotover-jet', 'jaipur-jaigarh-fort', 'dubrovnik-lapad-bay', 'bali-ubud-art-market', 'rio-de-janeiro-jardim-botanico'])
     assert.equal(decideOsm(ev(id)).status, 'unconfirmed', id);
   assert.equal(kindFits('beach', 'place', 'suburb'), false);

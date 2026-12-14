@@ -85,10 +85,10 @@
   },
   {
     "id": "cape-town-groot-constantia",
-    "checked": "2026-12-03",
-    "status": "confirmed",
-    "source": "https://www.entryninja.com/events/77171-3-of-4-summer-trail-run-series",
-    "note": "File point matches the on-estate restaurant listing (-34.0267, 18.4247); Wikipedia's estate point (-34.0311, 18.4189) is about 670 m away, still inside the estate. Unchanged."
+    "checked": "2026-12-15",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Re-check 2026-12-15 (logs/2026-12-15-osm-recheck.md): downgraded. Wikipedia 'Groot Constantia' gives -34.0311, 18.4189 (Wikidata Q2487774), about 670 m from the file point, and OpenStreetMap node 12537802201 'Groot Constantia' (craft=winery) and node 6566067676 (place=farm) give -34.0304, 18.4176 and -34.0309, 18.4184, about 690-715 m away; the sources agree with each other, and all are outside the 400 m tolerance for a single site. In OpenStreetMap the file point is a car park beside a Groot Constantia Road service way among vineyards, so it may be at the edge of the estate, but the winery and homestead both sources give are about 700 m away. The cited source was a trail-run event page, which does not place the estate. Value left unchanged; needs a person to choose the visitor point. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-03, confirmed, source https://www.entryninja.com/events/77171-3-of-4-summer-trail-run-series): File point matches the on-estate restaurant listing (-34.0267, 18.4247); Wikipedia's estate point (-34.0311, 18.4189) is about 670 m away, still inside the estate. Unchanged."
   },
   {
     "id": "cape-town-companys-garden",

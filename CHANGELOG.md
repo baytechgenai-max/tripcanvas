@@ -75,7 +75,7 @@ First version.
   Train fares and CO2 follow the route's length.
   The durations are approximate and not yet checked against published timetables
   (see `data/SCHEMA.md`, "Rail timetable"); 0.1.0 ships them labelled as estimates.
-- Every tool result labels what is unverified: its text ends with "786 of 888 sights are checked
+- Every tool result labels what is unverified: its text ends with "826 of 888 sights are checked
   against a source; the rest, and all train times, are unverified estimates", the Markdown export
   ends with the same note, and `structuredContent.dataQuality` carries `estimates`,
   `verifiedSights`, `totalSights` and `railTimesVerified: false`. A test keeps the numbers in step
@@ -167,12 +167,21 @@ First version.
 
 - 66 cities and 888 points of interest, with closing days where well known.
 - Verification logs in `data/verification/`; run `npm run verification` for current coverage.
-  As of 2026-12-15, 786 of 888 sights (89%) are checked against an outside source and 20 were
+  As of 2026-12-15, 826 of 888 sights (93%) are checked against an outside source and 20 were
   corrected, including a GCJ-02 datum fix across Shanghai and Beijing (points roughly 500 m east
   of their WGS-84 position). Coordinates are WGS-84; see `data/SCHEMA.md`.
 - An independent audit of that pass (`reviews/2026-12-15-data-verification-audit.md`) found 12
   confirmations against the wrong page, a larger place or a coarse point; they are unconfirmed
   again (798 -> 786), and the matcher no longer makes those mistakes.
+- OpenStreetMap is a second source (`scripts/verify-osm.mjs`, Nominatim at one request a second,
+  cached; rules in `scripts/verify/osm-match.mjs`, tested offline on recorded responses). It
+  confirmed 41 of the 102 sights Wikipedia did not settle, citing the OSM object and the date
+  (786 -> 827); it never moves a sight. Records citing OSM credit OpenStreetMap contributors (ODbL).
+- A consistency re-check of the 485 sights verified before 2026-12-15 found 116 the Wikipedia
+  matcher could not confirm; each was looked up by hand (Wikipedia, Wikidata, OSM). 114 are
+  supported, one was re-sourced (Brickfields: the cited article's point is 10.8 km off) and one was
+  downgraded (Groot Constantia: two agreeing sources put the estate 700 m away), 827 -> 826.
+  See `logs/2026-12-15-osm-recheck.md`.
 - `scripts/verify-wikidata.mjs` checks the remaining sights against Wikipedia and Wikidata (cached,
   rate-limited requests; matching rules in `scripts/verify/match.mjs`, tested offline on recorded
   evidence). It writes "confirmed" only with a source URL and a retrieval date, and moves a sight

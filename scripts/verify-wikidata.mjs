@@ -8,6 +8,10 @@
 //   node scripts/verify-wikidata.mjs --review        print the sights a person must look at (--all: every sight)
 //   node scripts/verify-wikidata.mjs --offline       decide from the cache only, no requests
 //   node scripts/verify-wikidata.mjs --evidence out.json   save the evidence each decision used
+//   node scripts/verify-wikidata.mjs --recheck --report out.json
+//                                                    re-run the matcher over the sights verified before
+//                                                    the 2026-12-15 pass (checked before 2026-12-14) and
+//                                                    list where it disagrees; read-only, never writes
 //
 // Requests go one at a time with a pause, under a descriptive User-Agent, and every response is
 // cached in $TMPDIR/tripcanvas-verify-cache (override with --cache DIR), so a rerun costs nothing.
@@ -43,6 +47,9 @@ const cacheDir = arg('--cache') || join(tmpdir(), 'tripcanvas-verify-cache');
 const onlyIds = arg('--ids')?.split(',');
 const WRITE = process.argv.includes('--write');
 const OFFLINE = process.argv.includes('--offline'); // use only cached responses (preview a run in progress)
+const RECHECK = process.argv.includes('--recheck'); // consistency re-check of the older verified records
+const RECHECK_BEFORE = '2026-12-14'; // records checked before this date predate the Wikipedia/Wikidata pass
+if (RECHECK && WRITE) throw new Error('--recheck is read-only; it cannot --write');
 const UA = 'TripCanvas-data-verifier/0.1 (offline travel dataset coordinate check; sequential, cached)';
 const DELAY_MS = 4000;
 let backoffMs = 0; // grows by 1 s after each 429, so a busy limiter sees fewer retries
@@ -136,7 +143,13 @@ async function gather(poi, dest) {
   const settled = () =>
     decide({ poi, dest, retrieved: '2000-01-01', alias: aliases[poi.id], rejected: rejected(poi.id), candidates: [...byTitle.values()] }).status === 'confirmed';
   const titles = [...new Set([aliases[poi.id], poi.name, `${poi.name} (${dest.name})`].filter(Boolean))];
-  for (const t of titles) {
+  if (batched.size) {
+    // --recheck looked the titles up 50 to a request (the REST endpoint rate-limits a long run).
+    for (const t of [...titles, citedTitle(poi.id)].filter(Boolean)) {
+      const hit = batched.get(t);
+      if (hit) take(hit.rec, [{ ...hit.page, redirectFrom: t }]);
+    }
+  } else for (const t of titles) {
     const rec = await getJson(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t.replace(/ /g, '_'))}`, 1500);
     take(rec, [summaryCandidate(rec.body, t)]);
     if (settled()) break;
@@ -217,10 +230,32 @@ for (const file of files) {
   const logPath = join(logDir, file);
   const log = existsSync(logPath) ? JSON.parse(readFileSync(logPath, 'utf8')) : [];
   const done = new Set(log.filter((x) => x.status !== 'unconfirmed').map((x) => x.id));
+  const older = new Map(log.filter((x) => x.status !== 'unconfirmed' && String(x.checked) < RECHECK_BEFORE).map((x) => [x.id, x]));
   for (const dest of dests)
     for (const poi of dest.pois)
-      if (!done.has(poi.id) && (!onlyIds || onlyIds.includes(poi.id)))
-        open.push({ file, poi, dest: { name: dest.name, lat: dest.lat, lon: dest.lon, countryCode: dest.countryCode, region: dest.region } });
+      if ((RECHECK ? older.has(poi.id) : !done.has(poi.id)) && (!onlyIds || onlyIds.includes(poi.id)))
+        open.push({ file, poi, old: older.get(poi.id), dest: { name: dest.name, lat: dest.lat, lon: dest.lon, countryCode: dest.countryCode, region: dest.region } });
+}
+
+// --recheck: the cited Wikipedia title of each older record, and a batched title lookup.
+const citedTitles = new Map(open.filter((x) => /^https:\/\/en\.wikipedia\.org\/wiki\//.test(x.old?.source || '')).map((x) => [x.poi.id, decodeURIComponent(x.old.source.split('/wiki/')[1]).replace(/_/g, ' ')]));
+function citedTitle(id) {
+  return citedTitles.get(id);
+}
+const batched = new Map();
+if (RECHECK) {
+  const want = [...new Set(open.flatMap(({ poi, dest }) => [aliases[poi.id], poi.name, `${poi.name} (${dest.name})`, citedTitle(poi.id)].filter(Boolean)))];
+  for (let i = 0; i < want.length; i += 50) {
+    const chunk = want.slice(i, i + 50);
+    const rec = await getJson(`${WP}&titles=${encodeURIComponent(chunk.join('|'))}`, DELAY_MS);
+    const q = rec.body?.query || {};
+    const fwd = new Map(chunk.map((t) => [t, t]));
+    for (const n of q.normalized || []) for (const [k, v] of fwd) if (v === n.from) fwd.set(k, n.to);
+    for (const r of q.redirects || []) for (const [k, v] of fwd) if (v === r.from) fwd.set(k, r.to);
+    const pages = new Map(pagesOf(rec.body, 'title').map((p) => [p.title, p]));
+    for (const t of chunk) if (pages.has(fwd.get(t))) batched.set(t, { rec, page: pages.get(fwd.get(t)) });
+  }
+  console.error(`  batched title lookup: ${batched.size} of ${want.length} titles are pages`);
 }
 
 for (const [i, item] of open.entries()) {
@@ -248,6 +283,23 @@ if (process.argv.includes('--review'))
   for (const { ev, result } of results.filter((r) => process.argv.includes('--all') || r.result.status !== 'confirmed'))
     console.log(`\n[${result.reason}] ${ev.poi.id} (${ev.poi.category}) "${ev.poi.name}" ${ev.poi.lat}, ${ev.poi.lon}\n  ${result.entry.note}`);
 
+if (RECHECK && arg('--report')) {
+  // One row per older record: what it cites, and what the matcher finds today. A disagreement is
+  // the matcher not confirming, or confirming from a different Wikipedia page than the one cited.
+  const wikiTitle = (u) => (/^https:\/\/en\.wikipedia\.org\/wiki\//.test(u || '') ? decodeURIComponent(u.split('/wiki/')[1]).replace(/_/g, ' ') : null);
+  const rows = results.map(({ ev, result }) => {
+    const cited = wikiTitle(ev.old.source);
+    const page = result.candidate?.title;
+    const differentPage = Boolean(cited && page && result.status === 'confirmed' && cited !== page);
+    return {
+      id: ev.poi.id, file: ev.file, name: ev.poi.name, category: ev.poi.category, lat: ev.poi.lat, lon: ev.poi.lon, city: ev.dest.name,
+      old: ev.old, matcher: result.status, reason: result.reason, page, distance: result.distance && Math.round(result.distance),
+      tolerance: result.tolerance, note: result.entry.note, disagrees: result.status !== 'confirmed' || differentPage, differentPage,
+    };
+  });
+  writeFileSync(arg('--report'), `${JSON.stringify(rows, null, 1)}\n`);
+  console.log(`recheck: ${rows.filter((r) => r.disagrees).length} of ${rows.length} older records disagree with the matcher`);
+}
 if (!WRITE) process.exit(0);
 
 // Reviewed corrections: move the sight, record "corrected". Each must have a page that names it.
