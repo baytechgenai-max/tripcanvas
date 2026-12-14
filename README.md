@@ -16,6 +16,36 @@ Three layouts, here at phone width with a train that changes in London (more in 
 |---|---|---|
 | ![Classic layout at 390 px: "Train from Edinburgh via London"](docs/screenshots/via-classic-light-390.png) | ![Timeline layout at 390 px: "Train from Edinburgh via London"](docs/screenshots/via-timeline-light-390.png) | ![Compact layout at 390 px, dark: one line per day, "Train from Edinburgh via London"](docs/screenshots/via-compact-dark-390.png) |
 
+**Try it in your browser:** <https://tripcanvas-30u.pages.dev>. The real view and the real MCP
+server both run in the page (no backend, no network requests after load), with a form in place
+of the AI model.
+
+## The reference MCP App
+
+TripCanvas is also meant to be read and forked. It is a complete [MCP App](https://github.com/modelcontextprotocol/ext-apps)
+(a tool whose result renders as a UI inside the chat) with the parts a real one needs, each in
+one place and each tested:
+
+| Pattern | Where to look |
+|---|---|
+| **View / server split.** The server owns the logic and the data; the view only draws results and asks for changes. The planning engine is pure functions with no I/O. | [`backend/src/server.ts`](backend/src/server.ts), [`backend/src/engine/`](backend/src/engine/), [`frontend/src/main.ts`](frontend/src/main.ts) |
+| **One `ui://` resource, one file.** The view builds to a single self-contained HTML file (scripts, styles and land outlines inlined) and is served as `ui://tripcanvas/view.html`; the tools point at it with `_meta.ui.resourceUri`. | [`frontend/vite.config.ts`](frontend/vite.config.ts), `registerAppResource` in [`server.ts`](backend/src/server.ts) |
+| **Text for the model, `structuredContent` for the view.** Every result has a plain-text summary (hosts without MCP Apps still work) and the full data for the view; the view reports what the user changed back with `updateModelContext`. | `tripSummary` and `asStructured` in [`server.ts`](backend/src/server.ts); [docs/EXAMPLES.md](docs/EXAMPLES.md) |
+| **Results are input.** The view checks every result's shape before a layout sees it, and turns a bad one away with a message instead of throwing. | [`frontend/src/ui/model.ts`](frontend/src/ui/model.ts), [`frontend/test/hostile-model.test.mjs`](frontend/test/hostile-model.test.mjs) |
+| **Host theming.** The host's theme, colour variables and fonts are applied and followed when they change; the view's own tokens are fallbacks, and every text/fill pair is checked for WCAG AA in light and dark. | `applyContext` in [`main.ts`](frontend/src/main.ts), [`frontend/src/style.css`](frontend/src/style.css), [`frontend/test/tokens.test.mjs`](frontend/test/tokens.test.mjs) |
+| **Accessibility.** Switches are real radio groups, keyboard focus survives re-renders, the globe works from the keyboard and announces its city, reduced motion and forced colours are honoured; axe-core runs on every layout. | [`frontend/src/ui/focus.ts`](frontend/src/ui/focus.ts), [`frontend/src/ui/dom.ts`](frontend/src/ui/dom.ts), [`scripts/a11y-check.mjs`](scripts/a11y-check.mjs), [docs/UI.md](docs/UI.md) |
+| **Offline data.** No API keys and no outbound requests: the dataset ships as JSON and the tests fail if the view requests anything outside its host. Every result says how much of the data is verified. | [`data/`](data/), [`backend/src/engine/provenance.ts`](backend/src/engine/provenance.ts) |
+| **Input limits.** Every string and list in every tool has a published size limit, so oversized input is refused at validation with the field and the limit named. | `INPUT_LIMITS` in [`server.ts`](backend/src/server.ts), [`backend/test/limits.test.ts`](backend/test/limits.test.ts) |
+| **Testing an App in a real host.** A host of about 120 lines around the official `AppBridge` embeds the built view in headless Chrome and drives it like a chat client would: tool input and results, calls back to the server, downloads, display modes, model-context updates. | [`scripts/e2e/host.ts`](scripts/e2e/host.ts), [`scripts/e2e-host.mjs`](scripts/e2e-host.mjs) |
+| **Running with no server at all.** The same MCP server runs inside a web page over the SDK's in-memory transport, which is how the browser demo above is built. | [`scripts/web-demo/`](scripts/web-demo/), [`scripts/build-web-demo.mjs`](scripts/build-web-demo.mjs) |
+
+To start your own App from it, see [docs/FORK_AS_TEMPLATE.md](docs/FORK_AS_TEMPLATE.md):
+`npm run skeleton -- ../my-app` writes a minimal "hello" App with the same layout and the same
+AppBridge test harness, and `npm run skeleton:check` proves that skeleton builds and passes its e2e.
+
+The travel side is honest about its size: 66 cities and 888 sights, of which 485 are checked
+against a source; the other sights and all train times are estimates (see [About the data](#about-the-data)).
+
 ## Why this one
 
 - **It is an app, not a wall of text.** Built on the open [MCP Apps](https://github.com/modelcontextprotocol/ext-apps)
@@ -36,8 +66,8 @@ Three layouts, here at phone width with a train that changes in London (more in 
 - **Take it with you.** Export to your calendar (.ics) or as Markdown, from the view or by asking.
 - **It thinks about time.** With a start date, days are reordered so museums are not planned on the
   day they are closed; day trips start on arrival; sunrise treks and night shows keep their hour.
-- **Small and testable.** The view is one 347 kB HTML file (102 kB gzipped), the server bundle is
-  about 67 kB, the engine answers in well under a millisecond, and a settled globe redraws only its
+- **Small and testable.** The view is one 351 kB HTML file (103 kB gzipped), the server bundle is
+  about 70 kB, the engine answers in well under a millisecond, and a settled globe redraws only its
   moving route.
 
 ## Quick start
@@ -90,6 +120,14 @@ This runs the real server and the real view inside a minimal MCP Apps host, with
 the model, so you can plan, re-plan and export without connecting anything.
 
 ![Browser demo](docs/screenshots/demo.png)
+
+The same page can also be built as a static site, with the MCP server running inside the page
+instead of in Node (this is the [hosted demo](https://tripcanvas-30u.pages.dev)):
+
+```bash
+npm run web:build         # .web-demo/: index.html, host.js (server + dataset), view.html, _headers
+npm run web:check         # leak scan, then the folder in headless Chrome with its own CSP headers
+```
 
 Then try:
 
@@ -163,6 +201,8 @@ npm run smoke            # the built server over real MCP on stdio
 npm run examples         # docs/EXAMPLES.md still matches what the server returns
 npm run e2e              # the built view inside a real AppBridge host in headless Chrome
 npm run demo             # the browser host with a form in place of the model
+npm run web:build && npm run web:check   # the static demo: leak scan + headless Chrome
+npm run skeleton:check   # the fork skeleton builds and passes its own e2e
 npm run layout           # overflow check from 320 to 1100 px, light and dark, every layout
 npm run a11y             # axe-core accessibility scan in every layout
 npm run bench            # planning and export timings
