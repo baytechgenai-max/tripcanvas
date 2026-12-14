@@ -45,12 +45,14 @@ test('typed text is echoed back bounded and plain', () => {
   assert.match(warning, /and 19 more/);
   assert.ok(t.warnings.some((w) => w.startsWith('Only the first 24 interests were read; 2976 more')));
   assert.ok(JSON.stringify(t).length < 30_000, `trip JSON ${JSON.stringify(t).length}`);
-  assert.ok(ms < 300, `${ms.toFixed(0)} ms`);
+  // The size checks above are the real guard (the round-3 bug produced a 60 MB warning). The time bound
+  // only catches a pathological blow-up: 300 ms failed on loaded machines and a CI runner (431 ms).
+  assert.ok(ms < 2000, `${ms.toFixed(0)} ms`);
 
   const [x, xms] = timed(() => exploreDestinations({ interests: junk.join(', ') }, dests));
   assert.ok(JSON.stringify(x).length < 30_000, `explore JSON ${JSON.stringify(x).length}`);
   assert.ok(x.query.interests.length <= 24 && x.query.interests.every((i) => i.length <= 64));
-  assert.ok(xms < 300, `${xms.toFixed(0)} ms`);
+  assert.ok(xms < 2000, `${xms.toFixed(0)} ms`);
 
   // Twelve long unknown destinations: the error names five, each cut short.
   try {
