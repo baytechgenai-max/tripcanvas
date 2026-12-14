@@ -228,14 +228,14 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Taejongdae' (matched by a reviewed alias: 'Taejongdae') gives 35.05, 129.0831, about 5 m from the file point; Wikidata Q490572: urban park; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): both sources give a whole-arc-minute point (Wikipedia 35°03'N 129°05'E; Wikidata precision 0.011 deg), too coarse to confirm; the first run used the Wikidata point as if it were fine."
+    "note": "Wikipedia 'Taejongdae' (matched by a reviewed alias: 'Taejongdae') gives 35.05, 129.0831, about 5 m from the file point; Wikidata Q490572: urban park; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): both sources give a whole-arc-minute point (Wikipedia 35°03'N 129°05'E; Wikidata precision 0.011 deg), too coarse to confirm; the first run used the Wikidata point as if it were fine. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Taejongdae Park, Busan\") found no object that names this sight with a matching kind; turned down: 'Taejongdae Resort Park' (tourism=picnic_site): not a kind of nature."
   },
   {
     "id": "busan-biff-square",
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"BIFF Square Busan\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Busan Cinema Center', '22nd Busan International Film Festival', '28th Busan International Film Festival', '29th Busan International Film Festival'. Value left unchanged."
+    "note": "Wikipedia/Wikidata search (title lookup, \"BIFF Square Busan\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Busan Cinema Center', '22nd Busan International Film Festival', '28th Busan International Film Festival', '29th Busan International Film Festival'. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"BIFF Square, Busan\") found no object that names this sight with a matching kind; turned down: 'BIFF Square' (tourism=attraction): not a kind of market."
   },
   {
     "id": "busan-beomeosa",
@@ -256,7 +256,7 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Songdo Skywalk Busan\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: '30 Hudson Yards', 'Songdo Beach', 'Dongju College', 'Diocese of Busan (Catholic)'. Value left unchanged."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Songdo Skywalk Busan\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: '30 Hudson Yards', 'Songdo Beach', 'Dongju College', 'Diocese of Busan (Catholic)'. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Songdo Skywalk, Busan\") found no object that names this sight with a matching kind."
   },
   {
     "id": "busan-gukje-market",
@@ -324,9 +324,9 @@
   {
     "id": "mumbai-juhu-beach",
     "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Juhu Beach Mumbai\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Juhu', 'Mumbai', 'List of tourist attractions in Mumbai', 'Navi Mumbai'. Value left unchanged."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/151253238",
+    "note": "OpenStreetMap way 151253238 'Juhu Beach' (natural=beach) gives 19.1027, 72.8247, about 660 m from the file point; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Juhu Beach Mumbai\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Juhu', 'Mumbai', 'List of tourist attractions in Mumbai', 'Navi Mumbai'. Value left unchanged."
   },
   {
     "id": "mumbai-bandra-worli-sea-link",

@@ -235,7 +235,7 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Miami Beach Boardwalk Miami\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Delray Beach, Florida', 'Miami-Dade County, Florida', 'Citi Bike Miami', 'Transportation in South Florida'. Value left unchanged."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Miami Beach Boardwalk Miami\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Delray Beach, Florida', 'Miami-Dade County, Florida', 'Citi Bike Miami', 'Transportation in South Florida'. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap way 267785183 'Miami Beach Boardwalk' (highway=pedestrian) gives 25.7957, -80.1268, about 1.6 km from the file point; outside the 1.0 km tolerance. Value left unchanged; needs review."
   },
   {
     "id": "miami-frost-science",
@@ -263,7 +263,7 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Coconut Grove' gives 25.7167, -80.25, about 1.6 km from the file point; Wikidata Q1018680: neighborhood; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged."
+    "note": "Wikipedia 'Coconut Grove' gives 25.7167, -80.25, about 1.6 km from the file point; Wikidata Q1018680: neighborhood; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap node 154217332 'Coconut Grove' (place=neighbourhood) gives 25.7126, -80.257, about 2.3 km from the file point; OSM wikidata tag Q1018680; outside the 1.0 km tolerance. Value left unchanged; needs review."
   },
   {
     "id": "miami-bill-baggs-cape-florida",
@@ -303,9 +303,9 @@
   {
     "id": "havana-museo-de-la-revolucion",
     "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Museo de la Revolucion Havana\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Museum of the Revolution', 'Havana', 'Vought OS2U Kingfisher', 'Hawker Sea Fury'. Value left unchanged."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/23872614",
+    "note": "OpenStreetMap way 23872614 'Museo de la Revolución' (tourism=museum) gives 23.1416, -82.3567, about 35 m from the file point; OSM wikidata tag Q1781364; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Museo de la Revolucion Havana\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Museum of the Revolution', 'Havana', 'Vought OS2U Kingfisher', 'Hawker Sea Fury'. Value left unchanged."
   },
   {
     "id": "havana-catedral",

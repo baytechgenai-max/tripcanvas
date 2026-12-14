@@ -375,7 +375,7 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Hwaseong Fortress' gives 37.2722, 127.0083, about 1.2 km from the file point; Wikidata Q482423: palace, fortress, historic site; Wikidata P625 is 960 m from the Wikipedia point; outside the 400 m tolerance. Value left unchanged; needs review. Earlier note (2026-12-05): Sources disagree: Wikipedia and the UNESCO listing give 37.27222, 127.00833 (about 1.2 km southwest of the file point), Wikidata gives 37.28073, 127.01020 (328 m west). No single coordinate is stated for the file point, so the value is left unchanged."
+    "note": "Wikipedia 'Hwaseong Fortress' gives 37.2722, 127.0083, about 1.2 km from the file point; Wikidata Q482423: palace, fortress, historic site; Wikidata P625 is 960 m from the Wikipedia point; outside the 400 m tolerance. Value left unchanged; needs review. Earlier note (2026-12-05): Sources disagree: Wikipedia and the UNESCO listing give 37.27222, 127.00833 (about 1.2 km southwest of the file point), Wikidata gives 37.28073, 127.01020 (328 m west). No single coordinate is stated for the file point, so the value is left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Suwon Hwaseong Fortress, Seoul\") found no object that names this sight with a matching kind."
   },
   {
     "id": "seoul-war-memorial-of-korea",
@@ -429,9 +429,9 @@
   {
     "id": "taipei-elephant-mountain",
     "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Elephant Mountain (Xiangshan) Taipei\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Xinyi District, Taipei', 'Chinese folk religion', 'Xiangshan metro station', 'Xiangshan, Taipei'. Value left unchanged. Earlier note (2026-12-03): Wikipedia (Xiangshan, Taipei) gives 25.0269, 121.5766 for the mountain, about 585 m east of the file point. No source seen pins the trail viewpoint itself, so the file point could not be confirmed within 300 m. Value left unchanged."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/274937904",
+    "note": "OpenStreetMap node 274937904 '象山' (also named 'Elephant Mountain') (natural=peak) gives 25.0265, 121.5755, about 485 m from the file point; OSM wikidata tag Q15919621; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Elephant Mountain (Xiangshan) Taipei\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Xinyi District, Taipei', 'Chinese folk religion', 'Xiangshan metro station', 'Xiangshan, Taipei'. Value left unchanged. Earlier note (2026-12-03): Wikipedia (Xiangshan, Taipei) gives 25.0269, 121.5766 for the mountain, about 585 m east of the file point. No source seen pins the trail viewpoint itself, so the file point could not be confirmed within 300 m. Value left unchanged."
   },
   {
     "id": "taipei-yongkang-street",
@@ -506,9 +506,9 @@
   {
     "id": "hong-kong-tsim-sha-tsui-promenade",
     "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Tsim Sha Tsui Promenade Hong Kong\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Central, Hong Kong', 'Hong Kong Museum of History', 'Tsim Sha Tsui', 'The Peninsula Hong Kong'. Value left unchanged. Earlier note (2026-12-03): No source seen pins the promenade itself. AroundUs gives 22.29887, 114.17412 for Tsim Sha Tsui (about 630 m north of the file point, inland) and Geodatos a district centroid of 22.3, 114.16667 (about 1.1 km away). Value left unchanged."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/605420842",
+    "note": "OpenStreetMap way 605420842 '尖沙咀海濱花園 Tsim Sha Tsui Promenade' (leisure=garden) gives 22.2935, 114.1698, about 430 m from the file point; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Tsim Sha Tsui Promenade Hong Kong\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Central, Hong Kong', 'Hong Kong Museum of History', 'Tsim Sha Tsui', 'The Peninsula Hong Kong'. Value left unchanged. Earlier note (2026-12-03): No source seen pins the promenade itself. AroundUs gives 22.29887, 114.17412 for Tsim Sha Tsui (about 630 m north of the file point, inland) and Geodatos a district centroid of 22.3, 114.16667 (about 1.1 km away). Value left unchanged."
   },
   {
     "id": "hong-kong-tian-tan-buddha",
@@ -543,7 +543,7 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Dragon's Back' (matched by a reviewed alias: 'Dragon's Back') gives 22.2357, 114.2437, about 1.1 km from the file point; Wikidata Q3244601: geographical feature; Wikidata P625 agrees; outside the 1.0 km tolerance. Value left unchanged; needs review. Earlier note (2026-12-05): No source states coordinates for the trail itself; Wikipedia gives 22.235714, 114.243703 for Shek O Peak on the ridge, about 1.1 km north. Value left unchanged."
+    "note": "Wikipedia 'Dragon's Back' (matched by a reviewed alias: 'Dragon's Back') gives 22.2357, 114.2437, about 1.1 km from the file point; Wikidata Q3244601: geographical feature; Wikidata P625 agrees; outside the 1.0 km tolerance. Value left unchanged; needs review. Earlier note (2026-12-05): No source states coordinates for the trail itself; Wikipedia gives 22.235714, 114.243703 for Shek O Peak on the ridge, about 1.1 km north. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap way 97700161 '龍脊越野單車徑 (藍色級) Dragon's Back Mountain Bike Trail' (highway=path) gives 22.2352, 114.2411, about 1.0 km from the file point; outside the 1.0 km tolerance. Value left unchanged; needs review."
   },
   {
     "id": "hong-kong-mid-levels-escalator-soho",
@@ -578,7 +578,7 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikidata Q931179 (P625, for Wikipedia 'Lamma Island') gives 22.2, 114.1167, about 3.0 km from the file point; Wikidata Q931179: island, car-free place; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Earlier note (2026-12-03): Wikipedia gives only an arcminute-rounded island centre, 22.200, 114.117, about 3 km south of the file point, outside the 1 km tolerance for an island. The file point is in the north of the island; no source seen pins a village or pier there. Value left unchanged."
+    "note": "Wikidata Q931179 (P625, for Wikipedia 'Lamma Island') gives 22.2, 114.1167, about 3.0 km from the file point; Wikidata Q931179: island, car-free place; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Earlier note (2026-12-03): Wikipedia gives only an arcminute-rounded island centre, 22.200, 114.117, about 3 km south of the file point, outside the 1 km tolerance for an island. The file point is in the north of the island; no source seen pins a village or pier there. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap relation 12926172 '南丫島 Lamma Island' (place=island) gives 22.2095, 114.1497, about 4.4 km from the file point; OSM wikidata tag Q931179; outside the 3.0 km tolerance. Value left unchanged; needs review."
   },
   {
     "id": "hong-kong-park",
@@ -613,7 +613,7 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikidata Q2571993 (P625, for Wikipedia 'French concession of Shanghai') gives 31.223, 121.469, about 3.5 km from the file point; Wikidata Q2571993: Shanghai concession; outside the 1.0 km tolerance. Value left unchanged; needs review. Earlier note (2026-12-03): Sources disagree on a point for this large district: a Sygic-style listing gives about 31.2183, 121.4438 (about 1.6 km north of the file point), Atlas Obscura 31.209588, 121.469253 (about 3 km east) and a gazetteer 31.2331, 121.4862 (about 5.5 km away). The file point is in the Wukang Road area named in the blurb, but no source seen pins that. Value left unchanged."
+    "note": "Wikidata Q2571993 (P625, for Wikipedia 'French concession of Shanghai') gives 31.223, 121.469, about 3.5 km from the file point; Wikidata Q2571993: Shanghai concession; outside the 1.0 km tolerance. Value left unchanged; needs review. Earlier note (2026-12-03): Sources disagree on a point for this large district: a Sygic-style listing gives about 31.2183, 121.4438 (about 1.6 km north of the file point), Atlas Obscura 31.209588, 121.469253 (about 3 km east) and a gazetteer 31.2331, 121.4862 (about 5.5 km away). The file point is in the Wukang Road area named in the blurb, but no source seen pins that. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Former French Concession, Shanghai\") found no object that names this sight with a matching kind."
   },
   {
     "id": "shanghai-nanxiang-steamed-bun",
@@ -624,10 +624,10 @@
   },
   {
     "id": "shanghai-nanjing-road",
-    "checked": "2026-12-14",
+    "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Nanjing Road' gives 31.2347, 121.4744, about 590 m from the file point; Wikidata Q579977: road, shopping street; Wikidata P625 agrees; the file point sits east of the source by an offset that matches the GCJ-02 shift. Value left unchanged; needs review. Earlier note (2026-12-03): The search summary gave 31.2347, 121.4744, about 600 m west of the file point and inside the 1 km tolerance for a street, but did not attribute the figure to any of the listed pages (Wikipedia: Nanjing Road, AroundUs, Sygic), so it is not logged as confirmed. Value left unchanged."
+    "note": "Wikipedia 'Nanjing Road' gives 31.2347, 121.4744, about 590 m from the file point; Wikidata Q579977: road, shopping street; Wikidata P625 agrees; the file point sits east of the source by an offset that matches the GCJ-02 shift. Value left unchanged; needs review. Earlier note (2026-12-03): The search summary gave 31.2347, 121.4744, about 600 m west of the file point and inside the 1 km tolerance for a street, but did not attribute the figure to any of the listed pages (Wikipedia: Nanjing Road, AroundUs, Sygic), so it is not logged as confirmed. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap way 27041875 '南京路步行街' (also named 'Nanjing Road Pedestrian Street') (highway=pedestrian) gives 31.2377, 121.4753, about 495 m from the file point; the file point sits east of the OSM point by an offset that matches the GCJ-02 shift. Value left unchanged; needs review."
   },
   {
     "id": "shanghai-jade-buddha-temple",

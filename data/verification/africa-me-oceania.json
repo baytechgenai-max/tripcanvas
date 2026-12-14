@@ -466,14 +466,14 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Palm Jumeirah and The View at The Palm Dubai\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Palm Islands', 'Palm Jumeirah', 'Atlantis, The Palm', 'Palm Monorail'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run confirmed it against 'Palm Jumeirah' (the whole artificial archipelago, 750 m away, with a 3 km tolerance) through an alias. The pin marks The View at The Palm, one building, so the alias was withdrawn."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Palm Jumeirah and The View at The Palm Dubai\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Palm Islands', 'Palm Jumeirah', 'Atlantis, The Palm', 'Palm Monorail'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run confirmed it against 'Palm Jumeirah' (the whole artificial archipelago, 750 m away, with a 3 km tolerance) through an alias. The pin marks The View at The Palm, one building, so the alias was withdrawn. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Palm Jumeirah and The View at The Palm, Dubai\") found no object that names this sight with a matching kind."
   },
   {
     "id": "dubai-kite-beach",
     "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Kite Beach Dubai\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Dubai', 'Burj Al Arab', 'Beach Soccer Intercontinental Cup', 'Meraas'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/89658654",
+    "note": "OpenStreetMap way 89658654 'كايت بيتش' (also named 'Kite Beach') (natural=beach) gives 25.163, 55.2067, about 85 m from the file point; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Kite Beach Dubai\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Dubai', 'Burj Al Arab', 'Beach Soccer Intercontinental Cup', 'Meraas'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
   },
   {
     "id": "dubai-frame",
@@ -513,9 +513,9 @@
   {
     "id": "petra-royal-tombs",
     "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Royal Tombs Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Petra', 'Tomb', 'Nefesh', 'Ed-Deir, Petra'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/115515462",
+    "note": "OpenStreetMap way 115515462 'Royal Tombs' (historic=tomb) gives 30.3288, 35.4497, about 290 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Royal Tombs Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Petra', 'Tomb', 'Nefesh', 'Ed-Deir, Petra'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
   },
   {
     "id": "petra-high-place-of-sacrifice",
@@ -536,21 +536,21 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Petra by Night Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Petra', 'The Bitter Tears of Petra von Kant', 'Petra (band)', 'Petra Haden'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked. Running evenings and the 20:30 startTime were not verified."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Petra by Night Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Petra', 'The Bitter Tears of Petra von Kant', 'Petra (band)', 'Petra Haden'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked. Running evenings and the 20:30 startTime were not verified. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Petra by Night, Petra\") found no object that names this sight with a matching kind; turned down: 'Petra By Night' (building=yes): not a kind of experience."
   },
   {
     "id": "petra-wadi-musa-restaurants",
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Wadi Musa Town Centre Restaurants Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Beit Sahour', 'Tourism in Israel', 'Tourism in Jordan', 'Wadi Musa'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run confirmed it against the town article 'Wadi Musa' through an alias; a town's point (latitude to 2 decimals) does not place a group of restaurants, so the alias was withdrawn."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Wadi Musa Town Centre Restaurants Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Beit Sahour', 'Tourism in Israel', 'Tourism in Jordan', 'Wadi Musa'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run confirmed it against the town article 'Wadi Musa' through an alias; a town's point (latitude to 2 decimals) does not place a group of restaurants, so the alias was withdrawn. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Wadi Musa Town Centre Restaurants, Petra\") found no object that names this sight with a matching kind."
   },
   {
     "id": "petra-al-khubtha-trail",
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Al-Khubtha Trail (Treasury Viewpoint) Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Mount Hor', 'Al-Khazneh', 'Jebel al-Madhbah', 'Siq'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Al-Khubtha Trail (Treasury Viewpoint) Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Mount Hor', 'Al-Khazneh', 'Jebel al-Madhbah', 'Siq'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Al-Khubtha Trail (Treasury Viewpoint), Petra\", \"Al-Khubtha Trail, Petra\", \"Treasury Viewpoint, Petra\") found no object that names this sight with a matching kind."
   },
   {
     "id": "petra-colonnaded-street",
@@ -564,7 +564,7 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Street of Facades and Theatre Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'A Little Night Music', 'Petra', 'Kosančićev Venac', 'Nabataean architecture'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Street of Facades and Theatre Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'A Little Night Music', 'Petra', 'Kosančićev Venac', 'Nabataean architecture'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Street of Facades and Theatre, Petra\") found no object that names this sight with a matching kind."
   },
   {
     "id": "petra-byzantine-church",
@@ -583,9 +583,9 @@
   {
     "id": "petra-museum",
     "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Petra Museum Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Petra', 'Petra Jaya', 'Ed-Deir, Petra', 'Little Petra'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/156571190",
+    "note": "OpenStreetMap way 156571190 'Petra Museum' (tourism=museum) gives 30.3253, 35.4678, about 80 m from the file point; OSM wikidata tag Q85114992; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Petra Museum Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Petra', 'Petra Jaya', 'Ed-Deir, Petra', 'Little Petra'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
   },
   {
     "id": "sydney-opera-house",
@@ -688,9 +688,9 @@
   {
     "id": "queenstown-skyline-gondola",
     "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Skyline Gondola (Bob's Peak) Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Queenstown, New Zealand', 'List of aerial tramways', 'Ben Lomond (Otago)', 'Queenstown Central'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/30471443",
+    "note": "OpenStreetMap way 30471443 'Skyline Gondola' (aerialway=gondola) gives -45.0275, 168.6525, about 275 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Skyline Gondola (Bob's Peak) Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Queenstown, New Zealand', 'List of aerial tramways', 'Ben Lomond (Otago)', 'Queenstown Central'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
   },
   {
     "id": "queenstown-kawarau-bridge-bungy",
@@ -704,14 +704,14 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"TSS Earnslaw Steamship Cruise Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'TSS Earnslaw', 'Queenstown, New Zealand', 'Steamboat', 'Les Hutchins'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "note": "Wikipedia/Wikidata search (title lookup, \"TSS Earnslaw Steamship Cruise Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'TSS Earnslaw', 'Queenstown, New Zealand', 'Steamboat', 'Les Hutchins'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"TSS Earnslaw Steamship Cruise, Queenstown\") found no object that names this sight with a matching kind."
   },
   {
     "id": "queenstown-shotover-jet",
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Shotover Jet Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Queenstown, New Zealand', 'Shotover River', 'Skippers Canyon', 'Edith Cavell Bridge'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Shotover Jet Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Queenstown, New Zealand', 'Shotover River', 'Skippers Canyon', 'Edith Cavell Bridge'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Shotover Jet, Queenstown\") found no object that names this sight with a matching kind; turned down: 'Shotover Jet' (shop=travel_agency): not a kind of experience."
   },
   {
     "id": "queenstown-fergburger",
@@ -746,7 +746,7 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Queenstown Hill' (matched by a reviewed alias: 'Queenstown Hill') gives -45.0083, 168.6928, about 1.2 km from the file point; Wikidata Q7271102: mountain; Wikidata P625 agrees; outside the 1.0 km tolerance. Value left unchanged; needs review. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run gave the walk the 3 km tolerance of the mountain article; it now keeps the 1 km tolerance of a hill trail, and the file point (the trailhead) is 1.2 km from the summit point."
+    "note": "Wikipedia 'Queenstown Hill' (matched by a reviewed alias: 'Queenstown Hill') gives -45.0083, 168.6928, about 1.2 km from the file point; Wikidata Q7271102: mountain; Wikidata P625 agrees; outside the 1.0 km tolerance. Value left unchanged; needs review. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run gave the walk the 3 km tolerance of the mountain article; it now keeps the 1 km tolerance of a hill trail, and the file point (the trailhead) is 1.2 km from the summit point. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Queenstown Hill Time Walk, Queenstown\") found no object that names this sight with a matching kind."
   },
   {
     "id": "queenstown-wanaka",
@@ -758,29 +758,29 @@
   {
     "id": "queenstown-lake-hayes",
     "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Lake Hayes' gives -44.9833, 168.8, about 725 m from the file point; Wikidata Q1800948: lake; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/8109260",
+    "note": "OpenStreetMap way 8109260 'Waiwhakaata / Lake Hayes' (water=lake) gives -44.9811, 168.8084, about 110 m from the file point; OSM wikidata tag Q1800948; within the 3.0 km tolerance for a large area (town, island, park, mountain). Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia 'Lake Hayes' gives -44.9833, 168.8, about 725 m from the file point; Wikidata Q1800948: lake; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
   },
   {
     "id": "queenstown-gibbston-valley-wineries",
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Gibbston Valley Wineries Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Queenstown, New Zealand', 'Central Otago wine region', 'New Zealand wine', 'The Amazing Race Asia 1'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Gibbston Valley Wineries Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Queenstown, New Zealand', 'Central Otago wine region', 'New Zealand wine', 'The Amazing Race Asia 1'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. OpenStreetMap check (2026-12-15): OpenStreetMap way 482916280 'Gibbston Valley Wines' (craft=winery) gives -45.0123, 168.9152, about 3.5 km from the file point; outside the 3.0 km tolerance. Value left unchanged; needs review."
   },
   {
     "id": "queenstown-kiwi-park",
     "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Kiwi Park Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'List of zoos by country', 'Queenstown, New Zealand', 'Wānaka', 'List of shopping centres in New Zealand'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/248085277",
+    "note": "OpenStreetMap way 248085277 'Kiwi Birdlife Park' (tourism=zoo) gives -45.0274, 168.6571, about 255 m from the file point; OSM wikidata tag Q116145362; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Kiwi Park Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'List of zoos by country', 'Queenstown, New Zealand', 'Wānaka', 'List of shopping centres in New Zealand'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
   },
   {
     "id": "queenstown-onsen-hot-pools",
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Onsen Hot Pools Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Naturism', 'Nude recreation', 'Edith Cavell Bridge', 'Queenstown Hill'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Onsen Hot Pools Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Naturism', 'Nude recreation', 'Edith Cavell Bridge', 'Queenstown Hill'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. OpenStreetMap check (2026-12-15): OpenStreetMap node 4529883996 'Onsen Hot Pools' (tourism=attraction) gives -44.981, 168.6854, about 615 m from the file point; outside the 400 m tolerance. Value left unchanged; needs review."
   }
 ]

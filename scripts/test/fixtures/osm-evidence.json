@@ -1,0 +1,1092 @@
+[
+ {
+  "poi": {
+   "id": "melbourne-hosier-lane",
+   "name": "Hosier Lane",
+   "lat": -37.8166,
+   "lon": 144.9691,
+   "category": "neighborhood",
+   "durationHours": 0.5,
+   "costUSD": 0,
+   "bestTime": "any",
+   "tags": [
+    "art",
+    "photography",
+    "culture"
+   ],
+   "neighborhood": "CBD",
+   "blurb": "Bluestone laneway repainted by street artists almost weekly; walk through to Flinders Lane and look up for the best panels."
+  },
+  "dest": {
+   "name": "Melbourne",
+   "lat": -37.8136,
+   "lon": 144.9631,
+   "countryCode": "AU"
+  },
+  "queries": [
+   "Hosier Lane, Melbourne"
+  ],
+  "results": [
+   {
+    "osm_type": "way",
+    "osm_id": 13858293,
+    "lat": "-37.8163585",
+    "lon": "144.9690767",
+    "category": "highway",
+    "type": "service",
+    "name": "Hosier Lane",
+    "display_name": "Hosier Lane, East End Theatre District, Melbourne, Victoria, 3000, Australia",
+    "namedetails": {
+     "name": "Hosier Lane"
+    },
+    "extratags": {
+     "access": "yes",
+     "oneway": "yes",
+     "surface": "sett"
+    }
+   },
+   {
+    "osm_type": "way",
+    "osm_id": 1184568864,
+    "lat": "-37.5233111",
+    "lon": "144.9011179",
+    "category": "highway",
+    "type": "service",
+    "name": "Hosier Lane",
+    "display_name": "Hosier Lane, Merrifield, Mickleham, Melbourne, Victoria, 3064, Australia",
+    "namedetails": {
+     "name": "Hosier Lane"
+    },
+    "extratags": null
+   },
+   {
+    "osm_type": "way",
+    "osm_id": 1436306588,
+    "lat": "-37.8168201",
+    "lon": "144.9692967",
+    "category": "highway",
+    "type": "service",
+    "name": "Hosier Lane",
+    "display_name": "Hosier Lane, Melbourne, Victoria, 3000, Australia",
+    "namedetails": {
+     "name": "Hosier Lane"
+    },
+    "extratags": {
+     "access": "yes",
+     "oneway": "yes",
+     "surface": "asphalt"
+    }
+   },
+   {
+    "osm_type": "node",
+    "osm_id": 4936374477,
+    "lat": "-37.8163287",
+    "lon": "144.9690782",
+    "category": "tourism",
+    "type": "artwork",
+    "name": "Hosier Lane",
+    "display_name": "Hosier Lane, East End Theatre District, Melbourne, Victoria, 3000, Australia",
+    "namedetails": {
+     "name": "Hosier Lane",
+     "name:en": "Hosier Lane",
+     "name:ko": "호시어레인",
+     "name:zh": "涂鸦街"
+    },
+    "extratags": {
+     "fee": "no",
+     "access": "yes",
+     "wheelchair": "yes",
+     "description": "Narrow alley completely covered in graffiti art",
+     "opening_hours": "24/7",
+     "public_access": "full",
+     "artwork_subject": "street_art"
+    }
+   }
+  ],
+  "retrieved": "2026-12-15",
+  "rejected": []
+ },
+ {
+  "poi": {
+   "id": "auckland-mission-bay",
+   "name": "Mission Bay Beach",
+   "lat": -36.8483,
+   "lon": 174.829,
+   "category": "beach",
+   "durationHours": 1.5,
+   "costUSD": 0,
+   "bestTime": "afternoon",
+   "tags": [
+    "beach",
+    "family",
+    "food"
+   ],
+   "neighborhood": "Mission Bay",
+   "blurb": "Sheltered Tamaki Drive beach with a fountain, a promenade of cafes and views across the gulf to Rangitoto; city buses run here."
+  },
+  "dest": {
+   "name": "Auckland",
+   "lat": -36.8485,
+   "lon": 174.7633,
+   "countryCode": "NZ"
+  },
+  "queries": [
+   "Mission Bay Beach, Auckland"
+  ],
+  "results": [
+   {
+    "osm_type": "way",
+    "osm_id": 25468875,
+    "lat": "-36.8469247",
+    "lon": "174.8305809",
+    "category": "natural",
+    "type": "beach",
+    "name": "Mission Bay Beach",
+    "display_name": "Mission Bay Beach, Mission Bay, Ōrākei, Auckland, New Zealand / Aotearoa",
+    "namedetails": {
+     "name": "Mission Bay Beach"
+    },
+    "extratags": {
+     "surface": "sand"
+    }
+   }
+  ],
+  "retrieved": "2026-12-15",
+  "rejected": []
+ },
+ {
+  "poi": {
+   "id": "jaipur-galta-ji",
+   "name": "Galta Ji (Monkey Temple)",
+   "lat": 26.9172,
+   "lon": 75.859,
+   "category": "temple",
+   "durationHours": 1.5,
+   "costUSD": 0,
+   "bestTime": "afternoon",
+   "tags": [
+    "culture",
+    "wildlife",
+    "photography"
+   ],
+   "neighborhood": "Galta",
+   "blurb": "Temple complex with spring-fed tanks in a rocky gorge, home to hundreds of macaques; keep food hidden, camera fee applies."
+  },
+  "dest": {
+   "name": "Jaipur",
+   "lat": 26.9124,
+   "lon": 75.7873,
+   "countryCode": "IN"
+  },
+  "queries": [
+   "Galta Ji (Monkey Temple), Jaipur",
+   "Galta Ji, Jaipur",
+   "Monkey Temple, Jaipur"
+  ],
+  "results": [
+   {
+    "osm_type": "node",
+    "osm_id": 566816025,
+    "lat": "26.9170560",
+    "lon": "75.8582201",
+    "category": "amenity",
+    "type": "place_of_worship",
+    "name": "Galtaji",
+    "display_name": "Galtaji, Amagarh Leopard Reserve Trail, Jaipur, Jaipur Tehsil, Jaipur, Rajasthan, 302001, India",
+    "namedetails": {
+     "name": "Galtaji",
+     "name:zh": "猴庙",
+     "alt_name": "Monkey Temple"
+    },
+    "extratags": null
+   }
+  ],
+  "retrieved": "2026-12-15",
+  "rejected": []
+ },
+ {
+  "poi": {
+   "id": "venice-gondola-ride",
+   "name": "Gondola Ride",
+   "lat": 45.4339,
+   "lon": 12.3369,
+   "category": "experience",
+   "durationHours": 0.75,
+   "costUSD": 95,
+   "bestTime": "evening",
+   "tags": [
+    "romance",
+    "architecture",
+    "photography"
+   ],
+   "neighborhood": "San Marco",
+   "blurb": "Half-hour loop through the small canals near San Marco; agree the price and route before stepping in."
+  },
+  "dest": {
+   "name": "Venice",
+   "lat": 45.4408,
+   "lon": 12.3155,
+   "countryCode": "IT"
+  },
+  "queries": [
+   "Gondola Ride, Venice"
+  ],
+  "results": [
+   {
+    "osm_type": "node",
+    "osm_id": 11951742170,
+    "lat": "45.4372027",
+    "lon": "12.3375641",
+    "category": "tourism",
+    "type": "attraction",
+    "name": "Gondola Ride",
+    "display_name": "Gondola Ride, Calle del Galiazzo, San Marco, Venezia-Murano-Burano, Lido, Venezia, Veneto, 30124, Italia",
+    "namedetails": {
+     "name": "Gondola Ride"
+    },
+    "extratags": null
+   }
+  ],
+  "retrieved": "2026-12-15",
+  "rejected": [
+   "node/11951742170"
+  ]
+ },
+ {
+  "poi": {
+   "id": "queenstown-lake-hayes",
+   "name": "Lake Hayes",
+   "lat": -44.982,
+   "lon": 168.809,
+   "category": "nature",
+   "durationHours": 2.5,
+   "costUSD": 0,
+   "bestTime": "morning",
+   "tags": [
+    "nature",
+    "hiking",
+    "photography"
+   ],
+   "neighborhood": "Lake Hayes",
+   "blurb": "Small mirror-calm lake between Queenstown and Arrowtown with an easy 8 km loop track; reflections are best on still mornings."
+  },
+  "dest": {
+   "name": "Queenstown",
+   "lat": -45.0312,
+   "lon": 168.6626,
+   "countryCode": "NZ"
+  },
+  "queries": [
+   "Lake Hayes, Queenstown"
+  ],
+  "results": [
+   {
+    "osm_type": "way",
+    "osm_id": 8109260,
+    "lat": "-44.9810880",
+    "lon": "168.8084258",
+    "category": "water",
+    "type": "lake",
+    "name": "Waiwhakaata / Lake Hayes",
+    "display_name": "Waiwhakaata / Lake Hayes, Arrowtown, Queenstown-Lakes District, Otago, New Zealand / Aotearoa",
+    "namedetails": {
+     "name": "Waiwhakaata / Lake Hayes",
+     "name:en": "Lake Hayes",
+     "name:mi": "Waiwhakaata"
+    },
+    "extratags": {
+     "ele": "329",
+     "natural": "water",
+     "wikidata": "Q1800948",
+     "wikipedia": "en:Lake Hayes"
+    }
+   },
+   {
+    "osm_type": "node",
+    "osm_id": 1807155459,
+    "lat": "-44.9701266",
+    "lon": "168.8244098",
+    "category": "place",
+    "type": "hamlet",
+    "name": "Lake Hayes",
+    "display_name": "Lake Hayes, Arrowtown, Queenstown-Lakes District, Otago, 9302, New Zealand / Aotearoa",
+    "namedetails": {
+     "name": "Lake Hayes",
+     "name:en": "Lake Hayes",
+     "name:mi": "Waiwhakaata"
+    },
+    "extratags": null
+   }
+  ],
+  "retrieved": "2026-12-15",
+  "rejected": []
+ },
+ {
+  "poi": {
+   "id": "shanghai-nanjing-road",
+   "name": "Nanjing Road Pedestrian Street",
+   "lat": 31.2365,
+   "lon": 121.4803,
+   "category": "neighborhood",
+   "durationHours": 1.5,
+   "costUSD": 0,
+   "bestTime": "evening",
+   "tags": [
+    "shopping",
+    "city",
+    "nightlife"
+   ],
+   "neighborhood": "Huangpu",
+   "blurb": "Pedestrian shopping street running from People's Square to the Bund, neon-lit at night; ignore tea-house touts."
+  },
+  "dest": {
+   "name": "Shanghai",
+   "lat": 31.2304,
+   "lon": 121.4737,
+   "countryCode": "CN"
+  },
+  "queries": [
+   "Nanjing Road Pedestrian Street, Shanghai"
+  ],
+  "results": [
+   {
+    "osm_type": "way",
+    "osm_id": 27041875,
+    "lat": "31.2376841",
+    "lon": "121.4753016",
+    "category": "highway",
+    "type": "pedestrian",
+    "name": "南京路步行街",
+    "display_name": "南京路步行街, 龙泉园路社区, 南京东路街道, 上海市, 黄浦区, 上海市, 200085, 中国",
+    "namedetails": {
+     "name": "南京路步行街",
+     "name:de": "Nanjing Straße",
+     "name:en": "Nanjing Road Pedestrian Street",
+     "name:ko": "달러 샾 훠궈 전문점",
+     "name:zh": "南京路步行街"
+    },
+    "extratags": {
+     "lit": "yes",
+     "bicycle": "no",
+     "surface": "paving_stones",
+     "tourism": "attraction",
+     "name:etymology:wikidata": "Q16666"
+    }
+   },
+   {
+    "osm_type": "node",
+    "osm_id": 476779776,
+    "lat": "31.2367348",
+    "lon": "121.4717101",
+    "category": "tourism",
+    "type": "hotel",
+    "name": "上海康莱德酒店",
+    "display_name": "上海康莱德酒店, 789, 南京路步行街, 云南中路社区, 南京东路街道, 上海市, 黄浦区, 上海市, 200001, 中国",
+    "namedetails": {
+     "name": "上海康莱德酒店",
+     "brand": "Conrad",
+     "name:en": "Conrad Shanghai",
+     "name:zh": "上海康莱德酒店",
+     "name:zh-Hans": "上海康莱德酒店",
+     "name:zh-Hant": "上海康萊德酒店"
+    },
+    "extratags": {
+     "rooms": "761",
+     "wikidata": "Q1161278",
+     "wheelchair": "yes",
+     "opening_hours": "24/7",
+     "brand:wikidata": "Q855525",
+     "internet_access": "wlan"
+    }
+   }
+  ],
+  "retrieved": "2026-12-15",
+  "rejected": []
+ },
+ {
+  "poi": {
+   "id": "hong-kong-dragons-back",
+   "name": "Dragon's Back Trail",
+   "lat": 22.226,
+   "lon": 114.242,
+   "category": "nature",
+   "durationHours": 3,
+   "costUSD": 0,
+   "bestTime": "morning",
+   "tags": [
+    "hiking",
+    "nature",
+    "photography"
+   ],
+   "neighborhood": "Shek O",
+   "blurb": "Ridge hike with sea views on both sides ending near Big Wave Bay; about 8 km, little shade, start early."
+  },
+  "dest": {
+   "name": "Hong Kong",
+   "lat": 22.3193,
+   "lon": 114.1694,
+   "countryCode": "HK"
+  },
+  "queries": [
+   "Dragon's Back Trail, Hong Kong"
+  ],
+  "results": [
+   {
+    "osm_type": "way",
+    "osm_id": 97700161,
+    "lat": "22.2352175",
+    "lon": "114.2410825",
+    "category": "highway",
+    "type": "path",
+    "name": "龍脊越野單車徑 (藍色級) Dragon's Back Mountain Bike Trail",
+    "display_name": "龍脊越野單車徑 (藍色級) Dragon's Back Mountain Bike Trail, 爛泥灣村 Lan Nai Wan Village, 南區 Southern District, 香港島 Hong Kong Island, 香港 Hong Kong, 中国",
+    "namedetails": {
+     "name": "龍脊越野單車徑 (藍色級) Dragon's Back Mountain Bike Trail",
+     "name:en": "Dragon's Back Mountain Bike Trail",
+     "name:zh": "龍脊越野單車徑 (藍色級)"
+    },
+    "extratags": {
+     "mtb": "designated",
+     "foot": "designated"
+    }
+   }
+  ],
+  "retrieved": "2026-12-15",
+  "rejected": []
+ },
+ {
+  "poi": {
+   "id": "jaipur-jaigarh-fort",
+   "name": "Jaigarh Fort",
+   "lat": 26.9851,
+   "lon": 75.8457,
+   "category": "landmark",
+   "durationHours": 2,
+   "costUSD": 2.5,
+   "bestTime": "afternoon",
+   "tags": [
+    "history",
+    "architecture",
+    "photography"
+   ],
+   "neighborhood": "Amer",
+   "blurb": "Ridge fort above Amber with the huge Jaivana cannon and long rampart walks; reach it by road or the uphill path from Amber."
+  },
+  "dest": {
+   "name": "Jaipur",
+   "lat": 26.9124,
+   "lon": 75.7873,
+   "countryCode": "IN"
+  },
+  "queries": [
+   "Jaigarh Fort, Jaipur"
+  ],
+  "results": [
+   {
+    "osm_type": "way",
+    "osm_id": 370165903,
+    "lat": "26.9830235",
+    "lon": "75.8471945",
+    "category": "highway",
+    "type": "service",
+    "name": "to Jaigarh Fort",
+    "display_name": "to Jaigarh Fort, kundalaoo Colony, Amber, Jaipur Municipal Corporation, Amber Tehsil, Jaipur, Rajasthan, 303101, India",
+    "namedetails": {
+     "name": "to Jaigarh Fort"
+    },
+    "extratags": {
+     "access": "private",
+     "description:en": "to Jaigarh Fort"
+    }
+   },
+   {
+    "osm_type": "way",
+    "osm_id": 1337199004,
+    "lat": "26.9837152",
+    "lon": "75.8452471",
+    "category": "highway",
+    "type": "service",
+    "name": "to Jaigarh Fort",
+    "display_name": "to Jaigarh Fort, Amber, Jaipur Municipal Corporation, Amber Tehsil, Jaipur, Rajasthan, 303101, India",
+    "namedetails": {
+     "name": "to Jaigarh Fort"
+    },
+    "extratags": {
+     "access": "private",
+     "description:en": "to Jaigarh Fort"
+    }
+   }
+  ],
+  "retrieved": "2026-12-15",
+  "rejected": []
+ },
+ {
+  "poi": {
+   "id": "dubrovnik-lapad-bay",
+   "name": "Lapad Bay",
+   "lat": 42.6555,
+   "lon": 18.072,
+   "category": "beach",
+   "durationHours": 2.5,
+   "costUSD": 0,
+   "bestTime": "afternoon",
+   "tags": [
+    "beach",
+    "family",
+    "food"
+   ],
+   "neighborhood": "Lapad",
+   "blurb": "Sheltered bay with a car-free promenade of cafes and a pebble-and-sand beach; bus 6 from Pile takes about 15 minutes."
+  },
+  "dest": {
+   "name": "Dubrovnik",
+   "lat": 42.6507,
+   "lon": 18.0944,
+   "countryCode": "HR"
+  },
+  "queries": [
+   "Lapad Bay, Dubrovnik"
+  ],
+  "results": [
+   {
+    "osm_type": "node",
+    "osm_id": 5974506036,
+    "lat": "42.6551179",
+    "lon": "18.0675423",
+    "category": "natural",
+    "type": "bay",
+    "name": "Uvala Sumartin",
+    "display_name": "Uvala Sumartin, Dubrovačko-neretvanska županija, 20103, Hrvatska",
+    "namedetails": {
+     "name": "Uvala Sumartin",
+     "name:en": "Lapad Bay",
+     "name:hr": "Uvala Sumartin",
+     "name:sr": "Увала Сумартин"
+    },
+    "extratags": null
+   }
+  ],
+  "retrieved": "2026-12-15",
+  "rejected": []
+ },
+ {
+  "poi": {
+   "id": "bali-ubud-art-market",
+   "name": "Ubud Art Market",
+   "lat": -8.5069,
+   "lon": 115.2626,
+   "category": "market",
+   "durationHours": 1,
+   "costUSD": 10,
+   "bestTime": "any",
+   "tags": [
+    "shopping",
+    "art",
+    "culture"
+   ],
+   "neighborhood": "Ubud",
+   "blurb": "Stalls of baskets, sarongs and woodcarving opposite Ubud Palace; bargain politely, starting near half the asking price."
+  },
+  "dest": {
+   "name": "Bali",
+   "lat": -8.5069,
+   "lon": 115.2625,
+   "countryCode": "ID"
+  },
+  "queries": [
+   "Ubud Art Market, Bali"
+  ],
+  "results": [
+   {
+    "osm_type": "node",
+    "osm_id": 13188316701,
+    "lat": "-8.5064339",
+    "lon": "115.2615641",
+    "category": "tourism",
+    "type": "attraction",
+    "name": "Prianka Ubud art market",
+    "display_name": "Prianka Ubud art market, Jalan Kajeng, Ubud, Gianyar, Bali, 80571, Indonesia",
+    "namedetails": {
+     "name": "Prianka Ubud art market"
+    },
+    "extratags": null
+   }
+  ],
+  "retrieved": "2026-12-15",
+  "rejected": []
+ },
+ {
+  "poi": {
+   "id": "queenstown-shotover-jet",
+   "name": "Shotover Jet",
+   "lat": -44.986,
+   "lon": 168.674,
+   "category": "experience",
+   "durationHours": 1,
+   "costUSD": 100,
+   "bestTime": "morning",
+   "tags": [
+    "adventure"
+   ],
+   "neighborhood": "Arthurs Point",
+   "blurb": "Jet boat that skims canyon walls and spins 360 degrees on the Shotover River; you will get wet, so dress for it."
+  },
+  "dest": {
+   "name": "Queenstown",
+   "lat": -45.0312,
+   "lon": 168.6626,
+   "countryCode": "NZ"
+  },
+  "queries": [
+   "Shotover Jet, Queenstown"
+  ],
+  "results": [
+   {
+    "osm_type": "way",
+    "osm_id": 95842445,
+    "lat": "-44.9871126",
+    "lon": "168.6713520",
+    "category": "shop",
+    "type": "travel_agency",
+    "name": "Shotover Jet",
+    "display_name": "Shotover Jet, Oxenbridge Tunnel Road, Arthurs Point, Queenstown-Lakes District, Otago, 9306, New Zealand / Aotearoa",
+    "namedetails": {
+     "name": "Shotover Jet"
+    },
+    "extratags": {
+     "sport": "jetboating",
+     "tourism": "attraction",
+     "website": "https://www.shotoverjet.com/",
+     "building": "yes"
+    }
+   }
+  ],
+  "retrieved": "2026-12-15",
+  "rejected": []
+ },
+ {
+  "poi": {
+   "id": "auckland-waiheke-island",
+   "name": "Waiheke Island",
+   "lat": -36.788,
+   "lon": 175.017,
+   "category": "experience",
+   "durationHours": 6,
+   "costUSD": 55,
+   "bestTime": "morning",
+   "tags": [
+    "nature",
+    "food",
+    "romance"
+   ],
+   "neighborhood": "Hauraki Gulf",
+   "blurb": "40-minute ferry to an island of vineyards, olive groves and beaches; a hop-on bus links the wineries."
+  },
+  "dest": {
+   "name": "Auckland",
+   "lat": -36.8485,
+   "lon": 174.7633,
+   "countryCode": "NZ"
+  },
+  "queries": [
+   "Waiheke Island, Auckland"
+  ],
+  "results": [
+   {
+    "osm_type": "relation",
+    "osm_id": 2567806,
+    "lat": "-36.7931083",
+    "lon": "175.0883863",
+    "category": "place",
+    "type": "island",
+    "name": "Waiheke Island",
+    "display_name": "Waiheke Island, Waiheke, Auckland, New Zealand / Aotearoa",
+    "namedetails": {
+     "name": "Waiheke Island",
+     "name:ar": "جزيرة واهيكي",
+     "name:en": "Waiheke Island",
+     "name:ja": "ワイヘキ島",
+     "name:mi": "Waiheke",
+     "name:mk": "Ваихеке",
+     "old_name:mi": "Te Motu Arai Roa"
+    },
+    "extratags": {
+     "wikidata": "Q909136",
+     "wikipedia": "en:Waiheke Island"
+    }
+   }
+  ],
+  "retrieved": "2026-12-15",
+  "rejected": []
+ },
+ {
+  "poi": {
+   "id": "rio-de-janeiro-jardim-botanico",
+   "name": "Jardim Botanico (Botanical Garden)",
+   "lat": -22.9674,
+   "lon": -43.2243,
+   "category": "nature",
+   "durationHours": 2,
+   "costUSD": 14,
+   "bestTime": "morning",
+   "tags": [
+    "nature",
+    "photography",
+    "family"
+   ],
+   "neighborhood": "Jardim Botanico",
+   "blurb": "1808 botanical garden with an avenue of royal palms and an orchid house below Corcovado; mornings are coolest."
+  },
+  "dest": {
+   "name": "Rio de Janeiro",
+   "lat": -22.9068,
+   "lon": -43.1729,
+   "countryCode": "BR"
+  },
+  "queries": [
+   "Jardim Botanico (Botanical Garden), Rio de Janeiro",
+   "Jardim Botanico, Rio de Janeiro",
+   "Botanical Garden, Rio de Janeiro"
+  ],
+  "results": [
+   {
+    "osm_type": "relation",
+    "osm_id": 14919209,
+    "lat": "-22.9678602",
+    "lon": "-43.2251192",
+    "category": "leisure",
+    "type": "garden",
+    "name": "Jardim Botântico",
+    "display_name": "Jardim Botântico, 1008, Jardim Botânico, Rio de Janeiro, Região Sudeste, 22460-030, Brasil",
+    "namedetails": {
+     "name": "Jardim Botântico",
+     "name:en": "Rio de Janeiro Botanical Garden",
+     "name:it": "Giardino Botanico di Rio de Janeiro",
+     "name:pt": "Jardim Botânico do Rio de Janeiro"
+    },
+    "extratags": {
+     "fee": "yes",
+     "phone": "+55 21 3874-1808",
+     "IPP:UC": "não",
+     "charge": "73 BRE/person for foreigners; 55 BRE for Mercosur; 29 BRE for Brasilians; 18 BRE for Rio de Janeiro Residents",
+     "tourism": "attraction",
+     "wikidata": "Q45242",
+     "wikipedia": "pt:Jardim Botânico do Rio de Janeiro",
+     "IPP:CODIGO": "38",
+     "IPP:Classe": "1",
+     "IPP:ORGAO1": "IPJB-RJ",
+     "IPP:TUTELA1": "FEDERAL",
+     "garden:type": "botanical",
+     "IPP:CATEGORIA": "Jardim Botânico",
+     "opening_hours": "Th-Tu 08:00-17:00;We 11:00-17:00"
+    }
+   },
+   {
+    "osm_type": "relation",
+    "osm_id": 5516241,
+    "lat": "-22.9636362",
+    "lon": "-43.2233457",
+    "category": "boundary",
+    "type": "administrative",
+    "name": "Jardim Botânico",
+    "display_name": "Jardim Botânico, Rio de Janeiro, Região Sudeste, Brasil",
+    "namedetails": {
+     "name": "Jardim Botânico",
+     "name:pt": "Jardim Botânico"
+    },
+    "extratags": {
+     "wikidata": "Q2383714",
+     "wikipedia": "pt:Jardim Botânico (bairro do Rio de Janeiro)",
+     "linked_place": "suburb",
+     "wikimedia_commons": "Category:Jardim Botânico (Rio de Janeiro)",
+     "admin_level": "10"
+    }
+   },
+   {
+    "osm_type": "relation",
+    "osm_id": 14919209,
+    "lat": "-22.9678602",
+    "lon": "-43.2251192",
+    "category": "leisure",
+    "type": "garden",
+    "name": "Jardim Botântico",
+    "display_name": "Jardim Botântico, 1008, Jardim Botânico, Rio de Janeiro, Região Sudeste, 22460-030, Brasil",
+    "namedetails": {
+     "name": "Jardim Botântico",
+     "name:en": "Rio de Janeiro Botanical Garden",
+     "name:it": "Giardino Botanico di Rio de Janeiro",
+     "name:pt": "Jardim Botânico do Rio de Janeiro"
+    },
+    "extratags": {
+     "fee": "yes",
+     "phone": "+55 21 3874-1808",
+     "IPP:UC": "não",
+     "charge": "73 BRE/person for foreigners; 55 BRE for Mercosur; 29 BRE for Brasilians; 18 BRE for Rio de Janeiro Residents",
+     "tourism": "attraction",
+     "wikidata": "Q45242",
+     "wikipedia": "pt:Jardim Botânico do Rio de Janeiro",
+     "IPP:CODIGO": "38",
+     "IPP:Classe": "1",
+     "IPP:ORGAO1": "IPJB-RJ",
+     "IPP:TUTELA1": "FEDERAL",
+     "garden:type": "botanical",
+     "IPP:CATEGORIA": "Jardim Botânico",
+     "opening_hours": "Th-Tu 08:00-17:00;We 11:00-17:00"
+    }
+   }
+  ],
+  "retrieved": "2026-12-15",
+  "rejected": []
+ },
+ {
+  "poi": {
+   "id": "seville-rinconcillo",
+   "name": "El Rinconcillo",
+   "lat": 37.3941,
+   "lon": -5.9914,
+   "category": "food",
+   "durationHours": 1.5,
+   "costUSD": 22,
+   "bestTime": "evening",
+   "tags": [
+    "food",
+    "history"
+   ],
+   "neighborhood": "Centro",
+   "blurb": "Tapas bar founded in 1670, with sherry casks and a marble counter; order the espinacas con garbanzos."
+  },
+  "dest": {
+   "name": "Seville",
+   "lat": 37.3891,
+   "lon": -5.9845,
+   "countryCode": "ES"
+  },
+  "queries": [
+   "El Rinconcillo, Seville"
+  ],
+  "results": [
+   {
+    "osm_type": "node",
+    "osm_id": 1300234166,
+    "lat": "37.4224178",
+    "lon": "-5.9858363",
+    "category": "amenity",
+    "type": "cafe",
+    "name": "El Rinconcillo",
+    "display_name": "El Rinconcillo, Calle Pasajes, San Jerónimo, Distrito Norte, Sevilla, Andalucía, 41015, España",
+    "namedetails": {
+     "name": "El Rinconcillo"
+    },
+    "extratags": null
+   },
+   {
+    "osm_type": "node",
+    "osm_id": 747665815,
+    "lat": "37.3933406",
+    "lon": "-5.9882942",
+    "category": "amenity",
+    "type": "restaurant",
+    "name": "El Rinconcillo",
+    "display_name": "El Rinconcillo, 40, Calle Gerona, Encarnación-Regina, Casco Antiguo, Sevilla, Andalucía, 41003, España",
+    "namedetails": {
+     "name": "El Rinconcillo",
+     "name:es": "El Rinconcillo"
+    },
+    "extratags": {
+     "phone": "+34 954 223 183",
+     "cuisine": "andalusian;spanish;tapas",
+     "dine_in": "yes",
+     "smoking": "outside",
+     "website": "https://www.elrinconcillo.es",
+     "historic": "restaurant",
+     "takeaway": "yes",
+     "start_date": "1670",
+     "wheelchair": "limited",
+     "description": "El Rinconcillo, en el corazón de Sevilla, es el bar más antiguo de la ciudad desde 1670. Sus tapas tradicionales andaluzas en un ambiente único evocan la Sevilla de antaño. (128 caracteres)[web:11]",
+     "reservation": "yes",
+     "opening_hours": "Mo-Su 00:00-00:30,13:00-24:00; Tu 00:00-00:30; We 13:00-24:00; Th 00:00-00:30,13:00-17:00,20:00-24:00",
+     "internet_access": "wlan",
+     "wikimedia_commons": "File:El Rinconcillo (Sevilla).jpg"
+    }
+   }
+  ],
+  "retrieved": "2026-12-15",
+  "rejected": []
+ },
+ {
+  "poi": {
+   "id": "auckland-ponsonby-road",
+   "name": "Ponsonby Road",
+   "lat": -36.851,
+   "lon": 174.7465,
+   "category": "food",
+   "durationHours": 2,
+   "costUSD": 30,
+   "bestTime": "evening",
+   "tags": [
+    "food",
+    "nightlife",
+    "shopping"
+   ],
+   "neighborhood": "Ponsonby",
+   "blurb": "Auckland's dining street, a long run of bistros, wine bars and boutiques in villas; busiest from Thursday to Saturday night."
+  },
+  "dest": {
+   "name": "Auckland",
+   "lat": -36.8485,
+   "lon": 174.7633,
+   "countryCode": "NZ"
+  },
+  "queries": [
+   "Ponsonby Road, Auckland"
+  ],
+  "results": [
+   {
+    "osm_type": "way",
+    "osm_id": 1183559180,
+    "lat": "-36.8523282",
+    "lon": "174.7450624",
+    "category": "highway",
+    "type": "secondary",
+    "name": "Ponsonby Road",
+    "display_name": "Ponsonby Road, Three Lamps, Ponsonby, Auckland, Waitematā, Auckland, 1011, New Zealand / Aotearoa",
+    "namedetails": {
+     "name": "Ponsonby Road",
+     "name:en": "Ponsonby Road",
+     "name:ja": "ポンソンビー・ロード",
+     "name:mi": "Huarahi o Te Rimu Tahi",
+     "alt_name:mi": "Huarahi o Ponsonby"
+    },
+    "extratags": {
+     "lanes": "4",
+     "width": "18",
+     "surface": "asphalt",
+     "maxspeed": "40",
+     "wikidata": "Q122860758",
+     "lanes:forward": "2",
+     "lanes:backward": "2"
+    }
+   },
+   {
+    "osm_type": "way",
+    "osm_id": 149494108,
+    "lat": "-36.8554801",
+    "lon": "174.7463513",
+    "category": "highway",
+    "type": "secondary",
+    "name": "Ponsonby Road",
+    "display_name": "Ponsonby Road, Freemans Bay, Auckland, Waitematā, Auckland, 1011, New Zealand / Aotearoa",
+    "namedetails": {
+     "name": "Ponsonby Road",
+     "name:en": "Ponsonby Road",
+     "name:ja": "ポンソンビー・ロード",
+     "name:mi": "Huarahi o Te Rimu Tahi",
+     "alt_name:mi": "Huarahi o Ponsonby"
+    },
+    "extratags": {
+     "foot": "use_sidepath",
+     "lanes": "4",
+     "width": "18",
+     "surface": "asphalt",
+     "maxspeed": "40",
+     "wikidata": "Q122860758",
+     "cycleway:both": "no",
+     "lanes:forward": "2",
+     "lanes:backward": "2"
+    }
+   },
+   {
+    "osm_type": "way",
+    "osm_id": 639183619,
+    "lat": "-36.8590334",
+    "lon": "174.7515119",
+    "category": "highway",
+    "type": "secondary",
+    "name": "Ponsonby Road",
+    "display_name": "Ponsonby Road, Newton, Freemans Bay, Auckland, Waitematā, Auckland, 1002, New Zealand / Aotearoa",
+    "namedetails": {
+     "name": "Ponsonby Road",
+     "name:en": "Ponsonby Road",
+     "name:ja": "ポンソンビー・ロード",
+     "name:mi": "Huarahi o Te Rimu Tahi",
+     "alt_name:mi": "Huarahi o Ponsonby"
+    },
+    "extratags": {
+     "foot": "use_sidepath",
+     "lanes": "5",
+     "width": "18",
+     "surface": "asphalt",
+     "maxspeed": "40",
+     "sidewalk": "separate",
+     "wikidata": "Q122860758",
+     "lanes:forward": "3",
+     "lanes:backward": "2",
+     "cycleway:left:conditional": "share_busway @ (Mo-Fr 07:00-10:00)",
+     "bus:lanes:forward:conditional": "(designated|yes|yes) @ (Mo-Fr 07:00-10:00)"
+    }
+   },
+   {
+    "osm_type": "way",
+    "osm_id": 612703670,
+    "lat": "-36.8579360",
+    "lon": "174.7494781",
+    "category": "highway",
+    "type": "secondary",
+    "name": "Ponsonby Road",
+    "display_name": "Ponsonby Road, Arch Hill, Freemans Bay, Auckland, Waitematā, Auckland, 1002, New Zealand / Aotearoa",
+    "namedetails": {
+     "name": "Ponsonby Road",
+     "name:en": "Ponsonby Road",
+     "name:ja": "ポンソンビー・ロード",
+     "name:mi": "Huarahi o Te Rimu Tahi",
+     "alt_name:mi": "Huarahi o Ponsonby"
+    },
+    "extratags": {
+     "lit": "yes",
+     "foot": "use_sidepath",
+     "lanes": "5",
+     "width": "18",
+     "surface": "asphalt",
+     "maxspeed": "40",
+     "sidewalk": "both",
+     "wikidata": "Q122860758",
+     "cycleway:both": "no",
+     "lanes:forward": "2",
+     "lanes:backward": "3",
+     "turn:lanes:backward": "left|through|through"
+    }
+   },
+   {
+    "osm_type": "way",
+    "osm_id": 612703682,
+    "lat": "-36.8537171",
+    "lon": "174.7455515",
+    "category": "highway",
+    "type": "secondary",
+    "name": "Ponsonby Road",
+    "display_name": "Ponsonby Road, Ponsonby, Auckland, Waitematā, Auckland, 1011, New Zealand / Aotearoa",
+    "namedetails": {
+     "name": "Ponsonby Road",
+     "name:en": "Ponsonby Road",
+     "name:ja": "ポンソンビー・ロード",
+     "name:mi": "Huarahi o Te Rimu Tahi",
+     "alt_name:mi": "Huarahi o Ponsonby"
+    },
+    "extratags": {
+     "lanes": "5",
+     "width": "18",
+     "surface": "asphalt",
+     "maxspeed": "40",
+     "wikidata": "Q122860758",
+     "cycleway:both": "no",
+     "lanes:forward": "2",
+     "lanes:backward": "3",
+     "turn:lanes:forward": "none|none",
+     "turn:lanes:backward": "through|through|right"
+    }
+   }
+  ],
+  "retrieved": "2026-12-15",
+  "rejected": []
+ }
+]

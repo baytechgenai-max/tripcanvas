@@ -10,5 +10,11 @@
       "Granville Island"
     ],
     "why": "Audit 2026-12-15: that page is the whole Granville Island peninsula and shopping district; the sight is one building on it, so the island's point does not place the market."
+  },
+  "venice-gondola-ride": {
+    "osm": [
+      "node/11951742170"
+    ],
+    "why": "OSM pass 2026-12-15: a gondola ride is an activity on canals all over Venice; this node is one untagged 'Gondola Ride' attraction point, so it cannot place the sight."
   }
 }

@@ -291,7 +291,7 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Szentendre' gives 47.7044, 19.0686, about 4.0 km from the file point; Wikidata Q390798: town in Hungary; Wikidata P625 is 3.5 km from the Wikipedia point; outside the 3.0 km tolerance. Value left unchanged; needs review. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia 'Szentendre' gives 47.7044, 19.0686, about 4.0 km from the file point; Wikidata Q390798: town in Hungary; Wikidata P625 is 3.5 km from the Wikipedia point; outside the 3.0 km tolerance. Value left unchanged; needs review. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Szentendre, Budapest\") found no object that names this sight with a matching kind."
   },
   {
     "id": "istanbul-hagia-sophia",
@@ -340,14 +340,14 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Bosphorus Ferry Cruise Istanbul\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Bosporus', 'Ferry', 'Orient Express', 'Beykoz'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia/Wikidata search (title lookup, \"Bosphorus Ferry Cruise Istanbul\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Bosporus', 'Ferry', 'Orient Express', 'Beykoz'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Bosphorus Ferry Cruise, Istanbul\") found no object that names this sight with a matching kind."
   },
   {
     "id": "istanbul-kadikoy-market",
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Kadikoy Market Istanbul\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Kadıköy', 'Istanbul', 'Istanbul University State Conservatory', 'Kadıköy Haldun Taner Stage'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia/Wikidata search (title lookup, \"Kadikoy Market Istanbul\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Kadıköy', 'Istanbul', 'Istanbul University State Conservatory', 'Kadıköy Haldun Taner Stage'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Kadikoy Market, Istanbul\") found no object that names this sight with a matching kind."
   },
   {
     "id": "istanbul-suleymaniye-mosque",
@@ -429,9 +429,9 @@
   {
     "id": "athens-central-market",
     "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Varvakios Central Market Athens\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Varvakeion High School', 'Athens', 'Bank of Greece', 'National Bank of Greece'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/152257802",
+    "note": "OpenStreetMap way 152257802 'Βαρβάκειος Αγορά' (also named 'Varvakios Market') (amenity=marketplace) gives 37.9804, 23.7276, about 75 m from the file point; OSM wikidata tag Q755345; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Varvakios Central Market Athens\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Varvakeion High School', 'Athens', 'Bank of Greece', 'National Bank of Greece'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "athens-lycabettus",
@@ -501,7 +501,7 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Fira to Oia Caldera Trail Santorini\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Santorini', 'Fira', 'Minoan eruption', 'Nea Kameni'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia/Wikidata search (title lookup, \"Fira to Oia Caldera Trail Santorini\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Santorini', 'Fira', 'Minoan eruption', 'Nea Kameni'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Fira to Oia Caldera Trail, Santorini\") found no object that names this sight with a matching kind."
   },
   {
     "id": "santorini-akrotiri",
@@ -522,7 +522,7 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Nea Kameni' (matched by a reviewed alias: 'Nea Kameni') gives 36.4, 25.4, about 615 m from the file point; Wikidata Q1547142: island, volcano; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia 'Nea Kameni' (matched by a reviewed alias: 'Nea Kameni') gives 36.4, 25.4, about 615 m from the file point; Wikidata Q1547142: island, volcano; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Nea Kameni Volcano Boat Trip, Santorini\") found no object that names this sight with a matching kind."
   },
   {
     "id": "santorini-skaros-rock",
@@ -536,14 +536,14 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Santo Wines Winery Santorini\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Santorini', 'List of wine-producing regions', 'Straw wine', 'Santorini (wine)'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia/Wikidata search (title lookup, \"Santo Wines Winery Santorini\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Santorini', 'List of wine-producing regions', 'Straw wine', 'Santorini (wine)'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Santo Wines Winery, Santorini\") found no object that names this sight with a matching kind."
   },
   {
     "id": "santorini-perissa-beach",
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Perissa Black Sand Beach Santorini\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Santorini', 'MIT Daedalus', 'Sand', 'Santorini International Airport'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia/Wikidata search (title lookup, \"Perissa Black Sand Beach Santorini\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Santorini', 'MIT Daedalus', 'Sand', 'Santorini International Airport'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Perissa Black Sand Beach, Santorini\") found no object that names this sight with a matching kind."
   },
   {
     "id": "santorini-fira",
@@ -569,16 +569,16 @@
   {
     "id": "santorini-kamari-beach",
     "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Kamari Beach Santorini\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Santorini', 'Paros', 'Amorgos', 'Oia, Greece'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/453972",
+    "note": "OpenStreetMap relation 453972 'Kamari Beach' (natural=beach) gives 36.3768, 25.4861, about 275 m from the file point; OSM wikidata tag Q25167276; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Kamari Beach Santorini\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Santorini', 'Paros', 'Amorgos', 'Oia, Greece'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "santorini-prehistoric-thera-museum",
     "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Museum of Prehistoric Thera' gives 36.4185, 25.437, about 525 m from the file point; Wikidata Q16895556: archaeological museum; Wikidata P625 is 470 m from the Wikipedia point; outside the 400 m tolerance. Value left unchanged; needs review. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/142786287",
+    "note": "OpenStreetMap way 142786287 'Μουσείο Προϊστορικής Θήρας' (also named 'Museum of Prehistoric Thera') (tourism=museum) gives 36.4165, 25.4326, about 110 m from the file point; OSM wikidata tag Q16895556; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia 'Museum of Prehistoric Thera' gives 36.4185, 25.437, about 525 m from the file point; Wikidata Q16895556: archaeological museum; Wikidata P625 is 470 m from the Wikipedia point; outside the 400 m tolerance. Value left unchanged; needs review. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "santorini-akrotiri-lighthouse",
@@ -606,7 +606,7 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Srđ' (matched by a reviewed alias: 'Srđ') gives 42.65, 18.11, about 150 m from the file point; Wikidata Q130591: mountain; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia 'Srđ' (matched by a reviewed alias: 'Srđ') gives 42.65, 18.11, about 150 m from the file point; Wikidata Q130591: mountain; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Mount Srd Cable Car, Dubrovnik\") found no object that names this sight with a matching kind."
   },
   {
     "id": "dubrovnik-fort-lovrijenac",
@@ -634,28 +634,28 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Gundulic Square Market Dubrovnik\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Croatia', 'Dubrovnik', 'Republic of Ragusa', 'Croatian National Theatre, Zagreb'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia/Wikidata search (title lookup, \"Gundulic Square Market Dubrovnik\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Croatia', 'Dubrovnik', 'Republic of Ragusa', 'Croatian National Theatre, Zagreb'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Gundulic Square Market, Dubrovnik\") found no object that names this sight with a matching kind."
   },
   {
     "id": "dubrovnik-banje-beach",
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Banje Beach Dubrovnik\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Dubrovnik', 'Stari Grad, Užice', 'Dubrovnik-Neretva County', 'Diocese of Dubrovnik'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia/Wikidata search (title lookup, \"Banje Beach Dubrovnik\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Dubrovnik', 'Stari Grad, Užice', 'Dubrovnik-Neretva County', 'Diocese of Dubrovnik'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Banje Beach, Dubrovnik\") found no object that names this sight with a matching kind."
   },
   {
     "id": "dubrovnik-franciscan-monastery",
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Franciscan Monastery and Old Pharmacy Dubrovnik\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Ljubljana', 'Dubrovnik', 'Vukovar', 'Pharmacy'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia/Wikidata search (title lookup, \"Franciscan Monastery and Old Pharmacy Dubrovnik\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Ljubljana', 'Dubrovnik', 'Vukovar', 'Pharmacy'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Franciscan Monastery and Old Pharmacy, Dubrovnik\") found no object that names this sight with a matching kind."
   },
   {
     "id": "dubrovnik-buza-bar",
     "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Buza Bar Dubrovnik\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'The Amazing Race 38', 'Dubrovnik', 'Dubrovnik-Neretva County', 'Diocese of Dubrovnik'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/897464872",
+    "note": "OpenStreetMap node 897464872 'Buža Bar' (amenity=bar) gives 42.639, 18.1088, about 70 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Buza Bar Dubrovnik\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'The Amazing Race 38', 'Dubrovnik', 'Dubrovnik-Neretva County', 'Diocese of Dubrovnik'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "dubrovnik-cathedral",
@@ -669,7 +669,7 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Lapad Bay Dubrovnik\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Dubrovnik', 'Koločep', 'Siege of Dubrovnik', 'Croatian art'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "note": "Wikipedia/Wikidata search (title lookup, \"Lapad Bay Dubrovnik\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Dubrovnik', 'Koločep', 'Siege of Dubrovnik', 'Croatian art'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Lapad Bay, Dubrovnik\") found no object that names this sight with a matching kind; turned down: 'Lapad Bay' (natural=bay): not a kind of beach."
   },
   {
     "id": "dubrovnik-cavtat",
@@ -681,9 +681,9 @@
   {
     "id": "dubrovnik-gruz-market",
     "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Gruz Market Dubrovnik\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Dubrovnik', 'Saint Blaise', 'Republic of Ragusa', 'Siege of Dubrovnik'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/5009847696",
+    "note": "OpenStreetMap node 5009847696 'Placa Gruž' (also named 'Gruž Market') (amenity=marketplace) gives 42.6562, 18.0878, about 305 m from the file point; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Gruz Market Dubrovnik\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Dubrovnik', 'Saint Blaise', 'Republic of Ragusa', 'Siege of Dubrovnik'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "copenhagen-nyhavn",
@@ -723,9 +723,9 @@
   {
     "id": "copenhagen-torvehallerne",
     "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Torvehallerne Copenhagen\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Smørrebrød', 'Marketplace', 'Sett (paving)', 'Timeline of Copenhagen'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/77037963",
+    "note": "OpenStreetMap way 77037963 'Torvehallerne' (amenity=marketplace) gives 55.6839, 12.5696, about 10 m from the file point; OSM wikidata tag Q19409991; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Torvehallerne Copenhagen\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Smørrebrød', 'Marketplace', 'Sett (paving)', 'Timeline of Copenhagen'. Value left unchanged. Earlier note (2026-12-03): not checked: the session web search budget ran out before this POI was searched; value left unchanged"
   },
   {
     "id": "copenhagen-round-tower",

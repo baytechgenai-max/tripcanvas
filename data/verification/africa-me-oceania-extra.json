@@ -37,9 +37,9 @@
   {
     "id": "melbourne-hosier-lane",
     "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Hosier Lane Melbourne\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Hosier Lane', 'Street art in Melbourne', 'Lanes and arcades of Melbourne', 'Culture Kings'. Value left unchanged. Earlier note (2026-12-03): Search summary gave -37.8166, 144.9691 (same as the file) but did not attribute the figure to a named page."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/13858293",
+    "note": "OpenStreetMap way 13858293 'Hosier Lane' (highway=service) gives -37.8164, 144.9691, about 25 m from the file point; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Hosier Lane Melbourne\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Hosier Lane', 'Street art in Melbourne', 'Lanes and arcades of Melbourne', 'Culture Kings'. Value left unchanged. Earlier note (2026-12-03): Search summary gave -37.8166, 144.9691 (same as the file) but did not attribute the figure to a named page."
   },
   {
     "id": "melbourne-mcg-tour",
@@ -102,7 +102,7 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikidata Q909136 (P625, for Wikipedia 'Waiheke Island') gives -36.8, 175.1, about 7.5 km from the file point; Wikidata Q909136: island; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged."
+    "note": "Wikidata Q909136 (P625, for Wikipedia 'Waiheke Island') gives -36.8, 175.1, about 7.5 km from the file point; Wikidata Q909136: island; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap relation 2567806 'Waiheke Island' (place=island) gives -36.7931, 175.0884, about 6.4 km from the file point; OSM wikidata tag Q909136; outside the 3.0 km tolerance. Value left unchanged; needs review."
   },
   {
     "id": "auckland-devonport",
@@ -116,14 +116,14 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikidata Q16903758 (P625, for Wikipedia 'Wynyard Quarter') gives -36.8412, 174.756, about 185 m from the file point; Wikidata Q16903758: suburb; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run confirmed it against Wikidata's point for Wynyard Quarter, whose stated precision is 0.011 deg (about 1.2 km): too coarse to confirm."
+    "note": "Wikidata Q16903758 (P625, for Wikipedia 'Wynyard Quarter') gives -36.8412, 174.756, about 185 m from the file point; Wikidata Q16903758: suburb; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run confirmed it against Wikidata's point for Wynyard Quarter, whose stated precision is 0.011 deg (about 1.2 km): too coarse to confirm. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Viaduct Harbour and Wynyard Quarter, Auckland\") found no object that names this sight with a matching kind."
   },
   {
     "id": "auckland-fish-market",
     "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Auckland Fish Market Auckland\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Bishop Auckland', 'South Auckland', 'Auckland Castle', 'Torbay, New Zealand'. Value left unchanged."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/1485551949",
+    "note": "OpenStreetMap way 1485551949 'Auckland Fish Market' (amenity=marketplace) gives -36.8413, 174.7563, about 265 m from the file point; OSM wikidata tag Q122962032; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Auckland Fish Market Auckland\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Bishop Auckland', 'South Auckland', 'Auckland Castle', 'Torbay, New Zealand'. Value left unchanged."
   },
   {
     "id": "auckland-mount-eden",
@@ -135,9 +135,9 @@
   {
     "id": "auckland-one-tree-hill",
     "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Maungakiekie / One Tree Hill' gives -36.9, 174.7831, about 105 m from the file point; Wikidata Q1723186: mountain; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/60667158",
+    "note": "OpenStreetMap node 60667158 'Maungakiekie / One Tree Hill' (natural=peak) gives -36.9002, 174.7831, about 120 m from the file point; OSM wikidata tag Q1723186; within the 3.0 km tolerance for a large area (town, island, park, mountain). Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia 'Maungakiekie / One Tree Hill' gives -36.9, 174.7831, about 105 m from the file point; Wikidata Q1723186: mountain; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged."
   },
   {
     "id": "auckland-art-gallery",
@@ -149,16 +149,16 @@
   {
     "id": "auckland-mission-bay",
     "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Mission Bay Beach Auckland\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Northcote, Auckland', 'Mission Bay', 'Mission Bay, New Zealand', 'Kohimarama'. Value left unchanged. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run confirmed it against the suburb page 'Mission Bay, New Zealand'; a suburb page no longer stands for a sight in it unless it has the sight's name. The point is not shown to be wrong; it needs a source for the beach itself."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/25468875",
+    "note": "OpenStreetMap way 25468875 'Mission Bay Beach' (natural=beach) gives -36.8469, 174.8306, about 210 m from the file point; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Mission Bay Beach Auckland\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Northcote, Auckland', 'Mission Bay', 'Mission Bay, New Zealand', 'Kohimarama'. Value left unchanged. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run confirmed it against the suburb page 'Mission Bay, New Zealand'; a suburb page no longer stands for a sight in it unless it has the sight's name. The point is not shown to be wrong; it needs a source for the beach itself."
   },
   {
     "id": "auckland-ponsonby-road",
     "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Ponsonby Road Auckland\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Ponsonby, New Zealand'. Value left unchanged. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run confirmed it against the suburb 'Ponsonby, New Zealand' (what 'Ponsonby Road' redirects to), not the road."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/1183559180",
+    "note": "OpenStreetMap way 1183559180 'Ponsonby Road' (highway=secondary) gives -36.8523, 174.7451, about 195 m from the file point; OSM wikidata tag Q122860758; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Ponsonby Road Auckland\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Ponsonby, New Zealand'. Value left unchanged. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run confirmed it against the suburb 'Ponsonby, New Zealand' (what 'Ponsonby Road' redirects to), not the road."
   },
   {
     "id": "auckland-kelly-tarltons",
@@ -207,7 +207,7 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Souk el-Attarine Fez\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Tunis', 'Fes el Bali', 'Landmarks of Marrakesh', 'Al-Attarine Madrasa'. Value left unchanged."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Souk el-Attarine Fez\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Tunis', 'Fes el Bali', 'Landmarks of Marrakesh', 'Al-Attarine Madrasa'. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Souk el-Attarine, Fez\") found no object that names this sight with a matching kind."
   },
   {
     "id": "fez-jnan-sbil",
@@ -242,7 +242,7 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Medina Cooking Class Fez\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Camel', 'Casablanca', 'Culture of Morocco', 'Moroccans'. Value left unchanged."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Medina Cooking Class Fez\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Camel', 'Casablanca', 'Culture of Morocco', 'Moroccans'. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Medina Cooking Class, Fez\") found no object that names this sight with a matching kind."
   },
   {
     "id": "fez-volubilis",
