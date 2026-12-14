@@ -2,6 +2,7 @@ import { createMcpExpressApp } from '@modelcontextprotocol/express';
 import { NodeStreamableHTTPServerTransport } from '@modelcontextprotocol/node';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import { createServer, VERSION } from './server.js';
+import { createRateLimiter, rateLimitFromEnv } from './rate-limit.js';
 
 // Usage: tripcanvas-mcp            (stdio, for desktop clients)
 //        tripcanvas-mcp --http     (Streamable HTTP on 127.0.0.1:3001/mcp)
@@ -27,7 +28,8 @@ Flags:
 
 Environment:
   PORT, HOST, TRIPCANVAS_ALLOWED_HOSTS (comma-separated Host header allow-list),
-  TRIPCANVAS_DATA_DIR, TRIPCANVAS_VIEW_HTML`);
+  TRIPCANVAS_DATA_DIR, TRIPCANVAS_VIEW_HTML,
+  TRIPCANVAS_RATE_LIMIT=on (abuse limits for a public endpoint; see infra/render/README.md)`);
   process.exit(0);
 }
 
@@ -48,6 +50,12 @@ if (args.includes('--http')) {
   app.get('/health', (_req, res) => {
     res.json({ ok: true, name: 'tripcanvas', version: VERSION });
   });
+
+  // Abuse limits for a public deployment (TRIPCANVAS_RATE_LIMIT=on). Off by default: a local
+  // server has one user. Only /mcp is limited; /health stays cheap and open for uptime checks.
+  const limits = rateLimitFromEnv(process.env);
+  const limiter = limits ? createRateLimiter(limits) : null;
+  if (limiter) app.use('/mcp', limiter);
 
   // Stateless: one server and transport per request.
   app.post('/mcp', async (req, res) => {
@@ -91,13 +99,19 @@ if (args.includes('--http')) {
   }
   // Express 5 hands a listen error (such as the port being taken) to this callback; without the
   // check the server printed "listening" and then exited 0 with nothing bound.
-  app.listen(port, host, (error?: Error) => {
+  const listener = app.listen(port, host, (error?: Error) => {
     if (error) {
       console.error(`TripCanvas MCP: cannot listen on ${host}:${port}: ${error.message}`);
       process.exit(1);
     }
-    console.error(`TripCanvas MCP ${VERSION} listening on http://${host}:${port}/mcp`);
+    console.error(`TripCanvas MCP ${VERSION} listening on http://${host}:${port}/mcp${limiter ? ' (rate limits on)' : ''}`);
   });
+  // A public endpoint should not hold a socket for a slow client: every real request is ~1 kB and
+  // answered in milliseconds. Node's defaults are 60 s for headers and 300 s for a whole request.
+  if (limiter) {
+    listener.headersTimeout = 10_000;
+    listener.requestTimeout = 15_000;
+  }
 } else {
   serveStdio(() => createServer());
 }
