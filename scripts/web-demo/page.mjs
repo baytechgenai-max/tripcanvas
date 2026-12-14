@@ -51,7 +51,7 @@ export function demoPage({ inBrowser = false, sights, cities } = {}) {
 </head>
 <body>
 <main>
-  <h1>TripCanvas demo</h1>
+  <h1>${inBrowser ? 'TripCanvas, the reference MCP App' : 'TripCanvas demo'}</h1>
   ${intro}
   <form id="f">
     <label class="wide">Cities, comma separated<input id="dest" value="Tokyo, Kyoto, Osaka" required></label>
@@ -69,7 +69,6 @@ export function demoPage({ inBrowser = false, sights, cities } = {}) {
       <span id="status" role="status"></span>
     </div>
   </form>
-  <iframe id="view" title="TripCanvas"></iframe>
   <details id="model">
     <summary>What the model sees</summary>
     <p class="small">Every tool result has two halves: plain text for the model (and for hosts without MCP Apps), and
@@ -80,6 +79,7 @@ export function demoPage({ inBrowser = false, sights, cities } = {}) {
     <p class="small" id="context-meta">The view has not updated the model's context yet.</p>
     <pre id="context-text" hidden></pre>
   </details>
+  <iframe id="view" title="TripCanvas"></iframe>
   <p class="small">Data: ${facts}. Check prices, opening days and timetables before you travel.</p>
 </main>
 <script>
