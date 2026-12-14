@@ -31,6 +31,8 @@ checks); `test (20)`, `test (22)` and `browser` passed too. Locally (with instal
 built artifacts from main) checks 1–3 passed; `npm run demo` printed nothing in 120 s on this
 machine (load average 32), so the demo was confirmed in CI only.
 
+Second run, after the runner update and this log: all jobs green again (quickstart 26 s, test 20 and 22, browser).
+
 ## README bugs found
 
 None. Every Quick start command worked as written on the fresh runner, including the two HTTP
