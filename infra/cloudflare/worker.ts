@@ -3,7 +3,8 @@
 // Same server as `tripcanvas-mcp --http` (backend/src/server.ts, unchanged); only the shell differs:
 // the Web-standard Streamable HTTP transport instead of the Node one, the dataset and the view
 // bundled in (data-inline.ts, fs-shim.ts), and abuse limits for a public URL:
-//   - Host allow-list (ALLOWED_HOSTS), 100 kB body cap, JSON-RPC errors with no stack;
+//   - Host allow-list (ALLOWED_HOSTS), 100 kB body cap (counted in bytes while streaming), no JSON-RPC
+//     batches, JSON-RPC errors with no stack;
 //   - per-address limit from Cloudflare's Rate Limiting binding (PER_IP, shared across isolates);
 //   - the server's own limiter per isolate (backend/src/rate-limit.ts: per address, global, in flight);
 //   - the free plan's own ceiling (100 000 requests a day, then Cloudflare refuses; it never bills).
@@ -40,6 +41,38 @@ function json(body: unknown, status = 200, headers: Record<string, string> = {})
 
 function rpcError(status: number, code: number, message: string, headers: Record<string, string> = {}): Response {
   return json({ jsonrpc: '2.0', error: { code, message }, id: null }, status, headers);
+}
+
+function tooLarge(): Response {
+  return rpcError(413, -32600, `Request too large: the limit is ${BODY_LIMIT / 1024} kB.`);
+}
+
+/**
+ * The body as text, or undefined once it passes BODY_LIMIT bytes. Reads the stream and stops at the
+ * cap, so a chunked upload without Content-Length is not buffered whole before it is refused.
+ */
+async function readCapped(request: Request): Promise<string | undefined> {
+  if (!request.body) return '';
+  const reader = request.body.getReader();
+  const parts: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > BODY_LIMIT) {
+      await reader.cancel().catch(() => {});
+      return undefined;
+    }
+    parts.push(value);
+  }
+  const all = new Uint8Array(size);
+  let at = 0;
+  for (const p of parts) {
+    all.set(p, at);
+    at += p.byteLength;
+  }
+  return new TextDecoder().decode(all);
 }
 
 function withCors(res: Response): Response {
@@ -93,18 +126,21 @@ async function handleMcp(request: Request, env: Env, ctx: Ctx): Promise<Response
     }
   }
   const declared = Number(request.headers.get('content-length') ?? 0);
-  if (declared > BODY_LIMIT) return rpcError(413, -32600, `Request too large: the limit is ${BODY_LIMIT / 1024} kB.`);
+  if (declared > BODY_LIMIT) return tooLarge();
   const gate = admit(request);
   if (gate instanceof Response) return gate;
   try {
-    const text = await request.text();
-    if (text.length > BODY_LIMIT) return rpcError(413, -32600, `Request too large: the limit is ${BODY_LIMIT / 1024} kB.`);
+    const text = await readCapped(request);
+    if (text === undefined) return tooLarge();
     let body: unknown;
     try {
       body = JSON.parse(text);
     } catch {
       return rpcError(400, -32700, 'Parse error: the body is not valid JSON.');
     }
+    // MCP 2025-06-18 dropped JSON-RPC batching, and the hosted chat apps send one message per request.
+    // A batch would let one request (one count against the rate limits) run hundreds of tool calls.
+    if (Array.isArray(body)) return rpcError(400, -32600, 'Batch requests are not supported: send one JSON-RPC message per request.');
     const server = createServer();
     const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
     await server.connect(transport);
@@ -129,7 +165,7 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     if (url.pathname === '/mcp') return handleMcp(request, env, ctx);
     if (request.method !== 'GET' && request.method !== 'HEAD') return rpcError(405, -32000, 'Method not allowed.');
-    if (url.pathname === '/health') return json({ ok: true, name: 'tripcanvas', version: VERSION, limits: { perAddress: Boolean(env.PER_IP), isolate: limiter.stats() } });
+    if (url.pathname === '/health') return json({ ok: true, name: 'tripcanvas', version: VERSION, limits: { perAddress: Boolean(env.PER_IP) } });
     if (url.pathname === '/') {
       return json({
         name: 'TripCanvas MCP',

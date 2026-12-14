@@ -34,10 +34,11 @@ It uses the official MCP SDK client: initialize, list tools, call `plan_trip`, r
 |---|---|---|
 | Host header | only the hostnames in `ALLOWED_HOSTS` (`wrangler.toml`) | 403 |
 | Body size | 100 kB (a real request is about 1 kB) | 413 |
-| Per address, across Cloudflare | 120 requests a minute (Workers Rate Limiting binding `PER_IP`; approximate, counted per location) | 429, `Retry-After: 60` |
+| JSON-RPC batches | refused (MCP 2025-06-18 dropped them; one request is one message) | 400 |
+| Per address, across Cloudflare | 120 requests a minute (Workers Rate Limiting binding `PER_IP`; approximate, counted per location and eventually consistent: a burst of 230 requests in 10 s from one address got no 429 on 2026-12-15) | 429, `Retry-After: 60` |
 | Per address, per isolate | 120 a minute, burst 60 (`backend/src/rate-limit.ts`) | 429 |
 | Whole isolate | 1200 a minute, burst 300; 16 requests in flight | 503 |
-| Whole account | the free plan's 100 000 requests a day; Cloudflare then refuses, it never bills | Cloudflare error page |
+| Whole account | the free plan's 100 000 requests a day; Cloudflare then refuses, it never bills. The quota is shared by every Worker on the account, refused requests (403, 413, 429) count too, so exhausting it stops the account's other Workers until 00:00 UTC; see `key_decisions/2026-12-15-remote-endpoint.md` | Cloudflare error page (1027) |
 
 Hosted chat apps call from a few shared addresses, so heavy use from one app can hit the
 per-address limit. That is acceptable for a demo endpoint; for real use, run TripCanvas locally.

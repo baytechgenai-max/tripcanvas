@@ -110,6 +110,11 @@ try {
   // Cloudflare Pages answers /view.html with a 308 to /view (its pretty URLs), so match either.
   const view = page.frames().find((f) => f.parentFrame() === page.mainFrame() && /\/view(\.html)?$/.test(new URL(f.url()).pathname));
   assert.ok(view, `the view iframe should load view.html, frames: ${page.frames().map((f) => f.url()).join(', ')}`);
+  // A host runs the view in a sandbox with its own (opaque) origin, as MCP Apps hosts do: the view
+  // must not reach the host page's DOM or storage. People fork this page as a reference host.
+  const sandbox = await page.evaluate(() => document.getElementById('view').getAttribute('sandbox'));
+  assert.ok(sandbox !== null && !/allow-same-origin/.test(sandbox), `the view iframe should be sandboxed without allow-same-origin, got ${sandbox}`);
+  assert.equal(await view.evaluate(() => window.origin), 'null', 'the sandboxed view should have an opaque origin');
   const h1 = () => view.evaluate(() => document.querySelector('h1')?.textContent ?? '');
   const notBusy = () => view.waitForFunction(() => !document.getElementById('app').classList.contains('busy'));
   const titled = (re) => view.waitForFunction((src) => new RegExp(src).test(document.querySelector('h1')?.textContent ?? ''), re.source);
