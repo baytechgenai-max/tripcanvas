@@ -9,7 +9,7 @@ open questions on 2026-12-11 (below). Release is blocked on repo/CI/network step
 GitHub organization's name. This file is the single status/progress record — update it in place
 rather than adding new ones.
 
-_Last updated: 2026-12-13 (review of the 12-12 optimize rounds: four bugs fixed, see Recent changes)._
+_Last updated: 2026-12-15 (reference-App launch pieces: live browser demo, fork guide and skeleton; see Recent changes)._
 
 ## Health
 
@@ -29,6 +29,8 @@ _Last updated: 2026-12-13 (review of the 12-12 optimize rounds: four bugs fixed,
 | Engine speed | green | plan 0.10–0.44 ms (12-12 round 2, alternating A/B vs the previous resolver, load ~15): max trip 0.79–0.92 → 0.33–0.44 ms, 8 cities 0.61–0.67 → 0.33–0.39 ms (name lookup cached and bounded); a 90 kB destination 5.6 s → 12 ms over HTTP; round 3 fuzz (6000 engine calls, hostile input): max 86 → 21 ms, no call over 50 ms, responses at most 14 kB (was 1.9 MB) |
 | View speed | green | main thread per second (A/B vs loop 5, 12-12): settled 12-city trip 21.5 → 12.3 ms, settled Explore and reduced motion ~6 → 0.0 ms, waiting spin 121 → 64 ms; 40-day re-render about a fifth faster; first paint flat (FCP 52 → 48 ms, globe first frame 28.5 → 30.5 ms, ranges overlap) |
 | Package | amber | real `npm pack -w backend` (12-12 round 2): 238.2 kB, 15 files, view byte-identical with all three layouts, tarball smoke + examples OK; packed before the server fixes of rounds 2 and 3, so re-pack at release |
+| Web demo | green | live at <https://tripcanvas-30u.pages.dev> (Cloudflare Pages project `tripcanvas`): the real server runs in the page; `npm run web:check` local and `--url` live green (starter trip, presets, re-plan from the view, Explore, typed trip, refused oversized input, axe on the page, no outside requests under CSP `connect-src 'none'`); leak scan clean; host.js 304 kB gzip (budget 360) |
+| Fork skeleton | green | `npm run skeleton:check`: 18 files, no travel code, typecheck, build, 5 MCP tests and the AppBridge e2e of the generated App, ~15 s |
 | Container | amber | `tripcanvas:rehearsal-2026-12-11-loop4` (260 MB) predates loop 5; not rebuilt (local VM disk 99% full, no Docker commands run). Build context 1.5 MB |
 
 ## What ships today
@@ -54,6 +56,20 @@ _Last updated: 2026-12-13 (review of the 12-12 optimize rounds: four bugs fixed,
   estimates") and its `structuredContent` carries `dataQuality`.
 
 ## Recent changes
+
+- **2026-12-15, the reference MCP App (decision D6)** — no change to the server, engine or view.
+  README gains "The reference MCP App" (each pattern with the files to read) and links the live
+  browser demo and the hosted MCP endpoint. `docs/FORK_AS_TEMPLATE.md`: start from a generated
+  skeleton (`npm run skeleton -- ../my-app`) or fork and cut down (rename / delete / keep tables).
+  Static web demo (`npm run web:build`, `web:check`): the MCP server runs in the page over the SDK's
+  in-memory transport, deployed to <https://tripcanvas-30u.pages.dev> and checked there in headless
+  Chrome; a leak scan with its own tests guards what gets published. The demo page is shared with
+  `npm run demo` and shows what the model sees. Gate: typecheck, build, engine 87/87, view 98/98,
+  scripts 5/5, smoke, examples, e2e, layout 128 + 4, a11y, web:check, skeleton:check green;
+  `ui-snapshot` differs in 36/36 (layout picker 4 px narrower, same Chrome, view byte-identical to
+  the main checkout's build: an environment change, record not re-saved). Decisions in
+  [key_decisions/2026-12-15-reference-app.md](key_decisions/2026-12-15-reference-app.md).
+  [Log](logs/2026-12-15-reference-app.md).
 
 - **2026-12-13, review of the 12-12 optimize rounds** — no features. Read the four rounds' changes
   for bugs; each suspicion got a failing test first. Fixed: a trip with a city over 30 days (60 in
@@ -194,7 +210,9 @@ _Last updated: 2026-12-13 (review of the 12-12 optimize rounds: four bugs fixed,
    are from general knowledge; check them against published timetables when web access exists
    (procedure in `data/SCHEMA.md`, "Rail timetable"), then move the graph to `data/`. Night trains, seasonal works and cross-border fares are not modelled; Taiwan, Hong
    Kong and India have no rail graph.
-4. **Smaller items** — re-measure `npm run bench` on a fully idle machine (load ~15 in round 2);
+4. **Smaller items** — the `ui-snapshot` record differs on this machine since 12-15 (layout picker
+   `<select>` 4 px narrower in all 36 cases, same Chrome 159.0.8154.59, view unchanged): re-save it
+   after checking the pictures; the demo's Pages address has a `-30u` suffix until a custom domain is attached; re-measure `npm run bench` on a fully idle machine (load ~15 in round 2);
    re-pack (after the server fixes of rounds 2 and 3) and rebuild the Docker image once the VM has disk; the
    `ui-snapshot` record needs re-saving after a Chrome update (`--fixtures-from`, see `docs/UI.md`); the view's footer
    says "planning estimates" but not the verified share (no view change was made for it); a dragged
@@ -231,10 +249,13 @@ node --import tsx scripts/view-timing.mjs           # view + globe timings; pass
 node scripts/layout-check.mjs .preview/shots        # also screenshots (docs/UI.md says which to copy)
 npm run validate:data && npm run verification
 npm run bench && npm run report
+npm run web:build && npm run web:check              # static demo: leak scan + headless Chrome (-- --url <site> for the live copy)
+npm run skeleton:check                              # the fork skeleton builds and passes its own e2e
 ```
 
 ## Pointers
 
-- Product/docs: `README.md`, `docs/UI.md`, `docs/EXAMPLES.md`.
+- Product/docs: `README.md`, `docs/UI.md`, `docs/EXAMPLES.md`, `docs/FORK_AS_TEMPLATE.md`.
+- Live demo: <https://tripcanvas-30u.pages.dev> (`tripcanvas.pages.dev` belongs to someone else).
 - Decisions and reviews: `key_decisions/`, `reviews/`, `logs/`.
 - Data: `data/destinations/`, `data/verification/`, `data/SCHEMA.md`.

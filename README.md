@@ -20,6 +20,10 @@ Three layouts, here at phone width with a train that changes in London (more in 
 server both run in the page (no backend, no network requests after load), with a form in place
 of the AI model.
 
+**Or connect a client with nothing installed:** a hosted copy of the server answers at
+`https://tripcanvas-mcp.baytech-genai.workers.dev/mcp` (Streamable HTTP, stateless, no account,
+rate-limited).
+
 ## The reference MCP App
 
 TripCanvas is also meant to be read and forked. It is a complete [MCP App](https://github.com/modelcontextprotocol/ext-apps)

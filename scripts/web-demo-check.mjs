@@ -168,6 +168,22 @@ try {
   assert.match(await page.textContent('#model-meta'), /^plan_trip \(error\): /);
   console.log('oversized input: refused by the schema, shown as an error');
 
+  // The demo page's own markup (the view is scanned by npm run a11y): axe-core, light and dark.
+  for (const scheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.click('#model summary');
+    await page.addScriptTag({ path: join(root, 'node_modules', 'axe-core', 'axe.min.js') });
+    const found = await page.evaluate(async () =>
+      (await window.axe.run({ include: [['main']], exclude: [['iframe']] }, { runOnly: ['wcag2a', 'wcag2aa', 'best-practice'] })).violations.map(
+        (v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`,
+      ),
+    );
+    await page.click('#model summary');
+    assert.deepEqual(found, [], `axe on the demo page (${scheme}): ${found.join('; ')}`);
+  }
+  await page.emulateMedia({ colorScheme: 'light' });
+  console.log('demo page: axe-core, no violations in light or dark');
+
   if (shot) {
     await page.fill('#dest', 'Tokyo, Kyoto, Osaka');
     await page.fill('#int', 'food');
