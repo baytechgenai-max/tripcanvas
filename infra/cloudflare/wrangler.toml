@@ -1,0 +1,24 @@
+# Cloudflare Worker for the public TripCanvas MCP endpoint. Free plan only.
+# Build first:  npm run build && node infra/cloudflare/build.mjs
+# Deploy:       npx wrangler@4 deploy --config infra/cloudflare/wrangler.toml
+name = "tripcanvas-mcp"
+main = "dist/worker.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+no_bundle = true
+
+[vars]
+# Hostnames the Worker answers on (Host check). Add a custom domain here if one is attached.
+ALLOWED_HOSTS = "tripcanvas-mcp.baytech-genai.workers.dev"
+
+# Per-address limit shared across isolates (Workers Rate Limiting API). Written as an "unsafe"
+# binding because wrangler 4.33 does not know the [[ratelimits]] table yet; same binding.
+[[unsafe.bindings]]
+name = "PER_IP"
+type = "ratelimit"
+namespace_id = "7301"
+simple = { limit = 120, period = 60 }
+
+[observability]
+enabled = true

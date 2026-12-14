@@ -7,7 +7,7 @@
 // Answers are JSON-RPC errors with Retry-After, so MCP clients surface a readable message.
 // Hosted chat apps (claude.ai, ChatGPT) call from a few shared egress addresses, so the per-client
 // limit is generous and the global bucket is what protects a small instance.
-// See infra/render/README.md and key_decisions/2026-12-15-remote-endpoint.md.
+// See infra/remote/README.md and key_decisions/2026-12-15-remote-endpoint.md.
 import { isIP } from 'node:net';
 
 export interface RateLimitOptions {

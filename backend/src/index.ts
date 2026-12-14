@@ -29,7 +29,7 @@ Flags:
 Environment:
   PORT, HOST, TRIPCANVAS_ALLOWED_HOSTS (comma-separated Host header allow-list),
   TRIPCANVAS_DATA_DIR, TRIPCANVAS_VIEW_HTML,
-  TRIPCANVAS_RATE_LIMIT=on (abuse limits for a public endpoint; see infra/render/README.md)`);
+  TRIPCANVAS_RATE_LIMIT=on (abuse limits for a public endpoint; see infra/remote/README.md)`);
   process.exit(0);
 }
 
