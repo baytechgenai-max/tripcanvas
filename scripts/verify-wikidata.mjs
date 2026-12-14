@@ -22,6 +22,9 @@
 //                                    and the distance check still applies.
 //   scripts/verify/corrections.json  [{ "id", "why" }]  sights a person reviewed and wants moved to
 //                                    the source point; only applied with --write.
+//   scripts/verify/rejections.json   { "<sight id>": { "titles": [...], "why" } }  pages a person found
+//                                    are not the sight (a neighbourhood named after a garden, the island a
+//                                    market stands on); they never confirm it.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -46,6 +49,8 @@ let backoffMs = 0; // grows by 1 s after each 429, so a busy limiter sees fewer 
 
 const aliases = JSON.parse(readFileSync(join(root, 'scripts', 'verify', 'aliases.json'), 'utf8'));
 const corrections = JSON.parse(readFileSync(join(root, 'scripts', 'verify', 'corrections.json'), 'utf8'));
+const rejections = JSON.parse(readFileSync(join(root, 'scripts', 'verify', 'rejections.json'), 'utf8'));
+const rejected = (id) => rejections[id]?.titles || [];
 
 mkdirSync(cacheDir, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -129,7 +134,7 @@ async function gather(poi, dest) {
     }
   };
   const settled = () =>
-    decide({ poi, dest, retrieved: '2000-01-01', alias: aliases[poi.id], candidates: [...byTitle.values()] }).status === 'confirmed';
+    decide({ poi, dest, retrieved: '2000-01-01', alias: aliases[poi.id], rejected: rejected(poi.id), candidates: [...byTitle.values()] }).status === 'confirmed';
   const titles = [...new Set([aliases[poi.id], poi.name, `${poi.name} (${dest.name})`].filter(Boolean))];
   for (const t of titles) {
     const rec = await getJson(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t.replace(/ /g, '_'))}`, 1500);
@@ -190,7 +195,7 @@ async function addWikidata(items) {
     const coord = e.claims?.P625?.[0]?.mainsnak?.datavalue?.value;
     const p31 = (e.claims?.P31 || []).map((s) => s.mainsnak?.datavalue?.value?.id).filter(Boolean);
     const site = e.claims?.P856?.[0]?.mainsnak?.datavalue?.value;
-    claims.set(id, { lat: coord?.latitude, lon: coord?.longitude, p31ids: p31, website: site, retrieved: got.get(id).retrieved });
+    claims.set(id, { lat: coord?.latitude, lon: coord?.longitude, precision: coord?.precision ?? undefined, p31ids: p31, website: site, retrieved: got.get(id).retrieved });
   }
   const classIds = [...new Set([...claims.values()].flatMap((c) => c.p31ids))].sort();
   const labelled = await entities(classIds, 'labels', 'languages=en&');
@@ -199,7 +204,7 @@ async function addWikidata(items) {
     for (const c of ev.candidates) {
       const w = c.qid && claims.get(c.qid);
       if (!w) continue;
-      c.wikidata = { lat: w.lat, lon: w.lon, p31: w.p31ids.map(label), website: w.website };
+      c.wikidata = { lat: w.lat, lon: w.lon, precision: w.precision, p31: w.p31ids.map(label), website: w.website };
       if (hkDate(w.retrieved) > ev.retrieved) ev.retrieved = hkDate(w.retrieved);
     }
 }
@@ -233,8 +238,8 @@ if (OFFLINE) {
 }
 await addWikidata(open);
 
-const results = open.map((ev) => ({ ev, result: decide({ ...ev, alias: aliases[ev.poi.id] }) }));
-if (arg('--evidence')) writeFileSync(arg('--evidence'), `${JSON.stringify(open.map(({ poi, dest, retrieved, candidates }) => ({ poi, dest, retrieved, alias: aliases[poi.id], candidates: candidates.filter((c, i) => i < 4 || c.wikidata || c.title === aliases[poi.id]) })), null, 1)}\n`);
+const results = open.map((ev) => ({ ev, result: decide({ ...ev, alias: aliases[ev.poi.id], rejected: rejected(ev.poi.id) }) }));
+if (arg('--evidence')) writeFileSync(arg('--evidence'), `${JSON.stringify(open.map(({ poi, dest, retrieved, candidates }) => ({ poi, dest, retrieved, alias: aliases[poi.id], rejected: rejected(poi.id), candidates: candidates.filter((c, i) => i < 4 || c.wikidata || c.title === aliases[poi.id]) })), null, 1)}\n`);
 
 const count = { confirmed: 0, review: 0, unconfirmed: 0 };
 for (const { result } of results) count[result.status]++;

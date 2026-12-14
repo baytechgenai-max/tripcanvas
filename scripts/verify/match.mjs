@@ -127,6 +127,66 @@ const AREA_WORDS =
 const LARGE_KINDS = /(?<!old )\b(town|village|suburb|human settlement|locality|island|archipelago|national park|mountain|mountain range|lake|river|valley|wine region|protected area|nature reserve|desert|salt evaporation pond)\b/i;
 const AREA_KINDS = /\b(neighbou?rhood|district|quarter|street|road|pedestrian zone|square|plaza|park|garden|beach|market|historic district|old town|medina|promenade|cemetery|zoo|hill|ancient city|walled city|city walls?|campus)\b/i;
 
+/**
+ * True when a page title is the sight's own name (same words, ignoring the city, a "(qualifier)" and
+ * ", Place"), or with parts: true the name of one part of an "A and B" / "A (B)" sight (paren: false
+ * leaves out the bracketed name).
+ */
+export function samePlace(poiName, title, cityName = '', { paren = true, parts = true } = {}) {
+  const city = new Set(tokens(cityName));
+  const key = (t) => {
+    const all = tokens(t);
+    const own = all.filter((w) => !city.has(w));
+    return [...new Set(own.length ? own : all)].sort().join(' ');
+  };
+  const page = key(bareTitle(title));
+  const names = parts ? [poiName, ...nameParts(poiName, { paren })] : [poiName, String(poiName).replace(/\s*\([^)]*\)\s*$/, '')];
+  return names.some((n) => key(n) === page);
+}
+
+/**
+ * The parts of a compound sight name: "Plaza de Mayo and Casa Rosada" -> both; "Maungawhau (Mount Eden)"
+ * -> both, or only "Maungawhau" with paren: false (the bracket is another name for it, which can also be
+ * the name of the suburb around it).
+ */
+export function nameParts(poiName, { paren = true } = {}) {
+  const name = String(poiName);
+  const m = name.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
+  const parts = m ? (paren ? [m[1], m[2]] : [m[1]]) : [name];
+  return parts.flatMap((p) => p.split(/\s+(?:and|&)\s+(?:the\s+)?/i)).map((p) => p.trim()).filter(Boolean);
+}
+
+// Wikidata kinds of a populated place or an administrative area (matched on the whole label).
+const SETTLEMENT_KIND = /^(?:.*\b)?(suburb|neighbou?rhood(?: of [a-z ]+)?|district|quarter|town|village|city|locality|human settlement|settlement(?: in [a-z ]+)?|ward(?: of [a-z ]+)?|commune(?: of [a-z ]+)?|quarter\/commune of [a-z ]+|kelurahan|municipality|census-designated place|barrio)$/i;
+// Wikidata kinds of a body of water.
+const WATER_KIND = /^(bay|gulf|sound|strait|sea|inlet|cove|fjord|lagoon)$/i;
+// Words in a sight's name that say it is itself a settlement or a part of town.
+const SETTLEMENT_WORDS = /\b(town|village|quarter|district|neighbou?rhood|suburb|barrio|old city|medina|bazaar|souk)\b/i;
+
+/**
+ * A page about a suburb, neighbourhood or town is not a sight that is something more specific
+ * (audit 2026-12-15):
+ *  - "Mount Eden" is the Auckland suburb, not the volcano "Maungawhau (Mount Eden)": a settlement page
+ *    stands only for a neighbourhood-type sight or one whose name (or one part of it) is the page's name;
+ *  - "Palermo, Buenos Aires" is the whole barrio, not its corner "Palermo Soho": a settlement page whose
+ *    name is the sight's name minus a distinctive word is the larger place the sight is in.
+ */
+export function settlementStandIn(poi, c, cityName = '') {
+  const kinds = c.wikidata?.p31 || [];
+  // A bay or a sound is the water, not the beach on its shore ("English Bay, Vancouver" for "English Bay
+  // Beach" put the point 860 m out in the bay): it stands only for a sight that is the water itself.
+  if (kinds.length && kinds.every((k) => WATER_KIND.test(String(k))) && !samePlace(poi.name, c.title, cityName, { parts: false })) return true;
+  if (!kinds.length || !kinds.every((k) => SETTLEMENT_KIND.test(String(k).toLowerCase()) || /gay village/i.test(k))) return false;
+  const same = samePlace(poi.name, c.title, cityName, { paren: false });
+  const placeLike = poi.category === 'neighborhood' || SETTLEMENT_WORDS.test(poi.name);
+  if (!placeLike && !same) return true;
+  if (same || nameParts(poi.name, { paren: false }).length > 1 || /\(/.test(poi.name) || SETTLEMENT_WORDS.test(poi.name)) return false;
+  const city = new Set(tokens(cityName));
+  const page = new Set(tokens(bareTitle(c.title)));
+  const missing = tokens(poi.name).filter((w) => !page.has(w) && !city.has(w));
+  return [...page].every((w) => tokens(poi.name).includes(w) || city.has(w)) && missing.some((w) => !GENERIC.has(w));
+}
+
 /** Which tolerance a sight gets, from its category, the words in its name and the matched title, and the page's Wikidata kinds. */
 export function toleranceClass(poi, title = '', kinds = []) {
   const text = `${poi.name} ${title}`;
@@ -157,6 +217,9 @@ export function sourceUrl(candidate, point = candidatePoint(candidate)) {
   return `https://www.wikidata.org/wiki/${candidate.qid}`;
 }
 
+/** A Wikidata P625 precision at or above this (about 550 m) is too coarse to confirm a point. */
+export const COARSE_DEG = 0.005;
+
 /** Decimal places a coordinate was published with (31.21 -> 2). */
 export function decimals(x) {
   const m = String(x).match(/\.(\d+)$/);
@@ -177,7 +240,9 @@ export function arcMinutePoint(p) {
 export function candidatePoint(c) {
   const wd = c.wikidata && Number.isFinite(c.wikidata.lat) && Number.isFinite(c.wikidata.lon) ? c.wikidata : null;
   // 31.2, 35.3625 is 31.2000 with the zeros dropped, so one fine figure is enough; a whole-minute point is coarse.
-  const fine = (p) => Math.max(decimals(p.lat), decimals(p.lon)) >= 3 && !arcMinutePoint(p);
+  // Wikidata also states the precision of P625 in degrees: -36.8412, 174.756 stated to 0.0112 deg (Wynyard
+  // Quarter) is a +-1 km point whatever its digits say (audit 2026-12-15).
+  const fine = (p) => Math.max(decimals(p.lat), decimals(p.lon)) >= 3 && !arcMinutePoint(p) && !(p.precision >= COARSE_DEG);
   if (Number.isFinite(c.lat) && Number.isFinite(c.lon)) {
     if (fine(c)) return { lat: c.lat, lon: c.lon, from: 'Wikipedia' };
     if (wd && fine(wd)) return { lat: wd.lat, lon: wd.lon, from: 'Wikidata P625' };
@@ -211,7 +276,7 @@ export function wrongKind(poi, c) {
 
 /**
  * Picks the best candidate for a sight and says what to record.
- * evidence: { poi, dest: { name, lat, lon, countryCode }, retrieved: 'YYYY-MM-DD', alias?: string,
+ * evidence: { poi, dest: { name, lat, lon, countryCode }, retrieved: 'YYYY-MM-DD', alias?: string, rejected?: [titles],
  *             candidates: [{ title, qid, lat, lon, description, disambiguation, via, wikidata?: { lat, lon, p31: [labels] } }] }
  * Returns { status: 'confirmed' | 'review' | 'unconfirmed', candidate?, distance?, tolerance?, reason, entry }.
  * 'review' means a page names the sight but puts it outside the tolerance (or shows a GCJ-02
@@ -228,12 +293,19 @@ export function decide(evidence) {
     if (!point) continue;
     const byAlias = alias && c.title && c.title === alias;
     if (alias && !byAlias) continue; // a reviewed alias says which page is the sight; no other page stands in
+    if (c.title && (evidence.rejected || []).includes(c.title)) continue; // a person found this page is not the sight
     const byName = c.title && namesMatch(poi.name, c.title, dest.name) && !wrongKind(poi, c);
     const byRedirect = c.via === 'title' && c.redirectFrom && namesMatch(poi.name, c.redirectFrom, dest.name) && !wrongKind(poi, c);
     if (!byAlias && !byName && !byRedirect) continue;
     if (!byAlias && c.title && tokens(bareTitle(c.title)).join(' ') === tokens(dest.name).join(' ')) continue; // the city's own article
+    if (!byAlias && settlementStandIn(poi, c, dest.name)) continue; // the suburb or barrio the sight is in, not the sight
     const distance = distanceM(poi.lat, poi.lon, point.lat, point.lon);
-    const cls = toleranceClass(poi, c.title || '', c.wikidata?.p31 || []);
+    // The page's own words and kinds set the class only when the page is the sight itself: a containing
+    // island, village or suburb, or one part of an "A and B" sight, must not lend its 3 km to a building
+    // ("Palm Jumeirah" for "Palm Jumeirah and The View at The Palm", "Nagarkot" for the Nagarkot
+    // viewpoint; audit 2026-12-15).
+    const same = c.title && samePlace(poi.name, c.title, dest.name, { parts: false });
+    const cls = toleranceClass(poi, same ? c.title : '', same ? c.wikidata?.p31 || [] : []);
     const item = { c, point, distance, cls, tolerance: TOLERANCE_M[cls], how: byAlias ? 'alias' : byName ? 'name' : 'redirect' };
     // A same-named page more than 90 km from the city (the dataset's own rule) is another place.
     (distanceM(dest.lat, dest.lon, point.lat, point.lon) > 90000 ? far : named).push(item);

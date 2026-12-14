@@ -508,7 +508,7 @@
     "checked": "2026-12-15",
     "status": "confirmed",
     "source": "https://en.wikipedia.org/wiki/Akrotiri_(prehistoric_city)",
-    "note": "Wikipedia 'Akrotiri (prehistoric city)' (matched by a reviewed alias: 'Akrotiri (prehistoric city)') gives 36.3514, 25.4036, about 35 m from the file point; Wikidata Q421232: ancient city, archaeological site; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+    "note": "Wikipedia 'Akrotiri (prehistoric city)' (matched by a reviewed alias: 'Akrotiri (prehistoric city)') gives 36.3514, 25.4036, about 35 m from the file point; Wikidata Q421232: ancient city, archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "santorini-red-beach",
@@ -550,14 +550,14 @@
     "checked": "2026-12-15",
     "status": "confirmed",
     "source": "https://en.wikipedia.org/wiki/Fira",
-    "note": "Wikipedia 'Fira' (matched by a reviewed alias: 'Fira') gives 36.42, 25.4317, about 385 m from the file point; Wikidata Q617169: town, village; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+    "note": "Wikipedia 'Fira' (matched by a reviewed alias: 'Fira') gives 36.42, 25.4317, about 385 m from the file point; Wikidata Q617169: town, village; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "santorini-pyrgos",
     "checked": "2026-12-15",
     "status": "confirmed",
     "source": "https://en.wikipedia.org/wiki/Pyrgos_Kallistis",
-    "note": "Wikipedia 'Pyrgos Kallistis' (matched by a reviewed alias: 'Pyrgos Kallistis') gives 36.3831, 25.4494, about 50 m from the file point; Wikidata Q7263523: village; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+    "note": "Wikipedia 'Pyrgos Kallistis' (matched by a reviewed alias: 'Pyrgos Kallistis') gives 36.3831, 25.4494, about 50 m from the file point; Wikidata Q7263523: village; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   },
   {
     "id": "santorini-ancient-thera",
@@ -781,6 +781,6 @@
     "checked": "2026-12-15",
     "status": "confirmed",
     "source": "https://en.wikipedia.org/wiki/K%C3%B8dbyen",
-    "note": "Wikipedia 'Kødbyen' (matched by a reviewed alias: 'Kødbyen') gives 55.6675, 12.5597, about 40 m from the file point; Wikidata Q6454070: neighborhood, gay village; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+    "note": "Wikipedia 'Kødbyen' (matched by a reviewed alias: 'Kødbyen') gives 55.6675, 12.5597, about 40 m from the file point; Wikidata Q6454070: neighborhood, gay village; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
   }
 ]

@@ -81,7 +81,7 @@
     "checked": "2026-12-15",
     "status": "confirmed",
     "source": "https://www.wikidata.org/wiki/Q627886",
-    "note": "Wikidata Q627886 (P625, for Wikipedia 'Bells Beach') gives -38.3669, 144.2847, about 125 m from the file point; Wikidata Q627886: locality; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+    "note": "Wikidata Q627886 (P625, for Wikipedia 'Bells Beach') gives -38.3669, 144.2847, about 125 m from the file point; Wikidata Q627886: locality; within the 1.0 km tolerance for an area."
   },
   {
     "id": "auckland-sky-tower",
@@ -114,9 +114,9 @@
   {
     "id": "auckland-viaduct-harbour",
     "checked": "2026-12-15",
-    "status": "confirmed",
-    "source": "https://www.wikidata.org/wiki/Q16903758",
-    "note": "Wikidata Q16903758 (P625, for Wikipedia 'Wynyard Quarter') gives -36.8412, 174.756, about 185 m from the file point; Wikidata Q16903758: suburb; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikidata Q16903758 (P625, for Wikipedia 'Wynyard Quarter') gives -36.8412, 174.756, about 185 m from the file point; Wikidata Q16903758: suburb; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run confirmed it against Wikidata's point for Wynyard Quarter, whose stated precision is 0.011 deg (about 1.2 km): too coarse to confirm."
   },
   {
     "id": "auckland-fish-market",
@@ -129,8 +129,8 @@
     "id": "auckland-mount-eden",
     "checked": "2026-12-15",
     "status": "confirmed",
-    "source": "https://en.wikipedia.org/wiki/Mount_Eden",
-    "note": "Wikipedia 'Mount Eden' gives -36.877, 174.764, about 75 m from the file point; Wikidata Q477145: suburb; Wikidata P625 is 890 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+    "source": "https://en.wikipedia.org/wiki/Maungawhau_/_Mount_Eden",
+    "note": "Wikipedia 'Maungawhau / Mount Eden' gives -36.877, 174.764, about 75 m from the file point; Wikidata Q19875408: dormant volcano, park; Wikidata P625 is 140 m from the Wikipedia point; within the 1.0 km tolerance for an area. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run cited the suburb article 'Mount Eden'; the rerun cites the volcano's own article, checked by hand at -36.877, 174.764."
   },
   {
     "id": "auckland-one-tree-hill",
@@ -149,16 +149,16 @@
   {
     "id": "auckland-mission-bay",
     "checked": "2026-12-15",
-    "status": "confirmed",
-    "source": "https://en.wikipedia.org/wiki/Mission_Bay,_New_Zealand",
-    "note": "Wikipedia 'Mission Bay, New Zealand' gives -36.8482, 174.8306, about 140 m from the file point; Wikidata Q3316720: suburb; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Mission Bay Beach Auckland\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Northcote, Auckland', 'Mission Bay', 'Mission Bay, New Zealand', 'Kohimarama'. Value left unchanged. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run confirmed it against the suburb page 'Mission Bay, New Zealand'; a suburb page no longer stands for a sight in it unless it has the sight's name. The point is not shown to be wrong; it needs a source for the beach itself."
   },
   {
     "id": "auckland-ponsonby-road",
     "checked": "2026-12-15",
-    "status": "confirmed",
-    "source": "https://en.wikipedia.org/wiki/Ponsonby,_New_Zealand",
-    "note": "Wikipedia 'Ponsonby, New Zealand' (Wikipedia redirects 'Ponsonby Road' here) gives -36.852, 174.739, about 675 m from the file point; Wikidata Q7227974: suburb; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Ponsonby Road Auckland\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Ponsonby, New Zealand'. Value left unchanged. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run confirmed it against the suburb 'Ponsonby, New Zealand' (what 'Ponsonby Road' redirects to), not the road."
   },
   {
     "id": "auckland-kelly-tarltons",

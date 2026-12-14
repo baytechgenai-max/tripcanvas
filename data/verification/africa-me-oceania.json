@@ -464,9 +464,9 @@
   {
     "id": "dubai-the-view-at-the-palm",
     "checked": "2026-12-15",
-    "status": "confirmed",
-    "source": "https://en.wikipedia.org/wiki/Palm_Jumeirah",
-    "note": "Wikipedia 'Palm Jumeirah' (matched by a reviewed alias: 'Palm Jumeirah') gives 25.1181, 55.1333, about 750 m from the file point; Wikidata Q277294: artificial island, archipelago, land reclamation; Wikidata P625 is 145 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Palm Jumeirah and The View at The Palm Dubai\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Palm Islands', 'Palm Jumeirah', 'Atlantis, The Palm', 'Palm Monorail'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run confirmed it against 'Palm Jumeirah' (the whole artificial archipelago, 750 m away, with a 3 km tolerance) through an alias. The pin marks The View at The Palm, one building, so the alias was withdrawn."
   },
   {
     "id": "dubai-kite-beach",
@@ -522,7 +522,7 @@
     "checked": "2026-12-15",
     "status": "confirmed",
     "source": "https://en.wikipedia.org/wiki/Jebel_al-Madhbah",
-    "note": "Wikipedia 'Jebel al-Madhbah' (matched by a reviewed alias: 'Jebel al-Madhbah') gives 30.3219, 35.4475, about 330 m from the file point; Wikidata Q16849904: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+    "note": "Wikipedia 'Jebel al-Madhbah' (matched by a reviewed alias: 'Jebel al-Madhbah') gives 30.3219, 35.4475, about 330 m from the file point; Wikidata Q16849904: mountain; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
   {
     "id": "petra-little-petra",
@@ -541,9 +541,9 @@
   {
     "id": "petra-wadi-musa-restaurants",
     "checked": "2026-12-15",
-    "status": "confirmed",
-    "source": "https://en.wikipedia.org/wiki/Wadi_Musa",
-    "note": "Wikipedia 'Wadi Musa' (matched by a reviewed alias: 'Wadi Musa') gives 30.32, 35.4783, about 105 m from the file point; Wikidata Q2739446: human settlement; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Wadi Musa Town Centre Restaurants Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Beit Sahour', 'Tourism in Israel', 'Tourism in Jordan', 'Wadi Musa'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run confirmed it against the town article 'Wadi Musa' through an alias; a town's point (latitude to 2 decimals) does not place a group of restaurants, so the alias was withdrawn."
   },
   {
     "id": "petra-al-khubtha-trail",
@@ -655,7 +655,7 @@
     "checked": "2026-12-15",
     "status": "confirmed",
     "source": "https://en.wikipedia.org/wiki/Watsons_Bay",
-    "note": "Wikipedia 'Watsons Bay' gives -33.8427, 151.2813, about 180 m from the file point; Wikidata Q1002650: suburb, suburb; Wikidata P625 is 280 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+    "note": "Wikipedia 'Watsons Bay' gives -33.8427, 151.2813, about 180 m from the file point; Wikidata Q1002650: suburb, suburb; Wikidata P625 is 280 m from the Wikipedia point; within the 1.0 km tolerance for an area."
   },
   {
     "id": "sydney-blue-mountains",
@@ -690,7 +690,7 @@
     "checked": "2026-12-15",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Skyline Gondola (Bob's Peak) Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Skyline Enterprises', 'Queenstown, New Zealand', 'List of aerial tramways', 'Ben Lomond (Otago)'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Skyline Gondola (Bob's Peak) Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Queenstown, New Zealand', 'List of aerial tramways', 'Ben Lomond (Otago)', 'Queenstown Central'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
   },
   {
     "id": "queenstown-kawarau-bridge-bungy",
@@ -744,9 +744,9 @@
   {
     "id": "queenstown-hill-time-walk",
     "checked": "2026-12-15",
-    "status": "confirmed",
-    "source": "https://en.wikipedia.org/wiki/Queenstown_Hill",
-    "note": "Wikipedia 'Queenstown Hill' (matched by a reviewed alias: 'Queenstown Hill') gives -45.0083, 168.6928, about 1.2 km from the file point; Wikidata Q7271102: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Queenstown Hill' (matched by a reviewed alias: 'Queenstown Hill') gives -45.0083, 168.6928, about 1.2 km from the file point; Wikidata Q7271102: mountain; Wikidata P625 agrees; outside the 1.0 km tolerance. Value left unchanged; needs review. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run gave the walk the 3 km tolerance of the mountain article; it now keeps the 1 km tolerance of a hill trail, and the file point (the trailhead) is 1.2 km from the summit point."
   },
   {
     "id": "queenstown-wanaka",

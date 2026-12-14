@@ -1,0 +1,14 @@
+{
+  "rio-de-janeiro-jardim-botanico": {
+    "titles": [
+      "Jardim Botânico, Rio de Janeiro"
+    ],
+    "why": "Audit 2026-12-15: that page is the Rio neighbourhood named after the garden (Wikidata: neighbourhood in Rio de Janeiro), not the Rio de Janeiro Botanical Garden the sight is."
+  },
+  "vancouver-granville-island-public-market": {
+    "titles": [
+      "Granville Island"
+    ],
+    "why": "Audit 2026-12-15: that page is the whole Granville Island peninsula and shopping district; the sight is one building on it, so the island's point does not place the market."
+  }
+}

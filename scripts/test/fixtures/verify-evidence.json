@@ -896,5 +896,714 @@
     "via": "search"
    }
   ]
+ },
+ {
+  "poi": {
+   "id": "buenos-aires-palermo-soho",
+   "name": "Palermo Soho",
+   "lat": -34.5885,
+   "lon": -58.43,
+   "category": "neighborhood",
+   "durationHours": 2.5,
+   "costUSD": 0,
+   "bestTime": "evening",
+   "tags": [
+    "food",
+    "nightlife",
+    "shopping"
+   ],
+   "neighborhood": "Palermo",
+   "blurb": "Low-rise streets of boutiques, bars and parrillas around Plaza Serrano; dinner here starts after 9pm."
+  },
+  "dest": {
+   "name": "Buenos Aires",
+   "lat": -34.6037,
+   "lon": -58.3816,
+   "countryCode": "AR",
+   "region": "americas"
+  },
+  "retrieved": "2026-12-15",
+  "candidates": [
+   {
+    "title": "Palermo, Buenos Aires",
+    "qid": "Q1018128",
+    "description": "Neighborhood of Buenos Aires in C14, Argentina",
+    "disambiguation": false,
+    "via": "title",
+    "redirectFrom": "Palermo Soho",
+    "wikidata": {
+     "lat": -34.588888888889,
+     "lon": -58.430555555556,
+     "p31": [
+      "neighborhood of Buenos Aires",
+      "gay village",
+      "neighborhood"
+     ]
+    }
+   },
+   {
+    "title": "Buenos Aires",
+    "qid": "Q1486",
+    "lat": -34.60388889,
+    "lon": -58.38138889,
+    "description": "Capital and most populous city of Argentina",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "Soho (disambiguation)",
+    "qid": "Q223899",
+    "description": "Topics referred to by the same term",
+    "disambiguation": true,
+    "via": "search",
+    "wikidata": {
+     "p31": [
+      "Wikimedia disambiguation page"
+     ]
+    }
+   },
+   {
+    "title": "Neighbourhoods of Buenos Aires",
+    "qid": "Q851517",
+    "description": "",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "Palermo (Buenos Aires Underground)",
+    "qid": "Q3296629",
+    "lat": -34.5785,
+    "lon": -58.42566667,
+    "description": "Buenos Aires Underground station",
+    "disambiguation": false,
+    "via": "geo",
+    "wikidata": {
+     "lat": -34.5785,
+     "lon": -58.42566667,
+     "precision": 0.00002777777777778,
+     "p31": [
+      "metro station",
+      "underground station"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "poi": {
+   "id": "auckland-mount-eden",
+   "name": "Maungawhau (Mount Eden)",
+   "lat": -36.8766,
+   "lon": 174.7647,
+   "category": "viewpoint",
+   "durationHours": 1.5,
+   "costUSD": 0,
+   "bestTime": "afternoon",
+   "tags": [
+    "nature",
+    "photography",
+    "hiking"
+   ],
+   "neighborhood": "Mount Eden",
+   "blurb": "Grass-covered volcanic cone with a 50 m crater and a 360-degree view over the isthmus; walk up from the village in 20 minutes."
+  },
+  "dest": {
+   "name": "Auckland",
+   "lat": -36.8485,
+   "lon": 174.7633,
+   "countryCode": "NZ",
+   "region": "oceania"
+  },
+  "retrieved": "2026-12-15",
+  "candidates": [
+   {
+    "title": "Mount Eden",
+    "qid": "Q477145",
+    "lat": -36.877,
+    "lon": 174.764,
+    "description": "Suburb in Auckland, New Zealand",
+    "disambiguation": false,
+    "via": "search",
+    "wikidata": {
+     "lat": -36.882208,
+     "lon": 174.756418,
+     "precision": 0.000001,
+     "p31": [
+      "suburb"
+     ]
+    }
+   },
+   {
+    "title": "Mount Eden Prisons",
+    "qid": "Q15256768",
+    "lat": -36.8671543,
+    "lon": 174.7669029,
+    "description": "Two prison facilities in Mount Eden, Auckland, New Zealand",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "Maungawhau railway station",
+    "qid": "Q6920548",
+    "lat": -36.868056,
+    "lon": 174.759291,
+    "description": "Train station in Auckland, New Zealand",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "Mount Eden (disambiguation)",
+    "qid": "Q1950444",
+    "description": "Topics referred to by the same term",
+    "disambiguation": true,
+    "via": "search",
+    "wikidata": {
+     "p31": [
+      "Wikimedia disambiguation page"
+     ]
+    }
+   },
+   {
+    "title": "Maungawhau / Mount Eden",
+    "qid": "Q19875408",
+    "lat": -36.877,
+    "lon": 174.764,
+    "description": "Scoria cone in Auckland, New Zealand",
+    "disambiguation": false,
+    "via": "search",
+    "wikidata": {
+     "lat": -36.878167,
+     "lon": 174.764528,
+     "precision": 0.000001,
+     "p31": [
+      "dormant volcano",
+      "park"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "poi": {
+   "id": "auckland-viaduct-harbour",
+   "name": "Viaduct Harbour and Wynyard Quarter",
+   "lat": -36.8428,
+   "lon": 174.7565,
+   "category": "neighborhood",
+   "durationHours": 2,
+   "costUSD": 0,
+   "bestTime": "evening",
+   "tags": [
+    "food",
+    "nightlife",
+    "city"
+   ],
+   "neighborhood": "Wynyard Quarter",
+   "blurb": "Waterfront promenade of restaurants and bars around the America's Cup basin, with a fish market and Silo Park at the west end."
+  },
+  "dest": {
+   "name": "Auckland",
+   "lat": -36.8485,
+   "lon": 174.7633,
+   "countryCode": "NZ",
+   "region": "oceania"
+  },
+  "retrieved": "2026-12-15",
+  "candidates": [
+   {
+    "title": "Viaduct Harbour",
+    "qid": "Q16902640",
+    "lat": -36.843534,
+    "lon": 174.760015,
+    "description": "Suburb in Auckland, New Zealand",
+    "disambiguation": false,
+    "via": "search",
+    "wikidata": {
+     "lat": -36.8435,
+     "lon": 174.76,
+     "precision": 0.011225063485435,
+     "p31": [
+      "electoral precinct"
+     ]
+    }
+   },
+   {
+    "title": "Port of Auckland",
+    "qid": "Q1641895",
+    "lat": -36.843774,
+    "lon": 174.776859,
+    "description": "Company administering Auckland's harbour facilities",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "Wynyard Quarter",
+    "qid": "Q16903758",
+    "description": "Suburb of Auckland, New Zealand",
+    "disambiguation": false,
+    "via": "search",
+    "wikidata": {
+     "lat": -36.8412,
+     "lon": 174.756,
+     "precision": 0.011224725876708,
+     "p31": [
+      "suburb"
+     ]
+    }
+   },
+   {
+    "title": "Auckland CBD",
+    "qid": "Q951606",
+    "lat": -36.847,
+    "lon": 174.765,
+    "description": "Central business district in New Zealand",
+    "disambiguation": false,
+    "via": "search"
+   }
+  ]
+ },
+ {
+  "poi": {
+   "id": "busan-taejongdae",
+   "name": "Taejongdae Park",
+   "lat": 35.05,
+   "lon": 129.0831,
+   "category": "nature",
+   "durationHours": 2.5,
+   "costUSD": 3,
+   "bestTime": "morning",
+   "tags": [
+    "nature",
+    "hiking",
+    "photography"
+   ],
+   "neighborhood": "Yeongdo",
+   "blurb": "Clifftop park on the southern tip of Yeongdo, with a lighthouse, sea views and a small train around the loop."
+  },
+  "dest": {
+   "name": "Busan",
+   "lat": 35.1796,
+   "lon": 129.0756,
+   "countryCode": "KR",
+   "region": "asia"
+  },
+  "retrieved": "2026-12-15",
+  "alias": "Taejongdae",
+  "candidates": [
+   {
+    "title": "Taejongdae",
+    "qid": "Q490572",
+    "lat": 35.05,
+    "lon": 129.08305556,
+    "description": "Natural park in Busan, South Korea",
+    "disambiguation": false,
+    "via": "title",
+    "redirectFrom": "Taejongdae",
+    "wikidata": {
+     "lat": 35.05,
+     "lon": 129.083,
+     "precision": 0.010973113974128,
+     "p31": [
+      "urban park"
+     ]
+    }
+   },
+   {
+    "title": "Busan",
+    "qid": "Q16520",
+    "lat": 35.18,
+    "lon": 129.075,
+    "description": "City in South Korea",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "Japan–Korea Undersea Tunnel",
+    "qid": "Q483151",
+    "description": "Proposed tunnel connecting Japan and Korea",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "List of tourist attractions in South Korea",
+    "qid": "Q17062902",
+    "description": "",
+    "disambiguation": false,
+    "via": "search"
+   }
+  ]
+ },
+ {
+  "poi": {
+   "id": "auckland-ponsonby-road",
+   "name": "Ponsonby Road",
+   "lat": -36.851,
+   "lon": 174.7465,
+   "category": "food",
+   "durationHours": 2,
+   "costUSD": 30,
+   "bestTime": "evening",
+   "tags": [
+    "food",
+    "nightlife",
+    "shopping"
+   ],
+   "neighborhood": "Ponsonby",
+   "blurb": "Auckland's dining street, a long run of bistros, wine bars and boutiques in villas; busiest from Thursday to Saturday night."
+  },
+  "dest": {
+   "name": "Auckland",
+   "lat": -36.8485,
+   "lon": 174.7633,
+   "countryCode": "NZ",
+   "region": "oceania"
+  },
+  "retrieved": "2026-12-15",
+  "candidates": [
+   {
+    "title": "Ponsonby, New Zealand",
+    "qid": "Q7227974",
+    "lat": -36.852,
+    "lon": 174.739,
+    "description": "Suburb in Auckland, New Zealand",
+    "disambiguation": false,
+    "via": "title",
+    "redirectFrom": "Ponsonby Road",
+    "wikidata": {
+     "lat": -36.8524,
+     "lon": 174.739,
+     "precision": 0.0001,
+     "p31": [
+      "suburb"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "poi": {
+   "id": "kathmandu-nagarkot",
+   "name": "Nagarkot Viewpoint",
+   "lat": 27.715,
+   "lon": 85.52,
+   "category": "viewpoint",
+   "durationHours": 5,
+   "costUSD": 10,
+   "bestTime": "morning",
+   "tags": [
+    "nature",
+    "photography",
+    "hiking"
+   ],
+   "neighborhood": "Nagarkot",
+   "blurb": "Ridge village at about 2,100 m, 30 km east, with a wide Himalayan panorama on clear mornings; best October to March."
+  },
+  "dest": {
+   "name": "Kathmandu",
+   "lat": 27.7172,
+   "lon": 85.324,
+   "countryCode": "NP",
+   "region": "asia"
+  },
+  "retrieved": "2026-12-15",
+  "alias": "Nagarkot",
+  "candidates": [
+   {
+    "title": "Nagarkot",
+    "qid": "Q1025470",
+    "lat": 27.7236,
+    "lon": 85.5247,
+    "description": "Place in Bagmati Province, Nepal",
+    "disambiguation": false,
+    "via": "title",
+    "redirectFrom": "Nagarkot",
+    "wikidata": {
+     "lat": 27.718333333333,
+     "lon": 85.518055555556,
+     "p31": [
+      "ward of Nepal",
+      "village"
+     ],
+     "website": "http://www.nagarkot.com.np"
+    }
+   },
+   {
+    "title": "Bageshwari, Bhaktapur",
+    "qid": "Q4841555",
+    "lat": 27.7,
+    "lon": 85.48333333,
+    "description": "Village Development Committee in Bagmati Zone, Nepal",
+    "disambiguation": false,
+    "via": "geo"
+   },
+   {
+    "title": "Suntol",
+    "qid": "Q3417864",
+    "lat": 27.73,
+    "lon": 85.5,
+    "description": "Village of Shankharapur Municipality in No. 3, Nepal",
+    "disambiguation": false,
+    "via": "geo"
+   },
+   {
+    "title": "Nayagaun Deupur",
+    "qid": "Q3414833",
+    "lat": 27.71,
+    "lon": 85.57,
+    "description": "Village development committee in Bagmati Zone, Nepal",
+    "disambiguation": false,
+    "via": "geo"
+   }
+  ]
+ },
+ {
+  "poi": {
+   "id": "dubai-the-view-at-the-palm",
+   "name": "Palm Jumeirah and The View at The Palm",
+   "lat": 25.1136,
+   "lon": 55.1389,
+   "category": "viewpoint",
+   "durationHours": 1.5,
+   "costUSD": 27,
+   "bestTime": "afternoon",
+   "tags": [
+    "architecture",
+    "photography",
+    "city"
+   ],
+   "neighborhood": "Palm Jumeirah",
+   "blurb": "Observation deck 240 m up on level 52 of The Palm Tower, the only way to see the island's palm shape short of a flight; book online."
+  },
+  "dest": {
+   "name": "Dubai",
+   "lat": 25.2048,
+   "lon": 55.2708,
+   "countryCode": "AE",
+   "region": "middle-east"
+  },
+  "retrieved": "2026-12-15",
+  "alias": "Palm Jumeirah",
+  "candidates": [
+   {
+    "title": "Palm Jumeirah",
+    "qid": "Q277294",
+    "lat": 25.11805556,
+    "lon": 55.13333333,
+    "description": "Human-made archipelago in Dubai, UAE",
+    "disambiguation": false,
+    "via": "title",
+    "redirectFrom": "Palm Jumeirah",
+    "wikidata": {
+     "lat": 25.11722222222222,
+     "lon": 55.13444444444445,
+     "p31": [
+      "artificial island",
+      "archipelago",
+      "land reclamation"
+     ]
+    }
+   },
+   {
+    "title": "Palm Islands",
+    "qid": "Q211844",
+    "lat": 25.11694444,
+    "lon": 55.13194444,
+    "description": "Artificial islands in Dubai, UAE",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "Atlantis, The Palm",
+    "qid": "Q756690",
+    "description": "Luxury hotel resort in Dubai",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "Palm Monorail",
+    "qid": "Q1262923",
+    "description": "Monorail line in Dubai, United Arab Emirates",
+    "disambiguation": false,
+    "via": "search"
+   }
+  ]
+ },
+ {
+  "poi": {
+   "id": "vancouver-english-bay-beach",
+   "name": "English Bay Beach",
+   "lat": 49.2863,
+   "lon": -123.1432,
+   "category": "beach",
+   "durationHours": 1.5,
+   "costUSD": 0,
+   "bestTime": "evening",
+   "tags": [
+    "beach",
+    "romance",
+    "photography"
+   ],
+   "neighborhood": "West End",
+   "blurb": "Downtown's sunset beach, lined with logs to lean on; grab takeaway from Denman St and stay for dusk."
+  },
+  "dest": {
+   "name": "Vancouver",
+   "lat": 49.2827,
+   "lon": -123.1207,
+   "countryCode": "CA",
+   "region": "americas"
+  },
+  "retrieved": "2026-12-15",
+  "candidates": [
+   {
+    "title": "English Bay, Vancouver",
+    "qid": "Q1342795",
+    "lat": 49.28333333,
+    "lon": -123.15416667,
+    "description": "Bay in Vancouver, Canada",
+    "disambiguation": false,
+    "via": "title",
+    "redirectFrom": "English Bay Beach",
+    "wikidata": {
+     "lat": 49.2863,
+     "lon": -123.1719,
+     "precision": 0.0001,
+     "p31": [
+      "bay"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "poi": {
+   "id": "rio-de-janeiro-jardim-botanico",
+   "name": "Jardim Botanico (Botanical Garden)",
+   "lat": -22.9674,
+   "lon": -43.2243,
+   "category": "nature",
+   "durationHours": 2,
+   "costUSD": 14,
+   "bestTime": "morning",
+   "tags": [
+    "nature",
+    "photography",
+    "family"
+   ],
+   "neighborhood": "Jardim Botanico",
+   "blurb": "1808 botanical garden with an avenue of royal palms and an orchid house below Corcovado; mornings are coolest."
+  },
+  "dest": {
+   "name": "Rio de Janeiro",
+   "lat": -22.9068,
+   "lon": -43.1729,
+   "countryCode": "BR",
+   "region": "americas"
+  },
+  "retrieved": "2026-12-15",
+  "candidates": [
+   {
+    "title": "Rio de Janeiro",
+    "qid": "Q8678",
+    "lat": -22.91111111,
+    "lon": -43.20555556,
+    "description": "Second-largest city in Brazil",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "Rio de Janeiro (state)",
+    "qid": "Q41428",
+    "lat": -22.9,
+    "lon": -43.2,
+    "description": "State of Brazil",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "Jardim Botânico, Rio de Janeiro",
+    "qid": "Q2383714",
+    "lat": -22.96333333,
+    "lon": -43.22222222,
+    "description": "Neighborhood in Rio de Janeiro, Rio de Janeiro, Brazil",
+    "disambiguation": false,
+    "via": "search",
+    "wikidata": {
+     "lat": -22.96333333,
+     "lon": -43.22222222,
+     "precision": 0.00027777777777778,
+     "p31": [
+      "neighbourhood in Rio de Janeiro"
+     ]
+    }
+   },
+   {
+    "title": "Pontifical Catholic University of Rio de Janeiro",
+    "qid": "Q1857293",
+    "lat": -22.9793,
+    "lon": -43.23245,
+    "description": "Jesuit university in Rio de Janeiro, Brazil",
+    "disambiguation": false,
+    "via": "search"
+   },
+   {
+    "title": "Jardim Botânico",
+    "qid": "Q3162278",
+    "description": "Topics referred to by the same term",
+    "disambiguation": true,
+    "via": "search",
+    "wikidata": {
+     "p31": [
+      "Wikimedia disambiguation page"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "poi": {
+   "id": "vancouver-granville-island-public-market",
+   "name": "Granville Island Public Market",
+   "lat": 49.2726,
+   "lon": -123.135,
+   "category": "market",
+   "durationHours": 2,
+   "costUSD": 20,
+   "bestTime": "afternoon",
+   "tags": [
+    "food",
+    "shopping",
+    "art"
+   ],
+   "neighborhood": "Granville Island",
+   "blurb": "Covered market of produce, bakeries and seafood under the bridge; arrive by mini-ferry across False Creek."
+  },
+  "dest": {
+   "name": "Vancouver",
+   "lat": 49.2827,
+   "lon": -123.1207,
+   "countryCode": "CA",
+   "region": "americas"
+  },
+  "retrieved": "2026-12-15",
+  "candidates": [
+   {
+    "title": "Granville Island",
+    "qid": "Q1231423",
+    "lat": 49.27083333,
+    "lon": -123.13416667,
+    "description": "Peninsula and shopping district in Vancouver, BC, Canada",
+    "disambiguation": false,
+    "via": "title",
+    "redirectFrom": "Granville Island Public Market",
+    "wikidata": {
+     "lat": 49.271388888889,
+     "lon": -123.135,
+     "p31": [
+      "peninsula"
+     ]
+    }
+   }
+  ]
  }
 ]

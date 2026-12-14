@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { candidatePoint, correction, decide, decimals, distanceM, looksLikeGcj02, namesMatch, toleranceClass, tokens, TOLERANCE_M, wrongKind } from '../verify/match.mjs';
+import { candidatePoint, correction, decide, decimals, distanceM, looksLikeGcj02, namesMatch, samePlace, toleranceClass, tokens, TOLERANCE_M, wrongKind } from '../verify/match.mjs';
 
 const fixtures = JSON.parse(readFileSync(new URL('./fixtures/verify-evidence.json', import.meta.url), 'utf8'));
 const byId = new Map(fixtures.map((f) => [f.poi.id, f]));
@@ -119,7 +119,11 @@ test('recorded: an event article and a building named after a district are turne
 
 test('recorded: a GCJ-02 shift in Shanghai and a coarse source point are flagged, not confirmed', () => {
   assert.equal(decide(ev('shanghai-tianzifang')).reason, 'gcj02');
-  assert.equal(decide(ev('mumbai-juhu-beach')).reason, 'low-precision');
+  // Juhu Beach: the only page is the suburb "Juhu", published to 2 decimals. Since the 2026-12-15 audit
+  // the suburb is turned down before its precision is looked at; both rules keep the beach unconfirmed.
+  const juhu = ev('mumbai-juhu-beach');
+  assert.notEqual(decide(juhu).status, 'confirmed');
+  assert.ok(juhu.candidates.some((c) => c.title === 'Juhu' && candidatePoint(c).lowPrecision), 'the suburb point is coarse');
 });
 
 test('recorded: the Bou Inania correction moves the sight onto the source point', () => {
@@ -164,4 +168,66 @@ test('a reviewed correction cites the source and records old -> new', () => {
   assert.equal(fixed.entry.status, 'corrected');
   assert.match(fixed.entry.source, /^https:\/\//);
   assert.match(fixed.entry.note, /^lat\/lon -33\.8668, 151\.2153 -> -33\.8568, 151\.2151\./);
+});
+
+// Regressions from the independent audit of 2026-12-15 (reviews/2026-12-15-data-verification-audit.md):
+// each of these was written as "confirmed" by the first run. The fixtures are the evidence that run used.
+
+test('audit: a barrio is not the corner of it the sight names ("Palermo, Buenos Aires" for "Palermo Soho")', () => {
+  const r = decide(ev('buenos-aires-palermo-soho'));
+  assert.notEqual(r.status, 'confirmed');
+  assert.notEqual(r.candidate?.title, 'Palermo, Buenos Aires');
+});
+
+test('audit: the suburb "Mount Eden" is not the volcano "Maungawhau (Mount Eden)"', () => {
+  const e = ev('auckland-mount-eden');
+  const r = decide(e);
+  assert.equal(r.status, 'confirmed');
+  assert.equal(r.candidate.title, 'Maungawhau / Mount Eden');
+  e.candidates = e.candidates.filter((c) => c.title !== 'Maungawhau / Mount Eden');
+  assert.notEqual(decide(e).status, 'confirmed', 'the suburb page alone must not confirm the volcano');
+});
+
+test('audit: a Wikidata point whose stated precision is about 1 km cannot confirm (Wynyard Quarter, Taejongdae)', () => {
+  for (const id of ['auckland-viaduct-harbour', 'busan-taejongdae']) {
+    const r = decide(ev(id));
+    assert.equal(r.reason, 'low-precision', id);
+    assert.equal(r.entry.source, '', id);
+  }
+  assert.equal(candidatePoint({ title: 'x', wikidata: { lat: -36.8412, lon: 174.756, precision: 0.0112 } }).lowPrecision, true);
+  assert.equal(candidatePoint({ title: 'x', wikidata: { lat: -36.8412, lon: 174.756, precision: 0.0001 } }).lowPrecision, false);
+});
+
+test('audit: a suburb is not a street named after it ("Ponsonby, New Zealand" for "Ponsonby Road")', () => {
+  assert.notEqual(decide(ev('auckland-ponsonby-road')).status, 'confirmed');
+});
+
+test('audit: a containing village or island does not lend its 3 km tolerance to a viewpoint on it', () => {
+  // Both were reviewed aliases pointing at the larger place; the aliases are withdrawn, but even with
+  // the alias the sight keeps the tolerance of what it is (a viewpoint: 400 m).
+  const n = decide(ev('kathmandu-nagarkot'));
+  assert.equal(n.status, 'review');
+  assert.equal(n.tolerance, TOLERANCE_M.point);
+  const v = decide(ev('dubai-the-view-at-the-palm'));
+  assert.equal(v.status, 'review');
+  assert.equal(v.tolerance, TOLERANCE_M.point);
+  // A page that is the sight itself still sets the class: Wanaka the town, Kahlenberg the mountain.
+  assert.equal(toleranceClass({ name: 'Kahlenberg', category: 'viewpoint' }, 'Kahlenberg', ['mountain']), 'large');
+  assert.ok(samePlace('Torquay and Bells Beach', 'Bells Beach', 'Melbourne'));
+  assert.ok(!samePlace('Palm Jumeirah and The View at The Palm', 'Palm Jumeirah', 'Dubai', { parts: false }));
+  assert.ok(!samePlace('Nagarkot Viewpoint', 'Nagarkot', 'Kathmandu'));
+});
+
+test('audit: a bay is not the beach on its shore ("English Bay, Vancouver" for "English Bay Beach")', () => {
+  assert.notEqual(decide(ev('vancouver-english-bay-beach')).status, 'confirmed');
+});
+
+test('audit: a page a person rejected for a sight never confirms it (scripts/verify/rejections.json)', () => {
+  const rejections = JSON.parse(readFileSync(new URL('../verify/rejections.json', import.meta.url), 'utf8'));
+  for (const id of ['rio-de-janeiro-jardim-botanico', 'vancouver-granville-island-public-market']) {
+    const e = ev(id);
+    assert.equal(decide(e).status, 'confirmed', `${id}: the first run's evidence confirms it`);
+    assert.ok(rejections[id]?.why, `${id}: the rejection says why`);
+    assert.notEqual(decide({ ...e, rejected: rejections[id].titles }).status, 'confirmed', id);
+  }
 });
