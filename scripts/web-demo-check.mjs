@@ -121,7 +121,7 @@ try {
 
   // The starter trip from the form, planned by the in-page server on load.
   await titled(/^8 days: Tokyo/);
-  await page.waitForFunction(() => /798 of 888 sights/.test(document.getElementById('model-text').textContent));
+  await page.waitForFunction(() => /786 of 888 sights/.test(document.getElementById('model-text').textContent));
   const meta = await page.textContent('#model-meta');
   assert.match(meta, /^plan_trip: text [\d.]+ kB, structuredContent [\d.]+ kB/);
   console.log(`starter trip: "${await h1()}"; model panel: ${meta}`);

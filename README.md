@@ -44,7 +44,7 @@ To start your own App from it, see [docs/FORK_AS_TEMPLATE.md](docs/FORK_AS_TEMPL
 `npm run skeleton -- ../my-app` writes a minimal "hello" App with the same layout and the same
 AppBridge test harness, and `npm run skeleton:check` proves that skeleton builds and passes its e2e.
 
-The travel side is honest about its size: 66 cities and 888 sights, of which 798 are checked
+The travel side is honest about its size: 66 cities and 888 sights, of which 786 are checked
 against a source; the other sights and all train times are estimates (see [About the data](#about-the-data)).
 
 ## Why this one
@@ -232,8 +232,8 @@ Be aware of what this dataset is:
   bookable inventory.
 - The first version of the dataset was drafted with AI assistance. It passes automated checks and
   every coordinate sits on land, but it is **not yet verified line by line by people who know each
-  city**. Coordinates and closing days are being checked against outside sources: **798 of 888
-  sights (90%)** are checked so far, `npm run verification` prints the current coverage, and
+  city**. Coordinates and closing days are being checked against outside sources: **786 of 888
+  sights (89%)** are checked so far, `npm run verification` prints the current coverage, and
   `data/verification/` holds a source per checked sight. The other sights ship as **estimates**.
 - Train times come from a small graph of direct services whose durations are **estimates**, not yet
   checked against operators' timetables. They are good enough to choose between a train and a

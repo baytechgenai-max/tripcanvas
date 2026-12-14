@@ -75,7 +75,7 @@ First version.
   Train fares and CO2 follow the route's length.
   The durations are approximate and not yet checked against published timetables
   (see `data/SCHEMA.md`, "Rail timetable"); 0.1.0 ships them labelled as estimates.
-- Every tool result labels what is unverified: its text ends with "798 of 888 sights are checked
+- Every tool result labels what is unverified: its text ends with "786 of 888 sights are checked
   against a source; the rest, and all train times, are unverified estimates", the Markdown export
   ends with the same note, and `structuredContent.dataQuality` carries `estimates`,
   `verifiedSights`, `totalSights` and `railTimesVerified: false`. A test keeps the numbers in step
@@ -167,9 +167,12 @@ First version.
 
 - 66 cities and 888 points of interest, with closing days where well known.
 - Verification logs in `data/verification/`; run `npm run verification` for current coverage.
-  As of 2026-12-15, 798 of 888 sights (90%) are checked against an outside source and 20 were
+  As of 2026-12-15, 786 of 888 sights (89%) are checked against an outside source and 20 were
   corrected, including a GCJ-02 datum fix across Shanghai and Beijing (points roughly 500 m east
   of their WGS-84 position). Coordinates are WGS-84; see `data/SCHEMA.md`.
+- An independent audit of that pass (`reviews/2026-12-15-data-verification-audit.md`) found 12
+  confirmations against the wrong page, a larger place or a coarse point; they are unconfirmed
+  again (798 -> 786), and the matcher no longer makes those mistakes.
 - `scripts/verify-wikidata.mjs` checks the remaining sights against Wikipedia and Wikidata (cached,
   rate-limited requests; matching rules in `scripts/verify/match.mjs`, tested offline on recorded
   evidence). It writes "confirmed" only with a source URL and a retrieval date, and moves a sight

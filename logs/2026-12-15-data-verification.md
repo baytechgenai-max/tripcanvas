@@ -1,5 +1,10 @@
 # Data verification against Wikipedia and Wikidata — 2026-12-15
 
+> **Audit follow-up (same night):** an independent audit found 12 of this pass's confirmations
+> wrong or too coarse; they are unconfirmed again and the matcher is fixed. The count is now
+> **786 of 888**. See `reviews/2026-12-15-data-verification-audit.md`. The numbers below are this
+> pass as first run.
+
 Branch `data/verify-2026-12-15`. Scope: `data/`, `scripts/verify*`, the verified count in
 `backend/src/engine/provenance.ts` and the docs that quote it. Train times were not touched: all
 54 rail links remain unverified estimates.
