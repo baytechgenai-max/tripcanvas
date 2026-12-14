@@ -79,7 +79,7 @@ export function demoPage({ inBrowser = false, sights, cities } = {}) {
     <p class="small" id="context-meta">The view has not updated the model's context yet.</p>
     <pre id="context-text" hidden></pre>
   </details>
-  <iframe id="view" title="TripCanvas"></iframe>
+  <iframe id="view" title="TripCanvas" sandbox="allow-scripts"></iframe>
   <p class="small">Data: ${facts}. Check prices, opening days and timetables before you travel.</p>
 </main>
 <script>

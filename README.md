@@ -20,9 +20,6 @@ Three layouts, here at phone width with a train that changes in London (more in 
 server both run in the page (no backend, no network requests after load), with a form in place
 of the AI model.
 
-**Or connect a client with nothing installed:** a hosted copy of the server answers at
-`https://tripcanvas-mcp.baytech-genai.workers.dev/mcp` (Streamable HTTP, stateless, no account,
-rate-limited; see [infra/remote/README.md](infra/remote/README.md)).
 
 ## The reference MCP App
 
@@ -78,6 +75,7 @@ against a source; the other sights and all train times are estimates (see [About
 
 Requires Node.js 20 or newer and Chrome only for the browser-based tests.
 
+<!-- quickstart -->
 ```bash
 npm install
 npm run build
@@ -106,6 +104,7 @@ so `npx tripcanvas-mcp` runs it once it is published.
 
 ### Streamable HTTP
 
+<!-- quickstart -->
 ```bash
 npm run start:http        # http://127.0.0.1:3001/mcp, health check at /health
 PORT=8080 HOST=0.0.0.0 TRIPCANVAS_ALLOWED_HOSTS=mcp.example.com npm run start:http
@@ -116,6 +115,7 @@ It binds loopback by default and rejects requests whose `Host` header is not in 
 
 ### In a browser, with no AI client
 
+<!-- quickstart -->
 ```bash
 npm run demo              # http://127.0.0.1:4173
 ```
@@ -128,6 +128,7 @@ the model, so you can plan, re-plan and export without connecting anything.
 The same page can also be built as a static site, with the MCP server running inside the page
 instead of in Node (this is the [hosted demo](https://tripcanvas-30u.pages.dev)):
 
+<!-- quickstart -->
 ```bash
 npm run web:build         # .web-demo/: index.html, host.js (server + dataset), view.html, _headers
 npm run web:check         # leak scan, then the folder in headless Chrome with its own CSP headers

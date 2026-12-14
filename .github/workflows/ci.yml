@@ -43,3 +43,18 @@ jobs:
       - run: npm run preview
       - run: npm run layout
       - run: npm run a11y
+
+  quickstart:
+    # The README quick start, followed literally on a fresh runner as a new user would from a clone
+    # (D4 launch gate). scripts/quickstart-check.mjs runs the README code blocks marked
+    # <!-- quickstart --> in order (install, build, both HTTP servers, the browser demo, the static
+    # demo build and its Chrome check), then checks the stdio server as the README's client config
+    # starts it, MCP and /health over HTTP, the Host allow-list, and the demo page. Oldest supported Node.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/quickstart-check.mjs
