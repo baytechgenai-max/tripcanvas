@@ -4,21 +4,24 @@
 itinerary inside your AI chat, built on the open MCP Apps standard. No API keys, no accounts,
 66 cities and 888 sights shipped as JSON.
 
-**Stage:** feature-complete 0.1.0, unreleased. The local suite is green; the owner decided the
-open questions on 2026-12-11 (below). Release is blocked on repo/CI/network steps and on the
-GitHub organization's name. This file is the single status/progress record — update it in place
+**Stage:** feature-complete 0.1.0, unreleased. The private repository
+(`baytechgenai-max/tripcanvas`) and CI exist, and CI is green on `main`; the owner decided the
+open questions on 2026-12-11 (below). Release is blocked on the npm name, the GitHub
+organization's name and publishing (Known gaps 2). Not yet run in a real chat host. This file is the single status/progress record — update it in place
 rather than adding new ones.
 
-_Last updated: 2026-12-15 (reference-App launch pieces: live browser demo, fork guide and skeleton; see Recent changes)._
+_Last updated: 2026-12-15 (claims fix: docs and numbers matched to the code and CI; see Recent changes)._
 
 ## Health
 
 | Area | State | Evidence |
 |---|---|---|
-| Build | green | view 350.7 kB single HTML (103.3 kB gzip; was 385.6 / 108.8 before round 1, 347.2 after; +0.7 kB forced-colour rules in round 2, +2.7 kB for the result gate in round 3), server 70.4 kB (esbuild; 67.3 before round 3, 69.2 before round 4) |
+| CI | green | `.github/workflows/ci.yml` on every push and PR: test (Node 20 and 22), browser (e2e, layout, a11y), quickstart. Last checked on `main`: run 49372930526 (commit b80d2db, 2026-12-15), all four jobs green |
+| Build | green | CI run 49372930526: view 350.9 kB single HTML (103.3 kB gzip), server `dist/index.js` 75.4 kB. History: view 350.7 kB (103.3 kB gzip; was 385.6 / 108.8 before round 1, 347.2 after; +0.7 kB forced-colour rules in round 2, +2.7 kB for the result gate in round 3), server 70.4 kB on 12-13 (esbuild; 67.3 before round 3, 69.2 before round 4) |
 | Types | green | `npm run typecheck` (backend + frontend) |
-| Engine tests | green | 86/86 (12-13 review adds 3 in `roundtrip.test.ts`: a request a plan echoes is accepted again and gives back the same trip, incl. the largest legal trips and 150 seeded ones; round 4 adds 4 input-limit tests in `limits.test.ts`, through the real SDK in memory: one over every limit refused with the field and limit named, round 3's floods refused in under 200 ms, requests at the limits accepted, every tool string bounded in the published schema; round 3 adds 6 hostile-input tests: prototype names, bounded and plain echoes, export escaping checked with `ical.js`; adds a 60 000-character destination turned down in under 300 ms, and the data-note check: verified share matches `data/verification/`), incl. 500-case fuzz, dataset invariants, 8 schedule-edge and 8 rail tests (one checks the graph: positive, listed once, one network per link, connected, symmetric routes) |
-| View tests | green | 97/97 (12-13 review adds 3 in `long-stay.test.mjs`: day steppers on a 45-day stay in every layout): malformed and markup-laden results in every layout (300 real results pass the gate, 600 seeded mutations per layout turned away or rendered cleanly, no element or `innerHTML` from text, oversized results turned away), theme resolution incl. the narrow rule, CSS-scope enforcement, focus targets, radio-group keys and markup, AA colour pairs and no hard-coded theme colours, journey text (`describeLeg`) and every layout rendering it, explore cards turning the globe on hover and focus in every layout, globe pin picking and N/P stepping, the packed land outline round-tripping exactly |
+| Engine tests | green | 95/95 in CI run 49372930526 (Node 20 and 22; 86/86 at the 12-13 review). History: (12-13 review adds 3 in `roundtrip.test.ts`: a request a plan echoes is accepted again and gives back the same trip, incl. the largest legal trips and 150 seeded ones; round 4 adds 4 input-limit tests in `limits.test.ts`, through the real SDK in memory: one over every limit refused with the field and limit named, round 3's floods refused in under 200 ms, requests at the limits accepted, every tool string bounded in the published schema; round 3 adds 6 hostile-input tests: prototype names, bounded and plain echoes, export escaping checked with `ical.js`; adds a 60 000-character destination turned down in under 300 ms, and the data-note check: verified share matches `data/verification/`), incl. 500-case fuzz, dataset invariants, 8 schedule-edge and 8 rail tests (one checks the graph: positive, listed once, one network per link, connected, symmetric routes) |
+| View tests | green | 98/98 in CI run 49372930526 (97/97 at the 12-13 review). History: (12-13 review adds 3 in `long-stay.test.mjs`: day steppers on a 45-day stay in every layout): malformed and markup-laden results in every layout (300 real results pass the gate, 600 seeded mutations per layout turned away or rendered cleanly, no element or `innerHTML` from text, oversized results turned away), theme resolution incl. the narrow rule, CSS-scope enforcement, focus targets, radio-group keys and markup, AA colour pairs and no hard-coded theme colours, journey text (`describeLeg`) and every layout rendering it, explore cards turning the globe on hover and focus in every layout, globe pin picking and N/P stepping, the packed land outline round-tripping exactly |
+| Script and Worker tests | green | scripts 29/29, Worker 5/5 in CI run 49372930526 (`npm run test:scripts`, `npm run test:worker`; part of `npm test`) |
 | MCP smoke | green | stdio + HTTP on a free port, foreign Host rejected, `GET`/`DELETE /mcp` 405, the SDK client connects with no errors, malformed / oversized bodies get JSON-RPC errors (400 / 413, no stack), a second server on a taken port exits 1, "constructor" is an unknown place (round 3), round 3's 3000-interest flood and a 5 MB name refused at validation, 40 unknown interests answer in under 40 kB with no control characters, a request at every limit (~52 kB) fits the HTTP body cap and one over gets the same error over HTTP (round 4), view under the 370 kB budget; also run (with `npm run examples`) against the packed tarball in `/tmp/tc-r2/pack` (12-12 round 2) |
 | Examples | green | `docs/EXAMPLES.md` matches live server output |
 | In-host e2e | green | AppBridge + headless Chrome: skeleton, narrow auto-pick → saved choice, Classic → Timeline → Compact switch, keyboard focus step and arrow keys in the tier/pace radio groups (plus a failed re-plan), train changes ("via London", taken and offered), Explore by keyboard with calls held in flight, and the globe (pick, N/P, browser keys, right press, reduced motion, no frames when settled, card focus), all in three layouts; no stale globe after the OS colour scheme flips or reduced motion is switched on mid-march (12-13); free ports; malformed results turned away with a toast; runs against any build (`TRIPCANVAS_E2E_VIEW`); the globe section runs alongside the host flow: 13.1–13.6 s (was 18–19), 12 of 12 runs green (8 alone, 4 as concurrent pairs) |
@@ -26,13 +29,13 @@ _Last updated: 2026-12-15 (reference-App launch pieces: live browser demo, fork 
 | Accessibility | green | axe-core 32/32, no violations (three layouts, placeholder, over-budget and rail fixtures); over-budget badge ~7:1 dark / 5.45:1 light; forced colours 6/6: a chosen switch is filled differently from the rest (was 0/6: identical in every layout); 6–7 s (was 12–14) |
 | Visual regression | green | panel 36/36 identical to `.ui-snapshot/record-2026-12-12-cpu.json` (the script's default; saved from the loop 5 build), 15 of 15 runs. The 1-in-8-runs pixel flake was GPU rasterization (11 of 2880 GPU captures off by 1–2 levels on corner pixels, 0 of 3240 on the CPU); snapshots now rasterize on the CPU, ~8 s (was 15). The 12-11 `record.json` is retired (Chrome 159 draws selects 4 px wider) |
 | Data | amber | 66 cities / 888 sights validate; verified 786/888 (89%, was 485), 20 corrected; checked 2026-12-15 against Wikipedia/Wikidata by `scripts/verify-wikidata.mjs` ([log](logs/2026-12-15-data-verification.md)), independently audited the same night ([review](reviews/2026-12-15-data-verification-audit.md): 12 wrong confirmations downgraded, matcher fixed); 102 sights and all rail times still ship labelled as estimates |
-| Engine speed | green | plan 0.10–0.44 ms (12-12 round 2, alternating A/B vs the previous resolver, load ~15): max trip 0.79–0.92 → 0.33–0.44 ms, 8 cities 0.61–0.67 → 0.33–0.39 ms (name lookup cached and bounded); a 90 kB destination 5.6 s → 12 ms over HTTP; round 3 fuzz (6000 engine calls, hostile input): max 86 → 21 ms, no call over 50 ms, responses at most 14 kB (was 1.9 MB) |
+| Engine speed | green | plan under a millisecond: 0.15–0.75 ms rerun under load by the 12-15 claims audit; 0.10–0.44 ms in 12-12 round 2 (alternating A/B vs the previous resolver, load ~15): max trip 0.79–0.92 → 0.33–0.44 ms, 8 cities 0.61–0.67 → 0.33–0.39 ms (name lookup cached and bounded); a 90 kB destination 5.6 s → 12 ms over HTTP; round 3 fuzz (6000 engine calls, hostile input): max 86 → 21 ms, no call over 50 ms, responses at most 14 kB (was 1.9 MB) |
 | View speed | green | main thread per second (A/B vs loop 5, 12-12): settled 12-city trip 21.5 → 12.3 ms, settled Explore and reduced motion ~6 → 0.0 ms, waiting spin 121 → 64 ms; 40-day re-render about a fifth faster; first paint flat (FCP 52 → 48 ms, globe first frame 28.5 → 30.5 ms, ranges overlap) |
 | Package | amber | real `npm pack -w backend` (12-12 round 2): 238.2 kB, 15 files, view byte-identical with all three layouts, tarball smoke + examples OK; packed before the server fixes of rounds 2 and 3, so re-pack at release |
 | Web demo | green | live at <https://tripcanvas-30u.pages.dev> (Cloudflare Pages project `tripcanvas`): the real server runs in the page; `npm run web:check` local and `--url` live green (starter trip, presets, re-plan from the view, Explore, typed trip, refused oversized input, axe on the page, no outside requests under CSP `connect-src 'none'`); leak scan clean; host.js 304 kB gzip (budget 360) |
-| Hosted endpoint | off | **Taken down 2026-12-15 01:00 HKT** (security review H1: it shared the account's daily Workers quota with live sites; see `key_decisions/2026-12-15-remote-endpoint.md`). Was: `https://tripcanvas-mcp.baytech-genai.workers.dev/mcp` (Cloudflare Workers free plan, baytech account; 2026-12-15): SDK client check `node infra/remote/check-remote.mjs` passes (initialize, 4 tools, `plan_trip`, the `ui://` view); Host check, 100 kB body cap, ~120 req/min per address plus in-code per-address/global/in-flight caps; free plan stops at 100k requests/day. Remove with `wrangler delete tripcanvas-mcp`. Details: `infra/remote/README.md`, `key_decisions/2026-12-15-remote-endpoint.md` |
+| Hosted endpoint | off | **Taken down 2026-12-15 01:00 HKT** (security review H1: it shared the account's daily Workers quota with live sites; see `key_decisions/2026-12-15-remote-endpoint.md`). No hosted endpoint is running and none is linked from the docs. While it ran (Cloudflare Workers free plan, 2026-12-15): SDK client check `node infra/remote/check-remote.mjs <url>` passed (initialize, 4 tools, `plan_trip`, the `ui://` view); Host check, 100 kB body cap, ~120 req/min per address plus in-code per-address/global/in-flight caps; free plan stops at 100k requests/day. Redeploy only to an isolated account (`infra/remote/README.md`, `ALLOWED_HOSTS` is now a placeholder). Details: `key_decisions/2026-12-15-remote-endpoint.md` |
 | Fork skeleton | green | `npm run skeleton:check`: 18 files, no travel code, typecheck, build, 5 MCP tests and the AppBridge e2e of the generated App, ~15 s |
-| Quick start (D4) | green | CI `quickstart` job (2026-12-15, branch `ci/quickstart`, PR #1): the README blocks marked `<!-- quickstart -->` run in order on a fresh ubuntu runner with Node 20 (install, build, both HTTP servers, the demo, web:build, web:check), then the stdio server from the README's config, `/health` and MCP over HTTP, the Host allow-list and the demo page are checked; 7 commands, 4 checks, 28 s. No README bug found. `scripts/quickstart-check.mjs`, `logs/2026-12-15-quickstart.md` |
+| Quick start (D4) | green | CI `quickstart` job, last green on `main` in run 49372930526 (first added on branch `ci/quickstart`, PR #1): the README blocks marked `<!-- quickstart -->` run in order on a fresh ubuntu runner with Node 20 (install, build, both HTTP servers, the demo, web:build, web:check), then the stdio server from the README's config, `/health` and MCP over HTTP, the Host allow-list and the demo page are checked; 7 commands, 4 checks, 28 s. No README bug found. `scripts/quickstart-check.mjs`, `logs/2026-12-15-quickstart.md` |
 | Container | amber | `tripcanvas:rehearsal-2026-12-11-loop4` (260 MB) predates loop 5; not rebuilt (local VM disk 99% full, no Docker commands run). Build context 1.5 MB |
 
 ## What ships today
@@ -59,6 +62,16 @@ _Last updated: 2026-12-15 (reference-App launch pieces: live browser demo, fork 
 
 ## Recent changes
 
+- **2026-12-15, claims fix** — docs only, no code path changed except `check-remote.mjs` (now needs
+  a URL) and the Worker's `ALLOWED_HOSTS` (a placeholder). From the
+  [claims audit](logs/2026-12-15-claims-fix.md): the placeholder org `ORG-TBD` (a real third-party
+  GitHub org) replaced by `baytechgenai-max` in `backend/package.json`, `backend/README.md` and the
+  CHANGELOG; `npx tripcanvas-mcp` marked as after the npm release (the name is not registered) with
+  the `node …/backend/dist/index.js` form instead; "renders its UI in Claude, ChatGPT …" and "a real
+  host" reworded (made for MCP Apps hosts, tested in the official `AppBridge` in headless Chrome, not
+  yet in a real host); `infra/remote/README.md` retitled "Deploying your own TripCanvas endpoint
+  (none is running)"; README's CI line, server size (75 kB) and this file's test counts, sizes and
+  release blockers refreshed from CI run 49372930526. [Log](logs/2026-12-15-claims-fix.md).
 - **2026-12-15, data verification audit** — an independent check of the 313 sights the matcher
   verified (random sample of 60, all 62 aliases, both corrections, then a fresh sample of 40 after
   the fix), each against the Wikipedia REST API and Wikidata. False positives in the first run: 3 of
@@ -79,7 +92,7 @@ _Last updated: 2026-12-15 (reference-App launch pieces: live browser demo, fork 
   [Log](logs/2026-12-15-data-verification.md), [decision](key_decisions/2026-12-15-wikidata-verification.md).
 - **2026-12-15, the reference MCP App (decision D6)** — no change to the server, engine or view.
   README gains "The reference MCP App" (each pattern with the files to read) and links the live
-  browser demo and the hosted MCP endpoint. `docs/FORK_AS_TEMPLATE.md`: start from a generated
+  browser demo. `docs/FORK_AS_TEMPLATE.md`: start from a generated
   skeleton (`npm run skeleton -- ../my-app`) or fork and cut down (rename / delete / keep tables).
   Static web demo (`npm run web:build`, `web:check`): the MCP server runs in the page over the SDK's
   in-memory transport, deployed to <https://tripcanvas-30u.pages.dev> and checked there in headless
@@ -153,7 +166,8 @@ _Last updated: 2026-12-15 (reference-App launch pieces: live browser demo, fork 
   `structuredContent`, a test that keeps 485/888 in step with the logs, a smoke assertion);
   README, `backend/README.md`, `docs/EXAMPLES.md` (intro only; the quoted output is unchanged),
   `docs/ARCHITECTURE.md`, `data/SCHEMA.md`, CHANGELOG; `backend/package.json` gains `author`
-  and `ORG-TBD` placeholder `repository` / `homepage` / `bugs`. `LICENSE` already named
+  and placeholder `repository` / `homepage` / `bugs` (`ORG-TBD`, a real third-party org; replaced
+  by `baytechgenai-max` on 12-15). `LICENSE` already named
   "TripCanvas contributors" (and the package copy matches).
 - **2026-12-11, loop 5** — Interaction pass on Explore and the globe, nine fixes with tests or e2e
   steps: a second change while a call is in flight was dropped (two quick arrows ended on the
@@ -211,16 +225,21 @@ _Last updated: 2026-12-15 (reference-App launch pieces: live browser demo, fork 
 ## Known gaps / next
 
 1. **Data verification: 102 sights left (known gap)** — 786/888 (89%) after the 12-15 Wikipedia/Wikidata
-   pass and its audit (12 of the pass's confirmations were wrong or too coarse and are back to unconfirmed). The rest have no Wikipedia page with coordinates (67: experiences, small bars and markets),
-   a source point too coarse to judge (11), sources that disagree or name a bigger place (10), one
-   GCJ-02 suspect (Nanjing Road) and one namesake. Each log entry says which. They need OpenStreetMap
+   pass and its audit. Of the 102: 12 the audit downgraded (the pass confirmed them, but the source
+   was too coarse or named a bigger place; [review](reviews/2026-12-15-data-verification-audit.md)),
+   and 90 the pass left unconfirmed: no Wikipedia page with coordinates (67: experiences, small bars
+   and markets), a source point too coarse to judge (11), sources that disagree or name a bigger
+   place (10), one GCJ-02 suspect (Nanjing Road) and one namesake. Each log entry says which. They need OpenStreetMap
    or a person who knows the city; `node scripts/verify-wikidata.mjs --review` lists them, and a
    reviewed alias or correction plus a rerun (cached) records the result.
 2. **Release blockers** ([readiness review](reviews/2026-12-11-release-readiness.md)):
-   - no repository yet: nothing to tag; `backend/package.json` `repository` / `homepage` / `bugs`
-     and the `backend/README.md` source link use the `ORG-TBD` placeholder until the org is named;
-   - CI not enabled: copy `infra/github/workflows/ci.yml` to `.github/workflows/`, get one green run;
-   - clean install from the registry and the `tripcanvas-mcp` npm name check both need network;
+   - done 12-15: private repository `baytechgenai-max/tripcanvas`; CI enabled and green (run
+     49372930526); `backend/package.json` `repository` / `homepage` / `bugs` and the
+     `backend/README.md` source link point there (interim home, decision N4 of the 12-15 go-live log);
+   - GitHub organization not named: transfer the repository and update those fields;
+   - npm name: `tripcanvas-mcp` is free on npm (registry 404 on 12-15) but not reserved; until it is
+     published the docs say not to run `npx tripcanvas-mcp`;
+   - clean install from the registry after publishing;
    - then tag v0.1.0 (the first published version; no bump), publish (`npm publish -w backend`,
      `--provenance` from CI).
 3. **Rail durations unverified (known gap, shipped as estimates)** — all 54 links in `RAIL_LINKS`
@@ -250,8 +269,8 @@ _Last updated: 2026-12-15 (reference-App launch pieces: live browser demo, fork 
   "TripCanvas contributors".
 - Records: [owner decisions](key_decisions/2026-12-11-owner-decisions.md).
 
-**Still pending:** the GitHub organization's name (replace `ORG-TBD` in `backend/package.json`
-and `backend/README.md`).
+**Still pending:** the GitHub organization's name (the package fields point at the interim
+`baytechgenai-max/tripcanvas` until then).
 
 ## Verify it
 

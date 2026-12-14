@@ -44,6 +44,11 @@ Recorded in `key_decisions/2026-12-11-owner-decisions.md` and
 
 ## Blocks 0.1.0
 
+> **Update 2026-12-15:** the repository exists (private, `baytechgenai-max/tripcanvas`), CI is
+> enabled and green, the package fields point at that interim home instead of `ORG-TBD` (a real
+> third-party org), and `tripcanvas-mcp` was free on npm (404). Current blocker list: `STATUS.md`,
+> Known gaps 2.
+
 - [ ] **No repository yet.** The project is not a git repo, so there is nothing to tag. `backend/package.json`
       `repository`, `homepage` and `bugs` and the `backend/README.md` source link now use the marked placeholder
       `ORG-TBD` (added 2026-12-11); replace it with the organization's name once given, before packing for publish.

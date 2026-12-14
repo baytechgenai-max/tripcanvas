@@ -1,34 +1,42 @@
-# TripCanvas as a remote MCP endpoint
+# Deploying your own TripCanvas endpoint (none is running)
 
-A public HTTPS endpoint anyone can add to a chat app in a minute, with nothing to install:
+**No hosted TripCanvas endpoint is running.** A test deployment on Cloudflare Workers was taken
+down on 2026-12-15: it shared one account's daily Workers quota with live sites (see
+`key_decisions/2026-12-15-remote-endpoint.md`). Its old address no longer answers; do not add it
+to a chat app.
 
-**Not running.** It was taken down on 2026-12-15 (it shared the account's daily Workers quota with live sites; see `key_decisions/2026-12-15-remote-endpoint.md`). It used to answer at `https://tripcanvas-mcp.baytech-genai.workers.dev/mcp`.
+This page is how to deploy one yourself: a public HTTPS endpoint that can be added to a chat app
+with nothing to install. Deploy it only to a Cloudflare account that runs nothing else (or behind a
+custom domain with a WAF rate-limit rule), because refused requests still count toward the
+account's daily quota. To try TripCanvas today, run it locally (see the main README).
 
 Streamable HTTP, stateless, read-only, no authentication, no API keys, no storage. It runs the same
 server as `tripcanvas-mcp --http` (`backend/src/server.ts`, unchanged) on Cloudflare Workers (free
 plan). `GET /` describes the endpoint, `GET /health` answers `{ ok, name, version, limits }`.
 
-## Add it to a chat app
+## Add your deployment to a chat app
+
+Use your own deployment's URL (`https://<your-worker>.<your-subdomain>.workers.dev/mcp`). These
+steps are from the hosts' documentation; TripCanvas has not been run in these hosts yet.
 
 | App | Where | What to enter |
 |---|---|---|
-| Claude (claude.ai, desktop app) | Settings → Connectors → Add custom connector | Name `TripCanvas`, URL above, no OAuth |
-| ChatGPT (Plus/Pro/Business, developer mode on) | Settings → Apps & Connectors → Advanced → Developer mode, then Create | Name `TripCanvas`, MCP server URL above, Authentication: No authentication |
-| VS Code (GitHub Copilot agent mode) | `.vscode/mcp.json` | `{ "servers": { "tripcanvas": { "type": "http", "url": "<URL above>" } } }` |
+| Claude (claude.ai, desktop app) | Settings → Connectors → Add custom connector | Name `TripCanvas`, your URL, no OAuth |
+| ChatGPT (Plus/Pro/Business, developer mode on) | Settings → Apps & Connectors → Advanced → Developer mode, then Create | Name `TripCanvas`, MCP server URL: your URL, Authentication: No authentication |
+| VS Code (GitHub Copilot agent mode) | `.vscode/mcp.json` | `{ "servers": { "tripcanvas": { "type": "http", "url": "<your URL>" } } }` |
 
 Then ask: "Plan 6 days in Lisbon and Porto." The reply should carry the globe view.
 
 ## Check it from a terminal
 
 ```sh
-node infra/remote/check-remote.mjs                     # the live endpoint
-node infra/remote/check-remote.mjs https://host/mcp    # any deployment
+node infra/remote/check-remote.mjs https://host/mcp    # your deployment (the URL is required)
 ```
 
 It uses the official MCP SDK client: initialize, list tools, call `plan_trip`, read the
 `ui://tripcanvas/view.html` resource, then `/health`, `GET /mcp` (405) and an unknown path (404).
 
-## Limits (why it is safe to leave public)
+## Limits
 
 | Gate | Value | Answer |
 |---|---|---|
@@ -52,14 +60,14 @@ Measured on 2026-12-15: a burst of 400 calls in 3.7 s from one address got 342 �
 npm run build                         # view + backend
 node infra/cloudflare/build.mjs       # one Worker module: infra/cloudflare/dist/worker.js (1.3 MB, 361 kB gzip)
 cd infra/cloudflare && npx wrangler@4 deploy --config wrangler.toml
-node ../remote/check-remote.mjs
+node ../remote/check-remote.mjs https://<your-worker>.<your-subdomain>.workers.dev/mcp
 ```
 
 `build.mjs` bundles `infra/cloudflare/worker.ts` with the backend source as it is: `data.js` is swapped
 for `data-inline.ts` (the dataset bundled in) and `node:fs` for `fs-shim.ts` (the built view bundled
 in). Typecheck the Worker with `node_modules/.bin/tsc -p infra/cloudflare/tsconfig.json`.
-The account's `workers.dev` subdomain is `baytech-genai`; a different account needs `ALLOWED_HOSTS`
-changed to its hostname.
+Before deploying, set `ALLOWED_HOSTS` in `wrangler.toml` to your deployment's hostname: the value
+in the file is a placeholder, and any Host not listed gets 403.
 
 ## The Node server behind a proxy (Render, Fly, a VM)
 

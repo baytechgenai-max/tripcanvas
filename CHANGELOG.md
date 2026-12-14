@@ -188,8 +188,8 @@ First version.
 - A test that fails when a layout's CSS is unscoped or reaches outside its panel, a render-equivalence
   check for CSS refactors (`scripts/ui-snapshot.mjs`) and an A/B view-timing script (`scripts/view-timing.mjs`).
 - The npm package includes `LICENSE` (MIT, copyright TripCanvas contributors) and carries
-  `repository`, `homepage` and `bugs` fields whose GitHub organization is a marked placeholder
-  (`ORG-TBD`) until it is named.
+  `repository`, `homepage` and `bugs` fields pointing at `github.com/baytechgenai-max/tripcanvas`,
+  the interim home until the project's GitHub organization is named.
 - The e2e test and the browser demo pick free ports, so parallel runs cannot collide.
 - Tests fail when a colour pair misses AA or a theme stylesheet hard-codes a colour.
 - Rail tests pin approximate timetable durations, keep every shipped rail city on the rail graph,

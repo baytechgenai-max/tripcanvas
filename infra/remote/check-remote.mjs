@@ -2,10 +2,14 @@
 // Checks a deployed TripCanvas MCP endpoint with the official MCP SDK client:
 // initialize, list tools, call plan_trip, read the ui:// view resource, plus the HTTP edges
 // (/health, GET /mcp 405, foreign path 404). Exits 1 on any failure.
-// usage: node infra/remote/check-remote.mjs [https://host/mcp]
+// usage: node infra/remote/check-remote.mjs https://host/mcp   (required: no hosted endpoint is running)
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 
-const url = new URL(process.argv[2] ?? 'https://tripcanvas-mcp.baytech-genai.workers.dev/mcp');
+if (!process.argv[2]) {
+  console.error('usage: node infra/remote/check-remote.mjs https://host/mcp\n(no hosted TripCanvas endpoint is running; pass your own deployment\'s URL)');
+  process.exit(2);
+}
+const url = new URL(process.argv[2]);
 const ok = (cond, msg) => {
   if (!cond) {
     console.error(`FAIL ${msg}`);

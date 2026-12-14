@@ -1,4 +1,7 @@
-# Cloudflare Worker for the public TripCanvas MCP endpoint. Free plan only.
+# Cloudflare Worker for a public TripCanvas MCP endpoint. Free plan only. NOT DEPLOYED: the test
+# deployment was taken down on 2026-12-15 (see key_decisions/2026-12-15-remote-endpoint.md).
+# Deploy only to a Cloudflare account that runs nothing else: refused requests count toward the
+# account's shared daily Workers quota.
 # Build first:  npm run build && node infra/cloudflare/build.mjs
 # Deploy:       npx wrangler@4 deploy --config infra/cloudflare/wrangler.toml
 name = "tripcanvas-mcp"
@@ -9,8 +12,9 @@ workers_dev = true
 no_bundle = true
 
 [vars]
-# Hostnames the Worker answers on (Host check). Add a custom domain here if one is attached.
-ALLOWED_HOSTS = "tripcanvas-mcp.baytech-genai.workers.dev"
+# Hostnames the Worker answers on (Host check). Set this to your deployment's hostname
+# (<name>.<subdomain>.workers.dev, or a custom domain); until then every request gets 403.
+ALLOWED_HOSTS = "set-this-to-your-hostname.invalid"
 
 # Per-address limit shared across isolates (Workers Rate Limiting API). Written as an "unsafe"
 # binding because wrangler 4.33 does not know the [[ratelimits]] table yet; same binding.

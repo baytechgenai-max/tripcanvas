@@ -4,7 +4,7 @@ TripCanvas is an MCP server plus one HTML view. There is no database, no backend
 MCP server, and no network access at runtime.
 
 ```
-┌──────────────────────────── host (Claude, ChatGPT, VS Code, Goose …) ────────────────────────────┐
+┌─────────────────────────────────── host (any MCP Apps client) ───────────────────────────────────┐
 │                                                                                                  │
 │   model ──tools/call──▶ MCP client ──POST──▶ TripCanvas server (stdio or Streamable HTTP)          │
 │                              │                        │                                           │

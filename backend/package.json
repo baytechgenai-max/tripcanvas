@@ -7,12 +7,12 @@
   "author": "TripCanvas contributors",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ORG-TBD/tripcanvas.git",
+    "url": "git+https://github.com/baytechgenai-max/tripcanvas.git",
     "directory": "backend"
   },
-  "homepage": "https://github.com/ORG-TBD/tripcanvas#readme",
+  "homepage": "https://github.com/baytechgenai-max/tripcanvas#readme",
   "bugs": {
-    "url": "https://github.com/ORG-TBD/tripcanvas/issues"
+    "url": "https://github.com/baytechgenai-max/tripcanvas/issues"
   },
   "bin": {
     "tripcanvas-mcp": "dist/index.js"

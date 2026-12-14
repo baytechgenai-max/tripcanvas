@@ -37,7 +37,7 @@ one place and each tested:
 | **Accessibility.** Switches are real radio groups, keyboard focus survives re-renders, the globe works from the keyboard and announces its city, reduced motion and forced colours are honoured; axe-core runs on every layout. | [`frontend/src/ui/focus.ts`](frontend/src/ui/focus.ts), [`frontend/src/ui/dom.ts`](frontend/src/ui/dom.ts), [`scripts/a11y-check.mjs`](scripts/a11y-check.mjs), [docs/UI.md](docs/UI.md) |
 | **Offline data.** No API keys and no outbound requests: the dataset ships as JSON and the tests fail if the view requests anything outside its host. Every result says how much of the data is verified. | [`data/`](data/), [`backend/src/engine/provenance.ts`](backend/src/engine/provenance.ts) |
 | **Input limits.** Every string and list in every tool has a published size limit, so oversized input is refused at validation with the field and the limit named. | `INPUT_LIMITS` in [`server.ts`](backend/src/server.ts), [`backend/test/limits.test.ts`](backend/test/limits.test.ts) |
-| **Testing an App in a real host.** A host of about 120 lines around the official `AppBridge` embeds the built view in headless Chrome and drives it like a chat client would: tool input and results, calls back to the server, downloads, display modes, model-context updates. | [`scripts/e2e/host.ts`](scripts/e2e/host.ts), [`scripts/e2e-host.mjs`](scripts/e2e-host.mjs) |
+| **Testing an App in a test host.** A host of about 120 lines around the official `AppBridge` embeds the built view in headless Chrome and drives it like a chat client would: tool input and results, calls back to the server, downloads, display modes, model-context updates. | [`scripts/e2e/host.ts`](scripts/e2e/host.ts), [`scripts/e2e-host.mjs`](scripts/e2e-host.mjs) |
 | **Running with no server at all.** The same MCP server runs inside a web page over the SDK's in-memory transport, which is how the browser demo above is built. | [`scripts/web-demo/`](scripts/web-demo/), [`scripts/build-web-demo.mjs`](scripts/build-web-demo.mjs) |
 
 To start your own App from it, see [docs/FORK_AS_TEMPLATE.md](docs/FORK_AS_TEMPLATE.md):
@@ -50,7 +50,8 @@ against a source; the other sights and all train times are estimates (see [About
 ## Why this one
 
 - **It is an app, not a wall of text.** Built on the open [MCP Apps](https://github.com/modelcontextprotocol/ext-apps)
-  standard, so the same server renders its UI in Claude, ChatGPT and any other compliant host.
+  standard, made for hosts that support MCP Apps. So far the view has been tested in the official
+  `AppBridge` in headless Chrome (see above), not yet in a real chat host.
 - **Zero setup.** 66 cities and 888 points of interest ship in the repo as plain JSON. Nothing to
   sign up for, nothing to rate-limit.
 - **The UI talks back.** Switch budget tier, pace or how you travel between cities (train or the
@@ -68,7 +69,7 @@ against a source; the other sights and all train times are estimates (see [About
 - **It thinks about time.** With a start date, days are reordered so museums are not planned on the
   day they are closed; day trips start on arrival; sunrise treks and night shows keep their hour.
 - **Small and testable.** The view is one 351 kB HTML file (103 kB gzipped), the server bundle is
-  about 70 kB, the engine answers in well under a millisecond, and a settled globe redraws only its
+  about 75 kB, the engine answers in well under a millisecond, and a settled globe redraws only its
   moving route.
 
 ## Quick start
@@ -100,7 +101,8 @@ Claude Code: `claude mcp add tripcanvas node /absolute/path/to/tripcanvas/backen
 Any client that can launch a command over stdio works the same way.
 
 The server is also packaged for npm as `tripcanvas-mcp` (with the data and the built view inside),
-so `npx tripcanvas-mcp` runs it once it is published.
+but it is **not on npm yet** and the name is not registered: do not run `npx tripcanvas-mcp` until
+the npm release. Use the `node .../backend/dist/index.js` line above.
 
 ### Streamable HTTP
 
@@ -222,7 +224,8 @@ docker build -f infra/docker/Dockerfile -t tripcanvas .
 docker run --rm -p 3001:3001 tripcanvas
 ```
 
-To run CI, copy `infra/github/workflows/ci.yml` to `.github/workflows/ci.yml`.
+CI runs from `.github/workflows/ci.yml` (Ubuntu, Node 20 and 22, plus the browser checks and the
+quick start above); `infra/github/workflows/ci.yml` is the copy for forks.
 
 ## About the data
 

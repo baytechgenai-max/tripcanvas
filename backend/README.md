@@ -2,16 +2,21 @@
 
 Plan trips on a live globe inside your AI chat. A travel MCP App built on
 [MCP Apps](https://github.com/modelcontextprotocol/ext-apps): four tools plan an itinerary,
-explore destinations, look up a city and export to a calendar, plus an interactive globe view that renders in
-Claude, ChatGPT and any other compliant host.
+explore destinations, look up a city and export to a calendar, plus an interactive globe view for hosts
+that support MCP Apps. So far the view has been tested in the official `AppBridge` in headless Chrome,
+not yet in a real chat host.
 
 No API keys, no network calls: everything plans from the curated dataset bundled in this package.
 
 ## Run
 
+**Not on npm yet.** The `tripcanvas-mcp` name is not registered, so do not run
+`npx tripcanvas-mcp` until the npm release. Until then, build from a checkout of the repository
+and run the built file:
+
 ```bash
-npx tripcanvas-mcp            # stdio, for desktop clients
-npx tripcanvas-mcp --http     # Streamable HTTP on 127.0.0.1:3001/mcp
+node /absolute/path/to/tripcanvas/backend/dist/index.js            # stdio, for desktop clients
+node /absolute/path/to/tripcanvas/backend/dist/index.js --http     # Streamable HTTP on 127.0.0.1:3001/mcp
 ```
 
 Over HTTP the server is stateless: `POST /mcp` only (`GET` and `DELETE` answer 405, which MCP
@@ -22,10 +27,13 @@ Desktop client configuration:
 ```json
 {
   "mcpServers": {
-    "tripcanvas": { "command": "npx", "args": ["-y", "tripcanvas-mcp"] }
+    "tripcanvas": { "command": "node", "args": ["/absolute/path/to/tripcanvas/backend/dist/index.js"] }
   }
 }
 ```
+
+After the npm release, `npx tripcanvas-mcp` (and `"command": "npx", "args": ["-y", "tripcanvas-mcp"]`)
+will do the same without a checkout.
 
 Flags: `--http`, `--port <n>`, `--host <address>`, `--help`. Environment: `PORT`, `HOST`,
 `TRIPCANVAS_ALLOWED_HOSTS` (comma-separated Host allow-list), `TRIPCANVAS_DATA_DIR`,
@@ -46,5 +54,5 @@ Every result says so in its text and in `structuredContent.dataQuality`.
 
 ## License
 
-MIT, copyright TripCanvas contributors. Source: https://github.com/ORG-TBD/tripcanvas
-(`ORG-TBD` is a placeholder for the GitHub organization, not yet named).
+MIT, copyright TripCanvas contributors. Source: https://github.com/baytechgenai-max/tripcanvas
+(the interim home until the project's GitHub organization is named; the repository is private for now).

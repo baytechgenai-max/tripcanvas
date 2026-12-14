@@ -105,7 +105,7 @@ Do this when you want the layouts, the layout/accessibility/snapshot checks or t
 | `frontend/test/tokens.test.mjs`, `css-scope.test.mjs`, `focus.test.mjs`, `segmented.test.mjs`, `ui-config.test.mjs` | colour contrast of the tokens, per-layout CSS isolation, focus and keyboard rules |
 | `scripts/preview.mjs`, `layout-check.mjs`, `a11y-check.mjs`, `ui-snapshot.mjs` | overflow from 320 to 1100 px, axe-core, render equivalence; point their fixtures at your tool's results |
 | `scripts/demo.mjs`, `scripts/web-demo/`, `scripts/build-web-demo.mjs`, `scripts/web-demo-check.mjs` | the browser demos (below) |
-| `infra/` | Dockerfile and the CI workflow (copy `infra/github/workflows/ci.yml` to `.github/workflows/`) |
+| `infra/` | Dockerfile and the CI workflow (this repository runs it from `.github/workflows/ci.yml`; a fork copies `infra/github/workflows/ci.yml` there) |
 
 After each round of deleting, run `npm run typecheck && npm run build && npm test && npm run e2e`.
 

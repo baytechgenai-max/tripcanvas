@@ -39,3 +39,8 @@ organization that is not yet named, so `repository`, `homepage` and `bugs` in
 `backend/package.json` and the source link in `backend/README.md` use the marked placeholder
 `ORG-TBD`; replace it before publishing. Copyright holder: "TripCanvas contributors" (`LICENSE`,
 copied into the package by `scripts/build-backend.mjs`, and `author` in `backend/package.json`).
+
+**Update 2026-12-15.** `ORG-TBD` turned out to be an existing third-party GitHub organization, so
+the placeholder could have sent users to a stranger's code. It is replaced by the interim home
+`baytechgenai-max/tripcanvas` (decision N4 of the 2026-12-15 go-live log). The org decision itself
+is unchanged: transfer the repository once the organization is named and update the fields.
