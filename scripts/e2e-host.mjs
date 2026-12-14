@@ -1,0 +1,949 @@
+#!/usr/bin/env node
+// End-to-end test of the view inside a real MCP Apps host bridge, in headless Chrome.
+// The view's tool calls go: iframe -> AppBridge -> this runner -> the built MCP server over HTTP.
+// Usage: npm run build && node scripts/e2e-host.mjs [screenshot.png] [demo.png]
+//   screenshot.png: the test host after the export steps; demo.png: the browser demo (`npm run
+//   demo`) with its Japan preset, at 1200 x 900 and 2x, as in docs/screenshots/demo.png.
+// TRIPCANVAS_E2E_VIEW=<file.html> runs the same steps against another view build (A/B evidence).
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
+import { chromium } from 'playwright-core';
+import { startServer } from './free-port.mjs';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const shot = process.argv[2];
+const demoShot = process.argv[3];
+
+const bundle = await build({
+  entryPoints: [join(root, 'scripts', 'e2e', 'host.ts')],
+  bundle: true,
+  format: 'esm',
+  platform: 'browser',
+  target: 'es2022',
+  write: false,
+  logLevel: 'silent',
+});
+const hostJs = bundle.outputFiles[0].text;
+const viewHtml = readFileSync(process.env.TRIPCANVAS_E2E_VIEW ?? join(root, 'frontend', 'dist', 'index.html'), 'utf8');
+const hostHtml =
+  '<!doctype html><meta charset="utf-8"><title>TripCanvas test host</title>' +
+  '<body style="margin:0;background:#1e1d1b"><iframe id="view" style="width:100%;height:1400px;border:0"></iframe>' +
+  '<script type="module" src="/host.js"></script></body>';
+
+// The built server, reading the data snapshot that was bundled with it, on a port the OS picks
+// (fixed ports collided when two runs overlapped).
+const { child: mcp, url: MCP_URL } = await startServer(join(root, 'backend', 'dist', 'index.js'), {
+  env: { ...process.env, TRIPCANVAS_DATA_DIR: join(root, 'backend', 'assets', 'data', 'destinations') },
+});
+
+let rpcId = 0;
+async function mcpCall(params) {
+  const res = await fetch(`${MCP_URL}/mcp`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: ++rpcId, method: 'tools/call', params }),
+  });
+  const text = await res.text();
+  const line = text.split('\n').find((l) => l.startsWith('data: '));
+  const msg = JSON.parse(line ? line.slice(6) : text);
+  if (msg.error) throw new Error(msg.error.message ?? JSON.stringify(msg.error));
+  return msg.result;
+}
+
+const web = createServer(async (req, res) => {
+  try {
+    if (req.method === 'POST' && req.url === '/call') {
+      let body = '';
+      for await (const chunk of req) body += chunk;
+      const result = await mcpCall(JSON.parse(body));
+      res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(result));
+    } else if (req.url === '/') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(hostHtml);
+    } else if (req.url === '/host.js') {
+      res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' }).end(hostJs);
+    } else if (req.url.split('?')[0] === '/view.html') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(viewHtml);
+    } else if (req.url === '/favicon.ico') {
+      res.writeHead(204).end();
+    } else {
+      res.writeHead(404).end();
+    }
+  } catch (e) {
+    res.writeHead(500).end(String(e));
+  }
+});
+await new Promise((r) => web.listen(0, '127.0.0.1', r));
+const base = `http://127.0.0.1:${web.address().port}`;
+
+let browser;
+let code = 0;
+/** Page-level errors, kept outside the try so a timeout can report them. */
+let pageErrors;
+try {
+  browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const page = await browser.newPage({ viewport: { width: 800, height: 1400 } });
+  page.setDefaultTimeout(10_000);
+  pageErrors = [];
+  page.on('pageerror', (e) => pageErrors.push(String(e)));
+  // The view must be fully offline: anything that is not this test server is a failure.
+  const external = [];
+  page.on('request', (r) => {
+    const url = r.url();
+    if (!url.startsWith(base) && !url.startsWith('data:') && !url.startsWith('blob:')) external.push(url);
+  });
+  page.on('websocket', (ws) => external.push(ws.url()));
+  page.on('console', (m) => {
+    if (m.type() === 'error') pageErrors.push(m.text());
+  });
+
+  // 8. The globe, on the view opened standalone (no host; the test hands it results) with reduced
+  //    motion, in every layout: a click picks the pin where it is drawn (Osaka is drawn nudged off
+  //    Kyoto; clicks on the outer part of its pin used to pick Kyoto or nothing), N and P step through the cities and announce
+  //    them while focus stays on the globe, a jump opens Compact's folded day, keys with Ctrl or
+  //    Meta are left to the browser, keyboard focus on an explore card turns the globe to it, and
+  //    a settled globe draws no frames.
+  //    It needs nothing from the host page, so it runs in its own context alongside steps 0-7
+  //    (round 3: e2e 18 -> ~13 s) and reports in its place at the end.
+  const globeSection = (async () => {
+    const trip = (await mcpCall({ name: 'plan_trip', arguments: { destinations: ['Tokyo', 'Kyoto', 'Osaka'], days: 8, startDate: '2027-04-05' } })).structuredContent;
+    const explore = (await mcpCall({ name: 'explore_destinations', arguments: { month: 10, interests: ['food'], limit: 5 } })).structuredContent;
+    const ctx = await browser.newContext({ viewport: { width: 800, height: 900 }, reducedMotion: 'reduce' });
+    // Count draws on the globe's canvas (its clearRect starts every frame), and animation frames
+    // asked for: a settled globe should not even keep a frame loop ticking.
+    await ctx.addInitScript(() => {
+      window.__draws = 0;
+      window.__frames = 0;
+      const raf = window.requestAnimationFrame;
+      window.requestAnimationFrame = function (cb) {
+        window.__frames++;
+        return raf.call(window, cb);
+      };
+      const clear = CanvasRenderingContext2D.prototype.clearRect;
+      CanvasRenderingContext2D.prototype.clearRect = function (...a) {
+        if (this.canvas.classList?.contains('globe')) window.__draws++;
+        return clear.apply(this, a);
+      };
+    });
+    const missed = [];
+    const want = (ok, message) => ok || missed.push(message);
+    const lines = [];
+    try {
+      for (const id of ['classic', 'timeline', 'compact']) {
+        const sp = await ctx.newPage();
+        sp.setDefaultTimeout(10_000);
+        sp.on('pageerror', (e) => pageErrors.push(String(e)));
+        await sp.goto(`${base}/view.html?theme=${id}`);
+        await sp.waitForFunction(() => Boolean(window.tripcanvas));
+        await sp.evaluate((t) => window.tripcanvas.render(t), trip);
+        await sp.waitForFunction(() => window.tripcanvas.pins().length === 3);
+        await sp.waitForTimeout(100);
+        // Reduced motion: the globe jumps to the trip, so it is settled at once and stops drawing.
+        const [d0, f0] = await sp.evaluate(() => [window.__draws, window.__frames]);
+        await sp.waitForTimeout(500);
+        const [d1, f1] = await sp.evaluate(() => [window.__draws, window.__frames]);
+        const idle = d1 - d0;
+        const ticks = f1 - f0;
+        want(idle === 0, `${id}: a settled globe under reduced motion should draw nothing, drew ${idle} frames in 500 ms`);
+        want(ticks === 0, `${id}: a settled globe should ask for no animation frames, asked for ${ticks} in 500 ms`);
+
+        // Click Osaka where it is drawn, 6 px out from its centre on the side away from Kyoto.
+        const pins = await sp.evaluate(() => window.tripcanvas.pins());
+        const osaka = pins.find((p) => p.label === 'Osaka');
+        const kyoto = pins.find((p) => p.label === 'Kyoto');
+        const apart = Math.hypot(osaka.x - kyoto.x, osaka.y - kyoto.y) || 1;
+        const at = { x: osaka.x + (6 * (osaka.x - kyoto.x)) / apart, y: osaka.y + (6 * (osaka.y - kyoto.y)) / apart };
+        await sp.locator('canvas.globe').click({ position: at });
+        await sp.waitForTimeout(100);
+        const top = (sel) => sp.evaluate((s) => Math.round(document.querySelector(s)?.getBoundingClientRect().top ?? NaN), sel);
+        // Scrolled to: at the top less the theme's scroll-margin-top (Timeline keeps 150 px clear
+        // for its sticky header), or as far as the page goes. `atTop` alone for "not scrolled to".
+        const place = (sel) =>
+          sp.evaluate((s) => {
+            const el = document.querySelector(s);
+            const t = el?.getBoundingClientRect().top ?? NaN;
+            const atTop = Math.abs(t - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0)) <= 2;
+            const end = window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - 1;
+            return { atTop, shown: atTop || (end && t >= -2) };
+          }, sel);
+        const shown = async (sel) => (await place(sel)).shown;
+        const osakaTop = await top('#city-osaka');
+        const kyotoTop = await top('#city-kyoto');
+        want((await shown('#city-osaka')) && !(await place('#city-kyoto')).atTop, `${id}: clicking Osaka's pin should scroll to Osaka's first day, it is at ${osakaTop} px (Kyoto at ${kyotoTop} px)`);
+        if (id === 'compact') want(await sp.evaluate(() => document.querySelector('#city-osaka details').open), 'compact: a pick should open the folded day');
+
+        // N and P from the keyboard.
+        await sp.evaluate(() => window.scrollTo(0, 0));
+        const globe = sp.locator('canvas.globe');
+        await globe.focus();
+        const status = () => sp.evaluate(() => document.querySelector('#app > p.sr-only[role="status"]')?.textContent ?? '');
+        await globe.press('n');
+        await sp.waitForTimeout(100);
+        // After the click, Osaka (3) is picked, so N wraps to Tokyo (1) and P goes back to Osaka.
+        const s1 = await status();
+        const tokyoTop = await top('#city-tokyo');
+        const tokyoShown = await shown('#city-tokyo');
+        await globe.press('p');
+        await sp.waitForTimeout(100);
+        const s2 = await status();
+        const stillOnGlobe = await sp.evaluate(() => document.activeElement?.classList.contains('globe'));
+        want(s1 === 'Tokyo, city 1 of 3' && tokyoShown, `${id}: N should step to Tokyo and show it, got "${s1}" at ${tokyoTop} px`);
+        want(s2 === 'Osaka, city 3 of 3', `${id}: P should step back to Osaka, got "${s2}"`);
+        want(stillOnGlobe, `${id}: focus should stay on the globe while stepping`);
+        if (id === 'compact') want(await sp.evaluate(() => document.querySelector('#city-tokyo details').open), 'compact: N should open the folded day');
+
+        // Browser shortcuts pass through.
+        const passed = await sp.evaluate(() => {
+          const c = document.querySelector('canvas.globe');
+          return ['-', '=', 'ArrowLeft'].map((key) => {
+            const e = new KeyboardEvent('keydown', { key, ctrlKey: key !== 'ArrowLeft', metaKey: key === 'ArrowLeft', bubbles: true, cancelable: true });
+            c.dispatchEvent(e);
+            return e.defaultPrevented;
+          });
+        });
+        want(passed.every((x) => !x), `${id}: Ctrl/Meta keys on the globe should be left to the browser, prevented: ${JSON.stringify(passed)}`);
+
+        // A right press opens the context menu, and on macOS the menu takes the release, so the
+        // globe never sees a pointerup: moving the mouse afterwards, with no button down, must not
+        // turn it (it used to follow the bare mouse until the next click).
+        const ghost = await sp.evaluate(async () => {
+          // On screen, or the globe would not draw either way.
+          window.scrollTo(0, 0);
+          await new Promise((res) => setTimeout(res, 150));
+          const c = document.querySelector('canvas.globe');
+          const r = c.getBoundingClientRect();
+          const at = { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, pointerType: 'mouse', pointerId: 1, isPrimary: true, bubbles: true };
+          c.dispatchEvent(new PointerEvent('pointerdown', { ...at, button: 2, buttons: 2 }));
+          const d0 = window.__draws;
+          c.dispatchEvent(new PointerEvent('pointermove', { ...at, clientX: at.clientX + 60, button: -1, buttons: 0 }));
+          await new Promise((res) => setTimeout(res, 150));
+          return window.__draws - d0;
+        });
+        want(ghost === 0, `${id}: after a right press, moving the mouse with no button down should not turn the globe, it drew ${ghost} frames`);
+
+        // Explore: keyboard focus on a card turns the globe to its city. Take the city farthest from
+        // the centre (or hidden behind the globe) at the start. A pin can sit up to 13 px off its
+        // true spot when a neighbour was drawn first (nudge), so that is the tolerance.
+        // The globe only draws while it is on screen, so look at it with the page at the top.
+        // The mouse is still where it clicked Osaka: park it off the panel, or whichever card the
+        // re-render or a scroll puts under it gets a real mouseenter and turns the globe as well.
+        await sp.mouse.move(2, 2);
+        await sp.evaluate((r) => window.tripcanvas.render(r), explore);
+        await sp.evaluate(() => window.scrollTo(0, 0));
+        await sp.waitForTimeout(150);
+        const offCentre = (name) =>
+          sp.evaluate((n) => {
+            const c = document.querySelector('canvas.globe').getBoundingClientRect();
+            const p = window.tripcanvas.pins().find((x) => x.label === n);
+            return p ? Math.round(Math.hypot(p.x - c.width / 2, p.y - c.height / 2)) : Infinity;
+          }, name);
+        const far = [];
+        for (const [i, r] of explore.results.entries()) far.push([await offCentre(r.name), i]);
+        const [away, pick] = far.sort((a, b) => b[0] - a[0])[0];
+        const name = explore.results[pick].name;
+        await sp.locator('button.cta').nth(pick).focus();
+        await sp.evaluate(() => window.scrollTo(0, 0));
+        // The globe resumes drawing a frame or two after it is back on screen (slower under load).
+        await sp
+          .waitForFunction(
+            (n) => {
+              const c = document.querySelector('canvas.globe').getBoundingClientRect();
+              const p = window.tripcanvas.pins().find((x) => x.label === n);
+              return p && Math.hypot(p.x - c.width / 2, p.y - c.height / 2) <= 13;
+            },
+            name,
+            { timeout: 3000 },
+          )
+          .catch(() => undefined);
+        const centred = await offCentre(name);
+        want(away > 13 && centred <= 13, `${id}: focusing ${name}'s card should centre its pin, it went from ${away} to ${centred} px off`);
+        lines.push(`${id}: idle ${idle} draws, ${ticks} frames; click Osaka -> #city-osaka at ${osakaTop} px (Kyoto ${kyotoTop}); N -> "${s1}", P -> "${s2}"; Ctrl/Meta passed; right press then bare move: ${ghost} draws; ${name} card focus -> pin ${away === Infinity ? 'hidden' : `${away} px`} -> ${centred} px from centre`);
+        await sp.close();
+      }
+
+      // 8b. No stale frame when the environment changes under a settled globe (review 2026-12-13):
+      //   - the OS colour scheme flips with no host theme: the globe takes the new colours, the
+      //     same pixels as a page opened in that scheme (it kept the old ones);
+      //   - reduced motion is switched on while the route marches: the route stops at rest. Chrome
+      //     does not fire `change` on a MediaQueryList whose `matches` was read after the switch,
+      //     and the frame loop reads it every frame, so the globe often missed the event and froze
+      //     mid-march. The page here gets a reduced-motion query that flips without an event.
+      const still = async (opts) => {
+        const c = await browser.newContext({ viewport: { width: 800, height: 900 }, reducedMotion: 'reduce', colorScheme: 'light', ...opts });
+        const p = await c.newPage();
+        p.on('pageerror', (e) => pageErrors.push(String(e)));
+        await p.goto(`${base}/view.html?theme=classic`);
+        await p.waitForFunction(() => Boolean(window.tripcanvas));
+        await p.evaluate((t) => window.tripcanvas.render(t), trip);
+        await p.waitForFunction(() => window.tripcanvas.pins().length === 3);
+        await p.waitForTimeout(200);
+        return { c, p };
+      };
+      const pixels = (p) => p.evaluate(() => document.querySelector('canvas.globe').toDataURL());
+      {
+        const light = await still();
+        await light.p.emulateMedia({ colorScheme: 'dark' });
+        const dark = await still({ colorScheme: 'dark' });
+        const darkPixels = await pixels(dark.p);
+        const ok = await light.p.waitForFunction((w) => document.querySelector('canvas.globe').toDataURL() === w, darkPixels, { timeout: 2000 }).then(() => true, () => false);
+        want(ok, 'after the colour scheme flips to dark, the globe should draw what a dark page draws');
+        await dark.c.close();
+        await light.c.close();
+        lines.push(`stale frames: colour scheme flip ${ok ? 'redrawn' : 'STALE'}`);
+      }
+      {
+        const c = await browser.newContext({ viewport: { width: 800, height: 900 } });
+        await c.addInitScript(() => {
+          const real = window.matchMedia.bind(window);
+          const fake = { media: '(prefers-reduced-motion: reduce)', matches: false, onchange: null, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} };
+          window.matchMedia = (q) => (q === fake.media ? fake : real(q));
+          // Flip the setting the way Chrome does to a list that was read meanwhile: no event.
+          window.__reduce = () => {
+            fake.matches = true;
+          };
+          window.__offsets = [];
+          const stroke = CanvasRenderingContext2D.prototype.stroke;
+          CanvasRenderingContext2D.prototype.stroke = function (...a) {
+            if (this.canvas.classList?.contains('globe') && this.getLineDash().length) window.__offsets.push(this.lineDashOffset);
+            return stroke.apply(this, a);
+          };
+        });
+        const p = await c.newPage();
+        p.on('pageerror', (e) => pageErrors.push(String(e)));
+        await p.goto(`${base}/view.html?theme=classic`);
+        await p.waitForFunction(() => Boolean(window.tripcanvas));
+        await p.evaluate((t) => window.tripcanvas.render(t), trip);
+        await p.waitForFunction(() => window.__offsets.filter((o) => o !== 0).length >= 2, null, { timeout: 5000 });
+        // Settled: the turn and zoom onto the trip are over and only the dashes move (an easing
+        // step would jump under reduced motion and draw anyway, hiding the bug).
+        for (let i = 0, prev = ''; i < 40; i++) {
+          const now = JSON.stringify(await p.evaluate(() => window.tripcanvas.pins()));
+          if (now === prev) break;
+          prev = now;
+          await p.waitForTimeout(250);
+        }
+        await p.evaluate(() => window.__reduce());
+        await p.waitForTimeout(500);
+        const [last, after] = await p.evaluate(async () => {
+          const n = window.__offsets.length;
+          await new Promise((r) => setTimeout(r, 300));
+          return [window.__offsets.at(-1), window.__offsets.length - n];
+        });
+        want(last === 0 && after === 0, `reduced motion switched on: the route should come to rest (dash offset 0) and stop, last offset ${last}, ${after} more frames`);
+        lines.push(`stale frames: reduced motion on mid-march -> last dash offset ${last}, ${after} frames after`);
+        await c.close();
+      }
+    } finally {
+      await ctx.close();
+    }
+    assert.deepEqual(missed, [], 'globe interaction');
+    return `globe (standalone, reduced motion):\n  ${lines.join('\n  ')}`;
+  })();
+  // Handled here so a failure in the main flow first does not leave it unhandled; awaited below.
+  globeSection.catch(() => undefined);
+
+
+  await page.goto(`${base}/`);
+  await page.waitForFunction(() => Boolean(window.host));
+  await page.evaluate(() => window.host.ready);
+  console.log('handshake: ui/initialize completed');
+
+  const view = page.frames().find((f) => f.url().endsWith('/view.html'));
+  assert.ok(view, 'view iframe not found');
+  const notBusy = () => view.waitForFunction(() => !document.getElementById('app').classList.contains('busy'));
+
+  // 0. Before any result the view holds the itinerary's place, then names what the model asked for.
+  await view.waitForSelector('.skeleton.live');
+  assert.equal(await view.locator('.panel').getAttribute('aria-busy'), 'true', 'the panel should be marked busy while waiting');
+  assert.equal(await view.locator('h1').count(), 0, 'the placeholder must not look like a result');
+  await page.evaluate(() => window.host.input({ destinations: ['Tokyo', 'Kyoto', 'Osaka'], days: 8 }));
+  await view.waitForFunction(() => document.querySelector('.sk-caption')?.textContent === 'Planning 8 days in Tokyo, Kyoto and Osaka…');
+  console.log(`placeholder: skeleton + "${await view.textContent('.sk-caption')}"`);
+
+  // 1. The model calls plan_trip; the host pushes input and result into the view.
+  await page.evaluate(() =>
+    window.host.show('plan_trip', { destinations: ['Tokyo', 'Kyoto', 'Osaka'], days: 8, startDate: '2027-04-05', budgetUSD: 4000 }),
+  );
+  await view.waitForSelector('h1');
+  const title = await view.textContent('h1');
+  assert.ok(title.includes('Tokyo'), `unexpected title: ${title}`);
+  const dayCards = await view.locator('section.day').count();
+  assert.ok(dayCards >= 8, `expected at least 8 day cards, got ${dayCards}`);
+  const theme = await view.evaluate(() => document.documentElement.getAttribute('data-theme'));
+  assert.equal(await view.locator('.skeleton').count(), 0, 'the placeholder should be gone once the trip renders');
+  assert.equal(await view.locator('.panel').getAttribute('aria-busy'), null, 'the panel should no longer be busy');
+  // 800 px is wider than the narrow-host limit, so nothing configured means the default layout.
+  assert.equal(await view.locator('.panel').getAttribute('data-theme-source'), 'default');
+  console.log(`plan_trip rendered: "${title}", ${dayCards} cards, host theme applied: ${theme}`);
+
+  // 2. Switching tier in the UI re-plans through the host and updates the model context.
+  const before = await view.textContent('.budget .total');
+  await view.locator('.seg button', { hasText: 'Luxury' }).click();
+  // The switch shows the choice at once; the total follows when the re-plan comes back.
+  await page.waitForFunction(() => window.host.calls.length >= 1);
+  await notBusy();
+  await view.waitForFunction(() => document.querySelector('.seg button.on')?.textContent?.startsWith('Luxury'));
+  const after = await view.textContent('.budget .total');
+  // The panel was re-rendered; keyboard focus must come back to the control that was used.
+  const focusedText = await view.evaluate(() => document.activeElement?.textContent ?? '');
+  assert.ok(focusedText.startsWith('Luxury'), `focus should return to the tier button, got "${focusedText}"`);
+  assert.notEqual(after, before, 'total should change with the tier');
+  let calls = await page.evaluate(() => window.host.calls);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].name, 'plan_trip');
+  assert.equal(calls[0].arguments.style, 'luxury');
+  await page.waitForFunction(() => window.host.contexts.length >= 1);
+  const contexts = await page.evaluate(() => window.host.contexts);
+  assert.ok(contexts[0].content[0].text.includes('luxury'), 'model context should mention the new tier');
+  console.log(`tier switch: ${before} -> ${after}; model context: ${contexts[0].content[0].text}`);
+
+  // 2b. The globe is keyboard-operable and repaints.
+  const canvas = view.locator('canvas.globe');
+  await canvas.focus();
+  const shotOf = async () => (await canvas.screenshot()).toString('base64');
+  const globeBefore = await shotOf();
+  await canvas.press('ArrowRight');
+  await canvas.press('ArrowRight');
+  await view.waitForTimeout(600);
+  const globeRotated = await shotOf();
+  assert.notEqual(globeRotated, globeBefore, 'arrow keys should rotate the globe');
+  await canvas.press('+');
+  await view.waitForTimeout(600);
+  assert.notEqual(await shotOf(), globeRotated, 'plus should zoom the globe');
+  console.log('globe: keyboard rotation and zoom repaint');
+
+  // 3. Removing a stop re-plans with that sight excluded.
+  await view.locator('button.x').first().click();
+  await page.waitForFunction(() => window.host.calls.length >= 2);
+  await notBusy();
+  calls = await page.evaluate(() => window.host.calls);
+  assert.equal(calls[1].arguments.excludePois.length, 1);
+  const gone = calls[1].arguments.excludePois[0];
+  console.log(`remove stop: re-planned without ${gone}`);
+
+  // 3a2. The city strip jumps to each city.
+  assert.equal(await view.locator('.citystrip button').count(), 3);
+  await view.locator('.citystrip button', { hasText: 'Kyoto' }).click();
+  await view.waitForTimeout(400);
+  console.log(`city strip: ${(await view.locator('.citystrip button').allTextContents()).join(' | ')}`);
+
+  // 3b. Export goes through the server tool and the host's download channel.
+  await view.locator('button.ghost', { hasText: 'Markdown' }).click();
+  await page.waitForFunction(() => window.host.downloads.length >= 1);
+  await view.locator('button.ghost', { hasText: 'Calendar' }).click();
+  await page.waitForFunction(() => window.host.downloads.length >= 2);
+  const downloads = await page.evaluate(() => window.host.downloads);
+  const [md, ics] = downloads.map((d) => d.contents[0].resource);
+  assert.ok(md.text.startsWith('# 8 days'), 'markdown export should start with the title');
+  assert.ok(md.uri.endsWith('.md'));
+  assert.ok(ics.text.startsWith('BEGIN:VCALENDAR'), 'calendar export should be iCalendar');
+  assert.equal(ics.mimeType, 'text/calendar');
+  assert.ok(!md.text.includes('Senso-ji'), 'the export should reflect the removed stop');
+  console.log(`export: ${md.uri} (${md.text.length} chars), ${ics.uri} (${ics.text.split('BEGIN:VEVENT').length - 1} events)`);
+  // 3b2. Exporting through the tool itself (what the model would call) gives the same document.
+  const viaTool = await page.evaluate(() => window.host.show('export_trip', { destinations: ['Kyoto'], days: 2, format: 'markdown' }));
+  assert.equal(viaTool, false);
+  const mdFrame = await view.textContent('h1');
+  assert.ok(await view.locator('section.day').count() >= 2);
+  console.log(`export_trip through the model path: view shows "${mdFrame || 'markdown text'}"`);
+
+  // 3a. A removal can be undone from the view, after the exports were checked.
+  await view.locator('.actions button', { hasText: 'Undo' }).click();
+  await page.waitForFunction(() => window.host.calls.at(-1).arguments.excludePois?.length === 0);
+  await notBusy();
+  assert.ok((await view.textContent('.panel')).includes('Senso-ji'), 'the removed stop should be back');
+  console.log('undo removals: restored the removed stop');
+
+  // 3c. Adding a day to the first city re-plans with the new split.
+  await view.locator('button.mini', { hasText: '+ day' }).first().click();
+  await view.waitForFunction(() => document.querySelector('h1')?.textContent?.startsWith('9 days'));
+  await notBusy();
+  calls = await page.evaluate(() => window.host.calls);
+  const lastPlan = calls.filter((c) => c.name === 'plan_trip').at(-1);
+  assert.equal(lastPlan.arguments.destinations[0].days, 4, 'the first city should now have 4 days');
+  console.log(`add a day: "${await view.textContent('h1')}"`);
+
+  // 3c2. The whole-trip button adds a day to the last city, with no "days add up" warning.
+  const beforeTrip = await view.textContent('h1');
+  const priorPlan = (await page.evaluate(() => window.host.calls)).filter((c) => c.name === 'plan_trip').at(-1);
+  const lastDays = priorPlan.arguments.destinations.at(-1).days;
+  await view.locator('.actions button', { hasText: '+1 day in' }).click();
+  await view.waitForFunction(() => /^10 days/.test(document.querySelector('h1')?.textContent ?? ''), null, { timeout: 10_000 });
+  await notBusy();
+  const tripCalls = (await page.evaluate(() => window.host.calls)).filter((c) => c.name === 'plan_trip');
+  const added = tripCalls.at(-1);
+  assert.equal(added.arguments.destinations.at(-1).days, lastDays + 1, 'the last city should gain a day');
+  assert.ok(!(await view.textContent('.warn')).includes('add up to'), 'no warning about totals');
+  console.log(`whole trip: ${beforeTrip} -> ${await view.textContent('h1')}`);
+
+  // 3d. Full screen, when the host offers it, and a refused download.
+  await view.locator('button.ghost', { hasText: 'Full screen' }).click();
+  await page.waitForFunction(() => window.host.displayRequests.length >= 1);
+  await view.waitForFunction(() => document.querySelector('.actions')?.textContent?.includes('Exit full screen'));
+  await view.locator('button.ghost', { hasText: 'Exit full screen' }).click();
+  await page.waitForFunction(() => window.host.displayRequests.length >= 2);
+  const modes = (await page.evaluate(() => window.host.displayRequests)).map((r) => r.mode).join(',');
+  assert.equal(modes, 'fullscreen,inline');
+  console.log(`full screen: requested ${modes}`);
+
+  await page.evaluate(() => (window.HOST_DENY_DOWNLOAD = true));
+  await view.locator('button.ghost', { hasText: 'Markdown' }).click();
+  // A previous export may still be showing its own toast, so wait for this text.
+  await view.waitForFunction(() => /cancelled/i.test(document.querySelector('.toast')?.textContent ?? ''), null, { timeout: 5000 });
+  await page.evaluate(() => (window.HOST_DENY_DOWNLOAD = false));
+  console.log('denied download: toast shown');
+
+  if (shot) await page.screenshot({ path: shot });
+
+  // 3e. The train switch asks the server for rail, and the model hears about it.
+  const beforeTrain = await page.evaluate(() => window.host.calls.length);
+  await view.locator('.seg button', { hasText: 'By train' }).click();
+  await page.waitForFunction((n) => window.host.calls.length >= n + 1, beforeTrain);
+  await notBusy();
+  const trainCall = (await page.evaluate(() => window.host.calls)).at(-1);
+  assert.equal(trainCall.name, 'plan_trip');
+  assert.equal(trainCall.arguments.travelMode, 'train');
+  const trainText = (await page.evaluate(() => window.host.contexts)).at(-1).content[0].text;
+  assert.ok(trainText.includes('by train'), `model context should mention the train: ${trainText}`);
+  const trainChip = await view.locator('.travel .chip').first().textContent();
+  assert.ok(/Train/.test(trainChip), `arrival should show a train, got "${trainChip}"`);
+  console.log(`train switch: "${trainChip}"; model context: ${trainText}`);
+
+  // 3f. Layout switching: the same trip renders in either shipped theme.
+  const panel = view.locator('.panel');
+  await view.waitForFunction(() => document.querySelector('.panel')?.getAttribute('data-theme-id') === 'classic');
+  assert.equal(await panel.getAttribute('data-theme-id'), 'classic', 'the default layout should be classic');
+  await view.locator('select[aria-label="UI theme"]').selectOption('timeline');
+  await view.waitForFunction(() => document.querySelector('.panel')?.getAttribute('data-theme-id') === 'timeline');
+  const timelineTitle = await view.textContent('h1');
+  assert.ok(timelineTitle.includes('Tokyo'), `unexpected title in the timeline layout: ${timelineTitle}`);
+  const timelineDays = await view.locator('section.day').count();
+  assert.ok(timelineDays >= 8, `expected at least 8 day cards in the timeline layout, got ${timelineDays}`);
+  const timelineChip = await view.locator('.travel .chip').first().textContent();
+  assert.ok(/Train/.test(timelineChip), `the timeline arrival should show the train, got "${timelineChip}"`);
+  // Compact: one-line days that open on demand, and a re-plan keeps the days that were open.
+  await view.locator('select[aria-label="UI theme"]').selectOption('compact');
+  await view.waitForFunction(() => document.querySelector('.panel')?.getAttribute('data-theme-id') === 'compact');
+  assert.ok((await view.textContent('h1')).includes('Tokyo'), 'compact should show the same trip');
+  const compactDays = await view.locator('section.day h2.cardtitle').count();
+  assert.ok(compactDays >= 8, `expected at least 8 day cards in the compact layout, got ${compactDays}`);
+  assert.deepEqual(await view.locator('details[data-day][open]').evaluateAll((ds) => ds.map((d) => d.dataset.day)), ['1'], 'only day 1 starts open');
+  await view.locator('details[data-day="3"] > summary').click();
+  const beforeRemove = (await page.evaluate(() => window.host.calls)).length;
+  await view.locator('details[data-day="3"] button.x').first().click();
+  await page.waitForFunction((n) => window.host.calls.length > n, beforeRemove);
+  await notBusy();
+  const stillOpen = await view.locator('details[data-day][open]').evaluateAll((ds) => ds.map((d) => d.dataset.day));
+  assert.deepEqual(stillOpen, ['1', '3'], `days opened before a re-plan should stay open, got ${stillOpen}`);
+  await view.locator('.actions button', { hasText: 'Undo' }).click();
+  await page.waitForFunction(() => window.host.calls.at(-1).arguments.excludePois?.length === 0);
+  await notBusy();
+  await view.locator('select[aria-label="UI theme"]').selectOption('classic');
+  await view.waitForFunction(() => document.querySelector('.panel')?.getAttribute('data-theme-id') === 'classic');
+  assert.equal(await panel.getAttribute('data-theme-id'), 'classic', 'switching back should restore the classic layout');
+  const classicTitle = await view.textContent('h1');
+  assert.ok(classicTitle.includes('Tokyo'), `unexpected title after switching back: ${classicTitle}`);
+  console.log(`layout switch: classic -> timeline (${timelineDays} cards, "${timelineChip}") -> compact (${compactDays} days, open days kept across a re-plan) -> classic`);
+
+  // 3g. Keyboard flow in every layout: each control is used with Enter or Space only, and after
+  //     every re-render focus must land on the control that was used, or on its stand-in, never on
+  //     the document body. Covers the layout picker, tier and pace switches, a "+ day" stepper,
+  //     removing a stop and undoing it, the full-screen toggle and the city strip.
+  const focused = () =>
+    view.evaluate(() => {
+      const a = document.activeElement;
+      if (!a || a === document.body || !document.querySelector('.panel').contains(a)) return { where: a?.tagName?.toLowerCase() ?? 'none' };
+      return {
+        where: 'panel',
+        tag: a.tagName.toLowerCase(),
+        label: a.getAttribute('aria-label') ?? '',
+        text: a.textContent.trim(),
+        pressed: a.getAttribute('aria-pressed'),
+        checked: a.getAttribute('aria-checked'),
+        group: a.closest('.seg')?.getAttribute('aria-label') ?? '',
+        cls: a.getAttribute('class') ?? '',
+        card: a.closest('section.day')?.id ?? '',
+      };
+    });
+  const keyReplan = async (locator, key = 'Enter') => {
+    const n = await page.evaluate(() => window.host.calls.length);
+    await locator.press(key);
+    await page.waitForFunction((k) => window.host.calls.length > k, n);
+    await notBusy();
+    return focused();
+  };
+  const keyboard = [];
+  const arrowLog = [];
+  // Collect every miss across the three layouts, then fail once with the full list.
+  const misses = [];
+  const check = (ok, message) => ok || misses.push(message);
+  for (const id of ['timeline', 'compact', 'classic']) {
+    const picker = view.locator('select[aria-label="UI theme"]');
+    await picker.focus();
+    await picker.selectOption(id);
+    await view.waitForFunction((t) => document.querySelector('.panel')?.getAttribute('data-theme-id') === t, id);
+    let f = await focused();
+    check(f.label === 'UI theme', `${id}: focus should stay on the layout picker after a switch, got ${JSON.stringify(f)}`);
+
+    // Tier: Space on another tier, then Enter back. The labels carry prices that change.
+    const tier = (name) => view.locator('.seg[aria-label="Budget tier"] button', { hasText: name });
+    const onTier = (await view.locator('.seg[aria-label="Budget tier"] button.on').textContent()).split(' ')[0];
+    const otherTier = onTier === 'Budget' ? 'Mid' : 'Budget';
+    f = await keyReplan(tier(otherTier), ' ');
+    check(f.text?.startsWith(otherTier) && f.checked === 'true', `${id}: focus should stay on the checked tier ${otherTier}, got ${JSON.stringify(f)}`);
+    f = await keyReplan(tier(onTier));
+    check(f.text?.startsWith(onTier) && f.checked === 'true', `${id}: focus should return with the tier ${onTier}, got ${JSON.stringify(f)}`);
+
+    // Pace.
+    const pace = (name) => view.locator('.seg[aria-label="Pace"] button', { hasText: name });
+    f = await keyReplan(pace('Packed'));
+    check(f.text === 'Packed' && f.checked === 'true', `${id}: focus should stay on Packed, got ${JSON.stringify(f)}`);
+    f = await keyReplan(pace('Balanced'));
+    check(f.text === 'Balanced', `${id}: focus should stay on Balanced, got ${JSON.stringify(f)}`);
+
+    // Arrow keys inside the tier and pace radio groups: one tab stop per group, arrows move and
+    // select (each move re-plans), Home/End jump, and focus survives every re-render.
+    for (const [group, names] of [['Budget tier', ['Budget', 'Mid', 'Luxury']], ['Pace', ['Relaxed', 'Balanced', 'Packed']]]) {
+      const stops = await view.locator(`.seg[aria-label="${group}"] button[tabindex="0"]`).count();
+      const role = await view.locator(`.seg[aria-label="${group}"]`).getAttribute('role');
+      check(stops === 1 && role === 'radiogroup', `${id}: ${group} should be a radiogroup with one tab stop, got role ${role} and ${stops}`);
+      const start = (await view.locator(`.seg[aria-label="${group}"] button[aria-checked="true"]`).textContent()).split(' ')[0];
+      const at = (name) => names.indexOf(name);
+      const expectAfter = { ArrowRight: (i) => (i + 1) % 3, ArrowLeft: (i) => (i + 2) % 3, Home: () => 0, End: () => 2 };
+      let cur = at(start);
+      const seq = [];
+      for (const key of cur === 0 ? ['End', 'ArrowRight', 'ArrowLeft', 'Home'] : ['Home', 'ArrowLeft', 'ArrowRight', 'End']) {
+        const want = names[expectAfter[key](cur)];
+        f = await keyReplan(view.locator(`.seg[aria-label="${group}"] button[aria-checked="true"]`), key);
+        check(f.group === group && f.text?.startsWith(want) && f.checked === 'true', `${id}: ${key} in ${group} should check and focus ${want}, got ${JSON.stringify(f)}`);
+        cur = at(want);
+        seq.push(`${key}->${want}`);
+      }
+      // Back to where the flow started, so the steps below see the same plan.
+      if (names[cur] !== start) await keyReplan(view.locator(`.seg[aria-label="${group}"] button`, { hasText: start }), ' ');
+      arrowLog.push(`${id} ${group}: ${seq.join(', ')}`);
+    }
+
+    // "+ day" in a city, then back: the stepper keeps focus.
+    const more = view.locator('button[aria-label="One more day in Kyoto"]');
+    if (id === 'compact') await view.locator('#city-kyoto details > summary').press('Enter');
+    f = await keyReplan(more);
+    check(f.label === 'One more day in Kyoto', `${id}: focus should stay on "+ day", got ${JSON.stringify(f)}`);
+    f = await keyReplan(view.locator('button[aria-label="One day fewer in Kyoto"]'));
+    check(f.label === 'One day fewer in Kyoto', `${id}: focus should stay on "− day", got ${JSON.stringify(f)}`);
+
+    // Remove a stop: focus moves to the stop that took its place, not to the body.
+    const firstX = view.locator('button.x').first();
+    const removedLabel = await firstX.getAttribute('aria-label');
+    f = await keyReplan(firstX);
+    check(f.where === 'panel' && /(^| )x( |$)/.test(f.cls) && f.label !== removedLabel, `${id}: after removing "${removedLabel}" focus should be on another stop's remove button, got ${JSON.stringify(f)}`);
+    const afterRemove = f.label;
+    // Undo: the button disappears with its own click; focus goes to the button now first in the row.
+    f = await keyReplan(view.locator('.actions button', { hasText: 'Undo' }));
+    check(f.where === 'panel' && f.tag === 'button' && f.cls === 'ghost', `${id}: after Undo focus should stay in the actions row, got ${JSON.stringify(f)}`);
+    const afterUndo = f.text;
+
+    // Full screen and back: the label changes, focus stays on the button.
+    const nReq = await page.evaluate(() => window.host.displayRequests.length);
+    await view.locator('.actions button', { hasText: 'Full screen' }).press('Enter');
+    await page.waitForFunction((k) => window.host.displayRequests.length > k, nReq);
+    await view.waitForFunction(() => document.activeElement?.textContent === 'Exit full screen', null, { timeout: 5000 }).catch(() => undefined);
+    f = await focused();
+    check(f.text === 'Exit full screen', `${id}: focus should stay on the full-screen button, got ${JSON.stringify(f)}`);
+    await view.locator('.actions button', { hasText: 'Exit full screen' }).press('Enter');
+    await view.waitForFunction(() => document.querySelector('.actions')?.textContent?.includes('Full screen') && !document.querySelector('.actions').textContent.includes('Exit'));
+
+    // City strip: Enter jumps to the city and focus follows to its first day's heading.
+    await view.locator('.citystrip button', { hasText: 'Osaka' }).press('Enter');
+    await view.waitForFunction(() => document.activeElement?.closest('section.day')?.id === 'city-osaka', null, { timeout: 5000 }).catch(() => undefined);
+    f = await focused();
+    check(f.card === 'city-osaka' && f.tag === 'h2', `${id}: the city strip should move focus to Osaka's first day, got ${JSON.stringify(f)}`);
+    keyboard.push(`${id}: picker, tier, pace, +/- day kept focus; remove -> "${afterRemove}"; undo -> "${afterUndo}"; full screen kept; strip -> ${(f.text ?? f.where).slice(0, 24)}`);
+  }
+  // A re-plan that fails after an arrow key: the switch goes back to the plan that is really shown,
+  // and focus stays in the group.
+  {
+    const checkedTier = () => view.evaluate(() => document.querySelector('.seg[aria-label="Budget tier"] button[aria-checked="true"]')?.textContent?.split(' ')[0]);
+    const was = await checkedTier();
+    await page.evaluate(() => (window.HOST_FAIL_CALLS = true));
+    const f = await keyReplan(view.locator('.seg[aria-label="Budget tier"] button[aria-checked="true"]'), 'ArrowRight');
+    await page.evaluate(() => (window.HOST_FAIL_CALLS = false));
+    await view.waitForSelector('.toast.show');
+    const now = await checkedTier();
+    check(now === was, `after a failed re-plan the tier should go back to ${was}, got ${now}`);
+    check(f.group === 'Budget tier', `after a failed re-plan focus should stay in the tier group, got ${JSON.stringify(f)}`);
+    arrowLog.push(`failed re-plan: tier back to ${now}, focus on ${f.text?.split(' ')[0]} in ${f.group}`);
+  }
+  assert.deepEqual(misses, [], 'keyboard focus was lost or misplaced');
+  console.log(`keyboard flow:\n  ${keyboard.join('\n  ')}`);
+  console.log(`arrow keys:\n  ${arrowLog.join('\n  ')}`);
+
+  // 3h. Train changes are shown in words in every layout: the train taken (train mode) names its
+  //     change, and so does a train offered as the alternative to a flight (auto mode).
+  {
+    const chipsOf = (sel) => view.locator(sel).allTextContents();
+    const seen = [];
+    await page.evaluate(() =>
+      window.host.show('plan_trip', { destinations: ['Edinburgh', 'Amsterdam', 'Paris', 'Madrid'], days: 10, startDate: '2027-05-03', optimizeRoute: false, travelMode: 'train' }),
+    );
+    await view.waitForFunction(() => /Edinburgh/.test(document.querySelector('h1')?.textContent ?? ''));
+    await notBusy();
+    for (const id of ['classic', 'timeline', 'compact']) {
+      await view.locator('select[aria-label="UI theme"]').selectOption(id);
+      await view.waitForFunction((t) => document.querySelector('.panel')?.getAttribute('data-theme-id') === t, id);
+      const chips = await chipsOf('.travel .chip:not(.alt)');
+      assert.ok(chips.some((c) => c.startsWith('Train from Edinburgh via London · ')), `${id}: the London change should be shown, got ${JSON.stringify(chips)}`);
+      assert.ok(chips.some((c) => c.startsWith('Train from Paris via Barcelona · ')), `${id}: the Barcelona change should be shown, got ${JSON.stringify(chips)}`);
+      assert.ok(chips.some((c) => /^Train from Amsterdam · /.test(c)), `${id}: a direct train should name no change, got ${JSON.stringify(chips)}`);
+      seen.push(`${id}: "${chips[0]}"`);
+    }
+    await page.evaluate(() => window.host.show('plan_trip', { destinations: ['Edinburgh', 'Amsterdam'], days: 5, startDate: '2027-05-03' }));
+    await view.waitForFunction(() => /Amsterdam/.test(document.querySelector('h1')?.textContent ?? '') && !/Paris/.test(document.querySelector('h1')?.textContent ?? ''));
+    await notBusy();
+    for (const id of ['compact', 'timeline', 'classic']) {
+      await view.locator('select[aria-label="UI theme"]').selectOption(id);
+      await view.waitForFunction((t) => document.querySelector('.panel')?.getAttribute('data-theme-id') === t, id);
+      const alts = await chipsOf('.travel .chip.alt');
+      assert.ok(alts.some((c) => c.startsWith('or Train via London · ')), `${id}: the alternative's change should be shown, got ${JSON.stringify(alts)}`);
+      if (id === 'classic') seen.push(`alternative: "${alts[0]}"`);
+    }
+    console.log(`train changes:\n  ${seen.join('\n  ')}`);
+  }
+
+  // 4. Explore, then plan straight from a card.
+  await page.evaluate(() => window.host.show('explore_destinations', { month: 10, interests: ['food'], limit: 5 }));
+  await view.waitForFunction(() => document.querySelector('h1')?.textContent === 'Where to go');
+  assert.equal(await view.locator('button.cta').count(), 5);
+  // 4a2. An interest that matches nothing is explained in the view, not dropped silently.
+  await page.evaluate(() => window.host.show('explore_destinations', { interests: ['food', 'quidditch'], limit: 3 }));
+  await notBusy();
+  await view.waitForFunction(() => [...document.querySelectorAll('ul.warn li')].some((li) => /quidditch/.test(li.textContent ?? '')), null, { timeout: 5000 });
+  console.log(`explore note: "${await view.locator('ul.warn li').first().textContent()}"`);
+  // Back to the October list for the remaining checks.
+  await page.evaluate(() => window.host.show('explore_destinations', { month: 10, interests: ['food'], limit: 5 }));
+  await view.waitForFunction(() => document.querySelector('h1')?.textContent === 'Where to go');
+  await notBusy();
+  // 4b. Filters in the explore view re-query the server.
+  await view.locator('select[aria-label="Region"]').selectOption('europe');
+  await page.waitForFunction(() => window.host.calls.some((c) => c.name === 'explore_destinations' && c.arguments.region === 'europe'));
+  await notBusy();
+  await view.locator('button.mini', { hasText: 'history' }).click();
+  await page.waitForFunction(() => window.host.calls.some((c) => c.name === 'explore_destinations' && c.arguments.interests?.includes('history')));
+  await notBusy();
+  assert.equal(await view.locator('button.cta').count(), 5);
+  assert.equal(await view.locator('select[aria-label="Region"]').inputValue(), 'europe');
+  // 4c. Switching travel style re-prices the cards.
+  const midPrice = await view.locator('section.day .chip').first().textContent();
+  await view.locator('.filters .seg button', { hasText: 'Budget' }).click();
+  await page.waitForFunction(() => window.host.calls.some((c) => c.name === 'explore_destinations' && c.arguments.style === 'budget'));
+  await notBusy();
+  const budgetPrice = await view.locator('section.day .chip').first().textContent();
+  assert.notEqual(budgetPrice, midPrice, 'prices should change with the travel style');
+  console.log(`explore style: first card ${midPrice} (mid) -> ${budgetPrice} (budget)`);
+  console.log(`explore filters: Europe + history -> ${(await view.locator('section.day h2').allTextContents()).join('; ')}`);
+  // With the keyboard: the card's button is gone after the trip renders, so focus starts at its title.
+  await view.locator('button.cta').first().press('Enter');
+  await view.waitForFunction(() => /days? in /.test(document.querySelector('h1')?.textContent ?? ''));
+  await notBusy();
+  assert.equal(await view.evaluate(() => document.activeElement?.tagName), 'H1', 'focus should move to the new trip title, not the document body');
+  console.log(`explore -> plan: "${await view.textContent('h1')}" (focus on its title)`);
+
+  // 4d. Explore in every layout, with the keyboard only. Calls are held in flight (HOST_DELAY_MS)
+  //     so a second arrow press arrives while the first request is pending: the view must end on
+  //     the second choice (it used to drop it and fall back to the first). Then an interest chip
+  //     keeps focus and its new state, and a card's plan button plans that city, where two quick
+  //     arrow presses in the tier switch land the same way.
+  {
+    const explored = [];
+    const missed = [];
+    const want = (ok, message) => ok || missed.push(message);
+    const settle = async () => {
+      await page.waitForFunction(() => true);
+      await notBusy();
+    };
+    const checked = (group) => view.evaluate((g) => document.querySelector(`.seg[aria-label="${g}"] button[aria-checked="true"]`)?.textContent?.split(' ')[0], group);
+    const activeText = () => view.evaluate(() => document.activeElement?.textContent?.trim().split(' ')[0] ?? '');
+    /** Two arrow presses with the first call still in flight; returns the calls they caused. */
+    const doubleArrow = async (group) => {
+      const n = await page.evaluate(() => window.host.calls.length);
+      await page.evaluate(() => (window.HOST_DELAY_MS = 400));
+      const start = view.locator(`.seg[aria-label="${group}"] button[aria-checked="true"]`);
+      await start.press('ArrowRight');
+      await view.evaluate(() => document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })));
+      await page.waitForFunction((k) => window.host.calls.length >= k + 2, n, { timeout: 5000 }).catch(() => undefined);
+      await page.evaluate(() => (window.HOST_DELAY_MS = 0));
+      await view.waitForTimeout(100);
+      await notBusy();
+      return (await page.evaluate(() => window.host.calls)).slice(n);
+    };
+    for (const id of ['classic', 'timeline', 'compact']) {
+      await page.evaluate(() => window.host.show('explore_destinations', { month: 10, interests: ['food'], limit: 5, style: 'mid' }));
+      await view.waitForFunction(() => document.querySelector('h1')?.textContent === 'Where to go');
+      await settle();
+      await view.locator('select[aria-label="UI theme"]').selectOption(id);
+      await view.waitForFunction((t) => document.querySelector('.panel')?.getAttribute('data-theme-id') === t, id);
+
+      // Travel style: Mid -> ArrowRight (Luxury, in flight) -> ArrowRight (Budget, waits) = Budget.
+      const styleCalls = await doubleArrow('Travel style');
+      const styles = styleCalls.filter((c) => c.name === 'explore_destinations').map((c) => c.arguments.style);
+      const nowStyle = await checked('Travel style');
+      want(styles.at(-1) === 'budget' && nowStyle === 'Budget', `${id}: two quick arrows in Travel style should end on Budget, got calls ${JSON.stringify(styles)} and "${nowStyle}" checked`);
+      want((await activeText()) === 'Budget', `${id}: focus should be on Budget after both re-queries, got "${await activeText()}"`);
+
+      // An interest chip, with Enter: the re-query keeps focus on it, now pressed.
+      if (id === 'compact') await view.locator('details.cp-interests > summary').press('Enter');
+      const chip = view.locator('.filters button.mini', { hasText: 'history' });
+      await chip.press('Enter');
+      await page.waitForFunction(() => window.host.calls.at(-1)?.arguments?.interests?.includes('history'));
+      await settle();
+      const chipState = await view.evaluate(() => ({ text: document.activeElement?.textContent, pressed: document.activeElement?.getAttribute('aria-pressed') }));
+      want(chipState.text === 'history' && chipState.pressed === 'true', `${id}: focus should stay on the "history" chip, now pressed, got ${JSON.stringify(chipState)}`);
+
+      // Plan from the second card with Enter.
+      const cta = view.locator('button.cta').nth(1);
+      const label = await cta.getAttribute('aria-label');
+      const city = /in (.+)$/.exec(label)[1];
+      await cta.press('Enter');
+      await view.waitForFunction((c) => (document.querySelector('h1')?.textContent ?? '').includes(c), city);
+      await settle();
+      const planCall = (await page.evaluate(() => window.host.calls)).at(-1);
+      want(planCall.name === 'plan_trip' && planCall.arguments.style === 'budget' && planCall.arguments.interests.includes('history'), `${id}: planning from a card should carry the filters, got ${JSON.stringify(planCall.arguments)}`);
+      want((await view.evaluate(() => document.activeElement?.tagName)) === 'H1', `${id}: focus should move to the new trip's title`);
+
+      // Tier on the new trip: Budget -> ArrowRight (Mid, in flight) -> ArrowRight (Luxury, waits).
+      const tierCalls = await doubleArrow('Budget tier');
+      const tiers = tierCalls.map((c) => c.arguments.style);
+      const nowTier = await checked('Budget tier');
+      want(tiers.at(-1) === 'luxury' && nowTier === 'Luxury', `${id}: two quick arrows in the tier switch should end on Luxury, got calls ${JSON.stringify(tiers)} and "${nowTier}" checked`);
+      explored.push(`${id}: style ${styles.join(' -> ')}; history chip kept focus; planned ${city}; tier ${tiers.join(' -> ')}`);
+    }
+    await view.locator('select[aria-label="UI theme"]').selectOption('classic');
+    await view.waitForFunction(() => document.querySelector('.panel')?.getAttribute('data-theme-id') === 'classic');
+    assert.deepEqual(missed, [], 'explore keyboard flow');
+    console.log(`explore by keyboard:\n  ${explored.join('\n  ')}`);
+  }
+
+  // 5. A tool error surfaces as a toast instead of breaking the view.
+  const isError = await page.evaluate(() => window.host.show('plan_trip', { destinations: ['Atlantis'] }));
+  assert.equal(isError, true);
+  await view.waitForSelector('.toast.show');
+  const toast = await view.textContent('.toast');
+  assert.ok(toast.includes('Atlantis'), `unexpected toast: ${toast}`);
+  console.log(`error path: toast "${toast.slice(0, 70)}..."`);
+
+  // 5b. Malformed results (round 3): the view used to throw inside the layout on a missing field
+  //     or a null day. Now the result is turned away with a toast and the trip on screen stays.
+  const shownTitle = await view.textContent('h1');
+  const shownDays = await view.locator('section.day').count();
+  const malformed = [
+    { kind: 'trip' },
+    { kind: 'trip', title: 'x', days: [null] },
+    { kind: 'explore', query: {}, results: Array.from({ length: 5000 }, () => ({ id: 'x' })) },
+  ];
+  for (const m of malformed) {
+    await view.evaluate(() => document.querySelector('.toast')?.classList.remove('show'));
+    await page.evaluate((sc) => window.host.result(sc), m);
+    await view.waitForFunction(() => document.querySelector('.toast.show')?.textContent.includes('could not be shown'));
+    assert.equal(await view.textContent('h1'), shownTitle, 'a malformed result must not replace the trip');
+    assert.equal(await view.locator('section.day').count(), shownDays);
+  }
+  console.log(`malformed results: ${malformed.length} turned away with a toast, "${shownTitle}" kept`);
+
+  assert.deepEqual(pageErrors, [], 'the page logged errors');
+  assert.deepEqual(external, [], 'the view made a network request');
+  console.log('network: no requests left the test server');
+
+  // 6. The browser demo (a form where the model would be) works the same way. PORT=0 lets the OS
+  //    pick the page's port and the demo picks its own MCP port, so parallel runs cannot collide;
+  //    the demo prints the URL it got.
+  const demo = spawn(process.execPath, [join(root, 'scripts', 'demo.mjs')], {
+    env: { ...process.env, PORT: '0', MCP_PORT: '' },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  try {
+    const demoUrl = await new Promise((resolveUrl, rejectUrl) => {
+      let out = '';
+      const timer = setTimeout(() => rejectUrl(new Error(`demo server did not start: ${out}`)), 15_000);
+      const read = (chunk) => {
+        out += chunk;
+        const m = /TripCanvas demo: (http:\/\/\S+)/.exec(out);
+        if (m) {
+          clearTimeout(timer);
+          resolveUrl(m[1]);
+        }
+      };
+      demo.stdout.on('data', read);
+      demo.stderr.on('data', read);
+      demo.once('exit', (c) => {
+        clearTimeout(timer);
+        rejectUrl(new Error(`demo exited with code ${c}: ${out}`));
+      });
+    });
+    const demoPage = await browser.newPage(demoShot ? { viewport: { width: 1200, height: 900 }, deviceScaleFactor: 2 } : { viewport: { width: 900, height: 1000 } });
+    await demoPage.goto(`${demoUrl}/`);
+    await demoPage.waitForFunction(() => window.host);
+    // Wait for the view's handshake: before it, the iframe may not have navigated yet.
+    await demoPage.evaluate(() => window.host.ready);
+    const demoView = demoPage.frames().find((f) => f.url().endsWith('/view.html'));
+    assert.ok(demoView, 'demo view iframe not found');
+    await demoView.waitForSelector('h1');
+    await demoPage.click('#japan');
+    // "8 days in Japan" must plan 8 days (it planned the ideal 12 until 2026-12-11).
+    await demoView.waitForFunction(() => /^8 days: Tokyo/.test(document.querySelector('h1')?.textContent ?? ''), null, { timeout: 15_000 });
+    // The form's day count is set right after the view updates, so wait for it rather than reading it once.
+    await demoPage.waitForFunction(() => document.getElementById('days').value !== '', null, { timeout: 15_000 });
+    console.log(`demo: ${await demoView.textContent('h1')} (form preset)`);
+    if (demoShot) {
+      await demoPage.waitForTimeout(2500); // let the globe settle on the trip
+      await demoPage.screenshot({ path: demoShot });
+    }
+    await demoPage.close();
+  } finally {
+    demo.kill();
+  }
+  // 7. A narrow host: the view picks the narrow layout by itself, and an explicit choice still wins,
+  //    including after a reload (the choice is remembered, the automatic pick is not).
+  const narrowCtx = await browser.newContext({ viewport: { width: 400, height: 1000 } });
+  try {
+    const narrow = await narrowCtx.newPage();
+    narrow.setDefaultTimeout(10_000);
+    const openNarrow = async () => {
+      await narrow.goto(`${base}/`);
+      await narrow.waitForFunction(() => Boolean(window.host));
+      await narrow.evaluate(() => window.host.ready);
+      const v = narrow.frames().find((f) => f.url().endsWith('/view.html'));
+      await narrow.evaluate(() => window.host.show('plan_trip', { destinations: ['Kyoto'], days: 2 }));
+      await v.waitForSelector('h1');
+      return v;
+    };
+    let nv = await openNarrow();
+    const auto = await nv.evaluate(() => `${document.querySelector('.panel').dataset.themeId}/${document.querySelector('.panel').dataset.themeSource}`);
+    assert.equal(auto, 'timeline/narrow', `a 400 px frame should open in the narrow layout, got ${auto}`);
+    await nv.locator('select[aria-label="UI theme"]').selectOption('classic');
+    await nv.waitForFunction(() => document.querySelector('.panel')?.getAttribute('data-theme-id') === 'classic');
+    nv = await openNarrow();
+    const chosen = await nv.evaluate(() => `${document.querySelector('.panel').dataset.themeId}/${document.querySelector('.panel').dataset.themeSource}`);
+    assert.equal(chosen, 'classic/saved', `the visitor's choice should beat the narrow pick after a reload, got ${chosen}`);
+    console.log(`narrow host (400 px): ${auto} -> picked classic -> reload ${chosen}`);
+  } finally {
+    await narrowCtx.close();
+  }
+
+  console.log(await globeSection);
+
+  console.log('\nE2E OK');
+} catch (e) {
+  console.error(`\nE2E FAILED: ${e.stack ?? e}`);
+  // A timeout usually means the view logged something useful on the way: show it.
+  if (pageErrors?.length) console.error(`page errors:\n  ${pageErrors.join('\n  ')}`);
+  code = 1;
+} finally {
+  await browser?.close().catch(() => undefined);
+  web.close();
+  mcp.kill();
+}
+process.exit(code);

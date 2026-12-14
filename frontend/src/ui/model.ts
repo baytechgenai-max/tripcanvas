@@ -1,0 +1,175 @@
+// The one gate between a tool result and the layouts. `structuredContent` arrives from whatever
+// server or host is on the other end, and every layout reads it as a typed Trip or ExploreResult:
+// before round 3 (2026-12-12) a missing field or a null day threw inside the layout (all three,
+// 36 of 39 malformed cases), a string where a number belongs printed "$NaN", and nothing bounded
+// how many cards a result could ask for. `readModel` checks the shape the layouts read, with the
+// server's own limits as bounds, and says what is wrong instead.
+import type { ExploreResult, Trip } from '../../../backend/src/types';
+import type { ViewModel } from './types';
+
+/** Returns a path to the first problem, or undefined when the value fits. */
+type Check = (v: unknown, path: string) => string | undefined;
+
+/** Longest text a single field may carry (the dataset's longest blurb is well under 1 000). */
+const TEXT_MAX = 2000;
+
+const str: Check = (v, p) => (typeof v === 'string' && v.length <= TEXT_MAX ? undefined : p);
+const num: Check = (v, p) => (typeof v === 'number' && Number.isFinite(v) ? undefined : p);
+const bool: Check = (v, p) => (typeof v === 'boolean' ? undefined : p);
+const oneOf = (...values: string[]): Check => (v, p) => (typeof v === 'string' && values.includes(v) ? undefined : p);
+const opt = (c: Check): Check => (v, p) => (v === undefined ? undefined : c(v, p));
+const arr = (c: Check, max: number): Check => (v, p) => {
+  if (!Array.isArray(v) || v.length > max) return p;
+  for (let i = 0; i < v.length; i++) {
+    const bad = c(v[i], `${p}[${i}]`);
+    if (bad) return bad;
+  }
+  return undefined;
+};
+const obj = (shape: Record<string, Check>): Check => (v, p) => {
+  if (typeof v !== 'object' || v === null || Array.isArray(v)) return p;
+  for (const [k, c] of Object.entries(shape)) {
+    const bad = c((v as Record<string, unknown>)[k], `${p}.${k}`);
+    if (bad) return bad;
+  }
+  return undefined;
+};
+
+// Bounds follow the planner: 60 days, 12 cities, 24 explore results.
+const tier = oneOf('budget', 'mid', 'luxury');
+const mode = oneOf('flight', 'train', 'drive');
+const weather = opt(obj({ month: num, avgHighC: num, rainyDays: num }));
+const months = arr(num, 12);
+
+const legFigures = { mode, hours: num, costUSD: num, co2Kg: num, via: opt(arr(str, 12)) };
+const leg = obj({
+  fromId: str,
+  toId: str,
+  from: str,
+  to: str,
+  distanceKm: num,
+  ...legFigures,
+  alternatives: opt(arr(obj(legFigures), 3)),
+});
+
+const stop = obj({
+  poiId: str,
+  name: str,
+  category: str,
+  slot: oneOf('morning', 'afternoon', 'evening'),
+  start: str,
+  end: str,
+  durationHours: num,
+  costUSD: num,
+  neighborhood: opt(str),
+  blurb: str,
+  lat: num,
+  lon: num,
+});
+
+const trip = obj({
+  kind: oneOf('trip'),
+  id: str,
+  title: str,
+  totalDays: num,
+  travelers: num,
+  pace: oneOf('relaxed', 'balanced', 'packed'),
+  startDate: opt(str),
+  endDate: opt(str),
+  cities: arr(
+    obj({ id: str, name: str, country: str, countryCode: str, days: num, tagline: str, bestMonths: months, inSeason: opt(bool), weather, lat: num, lon: num }),
+    12,
+  ),
+  legs: arr(leg, 11),
+  days: arr(
+    obj({
+      day: num,
+      date: opt(str),
+      destinationId: str,
+      city: str,
+      title: str,
+      stops: arr(stop, 24),
+      walkKm: num,
+      costUSD: num,
+      note: opt(str),
+      travel: opt(leg),
+    }),
+    60,
+  ),
+  budget: obj({
+    tier,
+    travelers: num,
+    total: num,
+    perPerson: num,
+    perPersonPerDay: num,
+    breakdown: obj({ stay: num, food: num, localTransport: num, activities: num, intercity: num }),
+    byCity: arr(obj({ id: str, name: str, total: num }), 12),
+    alternatives: obj({ budget: num, mid: num, luxury: num }),
+    limit: opt(num),
+    fits: opt(bool),
+    delta: opt(num),
+  }),
+  totals: obj({ distanceKm: num, co2Kg: num, stops: num, walkKm: num }),
+  tips: arr(str, 100),
+  warnings: arr(str, 100),
+  // Sent back as is on a re-plan; the layouts read the switches from it.
+  request: obj({
+    destinations: arr(obj({ query: str, days: opt(num) }), 12),
+    travelers: num,
+    style: opt(tier),
+    budgetUSD: opt(num),
+    pace: oneOf('relaxed', 'balanced', 'packed'),
+    interests: arr(str, 24),
+    startDate: opt(str),
+    month: opt(num),
+    excludePois: arr(str, 1000),
+    travelMode: opt(oneOf('auto', 'train')),
+  }),
+});
+
+const explore = obj({
+  kind: oneOf('explore'),
+  query: obj({ month: opt(num), interests: arr(str, 24), maxDailyUSD: opt(num), region: opt(str), style: tier, limit: num }),
+  total: num,
+  results: arr(
+    obj({
+      id: str,
+      name: str,
+      country: str,
+      countryCode: str,
+      region: str,
+      tagline: str,
+      tags: arr(str, 40),
+      bestMonths: months,
+      inSeason: opt(bool),
+      weather,
+      dailyUSD: num,
+      idealDays: num,
+      score: num,
+      reasons: arr(str, 20),
+      highlights: arr(str, 10),
+      lat: num,
+      lon: num,
+    }),
+    24,
+  ),
+  notes: opt(arr(str, 10)),
+});
+
+/**
+ * What a tool result asks the view to show: a model the layouts can render, `undefined` for a
+ * result that is not a trip or an explore list (nothing to draw), or `{ error }` naming the first
+ * field that does not fit, for a result that claims to be one but is malformed.
+ */
+export function readModel(data: unknown): ViewModel | { error: string } | undefined {
+  const kind = typeof data === 'object' && data !== null ? (data as { kind?: unknown }).kind : undefined;
+  if (kind === 'trip') {
+    const bad = trip(data, 'trip');
+    return bad ? { error: bad } : { kind: 'trip', trip: data as Trip };
+  }
+  if (kind === 'explore') {
+    const bad = explore(data, 'explore');
+    return bad ? { error: bad } : { kind: 'explore', explore: data as ExploreResult };
+  }
+  return undefined;
+}

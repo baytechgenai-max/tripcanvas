@@ -1,0 +1,395 @@
+[
+  {
+    "id": "tokyo",
+    "name": "Tokyo",
+    "aliases": ["東京", "Tōkyō", "Tokio"],
+    "country": "Japan",
+    "countryCode": "JP",
+    "region": "asia",
+    "lat": 35.6812,
+    "lon": 139.7671,
+    "timezone": "Asia/Tokyo",
+    "currency": "JPY",
+    "languages": ["Japanese"],
+    "airport": "HND",
+    "tagline": "Neon crossings, quiet shrines and a bottomless food scene in one vast, orderly city.",
+    "tags": ["food", "culture", "city", "shopping", "nightlife", "architecture", "family"],
+    "bestMonths": [3, 4, 5, 10, 11],
+    "climate": {
+      "avgHighC": [10, 10, 14, 19, 23, 26, 30, 31, 27, 22, 17, 12],
+      "rainyDays": [5, 6, 10, 10, 11, 12, 12, 9, 12, 11, 8, 5]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 60, "food": 25, "transport": 8, "activities": 10 },
+      "mid": { "stay": 170, "food": 60, "transport": 12, "activities": 30 },
+      "luxury": { "stay": 550, "food": 180, "transport": 50, "activities": 90 }
+    },
+    "minDays": 3,
+    "idealDays": 5,
+    "pois": [
+      { "id": "tokyo-sensoji", "name": "Senso-ji Temple", "lat": 35.7148, "lon": 139.7967, "category": "temple", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "history", "photography"], "neighborhood": "Asakusa", "blurb": "Tokyo's oldest temple, reached via the Nakamise stall street; arrive before 9am or after dark for thinner crowds." },
+      { "id": "tokyo-shibuya-crossing", "name": "Shibuya Crossing", "lat": 35.6595, "lon": 139.7005, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["city", "photography", "shopping"], "neighborhood": "Shibuya", "blurb": "The famous scramble intersection; watch it from the station walkways, then cross it yourself after dusk." },
+      { "id": "tokyo-meiji-shrine", "name": "Meiji Shrine", "lat": 35.6764, "lon": 139.6993, "category": "temple", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "nature", "history"], "neighborhood": "Harajuku", "blurb": "Shinto shrine in a 70-hectare planted forest beside Harajuku; the gravel walk from the torii takes 10 minutes." },
+      { "id": "tokyo-tsukiji-outer-market", "name": "Tsukiji Outer Market", "lat": 35.6655, "lon": 139.7707, "category": "market", "durationHours": 1.5, "costUSD": 20, "bestTime": "morning", "tags": ["food", "culture"], "neighborhood": "Tsukiji", "blurb": "Lanes of seafood, tamagoyaki and knife stalls left after the wholesale move; most shops close by early afternoon." },
+      { "id": "tokyo-skytree", "name": "Tokyo Skytree", "lat": 35.7101, "lon": 139.8107, "category": "viewpoint", "durationHours": 1.5, "costUSD": 15, "bestTime": "afternoon", "tags": ["city", "photography", "architecture"], "neighborhood": "Sumida", "blurb": "634 m broadcast tower with decks at 350 m and 450 m; book a timed ticket online and pick a clear day for Mt Fuji." },
+      { "id": "tokyo-national-museum", "name": "Tokyo National Museum", "lat": 35.7188, "lon": 139.7765, "category": "museum", "durationHours": 2.5, "costUSD": 7, "bestTime": "afternoon", "closedDays": [1], "tags": ["art", "history", "culture"], "neighborhood": "Ueno", "blurb": "Japan's largest collection of samurai armour, ukiyo-e and Buddhist art in Ueno Park; closed most Mondays." },
+      { "id": "tokyo-golden-gai", "name": "Shinjuku Golden Gai", "lat": 35.694, "lon": 139.7047, "category": "nightlife", "durationHours": 2, "costUSD": 25, "bestTime": "evening", "tags": ["nightlife", "culture"], "neighborhood": "Shinjuku", "blurb": "Six alleys of tiny bars seating under ten people each; many charge a cover, so check the sign at the door." },
+      { "id": "tokyo-shinjuku-gyoen", "name": "Shinjuku Gyoen National Garden", "lat": 35.6852, "lon": 139.71, "category": "nature", "durationHours": 1.5, "costUSD": 3.5, "bestTime": "any", "closedDays": [1], "tags": ["nature", "photography", "family"], "neighborhood": "Shinjuku", "blurb": "Large landscaped garden with Japanese, French and English sections; closed Mondays, no alcohol allowed inside." },
+      { "id": "tokyo-imperial-palace-east-gardens", "name": "Imperial Palace East Gardens", "lat": 35.6857, "lon": 139.757, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "closedDays": [1, 5], "tags": ["history", "nature", "photography"], "neighborhood": "Marunouchi", "blurb": "Free gardens on the old Edo Castle grounds with moats and keep foundations; closed Mondays and Fridays, enter via Otemon Gate." },
+      { "id": "tokyo-harajuku-omotesando", "name": "Harajuku and Omotesando", "lat": 35.6712, "lon": 139.7046, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["shopping", "city", "architecture"], "neighborhood": "Harajuku", "blurb": "Teen-fashion Takeshita Street and the tree-lined Omotesando avenue of flagship stores; begins opposite Harajuku Station." },
+      { "id": "tokyo-yanaka", "name": "Yanaka Old Town and Yanaka Ginza", "lat": 35.7277, "lon": 139.7658, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["culture", "history", "food", "photography"], "neighborhood": "Yanaka", "blurb": "Low-rise old-town quarter of temples, a large cemetery and the Yanaka Ginza shopping lane; a 20-minute walk north of Ueno Park." },
+      { "id": "tokyo-kamakura-great-buddha", "name": "Kamakura Great Buddha (Kotoku-in)", "lat": 35.3167, "lon": 139.5357, "category": "temple", "durationHours": 5, "costUSD": 2, "bestTime": "morning", "tags": ["culture", "history", "photography"], "neighborhood": "Kamakura", "blurb": "11 m bronze Buddha cast in 1252, about an hour south by JR; pair it with Hase-dera temple, a five-minute walk away." },
+      { "id": "tokyo-ameyoko", "name": "Ameyoko Market", "lat": 35.7105, "lon": 139.7745, "category": "market", "durationHours": 1, "costUSD": 10, "bestTime": "afternoon", "tags": ["food", "shopping", "budget"], "neighborhood": "Ueno", "blurb": "Open-air market along the rail viaduct from Ueno to Okachimachi: snacks, seafood and bargain clothes; liveliest late afternoon." },
+      { "id": "tokyo-nezu-museum", "name": "Nezu Museum", "lat": 35.6622, "lon": 139.7171, "category": "museum", "durationHours": 1.5, "costUSD": 10, "bestTime": "any", "closedDays": [1], "tags": ["art", "culture", "nature"], "neighborhood": "Aoyama", "blurb": "Japanese and East Asian antiquities with a wooded garden and teahouse in Aoyama; book a timed ticket online, closed Mondays." }
+    ],
+    "tips": [
+      "Load a Suica or Pasmo card (or add one to your phone) for all trains, subways, buses and convenience stores.",
+      "Trains stop around midnight and restart near 5am; taxis are costly, so check your last train time.",
+      "Many small restaurants and bars are cash only; 7-Eleven ATMs accept foreign cards."
+    ]
+  },
+  {
+    "id": "kyoto",
+    "name": "Kyoto",
+    "aliases": ["京都", "Kyōto", "Kioto"],
+    "country": "Japan",
+    "countryCode": "JP",
+    "region": "asia",
+    "lat": 35.0116,
+    "lon": 135.7681,
+    "timezone": "Asia/Tokyo",
+    "currency": "JPY",
+    "languages": ["Japanese"],
+    "airport": "KIX",
+    "tagline": "A thousand years of temples, gardens and geisha lanes in Japan's old imperial capital.",
+    "tags": ["culture", "history", "food", "architecture", "nature", "photography", "romance"],
+    "bestMonths": [3, 4, 5, 10, 11],
+    "climate": {
+      "avgHighC": [9, 10, 14, 20, 25, 28, 32, 33, 29, 23, 17, 11],
+      "rainyDays": [7, 8, 11, 10, 11, 13, 13, 9, 11, 9, 7, 7]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 55, "food": 22, "transport": 7, "activities": 10 },
+      "mid": { "stay": 160, "food": 55, "transport": 12, "activities": 25 },
+      "luxury": { "stay": 600, "food": 180, "transport": 45, "activities": 80 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "kyoto-fushimi-inari", "name": "Fushimi Inari Taisha", "lat": 34.9671, "lon": 135.7727, "category": "temple", "durationHours": 2.5, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "hiking", "photography"], "neighborhood": "Fushimi", "blurb": "Thousands of vermilion torii gates climbing Mt Inari; start before 8am, the full loop takes about two hours." },
+      { "id": "kyoto-kinkakuji", "name": "Kinkaku-ji (Golden Pavilion)", "lat": 35.0394, "lon": 135.7292, "category": "temple", "durationHours": 1, "costUSD": 3.5, "bestTime": "morning", "tags": ["culture", "architecture", "photography"], "neighborhood": "Kita", "blurb": "Zen temple whose top two floors are covered in gold leaf, reflected in a pond; a one-way path, about 45 minutes." },
+      { "id": "kyoto-kiyomizudera", "name": "Kiyomizu-dera", "lat": 34.9949, "lon": 135.785, "category": "temple", "durationHours": 1.5, "costUSD": 3.5, "bestTime": "afternoon", "tags": ["culture", "history", "architecture"], "neighborhood": "Higashiyama", "blurb": "Hillside temple with a wooden stage built without nails; approach through the Sannenzaka lanes, opens at 6am." },
+      { "id": "kyoto-arashiyama-bamboo-grove", "name": "Arashiyama Bamboo Grove", "lat": 35.017, "lon": 135.6713, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "photography"], "neighborhood": "Arashiyama", "blurb": "Short path through towering bamboo behind Tenryu-ji; come at sunrise, by 10am it is shoulder to shoulder." },
+      { "id": "kyoto-gion", "name": "Gion District", "lat": 35.0037, "lon": 135.7751, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["culture", "history", "photography"], "neighborhood": "Gion", "blurb": "Geisha district of wooden teahouses around Hanamikoji; stay on public streets, private alleys ban photography." },
+      { "id": "kyoto-nishiki-market", "name": "Nishiki Market", "lat": 35.005, "lon": 135.7649, "category": "market", "durationHours": 1.5, "costUSD": 15, "bestTime": "afternoon", "tags": ["food", "culture", "shopping"], "neighborhood": "Nakagyo", "blurb": "Covered five-block market of pickles, tofu, sweets and skewers; eat at the stall, not while walking." },
+      { "id": "kyoto-nijo-castle", "name": "Nijo Castle", "lat": 35.0142, "lon": 135.7481, "category": "landmark", "durationHours": 1.5, "costUSD": 9, "bestTime": "any", "tags": ["history", "architecture"], "neighborhood": "Nakagyo", "blurb": "Shogun's 1603 castle with painted screens and squeaking nightingale floors; allow time for the palace gardens." },
+      { "id": "kyoto-pontocho", "name": "Pontocho Alley", "lat": 35.0056, "lon": 135.771, "category": "food", "durationHours": 2, "costUSD": 40, "bestTime": "evening", "tags": ["food", "nightlife", "romance"], "neighborhood": "Pontocho", "blurb": "Narrow lantern-lit alley of restaurants by the Kamo River; in summer many open riverside kawayuka decks." },
+      { "id": "kyoto-ginkakuji", "name": "Ginkaku-ji (Silver Pavilion)", "lat": 35.027, "lon": 135.7982, "category": "temple", "durationHours": 1, "costUSD": 3.5, "bestTime": "morning", "tags": ["culture", "architecture", "nature"], "neighborhood": "Sakyo", "blurb": "Zen temple with a moss garden and raked sand cone at the north end of the Philosopher's Path; quietest right at opening." },
+      { "id": "kyoto-philosophers-path", "name": "Philosopher's Path", "lat": 35.021, "lon": 135.7945, "category": "nature", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["nature", "photography", "romance"], "neighborhood": "Sakyo", "blurb": "2 km canal-side path under cherry trees linking Ginkaku-ji and Nanzen-ji; allow 40 minutes one way, more with temple stops." },
+      { "id": "kyoto-nara-park-todaiji", "name": "Nara Park and Todai-ji", "lat": 34.689, "lon": 135.8398, "category": "landmark", "durationHours": 5, "costUSD": 5, "bestTime": "morning", "tags": ["history", "culture", "wildlife", "family"], "neighborhood": "Nara", "blurb": "Free-roaming deer and Todai-ji's 15 m bronze Buddha, 45 minutes south by Kintetsu or JR; weekday mornings are calmest." },
+      { "id": "kyoto-tenryuji", "name": "Tenryu-ji", "lat": 35.0157, "lon": 135.6738, "category": "temple", "durationHours": 1, "costUSD": 3.5, "bestTime": "morning", "tags": ["culture", "nature", "history"], "neighborhood": "Arashiyama", "blurb": "Zen temple with a 14th-century pond garden; its north gate opens straight into the Arashiyama bamboo grove." },
+      { "id": "kyoto-ryoanji", "name": "Ryoan-ji", "lat": 35.0345, "lon": 135.7182, "category": "temple", "durationHours": 1, "costUSD": 4, "bestTime": "any", "tags": ["culture", "architecture", "photography"], "neighborhood": "Ukyo", "blurb": "Zen temple known for its rock garden of 15 stones on raked gravel; about 20 minutes on foot from Kinkaku-ji." },
+      { "id": "kyoto-imperial-palace", "name": "Kyoto Imperial Palace", "lat": 35.0254, "lon": 135.7621, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "closedDays": [1], "tags": ["history", "architecture", "nature"], "neighborhood": "Kamigyo", "blurb": "Former imperial residence inside a large public park; palace grounds are free with no booking needed, closed Mondays." }
+    ],
+    "tips": [
+      "Buses are slow and crowded; use the subway, JR and Keihan lines where you can and walk between nearby temples.",
+      "Visit big-name temples at opening time or in the last hour; midday crowds are heavy in April and November.",
+      "Book rooms months ahead for cherry blossom (early April) and autumn leaves (mid to late November)."
+    ]
+  },
+  {
+    "id": "osaka",
+    "name": "Osaka",
+    "aliases": ["大阪", "Ōsaka"],
+    "country": "Japan",
+    "countryCode": "JP",
+    "region": "asia",
+    "lat": 34.6937,
+    "lon": 135.5023,
+    "timezone": "Asia/Tokyo",
+    "currency": "JPY",
+    "languages": ["Japanese"],
+    "airport": "KIX",
+    "tagline": "Japan's kitchen: neon canals, street food and a blunt, funny big-city energy.",
+    "tags": ["food", "nightlife", "city", "shopping", "family", "culture"],
+    "bestMonths": [3, 4, 5, 10, 11],
+    "climate": {
+      "avgHighC": [10, 10, 14, 20, 25, 28, 32, 33, 29, 23, 18, 12],
+      "rainyDays": [6, 7, 10, 10, 11, 12, 11, 8, 11, 9, 7, 6]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 50, "food": 22, "transport": 7, "activities": 10 },
+      "mid": { "stay": 140, "food": 50, "transport": 11, "activities": 28 },
+      "luxury": { "stay": 450, "food": 160, "transport": 45, "activities": 85 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "osaka-castle", "name": "Osaka Castle", "lat": 34.6873, "lon": 135.5262, "category": "landmark", "durationHours": 2, "costUSD": 8, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Chuo", "blurb": "Reconstructed 16th-century keep with a history museum inside and views from the top; the moats and park are free." },
+      { "id": "osaka-dotonbori", "name": "Dotonbori", "lat": 34.6687, "lon": 135.5013, "category": "food", "durationHours": 2, "costUSD": 25, "bestTime": "evening", "tags": ["food", "nightlife", "photography"], "neighborhood": "Namba", "blurb": "Canal-side strip of neon signs and street food; try takoyaki and okonomiyaki, busiest and brightest after 6pm." },
+      { "id": "osaka-universal-studios-japan", "name": "Universal Studios Japan", "lat": 34.6654, "lon": 135.4323, "category": "experience", "durationHours": 8, "costUSD": 60, "bestTime": "morning", "tags": ["family", "adventure"], "neighborhood": "Konohana", "blurb": "Major theme park with Super Nintendo World and Harry Potter areas; buy dated tickets ahead and arrive at opening." },
+      { "id": "osaka-kuromon-market", "name": "Kuromon Ichiba Market", "lat": 34.6654, "lon": 135.5063, "category": "market", "durationHours": 1.5, "costUSD": 15, "bestTime": "morning", "tags": ["food", "culture"], "neighborhood": "Nipponbashi", "blurb": "Covered market of seafood, wagyu skewers and fruit stalls; go mid-morning, many stalls wind down by 3pm." },
+      { "id": "osaka-shinsekai", "name": "Shinsekai and Tsutenkaku Tower", "lat": 34.6525, "lon": 135.5063, "category": "neighborhood", "durationHours": 1.5, "costUSD": 10, "bestTime": "afternoon", "tags": ["food", "culture", "photography"], "neighborhood": "Shinsekai", "blurb": "Retro district under the Tsutenkaku tower known for kushikatsu fried skewers; never double-dip the shared sauce." },
+      { "id": "osaka-umeda-sky-building", "name": "Umeda Sky Building", "lat": 34.7053, "lon": 135.4903, "category": "viewpoint", "durationHours": 1, "costUSD": 13, "bestTime": "evening", "tags": ["architecture", "photography", "city"], "neighborhood": "Umeda", "blurb": "Open-air rooftop ring 173 m up linking two towers; best at sunset, a 10-minute walk from Osaka Station." },
+      { "id": "osaka-kaiyukan", "name": "Osaka Aquarium Kaiyukan", "lat": 34.6545, "lon": 135.429, "category": "experience", "durationHours": 2.5, "costUSD": 19, "bestTime": "afternoon", "tags": ["family", "wildlife"], "neighborhood": "Tempozan", "blurb": "One of the world's largest aquariums, spiralling down around a whale shark tank; weekday afternoons are calmer." },
+      { "id": "osaka-sumiyoshi-taisha", "name": "Sumiyoshi Taisha", "lat": 34.6125, "lon": 135.493, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "history", "architecture"], "neighborhood": "Sumiyoshi", "blurb": "One of Japan's oldest shrines with a steep arched red bridge; reach it by the Hankai tram or Nankai line." },
+      { "id": "osaka-shitennoji", "name": "Shitenno-ji", "lat": 34.654, "lon": 135.5165, "category": "temple", "durationHours": 1, "costUSD": 2, "bestTime": "morning", "tags": ["culture", "history", "architecture"], "neighborhood": "Tennoji", "blurb": "Temple founded in 593, among Japan's oldest; outer grounds are free, small fees for the inner precinct and garden." },
+      { "id": "osaka-shinsaibashi-amerikamura", "name": "Shinsaibashi and Amerikamura", "lat": 34.6722, "lon": 135.5012, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["shopping", "city", "food"], "neighborhood": "Shinsaibashi", "blurb": "Covered Shinsaibashi-suji arcade and the youth-fashion blocks of Amerikamura just west of it; a short walk north of Dotonbori." },
+      { "id": "osaka-minoo-park", "name": "Minoo Park and Waterfall", "lat": 34.8536, "lon": 135.4722, "category": "nature", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "hiking", "photography"], "neighborhood": "Minoh", "blurb": "Forested gorge with a paved 3 km walk to a 33 m waterfall; 30 minutes from Umeda on the Hankyu line, best in November." },
+      { "id": "osaka-museum-of-housing-and-living", "name": "Osaka Museum of Housing and Living", "lat": 34.7106, "lon": 135.5116, "category": "museum", "durationHours": 1.5, "costUSD": 4, "bestTime": "any", "closedDays": [2], "tags": ["history", "culture", "family"], "neighborhood": "Tenma", "blurb": "Walk-through recreation of an 1830s Osaka street, indoors above Tenjimbashisuji 6-chome station; closed Tuesdays." },
+      { "id": "osaka-nakanoshima-park", "name": "Nakanoshima Park", "lat": 34.6927, "lon": 135.508, "category": "nature", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["nature", "architecture", "photography"], "neighborhood": "Nakanoshima", "blurb": "Riverside island park with a rose garden beside the 1918 red-brick Central Public Hall; free, near Kitahama station." },
+      { "id": "osaka-namba-yasaka-shrine", "name": "Namba Yasaka Shrine", "lat": 34.6614, "lon": 135.4966, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["culture", "photography"], "neighborhood": "Namba", "blurb": "Small shrine with a 12 m lion-head stage whose open mouth is said to swallow bad luck; free, ten minutes on foot from Namba." }
+    ],
+    "tips": [
+      "An ICOCA card works on all trains and subways; the Midosuji line links Umeda, Namba and Tennoji.",
+      "Osaka is a handy base: Kyoto, Nara and Kobe are each 30 to 50 minutes away by train.",
+      "Stand on the right on escalators here, the opposite of Tokyo."
+    ]
+  },
+  {
+    "id": "seoul",
+    "name": "Seoul",
+    "aliases": ["서울", "Soul"],
+    "country": "South Korea",
+    "countryCode": "KR",
+    "region": "asia",
+    "lat": 37.5665,
+    "lon": 126.978,
+    "timezone": "Asia/Seoul",
+    "currency": "KRW",
+    "languages": ["Korean"],
+    "airport": "ICN",
+    "tagline": "Joseon palaces, late-night markets and K-culture in a city that rarely sleeps.",
+    "tags": ["food", "culture", "history", "shopping", "nightlife", "city", "music"],
+    "bestMonths": [4, 5, 9, 10],
+    "climate": {
+      "avgHighC": [2, 5, 11, 18, 23, 27, 29, 30, 26, 20, 12, 4],
+      "rainyDays": [6, 6, 7, 8, 9, 10, 16, 15, 9, 6, 9, 7]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 45, "food": 20, "transport": 5, "activities": 8 },
+      "mid": { "stay": 120, "food": 45, "transport": 10, "activities": 25 },
+      "luxury": { "stay": 400, "food": 140, "transport": 40, "activities": 80 }
+    },
+    "minDays": 3,
+    "idealDays": 4,
+    "pois": [
+      { "id": "seoul-gyeongbokgung", "name": "Gyeongbokgung Palace", "lat": 37.5796, "lon": 126.977, "category": "landmark", "durationHours": 2, "costUSD": 2.5, "bestTime": "morning", "closedDays": [2], "tags": ["history", "architecture", "culture"], "neighborhood": "Jongno", "blurb": "Largest Joseon palace; guard-changing ceremonies at 10am and 2pm, closed Tuesdays, free entry if you wear hanbok." },
+      { "id": "seoul-bukchon-hanok-village", "name": "Bukchon Hanok Village", "lat": 37.5826, "lon": 126.9836, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "architecture", "photography"], "neighborhood": "Bukchon", "blurb": "Hillside lanes of traditional hanok houses still lived in; visitor hours are restricted, so keep voices down." },
+      { "id": "seoul-n-seoul-tower", "name": "N Seoul Tower", "lat": 37.5512, "lon": 126.9882, "category": "viewpoint", "durationHours": 2, "costUSD": 16, "bestTime": "evening", "tags": ["city", "photography", "romance"], "neighborhood": "Namsan", "blurb": "Observation tower on Namsan hill with city-wide views; ride the cable car or hike up 30 minutes for sunset." },
+      { "id": "seoul-myeongdong", "name": "Myeongdong", "lat": 37.5636, "lon": 126.985, "category": "neighborhood", "durationHours": 2, "costUSD": 15, "bestTime": "evening", "tags": ["shopping", "food", "city"], "neighborhood": "Myeongdong", "blurb": "Shopping streets packed with cosmetics stores; street food carts set up from late afternoon." },
+      { "id": "seoul-changdeokgung", "name": "Changdeokgung Palace and Secret Garden", "lat": 37.5794, "lon": 126.991, "category": "landmark", "durationHours": 2, "costUSD": 6, "bestTime": "afternoon", "closedDays": [1], "tags": ["history", "architecture", "nature"], "neighborhood": "Jongno", "blurb": "UNESCO-listed palace; the rear Secret Garden is by timed guided tour only, book online. Closed Mondays." },
+      { "id": "seoul-gwangjang-market", "name": "Gwangjang Market", "lat": 37.5701, "lon": 126.9996, "category": "market", "durationHours": 1.5, "costUSD": 12, "bestTime": "afternoon", "tags": ["food", "culture", "budget"], "neighborhood": "Jongno", "blurb": "Century-old covered market famous for bindaetteok mung bean pancakes and mayak gimbap; bring cash for stalls." },
+      { "id": "seoul-hongdae", "name": "Hongdae", "lat": 37.5563, "lon": 126.9236, "category": "nightlife", "durationHours": 3, "costUSD": 25, "bestTime": "evening", "tags": ["nightlife", "music", "food"], "neighborhood": "Hongdae", "blurb": "University district of buskers, clubs, bars and late-night barbecue; liveliest from 9pm Thursday to Saturday." },
+      { "id": "seoul-national-museum-of-korea", "name": "National Museum of Korea", "lat": 37.5239, "lon": 126.9804, "category": "museum", "durationHours": 2.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "art", "culture"], "neighborhood": "Yongsan", "blurb": "Free national museum covering Korean art and history from prehistory on; allow half a day, at Ichon station." },
+      { "id": "seoul-insadong", "name": "Insadong", "lat": 37.5741, "lon": 126.9856, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["culture", "shopping", "art"], "neighborhood": "Insadong", "blurb": "Street of tea houses, galleries and craft shops between the two main palaces; the Ssamziegil courtyard mall is midway along." },
+      { "id": "seoul-cheonggyecheon", "name": "Cheonggyecheon Stream", "lat": 37.5692, "lon": 126.9779, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["city", "nature", "photography"], "neighborhood": "Jongno", "blurb": "Restored stream running below street level through downtown; start at Cheonggye Plaza and follow it east toward Gwangjang Market." },
+      { "id": "seoul-jongmyo-shrine", "name": "Jongmyo Shrine", "lat": 37.5747, "lon": 126.9941, "category": "temple", "durationHours": 1, "costUSD": 1, "bestTime": "morning", "closedDays": [2], "tags": ["history", "culture", "architecture"], "neighborhood": "Jongno", "blurb": "UNESCO-listed ancestral shrine of the Joseon kings; guided tours on most days, self-guided on Saturdays, closed Tuesdays." },
+      { "id": "seoul-suwon-hwaseong-fortress", "name": "Suwon Hwaseong Fortress", "lat": 37.2819, "lon": 127.0136, "category": "landmark", "durationHours": 5, "costUSD": 2, "bestTime": "morning", "tags": ["history", "architecture", "hiking"], "neighborhood": "Suwon", "blurb": "18th-century UNESCO fortress with a walkable 5.7 km wall around old Suwon; about an hour south by subway line 1 or train." },
+      { "id": "seoul-war-memorial-of-korea", "name": "War Memorial of Korea", "lat": 37.5366, "lon": 126.9771, "category": "museum", "durationHours": 2, "costUSD": 0, "bestTime": "any", "closedDays": [1], "tags": ["history", "culture", "family"], "neighborhood": "Yongsan", "blurb": "Large free museum on the Korean War and earlier conflicts, with aircraft and tanks outdoors; by Samgakji station, closed Mondays." },
+      { "id": "seoul-bongeunsa", "name": "Bongeunsa Temple", "lat": 37.5153, "lon": 127.0574, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["culture", "history", "photography"], "neighborhood": "Gangnam", "blurb": "Buddhist temple founded in 794 with a 23 m Maitreya statue, facing the COEX mall in Gangnam; free, at Bongeunsa station." }
+    ],
+    "tips": [
+      "Get a T-money card at any convenience store; it covers subway, buses and most taxis.",
+      "Google Maps directions are limited in Korea; install Naver Map or KakaoMap for walking and transit routes.",
+      "Palaces close on different days: Gyeongbokgung on Tuesday, Changdeokgung on Monday."
+    ]
+  },
+  {
+    "id": "taipei",
+    "name": "Taipei",
+    "aliases": ["台北", "臺北", "Taibei"],
+    "country": "Taiwan",
+    "countryCode": "TW",
+    "region": "asia",
+    "lat": 25.0375,
+    "lon": 121.5637,
+    "timezone": "Asia/Taipei",
+    "currency": "TWD",
+    "languages": ["Mandarin", "Taiwanese Hokkien"],
+    "airport": "TPE",
+    "tagline": "Night markets, hot springs and green hills wrapped around an easygoing capital.",
+    "tags": ["food", "culture", "city", "budget", "hiking", "wellness", "nightlife"],
+    "bestMonths": [3, 4, 5, 10, 11],
+    "climate": {
+      "avgHighC": [19, 20, 22, 26, 29, 32, 35, 34, 31, 27, 24, 21],
+      "rainyDays": [14, 14, 15, 14, 15, 15, 12, 14, 13, 12, 12, 12]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 40, "food": 15, "transport": 4, "activities": 8 },
+      "mid": { "stay": 110, "food": 35, "transport": 8, "activities": 20 },
+      "luxury": { "stay": 350, "food": 110, "transport": 35, "activities": 65 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "taipei-101", "name": "Taipei 101", "lat": 25.034, "lon": 121.5645, "category": "viewpoint", "durationHours": 1.5, "costUSD": 19, "bestTime": "afternoon", "tags": ["architecture", "city", "photography"], "neighborhood": "Xinyi", "blurb": "508 m bamboo-shaped tower with an 89th-floor observatory and a giant visible damper; book ahead for sunset slots." },
+      { "id": "taipei-national-palace-museum", "name": "National Palace Museum", "lat": 25.1024, "lon": 121.5485, "category": "museum", "durationHours": 3, "costUSD": 11, "bestTime": "morning", "closedDays": [1], "tags": ["art", "history", "culture"], "neighborhood": "Shilin", "blurb": "One of the world's great collections of Chinese imperial art; closed Mondays, take bus R30 from Shilin MRT." },
+      { "id": "taipei-chiang-kai-shek-memorial-hall", "name": "Chiang Kai-shek Memorial Hall", "lat": 25.0346, "lon": 121.5218, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Zhongzheng", "blurb": "Vast white memorial hall and plaza flanked by the National Theater and Concert Hall; grounds and hall are free." },
+      { "id": "taipei-shilin-night-market", "name": "Shilin Night Market", "lat": 25.088, "lon": 121.5241, "category": "market", "durationHours": 2, "costUSD": 15, "bestTime": "evening", "tags": ["food", "nightlife", "budget"], "neighborhood": "Shilin", "blurb": "Taipei's biggest night market; try fried chicken cutlet and oyster omelette, use Jiantan MRT, busiest after 7pm." },
+      { "id": "taipei-longshan-temple", "name": "Longshan Temple", "lat": 25.0372, "lon": 121.4999, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["culture", "history", "architecture"], "neighborhood": "Wanhua", "blurb": "Ornate 1738 temple shared by Buddhist and Taoist worshippers; visitors welcome, dress modestly and stay quiet." },
+      { "id": "taipei-elephant-mountain", "name": "Elephant Mountain (Xiangshan)", "lat": 25.0273, "lon": 121.5708, "category": "viewpoint", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["hiking", "photography", "nature"], "neighborhood": "Xinyi", "blurb": "Steep 20-minute stair climb to the classic skyline view of Taipei 101; go an hour before sunset, bring water." },
+      { "id": "taipei-yongkang-street", "name": "Yongkang Street", "lat": 25.033, "lon": 121.5298, "category": "food", "durationHours": 1.5, "costUSD": 20, "bestTime": "afternoon", "tags": ["food", "shopping"], "neighborhood": "Da'an", "blurb": "Compact street of beef noodle shops, soup dumplings, scallion pancakes and mango shaved ice near Dongmen MRT." },
+      { "id": "taipei-beitou-hot-springs", "name": "Beitou Hot Springs", "lat": 25.1367, "lon": 121.507, "category": "experience", "durationHours": 3, "costUSD": 10, "bestTime": "any", "tags": ["wellness", "nature", "history"], "neighborhood": "Beitou", "blurb": "Hot spring district on the MRT at Xinbeitou with public baths, the steaming Thermal Valley and a small museum." },
+      { "id": "taipei-dihua-street", "name": "Dihua Street (Dadaocheng)", "lat": 25.057, "lon": 121.5098, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "shopping", "food", "architecture"], "neighborhood": "Dadaocheng", "blurb": "Taipei's oldest trading street: dried goods, tea and fabric in restored shophouses; a 10-minute walk from Beimen MRT." },
+      { "id": "taipei-jiufen", "name": "Jiufen Old Street", "lat": 25.1099, "lon": 121.8452, "category": "experience", "durationHours": 5, "costUSD": 12, "bestTime": "afternoon", "tags": ["culture", "food", "history", "photography"], "neighborhood": "Ruifang", "blurb": "Hillside former gold-mining town of teahouses and snack lanes above the coast; about an hour by bus 1062 from Zhongxiao Fuxing." },
+      { "id": "taipei-ximending", "name": "Ximending", "lat": 25.0423, "lon": 121.5075, "category": "neighborhood", "durationHours": 2, "costUSD": 10, "bestTime": "evening", "tags": ["shopping", "food", "nightlife", "city"], "neighborhood": "Ximending", "blurb": "Pedestrian shopping and street-food district by the 1908 Red House theatre; busiest after dark, at Ximen MRT exit 6." },
+      { "id": "taipei-maokong-gondola", "name": "Maokong Gondola and Tea Hills", "lat": 24.9684, "lon": 121.5879, "category": "experience", "durationHours": 3, "costUSD": 12, "bestTime": "afternoon", "closedDays": [1], "tags": ["nature", "food", "photography"], "neighborhood": "Wenshan", "blurb": "4 km cable car from Taipei Zoo MRT up to hillside tea plantations and teahouses; usually closed Mondays and in high wind." },
+      { "id": "taipei-tamsui", "name": "Tamsui Old Street and Fort San Domingo", "lat": 25.1703, "lon": 121.4395, "category": "neighborhood", "durationHours": 3, "costUSD": 5, "bestTime": "afternoon", "tags": ["history", "food", "photography"], "neighborhood": "Tamsui", "blurb": "Riverside town at the end of the MRT red line with snack stalls and a 17th-century fort; popular for sunset over the estuary." },
+      { "id": "taipei-baoan-temple", "name": "Dalongdong Bao'an Temple", "lat": 25.0732, "lon": 121.5155, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "history", "architecture"], "neighborhood": "Datong", "blurb": "Finely restored 19th-century folk temple with carved dragon columns, next to the Confucius Temple; free, near Yuanshan MRT." }
+    ],
+    "tips": [
+      "An EasyCard covers MRT, buses, YouBike rentals and convenience stores; top up at any station.",
+      "No eating, drinking or chewing gum on the MRT or inside its paid areas; fines are enforced.",
+      "Typhoon season runs roughly July to September; carry an umbrella year-round."
+    ]
+  },
+  {
+    "id": "hong-kong",
+    "name": "Hong Kong",
+    "aliases": ["香港", "HK", "Hongkong", "Xianggang"],
+    "country": "Hong Kong",
+    "countryCode": "HK",
+    "region": "asia",
+    "lat": 22.3193,
+    "lon": 114.1694,
+    "timezone": "Asia/Hong_Kong",
+    "currency": "HKD",
+    "languages": ["Cantonese", "English"],
+    "airport": "HKG",
+    "tagline": "Skyscrapers stacked between harbour and jungle peaks, with dim sum on every corner.",
+    "tags": ["food", "city", "shopping", "hiking", "nightlife", "photography", "architecture"],
+    "bestMonths": [3, 10, 11, 12],
+    "climate": {
+      "avgHighC": [19, 19, 22, 25, 28, 30, 31, 31, 30, 28, 24, 20],
+      "rainyDays": [5, 9, 10, 11, 14, 18, 17, 17, 14, 7, 5, 4]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 70, "food": 25, "transport": 6, "activities": 10 },
+      "mid": { "stay": 180, "food": 60, "transport": 10, "activities": 30 },
+      "luxury": { "stay": 550, "food": 180, "transport": 45, "activities": 90 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "hong-kong-victoria-peak", "name": "Victoria Peak", "lat": 22.2759, "lon": 114.1455, "category": "viewpoint", "durationHours": 2, "costUSD": 14, "bestTime": "afternoon", "tags": ["city", "photography", "nature"], "neighborhood": "The Peak", "blurb": "Highest point on Hong Kong Island with the classic harbour view; ride the Peak Tram or bus 15, stay for dusk." },
+      { "id": "hong-kong-star-ferry", "name": "Star Ferry", "lat": 22.2937, "lon": 114.1687, "category": "experience", "durationHours": 0.5, "costUSD": 1, "bestTime": "any", "tags": ["history", "budget", "photography"], "neighborhood": "Tsim Sha Tsui", "blurb": "Green and white ferries crossing Victoria Harbour since 1888; an 8-minute ride between Tsim Sha Tsui and Central." },
+      { "id": "hong-kong-tsim-sha-tsui-promenade", "name": "Tsim Sha Tsui Promenade", "lat": 22.2932, "lon": 114.174, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "startTime": "19:30", "tags": ["city", "photography", "romance"], "neighborhood": "Tsim Sha Tsui", "blurb": "Waterfront walk facing the Island skyline; the Symphony of Lights show runs nightly at 8pm, weather permitting." },
+      { "id": "hong-kong-tian-tan-buddha", "name": "Tian Tan Buddha (Big Buddha)", "lat": 22.254, "lon": 113.905, "category": "temple", "durationHours": 4, "costUSD": 38, "bestTime": "morning", "tags": ["culture", "nature", "photography"], "neighborhood": "Lantau Island", "blurb": "34 m bronze seated Buddha above Po Lin Monastery on Lantau; reached by the Ngong Ping cable car from Tung Chung." },
+      { "id": "hong-kong-temple-street-night-market", "name": "Temple Street Night Market", "lat": 22.3065, "lon": 114.1699, "category": "market", "durationHours": 1.5, "costUSD": 15, "bestTime": "evening", "tags": ["food", "shopping", "nightlife"], "neighborhood": "Jordan", "blurb": "Night market of clothes, trinkets, fortune tellers and claypot rice stalls; gets going around 7pm, bargain." },
+      { "id": "hong-kong-man-mo-temple", "name": "Man Mo Temple", "lat": 22.284, "lon": 114.1502, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["culture", "history", "photography"], "neighborhood": "Sheung Wan", "blurb": "Atmospheric 1847 temple hung with giant incense coils on Hollywood Road; free, pair it with nearby antique shops." },
+      { "id": "hong-kong-sham-shui-po", "name": "Sham Shui Po Street Food", "lat": 22.3307, "lon": 114.1622, "category": "food", "durationHours": 2, "costUSD": 12, "bestTime": "afternoon", "tags": ["food", "budget", "shopping"], "neighborhood": "Sham Shui Po", "blurb": "Working-class district of cheap noodle shops, tofu pudding and cart noodles, plus fabric and electronics markets." },
+      { "id": "hong-kong-dragons-back", "name": "Dragon's Back Trail", "lat": 22.226, "lon": 114.242, "category": "nature", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["hiking", "nature", "photography"], "neighborhood": "Shek O", "blurb": "Ridge hike with sea views on both sides ending near Big Wave Bay; about 8 km, little shade, start early." },
+      { "id": "hong-kong-mid-levels-escalator-soho", "name": "Mid-Levels Escalator and SoHo", "lat": 22.2836, "lon": 114.1548, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["city", "food", "photography"], "neighborhood": "Central", "blurb": "800 m chain of covered outdoor escalators climbing from Central through SoHo's bars and galleries; it runs downhill until 10am." },
+      { "id": "hong-kong-chi-lin-nunnery-nan-lian-garden", "name": "Chi Lin Nunnery and Nan Lian Garden", "lat": 22.3402, "lon": 114.2049, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "architecture", "culture"], "neighborhood": "Diamond Hill", "blurb": "Tang-style timber nunnery built without nails beside a classical landscaped garden; both free, next to Diamond Hill MTR." },
+      { "id": "hong-kong-wong-tai-sin-temple", "name": "Wong Tai Sin Temple", "lat": 22.3425, "lon": 114.1937, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "history", "photography"], "neighborhood": "Wong Tai Sin", "blurb": "Busy Taoist temple where worshippers shake fortune sticks for answers; free, beside Wong Tai Sin MTR, one stop from Diamond Hill." },
+      { "id": "hong-kong-ladies-market", "name": "Ladies' Market (Mong Kok)", "lat": 22.3186, "lon": 114.1709, "category": "market", "durationHours": 1.5, "costUSD": 10, "bestTime": "afternoon", "tags": ["shopping", "city", "budget"], "neighborhood": "Mong Kok", "blurb": "Kilometre of stalls along Tung Choi Street selling clothes, bags and souvenirs; opens around noon, haggling is expected." },
+      { "id": "hong-kong-lamma-island", "name": "Lamma Island", "lat": 22.2262, "lon": 114.1113, "category": "nature", "durationHours": 4.5, "costUSD": 8, "bestTime": "morning", "tags": ["nature", "hiking", "food", "beach"], "neighborhood": "Lamma Island", "blurb": "Car-free island 30 minutes by ferry from Central Pier 4; walk the 90-minute trail between its two villages, then eat seafood." },
+      { "id": "hong-kong-park", "name": "Hong Kong Park", "lat": 22.2772, "lon": 114.1618, "category": "nature", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["nature", "family", "wildlife"], "neighborhood": "Admiralty", "blurb": "Hillside park in Admiralty with a walk-through aviary, ponds and the free Museum of Tea Ware; next to the Peak Tram terminus." }
+    ],
+    "tips": [
+      "Get an Octopus card for MTR, buses, trams, ferries and most shops.",
+      "Double-decker trams on Hong Kong Island cost a few HK dollars a ride and double as a cheap sightseeing tour.",
+      "May to September is hot, humid and typhoon-prone; October to December is drier and clearer."
+    ]
+  },
+  {
+    "id": "shanghai",
+    "name": "Shanghai",
+    "aliases": ["上海"],
+    "country": "China",
+    "countryCode": "CN",
+    "region": "asia",
+    "lat": 31.2304,
+    "lon": 121.4737,
+    "timezone": "Asia/Shanghai",
+    "currency": "CNY",
+    "languages": ["Mandarin", "Shanghainese"],
+    "airport": "PVG",
+    "tagline": "Art deco riverfront, futuristic towers and soup dumplings in China's biggest city.",
+    "tags": ["city", "architecture", "food", "shopping", "nightlife", "history", "art"],
+    "bestMonths": [4, 5, 10, 11],
+    "climate": {
+      "avgHighC": [8, 10, 14, 20, 25, 28, 32, 32, 28, 23, 17, 11],
+      "rainyDays": [10, 10, 13, 12, 12, 14, 12, 12, 10, 7, 8, 8]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 40, "food": 15, "transport": 4, "activities": 8 },
+      "mid": { "stay": 110, "food": 40, "transport": 8, "activities": 25 },
+      "luxury": { "stay": 380, "food": 130, "transport": 35, "activities": 75 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "shanghai-the-bund", "name": "The Bund", "lat": 31.24, "lon": 121.49, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "history", "photography"], "neighborhood": "Huangpu", "blurb": "Riverfront promenade lined with 1920s bank buildings facing the Pudong skyline; the lights come on at dusk." },
+      { "id": "shanghai-yu-garden", "name": "Yu Garden", "lat": 31.2292, "lon": 121.4875, "category": "landmark", "durationHours": 1.5, "costUSD": 6, "bestTime": "morning", "tags": ["history", "architecture", "culture"], "neighborhood": "Old City", "blurb": "Ming-dynasty classical garden of rockeries, ponds and pavilions; arrive at opening, the bazaar outside is packed." },
+      { "id": "shanghai-tower", "name": "Shanghai Tower Observation Deck", "lat": 31.2355, "lon": 121.5010, "category": "viewpoint", "durationHours": 1.5, "costUSD": 25, "bestTime": "afternoon", "tags": ["architecture", "city", "photography"], "neighborhood": "Lujiazui", "blurb": "China's tallest building at 632 m with an observation deck on the 118th floor; skip it on hazy days." },
+      { "id": "shanghai-french-concession", "name": "Former French Concession", "lat": 31.2046, "lon": 121.4385, "category": "neighborhood", "durationHours": 2.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "history", "shopping", "photography"], "neighborhood": "Xuhui", "blurb": "Plane-tree streets of 1920s villas, cafes and boutiques around Wukang Road; best explored on foot or by bike." },
+      { "id": "shanghai-nanxiang-steamed-bun", "name": "Nanxiang Steamed Bun Restaurant", "lat": 31.2276, "lon": 121.4877, "category": "food", "durationHours": 1, "costUSD": 12, "bestTime": "any", "tags": ["food", "history"], "neighborhood": "Old City", "blurb": "Century-old xiaolongbao house beside Yu Garden; the upstairs dining rooms have shorter queues than takeaway." },
+      { "id": "shanghai-nanjing-road", "name": "Nanjing Road Pedestrian Street", "lat": 31.2365, "lon": 121.4803, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["shopping", "city", "nightlife"], "neighborhood": "Huangpu", "blurb": "Pedestrian shopping street running from People's Square to the Bund, neon-lit at night; ignore tea-house touts." },
+      { "id": "shanghai-jade-buddha-temple", "name": "Jade Buddha Temple", "lat": 31.2434, "lon": 121.4405, "category": "temple", "durationHours": 1, "costUSD": 3, "bestTime": "morning", "tags": ["culture", "history"], "neighborhood": "Putuo", "blurb": "Active monastery housing two jade Buddha statues brought from Burma in the 1880s; small fee, dress modestly." },
+      { "id": "shanghai-zhujiajiao", "name": "Zhujiajiao Water Town", "lat": 31.1128, "lon": 121.0503, "category": "experience", "durationHours": 4, "costUSD": 5, "bestTime": "any", "tags": ["history", "culture", "photography"], "neighborhood": "Qingpu", "blurb": "Canal town with stone bridges and Ming-Qing houses about an hour west on metro line 17; go on a weekday." },
+      { "id": "shanghai-xintiandi", "name": "Xintiandi", "lat": 31.2219, "lon": 121.4704, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "food", "shopping", "history"], "neighborhood": "Xintiandi", "blurb": "Rebuilt shikumen lane houses of restaurants and shops beside the Communist Party's first congress site; Xintiandi metro." },
+      { "id": "shanghai-tianzifang", "name": "Tianzifang", "lat": 31.2088, "lon": 121.4692, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["shopping", "art", "photography"], "neighborhood": "Dapuqiao", "blurb": "Maze of old lane houses turned into craft shops, cafes and small bars off Taikang Road; Dapuqiao metro, calmer on weekdays." },
+      { "id": "shanghai-peoples-park", "name": "People's Park and People's Square", "lat": 31.2325, "lon": 121.4725, "category": "nature", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["city", "culture", "nature"], "neighborhood": "People's Square", "blurb": "Central park on the old racecourse, known for its weekend marriage market of parents' adverts; People's Square metro." },
+      { "id": "shanghai-suzhou-humble-administrators-garden", "name": "Suzhou Humble Administrator's Garden", "lat": 31.3267, "lon": 120.6256, "category": "landmark", "durationHours": 6, "costUSD": 12, "bestTime": "morning", "tags": ["history", "architecture", "nature", "photography"], "neighborhood": "Suzhou", "blurb": "Largest of Suzhou's UNESCO-listed classical gardens, 30 minutes away by high-speed train; book tickets ahead with your passport." },
+      { "id": "shanghai-jingan-temple", "name": "Jing'an Temple", "lat": 31.2235, "lon": 121.4453, "category": "temple", "durationHours": 1, "costUSD": 7, "bestTime": "any", "tags": ["culture", "architecture", "photography"], "neighborhood": "Jing'an", "blurb": "Gold-roofed Buddhist temple rebuilt amid the towers of Nanjing West Road; entry about 50 yuan, above Jing'an Temple metro." },
+      { "id": "shanghai-m50-creative-park", "name": "M50 Creative Park", "lat": 31.2497, "lon": 121.4495, "category": "museum", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "closedDays": [1], "tags": ["art", "photography", "culture"], "neighborhood": "Putuo", "blurb": "Former textile mills on Moganshan Road housing contemporary art galleries and studios; free entry, many galleries shut Mondays." }
+    ],
+    "tips": [
+      "Set up Alipay or WeChat Pay with a foreign card before arriving; many places no longer handle cash easily.",
+      "Many foreign sites and apps are blocked; arrange roaming or a VPN before you land.",
+      "The metro is cheap and signed in English; the maglev from Pudong Airport reaches Longyang Road in 8 minutes."
+    ]
+  },
+  {
+    "id": "beijing",
+    "name": "Beijing",
+    "aliases": ["北京", "Peking"],
+    "country": "China",
+    "countryCode": "CN",
+    "region": "asia",
+    "lat": 39.9042,
+    "lon": 116.4074,
+    "timezone": "Asia/Shanghai",
+    "currency": "CNY",
+    "languages": ["Mandarin"],
+    "airport": "PEK",
+    "tagline": "Imperial palaces, hutong alleys and the Great Wall on the edge of China's capital.",
+    "tags": ["history", "culture", "architecture", "food", "city", "hiking", "photography"],
+    "bestMonths": [4, 5, 9, 10],
+    "climate": {
+      "avgHighC": [2, 5, 12, 20, 26, 30, 31, 30, 26, 19, 10, 3],
+      "rainyDays": [2, 2, 3, 5, 6, 10, 13, 12, 7, 5, 3, 2]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 40, "food": 15, "transport": 4, "activities": 12 },
+      "mid": { "stay": 110, "food": 40, "transport": 10, "activities": 30 },
+      "luxury": { "stay": 380, "food": 130, "transport": 45, "activities": 90 }
+    },
+    "minDays": 3,
+    "idealDays": 4,
+    "pois": [
+      { "id": "beijing-great-wall-mutianyu", "name": "Great Wall at Mutianyu", "lat": 40.4319, "lon": 116.5704, "category": "landmark", "durationHours": 5, "costUSD": 30, "bestTime": "morning", "tags": ["history", "hiking", "photography", "adventure"], "neighborhood": "Huairou", "blurb": "Restored, less crowded Great Wall section 70 km north with cable car and toboggan; leave the city by 7:30am." },
+      { "id": "beijing-forbidden-city", "name": "Forbidden City (Palace Museum)", "lat": 39.9158, "lon": 116.3908, "category": "museum", "durationHours": 3.5, "costUSD": 8.5, "bestTime": "morning", "closedDays": [1], "tags": ["history", "architecture", "culture", "art"], "neighborhood": "Dongcheng", "blurb": "Imperial palace of 24 emperors, now the Palace Museum; book passport-linked tickets online days ahead. Closed Mondays." },
+      { "id": "beijing-temple-of-heaven", "name": "Temple of Heaven", "lat": 39.8822, "lon": 116.4066, "category": "temple", "durationHours": 2, "costUSD": 5, "bestTime": "morning", "tags": ["history", "architecture", "culture"], "neighborhood": "Dongcheng", "blurb": "15th-century altar complex where emperors prayed for harvests; come early to see locals dancing and playing cards." },
+      { "id": "beijing-summer-palace", "name": "Summer Palace", "lat": 39.9975, "lon": 116.2689, "category": "landmark", "durationHours": 3, "costUSD": 8, "bestTime": "afternoon", "tags": ["history", "nature", "architecture"], "neighborhood": "Haidian", "blurb": "Imperial lakeside retreat with the Long Corridor and Longevity Hill; allow three hours, metro line 4 to Beigongmen." },
+      { "id": "beijing-tiananmen-square", "name": "Tiananmen Square", "lat": 39.9033, "lon": 116.3917, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["history", "city"], "neighborhood": "Dongcheng", "blurb": "Vast public square before the Gate of Heavenly Peace; entry needs an advance reservation and a passport check." },
+      { "id": "beijing-houhai-hutongs", "name": "Houhai and Nanluoguxiang Hutongs", "lat": 39.9411, "lon": 116.3789, "category": "neighborhood", "durationHours": 2.5, "costUSD": 0, "bestTime": "evening", "tags": ["culture", "history", "nightlife", "photography"], "neighborhood": "Xicheng", "blurb": "Old alley neighbourhoods around Houhai lake and Nanluoguxiang; rent a bike by day, lakeside bars fill up at night." },
+      { "id": "beijing-quanjude-qianmen", "name": "Quanjude Roast Duck (Qianmen)", "lat": 39.8952, "lon": 116.3921, "category": "food", "durationHours": 1.5, "costUSD": 35, "bestTime": "evening", "tags": ["food", "history", "culture"], "neighborhood": "Qianmen", "blurb": "Peking duck house founded in 1864, roasting over fruitwood; a whole duck feeds two to three, reserve for dinner." },
+      { "id": "beijing-lama-temple", "name": "Lama Temple (Yonghegong)", "lat": 39.9469, "lon": 116.4111, "category": "temple", "durationHours": 1.5, "costUSD": 3.5, "bestTime": "any", "tags": ["culture", "history", "architecture"], "neighborhood": "Dongcheng", "blurb": "Beijing's main Tibetan Buddhist monastery with an 18 m sandalwood Buddha; pair it with the nearby Confucius Temple." },
+      { "id": "beijing-jingshan-park", "name": "Jingshan Park", "lat": 39.9236, "lon": 116.3906, "category": "viewpoint", "durationHours": 1, "costUSD": 0.5, "bestTime": "afternoon", "tags": ["photography", "history", "nature"], "neighborhood": "Xicheng", "blurb": "Hilltop pavilion directly north of the Forbidden City with the best view over its roofs; cross the road from the palace exit." },
+      { "id": "beijing-beihai-park", "name": "Beihai Park", "lat": 39.92444, "lon": 116.38306, "category": "nature", "durationHours": 2, "costUSD": 2, "bestTime": "any", "tags": ["history", "nature", "architecture"], "neighborhood": "Xicheng", "blurb": "Imperial lake garden with the White Dagoba on Jade Flower Island; a short walk west of Jingshan, pedal boats in warm months." },
+      { "id": "beijing-national-museum-of-china", "name": "National Museum of China", "lat": 39.9039, "lon": 116.3953, "category": "museum", "durationHours": 2.5, "costUSD": 0, "bestTime": "afternoon", "closedDays": [1], "tags": ["history", "art", "culture"], "neighborhood": "Dongcheng", "blurb": "Huge free museum of Chinese history and art on the east side of Tiananmen Square; reserve ahead with a passport, closed Mondays." },
+      { "id": "beijing-798-art-district", "name": "798 Art District", "lat": 39.9842, "lon": 116.4955, "category": "neighborhood", "durationHours": 2.5, "costUSD": 0, "bestTime": "afternoon", "closedDays": [1], "tags": ["art", "photography", "architecture"], "neighborhood": "Chaoyang", "blurb": "Bauhaus-style former electronics factories turned into galleries, studios and cafes in Chaoyang; many galleries shut Mondays." },
+      { "id": "beijing-drum-and-bell-towers", "name": "Drum and Bell Towers", "lat": 39.9404, "lon": 116.3896, "category": "landmark", "durationHours": 1, "costUSD": 4, "bestTime": "any", "tags": ["history", "architecture", "photography"], "neighborhood": "Gulou", "blurb": "Paired towers that kept time for imperial Beijing, at the north end of the old axis; steep stairs, a short walk from Houhai." },
+      { "id": "beijing-old-summer-palace", "name": "Old Summer Palace (Yuanmingyuan)", "lat": 40.00722, "lon": 116.2925, "category": "landmark", "durationHours": 2, "costUSD": 3.5, "bestTime": "morning", "tags": ["history", "nature", "photography"], "neighborhood": "Haidian", "blurb": "Park on the imperial gardens burned in 1860, with ruined European-style stone halls; two metro stops from the Summer Palace." }
+    ],
+    "tips": [
+      "Carry your passport: it is your ticket at the Forbidden City, Tiananmen Square and most major sights.",
+      "Major sights need real-name advance booking, often via WeChat mini-programs; reserve several days ahead.",
+      "Set up Alipay or WeChat Pay with a foreign card; many foreign sites are blocked, so arrange roaming or a VPN.",
+      "Avoid the first week of May and of October, when national holidays bring huge crowds."
+    ]
+  }
+]

@@ -1,0 +1,33 @@
+# Build context for infra/docker/Dockerfile (built from the repo root). The image build needs only
+# package*.json, backend/, frontend/, scripts/build-backend.mjs, data/destinations/ and LICENSE;
+# everything below is dev-only output or project records.
+
+# Dependencies and build output (rebuilt inside the image)
+node_modules
+**/node_modules
+**/dist
+backend/assets
+*.tgz
+
+# Local browser-check output: previews, screenshots and the render-equivalence record (~95 MB)
+.preview
+.preview-extremes
+.ui-snapshot
+
+# Project records and docs, not read by the build
+docs
+logs
+reviews
+key_decisions
+STATUS.md
+CHANGELOG.md
+CONTRIBUTING.md
+
+# VCS, editor and local files
+.git
+.github
+.claude
+.env
+.env.*
+**/.DS_Store
+*.log

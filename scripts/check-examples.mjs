@@ -1,0 +1,76 @@
+#!/usr/bin/env node
+// Keeps docs/EXAMPLES.md honest: replays the documented tool calls against the built server and
+// fails if the page no longer shows what the server returns.
+// Usage: npm run build && node scripts/check-examples.mjs
+import { spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const doc = readFileSync(join(root, 'docs', 'EXAMPLES.md'), 'utf8');
+
+// Each documented example: the call, and how many leading lines of its text the page shows.
+const examples = [
+  { name: 'plan_trip', arguments: { destinations: ['Lisbon'], days: 4, startDate: '2027-05-10', travelers: 2, interests: ['food'], budgetUSD: 2000 } },
+  { name: 'plan_trip', arguments: { destinations: ['Madrid', 'Paris', 'Rome'], days: 10, travelMode: 'train' }, lines: 12 },
+  { name: 'explore_destinations', arguments: { month: 10, interests: ['food', 'history'], maxDailyUSD: 120, limit: 5 } },
+  { name: 'export_trip', arguments: { destinations: ['Kyoto'], days: 2, startDate: '2027-04-12', format: 'markdown' }, lines: 13 },
+  { name: 'get_destination', arguments: { name: 'Kyoto' }, lines: 8 },
+];
+
+const child = spawn(process.execPath, [join(root, 'backend', 'dist', 'index.js')], { stdio: ['pipe', 'pipe', 'inherit'] });
+let buf = '';
+let nextId = 1;
+const pending = new Map();
+child.stdout.on('data', (chunk) => {
+  buf += chunk;
+  let i;
+  while ((i = buf.indexOf('\n')) >= 0) {
+    const line = buf.slice(0, i).trim();
+    buf = buf.slice(i + 1);
+    if (!line) continue;
+    const msg = JSON.parse(line);
+    const p = pending.get(msg.id);
+    if (!p) continue;
+    pending.delete(msg.id);
+    if (msg.error) p.reject(new Error(JSON.stringify(msg.error)));
+    else p.resolve(msg.result);
+  }
+});
+const send = (m) => child.stdin.write(`${JSON.stringify(m)}\n`);
+const request = (method, params) =>
+  new Promise((res, rej) => {
+    const id = nextId++;
+    const timer = setTimeout(() => rej(new Error(`timeout waiting for ${method}`)), 10_000);
+    pending.set(id, { resolve: (v) => (clearTimeout(timer), res(v)), reject: (e) => (clearTimeout(timer), rej(e)) });
+    send({ jsonrpc: '2.0', id, method, params });
+  });
+
+let stale = 0;
+try {
+  await request('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'check-examples', version: '0.0.0' } });
+  send({ jsonrpc: '2.0', method: 'notifications/initialized' });
+  for (const ex of examples) {
+    const result = await request('tools/call', { name: ex.name, arguments: ex.arguments });
+    if (result.isError) throw new Error(`${ex.name} returned an error: ${result.content[0].text}`);
+    const lines = result.content[0].text
+      .split('\n')
+      .filter((l) => l.trim() && !l.startsWith('Costs and times') && !l.startsWith('_Costs and times'))
+      .slice(0, ex.lines);
+    const missing = lines.filter((l) => !doc.includes(l));
+    console.log(`${missing.length ? 'STALE' : 'ok   '} ${ex.name}: ${lines.length} lines checked${missing.length ? `, ${missing.length} not on the page` : ''}`);
+    for (const l of missing) console.log(`        ${l.slice(0, 160)}`);
+    stale += missing.length;
+  }
+} catch (e) {
+  console.error(`\nEXAMPLES CHECK FAILED: ${e.message}`);
+  child.kill();
+  process.exit(1);
+}
+child.kill();
+if (stale) {
+  console.error('\nEXAMPLES STALE: update docs/EXAMPLES.md with the output above.');
+  process.exit(1);
+}
+console.log('\nEXAMPLES OK');

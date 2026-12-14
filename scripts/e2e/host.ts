@@ -1,0 +1,107 @@
+// Minimal MCP Apps host for end-to-end tests: embeds the built view in an iframe and bridges
+// it to the real server through the test runner's /call endpoint (see scripts/e2e-host.mjs).
+import { AppBridge, PostMessageTransport } from '@modelcontextprotocol/ext-apps/app-bridge';
+
+type Json = Record<string, unknown>;
+
+async function call(params: Json): Promise<any> {
+  const res = await fetch('/call', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(params),
+  });
+  if (!res.ok) throw new Error(`call failed: ${res.status} ${await res.text()}`);
+  return res.json();
+}
+
+const iframe = document.getElementById('view') as HTMLIFrameElement;
+const calls: Json[] = [];
+const contexts: Json[] = [];
+
+const bridge = new AppBridge(
+  null,
+  { name: 'tripcanvas-test-host', version: '0.0.0' },
+  { serverTools: {}, logging: {}, downloadFile: {}, updateModelContext: { text: {} } } as any,
+  // Tests force the dark theme to prove the host's theme is applied; the demo page sets its own.
+  { hostContext: { theme: (window as any).HOST_THEME ?? 'dark', availableDisplayModes: ['inline', 'fullscreen'] } } as any,
+);
+
+bridge.oncalltool = async (params) => {
+  calls.push(params as Json);
+  // Tests set this to see how the view recovers from a call that does not land.
+  if ((window as any).HOST_FAIL_CALLS) return { isError: true, content: [{ type: 'text', text: 'The host refused the call (test).' }] };
+  // Tests set this to hold a call in flight, so a second request arrives while the first is pending.
+  const delay = Number((window as any).HOST_DELAY_MS) || 0;
+  if (delay) await new Promise((r) => setTimeout(r, delay));
+  return call(params as Json);
+};
+bridge.onupdatemodelcontext = async (params) => {
+  contexts.push(params as Json);
+  return {};
+};
+
+const downloads: Json[] = [];
+const displayRequests: Json[] = [];
+bridge.onrequestdisplaymode = async (params) => {
+  displayRequests.push(params as Json);
+  return { mode: (params as { mode: string }).mode };
+};
+bridge.ondownloadfile = async (params) => {
+  downloads.push(params as Json);
+  // A host may refuse a download, for example when the user cancels the save dialog.
+  if ((window as any).HOST_DENY_DOWNLOAD) return { isError: true };
+  // The demo page really saves the file; tests only record the request.
+  if ((window as any).HOST_SAVE) {
+    for (const c of ((params as any).contents ?? []) as any[]) {
+      const r = c.resource;
+      if (!r?.text) continue;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([r.text], { type: r.mimeType ?? 'text/plain' }));
+      a.download = String(r.uri).split('/').pop() || 'trip.txt';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+  }
+  return {};
+};
+bridge.onsizechange = ({ height }) => {
+  if (height && (window as any).HOST_AUTOSIZE) iframe.style.height = `${Math.ceil(height)}px`;
+};
+
+const ready = new Promise<void>((resolve) => {
+  bridge.oninitialized = () => resolve();
+});
+
+// Listen before the view loads, so its ui/initialize request is not missed.
+await bridge.connect(new PostMessageTransport(iframe.contentWindow!, iframe.contentWindow!));
+iframe.src = '/view.html';
+
+(window as any).host = {
+  ready,
+  calls,
+  contexts,
+  downloads,
+  displayRequests,
+  async showJson(name: string, args: Json) {
+    await ready;
+    return call({ name, arguments: args });
+  },
+  /** Only the first half of `show`: the model's arguments arrive, the result has not yet. */
+  async input(args: Json): Promise<void> {
+    await ready;
+    await bridge.sendToolInput({ arguments: args });
+  },
+  /** A result the host passes on as is, without calling the server: for malformed results. */
+  async result(structuredContent: Json): Promise<void> {
+    await ready;
+    await bridge.sendToolResult({ content: [{ type: 'text', text: 'hand-made result' }], structuredContent });
+  },
+  /** What a host does when the model calls a tool that has a UI. */
+  async show(name: string, args: Json): Promise<boolean> {
+    await ready;
+    await bridge.sendToolInput({ arguments: args });
+    const result = await call({ name, arguments: args });
+    await bridge.sendToolResult(result);
+    return result.isError === true;
+  },
+};

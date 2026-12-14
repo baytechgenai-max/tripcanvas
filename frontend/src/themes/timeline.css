@@ -1,0 +1,532 @@
+/* Timeline theme: a reading-first, single-column itinerary.
+   Every rule is scoped to the panel this theme owns, so Classic is untouched and removing
+   this file removes the look completely. Colours come from the shared tokens only. */
+
+/* ---------- foundation ----------
+   Defaults this layout used to inherit from style.css before Classic's rules moved into
+   classic.css. They are wrapped in :where() so they keep the weight of a plain global rule:
+   every rule further down overrides them exactly as it did before (scripts/ui-snapshot.mjs
+   checks that the layout renders identically). Rules that the sections below fully replace
+   are not repeated here. */
+
+:where(.panel[data-theme-id='timeline']) .sub,
+:where(.panel[data-theme-id='timeline']) .blurb,
+:where(.panel[data-theme-id='timeline']) .foot { color: var(--fg2); margin: 2px 0; }
+:where(.panel[data-theme-id='timeline']) .budget .badge { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--good); color: var(--good-ink); vertical-align: middle; }
+:where(.panel[data-theme-id='timeline']) .budget .badge.over { background: var(--bad); color: var(--bad-ink); }
+:where(.panel[data-theme-id='timeline']) .bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin: 10px 0 8px; gap: 2px; }
+:where(.panel[data-theme-id='timeline']) .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--fg2); }
+:where(.panel[data-theme-id='timeline']) .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+:where(.panel[data-theme-id='timeline']) .c0 { background: var(--cat-0); }
+:where(.panel[data-theme-id='timeline']) .c1 { background: var(--cat-1); }
+:where(.panel[data-theme-id='timeline']) .c2 { background: var(--cat-2); }
+:where(.panel[data-theme-id='timeline']) .c3 { background: var(--cat-3); }
+:where(.panel[data-theme-id='timeline']) .c4 { background: var(--cat-4); }
+:where(.panel[data-theme-id='timeline']) .warn { margin: 10px 0 0; padding: 8px 12px 8px 28px; border-radius: var(--radius); border: 1px solid var(--line); color: var(--fg2); font-size: 13px; }
+:where(.panel[data-theme-id='timeline']) .warn li { margin: 2px 0; }
+:where(.panel[data-theme-id='timeline']) .dayhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+:where(.panel[data-theme-id='timeline']) .chip { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--bg2); border: 1px solid var(--line); color: var(--fg2); white-space: nowrap; }
+:where(.panel[data-theme-id='timeline']) .travel .chip { white-space: normal; max-width: 100%; }
+:where(.panel[data-theme-id='timeline']) .stop .time { font-variant-numeric: tabular-nums; color: var(--fg2); width: 42px; flex: none; padding-top: 1px; }
+:where(.panel[data-theme-id='timeline']) .stop .body { flex: 1; min-width: 0; }
+:where(.panel[data-theme-id='timeline']) .x { border: 0; background: transparent; color: var(--fg2); font-size: 18px; line-height: 1; cursor: pointer; padding: 2px 6px; border-radius: 6px; opacity: 0.5; }
+:where(.panel[data-theme-id='timeline']) .x:hover { opacity: 1; background: var(--bg2); }
+:where(.panel[data-theme-id='timeline']) .cta { margin-top: 8px; border: 0; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 600; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+:where(.panel[data-theme-id='timeline']) .bycity { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+:where(.panel[data-theme-id='timeline']) .citystrip { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 2px; scrollbar-width: thin; }
+:where(.panel[data-theme-id='timeline']) .ghost { border: 1px solid var(--line); background: transparent; color: var(--fg); font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+:where(.panel[data-theme-id='timeline']) .ghost:hover { background: var(--bg2); }
+:where(.panel[data-theme-id='timeline']) .stepper { white-space: nowrap; }
+:where(.panel[data-theme-id='timeline']) .mini { padding: 1px 8px; font-size: 12px; margin-left: 4px; }
+:where(.panel[data-theme-id='timeline']) .mini:disabled { opacity: 0.4; cursor: default; }
+:where(.panel[data-theme-id='timeline']) .mini.on,
+:where(.panel[data-theme-id='timeline']) .ghost.mini.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+/* Forced colours drop the accent fill, the only sign of a pressed chip: use the system highlight. */
+@media (forced-colors: active) {
+  :where(.panel[data-theme-id='timeline']) .mini.on,
+  :where(.panel[data-theme-id='timeline']) .ghost.mini.on { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+}
+:where(.panel[data-theme-id='timeline']) .filters { align-items: center; gap: 6px; }
+:where(.panel[data-theme-id='timeline']) select { font: inherit; font-size: 13px; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; max-width: 100%; }
+:where(.panel[data-theme-id='timeline']) .chip.good { background: var(--good); border-color: var(--good); color: var(--good-ink); }
+:where(.panel[data-theme-id='timeline']) .chip.alt { background: transparent; color: var(--fg2); }
+:where(.panel[data-theme-id='timeline']) .dayfoot { font-size: 12px; margin: 6px 0 0; padding-top: 6px; border-top: 1px dashed var(--line); }
+:where(.panel[data-theme-id='timeline']) h2.cardtitle { font-size: 15px; margin: 0; line-height: 1.3; }
+
+/* ---------- page head ---------- */
+
+.panel[data-theme-id='timeline'] {
+  /* One variable pair drives the rail so the number circles, the connecting line and the
+     narrow-screen collapse all stay aligned. */
+  --tl-rail: 44px;
+  --tl-gap: 14px;
+  color: var(--fg);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.panel[data-theme-id='timeline'] h1 {
+  margin: 12px 0 2px;
+  font-size: clamp(22px, 4.6vw, 30px);
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.panel[data-theme-id='timeline'] .sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--fg2);
+}
+
+/* ---------- sticky controls ---------- */
+
+.panel[data-theme-id='timeline'] .tl-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 10px 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Explore keeps its filters in reading order rather than pinned: twelve interest chips are
+   too tall to sit above the cards on a phone. */
+.panel[data-theme-id='timeline'] .tl-head-static {
+  position: static;
+  margin-bottom: 8px;
+}
+
+.panel[data-theme-id='timeline'] .tl-pickrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+
+.panel[data-theme-id='timeline'] .tl-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg2);
+}
+
+.panel[data-theme-id='timeline'] .themepick {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--fg2);
+}
+
+.panel[data-theme-id='timeline'] .themepick select {
+  font-size: 12.5px;
+  padding: 3px 8px;
+}
+
+.panel[data-theme-id='timeline'] .controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.panel[data-theme-id='timeline'] .seg {
+  max-width: 100%;
+  border-radius: 8px;
+  /* A very long set of prices scrolls inside the pill instead of widening the page. */
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.panel[data-theme-id='timeline'] .seg button {
+  padding: 5px 10px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.panel[data-theme-id='timeline'] .seg button.on {
+  font-weight: 600;
+}
+
+/* ---------- budget: one summary line and the cost bar ---------- */
+
+.panel[data-theme-id='timeline'] .budget {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 14px 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel[data-theme-id='timeline'] .tl-budgetline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+
+.panel[data-theme-id='timeline'] .budget .total {
+  font-size: clamp(26px, 6.4vw, 34px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel[data-theme-id='timeline'] .budget .badge {
+  margin-left: 0;
+}
+
+.panel[data-theme-id='timeline'] .tl-budgetsub {
+  font-size: 12px;
+  color: var(--fg2);
+}
+
+.panel[data-theme-id='timeline'] .bar {
+  height: 6px;
+  gap: 3px;
+  margin: 9px 0 6px;
+  border-radius: 3px;
+}
+
+.panel[data-theme-id='timeline'] .legend {
+  gap: 2px 12px;
+  font-size: 11.5px;
+}
+
+.panel[data-theme-id='timeline'] .bycity {
+  margin-top: 6px;
+  padding-top: 6px;
+}
+
+/* ---------- buttons and the city strip ---------- */
+
+.panel[data-theme-id='timeline'] .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 10px 0 0;
+}
+
+.panel[data-theme-id='timeline'] .ghost {
+  padding: 4px 10px;
+  font-size: 12.5px;
+  border-radius: 8px;
+}
+
+.panel[data-theme-id='timeline'] .mini {
+  margin-left: 0;
+  padding: 1px 8px;
+}
+
+.panel[data-theme-id='timeline'] .citystrip {
+  display: flex;
+  gap: 5px;
+  margin: 0;
+  padding: 10px 0 2px;
+  overflow-x: auto;
+}
+
+.panel[data-theme-id='timeline'] .citystrip .mini {
+  flex: none;
+  white-space: nowrap;
+}
+
+.panel[data-theme-id='timeline'] .warn {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+}
+
+/* ---------- the timeline itself ---------- */
+
+.panel[data-theme-id='timeline'] .tl {
+  position: relative;
+  margin-top: 18px;
+  padding-bottom: 6px;
+}
+
+/* The rail: a single hairline behind every day marker. Each day repeats the line through
+   its own marker column, so the line reads as continuous between sections. */
+.panel[data-theme-id='timeline'] .tl::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: 8px;
+  left: calc(var(--tl-rail) / 2 - 1px);
+  width: 2px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.panel[data-theme-id='timeline'] .day {
+  display: grid;
+  grid-template-columns: var(--tl-rail) minmax(0, 1fr);
+  column-gap: var(--tl-gap);
+  margin: 0;
+  padding: 0 0 24px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  /* The sticky header must not cover a day scrolled to from the city strip or the globe. */
+  scroll-margin-top: 150px;
+}
+
+/* Tips close the timeline and take the full width of the column. */
+.panel[data-theme-id='timeline'] .day.tl-tips {
+  display: block;
+  margin-top: 2px;
+  padding: 18px 0 6px;
+  border-top: 1px solid var(--line);
+}
+
+.panel[data-theme-id='timeline'] .tl-marker {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.panel[data-theme-id='timeline'] .tl-marker .n {
+  display: grid;
+  place-items: center;
+  width: var(--tl-rail);
+  height: var(--tl-rail);
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--fg2);
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* The first day in a city is the strongest waypoint on the rail. */
+.panel[data-theme-id='timeline'] .day.start .tl-marker .n,
+.panel[data-theme-id='timeline'] .tl-marker .n.start {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.panel[data-theme-id='timeline'] .tl-body {
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.panel[data-theme-id='timeline'] h2.cardtitle {
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+
+.panel[data-theme-id='timeline'] .tl-daynum {
+  font-variant-numeric: tabular-nums;
+}
+
+.panel[data-theme-id='timeline'] .tl-date {
+  display: block;
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg2);
+}
+
+.panel[data-theme-id='timeline'] .cityline {
+  margin: 7px 0 0;
+  font-size: 13px;
+}
+
+.panel[data-theme-id='timeline'] .stepper {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.panel[data-theme-id='timeline'] .travel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.panel[data-theme-id='timeline'] .travel .chip {
+  font-size: 11.5px;
+  white-space: normal;
+}
+
+.panel[data-theme-id='timeline'] .tl-body > .blurb {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+}
+
+/* ---------- stops ---------- */
+
+.panel[data-theme-id='timeline'] .stops {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel[data-theme-id='timeline'] .stop {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 3px 10px;
+  align-items: start;
+  padding: 8px 0;
+  border-top: 1px dashed var(--line);
+}
+
+.panel[data-theme-id='timeline'] .stop .time {
+  width: auto;
+  padding-top: 1px;
+  font-size: 12px;
+}
+
+.panel[data-theme-id='timeline'] .stop .name {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.panel[data-theme-id='timeline'] .stop .name .chip {
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.panel[data-theme-id='timeline'] .stop .blurb {
+  margin-top: 2px;
+  font-size: 13px;
+}
+
+.panel[data-theme-id='timeline'] .x {
+  margin-top: -2px;
+  opacity: 0.55;
+}
+
+.panel[data-theme-id='timeline'] .dayfoot {
+  margin-top: 8px;
+  padding-top: 8px;
+  font-size: 12px;
+}
+
+/* ---------- tips and footer ---------- */
+
+.panel[data-theme-id='timeline'] .tl-tips strong {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg2);
+}
+
+.panel[data-theme-id='timeline'] .tl-tips ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+}
+
+.panel[data-theme-id='timeline'] .tl-tips li {
+  margin: 3px 0;
+}
+
+.panel[data-theme-id='timeline'] .foot {
+  margin: 20px 0 4px;
+  font-size: 11.5px;
+}
+
+/* ---------- explore cards ---------- */
+
+.panel[data-theme-id='timeline'] .filters {
+  gap: 5px;
+}
+
+.panel[data-theme-id='timeline'] .filters select {
+  font-size: 12.5px;
+  padding: 5px 9px;
+}
+
+.panel[data-theme-id='timeline'] .tl-x .dayhead {
+  align-items: baseline;
+  gap: 10px;
+}
+
+.panel[data-theme-id='timeline'] .tl-x .chip {
+  flex: none;
+}
+
+.panel[data-theme-id='timeline'] .tl-x .cta {
+  margin-top: 10px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+}
+
+/* ---------- narrow screens: the rail becomes a thin line ---------- */
+
+@media (max-width: 520px) {
+  .panel[data-theme-id='timeline'] {
+    --tl-rail: 30px;
+    --tl-gap: 10px;
+  }
+
+  .panel[data-theme-id='timeline'] .tl-marker .n {
+    border-width: 1.5px;
+    font-size: 13px;
+  }
+
+  .panel[data-theme-id='timeline'] .day {
+    padding-bottom: 20px;
+    scroll-margin-top: 190px;
+  }
+
+  .panel[data-theme-id='timeline'] .stop {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 2px 8px;
+  }
+
+  .panel[data-theme-id='timeline'] .tl-budgetsub {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .panel[data-theme-id='timeline'] .seg button {
+    padding: 4px 7px;
+    font-size: 12px;
+  }
+
+  .panel[data-theme-id='timeline'] h2.cardtitle {
+    font-size: 16.5px;
+  }
+}
+
+/* ---------- print: the sticky header would repeat on every page ---------- */
+
+@media print {
+  .panel[data-theme-id='timeline'] .tl-head,
+  .panel[data-theme-id='timeline'] .citystrip,
+  .panel[data-theme-id='timeline'] .actions,
+  .panel[data-theme-id='timeline'] .stepper {
+    display: none !important;
+  }
+
+  .panel[data-theme-id='timeline'] .day,
+  .panel[data-theme-id='timeline'] .budget {
+    break-inside: avoid;
+  }
+
+  .panel[data-theme-id='timeline'] .bar {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

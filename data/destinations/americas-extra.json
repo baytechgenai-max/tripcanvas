@@ -1,0 +1,190 @@
+[
+  {
+    "id": "chicago",
+    "name": "Chicago",
+    "aliases": ["Chicago, Illinois", "Windy City", "Chi-Town"],
+    "country": "United States",
+    "countryCode": "US",
+    "region": "americas",
+    "lat": 41.8781,
+    "lon": -87.6298,
+    "timezone": "America/Chicago",
+    "currency": "USD",
+    "languages": ["English", "Spanish"],
+    "airport": "ORD",
+    "tagline": "Lakefront skyline, daring architecture and deep-dish pizza in America's great Midwestern city.",
+    "tags": ["architecture", "food", "culture", "city", "art", "history", "music"],
+    "bestMonths": [5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [0, 3, 9, 16, 22, 27, 29, 28, 25, 17, 9, 2],
+      "rainyDays": [11, 9, 11, 12, 11, 10, 9, 8, 8, 9, 10, 10]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 75, "food": 30, "transport": 10, "activities": 15 },
+      "mid": { "stay": 230, "food": 70, "transport": 15, "activities": 45 },
+      "luxury": { "stay": 580, "food": 180, "transport": 50, "activities": 110 }
+    },
+    "minDays": 3,
+    "idealDays": 4,
+    "pois": [
+      { "id": "chicago-cloud-gate", "name": "Cloud Gate (The Bean)", "lat": 41.8827, "lon": -87.6226, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "art", "photography", "city"], "neighborhood": "The Loop", "blurb": "Anish Kapoor's mirrored Bean anchors Millennium Park; come at sunrise for reflections without the crowds." },
+      { "id": "chicago-navy-pier", "name": "Navy Pier", "lat": 41.8917, "lon": -87.6043, "category": "experience", "durationHours": 3, "costUSD": 0, "bestTime": "evening", "tags": ["family", "city", "photography"], "neighborhood": "Streeterville", "blurb": "Lakefront pier with a 60 m Ferris wheel and summer fireworks; walk the length for skyline views at dusk." },
+      { "id": "chicago-art-institute", "name": "Art Institute of Chicago", "lat": 41.8796, "lon": -87.6237, "category": "museum", "durationHours": 3, "costUSD": 32, "bestTime": "morning", "tags": ["art", "culture", "history"], "neighborhood": "The Loop", "blurb": "World-class Impressionist and American collection under the bronze lions; the Thorne Miniature Rooms are a quiet treat." },
+      { "id": "chicago-willis-tower-skydeck", "name": "Willis Tower Skydeck", "lat": 41.8789, "lon": -87.6359, "category": "viewpoint", "durationHours": 1.5, "costUSD": 35, "bestTime": "evening", "tags": ["photography", "architecture", "city"], "neighborhood": "The Loop", "blurb": "Glass-floored ledges 103 floors up; book a sunset slot and arrive 20 minutes early for security." },
+      { "id": "chicago-magnificent-mile", "name": "Magnificent Mile", "lat": 41.8951, "lon": -87.6243, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["shopping", "city", "architecture"], "neighborhood": "Magnificent Mile", "blurb": "Michigan Avenue's shopping stretch from the river to Oak Street, with the 1920s Wrigley Building as its gateway." },
+      { "id": "chicago-architecture-river-cruise", "name": "Chicago Architecture River Cruise", "lat": 41.8876, "lon": -87.6230, "category": "experience", "durationHours": 1.5, "costUSD": 45, "bestTime": "afternoon", "tags": ["architecture", "history", "photography"], "neighborhood": "Chicago Riverwalk", "blurb": "Ninety-minute boat tour of the river's landmark towers; the guides are architecture geeks and it shows." },
+      { "id": "chicago-wrigley-field", "name": "Wrigley Field", "lat": 41.9484, "lon": -87.6553, "category": "experience", "durationHours": 3, "costUSD": 45, "bestTime": "afternoon", "tags": ["history", "family", "city"], "neighborhood": "Wrigleyville", "blurb": "1914 ballpark with ivy walls and a hand-turned scoreboard; day games are the classic Chicago afternoon." },
+      { "id": "chicago-field-museum", "name": "Field Museum", "lat": 41.8663, "lon": -87.6170, "category": "museum", "durationHours": 3, "costUSD": 30, "bestTime": "morning", "tags": ["history", "family", "culture"], "neighborhood": "Museum Campus", "blurb": "Natural history museum starring SUE the T. rex; the Egyptian and Pacific galleries reward a slow morning." },
+      { "id": "chicago-lincoln-park-zoo", "name": "Lincoln Park Zoo", "lat": 41.9211, "lon": -87.6366, "category": "nature", "durationHours": 2.5, "costUSD": 0, "bestTime": "morning", "tags": ["family", "wildlife", "nature"], "neighborhood": "Lincoln Park", "blurb": "Free zoo in a lakefront park with big cats, apes and a carousel; open year-round, a hit with kids." },
+      { "id": "chicago-riverwalk", "name": "Chicago Riverwalk", "lat": 41.8877, "lon": -87.6310, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["city", "photography", "romance"], "neighborhood": "The Loop", "blurb": "Riverside promenade below street level, lined with bars and kayak docks; best at golden hour." },
+      { "id": "chicago-lou-malnatis", "name": "Lou Malnati's Pizzeria (River North)", "lat": 41.8904, "lon": -87.6340, "category": "food", "durationHours": 1.5, "costUSD": 30, "bestTime": "evening", "tags": ["food", "city"], "neighborhood": "River North", "blurb": "Deep-dish since 1971 in River North; order as you sit, the buttercrust pie takes 45 minutes to bake." },
+      { "id": "chicago-frank-lloyd-wright-home-studio", "name": "Frank Lloyd Wright Home and Studio", "lat": 41.8936, "lon": -87.7996, "category": "museum", "durationHours": 4, "costUSD": 20, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Oak Park", "blurb": "Wright's own 1889 home and studio in Oak Park, with guided tours of the Prairie-style rooms." }
+    ],
+    "tips": [
+      "Get a Ventra card or tap a contactless card on CTA trains and buses; the Red and Blue lines run all night.",
+      "Winters bite: wind off the lake can push wind chill well below freezing, so pack a serious coat from December to March.",
+      "Museums are priciest at the door; many offer free or discounted days for Illinois residents only."
+    ]
+  },
+  {
+    "id": "los-angeles",
+    "name": "Los Angeles",
+    "aliases": ["LA", "L.A.", "City of Angels"],
+    "country": "United States",
+    "countryCode": "US",
+    "region": "americas",
+    "lat": 34.0522,
+    "lon": -118.2437,
+    "timezone": "America/Los_Angeles",
+    "currency": "USD",
+    "languages": ["English", "Spanish"],
+    "airport": "LAX",
+    "tagline": "Sun, surf and movie-star mythology spread across a freeway-laced basin.",
+    "tags": ["city", "beach", "culture", "food", "art", "photography", "family"],
+    "bestMonths": [3, 4, 5, 9, 10, 11],
+    "climate": {
+      "avgHighC": [20, 20, 21, 23, 24, 27, 29, 30, 29, 26, 22, 19],
+      "rainyDays": [6, 6, 5, 2, 1, 0, 0, 0, 1, 2, 3, 5]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 95, "food": 30, "transport": 12, "activities": 20 },
+      "mid": { "stay": 240, "food": 70, "transport": 20, "activities": 55 },
+      "luxury": { "stay": 620, "food": 180, "transport": 60, "activities": 130 }
+    },
+    "minDays": 3,
+    "idealDays": 4,
+    "pois": [
+      { "id": "los-angeles-hollywood-sign", "name": "Hollywood Sign", "lat": 34.1341, "lon": -118.3215, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["photography", "city"], "neighborhood": "Hollywood", "blurb": "The 1923 letters on Mount Lee; see them from Lake Hollywood Park or the Griffith Observatory ridge." },
+      { "id": "los-angeles-griffith-observatory", "name": "Griffith Observatory", "lat": 34.1184, "lon": -118.3004, "category": "viewpoint", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["photography", "family", "nature", "city"], "neighborhood": "Griffith Park", "blurb": "Art Deco observatory with free telescopes and the best skyline panorama; stay for sunset and a planetarium show." },
+      { "id": "los-angeles-walk-of-fame", "name": "Hollywood Walk of Fame", "lat": 34.1022, "lon": -118.3409, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["city", "culture", "photography"], "neighborhood": "Hollywood", "blurb": "2,700 brass stars along Hollywood Boulevard; the stretch by the Chinese Theatre is the densest." },
+      { "id": "los-angeles-universal-studios", "name": "Universal Studios Hollywood", "lat": 34.1381, "lon": -118.3534, "category": "experience", "durationHours": 7, "costUSD": 120, "bestTime": "morning", "tags": ["family", "adventure"], "neighborhood": "Universal City", "blurb": "Working film studio turned theme park; take the early entry and ride the Studio Tour first." },
+      { "id": "los-angeles-getty-center", "name": "Getty Center", "lat": 34.0780, "lon": -118.4741, "category": "museum", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "closedDays": [1], "tags": ["art", "architecture", "nature"], "neighborhood": "Brentwood", "blurb": "Richard Meier's hilltop campus of art and gardens; entry is free, parking is not, closed Mondays." },
+      { "id": "los-angeles-santa-monica-pier", "name": "Santa Monica Pier", "lat": 34.0089, "lon": -118.4986, "category": "experience", "durationHours": 2.5, "costUSD": 0, "bestTime": "evening", "tags": ["family", "beach", "photography"], "neighborhood": "Santa Monica", "blurb": "Route 66's end with a solar Ferris wheel and Pacific Park; sunset over the water is the draw." },
+      { "id": "los-angeles-venice-beach", "name": "Venice Beach Boardwalk", "lat": 33.9850, "lon": -118.4695, "category": "beach", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "culture", "photography"], "neighborhood": "Venice", "blurb": "Ocean Front Walk's skate park, Muscle Beach and murals; go early for parking and calmer sand." },
+      { "id": "los-angeles-the-broad", "name": "The Broad", "lat": 34.0546, "lon": -118.2506, "category": "museum", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "closedDays": [1], "tags": ["art", "culture"], "neighborhood": "Downtown", "blurb": "Free contemporary collection with the Infinity Mirror Rooms; timed entry books out, closed Mondays." },
+      { "id": "los-angeles-grand-central-market", "name": "Grand Central Market", "lat": 34.0508, "lon": -118.2488, "category": "market", "durationHours": 1.5, "costUSD": 15, "bestTime": "morning", "tags": ["food", "history", "city"], "neighborhood": "Downtown", "blurb": "Downtown food hall since 1917, from tacos to Thai; busy at lunch, best before noon." },
+      { "id": "los-angeles-rodeo-drive", "name": "Rodeo Drive", "lat": 34.0676, "lon": -118.4014, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["shopping", "luxury", "city"], "neighborhood": "Beverly Hills", "blurb": "Beverly Hills' luxury shopping street; browse the windows and find the Beverly Wilshire end." },
+      { "id": "los-angeles-sunset-strip", "name": "Sunset Strip", "lat": 34.0906, "lon": -118.3857, "category": "nightlife", "durationHours": 2, "costUSD": 20, "bestTime": "evening", "tags": ["nightlife", "music"], "neighborhood": "West Hollywood", "blurb": "Rock-club mile between West Hollywood and the hills; live music most nights, dress codes vary." },
+      { "id": "los-angeles-malibu-pier", "name": "Malibu Pier", "lat": 34.0360, "lon": -118.6758, "category": "beach", "durationHours": 4, "costUSD": 0, "bestTime": "morning", "tags": ["beach", "nature", "photography"], "neighborhood": "Malibu", "blurb": "Surf town 40 km up the coast with a 1905 pier, beach walks and canyon hikes; a car is needed." }
+    ],
+    "tips": [
+      "Distances are huge and transit is patchy; plan on a car or rideshares, and avoid the 405 at rush hour.",
+      "Parking signs are enforced aggressively; read them twice or risk a $70+ ticket.",
+      "The marine layer burns off by midday in summer; the coast can be 10 degrees cooler than downtown."
+    ]
+  },
+  {
+    "id": "miami",
+    "name": "Miami",
+    "aliases": ["Miami Beach", "Magic City"],
+    "country": "United States",
+    "countryCode": "US",
+    "region": "americas",
+    "lat": 25.7617,
+    "lon": -80.1918,
+    "timezone": "America/New_York",
+    "currency": "USD",
+    "languages": ["English", "Spanish"],
+    "airport": "MIA",
+    "tagline": "Art Deco pastels, Cuban coffee and turquoise water in a city that lives outdoors.",
+    "tags": ["beach", "nightlife", "art", "food", "culture", "family", "city"],
+    "bestMonths": [1, 2, 3, 4, 11, 12],
+    "climate": {
+      "avgHighC": [24, 25, 26, 28, 30, 31, 32, 32, 31, 29, 27, 25],
+      "rainyDays": [6, 5, 6, 6, 10, 16, 16, 17, 16, 13, 8, 7]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 85, "food": 30, "transport": 8, "activities": 15 },
+      "mid": { "stay": 240, "food": 70, "transport": 18, "activities": 45 },
+      "luxury": { "stay": 680, "food": 190, "transport": 50, "activities": 120 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "miami-south-beach", "name": "South Beach", "lat": 25.7826, "lon": -80.1341, "category": "beach", "durationHours": 3, "costUSD": 0, "bestTime": "evening", "tags": ["beach", "nightlife", "photography"], "neighborhood": "South Beach", "blurb": "Wide white-sand beach from 1st to 23rd Street; the water is calmest in the morning, the scene liveliest at dusk." },
+      { "id": "miami-art-deco-historic-district", "name": "Art Deco Historic District", "lat": 25.7805, "lon": -80.1303, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history", "photography"], "neighborhood": "South Beach", "blurb": "800 pastel buildings from the 1920s-40s around Ocean Drive; the welcome center runs daily walking tours." },
+      { "id": "miami-wynwood-walls", "name": "Wynwood Walls", "lat": 25.8012, "lon": -80.1995, "category": "museum", "durationHours": 1.5, "costUSD": 12, "bestTime": "afternoon", "tags": ["art", "photography", "culture"], "neighborhood": "Wynwood", "blurb": "Street-art murals by international names in a former warehouse district; the ticket covers the walled garden." },
+      { "id": "miami-little-havana", "name": "Little Havana (Calle Ocho)", "lat": 25.7654, "lon": -80.2195, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["culture", "food", "music"], "neighborhood": "Little Havana", "blurb": "Calle Ocho's cigar shops, domino park and Cuban cafes; quiet on Sundays, lively most evenings." },
+      { "id": "miami-vizcaya", "name": "Vizcaya Museum and Gardens", "lat": 25.7443, "lon": -80.2105, "category": "museum", "durationHours": 2.5, "costUSD": 25, "bestTime": "morning", "closedDays": [2], "tags": ["art", "history", "architecture", "nature"], "neighborhood": "Coconut Grove", "blurb": "1916 Italian-villa estate on Biscayne Bay with formal gardens; closed Tuesdays, allow half a day." },
+      { "id": "miami-lincoln-road", "name": "Lincoln Road Mall", "lat": 25.7905, "lon": -80.1355, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["shopping", "food", "city"], "neighborhood": "South Beach", "blurb": "Pedestrian mall of cafes, shops and galleries in South Beach; people-watching is the main event." },
+      { "id": "miami-beach-boardwalk", "name": "Miami Beach Boardwalk", "lat": 25.8090, "lon": -80.1220, "category": "beach", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["beach", "nature", "photography"], "neighborhood": "Mid-Beach", "blurb": "Paved oceanfront path from South Beach to Mid-Beach; rent a bike or walk it in the cool early hours." },
+      { "id": "miami-frost-science", "name": "Frost Museum of Science", "lat": 25.7850, "lon": -80.1875, "category": "museum", "durationHours": 3, "costUSD": 30, "bestTime": "afternoon", "tags": ["family", "nature"], "neighborhood": "Downtown", "blurb": "Science museum with a four-story aquarium and planetarium in Maurice Ferre Park; good for rainy afternoons." },
+      { "id": "miami-bayside-marketplace", "name": "Bayside Marketplace", "lat": 25.7783, "lon": -80.1865, "category": "market", "durationHours": 1.5, "costUSD": 20, "bestTime": "evening", "tags": ["food", "shopping", "music"], "neighborhood": "Downtown", "blurb": "Waterfront market with food stalls, live music and boat tours; a reliable evening stop before a cruise." },
+      { "id": "miami-versailles", "name": "Versailles Restaurant", "lat": 25.7648, "lon": -80.2538, "category": "food", "durationHours": 1.5, "costUSD": 20, "bestTime": "evening", "tags": ["food", "culture"], "neighborhood": "Little Havana", "blurb": "Cuban institution since 1971 in Little Havana; the roast pork and strong cafe cubano are the order." },
+      { "id": "miami-coconut-grove", "name": "Coconut Grove", "lat": 25.7286, "lon": -80.2420, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["city", "food", "nature"], "neighborhood": "Coconut Grove", "blurb": "Shaded old neighborhood of cafes and sailboats around Peacock Park; best explored on foot." },
+      { "id": "miami-bill-baggs-cape-florida", "name": "Bill Baggs Cape Florida State Park", "lat": 25.6736, "lon": -80.1594, "category": "beach", "durationHours": 4, "costUSD": 8, "bestTime": "morning", "tags": ["beach", "nature", "history"], "neighborhood": "Key Biscayne", "blurb": "State park on Key Biscayne with an 1825 lighthouse and calm beach; bring water, shade is scarce." }
+    ],
+    "tips": [
+      "Late May to October is hot, humid and stormy; the best months are November to April.",
+      "Miami Beach and Downtown are separate cities; the causeways can jam at rush hour and on weekend nights.",
+      "Hurricane season runs June to November; check forecasts and keep travel insurance flexible."
+    ]
+  },
+  {
+    "id": "havana",
+    "name": "Havana",
+    "aliases": ["La Habana", "Habana", "Ciudad de la Habana"],
+    "country": "Cuba",
+    "countryCode": "CU",
+    "region": "americas",
+    "lat": 23.1136,
+    "lon": -82.3666,
+    "timezone": "America/Havana",
+    "currency": "CUP",
+    "languages": ["Spanish"],
+    "airport": "HAV",
+    "tagline": "Crumbling grandeur, 1950s cars and son cubano on a Caribbean waterfront.",
+    "tags": ["history", "culture", "architecture", "city", "music", "food", "photography"],
+    "bestMonths": [1, 2, 3, 4, 11, 12],
+    "climate": {
+      "avgHighC": [26, 27, 28, 29, 31, 31, 32, 32, 31, 30, 28, 27],
+      "rainyDays": [5, 5, 4, 4, 7, 10, 9, 9, 10, 10, 7, 6]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 25, "food": 15, "transport": 4, "activities": 8 },
+      "mid": { "stay": 80, "food": 40, "transport": 12, "activities": 20 },
+      "luxury": { "stay": 280, "food": 90, "transport": 35, "activities": 55 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "havana-habana-vieja", "name": "Habana Vieja (Old Havana)", "lat": 23.1402, "lon": -82.3496, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "culture"], "neighborhood": "Habana Vieja", "blurb": "UNESCO-listed colonial core of plazas, arcades and restored palaces; walk Plaza de Armas to the cathedral." },
+      { "id": "havana-malecon", "name": "El Malecon", "lat": 23.1417, "lon": -82.3681, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["romance", "photography", "city", "music"], "neighborhood": "Centro Habana", "blurb": "Eight-kilometre seaside wall where Habaneros fish, court and argue at sunset; best on foot after 5pm." },
+      { "id": "havana-el-morro", "name": "Castillo de los Tres Reyes del Morro", "lat": 23.1505, "lon": -82.3568, "category": "landmark", "durationHours": 1.5, "costUSD": 6, "bestTime": "afternoon", "tags": ["history", "architecture", "photography"], "neighborhood": "Habana del Este", "blurb": "Spanish fort guarding the bay entrance, with a lighthouse climb and city views; go before the midday heat." },
+      { "id": "havana-la-cabana", "name": "La Cabana Fortress", "lat": 23.1474, "lon": -82.3525, "category": "landmark", "durationHours": 1.5, "costUSD": 8, "bestTime": "evening", "startTime": "21:00", "tags": ["history", "family"], "neighborhood": "Habana del Este", "blurb": "18th-century fortress beside El Morro; the nightly 9pm cannon shot is loud, short and worth a ticket." },
+      { "id": "havana-plaza-de-la-revolucion", "name": "Plaza de la Revolucion", "lat": 23.1228, "lon": -82.3870, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["history", "city"], "neighborhood": "Plaza de la Revolucion", "blurb": "Vast square below the Jose Marti tower and the Che murals; take a taxi, it is far from the old town." },
+      { "id": "havana-capitolio", "name": "El Capitolio", "lat": 23.1352, "lon": -82.3594, "category": "landmark", "durationHours": 1, "costUSD": 12, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Centro Habana", "blurb": "1929 capitol dome with a giant gilded statue inside; guided tours run through the morning." },
+      { "id": "havana-museo-de-la-revolucion", "name": "Museo de la Revolucion", "lat": 23.1414, "lon": -82.3564, "category": "museum", "durationHours": 1.5, "costUSD": 8, "bestTime": "morning", "closedDays": [1], "tags": ["history", "culture"], "neighborhood": "Centro Habana", "blurb": "Former presidential palace telling Cuba's revolutionary story, with the Granma yacht outside; closed Mondays." },
+      { "id": "havana-catedral", "name": "Havana Cathedral and Plaza de la Catedral", "lat": 23.1409, "lon": -82.3490, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history", "culture"], "neighborhood": "Habana Vieja", "blurb": "Baroque cathedral facing a cobbled square of cafes; go early for quiet and open doors." },
+      { "id": "havana-bodeguita-del-medio", "name": "La Bodeguita del Medio", "lat": 23.1403, "lon": -82.3526, "category": "food", "durationHours": 1, "costUSD": 25, "bestTime": "afternoon", "tags": ["food", "music", "history"], "neighborhood": "Habana Vieja", "blurb": "1942 bar claiming the mojito's fame; crowded, cash-only and worth one drink and the wall signatures." },
+      { "id": "havana-fabrica-de-arte-cubano", "name": "Fabrica de Arte Cubano (FAC)", "lat": 23.1274, "lon": -82.4099, "category": "nightlife", "durationHours": 3, "costUSD": 5, "bestTime": "evening", "tags": ["art", "music", "nightlife"], "neighborhood": "Vedado", "blurb": "Warehouse arts complex with galleries, bars and live music; opens Thursday to Sunday, cover charged." },
+      { "id": "havana-callejon-de-hamel", "name": "Callejon de Hamel", "lat": 23.1384, "lon": -82.3763, "category": "experience", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["art", "music", "culture"], "neighborhood": "Centro Habana", "blurb": "Afro-Cuban art alley of murals and sculpture; Sunday noon rumba drumming is the time to come." },
+      { "id": "havana-finca-vigia", "name": "Finca Vigia (Hemingway's House)", "lat": 23.0677, "lon": -82.2964, "category": "museum", "durationHours": 3, "costUSD": 5, "bestTime": "morning", "tags": ["history", "culture", "nature"], "neighborhood": "San Francisco de Paula", "blurb": "Hemingway's hilltop home east of Havana, kept as he left it; rooms are viewed through open windows." }
+    ],
+    "tips": [
+      "Bring cash: US cards rarely work, and euros or dollars change at the unofficial rate, so budget accordingly.",
+      "Buy a tourist card before flying and keep the paper one; replacing a lost card costs time and money.",
+      "Casas particulares are the best-value stays and include breakfast; book the first nights before you arrive."
+    ]
+  }
+]

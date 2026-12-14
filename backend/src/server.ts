@@ -1,0 +1,322 @@
+import { readFileSync } from 'node:fs';
+import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE } from '@modelcontextprotocol/ext-apps/server';
+import { McpServer } from '@modelcontextprotocol/server';
+import { z } from 'zod';
+import { allDestinations, viewHtmlPath } from './data.js';
+import { exportTrip } from './engine/export.js';
+import { MAX_CITIES, MAX_DAYS, PlanError, planTrip } from './engine/planner.js';
+import { clip } from './engine/echo.js';
+import { DATA_QUALITY, DISCLAIMER } from './engine/provenance.js';
+import { dailyPerPerson, exploreDestinations, monthName, resolveDestination } from './engine/search.js';
+import type { Destination, ExploreResult, Trip } from './types.js';
+
+export const VERSION = '0.1.0';
+export const VIEW_URI = 'ui://tripcanvas/view.html';
+
+const FALLBACK_HTML =
+  '<!doctype html><meta charset=utf-8><body><p>The TripCanvas view is not built yet. Run npm run build.</p></body>';
+
+let viewHtml: string | undefined;
+
+/** Read the built view once: the HTTP transport creates a server per request. */
+function loadViewHtml(): string {
+  if (viewHtml) return viewHtml;
+  const p = viewHtmlPath();
+  viewHtml = p ? readFileSync(p, 'utf8') : FALLBACK_HTML;
+  return viewHtml;
+}
+
+const Tier = z.enum(['budget', 'mid', 'luxury']);
+
+/**
+ * Input size limits (round 4; decided for the owner, see key_decisions/2026-12-12-optimize-calls.md).
+ * Without them a multi-megabyte stdio message cost about a second of SDK parsing and validation.
+ * Each is far above any real request: the longest city name is 16 characters, the longest sight id
+ * 44, a trip has at most 12 cities of at most 14 sights, and the engine reads 24 interests.
+ */
+export const INPUT_LIMITS = {
+  /** One city name, interest, sight id, date or `get_destination` name. */
+  name: 200,
+  /** `destinations` or `interests` written as one piece of text. */
+  text: 2000,
+  /** Cities in a `destinations` list: the engine's own limit. */
+  cities: MAX_CITIES,
+  /** Items in an `interests` list (the engine reads the first 24 and says how many it left out). */
+  interests: 40,
+  /** Items in `excludePois` (12 cities × 14 sights = 168 at most). */
+  excludePois: 200,
+} as const;
+
+const L = INPUT_LIMITS;
+const short = () => z.string().max(L.name, { error: `at most ${L.name} characters` });
+const text = (min = 0) => z.string().min(min).max(L.text, { error: `at most ${L.text} characters` });
+const list = <T extends z.ZodType>(item: T, max: number) => z.array(item).max(max, { error: `at most ${max} items` });
+
+/**
+ * A union reports "Invalid input" when every branch fails, which hides the limit that was hit; pass
+ * on the size issue instead, prefixed with its path inside the field (`2.query: at most 200 ...`).
+ */
+const sized = <A extends z.ZodType, B extends z.ZodType>(a: A, b: B) =>
+  z.union([a, b], {
+    error: (iss) => {
+      const all = ((iss as { errors?: { code: string; message: string; path?: PropertyKey[] }[][] }).errors ?? []).flat();
+      // Our limit messages all read "at most N ..."; a nested union passes its own on the same way.
+      const big = all.find((e) => /^(?:.*: )?at most \d+ /.test(e.message));
+      if (!big) return undefined;
+      return big.path?.length ? `${big.path.map(String).join('.')}: ${big.message}` : big.message;
+    },
+  });
+
+const planInput = z.object({
+  destinations: sized(
+    list(
+      sized(short(), z.object({ query: short(), days: z.number().int().min(1).max(MAX_DAYS).optional() })),
+      L.cities,
+    ).min(1),
+    text(1),
+  )
+    .describe(
+      'Cities to visit: names such as Tokyo, objects with a fixed number of days, or text like "Tokyo, Kyoto and Osaka". A country ("Italy", "USA") also works: alone with enough days it becomes a tour of its covered cities, otherwise its best-covered city is used and the result says which.',
+    ),
+  days: z.number().int().min(1).max(MAX_DAYS).optional().describe('Total trip length. Omit to use the ideal stay per city.'),
+  travelers: z.number().int().min(1).max(12).optional().describe('Number of people. Default 2.'),
+  style: Tier.optional().describe('Budget tier. Omit to let budgetUSD pick it, or default to mid.'),
+  budgetUSD: z.number().positive().optional().describe('Total budget for the whole group in US dollars.'),
+  pace: z.enum(['relaxed', 'balanced', 'packed']).optional(),
+  interests: sized(list(short(), L.interests), text())
+    .optional()
+    .describe('For example food, history, nature, art, nightlife, as a list or as text. Everyday words such as temples, museums, beaches or kids are understood; anything that matches no sight is reported in the warnings.'),
+  startDate: short().optional().describe('First day as YYYY-MM-DD.'),
+  month: z.number().int().min(1).max(12).optional().describe('Travel month 1-12 when no start date is known.'),
+  optimizeRoute: z.boolean().optional().describe('Reorder stops to cut backtracking. Default true; the first stop stays first.'),
+  travelMode: z
+    .enum(['auto', 'train'])
+    .optional()
+    .describe(
+      'How to travel between cities. "train" takes the train wherever one exists (most of Europe, Japan, Korea, China), even when a flight would be quicker; the flight stays on each leg as the alternative. Default auto.',
+    ),
+  excludePois: list(short(), L.excludePois).optional().describe('Point-of-interest ids to leave out.'),
+});
+
+const exploreInput = z.object({
+  month: z.number().int().min(1).max(12).optional(),
+  interests: sized(list(short(), L.interests), text()).optional(),
+  maxDailyUSD: z.number().positive().optional().describe('Cap on cost per person per day.'),
+  region: z.enum(['asia', 'europe', 'americas', 'africa', 'middle-east', 'oceania']).optional(),
+  style: Tier.optional(),
+  limit: z.number().int().min(1).max(24).optional(),
+});
+
+
+function tripSummary(t: Trip): string {
+  const lines = [
+    `${t.title} for ${t.travelers} (${t.pace} pace, ${t.budget.tier} budget).`,
+    `Estimated total: $${t.budget.total.toLocaleString('en-US')}, about $${t.budget.perPersonPerDay.toLocaleString('en-US')} per person per day.`,
+  ];
+  for (const d of t.days) {
+    const via = d.travel?.via?.length ? ` via ${d.travel.via.join(', ')}` : '';
+    const travel = d.travel ? ` [${d.travel.mode} from ${d.travel.from}${via}, about ${d.travel.hours} h]` : '';
+    const stops = d.stops.map((s) => `${s.start} ${s.name}`).join('; ');
+    // A day with stops can still carry a note (when to leave for a day trip), so keep both.
+    const detail = [stops, d.note].filter(Boolean).join('. ');
+    lines.push(`Day ${d.day} - ${d.city}: ${d.title}${travel}. ${detail}`);
+  }
+  if (t.warnings.length) lines.push(`Notes: ${t.warnings.join(' ')}`);
+  lines.push(DISCLAIMER);
+  return lines.join('\n');
+}
+
+function exploreSummary(r: ExploreResult): string {
+  if (!r.results.length) return 'No destinations match those filters. Try a higher daily cap or a different region.';
+  const head = `Top ${r.results.length} of ${r.total} matches${r.query.month ? ` for ${monthName(r.query.month)}` : ''}:`;
+  const rows = r.results.map(
+    // The reasons already carry the daily cost, so the line does not repeat it.
+    (x, i) => `${i + 1}. ${x.name}, ${x.country}. ${x.reasons.join('. ')}. Highlights: ${x.highlights.join(', ')}.`,
+  );
+  return [head, ...rows, ...(r.notes ?? []), DISCLAIMER].join('\n');
+}
+
+const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+/** A readable city brief for hosts that only show text; the full record is in structuredContent. */
+function destinationSummary(d: Destination, perDay: Record<'budget' | 'mid' | 'luxury', number>): string {
+  const lines = [
+    `${d.name}, ${d.country}: ${d.tagline}`,
+    `Best months: ${d.bestMonths.map((m) => monthName(m)).join(', ')}. Recommended stay: ${d.minDays} to ${d.idealDays} days.`,
+    `Per person per day (room shared by two): budget $${Math.round(perDay.budget)}, mid $${Math.round(perDay.mid)}, luxury $${Math.round(perDay.luxury)}.`,
+    `Average highs by month (C): ${d.climate.avgHighC.join(', ')}. Rainy days: ${d.climate.rainyDays.join(', ')}.`,
+    `Currency ${d.currency}; languages: ${d.languages.join(', ')}; time zone ${d.timezone}${d.airport ? `; airport ${d.airport}` : ''}.`,
+    '',
+    'Sights:',
+  ];
+  for (const p of d.pois) {
+    const cost = p.costUSD > 0 ? `$${Number.isInteger(p.costUSD) ? p.costUSD : p.costUSD.toFixed(2)}` : 'free';
+    const closed = p.closedDays?.length ? `, closed ${p.closedDays.map((x) => DAY_NAMES[x]).join('/')}` : '';
+    lines.push(`- ${p.name} (${p.category}, ${p.durationHours} h, ${cost}, best in the ${p.bestTime === 'any' ? 'day' : p.bestTime}${closed}): ${p.blurb}`);
+  }
+  lines.push('', 'Tips:', ...d.tips.map((t) => `- ${t}`), DISCLAIMER);
+  return lines.join('\n');
+}
+
+/** Every result says how far its figures are verified (`dataQuality`), next to the same note in the text. */
+const asStructured = (v: object): Record<string, unknown> => ({ ...v, dataQuality: DATA_QUALITY });
+const errorResult = (text: string) => ({ isError: true as const, content: [{ type: 'text' as const, text }] });
+
+/**
+ * A PlanError is the caller's to fix and is returned as is. Anything else is our bug: it is logged
+ * to stderr and the caller gets a fixed message, not the exception's text (round 3 found
+ * "alias.split is not a function" returned for the destination "constructor").
+ */
+function guarded<A, R>(handler: (args: A) => R | Promise<R>) {
+  return async (args: A) => {
+    try {
+      return await handler(args);
+    } catch (e) {
+      if (e instanceof PlanError) return errorResult(e.message);
+      console.error('TripCanvas tool error:', e);
+      return errorResult('TripCanvas hit an internal error on this request. Try rephrasing it; the error was logged on the server.');
+    }
+  };
+}
+
+export function createServer(): McpServer {
+  const server = new McpServer({ name: 'tripcanvas', version: VERSION });
+
+  registerAppTool(
+    server,
+    'plan_trip',
+    {
+      title: 'Plan a trip',
+      description:
+        `Build a day-by-day itinerary with route, timings and a budget for one or more cities, shown on an interactive globe. Works offline from a curated dataset. Covered cities: ${allDestinations().map((d) => d.name).join(', ')}.`,
+      inputSchema: planInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+      _meta: { ui: { resourceUri: VIEW_URI } },
+    },
+    guarded((args) => {
+      const trip = planTrip(args);
+      return { content: [{ type: 'text' as const, text: tripSummary(trip) }], structuredContent: asStructured(trip) };
+    }),
+  );
+
+  registerAppTool(
+    server,
+    'explore_destinations',
+    {
+      title: 'Explore destinations',
+      description:
+        'Suggest where to go, ranked by travel month, interests and daily budget, shown as pins on an interactive globe.',
+      inputSchema: exploreInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+      _meta: { ui: { resourceUri: VIEW_URI } },
+    },
+    guarded((args) => {
+      const result = exploreDestinations(args, allDestinations());
+      return { content: [{ type: 'text' as const, text: exploreSummary(result) }], structuredContent: asStructured(result) };
+    }),
+  );
+
+  server.registerTool(
+    'get_destination',
+    {
+      title: 'Destination details',
+      description: 'Full details for one city: climate by month, daily costs, points of interest and tips.',
+      inputSchema: z.object({ name: short().describe('City name or id, for example Lisbon.') }),
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    guarded(({ name }: { name: string }) => {
+      const r = resolveDestination(name, allDestinations());
+      if (!r.match) {
+        const hint = r.suggestions.length ? ` Did you mean: ${r.suggestions.join(', ')}?` : '';
+        return errorResult(`Not in the TripCanvas dataset yet: ${clip(name)}.${hint}`);
+      }
+      const d = r.match;
+      const perDay = { budget: dailyPerPerson(d, 'budget'), mid: dailyPerPerson(d, 'mid'), luxury: dailyPerPerson(d, 'luxury') };
+      return {
+        content: [{ type: 'text' as const, text: destinationSummary(d, perDay) }],
+        structuredContent: asStructured({ kind: 'destination', destination: d, perPersonPerDayUSD: perDay }),
+      };
+    }),
+  );
+
+  server.registerTool(
+    'export_trip',
+    {
+      title: 'Export a trip',
+      description:
+        'Export an itinerary as Markdown or as an iCalendar (.ics) file. Takes the same arguments as plan_trip plus a format. The calendar needs a startDate.',
+      inputSchema: planInput.extend({
+        format: z.enum(['markdown', 'ics']).describe('markdown for a readable document, ics for a calendar file.'),
+      }),
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    guarded(({ format, ...args }) => {
+      const file = exportTrip(planTrip(args), format);
+      return {
+        content: [{ type: 'text' as const, text: file.text }],
+        structuredContent: asStructured({ kind: 'export', format, ...file }),
+      };
+    }),
+  );
+
+  // Prompts give hosts a one-tap way to start; they only tell the model which tool to call.
+  server.registerPrompt(
+    'plan-a-trip',
+    {
+      title: 'Plan a trip',
+      description: 'A day-by-day itinerary with route and budget, planned from the offline dataset.',
+      argsSchema: z.object({
+        destinations: z.string().describe('Cities, for example Tokyo, Kyoto and Osaka'),
+        days: z.string().optional().describe('Trip length in days'),
+        details: z.string().optional().describe('Travelers, budget, dates and interests'),
+      }),
+    },
+    ({ destinations, days, details }) => ({
+      messages: [
+        {
+          role: 'user' as const,
+          content: {
+            type: 'text' as const,
+            text: `Plan a trip with TripCanvas. Call plan_trip with destinations "${destinations}"${days ? `, ${days} days` : ''}${details ? `, and these details: ${details}` : ''}. Then summarise the itinerary and point out anything worth changing.`,
+          },
+        },
+      ],
+    }),
+  );
+
+  server.registerPrompt(
+    'where-to-go',
+    {
+      title: 'Where should I go?',
+      description: 'Rank destinations by travel month, interests and daily budget.',
+      argsSchema: z.object({
+        month: z.string().optional().describe('Travel month, for example October'),
+        interests: z.string().optional().describe('For example food, history, nature'),
+        budget: z.string().optional().describe('Daily budget per person in US dollars'),
+      }),
+    },
+    ({ month, interests, budget }) => ({
+      messages: [
+        {
+          role: 'user' as const,
+          content: {
+            type: 'text' as const,
+            text: `Where should I go${month ? ` in ${month}` : ''}${interests ? ` for ${interests}` : ''}${budget ? `, under ${budget} US dollars per person per day` : ''}? Use explore_destinations, then explain the top few and offer to plan one.`,
+          },
+        },
+      ],
+    }),
+  );
+
+  registerAppResource(
+    server,
+    'TripCanvas View',
+    VIEW_URI,
+    { description: 'Interactive globe, itinerary and budget view for TripCanvas.' },
+    async () => ({
+      contents: [{ uri: VIEW_URI, mimeType: RESOURCE_MIME_TYPE, text: loadViewHtml() }],
+    }),
+  );
+
+  return server;
+}

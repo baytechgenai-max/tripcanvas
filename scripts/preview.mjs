@@ -1,0 +1,66 @@
+#!/usr/bin/env node
+// Writes standalone preview pages (the built view plus sample data) for local visual checks.
+// Usage: npm run build && node --import tsx scripts/preview.mjs [outDir]
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { allDestinations } from '../backend/src/data.ts';
+import { planTrip } from '../backend/src/engine/planner.ts';
+import { exploreDestinations } from '../backend/src/engine/search.ts';
+import { themes } from './themes.mjs';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const out = resolve(process.argv[2] ?? join(root, '.preview'));
+const html = readFileSync(join(root, 'frontend', 'dist', 'index.html'), 'utf8');
+
+// Over budget, with one stop removed: the states the other samples never reach (the red
+// "over budget" badge, the budget warning, the Undo button), so layout and a11y see them too.
+const overBase = planTrip({ destinations: ['Paris', 'Rome'], days: 6, startDate: '2027-07-10', budgetUSD: 1200, travelers: 2 });
+const over = planTrip({ ...overBase.request, excludePois: [overBase.days[0].stops[0].poiId] });
+if (over.budget.fits !== false || !over.request.excludePois.length) throw new Error('the "over" sample must be over budget with a removed stop');
+
+const samples = {
+  trip: planTrip({
+    destinations: ['Tokyo', 'Kyoto', 'Osaka'],
+    days: 8,
+    startDate: '2027-04-05',
+    interests: ['food'],
+    budgetUSD: 4000,
+  }),
+  explore: exploreDestinations({ month: 10, interests: ['food', 'history'], limit: 6 }, allDestinations()),
+  // A long world trip: long title, many cities, all three transport modes.
+  world: planTrip({
+    destinations: ['Lisbon', 'Reykjavik', 'New York', 'Mexico City', 'Cusco', 'Rio de Janeiro', 'Cape Town', 'Dubai', 'Beijing', 'Sydney', 'Queenstown', 'Paris'],
+    days: 40,
+    startDate: '2027-02-01',
+    optimizeRoute: false,
+  }),
+  over,
+  // Trains that change: Edinburgh -> Amsterdam via London, Paris -> Madrid via Barcelona, so the
+  // longest journey text ("Train from Edinburgh via London · 9.7 h · ...") is in every check.
+  rail: planTrip({ destinations: ['Edinburgh', 'Amsterdam', 'Paris', 'Madrid'], days: 10, startDate: '2027-05-03', optimizeRoute: false, travelMode: 'train' }),
+};
+if (!samples.rail.legs.some((l) => l.via?.length)) throw new Error('the "rail" sample must have a train that changes');
+
+mkdirSync(out, { recursive: true });
+const at = html.lastIndexOf('</body>');
+// The view resolves its layout from ?theme=, localStorage, a meta tag, or window.TRIPCANVAS_UI_THEME.
+// Previews are opened from file:// where storage is unavailable, so the variant pages set the hook;
+// opening any page with ?theme=<id> overrides everything for screenshots and manual checks.
+// The list of layouts lives in scripts/themes.mjs so every browser check covers the same set.
+for (const [name, data] of Object.entries(samples)) {
+  const json = JSON.stringify(data).replace(/</g, '\\u003c');
+  for (const theme of themes) {
+    // The hook is a classic inline script, so it runs before the view's (deferred) module script.
+    const hook = theme.hook ? `<script>${theme.hook}</script>` : '';
+    const inject = `${hook}<script>window.addEventListener('load', () => window.tripcanvas.render(${json}));</script>`;
+    const file = join(out, `${name}${theme.suffix}.html`);
+    writeFileSync(file, html.slice(0, at) + inject + html.slice(at));
+    // The non-default URL carries the query as well: ?theme= beats any remembered picker choice.
+    console.log(`${pathToFileURL(file).href}${theme.query}  [${theme.id}]`);
+  }
+}
+// The view before any tool result: the shell's placeholder, which every layout shares.
+const empty = join(out, 'empty.html');
+writeFileSync(empty, html);
+console.log(`${pathToFileURL(empty).href}  [placeholder]`);

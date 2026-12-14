@@ -1,0 +1,205 @@
+[
+  {
+    "id": "chicago-cloud-gate",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.wikiwand.com/en/Cloud_Gate",
+    "note": "Sources give about 41.8826, -87.6235; file is about 75 m away."
+  },
+  {
+    "id": "chicago-navy-pier",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.com/wiki/Navy_Pier",
+    "note": "Pier is about 1 km long, treated as an area. Wikipedia gives 41.8914, -87.5997 (about 380 m east of the file); latlong.net gives 41.8927, -87.6102 (about 490 m west). The file point lies on the pier between the two."
+  },
+  {
+    "id": "chicago-art-institute",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/the-art-institute-of-chicago-il-usa-33047.html",
+    "note": "Sources give about 41.8795, -87.6238."
+  },
+  {
+    "id": "chicago-willis-tower-skydeck",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/skydeck-chicago-il-usa-33048.html",
+    "note": "Sources cluster around 41.8784 to 41.8788, -87.6358 to -87.6360."
+  },
+  {
+    "id": "chicago-magnificent-mile",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/the-magnificent-mile-chicago-il-usa-34433.html",
+    "note": "District centre given as about 41.8954, -87.6243."
+  },
+  {
+    "id": "chicago-architecture-river-cruise",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.architecture.org/river-cruise",
+    "note": "Chicago's First Lady dock is at 112 E. Wacker Drive by the DuSable Bridge; the search summary geocodes that address to about 41.8879, -87.6243, roughly 110 m from the file. No source page stated decimal coordinates directly."
+  },
+  {
+    "id": "chicago-wrigley-field",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.geonames.org/4917206",
+    "note": "Sources give 41.9481, -87.6556 and 41.9484, -87.6553."
+  },
+  {
+    "id": "chicago-field-museum",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.Wikipedia.org/wiki/FMNH",
+    "note": "Wikipedia gives 41.8661, -87.6169."
+  },
+  {
+    "id": "chicago-lincoln-park-zoo",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://EN.wikipedia.com/wiki/Lincoln_Park_Zoo",
+    "note": "Wikipedia gives 41.9214, -87.6338; file is about 235 m west, inside the zoo grounds."
+  },
+  {
+    "id": "chicago-riverwalk",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/riverwalk-chicago-il-usa-33050.html",
+    "note": "Promenade about 2 km long. Sources give about 41.8886, -87.6248; file is about 520 m west along the same river bank, within the 1 km allowance for promenades."
+  },
+  {
+    "id": "chicago-lou-malnatis",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.choosechicago.com/listing/lou-malnatis-pizzeria-chicago-river-north",
+    "note": "Address 439 N. Wells St; the search summary geocodes it to about 41.8903, -87.6342. No source page stated decimal coordinates directly."
+  },
+  {
+    "id": "chicago-frank-lloyd-wright-home-studio",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://Www.Wikipedia.org/wiki/Frank_Lloyd_Wright_Home_and_Studio",
+    "note": "Wikipedia gives 41.8941, -87.7997; file is about 50 m away."
+  },
+  {
+    "id": "los-angeles-hollywood-sign",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.geonames.org/6946521",
+    "note": "Sources give 34.1341, -118.3215."
+  },
+  {
+    "id": "los-angeles-griffith-observatory",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.wikiwand.com/en/Griffith_Observatory",
+    "note": "Sources give 34.1184, -118.3003."
+  },
+  {
+    "id": "los-angeles-walk-of-fame",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "https://www.latlong.net/place/hollywood-walk-of-fame-ca-usa-27229.html",
+    "note": "Sources centre the Walk at Hollywood and Vine (34.1016, -118.3267), about 1.3 km east of the file point (34.1022, -118.3409), which sits on Hollywood Boulevard near the Chinese Theatre end named in the blurb. Over the 1 km allowance for a street but not clearly wrong; left unchanged for human review."
+  },
+  {
+    "id": "los-angeles-universal-studios",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.com/wiki/Universal_Hollywood",
+    "note": "Wikipedia gives 34.1365, -118.3561 (about 300 m from the file); another source in the results gives 34.1381, -118.3535, matching the file. Large theme park site."
+  },
+  {
+    "id": "los-angeles-getty-center",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.com/wiki/Getty_Center",
+    "note": "Sources give 34.0775, -118.4750; file is about 100 m away."
+  },
+  {
+    "id": "los-angeles-santa-monica-pier",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/santa-monica-pier-ca-usa-22830.html",
+    "note": "Sources give 34.0101, -118.4969 (range 34.0092 to 34.0103, -118.4960 to -118.4976); file is about 200 m away, toward the seaward end."
+  },
+  {
+    "id": "los-angeles-venice-beach",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.wikipedia.com/wiki/Venice_Boardwalk",
+    "note": "Wikipedia gives 33.9830, -118.4703 for the Boardwalk; file is about 235 m north along the promenade."
+  },
+  {
+    "id": "los-angeles-the-broad",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://wikipedia.com/wiki/The_Broad",
+    "note": "Sources give 34.0544, -118.2510."
+  },
+  {
+    "id": "los-angeles-grand-central-market",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/grand-central-market-ca-usa-32756.html",
+    "note": "Sources give about 34.0508, -118.2491 (range -118.2491 to -118.2500); file is about 30 to 110 m away."
+  },
+  {
+    "id": "los-angeles-rodeo-drive",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.wikipedia.com/wiki/Rodeo_Drive",
+    "note": "Sources give about 34.0692, -118.4030; file is about 230 m south along the shopping stretch, within the 1 km street tolerance."
+  },
+  {
+    "id": "los-angeles-sunset-strip",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/sunset-strip-west-hollywood-ca-usa-4597.html",
+    "note": "Street about 2.4 km long. The search summary puts the centre near 34.09, -118.38, with source points ranging 34.088 to 34.099, -118.37 to -118.39; file is about 530 m from that centre and inside the range, within the 1 km street tolerance."
+  },
+  {
+    "id": "los-angeles-malibu-pier",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://malibupier.com/directions",
+    "note": "The pier's own site gives 34.0361, -118.6759; file is about 15 m away."
+  },
+  {
+    "id": "miami-south-beach",
+    "checked": "2026-12-05",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/South_Beach",
+    "note": "Wikipedia gives 25.781875, -80.136262 (230 m WSW of the dataset pin) for the same South Beach neighborhood; latlong.net gives 25.782721, -80.140556. Neighborhood-level match."
+  },
+  {
+    "id": "miami-wynwood-walls",
+    "checked": "2026-12-05",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/wynwood-walls-fl-usa-33202.html",
+    "note": "latlong.net gives 25.801018, -80.199493, about 20 m from the dataset point; Wikidata Q123138647 agrees."
+  },
+  {
+    "id": "havana-habana-vieja",
+    "checked": "2026-12-05",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Old_Havana",
+    "note": "Wikipedia gives 23.135944, -82.358333 as a single label point for the 4.32 km2 municipality, about 1 km WSW; the dataset pin sits at the Plaza de Armas end of the same district."
+  },
+  {
+    "id": "havana-el-morro",
+    "checked": "2026-12-05",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Castillo_de_los_Tres_Reyes_Del_Morro",
+    "note": "Wikipedia gives 23.1504639, -82.3566639, about 15 m from the dataset point; Spanish Wikipedia gives the same spot."
+  },
+  {
+    "id": "havana-callejon-de-hamel",
+    "checked": "2026-12-05",
+    "status": "confirmed",
+    "source": "https://www.atlasobscura.com/places/callejon-de-hamel",
+    "note": "Atlas Obscura gives 23.138609, -82.375676, about 70 m away; Mapcarta gives 23.13842, -82.37625, about 6 m away."
+  }
+]

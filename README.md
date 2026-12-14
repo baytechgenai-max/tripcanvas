@@ -1,0 +1,220 @@
+# TripCanvas
+
+**Plan a trip on a live globe, inside your AI chat.** TripCanvas is a travel MCP App: ask for a
+trip and get a day-by-day itinerary, a route on a draggable globe and a budget you can retune with
+one tap, rendered right in the conversation.
+
+No API keys. No accounts. No network calls. It plans from a curated offline dataset.
+
+| Plan a trip | Explore where to go |
+|---|---|
+| ![Trip view](docs/screenshots/trip.png) | ![Explore view](docs/screenshots/explore.png) |
+
+Three layouts, here at phone width with a train that changes in London (more in [docs/UI.md](docs/UI.md)):
+
+| Classic | Timeline | Compact, dark |
+|---|---|---|
+| ![Classic layout at 390 px: "Train from Edinburgh via London"](docs/screenshots/via-classic-light-390.png) | ![Timeline layout at 390 px: "Train from Edinburgh via London"](docs/screenshots/via-timeline-light-390.png) | ![Compact layout at 390 px, dark: one line per day, "Train from Edinburgh via London"](docs/screenshots/via-compact-dark-390.png) |
+
+## Why this one
+
+- **It is an app, not a wall of text.** Built on the open [MCP Apps](https://github.com/modelcontextprotocol/ext-apps)
+  standard, so the same server renders its UI in Claude, ChatGPT and any other compliant host.
+- **Zero setup.** 66 cities and 888 points of interest ship in the repo as plain JSON. Nothing to
+  sign up for, nothing to rate-limit.
+- **The UI talks back.** Switch budget tier, pace or how you travel between cities (train or the
+  quickest way), add or drop a day in a city, remove a stop, or filter destinations, and the view
+  re-plans through the server and updates what the model knows.
+- **Switchable layouts.** The itinerary pane can be a Classic sidebar, a reading-first Timeline or
+  a Compact one-line-per-day summary; the Layout picker remembers your choice. Frames 480 px wide
+  or less open in Timeline unless someone chose. `?theme=` overrides a remembered choice, while a
+  host meta tag or window hook sets the default for visitors who have not picked yet. Adding another
+  layout is a module behind the [theme contract](docs/UI.md).
+- **Works from the keyboard.** Switches are radio groups (arrows, Home, End), focus survives every
+  re-plan, and the globe turns with the arrow keys, zooms with plus and minus, and steps through the
+  cities with N and P. Reduced motion stops the spin and the animations.
+- **Take it with you.** Export to your calendar (.ics) or as Markdown, from the view or by asking.
+- **It thinks about time.** With a start date, days are reordered so museums are not planned on the
+  day they are closed; day trips start on arrival; sunrise treks and night shows keep their hour.
+- **Small and testable.** The view is one 347 kB HTML file (102 kB gzipped), the server bundle is
+  about 67 kB, the engine answers in well under a millisecond, and a settled globe redraws only its
+  moving route.
+
+## Quick start
+
+Requires Node.js 20 or newer and Chrome only for the browser-based tests.
+
+```bash
+npm install
+npm run build
+```
+
+### Desktop clients (stdio)
+
+Add this to your client's MCP configuration, with the absolute path to this folder:
+
+```json
+{
+  "mcpServers": {
+    "tripcanvas": {
+      "command": "node",
+      "args": ["/absolute/path/to/tripcanvas/backend/dist/index.js"]
+    }
+  }
+}
+```
+
+Claude Code: `claude mcp add tripcanvas node /absolute/path/to/tripcanvas/backend/dist/index.js`.
+Any client that can launch a command over stdio works the same way.
+
+The server is also packaged for npm as `tripcanvas-mcp` (with the data and the built view inside),
+so `npx tripcanvas-mcp` runs it once it is published.
+
+### Streamable HTTP
+
+```bash
+npm run start:http        # http://127.0.0.1:3001/mcp, health check at /health
+PORT=8080 HOST=0.0.0.0 TRIPCANVAS_ALLOWED_HOSTS=mcp.example.com npm run start:http
+```
+
+It binds loopback by default and rejects requests whose `Host` header is not in the allow-list
+(DNS-rebinding protection).
+
+### In a browser, with no AI client
+
+```bash
+npm run demo              # http://127.0.0.1:4173
+```
+
+This runs the real server and the real view inside a minimal MCP Apps host, with a form in place of
+the model, so you can plan, re-plan and export without connecting anything.
+
+![Browser demo](docs/screenshots/demo.png)
+
+Then try:
+
+> Plan 8 days in Tokyo, Kyoto and Osaka in April for two, around $4,000, and we love food.
+
+> Where should I go in October for food and history under $120 a day?
+
+## Tools
+
+| Tool | What it does | UI |
+|---|---|---|
+| `plan_trip` | Day-by-day itinerary, route between cities and a budget in three tiers | Globe, itinerary, budget |
+| `explore_destinations` | Ranks destinations by month, interests, region and daily cost | Globe with pins, cards and filters |
+| `get_destination` | Full details for one city: climate, costs, sights, tips | Text only |
+| `export_trip` | The itinerary as Markdown, or an iCalendar file with one event per stop | Text only; also behind the view's buttons |
+
+Every tool also returns a plain-text summary, so hosts without MCP Apps support still get a useful
+answer. See [docs/EXAMPLES.md](docs/EXAMPLES.md) for real tool output.
+
+## How planning works
+
+1. **Resolve** free text to a city: names, ids, aliases, accents, small typos. Country names and
+   common forms ("USA", "UK", "two weeks in Italy") work too: a country on its own with enough days
+   becomes a tour of its cities. Everyday interest words ("temples", "kids") map onto the data's tags.
+2. **Order** the stops: the first city stays first; the rest are ordered by nearest neighbour and
+   2-opt to cut backtracking.
+3. **Allocate** days in proportion to each city's ideal stay.
+4. **Group** sights into days by distance so a day stays in one part of town, with evening sights
+   attached one per day and day trips kept apart from city days.
+5. **Time** each day: morning sights first, a lunch gap, evening sights after 18:00. Day trips start
+   when you arrive (the note tells you when to leave), and sights with a fixed hour keep it.
+6. **Respect closing days** when dates are known: days are reordered, then single sights moved, so a
+   museum closed on Mondays is not planned for a Monday.
+7. **Cost** the trip in all three tiers, room shared by two, and pick the best tier that fits the
+   budget. The budget view shows the split between stay, food, local transport, activities and
+   travel between cities.
+8. **Choose how to travel** between cities: drive under 150 km, otherwise train or flight. Trains are
+   timed over a graph of direct services with approximate timetable durations (Japan, Korea, China
+   and Europe's network through the Channel Tunnel), plus 45 minutes per change, so Edinburgh to
+   Amsterdam is about 9.7 h via London rather than a straight-line guess. A train leads when it takes
+   7 h or less door to door; up to 12 h it is offered as the alternative to the flight.
+
+## Architecture
+
+How the pieces fit together, and what each test layer proves, is in
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The panel beside the globe is built from switchable
+UI layouts (themes); [docs/UI.md](docs/UI.md) documents the theme contract, the layout picker, the
+globe's keys and how to add another layout.
+
+```
+backend/    MCP server: tools, planning engine, stdio and HTTP transports, tests
+frontend/   The in-chat view: canvas globe, itinerary and budget (TypeScript, no framework)
+data/       Curated destinations as JSON, the schema, the vocabulary, verification logs
+infra/      Dockerfile, compose file and CI workflow
+scripts/    Validators, build, smoke test, in-host e2e, demo, layout check, benchmark
+docs/       Architecture, UI contract, tool output examples, screenshots
+```
+
+The view is a single HTML resource. It receives tool results, calls tools through the host, asks the
+host to download exports, and reports changes to the model's context. The globe is drawn on a canvas
+from Natural Earth outlines bundled at build time, so it needs no tiles and no network.
+
+## Development
+
+```bash
+npm test                 # engine tests (fuzz, dataset invariants, rail graph) and view tests
+npm run validate:data    # schema and sanity checks for every destination
+npm run verification     # how much of the dataset is checked against outside sources
+npm run report           # dataset summary: cities, sights, categories, costs
+npm run smoke            # the built server over real MCP on stdio
+npm run examples         # docs/EXAMPLES.md still matches what the server returns
+npm run e2e              # the built view inside a real AppBridge host in headless Chrome
+npm run demo             # the browser host with a form in place of the model
+npm run layout           # overflow check from 320 to 1100 px, light and dark, every layout
+npm run a11y             # axe-core accessibility scan in every layout
+npm run bench            # planning and export timings
+npm run preview          # standalone preview pages in .preview/
+npm run typecheck
+```
+
+Docker:
+
+```bash
+docker build -f infra/docker/Dockerfile -t tripcanvas .
+docker run --rm -p 3001:3001 tripcanvas
+```
+
+To run CI, copy `infra/github/workflows/ci.yml` to `.github/workflows/ci.yml`.
+
+## About the data
+
+Be aware of what this dataset is:
+
+- Costs, durations, climate figures and coordinates are **planning estimates**, not live prices or
+  bookable inventory.
+- The first version of the dataset was drafted with AI assistance. It passes automated checks and
+  every coordinate sits on land, but it is **not yet verified line by line by people who know each
+  city**. Coordinates and closing days are being checked against outside sources: **485 of 888
+  sights (55%)** are checked so far, `npm run verification` prints the current coverage, and
+  `data/verification/` holds a source per checked sight. The other sights ship as **estimates**.
+- Train times come from a small graph of direct services whose durations are **estimates**, not yet
+  checked against operators' timetables. They are good enough to choose between a train and a
+  flight, not to catch a train.
+- Every tool result says this too: its text ends with a one-line note, and its `structuredContent`
+  carries `dataQuality` (`verifiedSights`, `totalSights`, `railTimesVerified: false`).
+- Always confirm prices, opening days and entry rules before you travel. Corrections are very
+  welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Privacy
+
+TripCanvas makes no outbound network requests: no analytics, no CDN, no map tiles, no geocoding.
+The plan stays on the machine running the server, and the view only talks to its host.
+
+## Roadmap
+
+- More cities, reviewed by locals
+- Finish verifying the dataset against outside sources
+- Optional live adapters (weather, exchange rates) that stay off by default
+- Drag to reorder days and stops
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+MIT. Land outlines come from [world-atlas](https://github.com/topojson/world-atlas)
+(Natural Earth, public domain).

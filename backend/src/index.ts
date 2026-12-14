@@ -1,0 +1,103 @@
+import { createMcpExpressApp } from '@modelcontextprotocol/express';
+import { NodeStreamableHTTPServerTransport } from '@modelcontextprotocol/node';
+import { serveStdio } from '@modelcontextprotocol/server/stdio';
+import { createServer, VERSION } from './server.js';
+
+// Usage: tripcanvas-mcp            (stdio, for desktop clients)
+//        tripcanvas-mcp --http     (Streamable HTTP on 127.0.0.1:3001/mcp)
+// Flags: --port, --host. Env: PORT, HOST, TRIPCANVAS_ALLOWED_HOSTS (comma-separated hostnames).
+const args = process.argv.slice(2);
+const BODY_LIMIT_KB = 100;
+const flag = (name: string): string | undefined => {
+  const i = args.indexOf(name);
+  return i >= 0 ? args[i + 1] : undefined;
+};
+
+if (args.includes('--help') || args.includes('-h')) {
+  console.log(`TripCanvas MCP ${VERSION}
+
+Usage:
+  tripcanvas-mcp                 serve over stdio (desktop clients)
+  tripcanvas-mcp --http          serve Streamable HTTP on 127.0.0.1:3001/mcp
+
+Flags:
+  --http             Streamable HTTP instead of stdio
+  --port <number>    HTTP port (default 3001, or PORT)
+  --host <address>   HTTP bind address (default 127.0.0.1, or HOST)
+
+Environment:
+  PORT, HOST, TRIPCANVAS_ALLOWED_HOSTS (comma-separated Host header allow-list),
+  TRIPCANVAS_DATA_DIR, TRIPCANVAS_VIEW_HTML`);
+  process.exit(0);
+}
+
+if (args.includes('--http')) {
+  const port = Number(flag('--port') ?? process.env.PORT ?? 3001);
+  const host = flag('--host') ?? process.env.HOST ?? '127.0.0.1';
+  // Host header allow-list (DNS rebinding protection). Loopback names by default, even when the
+  // server binds 0.0.0.0 inside a container; set TRIPCANVAS_ALLOWED_HOSTS for a public hostname.
+  const allowedHosts = (process.env.TRIPCANVAS_ALLOWED_HOSTS ?? 'localhost,127.0.0.1,[::1]')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  // Body cap, stated rather than inherited from Express (the same 100 kB). The tool schemas' size
+  // limits (server.ts INPUT_LIMITS) put a request at every limit at once near 52 kB in ASCII; a real
+  // request is about 1 kB. See key_decisions/2026-12-12-optimize-calls.md.
+  const app = createMcpExpressApp({ host, allowedHosts, jsonLimit: `${BODY_LIMIT_KB}kb` });
+
+  app.get('/health', (_req, res) => {
+    res.json({ ok: true, name: 'tripcanvas', version: VERSION });
+  });
+
+  // Stateless: one server and transport per request.
+  app.post('/mcp', async (req, res) => {
+    const server = createServer();
+    const transport = new NodeStreamableHTTPServerTransport({ sessionIdGenerator: undefined });
+    res.on('close', () => {
+      void transport.close();
+      void server.close();
+    });
+    await server.connect(transport);
+    await transport.handleRequest(req, res, req.body);
+  });
+
+  // Stateless, so there is no stream for the server to push on (GET) and no session to end
+  // (DELETE). 405 is the specification's answer and clients carry on without them; the default 404
+  // made the MCP SDK client report "Failed to open SSE stream: Not Found" on every connection.
+  const postOnly = (_req: unknown, res: { status(code: number): { set(k: string, v: string): { json(body: unknown): void } } }): void => {
+    res.status(405).set('Allow', 'POST').json({ jsonrpc: '2.0', error: { code: -32000, message: 'Method not allowed: this server is stateless, use POST.' }, id: null });
+  };
+  app.get('/mcp', postOnly);
+  app.delete('/mcp', postOnly);
+
+  // Body-parser and handler errors (malformed JSON, a body over the 100 kB limit) answered with
+  // Express's HTML error page, which outside production carries the stack and local file paths.
+  // Answer them as JSON-RPC errors instead, with no stack.
+  app.use((err: { status?: number; statusCode?: number; type?: string }, _req: unknown, res: { headersSent: boolean; status(code: number): { json(body: unknown): void } }, next: (e: unknown) => void) => {
+    if (res.headersSent) return next(err);
+    const status = err.status ?? err.statusCode ?? 500;
+    const [code, message] =
+      err.type === 'entity.parse.failed' ? [-32700, 'Parse error: the body is not valid JSON.']
+      : err.type === 'entity.too.large' ? [-32600, `Request too large: the limit is ${BODY_LIMIT_KB} kB.`]
+      : status < 500 ? [-32600, 'Invalid request.']
+      : [-32603, 'Internal error.'];
+    if (status >= 500) console.error(err);
+    res.status(status).json({ jsonrpc: '2.0', error: { code, message }, id: null });
+  });
+
+  if (!Number.isInteger(port) || port < 0 || port > 65535) {
+    console.error(`TripCanvas MCP: invalid port "${flag('--port') ?? process.env.PORT}"; give a number from 0 to 65535.`);
+    process.exit(2);
+  }
+  // Express 5 hands a listen error (such as the port being taken) to this callback; without the
+  // check the server printed "listening" and then exited 0 with nothing bound.
+  app.listen(port, host, (error?: Error) => {
+    if (error) {
+      console.error(`TripCanvas MCP: cannot listen on ${host}:${port}: ${error.message}`);
+      process.exit(1);
+    }
+    console.error(`TripCanvas MCP ${VERSION} listening on http://${host}:${port}/mcp`);
+  });
+} else {
+  serveStdio(() => createServer());
+}

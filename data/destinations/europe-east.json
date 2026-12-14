@@ -1,0 +1,401 @@
+[
+  {
+    "id": "prague",
+    "name": "Prague",
+    "aliases": ["Praha", "Prag"],
+    "country": "Czechia",
+    "countryCode": "CZ",
+    "region": "europe",
+    "lat": 50.0755,
+    "lon": 14.4378,
+    "timezone": "Europe/Prague",
+    "currency": "CZK",
+    "languages": ["Czech"],
+    "airport": "PRG",
+    "tagline": "Gothic spires, cobbled lanes and cheap, excellent beer on the Vltava.",
+    "tags": ["history", "architecture", "culture", "nightlife", "city", "budget", "photography"],
+    "bestMonths": [5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [1, 3, 8, 14, 19, 22, 24, 24, 19, 13, 6, 2],
+      "rainyDays": [7, 6, 7, 7, 10, 10, 10, 9, 7, 6, 8, 8]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 50, "food": 22, "transport": 6, "activities": 12 },
+      "mid": { "stay": 120, "food": 50, "transport": 10, "activities": 28 },
+      "luxury": { "stay": 350, "food": 130, "transport": 40, "activities": 70 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "prague-charles-bridge", "name": "Charles Bridge", "lat": 50.0865, "lon": 14.4114, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Old Town", "blurb": "14th-century stone bridge lined with 30 statues; cross before 8am to have it nearly to yourself." },
+      { "id": "prague-castle", "name": "Prague Castle", "lat": 50.0909, "lon": 14.4005, "category": "landmark", "durationHours": 3, "costUSD": 20, "bestTime": "morning", "tags": ["history", "architecture", "culture"], "neighborhood": "Hradcany", "blurb": "Hilltop complex with St Vitus Cathedral and Golden Lane; the circuit ticket is valid for two days." },
+      { "id": "prague-old-town-square", "name": "Old Town Square and Astronomical Clock", "lat": 50.0875, "lon": 14.4213, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["history", "architecture", "city"], "neighborhood": "Old Town", "blurb": "Medieval square with the Astronomical Clock, which performs on the hour from 9am to 11pm." },
+      { "id": "prague-jewish-museum", "name": "Jewish Museum and Old Jewish Cemetery", "lat": 50.0897, "lon": 14.4172, "category": "museum", "durationHours": 2.5, "costUSD": 25, "bestTime": "morning", "closedDays": [6], "tags": ["history", "culture"], "neighborhood": "Josefov", "blurb": "Several synagogues and the Old Jewish Cemetery on one ticket; closed Saturdays and Jewish holidays." },
+      { "id": "prague-petrin-hill", "name": "Petrin Hill and Lookout Tower", "lat": 50.0835, "lon": 14.3951, "category": "viewpoint", "durationHours": 2, "costUSD": 10, "bestTime": "afternoon", "tags": ["nature", "photography", "family"], "neighborhood": "Mala Strana", "blurb": "Wooded hill topped by an 1891 lookout tower modelled on the Eiffel Tower; walk up through the orchards from Ujezd." },
+      { "id": "prague-letna-beer-garden", "name": "Letna Park Beer Garden", "lat": 50.0957, "lon": 14.4253, "category": "viewpoint", "durationHours": 1.5, "costUSD": 8, "bestTime": "evening", "tags": ["nightlife", "photography", "budget"], "neighborhood": "Letna", "blurb": "Hilltop beer garden under chestnut trees with a view over the Vltava bridges; go at sunset." },
+      { "id": "prague-u-fleku", "name": "U Fleku Brewery", "lat": 50.0789, "lon": 14.417, "category": "food", "durationHours": 1.5, "costUSD": 25, "bestTime": "evening", "tags": ["food", "history", "nightlife"], "neighborhood": "New Town", "blurb": "Brewpub pouring its own dark lager since 1499; waiters offer shots unasked, a polite no avoids the charge." },
+      { "id": "prague-vysehrad", "name": "Vysehrad", "lat": 50.0644, "lon": 14.4178, "category": "landmark", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "photography", "nature"], "neighborhood": "Vysehrad", "blurb": "Quiet clifftop fortress with river views and the cemetery where Dvorak and Mucha are buried; grounds are free." },
+      { "id": "prague-mala-strana", "name": "Mala Strana and St Nicholas Church", "lat": 50.088, "lon": 14.4032, "category": "neighborhood", "durationHours": 2, "costUSD": 6, "bestTime": "morning", "tags": ["architecture", "history", "city"], "neighborhood": "Mala Strana", "blurb": "Baroque quarter below the castle centred on the domed St Nicholas Church; the church charges a small entry fee." },
+      { "id": "prague-strahov-monastery", "name": "Strahov Monastery and Library", "lat": 50.0862, "lon": 14.3893, "category": "landmark", "durationHours": 1.5, "costUSD": 7, "bestTime": "afternoon", "tags": ["history", "architecture", "culture"], "neighborhood": "Strahov", "blurb": "12th-century monastery with two frescoed Baroque library halls viewed from the doorway; a 10-minute walk from the castle." },
+      { "id": "prague-national-museum", "name": "Wenceslas Square and National Museum", "lat": 50.079, "lon": 14.4307, "category": "museum", "durationHours": 2, "costUSD": 12, "bestTime": "afternoon", "tags": ["history", "culture", "architecture"], "neighborhood": "New Town", "blurb": "Neo-Renaissance museum at the top of Wenceslas Square; the ticket also covers the new building, linked by a tunnel." },
+      { "id": "prague-wallenstein-garden", "name": "Wallenstein Garden", "lat": 50.09, "lon": 14.407, "category": "nature", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "architecture", "budget"], "neighborhood": "Mala Strana", "blurb": "Formal 17th-century garden with peacocks and a dripstone grotto wall beside the Senate; free, open April to October only." },
+      { "id": "prague-karlstejn-castle", "name": "Karlstejn Castle", "lat": 49.9394, "lon": 14.1883, "category": "landmark", "durationHours": 5, "costUSD": 15, "bestTime": "morning", "tags": ["history", "architecture", "nature"], "neighborhood": "Karlstejn", "blurb": "14th-century hilltop castle of Charles IV; 40 minutes by train from the main station, then a 2 km uphill walk." },
+      { "id": "prague-naplavka", "name": "Naplavka Riverbank", "lat": 50.0717, "lon": 14.414, "category": "market", "durationHours": 1, "costUSD": 10, "bestTime": "morning", "tags": ["food", "city", "budget"], "neighborhood": "New Town", "blurb": "Vltava embankment near Palacky Bridge with a Saturday farmers' market until early afternoon and bar boats in summer." }
+    ],
+    "tips": [
+      "Pay in koruna, not euros, and avoid street exchange booths; withdraw from a bank ATM and decline conversion.",
+      "A 24- or 72-hour transit pass covers trams, metro and buses; validate it once on first use.",
+      "Tram 22 climbs to the castle and saves the uphill walk; walk back down through Mala Strana."
+    ]
+  },
+  {
+    "id": "vienna",
+    "name": "Vienna",
+    "aliases": ["Wien"],
+    "country": "Austria",
+    "countryCode": "AT",
+    "region": "europe",
+    "lat": 48.2082,
+    "lon": 16.3738,
+    "timezone": "Europe/Vienna",
+    "currency": "EUR",
+    "languages": ["German"],
+    "airport": "VIE",
+    "tagline": "Imperial palaces, coffeehouses and concert halls on the Danube.",
+    "tags": ["culture", "history", "art", "architecture", "music", "city", "food"],
+    "bestMonths": [4, 5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [3, 6, 11, 16, 21, 24, 27, 26, 21, 15, 8, 4],
+      "rainyDays": [7, 7, 8, 7, 9, 9, 9, 8, 7, 6, 8, 8]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 70, "food": 30, "transport": 9, "activities": 15 },
+      "mid": { "stay": 170, "food": 65, "transport": 12, "activities": 35 },
+      "luxury": { "stay": 450, "food": 160, "transport": 45, "activities": 80 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "vienna-schonbrunn-palace", "name": "Schonbrunn Palace", "lat": 48.1845, "lon": 16.3122, "category": "landmark", "durationHours": 3, "costUSD": 32, "bestTime": "morning", "tags": ["history", "architecture", "family"], "neighborhood": "Hietzing", "blurb": "Habsburg summer palace with 1,441 rooms; book a timed ticket online, the gardens are free to walk." },
+      { "id": "vienna-st-stephens-cathedral", "name": "St. Stephen's Cathedral", "lat": 48.2085, "lon": 16.3731, "category": "landmark", "durationHours": 1, "costUSD": 7, "bestTime": "any", "tags": ["history", "architecture"], "neighborhood": "Innere Stadt", "blurb": "Gothic cathedral with a tiled roof; the nave is free, climb the 343 steps of the south tower for views." },
+      { "id": "vienna-hofburg", "name": "Hofburg and Sisi Museum", "lat": 48.2066, "lon": 16.3655, "category": "museum", "durationHours": 2, "costUSD": 21, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Innere Stadt", "blurb": "Imperial winter residence; one ticket covers the Sisi Museum and Imperial Apartments, allow two hours." },
+      { "id": "vienna-kunsthistorisches-museum", "name": "Kunsthistorisches Museum", "lat": 48.2037, "lon": 16.3616, "category": "museum", "durationHours": 2.5, "costUSD": 23, "bestTime": "afternoon", "closedDays": [1], "tags": ["art", "culture", "architecture"], "neighborhood": "Museumsquartier", "blurb": "Habsburg art collection with the world's largest Bruegel room; closed Mondays outside summer." },
+      { "id": "vienna-belvedere", "name": "Belvedere Palace", "lat": 48.1915, "lon": 16.3809, "category": "museum", "durationHours": 2, "costUSD": 20, "bestTime": "morning", "tags": ["art", "architecture", "romance"], "neighborhood": "Landstrasse", "blurb": "Baroque palace holding Klimt's The Kiss; buy a timed Upper Belvedere ticket online to skip the queue." },
+      { "id": "vienna-naschmarkt", "name": "Naschmarkt", "lat": 48.1986, "lon": 16.3632, "category": "market", "durationHours": 1.5, "costUSD": 15, "bestTime": "morning", "closedDays": [0], "tags": ["food", "shopping"], "neighborhood": "Mariahilf", "blurb": "Long open-air market of produce, cheese and small restaurants; closed Sundays, flea market on Saturdays." },
+      { "id": "vienna-prater", "name": "Prater and Giant Ferris Wheel", "lat": 48.2166, "lon": 16.3959, "category": "experience", "durationHours": 2, "costUSD": 15, "bestTime": "evening", "tags": ["family", "photography", "romance"], "neighborhood": "Leopoldstadt", "blurb": "Public park with an old-school funfair and the 1897 Giant Ferris Wheel; park entry is free, pay per ride." },
+      { "id": "vienna-state-opera", "name": "Vienna State Opera", "lat": 48.203, "lon": 16.3691, "category": "experience", "durationHours": 3, "costUSD": 18, "bestTime": "evening", "tags": ["music", "culture", "architecture"], "neighborhood": "Innere Stadt", "blurb": "One of the world's great opera houses; cheap standing-room tickets are released on the day of the performance." },
+      { "id": "vienna-albertina", "name": "Albertina", "lat": 48.2046, "lon": 16.3682, "category": "museum", "durationHours": 2, "costUSD": 21, "bestTime": "afternoon", "tags": ["art", "culture", "architecture"], "neighborhood": "Innere Stadt", "blurb": "Habsburg palace with state rooms and a Monet-to-Picasso collection behind the Opera; open daily, late on Wednesdays and Fridays." },
+      { "id": "vienna-karlskirche", "name": "Karlskirche", "lat": 48.1982, "lon": 16.3719, "category": "temple", "durationHours": 1, "costUSD": 10, "bestTime": "any", "tags": ["architecture", "history", "photography"], "neighborhood": "Wieden", "blurb": "Baroque domed church of 1737 flanked by two relief columns; the ticket includes the panorama terrace." },
+      { "id": "vienna-leopold-museum", "name": "Leopold Museum and MuseumsQuartier", "lat": 48.2026, "lon": 16.359, "category": "museum", "durationHours": 2, "costUSD": 18, "bestTime": "afternoon", "tags": ["art", "culture"], "neighborhood": "Museumsquartier", "blurb": "Largest Egon Schiele collection plus Klimt, in the MuseumsQuartier; the courtyard loungers outside are free to use." },
+      { "id": "vienna-kahlenberg", "name": "Kahlenberg", "lat": 48.2752, "lon": 16.337, "category": "viewpoint", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "hiking", "photography"], "neighborhood": "Dobling", "blurb": "Vienna Woods hilltop with a view over the city and Danube; bus 38A from Heiligenstadt, walk down through the vineyards." },
+      { "id": "vienna-cafe-central", "name": "Cafe Central", "lat": 48.2104, "lon": 16.3654, "category": "food", "durationHours": 1, "costUSD": 18, "bestTime": "morning", "tags": ["food", "history", "culture"], "neighborhood": "Innere Stadt", "blurb": "Vaulted coffeehouse opened in 1876, once a haunt of Trotsky and Freud; queues build by late morning, go early." },
+      { "id": "vienna-hundertwasserhaus", "name": "Hundertwasserhaus", "lat": 48.2073, "lon": 16.3943, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "art", "photography"], "neighborhood": "Landstrasse", "blurb": "Colourful 1985 council block with uneven floors and trees on the roof; exterior only, Kunst Haus Wien is 5 minutes away." }
+    ],
+    "tips": [
+      "Buy a 24, 48 or 72-hour transit pass; U-Bahn, trams and buses all run on one ticket.",
+      "Most shops and supermarkets close on Sundays; stock up on Saturday.",
+      "Tap water comes from Alpine springs; refill at the public drinking fountains.",
+      "From the airport, the S7 or a regular Railjet train costs a fraction of the CAT express."
+    ]
+  },
+  {
+    "id": "budapest",
+    "name": "Budapest",
+    "aliases": ["Buda", "Pest"],
+    "country": "Hungary",
+    "countryCode": "HU",
+    "region": "europe",
+    "lat": 47.4979,
+    "lon": 19.0402,
+    "timezone": "Europe/Budapest",
+    "currency": "HUF",
+    "languages": ["Hungarian"],
+    "airport": "BUD",
+    "tagline": "Thermal baths, ruin bars and grand riverside architecture split by the Danube.",
+    "tags": ["history", "architecture", "wellness", "nightlife", "city", "budget", "food"],
+    "bestMonths": [4, 5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [3, 6, 11, 17, 22, 26, 28, 28, 22, 16, 9, 4],
+      "rainyDays": [7, 6, 6, 7, 8, 8, 7, 6, 6, 5, 7, 7]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 45, "food": 20, "transport": 6, "activities": 12 },
+      "mid": { "stay": 110, "food": 45, "transport": 10, "activities": 30 },
+      "luxury": { "stay": 320, "food": 120, "transport": 35, "activities": 70 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "budapest-parliament", "name": "Hungarian Parliament Building", "lat": 47.5071, "lon": 19.0457, "category": "landmark", "durationHours": 1.5, "costUSD": 30, "bestTime": "morning", "tags": ["architecture", "history", "photography"], "neighborhood": "Lipotvaros", "blurb": "Neo-Gothic riverside landmark; 45-minute guided tours sell out, book online days ahead." },
+      { "id": "budapest-fishermans-bastion", "name": "Fisherman's Bastion", "lat": 47.5022, "lon": 19.0348, "category": "viewpoint", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["photography", "architecture", "romance"], "neighborhood": "Castle District", "blurb": "Neo-Romanesque terraces with the best Parliament view; lower terraces are free, arrive before 9am." },
+      { "id": "budapest-szechenyi-baths", "name": "Szechenyi Thermal Bath", "lat": 47.5186, "lon": 19.0826, "category": "experience", "durationHours": 3, "costUSD": 35, "bestTime": "afternoon", "tags": ["wellness", "culture"], "neighborhood": "City Park", "blurb": "Grand 1913 thermal bath complex with outdoor pools at 38C; bring flip-flops and a towel to avoid rental fees." },
+      { "id": "budapest-buda-castle", "name": "Buda Castle", "lat": 47.4962, "lon": 19.0396, "category": "landmark", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture", "art"], "neighborhood": "Castle District", "blurb": "Hilltop palace housing the National Gallery; the courtyards are free, take bus 16 up instead of the funicular." },
+      { "id": "budapest-st-stephens-basilica", "name": "St. Stephen's Basilica", "lat": 47.5009, "lon": 19.0539, "category": "landmark", "durationHours": 1, "costUSD": 8, "bestTime": "any", "tags": ["architecture", "history"], "neighborhood": "Lipotvaros", "blurb": "Domed basilica holding the mummified hand of St Stephen; the panorama terrace is reached by lift." },
+      { "id": "budapest-great-market-hall", "name": "Great Market Hall", "lat": 47.487, "lon": 19.0586, "category": "market", "durationHours": 1.5, "costUSD": 12, "bestTime": "morning", "closedDays": [0], "tags": ["food", "shopping", "architecture"], "neighborhood": "Ferencvaros", "blurb": "1897 iron-and-brick hall: paprika and salami downstairs, langos stalls upstairs; closed Sundays." },
+      { "id": "budapest-dohany-synagogue", "name": "Dohany Street Synagogue", "lat": 47.4959, "lon": 19.0606, "category": "temple", "durationHours": 1.5, "costUSD": 30, "bestTime": "morning", "closedDays": [6], "tags": ["history", "culture", "architecture"], "neighborhood": "Jewish Quarter", "blurb": "Europe's largest synagogue, with a memorial garden; closed Saturdays, cover shoulders and knees." },
+      { "id": "budapest-szimpla-kert", "name": "Szimpla Kert", "lat": 47.4969, "lon": 19.0633, "category": "nightlife", "durationHours": 2, "costUSD": 12, "bestTime": "evening", "tags": ["nightlife", "music", "budget"], "neighborhood": "Jewish Quarter", "blurb": "The original ruin bar, in a derelict block filled with salvaged furniture; Sunday morning farmers' market." },
+      { "id": "budapest-heroes-square", "name": "Heroes' Square", "lat": 47.5149, "lon": 19.0779, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["history", "architecture", "photography"], "neighborhood": "City Park", "blurb": "Monumental square of Magyar chieftain statues closing Andrassy Avenue; five minutes on foot from Szechenyi baths." },
+      { "id": "budapest-matthias-church", "name": "Matthias Church", "lat": 47.5019, "lon": 19.0342, "category": "temple", "durationHours": 1, "costUSD": 9, "bestTime": "morning", "tags": ["architecture", "history", "culture"], "neighborhood": "Castle District", "blurb": "Gothic coronation church with a patterned tile roof and painted interior beside Fisherman's Bastion; shorter hours at weekends." },
+      { "id": "budapest-gellert-hill", "name": "Gellert Hill and Liberty Statue", "lat": 47.4866, "lon": 19.048, "category": "viewpoint", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["photography", "hiking", "nature"], "neighborhood": "Gellert Hill", "blurb": "Wooded hill topped by the Liberty Statue with wide Danube views; paths climb from Liberty Bridge in about 20 minutes." },
+      { "id": "budapest-margaret-island", "name": "Margaret Island", "lat": 47.527, "lon": 19.047, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "family", "budget"], "neighborhood": "Margaret Island", "blurb": "Car-free 2.5 km park island in the Danube with a musical fountain and rose garden; trams 4 and 6 stop on Margaret Bridge." },
+      { "id": "budapest-house-of-terror", "name": "House of Terror Museum", "lat": 47.5069, "lon": 19.0651, "category": "museum", "durationHours": 2, "costUSD": 12, "bestTime": "afternoon", "closedDays": [1], "tags": ["history", "culture"], "neighborhood": "Terezvaros", "blurb": "Museum of the fascist and communist secret police in their former headquarters on Andrassy Avenue; closed Mondays." },
+      { "id": "budapest-szentendre", "name": "Szentendre", "lat": 47.669, "lon": 19.075, "category": "neighborhood", "durationHours": 4, "costUSD": 8, "bestTime": "morning", "tags": ["art", "culture", "architecture"], "neighborhood": "Szentendre", "blurb": "Baroque riverside town of galleries and Serbian churches; 40 minutes on the H5 suburban train from Batthyany ter." }
+    ],
+    "tips": [
+      "Hungary uses the forint; pay by card or use bank ATMs and avoid the blue-and-yellow Euronet machines.",
+      "Validate paper tickets before boarding; inspectors fine on the spot. A 24- or 72-hour travelcard is simpler.",
+      "Bus 100E runs direct from the airport to Deak Ferenc ter and needs its own ticket.",
+      "Tram 2 along the Pest riverbank is a sightseeing ride for the price of a normal ticket."
+    ]
+  },
+  {
+    "id": "istanbul",
+    "name": "Istanbul",
+    "aliases": ["İstanbul", "Constantinople", "Stamboul"],
+    "country": "Turkey",
+    "countryCode": "TR",
+    "region": "europe",
+    "lat": 41.0082,
+    "lon": 28.9784,
+    "timezone": "Europe/Istanbul",
+    "currency": "TRY",
+    "languages": ["Turkish"],
+    "airport": "IST",
+    "tagline": "Domes, bazaars and ferries in a city straddling Europe and Asia.",
+    "tags": ["history", "culture", "food", "architecture", "shopping", "city", "photography"],
+    "bestMonths": [4, 5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [9, 9, 12, 17, 22, 27, 29, 29, 26, 20, 15, 11],
+      "rainyDays": [13, 11, 10, 8, 6, 4, 3, 3, 5, 9, 10, 13]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 45, "food": 20, "transport": 6, "activities": 20 },
+      "mid": { "stay": 120, "food": 45, "transport": 12, "activities": 50 },
+      "luxury": { "stay": 400, "food": 130, "transport": 45, "activities": 100 }
+    },
+    "minDays": 3,
+    "idealDays": 5,
+    "pois": [
+      { "id": "istanbul-hagia-sophia", "name": "Hagia Sophia", "lat": 41.0086, "lon": 28.9802, "category": "landmark", "durationHours": 1.5, "costUSD": 27, "bestTime": "morning", "tags": ["history", "architecture", "culture"], "neighborhood": "Sultanahmet", "blurb": "6th-century domed basilica turned mosque; tourists enter the upper gallery by a separate paid entrance." },
+      { "id": "istanbul-blue-mosque", "name": "Blue Mosque", "lat": 41.0054, "lon": 28.9768, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "history", "culture"], "neighborhood": "Sultanahmet", "blurb": "Working 17th-century mosque with six minarets and Iznik tiles; free, closed to visitors during prayers." },
+      { "id": "istanbul-topkapi-palace", "name": "Topkapi Palace", "lat": 41.0115, "lon": 28.9834, "category": "museum", "durationHours": 3, "costUSD": 50, "bestTime": "morning", "closedDays": [2], "tags": ["history", "architecture", "culture"], "neighborhood": "Sultanahmet", "blurb": "Ottoman sultans' palace with treasury and harem courtyards; closed Tuesdays, arrive at opening." },
+      { "id": "istanbul-grand-bazaar", "name": "Grand Bazaar", "lat": 41.0107, "lon": 28.968, "category": "market", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "closedDays": [0], "tags": ["shopping", "history", "culture"], "neighborhood": "Beyazit", "blurb": "Covered market of some 4,000 shops dating from the 15th century; haggle politely, closed Sundays." },
+      { "id": "istanbul-basilica-cistern", "name": "Basilica Cistern", "lat": 41.0084, "lon": 28.9779, "category": "landmark", "durationHours": 1, "costUSD": 30, "bestTime": "afternoon", "tags": ["history", "architecture", "photography"], "neighborhood": "Sultanahmet", "blurb": "Underground Byzantine reservoir of 336 columns and two Medusa heads; a cool refuge on a hot afternoon." },
+      { "id": "istanbul-galata-tower", "name": "Galata Tower", "lat": 41.0256, "lon": 28.9741, "category": "viewpoint", "durationHours": 1, "costUSD": 32, "bestTime": "evening", "tags": ["photography", "history", "romance"], "neighborhood": "Galata", "blurb": "Medieval Genoese tower with a 360-degree balcony over the Golden Horn; time it for sunset and expect a queue." },
+      { "id": "istanbul-bosphorus-ferry", "name": "Bosphorus Ferry Cruise", "lat": 41.0176, "lon": 28.9737, "category": "experience", "durationHours": 2, "costUSD": 10, "bestTime": "afternoon", "tags": ["photography", "budget", "romance"], "neighborhood": "Eminonu", "blurb": "Public Sehir Hatlari boats from Eminonu cruise between Europe and Asia for a few dollars; bring a jacket." },
+      { "id": "istanbul-kadikoy-market", "name": "Kadikoy Market", "lat": 40.9905, "lon": 29.0245, "category": "food", "durationHours": 2.5, "costUSD": 20, "bestTime": "evening", "tags": ["food", "nightlife", "culture"], "neighborhood": "Kadikoy", "blurb": "Asian-side market streets of fishmongers, meze shops and taverns; take the 20-minute ferry from Eminonu." },
+      { "id": "istanbul-suleymaniye-mosque", "name": "Suleymaniye Mosque", "lat": 41.0162, "lon": 28.964, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history", "photography"], "neighborhood": "Suleymaniye", "blurb": "Sinan's 1557 hilltop mosque with a garden terrace over the Golden Horn; free, closed to visitors during prayers." },
+      { "id": "istanbul-dolmabahce-palace", "name": "Dolmabahce Palace", "lat": 41.0392, "lon": 29.0005, "category": "museum", "durationHours": 2.5, "costUSD": 40, "bestTime": "morning", "closedDays": [1], "tags": ["history", "architecture", "culture"], "neighborhood": "Besiktas", "blurb": "19th-century Bosphorus palace of the last sultans with a 4.5-tonne chandelier; closed Mondays, no photos inside." },
+      { "id": "istanbul-spice-bazaar", "name": "Spice Bazaar", "lat": 41.0166, "lon": 28.9706, "category": "market", "durationHours": 1, "costUSD": 10, "bestTime": "afternoon", "tags": ["food", "shopping", "history"], "neighborhood": "Eminonu", "blurb": "17th-century hall of spices, lokum and dried fruit beside the Eminonu piers; prices are lower in the streets outside." },
+      { "id": "istanbul-istiklal-avenue", "name": "Istiklal Avenue and Taksim Square", "lat": 41.034, "lon": 28.978, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "any", "tags": ["city", "shopping", "food", "architecture"], "neighborhood": "Beyoglu", "blurb": "Pedestrian avenue from Taksim Square to Tunel with arcades, churches and a vintage tram; meyhanes fill the side streets." },
+      { "id": "istanbul-balat-fener", "name": "Balat and Fener", "lat": 41.0293, "lon": 28.949, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "history", "photography"], "neighborhood": "Balat", "blurb": "Old Greek and Jewish quarters of steep lanes and painted houses on the Golden Horn; take tram T5 from Eminonu." },
+      { "id": "istanbul-buyukada", "name": "Buyukada (Princes' Islands)", "lat": 40.874, "lon": 29.129, "category": "experience", "durationHours": 6, "costUSD": 10, "bestTime": "morning", "tags": ["nature", "architecture", "family"], "neighborhood": "Princes' Islands", "blurb": "Largest Princes' Island, car-free with wooden mansions and pine hills; about 90 minutes by public ferry from Eminonu." }
+    ],
+    "tips": [
+      "Get an Istanbulkart at any metro station; it works on trams, metro, buses and ferries and cuts fares.",
+      "Carry a scarf and wear clothes covering knees and shoulders for mosque visits; shoes come off at the door.",
+      "Use the BiTaksi or Uber app for taxis and check that the meter is running.",
+      "Major sights price foreigner tickets in euros and raise them often; check current rates before budgeting."
+    ]
+  },
+  {
+    "id": "athens",
+    "name": "Athens",
+    "aliases": ["Athina", "Αθήνα", "Athen"],
+    "country": "Greece",
+    "countryCode": "GR",
+    "region": "europe",
+    "lat": 37.9838,
+    "lon": 23.7275,
+    "timezone": "Europe/Athens",
+    "currency": "EUR",
+    "languages": ["Greek"],
+    "airport": "ATH",
+    "tagline": "Ancient marble above a loud, sunlit, late-night modern capital.",
+    "tags": ["history", "culture", "food", "architecture", "city", "nightlife", "photography"],
+    "bestMonths": [4, 5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [13, 14, 16, 20, 25, 30, 33, 33, 29, 23, 18, 14],
+      "rainyDays": [9, 8, 7, 5, 3, 1, 1, 1, 2, 5, 7, 10]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 55, "food": 25, "transport": 6, "activities": 15 },
+      "mid": { "stay": 130, "food": 50, "transport": 10, "activities": 35 },
+      "luxury": { "stay": 380, "food": 130, "transport": 40, "activities": 75 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "athens-acropolis", "name": "Acropolis and Parthenon", "lat": 37.9715, "lon": 23.7267, "category": "landmark", "durationHours": 2.5, "costUSD": 33, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Acropolis", "blurb": "The 5th-century BC citadel crowned by the Parthenon; book a timed slot online and enter at 8am to dodge the heat." },
+      { "id": "athens-acropolis-museum", "name": "Acropolis Museum", "lat": 37.9684, "lon": 23.7285, "category": "museum", "durationHours": 2, "costUSD": 22, "bestTime": "afternoon", "tags": ["history", "art", "culture"], "neighborhood": "Makrygianni", "blurb": "Glass-floored museum of the Parthenon sculptures; open late on Fridays, with a terrace cafe facing the rock." },
+      { "id": "athens-ancient-agora", "name": "Ancient Agora", "lat": 37.9747, "lon": 23.722, "category": "landmark", "durationHours": 1.5, "costUSD": 22, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Monastiraki", "blurb": "Civic heart of classical Athens with the intact Temple of Hephaestus; shadier and calmer than the Acropolis." },
+      { "id": "athens-plaka", "name": "Plaka and Anafiotika", "lat": 37.9727, "lon": 23.73, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["culture", "food", "shopping", "romance"], "neighborhood": "Plaka", "blurb": "Old quarter of neoclassical lanes below the Acropolis; climb to whitewashed Anafiotika before dinner." },
+      { "id": "athens-national-archaeological-museum", "name": "National Archaeological Museum", "lat": 37.989, "lon": 23.7327, "category": "museum", "durationHours": 2.5, "costUSD": 13, "bestTime": "afternoon", "tags": ["history", "art", "culture"], "neighborhood": "Exarchia", "blurb": "Greece's largest antiquities collection, including the Mask of Agamemnon and the Antikythera mechanism." },
+      { "id": "athens-central-market", "name": "Varvakios Central Market", "lat": 37.9805, "lon": 23.7268, "category": "market", "durationHours": 1, "costUSD": 10, "bestTime": "morning", "closedDays": [0], "tags": ["food", "culture", "budget"], "neighborhood": "Omonia", "blurb": "Working meat and fish halls ringed by spice shops; closed Sundays, liveliest before noon." },
+      { "id": "athens-lycabettus", "name": "Mount Lycabettus", "lat": 37.9819, "lon": 23.7433, "category": "viewpoint", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["photography", "hiking", "romance"], "neighborhood": "Kolonaki", "blurb": "The city's highest hill at 277 m; walk up for free or pay for the funicular from Kolonaki, best at sunset." },
+      { "id": "athens-panathenaic-stadium", "name": "Panathenaic Stadium", "lat": 37.9683, "lon": 23.7411, "category": "landmark", "durationHours": 1, "costUSD": 11, "bestTime": "any", "tags": ["history", "architecture", "family"], "neighborhood": "Pangrati", "blurb": "All-marble stadium that hosted the 1896 Olympics; the ticket includes an audio guide and a lap of the track." },
+      { "id": "athens-syntagma-national-garden", "name": "Syntagma Square and National Garden", "lat": 37.975, "lon": 23.7362, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "nature", "family", "budget"], "neighborhood": "Syntagma", "blurb": "Evzone guards change on the hour at the Tomb of the Unknown Soldier; the shaded National Garden behind is free." },
+      { "id": "athens-temple-of-olympian-zeus", "name": "Temple of Olympian Zeus and Hadrian's Arch", "lat": 37.9693, "lon": 23.7331, "category": "landmark", "durationHours": 1, "costUSD": 22, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Makrygianni", "blurb": "Fifteen standing columns of a colossal temple finished by Hadrian in the 2nd century AD, beside his arch; little shade." },
+      { "id": "athens-monastiraki-flea-market", "name": "Monastiraki Flea Market", "lat": 37.9762, "lon": 23.7257, "category": "market", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["shopping", "culture", "city"], "neighborhood": "Monastiraki", "blurb": "Lanes of antiques, records and junk off Monastiraki Square, biggest on Sundays at Avissynias Square; Psyrri is next door." },
+      { "id": "athens-philopappos-hill", "name": "Philopappos Hill", "lat": 37.968, "lon": 23.7214, "category": "viewpoint", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["photography", "hiking", "nature"], "neighborhood": "Koukaki", "blurb": "Pine-covered hill with a level view of the Parthenon and out to sea; paved paths start opposite the Acropolis entrance." },
+      { "id": "athens-benaki-museum", "name": "Benaki Museum of Greek Culture", "lat": 37.9759, "lon": 23.7403, "category": "museum", "durationHours": 2, "costUSD": 13, "bestTime": "afternoon", "closedDays": [2], "tags": ["art", "history", "culture"], "neighborhood": "Kolonaki", "blurb": "Greek art from prehistory to the 20th century in a neoclassical mansion; closed Tuesdays, open late on Thursdays." },
+      { "id": "athens-cape-sounion", "name": "Cape Sounion and Temple of Poseidon", "lat": 37.6502, "lon": 24.0246, "category": "landmark", "durationHours": 6, "costUSD": 30, "bestTime": "afternoon", "tags": ["history", "photography", "nature"], "neighborhood": "Sounion", "blurb": "5th-century BC Temple of Poseidon on a sea cliff 70 km down the coast; KTEL buses take about two hours each way." }
+    ],
+    "tips": [
+      "From April to October the Acropolis sells timed tickets; book ahead and expect midday closures in heatwaves.",
+      "Metro line 3 links the airport to Syntagma in about 40 minutes with a dedicated airport ticket.",
+      "Watch your bag on the metro and around Monastiraki; pickpockets target crowded carriages.",
+      "Toilet paper goes in the bin beside the toilet, not down it; the pipes are narrow."
+    ]
+  },
+  {
+    "id": "santorini",
+    "name": "Santorini",
+    "aliases": ["Thira", "Thera", "Fira", "Oia", "Σαντορίνη"],
+    "country": "Greece",
+    "countryCode": "GR",
+    "region": "europe",
+    "lat": 36.4167,
+    "lon": 25.4315,
+    "timezone": "Europe/Athens",
+    "currency": "EUR",
+    "languages": ["Greek"],
+    "airport": "JTR",
+    "tagline": "Whitewashed villages on the rim of a drowned volcano, with sunsets to match.",
+    "tags": ["romance", "beach", "photography", "luxury", "food", "hiking", "history"],
+    "bestMonths": [5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [14, 14, 16, 19, 23, 27, 29, 29, 26, 22, 18, 15],
+      "rainyDays": [10, 8, 6, 4, 2, 0, 0, 0, 1, 4, 7, 10]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 90, "food": 35, "transport": 8, "activities": 10 },
+      "mid": { "stay": 250, "food": 75, "transport": 25, "activities": 40 },
+      "luxury": { "stay": 800, "food": 180, "transport": 80, "activities": 120 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "santorini-oia", "name": "Oia Village", "lat": 36.4618, "lon": 25.3753, "category": "neighborhood", "durationHours": 2.5, "costUSD": 0, "bestTime": "evening", "tags": ["photography", "romance", "architecture"], "neighborhood": "Oia", "blurb": "Clifftop village of blue domes and windmills; the castle packs out at sunset, claim a spot an hour early." },
+      { "id": "santorini-fira-oia-hike", "name": "Fira to Oia Caldera Trail", "lat": 36.4329, "lon": 25.4223, "category": "nature", "durationHours": 4, "costUSD": 0, "bestTime": "morning", "tags": ["hiking", "photography", "nature"], "neighborhood": "Imerovigli", "blurb": "10 km clifftop trail via Imerovigli, about 3 to 4 hours; start by 8am, carry water, bus back from Oia." },
+      { "id": "santorini-akrotiri", "name": "Akrotiri Archaeological Site", "lat": 36.3517, "lon": 25.4035, "category": "landmark", "durationHours": 1.5, "costUSD": 22, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Akrotiri", "blurb": "Bronze Age town buried by the eruption around 1600 BC, preserved under a modern roof; go at opening." },
+      { "id": "santorini-red-beach", "name": "Red Beach", "lat": 36.3486, "lon": 25.3945, "category": "beach", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "photography", "nature"], "neighborhood": "Akrotiri", "blurb": "Small cove under rust-red cliffs, a 10-minute rocky walk from the car park; rockfall warnings are posted." },
+      { "id": "santorini-nea-kameni", "name": "Nea Kameni Volcano Boat Trip", "lat": 36.4045, "lon": 25.396, "category": "experience", "durationHours": 3, "costUSD": 30, "bestTime": "morning", "tags": ["adventure", "nature", "hiking"], "neighborhood": "Caldera", "blurb": "Boat from Fira's old port to walk the crater and swim in warm sulphur springs; wear dark swimwear." },
+      { "id": "santorini-skaros-rock", "name": "Skaros Rock", "lat": 36.4318, "lon": 25.4186, "category": "viewpoint", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["hiking", "photography", "history"], "neighborhood": "Imerovigli", "blurb": "Rocky headland with ruins of a Venetian fort; 30-minute path with steps from Imerovigli, no shade." },
+      { "id": "santorini-santo-wines", "name": "Santo Wines Winery", "lat": 36.3876, "lon": 25.437, "category": "food", "durationHours": 1.5, "costUSD": 35, "bestTime": "evening", "tags": ["food", "romance", "photography"], "neighborhood": "Pyrgos", "blurb": "Cooperative winery on the caldera rim; reserve a sunset tasting flight of Assyrtiko and Vinsanto." },
+      { "id": "santorini-perissa-beach", "name": "Perissa Black Sand Beach", "lat": 36.356, "lon": 25.475, "category": "beach", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "family", "food"], "neighborhood": "Perissa", "blurb": "Long black-sand beach under Mesa Vouno with sunbeds and tavernas; the sand burns, bring water shoes." },
+      { "id": "santorini-fira", "name": "Fira Town", "lat": 36.4166, "lon": 25.4324, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["photography", "shopping", "architecture"], "neighborhood": "Fira", "blurb": "Island capital on the caldera rim with a cable car down to the old port; lanes are calmest early, before cruise tenders land." },
+      { "id": "santorini-pyrgos", "name": "Pyrgos Village", "lat": 36.3833, "lon": 25.449, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "history", "photography"], "neighborhood": "Pyrgos", "blurb": "Hill village whose lanes wind up to a ruined Venetian castle with island-wide views; far quieter than Oia." },
+      { "id": "santorini-ancient-thera", "name": "Ancient Thera", "lat": 36.3636, "lon": 25.4777, "category": "landmark", "durationHours": 2, "costUSD": 11, "bestTime": "morning", "tags": ["history", "hiking", "photography"], "neighborhood": "Kamari", "blurb": "Hellenistic and Roman ruins on the Mesa Vouno ridge at 360 m; steep road up from Kamari or a footpath from Perissa." },
+      { "id": "santorini-kamari-beach", "name": "Kamari Beach", "lat": 36.3745, "lon": 25.485, "category": "beach", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "family", "food"], "neighborhood": "Kamari", "blurb": "Black pebble beach with a paved promenade of tavernas on the north side of Mesa Vouno; sunbed sets cost extra." },
+      { "id": "santorini-prehistoric-thera-museum", "name": "Museum of Prehistoric Thera", "lat": 36.4155, "lon": 25.4325, "category": "museum", "durationHours": 1, "costUSD": 11, "bestTime": "any", "closedDays": [2], "tags": ["history", "art", "culture"], "neighborhood": "Fira", "blurb": "Frescoes and pottery excavated at Akrotiri, including the Blue Monkeys; small, near Fira bus station, closed Tuesdays." },
+      { "id": "santorini-akrotiri-lighthouse", "name": "Akrotiri Lighthouse", "lat": 36.3577, "lon": 25.3572, "category": "viewpoint", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["photography", "romance", "nature"], "neighborhood": "Akrotiri", "blurb": "19th-century lighthouse on the south-west tip of the island; a quieter sunset spot than Oia, reached by car or scooter." }
+    ],
+    "tips": [
+      "Buses radiate from Fira, so cross-island trips mean a change there; pay cash on board.",
+      "Skip the donkeys at the old port: take the cable car or walk the 588 steps.",
+      "Book caldera-view hotels and Oia sunset dinners months ahead for June to September.",
+      "Ferries dock at Athinios, 20 minutes below Fira; pre-book a transfer as taxis are scarce."
+    ]
+  },
+  {
+    "id": "dubrovnik",
+    "name": "Dubrovnik",
+    "aliases": ["Ragusa"],
+    "country": "Croatia",
+    "countryCode": "HR",
+    "region": "europe",
+    "lat": 42.6507,
+    "lon": 18.0944,
+    "timezone": "Europe/Zagreb",
+    "currency": "EUR",
+    "languages": ["Croatian"],
+    "airport": "DBV",
+    "tagline": "A walled limestone city jutting into the clear Adriatic.",
+    "tags": ["history", "architecture", "beach", "photography", "romance", "culture"],
+    "bestMonths": [5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [12, 13, 15, 18, 23, 27, 30, 30, 26, 21, 17, 13],
+      "rainyDays": [11, 10, 10, 10, 8, 6, 4, 4, 7, 9, 12, 12]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 80, "food": 35, "transport": 5, "activities": 20 },
+      "mid": { "stay": 190, "food": 70, "transport": 10, "activities": 45 },
+      "luxury": { "stay": 500, "food": 160, "transport": 45, "activities": 90 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "dubrovnik-city-walls", "name": "Dubrovnik City Walls", "lat": 42.6417, "lon": 18.1071, "category": "landmark", "durationHours": 2, "costUSD": 44, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Old Town", "blurb": "2 km circuit on top of the medieval ramparts; go at 8am opening or late afternoon, there is almost no shade." },
+      { "id": "dubrovnik-stradun", "name": "Stradun", "lat": 42.6411, "lon": 18.1085, "category": "neighborhood", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "history", "city"], "neighborhood": "Old Town", "blurb": "Polished limestone main street of the Old Town; quiet and lamp-lit once the day-trippers leave." },
+      { "id": "dubrovnik-mount-srd", "name": "Mount Srd Cable Car", "lat": 42.6498, "lon": 18.1118, "category": "viewpoint", "durationHours": 1.5, "costUSD": 30, "bestTime": "evening", "tags": ["photography", "romance", "hiking"], "neighborhood": "Srd", "blurb": "Cable car to a 412 m ridge above the Old Town; ride up before sunset or hike the zigzag path for free." },
+      { "id": "dubrovnik-fort-lovrijenac", "name": "Fort Lovrijenac", "lat": 42.6406, "lon": 18.1042, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture", "photography"], "neighborhood": "Pile", "blurb": "Fortress on a 37 m rock outside the western wall; entry is included with a same-day city walls ticket." },
+      { "id": "dubrovnik-lokrum", "name": "Lokrum Island", "lat": 42.6248, "lon": 18.1223, "category": "nature", "durationHours": 4, "costUSD": 30, "bestTime": "morning", "tags": ["nature", "beach", "family"], "neighborhood": "Lokrum", "blurb": "Car-free island reserve 15 minutes by boat from the Old Port; swim off the rocks and check the last boat back." },
+      { "id": "dubrovnik-rectors-palace", "name": "Rector's Palace", "lat": 42.6404, "lon": 18.1107, "category": "museum", "durationHours": 1, "costUSD": 17, "bestTime": "afternoon", "tags": ["history", "architecture", "culture"], "neighborhood": "Old Town", "blurb": "Gothic-Renaissance seat of the Ragusan Republic, now the Cultural History Museum; a good midday retreat." },
+      { "id": "dubrovnik-gundulic-market", "name": "Gundulic Square Market", "lat": 42.6402, "lon": 18.11, "category": "market", "durationHours": 0.5, "costUSD": 5, "bestTime": "morning", "tags": ["food", "shopping", "culture"], "neighborhood": "Old Town", "blurb": "Small morning market for dried figs, candied orange peel and lavender; stalls pack up around 1pm." },
+      { "id": "dubrovnik-banje-beach", "name": "Banje Beach", "lat": 42.6418, "lon": 18.115, "category": "beach", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "photography"], "neighborhood": "Ploce", "blurb": "Pebble beach beside Ploce Gate facing the walls; the public end is free, sunbeds at the club end are pricey." },
+      { "id": "dubrovnik-franciscan-monastery", "name": "Franciscan Monastery and Old Pharmacy", "lat": 42.642, "lon": 18.1075, "category": "museum", "durationHours": 1, "costUSD": 8, "bestTime": "morning", "tags": ["history", "architecture", "culture"], "neighborhood": "Old Town", "blurb": "Romanesque cloister and a pharmacy trading since 1317, just inside Pile Gate; small museum of old apothecary jars." },
+      { "id": "dubrovnik-buza-bar", "name": "Buza Bar", "lat": 42.6395, "lon": 18.1083, "category": "nightlife", "durationHours": 1.5, "costUSD": 10, "bestTime": "evening", "tags": ["nightlife", "photography", "romance"], "neighborhood": "Old Town", "blurb": "Bar on the rocks outside the southern walls, reached through a hole in the wall; swim off the ledges, drinks are pricey." },
+      { "id": "dubrovnik-cathedral", "name": "Dubrovnik Cathedral and Treasury", "lat": 42.64, "lon": 18.1105, "category": "temple", "durationHours": 0.5, "costUSD": 5, "bestTime": "any", "tags": ["architecture", "history", "art"], "neighborhood": "Old Town", "blurb": "Baroque cathedral rebuilt after the 1667 earthquake, with a Titian altarpiece; the reliquary treasury costs a few euros." },
+      { "id": "dubrovnik-lapad-bay", "name": "Lapad Bay", "lat": 42.6555, "lon": 18.072, "category": "beach", "durationHours": 2.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "family", "food"], "neighborhood": "Lapad", "blurb": "Sheltered bay with a car-free promenade of cafes and a pebble-and-sand beach; bus 6 from Pile takes about 15 minutes." },
+      { "id": "dubrovnik-cavtat", "name": "Cavtat", "lat": 42.581, "lon": 18.218, "category": "neighborhood", "durationHours": 4, "costUSD": 20, "bestTime": "morning", "tags": ["beach", "history", "nature"], "neighborhood": "Cavtat", "blurb": "Harbour town with a palm-lined promenade and pine headland walk; 45 minutes by boat from the Old Port, or bus 10." },
+      { "id": "dubrovnik-gruz-market", "name": "Gruz Market", "lat": 42.6588, "lon": 18.0868, "category": "market", "durationHours": 1, "costUSD": 8, "bestTime": "morning", "tags": ["food", "culture", "budget"], "neighborhood": "Gruz", "blurb": "Locals' produce and fish market on the Gruz waterfront near the ferry port; liveliest before 11am, quiet on Sundays." }
+    ],
+    "tips": [
+      "The Dubrovnik Pass costs about the same as a walls ticket and adds museums and city buses.",
+      "Check the port's cruise schedule and visit the Old Town early or after 5pm on heavy ship days.",
+      "Croatia uses the euro; the airport shuttle bus to Pile Gate is far cheaper than a taxi.",
+      "The Old Town is all steps and polished stone; wear shoes with grip and pack light."
+    ]
+  },
+  {
+    "id": "copenhagen",
+    "name": "Copenhagen",
+    "aliases": ["København", "Kobenhavn", "Kopenhagen"],
+    "country": "Denmark",
+    "countryCode": "DK",
+    "region": "europe",
+    "lat": 55.6761,
+    "lon": 12.5683,
+    "timezone": "Europe/Copenhagen",
+    "currency": "DKK",
+    "languages": ["Danish"],
+    "airport": "CPH",
+    "tagline": "Harbour swims, bikes everywhere and design-minded Nordic cooking.",
+    "tags": ["food", "architecture", "culture", "city", "family", "art", "luxury"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [3, 3, 6, 11, 16, 20, 22, 22, 18, 12, 8, 4],
+      "rainyDays": [11, 8, 9, 7, 8, 8, 9, 9, 10, 10, 11, 11]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 110, "food": 45, "transport": 12, "activities": 15 },
+      "mid": { "stay": 220, "food": 90, "transport": 18, "activities": 40 },
+      "luxury": { "stay": 550, "food": 220, "transport": 50, "activities": 85 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "copenhagen-nyhavn", "name": "Nyhavn", "lat": 55.6798, "lon": 12.5912, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["photography", "architecture", "history"], "neighborhood": "Indre By", "blurb": "17th-century harbour lined with coloured townhouses; canal tours leave from here, drinks are cheaper elsewhere." },
+      { "id": "copenhagen-tivoli-gardens", "name": "Tivoli Gardens", "lat": 55.6737, "lon": 12.5681, "category": "experience", "durationHours": 3, "costUSD": 28, "bestTime": "evening", "tags": ["family", "romance", "music"], "neighborhood": "Vesterbro", "blurb": "Amusement park and gardens open since 1843; rides cost extra, come after dark for the lights." },
+      { "id": "copenhagen-little-mermaid", "name": "The Little Mermaid", "lat": 55.6929, "lon": 12.5993, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["photography", "culture"], "neighborhood": "Langelinie", "blurb": "Small 1913 bronze on a harbour rock; combine with a walk through the Kastellet star fortress next door." },
+      { "id": "copenhagen-rosenborg-castle", "name": "Rosenborg Castle", "lat": 55.6858, "lon": 12.5773, "category": "museum", "durationHours": 1.5, "costUSD": 21, "bestTime": "morning", "tags": ["history", "architecture", "culture"], "neighborhood": "Indre By", "blurb": "Renaissance castle holding the Danish crown jewels; book a timed ticket, the King's Garden outside is free." },
+      { "id": "copenhagen-christiansborg-palace", "name": "Christiansborg Palace", "lat": 55.6761, "lon": 12.5805, "category": "landmark", "durationHours": 2, "costUSD": 25, "bestTime": "afternoon", "tags": ["history", "architecture", "culture"], "neighborhood": "Slotsholmen", "blurb": "Seat of parliament with royal reception rooms and castle ruins below; the tower viewpoint is free." },
+      { "id": "copenhagen-torvehallerne", "name": "Torvehallerne", "lat": 55.6838, "lon": 12.5697, "category": "market", "durationHours": 1, "costUSD": 20, "bestTime": "afternoon", "tags": ["food", "shopping"], "neighborhood": "Norreport", "blurb": "Two glass halls of some 60 food stalls by Norreport station; try smorrebrod, busiest at lunchtime." },
+      { "id": "copenhagen-round-tower", "name": "Round Tower (Rundetaarn)", "lat": 55.6814, "lon": 12.5757, "category": "viewpoint", "durationHours": 1, "costUSD": 6, "bestTime": "any", "tags": ["history", "architecture", "photography"], "neighborhood": "Indre By", "blurb": "17th-century observatory climbed by a wide spiral ramp instead of stairs; platform view over the old town." },
+      { "id": "copenhagen-louisiana-museum", "name": "Louisiana Museum of Modern Art", "lat": 55.9692, "lon": 12.5423, "category": "museum", "durationHours": 4, "costUSD": 21, "bestTime": "afternoon", "closedDays": [1], "tags": ["art", "architecture", "nature"], "neighborhood": "Humlebaek", "blurb": "Modern art museum with a sculpture park on the Oresund coast; 35 minutes by train to Humlebaek, shut Mondays." },
+      { "id": "copenhagen-amalienborg", "name": "Amalienborg Palace", "lat": 55.684, "lon": 12.593, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "culture"], "neighborhood": "Frederiksstaden", "blurb": "Four rococo palaces around an octagonal square, home of the royal family; the guard changes daily at noon." },
+      { "id": "copenhagen-church-of-our-saviour", "name": "Christianshavn and Church of Our Saviour", "lat": 55.6729, "lon": 12.594, "category": "viewpoint", "durationHours": 1.5, "costUSD": 11, "bestTime": "afternoon", "tags": ["architecture", "photography", "history"], "neighborhood": "Christianshavn", "blurb": "Baroque church in the canal district with 400 steps up a spire whose last stretch spirals outside; shuts in rain or wind." },
+      { "id": "copenhagen-glyptotek", "name": "Ny Carlsberg Glyptotek", "lat": 55.6728, "lon": 12.5722, "category": "museum", "durationHours": 2, "costUSD": 19, "bestTime": "afternoon", "closedDays": [1], "tags": ["art", "culture", "architecture"], "neighborhood": "Indre By", "blurb": "Ancient sculpture and French Impressionists around a palm-filled winter garden next to Tivoli; closed Mondays." },
+      { "id": "copenhagen-assistens-jaegersborggade", "name": "Assistens Cemetery and Jaegersborggade", "lat": 55.6905, "lon": 12.5497, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "food", "nature", "city"], "neighborhood": "Norrebro", "blurb": "Park-like cemetery with the graves of Andersen and Kierkegaard, next to Jaegersborggade's coffee bars and bakeries." },
+      { "id": "copenhagen-frederiksberg-gardens", "name": "Frederiksberg Gardens", "lat": 55.6746, "lon": 12.5255, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "any", "tags": ["nature", "family", "budget"], "neighborhood": "Frederiksberg", "blurb": "Romantic landscape park with canals, herons and a view into the zoo's elephant enclosure; free, a short walk from the metro." },
+      { "id": "copenhagen-kodbyen", "name": "Meatpacking District (Kodbyen)", "lat": 55.6678, "lon": 12.56, "category": "food", "durationHours": 2, "costUSD": 45, "bestTime": "evening", "tags": ["food", "nightlife", "city"], "neighborhood": "Vesterbro", "blurb": "Former meat market halls in Vesterbro now packed with restaurants and bars; book ahead for dinner at weekends." }
+    ],
+    "tips": [
+      "Almost everything is cashless; a contactless card works even at hot dog stands.",
+      "Rent a bike or use the metro, which runs 24 hours; the M2 line reaches the airport in about 15 minutes.",
+      "The Copenhagen Card pays off if you visit three or more paid sights a day, and includes transport.",
+      "Tivoli closes between its seasons, typically for parts of January to March; check dates before you go."
+    ]
+  }
+]

@@ -1,0 +1,786 @@
+[
+  {
+    "id": "paris-eiffel-tower",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+    "note": ""
+  },
+  {
+    "id": "paris-louvre",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/mus-e-du-louvre-paris-france-223.html",
+    "note": ""
+  },
+  {
+    "id": "paris-notre-dame",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/cath-drale-notre-dame-de-paris-france-214.html",
+    "note": ""
+  },
+  {
+    "id": "paris-musee-dorsay",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/mus-e-d-orsay-paris-france-208.html",
+    "note": ""
+  },
+  {
+    "id": "paris-sacre-coeur-montmartre",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/sacr-c-ur-paris-france-21661.html",
+    "note": ""
+  },
+  {
+    "id": "paris-sainte-chapelle",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/sainte-chapelle-paris-france-32914.html",
+    "note": ""
+  },
+  {
+    "id": "paris-arc-de-triomphe",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/arc-de-triomphe-paris-france-209.html",
+    "note": ""
+  },
+  {
+    "id": "paris-marche-des-enfants-rouges",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q6757059",
+    "note": ""
+  },
+  {
+    "id": "paris-versailles",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/palace-of-versailles-france-224.html",
+    "note": ""
+  },
+  {
+    "id": "paris-luxembourg-gardens",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.geonames.org/2996999/jardin-du-luxembourg.html",
+    "note": "Sources give about 48.8469, 2.3372; file point is about 80 m south, still inside the park."
+  },
+  {
+    "id": "paris-le-marais-place-des-vosges",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/place-des-vosges-paris-france-32921.html",
+    "note": ""
+  },
+  {
+    "id": "paris-musee-de-lorangerie",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/mus-e-de-l-orangerie-paris-france-32944.html",
+    "note": ""
+  },
+  {
+    "id": "paris-pantheon-latin-quarter",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/panth-on-paris-france-32908.html",
+    "note": ""
+  },
+  {
+    "id": "paris-canal-saint-martin",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://travel.sygic.com/en/poi/canal-saint-martin-poi:20659",
+    "note": "Linear feature; file point lies on the canal near the commonly cited midpoint (about 48.87, 2.365)."
+  },
+  {
+    "id": "london-tower-of-london",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/tower-of-london-uk-81.html",
+    "note": ""
+  },
+  {
+    "id": "london-british-museum",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/british-museum-london-the-uk-26251.html",
+    "note": ""
+  },
+  {
+    "id": "london-westminster-abbey",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/westminster-abbey-london-uk-32596.html",
+    "note": ""
+  },
+  {
+    "id": "london-buckingham-palace",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/buckingham-palace-london-uk-1497.html",
+    "note": ""
+  },
+  {
+    "id": "london-tate-modern",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/tate-modern-london-uk-32822.html",
+    "note": ""
+  },
+  {
+    "id": "london-borough-market",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/borough-market-london-uk-32432.html",
+    "note": ""
+  },
+  {
+    "id": "london-greenwich-observatory",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://latitude.to/articles-by-country/gb/united-kingdom/4162/royal-observatory-greenwich",
+    "note": ""
+  },
+  {
+    "id": "london-soho-west-end",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/soho-london-uk-31741.html",
+    "note": "District; source centre is about 51.5136, -0.1377, file point is about 250 m east and inside Soho."
+  },
+  {
+    "id": "london-st-pauls-cathedral",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://britishlistedbuildings.co.uk/101079157",
+    "note": ""
+  },
+  {
+    "id": "london-national-gallery",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/the-national-gallery-london-uk-31614.html",
+    "note": ""
+  },
+  {
+    "id": "london-victoria-and-albert-museum",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Victoria_and_Albert_Museum",
+    "note": ""
+  },
+  {
+    "id": "london-hyde-park",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/hyde-park-london-the-uk-27755.html",
+    "note": "Park; file point is inside it, about 200 m from the cited centre (51.5086, -0.1636)."
+  },
+  {
+    "id": "london-camden-market",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/camden-market-london-uk-32819.html",
+    "note": ""
+  },
+  {
+    "id": "london-hampton-court-palace",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://britishlistedbuildings.co.uk/101193127-hampton-court-palace-hampton-ward/maps",
+    "note": ""
+  },
+  {
+    "id": "amsterdam-rijksmuseum",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/rijksmuseum-amsterdam-the-netherlands-27738.html",
+    "note": ""
+  },
+  {
+    "id": "amsterdam-anne-frank-house",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/anne-frank-house-amsterdam-netherlands-31395.html",
+    "note": ""
+  },
+  {
+    "id": "amsterdam-van-gogh-museum",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/van-gogh-museum-amsterdam-netherlands-33068.html",
+    "note": ""
+  },
+  {
+    "id": "amsterdam-canal-cruise",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.stromma.com/en-nl/amsterdam/customer-service/ticket-shops-departure-points/central-station",
+    "note": "No single coordinate exists; operators depart from Prins Hendrikkade opposite Centraal Station, roughly 150 to 250 m from the file point. Sensible area point, left as is."
+  },
+  {
+    "id": "amsterdam-jordaan",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jordaan",
+    "note": "District; cited centre is about 52.3764, 4.8817, file point is about 200 m south and inside the Jordaan."
+  },
+  {
+    "id": "amsterdam-dam-square-royal-palace",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/royal-palace-amsterdam-netherlands-341.html",
+    "note": ""
+  },
+  {
+    "id": "amsterdam-vondelpark",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/vondelpark-amsterdam-netherlands-25036.html",
+    "note": ""
+  },
+  {
+    "id": "amsterdam-albert-cuyp-market",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/albert-cuyp-market-amsterdam-netherlands-367.html",
+    "note": ""
+  },
+  {
+    "id": "amsterdam-zaanse-schans",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.wikipedia.org/wiki/Zaanse_Schans",
+    "note": ""
+  },
+  {
+    "id": "amsterdam-begijnhof",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.sacred-destinations.com/netherlands/amsterdam-begijnhof",
+    "note": ""
+  },
+  {
+    "id": "amsterdam-rembrandt-house",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/museum-rembrandthuis-amsterdam-netherlands-33079.html",
+    "note": ""
+  },
+  {
+    "id": "amsterdam-hortus-botanicus",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hortus_Botanicus_(Amsterdam)",
+    "note": ""
+  },
+  {
+    "id": "amsterdam-nine-streets",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1980981",
+    "note": ""
+  },
+  {
+    "id": "amsterdam-oude-kerk",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/the-oude-church-amsterdam-netherlands-327.html",
+    "note": ""
+  },
+  {
+    "id": "barcelona-sagrada-familia",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/la-sagrada-familia-barcelona-spain-20533.html",
+    "note": ""
+  },
+  {
+    "id": "barcelona-park-guell",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/park-guell-barcelona-spain-23165.html",
+    "note": ""
+  },
+  {
+    "id": "barcelona-gothic-quarter",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/gothic-quarter-barcelona-spain-23168.html",
+    "note": "District; file point is about 130 m from the cited centre (41.3828, 2.1769)."
+  },
+  {
+    "id": "barcelona-casa-batllo",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/casa-batll-barcelona-spain-23205.html",
+    "note": ""
+  },
+  {
+    "id": "barcelona-la-boqueria",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/la-boqueria-barcelona-spain-23170.html",
+    "note": ""
+  },
+  {
+    "id": "barcelona-picasso-museum",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/museu-picasso-barcelona-spain-23175.html",
+    "note": ""
+  },
+  {
+    "id": "barcelona-barceloneta-beach",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.beachatlas.com/barceloneta",
+    "note": ""
+  },
+  {
+    "id": "barcelona-carrer-de-blai",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://peoople.app/en/places/carrer-de-blai/8bdba395-3b56-48d7-2a83-92bdba395eb9/",
+    "note": "Street; cited coordinates 41.3736842, 2.164493 are about 50 m from the file point, inside the street's length."
+  },
+  {
+    "id": "barcelona-casa-mila",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://structurae.net/en/structures/casa-mila",
+    "note": ""
+  },
+  {
+    "id": "barcelona-mnac-montjuic",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/museu-nacional-d-art-de-catalunya-barcelona-spain-33109.html",
+    "note": ""
+  },
+  {
+    "id": "barcelona-palau-de-la-musica",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/palau-de-la-m-sica-catalana-barcelona-spain-33088.html",
+    "note": ""
+  },
+  {
+    "id": "barcelona-el-born-santa-maria-del-mar",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Santa_Maria_del_Mar,_Barcelona",
+    "note": "Basilica listed at 41.38361, 2.18194, about 20 m from the file point in El Born."
+  },
+  {
+    "id": "barcelona-bunkers-del-carmel",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.atlasobscura.com/places/bunkers-del-carmel",
+    "note": "Listed at 41.419316, 2.161656, within 10 m of the file point on Turo de la Rovira."
+  },
+  {
+    "id": "barcelona-montserrat",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Santa_Maria_de_Montserrat_Abbey",
+    "note": "Wikipedia 41.5932, 1.8371 and GeoNames 41.5930, 1.8366; the file point is about 43 m away. The wider massif is a few km across."
+  },
+  {
+    "id": "lisbon-belem-tower",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bel%C3%A9m_Tower",
+    "note": "Sources give 38.6916, -9.2161; file point is about 10 m away."
+  },
+  {
+    "id": "lisbon-jeronimos-monastery",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/jer-nimos-monastery-lisbon-portugal-23153.html",
+    "note": "Sources give about 38.6978, -9.2061; file point is about 60 m east in the same complex."
+  },
+  {
+    "id": "lisbon-sao-jorge-castle",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/s-o-jorge-castle-lisbon-portugal-23127.html",
+    "note": "Sources give 38.7139, -9.1335, matching the file point."
+  },
+  {
+    "id": "lisbon-tram-28",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.geonames.org/11820923/praca-martim-moniz.html",
+    "note": "Route, not a single point; file point is the Martim Moniz terminus, about 45 m from the Praça Martim Moniz centre."
+  },
+  {
+    "id": "lisbon-alfama",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Alfama",
+    "note": "District; cited centre about 38.7112, -9.1277, file point is about 200 m east and inside Alfama."
+  },
+  {
+    "id": "lisbon-time-out-market",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Time_Out_Market_Lisboa",
+    "note": "Sources give 38.7071, -9.1459; file point is about 45 m south, at the market."
+  },
+  {
+    "id": "lisbon-pasteis-de-belem",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://mapdreamy.com/places/pt/lisbon/pasteis-de-belem",
+    "note": "Sources give 38.6975, -9.2032, matching the file point."
+  },
+  {
+    "id": "lisbon-miradouro-senhora-do-monte",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q6813351",
+    "note": "Cited 38.7191, -9.1329, about 40 m from the file point on the terrace."
+  },
+  {
+    "id": "lisbon-sintra-pena-palace",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pena_Palace",
+    "note": "Palace at 38.7878, -9.3906; file point is about 20 m south."
+  },
+  {
+    "id": "lisbon-praca-do-comercio-baixa",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pra%C3%A7a_do_Com%C3%A9rcio",
+    "note": "Square at 38.7075, -9.1364, matching the file point."
+  },
+  {
+    "id": "lisbon-carmo-convent",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Carmo_Convent",
+    "note": "Cited 38.7122, -9.1400; file point is about 55 m west."
+  },
+  {
+    "id": "lisbon-national-tile-museum",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/national-azulejo-museum-lisbon-portugal-23139.html",
+    "note": "Cited 38.7247, -9.1141; file point is about 55 m east."
+  },
+  {
+    "id": "lisbon-bairro-alto",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bairro_Alto",
+    "note": "District; cited centre 38.7137, -9.1452, file point is about 100 m south and inside Bairro Alto."
+  },
+  {
+    "id": "lisbon-estrela-basilica-garden",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Estrela_Basilica",
+    "note": "Basilica at 38.7132, -9.1609; file point is about 35 m east at the garden edge."
+  },
+  {
+    "id": "rome-colosseum",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Colosseum",
+    "note": "Sources give 41.8902, 12.4922, matching the file point."
+  },
+  {
+    "id": "rome-vatican-museums",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Vatican_Museums",
+    "note": "Main entrance on Viale Vaticano listed at about 41.9066, 12.4537; file point is about 15 m away."
+  },
+  {
+    "id": "rome-st-peters-basilica",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/St._Peter%27s_Basilica",
+    "note": "Sources give 41.9022, 12.4539, matching the file point."
+  },
+  {
+    "id": "rome-pantheon",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+    "note": "Sources give 41.8986, 12.4768; file point is about 10 m away."
+  },
+  {
+    "id": "rome-trevi-fountain",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Trevi_Fountain",
+    "note": "Sources give 41.9009, 12.4833, matching the file point."
+  },
+  {
+    "id": "rome-borghese-gallery",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/galleria-borghese-rome-rm-italy-23445.html",
+    "note": "Sources give 41.9142, 12.4921, matching the file point."
+  },
+  {
+    "id": "rome-trastevere",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Trastevere",
+    "note": "District; sources give centres from 41.8857 to 41.8900, 12.4593 to 12.4765, file point is inside Trastevere."
+  },
+  {
+    "id": "rome-campo-de-fiori",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Campo_de%27_Fiori",
+    "note": "Square at 41.8957, 12.4720; file point is about 20 m south-west."
+  },
+  {
+    "id": "rome-piazza-navona",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Piazza_Navona",
+    "note": "Sources give 41.8990, 12.4731; file point is about 20 m north."
+  },
+  {
+    "id": "rome-capitoline-museums",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/capitoline-museums-rome-rm-italy-23448.html",
+    "note": "Sources give 41.8929, 12.4826, matching the file point on the Campidoglio."
+  },
+  {
+    "id": "rome-spanish-steps-pincio",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Spanish_Steps",
+    "note": "Steps at 41.9061, 12.4828; file point is about 10 m south at the base of the stairs."
+  },
+  {
+    "id": "rome-ostia-antica",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ostia_Antica",
+    "note": "Site given as 41.7558, 12.2917; the excavated area spans roughly 41.753 to 41.758, 12.288 to 12.298."
+  },
+  {
+    "id": "rome-st-john-lateran",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/archbasilica-of-st-john-lateran-rome-italy-23450.html",
+    "note": "Sources give 41.8859, 12.5057, matching the file point."
+  },
+  {
+    "id": "rome-aventine-orange-garden",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Orange_Garden,_Rome",
+    "note": "Garden at 41.8851, 12.4804; file point is about 45 m south-west on the Aventine."
+  },
+  {
+    "id": "florence-duomo",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Florence_Cathedral",
+    "note": "Wikipedia and Wikidata give 43.77306, 11.25694; latitude.to 43.7732, 11.2560. The file point 43.7731, 11.256 matches at 4 decimals."
+  },
+  {
+    "id": "florence-uffizi",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Uffizi",
+    "note": "Wikipedia 43.7683, 11.2553 and latitude.to 43.7686, 11.2552; the file point 43.7678, 11.2553 sits between them, about 60-90 m away."
+  },
+  {
+    "id": "florence-ponte-vecchio",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ponte_Vecchio",
+    "note": "Wikipedia 43.76799, 11.25316, GeoNames 43.76803, 11.25318 and latlong.net 43.768009, 11.253165; the file point matches within about 10 m."
+  },
+  {
+    "id": "florence-accademia",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Galleria_dell%27Accademia",
+    "note": "Wikipedia 43.7769, 11.2589, the OpenStreetMap node 43.77692, 11.25876 and latlong.net 43.776798, 11.258528; the file point matches within about 25 m."
+  },
+  {
+    "id": "florence-piazzale-michelangelo",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.geonames.org/10303286",
+    "note": "GeoNames 43.76292, 11.26519 and TopoNavi 43.76293, 11.26506; the file point matches within about 10 m. latitude.to gives 43.7577, 11.2591, about 700 m away and a likely bad point."
+  },
+  {
+    "id": "florence-palazzo-vecchio",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Palazzo_Vecchio",
+    "note": "latitude.to 43.7693, 11.2562 and the Wikipedia infobox 43.76944, 11.25611; the file point matches within about 20 m."
+  },
+  {
+    "id": "florence-mercato-centrale",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mercato_Centrale_(Florence)",
+    "note": "Wikidata 43.77667, 11.25333, Mapcarta 43.7766, 11.2532 and latlong.net 43.776443, 11.252863; the file point matches within about 20 m."
+  },
+  {
+    "id": "florence-boboli-gardens",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Boboli_Gardens",
+    "note": "Wikipedia gives 43.76250, 11.24833 and a GPS listing 43.7625, 11.2482; the file point matches. Apple Maps and OSM give other points 300-400 m apart, inside the 45,000 m2 garden."
+  },
+  {
+    "id": "florence-santa-croce",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Santa_Croce,_Florence",
+    "note": "Wikidata 43.76845, 11.26274, GeoNames 43.76858, 11.26253 and latlong.net 43.768562, 11.262166; the file point is within about 25 m."
+  },
+  {
+    "id": "florence-palazzo-pitti",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Palazzo_Pitti",
+    "note": "Wikipedia gives 43.7652, 11.2501 and latitude.to 43.7648, 11.2501; the file point matches."
+  },
+  {
+    "id": "florence-bargello",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q388448",
+    "note": "Wikidata 43°46-13.43 N, 11°15-28.83 E converts to 43.7704, 11.2580; the file point matches at 4 decimals."
+  },
+  {
+    "id": "florence-san-miniato-al-monte",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q844337",
+    "note": "Wikidata and Wikimedia Commons give 43.7594, 11.2650 (43°45-34 N, 11°15-54 E); the file point matches. The town of San Miniato near Pisa at 43.68, 10.85 is a different place."
+  },
+  {
+    "id": "florence-santo-spirito-oltrarno",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.geonames.org/8410587",
+    "note": "Area entry. GeoNames puts the basilica at 43.76756, 11.24843 and the OSM node at 43.76743, 11.24841, about 100 m from the file point, inside the quarter."
+  },
+  {
+    "id": "florence-fiesole",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fiesole",
+    "note": "Town centre: Wikipedia 43.80722, 11.29194 and db-city 43.8069, 11.2928, about 90 m from the file point."
+  },
+  {
+    "id": "reykjavik-hallgrimskirkja",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.geonames.org/6935416",
+    "note": "GeoNames 64.14183, -21.92676, Wikidata 64.14194, -21.92694 and the OSM node all agree within a few metres; the file point is about 16 m away."
+  },
+  {
+    "id": "reykjavik-blue-lagoon",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Blue_Lagoon_(geothermal_spa)",
+    "note": "Wikipedia 63.8799, -22.4481, the OSM node 63.8813, -22.4526 and parking P1 63.8815, -22.4540; the site is large and pins vary by 1-3 km, the file point is about 51 m from 63.880, -22.450."
+  },
+  {
+    "id": "reykjavik-thingvellir",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.thingvellir.is/en/things-to-do/visitor-centre/",
+    "note": "National park entry; the visitor centre at Hakið is 64.256, -21.1299 (Mapcarta OSM node, a guide gives 64.2559, -21.1295). The file point is about 22 m from it; park-level pins vary by a few km."
+  },
+  {
+    "id": "reykjavik-geysir",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Geysir",
+    "note": "Great Geysir 64.3137, -20.2995 (Wikipedia/Wikidata, Mapcarta 64.31384, -20.29951) and the visitor area 64.3104, -20.3012; the file point is about 393 m from Great Geysir."
+  },
+  {
+    "id": "reykjavik-harpa",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Harpa_(concert_hall)",
+    "note": "Wikipedia 64.15028, -21.93250 and Mapcarta 64.1504, -21.9329; the file point is about 12 m away."
+  },
+  {
+    "id": "reykjavik-sun-voyager",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.atlasobscura.com/places/the-sun-voyager",
+    "note": "Atlas Obscura 64.147631, -21.922285, Wikimapia and WorldPlaces agree; the file point is about 0 m away. latitude.to gives 64.1419, -21.9200, a likely stale point."
+  },
+  {
+    "id": "reykjavik-perlan",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Perlan",
+    "note": "Wikipedia 64.12917, -21.91917 (64-07-45 N, 21-55-09 W) and Mapcarta 64.12925, -21.91903; the file point is about 11 m away."
+  },
+  {
+    "id": "reykjavik-baejarins-beztu",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Only one source gave a coordinate pair, a travel blog: 64.1478511, -21.9399183 (Tryggvagata 1), flagged approximate and not corroborated against Wikidata or OSM because the search budget ran out. Value unchanged."
+  },
+  {
+    "id": "reykjavik-national-museum",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Museum_of_Iceland",
+    "note": "Wikipedia and the OSM-derived listing give 64.1419, -21.9481; the file point is about 41 m away."
+  },
+  {
+    "id": "reykjavik-laugavegur",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Laugavegur_(Reykjav%C3%ADk)",
+    "note": "Street entry. Wikipedia gives 64.1453, -21.9272; the file point is about 77 m along the ~700 m street. The Laugavegur hiking trail is a different place."
+  },
+  {
+    "id": "reykjavik-old-harbour-grandi",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.atlasiceland.com/explore/old-harbour",
+    "note": "Harbour district, so pins vary: Atlas Iceland 64.1511, -21.9436, the OSM node 64.15582, -21.94133, WorldPlaces 64.15456, -21.9441. The file point is about 238 m from the basin centre 64.1545, -21.9415."
+  },
+  {
+    "id": "reykjavik-laugardalslaug",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Laugardalslaug",
+    "note": "Wikipedia 64.1458, -21.8803 and the OSM node 64.1461442, -21.8799128; the file point is about 18 m away."
+  },
+  {
+    "id": "reykjavik-reykjadalur-hot-river",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.iceland-highlights.com/guide-to-the-reykjadalur-hot-spring-thermal-river-trail/",
+    "note": "Hiking area, pins vary by up to 2 km: car park 64.0229, -21.2116, valley points 64.0336, -21.2292 and 64.0414, -21.1818. The file point is about 36 m from the nearest of them."
+  },
+  {
+    "id": "reykjavik-tjornin",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tj%C3%B6rnin",
+    "note": "Lake entry. Wikipedia/Wikidata 64.14444, -21.94250, GeoNames 64.14401, -21.94244; the file point is about 51 m away. Other pins sit on different banks of the 1 km pond."
+  }
+]

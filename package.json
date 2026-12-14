@@ -1,0 +1,49 @@
+{
+  "name": "tripcanvas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "TripCanvas - plan trips on a live globe inside your AI chat. An offline-first travel MCP App with zero API keys.",
+  "license": "MIT",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "npm run build -w frontend && npm run build -w backend",
+    "dev": "npm run build -w frontend && npm run dev -w backend",
+    "start": "node backend/dist/index.js",
+    "start:http": "node backend/dist/index.js --http",
+    "test": "npm test -w backend && npm run test:ui",
+    "test:ui": "node --import tsx --test frontend/test/*.test.mjs",
+    "validate:data": "node scripts/validate-data.mjs",
+    "typecheck": "npm run typecheck -w backend && npm run typecheck -w frontend",
+    "smoke": "node scripts/smoke.mjs",
+    "preview": "node --import tsx scripts/preview.mjs",
+    "e2e": "node scripts/e2e-host.mjs",
+    "layout": "node scripts/layout-check.mjs",
+    "verification": "node scripts/verification-status.mjs",
+    "demo": "node scripts/demo.mjs",
+    "bench": "node --import tsx scripts/bench.mjs",
+    "a11y": "node scripts/a11y-check.mjs",
+    "report": "node scripts/dataset-report.mjs",
+    "examples": "node scripts/check-examples.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.65.2"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-apps",
+    "mcp-server",
+    "travel",
+    "trip-planner",
+    "itinerary",
+    "travel-planner",
+    "globe"
+  ]
+}

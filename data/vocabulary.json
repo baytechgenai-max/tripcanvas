@@ -1,0 +1,13 @@
+{
+  "regions": ["asia", "europe", "americas", "africa", "middle-east", "oceania"],
+  "tags": [
+    "food", "culture", "history", "nature", "beach", "adventure", "nightlife", "art",
+    "architecture", "shopping", "family", "romance", "wellness", "hiking", "wildlife",
+    "city", "budget", "luxury", "photography", "music"
+  ],
+  "poiCategories": [
+    "landmark", "museum", "food", "nature", "viewpoint", "neighborhood", "market",
+    "experience", "nightlife", "beach", "temple"
+  ],
+  "timesOfDay": ["morning", "afternoon", "evening", "any"]
+}

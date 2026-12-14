@@ -1,0 +1,906 @@
+import { allDestinations } from '../data.js';
+import type {
+  BudgetTier,
+  DayPlan,
+  Destination,
+  Leg,
+  LegMode,
+  Pace,
+  PlanRequest,
+  PlannedStop,
+  Poi,
+  Trip,
+  TripBudget,
+  TripCity,
+} from '../types.js';
+import { centroid, haversineKm, round } from './geo.js';
+import { trainTrip } from './rail.js';
+import { clip, echoList } from './echo.js';
+import { canonInterests, MAX_INTERESTS, monthName, readInterests, resolveDestination, unmatchedInterests, weatherFor } from './search.js';
+
+/** A problem the caller (usually the model) can fix by changing the request. */
+export class PlanError extends Error {
+  suggestions: string[];
+  constructor(message: string, suggestions: string[] = []) {
+    super(message);
+    this.name = 'PlanError';
+    this.suggestions = suggestions;
+  }
+}
+
+export interface PlanInput {
+  /** A list, or free text such as "Tokyo, Kyoto and Osaka". */
+  destinations: string | Array<string | { query: string; days?: number }>;
+  days?: number;
+  travelers?: number;
+  style?: BudgetTier;
+  budgetUSD?: number;
+  pace?: Pace;
+  /** A list, or free text such as "food, history". */
+  interests?: string | string[];
+  startDate?: string;
+  month?: number;
+  optimizeRoute?: boolean;
+  excludePois?: string[];
+  /** 'train' takes the train wherever a rail option exists; legs then carry the flight as an alternative. */
+  travelMode?: 'auto' | 'train';
+}
+
+const PACE: Record<Pace, { maxStops: number; hours: number }> = {
+  relaxed: { maxStops: 3, hours: 5.5 },
+  balanced: { maxStops: 4, hours: 7.5 },
+  packed: { maxStops: 6, hours: 9.5 },
+};
+const TIERS: BudgetTier[] = ['budget', 'mid', 'luxury'];
+export const MAX_DAYS = 60;
+export const MAX_CITIES = 12;
+
+const clampInt = (n: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, Math.round(n)));
+/** NaN reads as "not given", so a bad number never turns into NaN days or prices. */
+const given = (n: number | undefined): number | undefined => (typeof n === 'number' && !Number.isNaN(n) ? n : undefined);
+const sum = (xs: number[]): number => xs.reduce((a, b) => a + b, 0);
+const usd = (n: number): string => `$${Math.round(n).toLocaleString('en-US')}`;
+
+// ---------- dates ----------
+
+const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+function parseDate(s?: string): Date | undefined {
+  if (!s) return undefined;
+  const m = DATE_RE.exec(s.trim());
+  if (!m) return undefined;
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  return d.getUTCMonth() === Number(m[2]) - 1 ? d : undefined;
+}
+const iso = (d: Date): string => d.toISOString().slice(0, 10);
+const addDays = (d: Date, n: number): Date => new Date(d.getTime() + n * 86_400_000);
+
+const hoursOf = (hhmm: string): number => {
+  const [h, m] = hhmm.split(':').map(Number);
+  return h + m / 60;
+};
+
+function fmtTime(hours: number): string {
+  const mins = Math.round((hours * 60) / 5) * 5;
+  const h = Math.floor(mins / 60) % 24;
+  const m = mins % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+}
+
+// ---------- request ----------
+
+/** Split free text on commas, semicolons, ampersands, plus signs and the word "and". */
+const splitList = (s: string): string[] =>
+  s
+    .split(/\s*(?:,|;|&|\+|\band\b)\s*/i)
+    .map((x) => x.trim())
+    .filter(Boolean);
+
+function normalize(input: PlanInput): PlanRequest {
+  const start = parseDate(input.startDate);
+  const month = start ? start.getUTCMonth() + 1 : input.month;
+  const rawDests =
+    typeof input.destinations === 'string'
+      ? splitList(input.destinations)
+      : Array.isArray(input.destinations)
+        ? input.destinations
+        : [];
+  const interests = typeof input.interests === 'string' ? splitList(input.interests) : (input.interests ?? []);
+  return {
+    destinations: rawDests.map((d) => (typeof d === 'string' ? { query: d } : { query: d.query, days: given(d.days) })),
+    days: given(input.days) === undefined ? undefined : clampInt(input.days!, 1, MAX_DAYS),
+    travelers: clampInt(given(input.travelers) ?? 2, 1, 12),
+    style: input.style,
+    // At least $1: a budget under 50 cents rounded to 0, which the echoed request cannot send again.
+    budgetUSD: input.budgetUSD !== undefined && input.budgetUSD > 0 ? Math.max(1, Math.round(input.budgetUSD)) : undefined,
+    pace: input.pace ?? 'balanced',
+    interests: [...new Set(interests.map((t) => t.toLowerCase().trim()).filter(Boolean))],
+    startDate: start ? iso(start) : undefined,
+    month: month !== undefined && month >= 1 && month <= 12 ? Math.round(month) : undefined,
+    optimizeRoute: input.optimizeRoute ?? true,
+    excludePois: [...new Set(input.excludePois ?? [])],
+    ...(input.travelMode === 'train' ? { travelMode: 'train' as const } : {}),
+  };
+}
+
+// ---------- route ----------
+
+interface CityStop {
+  dest: Destination;
+  days?: number;
+}
+
+function routeKm(route: CityStop[]): number {
+  let km = 0;
+  for (let i = 1; i < route.length; i++) km += haversineKm(route[i - 1].dest, route[i].dest);
+  return km;
+}
+
+/** Keep the first stop fixed, then nearest-neighbour + 2-opt on the open path. */
+function orderRoute(stops: CityStop[]): CityStop[] {
+  if (stops.length < 3) return stops;
+  const rest = stops.slice(1);
+  let route: CityStop[] = [stops[0]];
+  while (rest.length) {
+    const last = route[route.length - 1].dest;
+    let bi = 0;
+    let bd = Infinity;
+    rest.forEach((s, i) => {
+      const d = haversineKm(last, s.dest);
+      if (d < bd) {
+        bd = d;
+        bi = i;
+      }
+    });
+    route.push(rest.splice(bi, 1)[0]);
+  }
+  let improved = true;
+  while (improved) {
+    improved = false;
+    for (let i = 1; i < route.length - 1; i++) {
+      for (let k = i + 1; k < route.length; k++) {
+        const cand = [...route.slice(0, i), ...route.slice(i, k + 1).reverse(), ...route.slice(k + 1)];
+        if (routeKm(cand) + 1e-6 < routeKm(route)) {
+          route = cand;
+          improved = true;
+        }
+      }
+    }
+  }
+  return route;
+}
+
+function allocateDays(stops: CityStop[], total: number | undefined, warnings: string[]): number[] {
+  // A city may take the whole trip: the request a plan echoes (and the view re-sends) carries each
+  // city's days, and a cap below MAX_DAYS cut a 45-day stay to 30 on the first re-plan.
+  const explicit = stops.map((s) => (s.days !== undefined ? clampInt(s.days, 1, MAX_DAYS) : undefined));
+  if (total === undefined) return stops.map((s, i) => explicit[i] ?? s.dest.idealDays);
+
+  const fixed = sum(explicit.map((d) => d ?? 0));
+  const flex = stops.map((_, i) => i).filter((i) => explicit[i] === undefined);
+  if (!flex.length) {
+    if (fixed !== total) warnings.push(`Per-city days add up to ${fixed}, so the trip is ${fixed} days rather than ${total}.`);
+    return explicit as number[];
+  }
+  let remaining = total - fixed;
+  if (remaining < flex.length) {
+    warnings.push(`${total} days is tight for ${stops.length} stops, so each city got at least one day.`);
+    remaining = flex.length;
+  }
+  const weights = flex.map((i) => stops[i].dest.idealDays);
+  const extra = remaining - flex.length;
+  const raw = weights.map((w) => (extra * w) / sum(weights));
+  const alloc = raw.map(Math.floor);
+  let left = extra - sum(alloc);
+  const byFraction = raw.map((r, i) => ({ i, frac: r - Math.floor(r) })).sort((a, b) => b.frac - a.frac);
+  for (const o of byFraction) {
+    if (left <= 0) break;
+    alloc[o.i]++;
+    left--;
+  }
+  const out = explicit.slice();
+  flex.forEach((idx, k) => {
+    out[idx] = 1 + alloc[k];
+  });
+  return out as number[];
+}
+
+// ---------- legs between cities ----------
+
+const FLIGHT_MULT: Record<BudgetTier, number> = { budget: 0.8, mid: 1, luxury: 2.8 };
+const TRAIN_MULT: Record<BudgetTier, number> = { budget: 0.8, mid: 1, luxury: 1.9 };
+const DRIVE_MULT: Record<BudgetTier, number> = { budget: 1, mid: 1.4, luxury: 3 };
+
+/** Past this many hours door to door the flight leads and the train becomes the alternative. */
+export const TRAIN_DEFAULT_MAX_HOURS = 7;
+/** A train is an option at all only when it can be done in a day. */
+export const TRAIN_MAX_HOURS = 12;
+
+type Train = NonNullable<ReturnType<typeof trainTrip>>;
+
+function legMode(a: Destination, b: Destination, km: number, train: Train | undefined): LegMode {
+  if (km < 150) return 'drive';
+  if (train && train.hours <= TRAIN_DEFAULT_MAX_HOURS) {
+    if (a.countryCode === b.countryCode && km <= 1300) return 'train';
+    if (a.region === 'europe' && b.region === 'europe' && km <= 700) return 'train';
+  }
+  return 'flight';
+}
+
+/** Both modes make sense when the two cities share a rail network and the train can do the trip in a day. */
+function railAndFlight(km: number, train: Train | undefined): train is Train {
+  return train !== undefined && km >= 150 && train.hours <= TRAIN_MAX_HOURS;
+}
+
+function legFigures(mode: LegMode, km: number, tier: BudgetTier, train?: Train): { hours: number; costUSD: number; co2Kg: number; via?: string[] } {
+  let hours: number;
+  let cost: number;
+  let co2: number;
+  if (mode === 'flight') {
+    hours = km / 800 + 2.5; // door to door: airport time included
+    cost = (50 + km * 0.08) * FLIGHT_MULT[tier];
+    co2 = km * (km < 1500 ? 0.18 : 0.15);
+  } else if (mode === 'train') {
+    // Timed over the rail graph (see rail.ts), so a detour through a hub costs what it really takes;
+    // fares and emissions follow the route's length, not the straight line.
+    const t = train ?? { hours: km / 170 + 0.5, km };
+    hours = t.hours;
+    cost = (12 + t.km * 0.11) * TRAIN_MULT[tier];
+    co2 = t.km * 0.035;
+  } else {
+    hours = km / 60 + 0.25;
+    cost = (5 + km * 0.08) * DRIVE_MULT[tier];
+    co2 = km * 0.1;
+  }
+  const figures = { hours: round(hours, 1), costUSD: round(cost), co2Kg: round(co2) };
+  return mode === 'train' && train?.via.length ? { ...figures, via: train.via } : figures;
+}
+
+function buildLeg(a: Destination, b: Destination, tier: BudgetTier): Leg {
+  const km = haversineKm(a, b);
+  const train = trainTrip(a, b, km);
+  const mode = legMode(a, b, km, train);
+  const leg: Leg = { fromId: a.id, toId: b.id, from: a.name, to: b.name, distanceKm: round(km), mode, ...legFigures(mode, km, tier, train) };
+  // Where a train and a flight both make sense, the leg carries the other option.
+  if (railAndFlight(km, train)) {
+    const other: LegMode = mode === 'train' ? 'flight' : 'train';
+    leg.alternatives = [{ mode: other, ...legFigures(other, km, tier, train) }];
+  }
+  return leg;
+}
+
+/** A trip that prefers the train: each leg with a rail option takes it, and the flight stays as the alternative. */
+function preferTrain(leg: Leg): Leg {
+  const alt = leg.alternatives?.find((x) => x.mode === 'train');
+  if (!alt || leg.mode === 'train') return leg;
+  const { mode, hours, costUSD, co2Kg } = leg;
+  const train: Leg = { ...leg, mode: 'train', hours: alt.hours, costUSD: alt.costUSD, co2Kg: alt.co2Kg, alternatives: [{ mode, hours, costUSD, co2Kg }] };
+  if (alt.via) train.via = alt.via;
+  return train;
+}
+
+// ---------- day building ----------
+
+/** Time to get between two stops inside a city: walk if close, otherwise transit. */
+function hopHours(km: number): number {
+  return km < 1.2 ? km / 4.5 : 0.17 + km / 22;
+}
+
+function rankPois(dest: Destination, interests: string[], exclude: Set<string>): Poi[] {
+  const n = dest.pois.length;
+  return dest.pois
+    .map((p, idx) => ({
+      p,
+      // Data files list POIs most-iconic first; interests can promote anything above that.
+      score: (n - idx) / n + interests.filter((t) => p.tags.includes(t) || p.category === t).length * 1.5,
+    }))
+    .filter((x) => !exclude.has(x.p.id))
+    .sort((a, b) => b.score - a.score)
+    .map((x) => x.p);
+}
+
+/** Split the best POIs into days so each day stays in one part of town. */
+function groupDays(
+  ranked: Poi[],
+  days: number,
+  pace: Pace,
+  arrivalHours: number,
+  centre: { lat: number; lon: number },
+): Poi[][] {
+  const cfg = PACE[pace];
+  const picked = ranked.slice(0, days * cfg.maxStops);
+  // Evening sights are attached afterwards, one per day, so they never end up as a day of their own.
+  const pool = picked.filter((p) => p.bestTime !== 'evening');
+  const nights = picked.filter((p) => p.bestTime === 'evening');
+  const groups: Poi[][] = [];
+  for (let d = 0; d < days; d++) {
+    const cut = d === 0 ? arrivalHours : 0;
+    // After more than a working day on a train there is no daytime left: at most an evening sight.
+    if (cut > 8) {
+      groups.push([]);
+      continue;
+    }
+    const cap = Math.max(2.5, cfg.hours - cut);
+    // Spread sights over the remaining days instead of front-loading the first ones.
+    const fair = Math.ceil(pool.length / (days - d));
+    // Keep one slot free for the evening sight this day is likely to get.
+    const room = cfg.maxStops - Math.ceil(cut / 3) - (nights.length > d ? 1 : 0);
+    const maxStops = Math.max(1, Math.min(room, fair));
+    // A sight next door may join even past the fair share, so neighbours are not split across days.
+    const hardMax = Math.max(1, Math.min(room, fair + 1));
+    const group: Poi[] = [];
+    let hours = 0;
+    let evenings = 0;
+    while (pool.length && group.length < hardMax) {
+      let pick = -1;
+      if (!group.length) {
+        pick = pool.findIndex((p) => p.durationHours <= cap);
+        // A full-day sight on a normal day still deserves its day.
+        if (pick < 0 && cut === 0) pick = 0;
+      } else {
+        const c = centroid(group);
+        let best = Infinity;
+        // Day trips stay day trips: an excursion only pairs with sights out the same way,
+        // and a day in town never picks up a sight far outside it.
+        const away = haversineKm(centre, group[0]) > 15;
+        const reach = away ? 25 : 12;
+        pool.forEach((p, i) => {
+          if (p.bestTime === 'evening' && evenings >= 1) return;
+          const km = haversineKm(c, p);
+          if (group.length >= maxStops && km > 1.5) return;
+          if (km > reach || (away && haversineKm(centre, p) < 10)) return;
+          if (hours + p.durationHours + hopHours(km) > cap) return;
+          if (km < best) {
+            best = km;
+            pick = i;
+          }
+        });
+      }
+      if (pick < 0) break;
+      const p = pool.splice(pick, 1)[0];
+      // The first sight of a day trip also costs the drive out and back.
+      const outKm = group.length ? 0 : haversineKm(centre, p);
+      const hop = group.length ? hopHours(haversineKm(centroid(group), p)) : outKm > 15 ? (2 * outKm) / 50 : 0;
+      hours += p.durationHours + hop;
+      if (p.bestTime === 'evening') evenings++;
+      group.push(p);
+    }
+    groups.push(group);
+  }
+  // A day left with one short sight in town borrows the nearest stop from a fuller day close by.
+  groups.forEach((g, gi) => {
+    if (g.length !== 1 || (gi === 0 && arrivalHours > 0)) return;
+    const lone = g[0];
+    if (lone.durationHours >= 4 || haversineKm(centre, lone) > 15) return;
+    let from = -1;
+    let take = -1;
+    let best = 6;
+    groups.forEach((donor, di) => {
+      if (di === gi || donor.length < 3) return;
+      donor.forEach((p, pi) => {
+        if (p.startTime) return;
+        const km = haversineKm(lone, p);
+        if (km < best && lone.durationHours + p.durationHours + hopHours(km) <= cfg.hours) {
+          best = km;
+          from = di;
+          take = pi;
+        }
+      });
+    });
+    if (from >= 0) g.push(groups[from].splice(take, 1)[0]);
+  });
+  // Give each evening sight to the day whose daytime stops are closest to it.
+  for (const p of nights) {
+    let bi = -1;
+    let bd = Infinity;
+    groups.forEach((g, i) => {
+      if (g.some((x) => x.bestTime === 'evening')) return;
+      const km = g.length ? haversineKm(centroid(g), p) : 50;
+      if (km < bd) {
+        bd = km;
+        bi = i;
+      }
+    });
+    if (bi >= 0) groups[bi].push(p);
+  }
+  return groups;
+}
+
+const WEEKDAYS = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
+
+/**
+ * Reorder a city's days so sights do not land on a weekday they are closed. The arrival day stays
+ * first (it was sized for a late start). Whatever cannot be avoided becomes a warning.
+ */
+function avoidClosedDays(groups: Poi[][], firstWeekday: number, keepFirst: boolean, warnings: string[]): Poi[][] {
+  const order = groups.map((_, i) => i);
+  const closedOn = (pos: number): Poi[] =>
+    groups[order[pos]].filter((p) => p.closedDays?.includes((firstWeekday + pos) % 7));
+  const conflicts = (): number => order.reduce((n, _, pos) => n + closedOn(pos).length, 0);
+
+  let current = conflicts();
+  let improved = current > 0;
+  while (improved && current > 0) {
+    improved = false;
+    for (let a = keepFirst ? 1 : 0; a < order.length && current > 0; a++) {
+      for (let b = a + 1; b < order.length && current > 0; b++) {
+        [order[a], order[b]] = [order[b], order[a]];
+        const next = conflicts();
+        if (next < current) {
+          current = next;
+          improved = true;
+        } else {
+          [order[a], order[b]] = [order[b], order[a]];
+        }
+      }
+    }
+  }
+  const out = order.map((i) => groups[i].slice());
+  const weekdayOf = (pos: number): number => (firstWeekday + pos) % 7;
+  for (let pos = 0; pos < out.length; pos++) {
+    for (const p of out[pos].filter((x) => x.closedDays?.includes(weekdayOf(pos)))) {
+      // Swapping whole days did not clear it: move just this sight to the nearest day it is open.
+      let to = -1;
+      let bestKm = Infinity;
+      if (out[pos].length > 1) {
+        out.forEach((g, b) => {
+          if (b === pos || (keepFirst && b === 0) || !g.length) return;
+          if (p.closedDays!.includes(weekdayOf(b))) return;
+          if (sum(g.map((x) => x.durationHours)) + p.durationHours > 9) return;
+          if (p.bestTime === 'evening' && g.some((x) => x.bestTime === 'evening')) return;
+          const km = haversineKm(centroid(g), p);
+          if (km < bestKm) {
+            bestKm = km;
+            to = b;
+          }
+        });
+      }
+      // Only into a day in the same part of town, so day trips and city days stay separate.
+      if (to >= 0 && bestKm <= 8) {
+        out[pos].splice(out[pos].indexOf(p), 1);
+        out[to].push(p);
+      } else {
+        warnings.push(`${p.name} is usually closed on ${WEEKDAYS[weekdayOf(pos)]}, the day it is planned: swap it or check ahead.`);
+      }
+    }
+  }
+  return out;
+}
+
+const TIME_RANK = { morning: 0, any: 1, afternoon: 2, evening: 3 } as const;
+
+/** Morning sights first, evening last, nearest-neighbour inside each band. */
+function orderDay(group: Poi[]): Poi[] {
+  // Sights with a fixed pre-dawn start (sunrise treks) open the day.
+  const early = group.filter((p) => p.startTime !== undefined && p.startTime < '09:00');
+  const out: Poi[] = [...early];
+  for (const band of [0, 1, 2, 3]) {
+    const bucket = group.filter((p) => TIME_RANK[p.bestTime] === band && !early.includes(p));
+    while (bucket.length) {
+      const last = out[out.length - 1];
+      let bi = 0;
+      if (last) {
+        let bd = Infinity;
+        bucket.forEach((p, i) => {
+          const d = haversineKm(last, p);
+          if (d < bd) {
+            bd = d;
+            bi = i;
+          }
+        });
+      }
+      out.push(bucket.splice(bi, 1)[0]);
+    }
+  }
+  return out;
+}
+
+/**
+ * Put clock times on an ordered day. A stop that cannot finish by midnight without overlapping the
+ * one before it is left out and returned in `dropped`, so the caller can say so.
+ */
+function timeDay(ordered: Poi[], startHour: number): { stops: PlannedStop[]; walkKm: number; dropped: Poi[] } {
+  let t = startHour;
+  let lunchDone = startHour >= 13.5;
+  let walkKm = 0;
+  let prev: Poi | undefined;
+  const stops: PlannedStop[] = [];
+  const dropped: Poi[] = [];
+  const snapUp = (h: number): number => Math.ceil(h * 12 - 1e-9) / 12; // up to 5 minutes
+  ordered.forEach((p) => {
+    let ready = t;
+    let hopKm = 0;
+    let lunch = lunchDone;
+    if (prev) {
+      hopKm = haversineKm(prev, p);
+      ready += hopHours(hopKm);
+    }
+    if (!lunch && ready >= 12) {
+      // A food stop around noon is lunch; otherwise leave an hour for it.
+      if (p.category !== 'food' && p.category !== 'market') ready = Math.max(ready, 12.25) + 1;
+      lunch = true;
+    }
+    let at = ready;
+    if (p.bestTime === 'evening') at = Math.max(at, p.category === 'nightlife' ? 20 : 18);
+    if (p.startTime) {
+      // A fixed hour wins when it opens the day or lies ahead; a missed one is kept in order.
+      const fixed = hoursOf(p.startTime);
+      if (!prev || fixed > at) at = fixed;
+    }
+    at = snapUp(at);
+    // A long evening stop would run past midnight; start it early enough to finish the day,
+    // but never before the previous stop is over.
+    if (at + p.durationHours > 23.95) {
+      const latest = Math.floor((23.95 - p.durationHours) * 12 + 1e-9) / 12;
+      // Never before the day starts (an arrival, a drive out) or the previous stop is over.
+      at = Math.max(snapUp(ready), latest);
+      if (at + p.durationHours > 23.95 + 1e-9) {
+        dropped.push(p);
+        return;
+      }
+    }
+    if (prev && hopKm < 2.5) walkKm += hopKm;
+    lunchDone = lunch;
+    prev = p;
+    const start = at;
+    const end = at + p.durationHours;
+    t = end;
+    stops.push({
+      poiId: p.id,
+      name: p.name,
+      category: p.category,
+      lat: p.lat,
+      lon: p.lon,
+      slot: start < 12 ? 'morning' : start < 17.5 ? 'afternoon' : 'evening',
+      start: fmtTime(start),
+      end: fmtTime(end),
+      durationHours: p.durationHours,
+      costUSD: p.costUSD,
+      neighborhood: p.neighborhood,
+      blurb: p.blurb,
+    });
+  });
+  return { stops, walkKm: round(walkKm, 1), dropped };
+}
+
+function dayTitle(stops: PlannedStop[], city: string): string {
+  if (!stops.length) return `Open day in ${city}`;
+  const hoods = [...new Set(stops.map((s) => s.neighborhood).filter((h): h is string => Boolean(h)))];
+  if (hoods.length === 1) return hoods[0];
+  if (hoods.length === 2) return `${hoods[0]} & ${hoods[1]}`;
+  if (hoods.length > 2) return `${hoods[0]}, ${hoods[1]} & more`;
+  return stops[0].name;
+}
+
+// ---------- budget ----------
+
+interface Costed {
+  total: number;
+  breakdown: TripBudget['breakdown'];
+  byCity: TripBudget['byCity'];
+}
+
+function costTrip(
+  tier: BudgetTier,
+  cities: Array<{ dest: Destination; days: number }>,
+  activityPerPerson: number[],
+  travelers: number,
+  train = false,
+): Costed {
+  const rooms = Math.ceil(travelers / 2);
+  const breakdown = { stay: 0, food: 0, localTransport: 0, activities: 0, intercity: 0 };
+  const byCity: TripBudget['byCity'] = [];
+  cities.forEach((c, i) => {
+    const cost = c.dest.dailyCostUSD[tier];
+    // You sleep one night fewer than you spend days in the last city.
+    const nights = i === cities.length - 1 ? Math.max(0, c.days - 1) : c.days;
+    const stay = cost.stay * nights * rooms;
+    const food = cost.food * c.days * travelers;
+    const local = cost.transport * c.days * travelers;
+    const activities = activityPerPerson[i] * travelers;
+    const leg = i > 0 ? buildLeg(cities[i - 1].dest, c.dest, tier) : undefined;
+    const intercity = ((leg && train ? preferTrain(leg) : leg)?.costUSD ?? 0) * travelers;
+    breakdown.stay += stay;
+    breakdown.food += food;
+    breakdown.localTransport += local;
+    breakdown.activities += activities;
+    breakdown.intercity += intercity;
+    byCity.push({ id: c.dest.id, name: c.dest.name, total: round(stay + food + local + activities + intercity) });
+  });
+  for (const k of Object.keys(breakdown) as Array<keyof typeof breakdown>) breakdown[k] = round(breakdown[k]);
+  return { total: sum(Object.values(breakdown)), breakdown, byCity };
+}
+
+// ---------- main ----------
+
+function hashId(s: string): string {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
+}
+
+function tripTitle(cities: TripCity[], totalDays: number): string {
+  const d = `${totalDays} day${totalDays === 1 ? '' : 's'}`;
+  if (cities.length === 1) return `${d} in ${cities[0].name}`;
+  if (cities.length === 2) return `${d} in ${cities[0].name} & ${cities[1].name}`;
+  if (cities.length === 3) return `${d}: ${cities.map((c) => c.name).join(' → ')}`;
+  const shown = cities.slice(0, 3).map((c) => c.name).join(', ');
+  return `${d}: ${shown} and ${cities.length - 3} more`;
+}
+
+export function planTrip(input: PlanInput, dests: Destination[] = allDestinations()): Trip {
+  const req = normalize(input);
+  // 'temples', 'night life' and 'kids' mean the tags the data actually uses.
+  const typed = readInterests(req.interests);
+  req.interests = canonInterests(typed.list, dests);
+  // Ids the dataset does not have exclude nothing; dropping them keeps the echoed request bounded.
+  if (req.excludePois.length) {
+    const known = new Set(dests.flatMap((d) => d.pois.map((p) => p.id)));
+    req.excludePois = req.excludePois.filter((id) => known.has(id));
+  }
+  const warnings: string[] = [];
+  if (typed.dropped) warnings.push(`Only the first ${MAX_INTERESTS} interests were read; ${typed.dropped} more were left out.`);
+  const unmatched = unmatchedInterests(req.interests, dests);
+  if (unmatched.length) {
+    const names = echoList(unmatched);
+    warnings.push(
+      `No sights are tagged ${names}, so ${unmatched.length === 1 ? 'that interest was' : 'those interests were'} not used. Tags that work include food, history, art, nature, nightlife, hiking, beach and family.`,
+    );
+  }
+
+  if (!req.destinations.length) throw new PlanError('Give at least one destination.');
+  if (req.destinations.length > MAX_CITIES) throw new PlanError(`Too many stops: the limit is ${MAX_CITIES} per trip.`);
+
+  // Resolve free-text destinations.
+  const stopsRaw: CityStop[] = [];
+  const unknown: string[] = [];
+  const suggestions: string[] = [];
+  const resolved = req.destinations.map((d) => ({ d, r: resolveDestination(d.query, dests) }));
+  // Cities named outright: a country listed beside them should add a different city, not repeat one.
+  const named = new Set(resolved.filter((x) => x.r.match && x.r.via !== 'country').map((x) => x.r.match!.id));
+  for (const { d, r } of resolved) {
+    if (!r.match) {
+      unknown.push(d.query);
+      suggestions.push(...r.suggestions);
+      continue;
+    }
+    if (r.via === 'fuzzy') warnings.push(`Read "${clip(d.query)}" as ${r.match.name}.`);
+    if (r.via === 'country') {
+      const inCountry = r.suggestions.map((n) => dests.find((x) => x.name === n)).filter((x): x is Destination => x !== undefined);
+      const free = inCountry.filter((x) => !named.has(x.id) && !stopsRaw.some((s) => s.dest.id === x.id));
+      // 'two weeks in Italy' reads better as 'Italy'; a short query is quoted as typed.
+      const label = d.query.trim().split(/\s+/).length > 2 ? r.match.country : `"${clip(d.query)}"`;
+      if (!free.length) {
+        warnings.push(`${label} is a country; the plan already includes ${inCountry.map((x) => x.name).join(', ')}.`);
+        continue;
+      }
+      const picks = [free[0]];
+      // A country on its own with days to spare becomes a tour of its cities rather than one long stay.
+      if (resolved.length === 1 && d.days === undefined && req.days !== undefined) {
+        let used = free[0].idealDays;
+        for (const next of free.slice(1)) {
+          if (used + next.idealDays > req.days || picks.length >= MAX_CITIES) break;
+          picks.push(next);
+          used += next.idealDays;
+        }
+      }
+      const names = picks.map((x) => x.name);
+      const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0];
+      const others = inCountry.filter((x) => !picks.includes(x) && !named.has(x.id)).map((x) => x.name);
+      warnings.push(
+        `${label} is a country, so the plan ${picks.length > 1 ? 'covers' : 'uses'} ${list}.${others.length ? ` Also available: ${others.join(', ')}.` : ''}`,
+      );
+      for (const p of picks) stopsRaw.push({ dest: p, days: d.days });
+      continue;
+    }
+    if (stopsRaw.some((s) => s.dest.id === r.match!.id)) {
+      warnings.push(`${r.match.name} was listed twice; kept it once.`);
+      continue;
+    }
+    stopsRaw.push({ dest: r.match, days: d.days });
+  }
+  if (unknown.length) {
+    const hint = suggestions.length ? ` Did you mean: ${[...new Set(suggestions)].join(', ')}?` : '';
+    throw new PlanError(
+      `Not in the TripCanvas dataset yet: ${echoList(unknown, { quote: false })}.${hint} Use explore_destinations to see what is covered.`,
+      [...new Set(suggestions)],
+    );
+  }
+
+  const stops = req.optimizeRoute ? orderRoute(stopsRaw) : stopsRaw;
+  if (req.optimizeRoute && stops.some((s, i) => s !== stopsRaw[i])) {
+    warnings.push(`Reordered stops to cut backtracking: ${stops.map((s) => s.dest.name).join(' → ')}.`);
+  }
+
+  const asked = input.travelers;
+  if (asked !== undefined && asked !== req.travelers) {
+    warnings.push(`Travelers must be a whole number from 1 to 12, so the plan uses ${req.travelers}.`);
+  }
+  if (input.days !== undefined && input.days !== req.days) {
+    const used = req.days === undefined ? 'the recommended stay per city' : String(req.days);
+    warnings.push(`Days must be a whole number from 1 to ${MAX_DAYS}, so the plan uses ${used}.`);
+  }
+  const dayCounts = allocateDays(stops, req.days, warnings);
+  const cities = stops.map((s, i) => ({ dest: s.dest, days: dayCounts[i] }));
+  const totalDays = sum(dayCounts);
+  if (totalDays > MAX_DAYS) throw new PlanError(`That is ${totalDays} days; TripCanvas plans up to ${MAX_DAYS}.`);
+
+  // Schedule every day. The schedule does not depend on the budget tier.
+  // Arrival days are timed with the leg the traveller actually takes: by rail in train mode.
+  const midLegs = cities.slice(1).map((c, i) => {
+    const leg = buildLeg(cities[i].dest, c.dest, 'mid');
+    return req.travelMode === 'train' ? preferTrain(leg) : leg;
+  });
+  const exclude = new Set(req.excludePois);
+  const start = parseDate(req.startDate);
+  const days: DayPlan[] = [];
+  const activityPerPerson: number[] = [];
+  let dayNo = 0;
+  cities.forEach((c, ci) => {
+    const leg = ci > 0 ? midLegs[ci - 1] : undefined;
+    // A flight's hours are capped (long hauls cross time zones and often fly overnight); a train
+    // leaves in the morning and its arrival time is real.
+    const arrival = !leg ? 0 : leg.mode === 'train' ? leg.hours : Math.min(leg.hours, 8);
+    const grouped = groupDays(rankPois(c.dest, req.interests, exclude), c.days, req.pace, arrival, c.dest);
+    // With real dates, keep sights off the weekdays they are closed.
+    const groups = start ? avoidClosedDays(grouped, addDays(start, dayNo).getUTCDay(), leg !== undefined, warnings) : grouped;
+    let spent = 0;
+    groups.forEach((group, di) => {
+      dayNo++;
+      const arriving = di === 0 && leg !== undefined;
+      // The journey leaves at 08:00 and the day resumes an hour after arrival.
+      const startHour = arriving ? Math.min(leg!.mode === 'train' ? 21 : 16, Math.max(9, 8 + leg!.hours + 1)) : 9;
+      const ordered = orderDay(group);
+      const outKm = ordered.length ? haversineKm(c.dest, ordered[0]) : 0;
+      // A day trip starts when you get there, not when you leave the hotel.
+      const excursion = outKm > 15;
+      const { stops: planned, walkKm, dropped } = timeDay(ordered, startHour + (excursion ? outKm / 50 : 0));
+      for (const p of dropped) {
+        warnings.push(
+          `${p.name} did not fit on day ${dayNo} in ${c.dest.name}: it would run past midnight after the day's other stops, so it was left out. A slower pace or an extra day makes room.`,
+        );
+      }
+      const cost = sum(planned.map((s) => s.costUSD));
+      spent += cost;
+      let note: string | undefined;
+      if (excursion) {
+        const leaveBy = planned.length ? Math.max(0, hoursOf(planned[0].start) - outKm / 50 - 0.25) : 8;
+        note = `Day trip: leave ${c.dest.name} by about ${fmtTime(leaveBy)} (about ${round(outKm / 50, 1)} h each way).`;
+      }
+      if (!planned.length) {
+        note = arriving
+          ? `Travel day: arrive from ${leg!.from} and settle in.`
+          : 'Nothing booked: wander, rest, or take a day trip.';
+      }
+      days.push({
+        day: dayNo,
+        date: start ? iso(addDays(start, dayNo - 1)) : undefined,
+        destinationId: c.dest.id,
+        city: c.dest.name,
+        title: dayTitle(planned, c.dest.name),
+        stops: planned,
+        walkKm,
+        costUSD: round(cost),
+        note,
+      });
+    });
+    activityPerPerson.push(spent);
+  });
+
+  // Cost the trip in every tier, then pick one.
+  const costed = {} as Record<BudgetTier, Costed>;
+  for (const t of TIERS) costed[t] = costTrip(t, cities, activityPerPerson, req.travelers, req.travelMode === 'train');
+  let tier: BudgetTier;
+  if (req.style) tier = req.style;
+  else if (req.budgetUSD !== undefined) tier = [...TIERS].reverse().find((t) => costed[t].total <= req.budgetUSD!) ?? 'budget';
+  else tier = 'mid';
+
+  const legs = cities.slice(1).map((c, i) => {
+    const leg = buildLeg(cities[i].dest, c.dest, tier);
+    return req.travelMode === 'train' ? preferTrain(leg) : leg;
+  });
+  let cursor = 0;
+  cities.forEach((c, ci) => {
+    if (ci > 0) days[cursor].travel = legs[ci - 1];
+    cursor += c.days;
+  });
+
+  const chosen = costed[tier];
+  const budget: TripBudget = {
+    tier,
+    currency: 'USD',
+    travelers: req.travelers,
+    total: chosen.total,
+    perPerson: round(chosen.total / req.travelers),
+    perPersonPerDay: round(chosen.total / req.travelers / totalDays),
+    breakdown: chosen.breakdown,
+    byCity: chosen.byCity,
+    alternatives: { budget: costed.budget.total, mid: costed.mid.total, luxury: costed.luxury.total },
+  };
+  if (req.budgetUSD !== undefined) {
+    budget.limit = req.budgetUSD;
+    budget.delta = req.budgetUSD - chosen.total;
+    budget.fits = budget.delta >= 0;
+    if (!budget.fits) {
+      // Suggest the best tier that still fits, not merely the cheapest one.
+      const cheaper = [...TIERS].reverse().find((t) => costed[t].total <= req.budgetUSD!);
+      warnings.push(
+        cheaper
+          ? `About ${usd(-budget.delta)} over budget at ${tier} level; the ${cheaper} tier fits at ${usd(costed[cheaper].total)}.`
+          : `About ${usd(-budget.delta)} over budget even at ${tier} level. Fewer days, fewer flights or cheaper cities would close the gap.`,
+      );
+    }
+  }
+
+  const tripCities: TripCity[] = cities.map((c) => ({
+    id: c.dest.id,
+    name: c.dest.name,
+    country: c.dest.country,
+    countryCode: c.dest.countryCode,
+    lat: c.dest.lat,
+    lon: c.dest.lon,
+    days: c.days,
+    tagline: c.dest.tagline,
+    bestMonths: c.dest.bestMonths,
+    inSeason: req.month ? c.dest.bestMonths.includes(req.month) : undefined,
+    weather: weatherFor(c.dest, req.month),
+  }));
+
+  if (req.month) {
+    const off = tripCities.filter((c) => c.inSeason === false);
+    for (const c of off) {
+      const w = c.weather!;
+      warnings.push(`${c.name} is outside its best season in ${monthName(req.month)} (about ${w.avgHighC}C, ${w.rainyDays} rainy days).`);
+    }
+  }
+  const rushed = cities.filter((c) => c.days < c.dest.minDays);
+  if (rushed.length) warnings.push(`Short on time in ${rushed.map((c) => c.dest.name).join(', ')}: expect highlights only.`);
+  for (const l of legs) {
+    if (l.hours >= 10) warnings.push(`${l.from} to ${l.to} is a long haul (about ${l.hours} h door to door).`);
+  }
+  if (req.travelMode === 'train') {
+    // Say which legs could not go by rail, so a train trip never flies silently.
+    const flown = legs.filter((l) => l.mode === 'flight').map((l) => `${l.from} to ${l.to}`);
+    if (flown.length) {
+      warnings.push(`No practical train for ${flown.join(', ')} (no rail link, or too far for a day), so ${flown.length === 1 ? 'that leg flies' : 'those legs fly'}.`);
+    }
+  }
+  const thin = days.filter((d) => !d.stops.length && !d.note?.startsWith('Travel day')).length;
+  if (thin > 1) warnings.push(`${thin} days have nothing booked: the dataset has fewer sights than days for some stops.`);
+
+  // One city gets all its tips; short routes two per city; long routes one each, for every city.
+  const perCity = cities.length === 1 ? 4 : cities.length <= 3 ? 2 : 1;
+  const tips = cities.flatMap((c) =>
+    c.dest.tips.slice(0, perCity).map((tip) => (cities.length === 1 ? tip : `${c.dest.name}: ${tip}`)),
+  );
+
+  return {
+    kind: 'trip',
+    id: hashId(JSON.stringify(req)),
+    title: tripTitle(tripCities, totalDays),
+    totalDays,
+    travelers: req.travelers,
+    pace: req.pace,
+    startDate: req.startDate,
+    endDate: start ? iso(addDays(start, totalDays - 1)) : undefined,
+    cities: tripCities,
+    legs,
+    days,
+    budget,
+    totals: {
+      distanceKm: sum(legs.map((l) => l.distanceKm)),
+      co2Kg: sum(legs.map((l) => l.co2Kg)),
+      stops: sum(days.map((d) => d.stops.length)),
+      walkKm: round(sum(days.map((d) => d.walkKm)), 1),
+    },
+    tips,
+    warnings,
+    // Echo the resolved route so a re-plan from the UI keeps the same order and days.
+    request: {
+      ...req,
+      destinations: cities.map((c) => ({ query: c.dest.id, days: c.days })),
+      days: undefined,
+      optimizeRoute: false,
+    },
+  };
+}

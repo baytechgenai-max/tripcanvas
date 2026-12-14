@@ -1,0 +1,2710 @@
+[
+  {
+    "id": "bangkok",
+    "name": "Bangkok",
+    "aliases": [
+      "Krung Thep",
+      "Krung Thep Maha Nakhon",
+      "กรุงเทพ",
+      "BKK"
+    ],
+    "country": "Thailand",
+    "countryCode": "TH",
+    "region": "asia",
+    "lat": 13.7563,
+    "lon": 100.5018,
+    "timezone": "Asia/Bangkok",
+    "currency": "THB",
+    "languages": [
+      "Thai"
+    ],
+    "airport": "BKK",
+    "tagline": "Gilded temples, river ferries and street food that runs past midnight.",
+    "tags": [
+      "food",
+      "culture",
+      "nightlife",
+      "shopping",
+      "city",
+      "budget",
+      "architecture"
+    ],
+    "bestMonths": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "climate": {
+      "avgHighC": [
+        32,
+        33,
+        34,
+        35,
+        34,
+        33,
+        33,
+        33,
+        32,
+        32,
+        32,
+        31
+      ],
+      "rainyDays": [
+        1,
+        3,
+        4,
+        7,
+        16,
+        16,
+        18,
+        20,
+        21,
+        17,
+        6,
+        1
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 25,
+        "food": 12,
+        "transport": 5,
+        "activities": 8
+      },
+      "mid": {
+        "stay": 80,
+        "food": 30,
+        "transport": 10,
+        "activities": 20
+      },
+      "luxury": {
+        "stay": 280,
+        "food": 90,
+        "transport": 30,
+        "activities": 60
+      }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      {
+        "id": "bangkok-grand-palace",
+        "name": "Grand Palace and Wat Phra Kaew",
+        "lat": 13.75,
+        "lon": 100.4913,
+        "category": "landmark",
+        "durationHours": 2.5,
+        "costUSD": 15,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "culture"
+        ],
+        "neighborhood": "Rattanakosin",
+        "blurb": "Former royal residence housing the Emerald Buddha; cover shoulders and knees and arrive at the 8:30 opening."
+      },
+      {
+        "id": "bangkok-wat-pho",
+        "name": "Wat Pho",
+        "lat": 13.7465,
+        "lon": 100.493,
+        "category": "temple",
+        "durationHours": 1.5,
+        "costUSD": 9,
+        "bestTime": "morning",
+        "tags": [
+          "culture",
+          "architecture",
+          "wellness"
+        ],
+        "neighborhood": "Rattanakosin",
+        "blurb": "Home of the 46 m gilded Reclining Buddha and a traditional massage school; a short walk south of the palace."
+      },
+      {
+        "id": "bangkok-wat-arun",
+        "name": "Wat Arun",
+        "lat": 13.7437,
+        "lon": 100.4889,
+        "category": "temple",
+        "durationHours": 1,
+        "costUSD": 6,
+        "bestTime": "afternoon",
+        "tags": [
+          "architecture",
+          "photography",
+          "culture"
+        ],
+        "neighborhood": "Thonburi",
+        "blurb": "Porcelain-studded riverside prang you can partly climb; take the cross-river ferry from Tha Tien pier."
+      },
+      {
+        "id": "bangkok-chatuchak-market",
+        "name": "Chatuchak Weekend Market",
+        "lat": 13.7999,
+        "lon": 100.5503,
+        "category": "market",
+        "durationHours": 3,
+        "costUSD": 15,
+        "bestTime": "morning",
+        "tags": [
+          "shopping",
+          "food",
+          "budget"
+        ],
+        "neighborhood": "Chatuchak",
+        "blurb": "Vast weekend market with around 15,000 stalls; go before 11:00 for cooler aisles and take the MRT to Kamphaeng Phet."
+      },
+      {
+        "id": "bangkok-yaowarat",
+        "name": "Yaowarat Road (Chinatown)",
+        "lat": 13.7411,
+        "lon": 100.5083,
+        "category": "food",
+        "durationHours": 2,
+        "costUSD": 15,
+        "bestTime": "evening",
+        "tags": [
+          "food",
+          "nightlife",
+          "city"
+        ],
+        "neighborhood": "Chinatown",
+        "blurb": "Chinatown's main road turns into a street-food strip after dark; graze on seafood, noodles and mango sticky rice."
+      },
+      {
+        "id": "bangkok-jim-thompson-house",
+        "name": "Jim Thompson House",
+        "lat": 13.7492,
+        "lon": 100.5283,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 7,
+        "bestTime": "afternoon",
+        "tags": [
+          "art",
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Pathum Wan",
+        "blurb": "Teak houses and Asian art collected by the American silk trader; entry is by guided tour only."
+      },
+      {
+        "id": "bangkok-lumphini-park",
+        "name": "Lumphini Park",
+        "lat": 13.7307,
+        "lon": 100.5418,
+        "category": "nature",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "nature",
+          "family",
+          "wildlife"
+        ],
+        "neighborhood": "Silom",
+        "blurb": "Central park with a boating lake and free-roaming monitor lizards; best late afternoon when the joggers come out."
+      },
+      {
+        "id": "bangkok-khao-san-road",
+        "name": "Khao San Road",
+        "lat": 13.7589,
+        "lon": 100.4974,
+        "category": "nightlife",
+        "durationHours": 2,
+        "costUSD": 15,
+        "bestTime": "evening",
+        "tags": [
+          "nightlife",
+          "budget",
+          "music"
+        ],
+        "neighborhood": "Banglamphu",
+        "blurb": "Backpacker strip of bars, street snacks and cheap massages; loud after 21:00, quieter on parallel Soi Rambuttri."
+      },
+      {
+        "id": "bangkok-wat-saket",
+        "name": "Wat Saket (Golden Mount)",
+        "lat": 13.7538,
+        "lon": 100.5066,
+        "category": "viewpoint",
+        "durationHours": 1,
+        "costUSD": 3,
+        "bestTime": "morning",
+        "tags": [
+          "culture",
+          "photography",
+          "city"
+        ],
+        "neighborhood": "Pom Prap",
+        "blurb": "Gilded chedi on an artificial hill with 360-degree old-town views; about 340 steps up, coolest before 9:00."
+      },
+      {
+        "id": "bangkok-ayutthaya",
+        "name": "Ayutthaya Historical Park",
+        "lat": 14.357,
+        "lon": 100.568,
+        "category": "landmark",
+        "durationHours": 6,
+        "costUSD": 12,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "Ayutthaya",
+        "blurb": "Ruined temples of the old Siamese capital, 80 km north; go by train and rent a bicycle or tuk-tuk on arrival."
+      },
+      {
+        "id": "bangkok-national-museum",
+        "name": "Bangkok National Museum",
+        "lat": 13.7575,
+        "lon": 100.4922,
+        "category": "museum",
+        "durationHours": 2,
+        "costUSD": 6,
+        "bestTime": "afternoon",
+        "closedDays": [
+          1,
+          2
+        ],
+        "tags": [
+          "history",
+          "art",
+          "culture"
+        ],
+        "neighborhood": "Rattanakosin",
+        "blurb": "Thailand's largest museum of royal regalia and Buddhist art, in a former palace by Sanam Luang; closed Monday and Tuesday."
+      },
+      {
+        "id": "bangkok-wat-traimit",
+        "name": "Wat Traimit (Golden Buddha)",
+        "lat": 13.7377,
+        "lon": 100.5136,
+        "category": "temple",
+        "durationHours": 1,
+        "costUSD": 3,
+        "bestTime": "afternoon",
+        "tags": [
+          "culture",
+          "history",
+          "art"
+        ],
+        "neighborhood": "Chinatown",
+        "blurb": "Temple holding a 5.5-tonne solid gold Buddha at the east end of Yaowarat Road; closes at 17:00, so go before dinner."
+      },
+      {
+        "id": "bangkok-benjakitti-park",
+        "name": "Benjakitti Park",
+        "lat": 13.73,
+        "lon": 100.558,
+        "category": "nature",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "nature",
+          "city",
+          "photography"
+        ],
+        "neighborhood": "Khlong Toei",
+        "blurb": "Lakeside park with elevated walkways over wetland; linked to Lumphini Park by a 1.3 km green footbridge."
+      },
+      {
+        "id": "bangkok-pak-khlong-talat",
+        "name": "Pak Khlong Talat (Flower Market)",
+        "lat": 13.7414,
+        "lon": 100.4965,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 3,
+        "bestTime": "any",
+        "tags": [
+          "shopping",
+          "photography",
+          "culture"
+        ],
+        "neighborhood": "Pak Khlong Talat",
+        "blurb": "Bangkok's 24-hour wholesale flower market of jasmine garlands and orchids; a 10-minute walk south of Wat Pho."
+      }
+    ],
+    "tips": [
+      "Use BTS, MRT and Chao Phraya boats to dodge traffic; insist on the meter in taxis or book through Grab or Bolt.",
+      "Temples require covered shoulders and knees; carry a light scarf or long trousers for the Grand Palace.",
+      "Ignore anyone who says the palace is closed today; it is a common tuk-tuk scam."
+    ]
+  },
+  {
+    "id": "chiang-mai",
+    "name": "Chiang Mai",
+    "aliases": [
+      "Chiangmai",
+      "Chieng Mai",
+      "เชียงใหม่"
+    ],
+    "country": "Thailand",
+    "countryCode": "TH",
+    "region": "asia",
+    "lat": 18.7883,
+    "lon": 98.9853,
+    "timezone": "Asia/Bangkok",
+    "currency": "THB",
+    "languages": [
+      "Thai",
+      "Northern Thai"
+    ],
+    "airport": "CNX",
+    "tagline": "A moated old city of temples, night markets and green mountains on the doorstep.",
+    "tags": [
+      "culture",
+      "food",
+      "nature",
+      "budget",
+      "wellness",
+      "hiking",
+      "history",
+      "wildlife"
+    ],
+    "bestMonths": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "climate": {
+      "avgHighC": [
+        30,
+        33,
+        35,
+        36,
+        34,
+        33,
+        32,
+        31,
+        32,
+        31,
+        30,
+        28
+      ],
+      "rainyDays": [
+        1,
+        1,
+        2,
+        6,
+        15,
+        17,
+        19,
+        21,
+        18,
+        12,
+        5,
+        1
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 18,
+        "food": 10,
+        "transport": 4,
+        "activities": 8
+      },
+      "mid": {
+        "stay": 55,
+        "food": 25,
+        "transport": 8,
+        "activities": 20
+      },
+      "luxury": {
+        "stay": 220,
+        "food": 70,
+        "transport": 25,
+        "activities": 60
+      }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      {
+        "id": "chiang-mai-doi-suthep",
+        "name": "Wat Phra That Doi Suthep",
+        "lat": 18.8049,
+        "lon": 98.9216,
+        "category": "temple",
+        "durationHours": 2,
+        "costUSD": 1,
+        "bestTime": "morning",
+        "tags": [
+          "culture",
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "Doi Suthep",
+        "blurb": "Gilded hilltop temple reached by 306 naga-lined steps; shared red songthaews leave from the zoo and Chang Phuak Gate."
+      },
+      {
+        "id": "chiang-mai-wat-chedi-luang",
+        "name": "Wat Chedi Luang",
+        "lat": 18.787,
+        "lon": 98.9866,
+        "category": "temple",
+        "durationHours": 1,
+        "costUSD": 1.5,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "culture",
+          "architecture"
+        ],
+        "neighborhood": "Old City",
+        "blurb": "Ruined 15th-century brick chedi in the Old City; monks hold informal 'monk chat' sessions for visitors here."
+      },
+      {
+        "id": "chiang-mai-wat-phra-singh",
+        "name": "Wat Phra Singh",
+        "lat": 18.7885,
+        "lon": 98.9813,
+        "category": "temple",
+        "durationHours": 1,
+        "costUSD": 1.5,
+        "bestTime": "morning",
+        "tags": [
+          "culture",
+          "art",
+          "architecture"
+        ],
+        "neighborhood": "Old City",
+        "blurb": "The Old City's most revered temple, with fine Lanna murals in the small Lai Kham chapel; dress modestly."
+      },
+      {
+        "id": "chiang-mai-sunday-walking-street",
+        "name": "Sunday Walking Street",
+        "lat": 18.7879,
+        "lon": 98.99,
+        "category": "market",
+        "durationHours": 2,
+        "costUSD": 10,
+        "bestTime": "evening",
+        "closedDays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "tags": [
+          "shopping",
+          "food",
+          "culture"
+        ],
+        "neighborhood": "Old City",
+        "blurb": "Sunday-only night market along Ratchadamnoen Road with crafts and snacks; come by 17:00 before it packs out."
+      },
+      {
+        "id": "chiang-mai-elephant-nature-park",
+        "name": "Elephant Nature Park",
+        "lat": 19.2146,
+        "lon": 98.8599,
+        "category": "experience",
+        "durationHours": 8,
+        "costUSD": 75,
+        "bestTime": "morning",
+        "tags": [
+          "wildlife",
+          "nature",
+          "family"
+        ],
+        "neighborhood": "Mae Taeng",
+        "blurb": "Rescue sanctuary for elephants with no riding; day visits include transfers and lunch and must be booked ahead."
+      },
+      {
+        "id": "chiang-mai-doi-inthanon",
+        "name": "Doi Inthanon National Park",
+        "lat": 18.588,
+        "lon": 98.487,
+        "category": "nature",
+        "durationHours": 8,
+        "costUSD": 9,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "hiking",
+          "photography"
+        ],
+        "neighborhood": "Chom Thong",
+        "blurb": "Thailand's highest peak at 2,565 m with twin royal pagodas and waterfalls; bring a jacket, it is cold on top."
+      },
+      {
+        "id": "chiang-mai-warorot-market",
+        "name": "Warorot Market (Kad Luang)",
+        "lat": 18.7903,
+        "lon": 99.0008,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 5,
+        "bestTime": "any",
+        "tags": [
+          "food",
+          "shopping",
+          "budget"
+        ],
+        "neighborhood": "Chang Moi",
+        "blurb": "Three-storey local market for northern sausage, dried fruit and curry pastes; cheapest place for edible souvenirs."
+      },
+      {
+        "id": "chiang-mai-nimman",
+        "name": "Nimmanhaemin Road",
+        "lat": 18.799,
+        "lon": 98.968,
+        "category": "neighborhood",
+        "durationHours": 2,
+        "costUSD": 15,
+        "bestTime": "evening",
+        "tags": [
+          "food",
+          "shopping",
+          "nightlife"
+        ],
+        "neighborhood": "Nimman",
+        "blurb": "Cafe and boutique district of narrow sois near the university; good for coffee by day and bars after dark."
+      },
+      {
+        "id": "chiang-mai-wat-umong",
+        "name": "Wat Umong",
+        "lat": 18.7832,
+        "lon": 98.9512,
+        "category": "temple",
+        "durationHours": 1.5,
+        "costUSD": 1,
+        "bestTime": "morning",
+        "tags": [
+          "culture",
+          "history",
+          "nature"
+        ],
+        "neighborhood": "Suthep",
+        "blurb": "Forest temple with 14th-century brick meditation tunnels and a pond; songthaews rarely pass, so book a ride back."
+      },
+      {
+        "id": "chiang-mai-wat-pha-lat",
+        "name": "Wat Pha Lat (Monk's Trail)",
+        "lat": 18.7998,
+        "lon": 98.9336,
+        "category": "nature",
+        "durationHours": 2,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "hiking",
+          "nature",
+          "culture"
+        ],
+        "neighborhood": "Doi Suthep",
+        "blurb": "Jungle temple by a stream, reached by a 45-minute forest trail from the end of Suthep Road; wear proper shoes."
+      },
+      {
+        "id": "chiang-mai-wat-chiang-man",
+        "name": "Wat Chiang Man",
+        "lat": 18.7938,
+        "lon": 98.9893,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture",
+          "architecture"
+        ],
+        "neighborhood": "Old City",
+        "blurb": "The city's oldest temple, founded in 1296, with an elephant-ringed chedi; free and quiet, in the Old City's northeast corner."
+      },
+      {
+        "id": "chiang-mai-city-arts-cultural-centre",
+        "name": "Chiang Mai City Arts and Cultural Centre",
+        "lat": 18.7903,
+        "lon": 98.9873,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 3,
+        "bestTime": "afternoon",
+        "closedDays": [
+          1
+        ],
+        "tags": [
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Old City",
+        "blurb": "City history museum in the old provincial hall behind the Three Kings Monument; air-conditioned and closed Mondays."
+      },
+      {
+        "id": "chiang-mai-royal-park-rajapruek",
+        "name": "Royal Park Rajapruek",
+        "lat": 18.748,
+        "lon": 98.925,
+        "category": "nature",
+        "durationHours": 2.5,
+        "costUSD": 6,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "family",
+          "photography"
+        ],
+        "neighborhood": "Mae Hia",
+        "blurb": "Large botanical park built for the 2006 flower expo around a Lanna-style royal pavilion; the tram saves hot walking."
+      },
+      {
+        "id": "chiang-mai-night-bazaar",
+        "name": "Chiang Mai Night Bazaar",
+        "lat": 18.7853,
+        "lon": 99.0003,
+        "category": "market",
+        "durationHours": 2,
+        "costUSD": 10,
+        "bestTime": "evening",
+        "tags": [
+          "shopping",
+          "food",
+          "nightlife"
+        ],
+        "neighborhood": "Chang Khlan",
+        "blurb": "Nightly market along Chang Khlan Road for clothes, crafts and food courts; stalls set up from about 18:00."
+      }
+    ],
+    "tips": [
+      "Avoid mid-February to early April if you can: crop burning brings heavy smoke and poor air quality.",
+      "Red songthaews work as shared taxis; flag one, state your stop and expect about 30-40 baht inside the city.",
+      "The Old City is about 1.5 km square and walkable; rent a bicycle for the moat loop."
+    ]
+  },
+  {
+    "id": "singapore",
+    "name": "Singapore",
+    "aliases": [
+      "Singapura",
+      "Lion City",
+      "新加坡",
+      "SG"
+    ],
+    "country": "Singapore",
+    "countryCode": "SG",
+    "region": "asia",
+    "lat": 1.2903,
+    "lon": 103.8519,
+    "timezone": "Asia/Singapore",
+    "currency": "SGD",
+    "languages": [
+      "English",
+      "Mandarin",
+      "Malay",
+      "Tamil"
+    ],
+    "airport": "SIN",
+    "tagline": "A garden city of hawker centres, skyline views and four cultures on one island.",
+    "tags": [
+      "food",
+      "city",
+      "architecture",
+      "shopping",
+      "family",
+      "luxury",
+      "nature",
+      "wildlife"
+    ],
+    "bestMonths": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "climate": {
+      "avgHighC": [
+        30,
+        31,
+        32,
+        32,
+        32,
+        32,
+        31,
+        31,
+        31,
+        31,
+        31,
+        30
+      ],
+      "rainyDays": [
+        13,
+        8,
+        13,
+        14,
+        14,
+        12,
+        13,
+        14,
+        13,
+        15,
+        19,
+        19
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 70,
+        "food": 20,
+        "transport": 8,
+        "activities": 10
+      },
+      "mid": {
+        "stay": 190,
+        "food": 50,
+        "transport": 12,
+        "activities": 35
+      },
+      "luxury": {
+        "stay": 500,
+        "food": 150,
+        "transport": 40,
+        "activities": 90
+      }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      {
+        "id": "singapore-gardens-by-the-bay",
+        "name": "Gardens by the Bay",
+        "lat": 1.2816,
+        "lon": 103.8636,
+        "category": "nature",
+        "durationHours": 2.5,
+        "costUSD": 35,
+        "bestTime": "evening",
+        "tags": [
+          "nature",
+          "architecture",
+          "family",
+          "photography"
+        ],
+        "neighborhood": "Marina Bay",
+        "blurb": "Supertree grove and two cooled glass conservatories; the free light show runs nightly at 19:45 and 20:45."
+      },
+      {
+        "id": "singapore-marina-bay-sands-skypark",
+        "name": "Marina Bay Sands SkyPark",
+        "lat": 1.2834,
+        "lon": 103.8607,
+        "category": "viewpoint",
+        "durationHours": 1,
+        "costUSD": 26,
+        "bestTime": "afternoon",
+        "tags": [
+          "city",
+          "photography",
+          "luxury"
+        ],
+        "neighborhood": "Marina Bay",
+        "blurb": "Observation deck 57 floors up on the hotel's rooftop with skyline and strait views; book a timed slot online."
+      },
+      {
+        "id": "singapore-merlion-park",
+        "name": "Merlion Park",
+        "lat": 1.2868,
+        "lon": 103.8545,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "city",
+          "photography"
+        ],
+        "neighborhood": "Marina Bay",
+        "blurb": "Half-lion, half-fish fountain facing Marina Bay; pair it with a walk around the bay promenade."
+      },
+      {
+        "id": "singapore-botanic-gardens",
+        "name": "Singapore Botanic Gardens",
+        "lat": 1.3138,
+        "lon": 103.8159,
+        "category": "nature",
+        "durationHours": 2,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "family",
+          "history"
+        ],
+        "neighborhood": "Tanglin",
+        "blurb": "UNESCO-listed 19th-century gardens, free to enter; the National Orchid Garden inside charges a small fee."
+      },
+      {
+        "id": "singapore-maxwell-food-centre",
+        "name": "Maxwell Food Centre",
+        "lat": 1.2803,
+        "lon": 103.8447,
+        "category": "food",
+        "durationHours": 1,
+        "costUSD": 6,
+        "bestTime": "afternoon",
+        "tags": [
+          "food",
+          "budget",
+          "culture"
+        ],
+        "neighborhood": "Chinatown",
+        "blurb": "Classic hawker centre near Chinatown known for chicken rice; bring cash and expect queues at lunch."
+      },
+      {
+        "id": "singapore-buddha-tooth-relic-temple",
+        "name": "Buddha Tooth Relic Temple",
+        "lat": 1.2815,
+        "lon": 103.8442,
+        "category": "temple",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "culture",
+          "architecture"
+        ],
+        "neighborhood": "Chinatown",
+        "blurb": "Tang-style Chinatown temple with a rooftop garden and relic chamber; free entry, shoulders and knees covered."
+      },
+      {
+        "id": "singapore-little-india",
+        "name": "Little India",
+        "lat": 1.3066,
+        "lon": 103.8518,
+        "category": "neighborhood",
+        "durationHours": 2,
+        "costUSD": 10,
+        "bestTime": "afternoon",
+        "tags": [
+          "culture",
+          "food",
+          "shopping"
+        ],
+        "neighborhood": "Little India",
+        "blurb": "Shophouse district of temples, spice shops and curry houses along Serangoon Road; start at Tekka Centre."
+      },
+      {
+        "id": "singapore-night-safari",
+        "name": "Night Safari",
+        "lat": 1.4022,
+        "lon": 103.7881,
+        "category": "experience",
+        "durationHours": 3,
+        "costUSD": 42,
+        "bestTime": "evening",
+        "tags": [
+          "wildlife",
+          "family",
+          "nature"
+        ],
+        "neighborhood": "Mandai",
+        "blurb": "Nocturnal zoo seen by tram and walking trails; book a timed entry and allow 40 minutes to get there."
+      },
+      {
+        "id": "singapore-national-gallery",
+        "name": "National Gallery Singapore",
+        "lat": 1.2902,
+        "lon": 103.8515,
+        "category": "museum",
+        "durationHours": 2.5,
+        "costUSD": 15,
+        "bestTime": "afternoon",
+        "tags": [
+          "art",
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Civic District",
+        "blurb": "Southeast Asian art in the former Supreme Court and City Hall; the rooftop deck overlooking the Padang is free."
+      },
+      {
+        "id": "singapore-kampong-glam",
+        "name": "Kampong Glam and Sultan Mosque",
+        "lat": 1.3022,
+        "lon": 103.859,
+        "category": "neighborhood",
+        "durationHours": 2,
+        "costUSD": 10,
+        "bestTime": "any",
+        "tags": [
+          "culture",
+          "shopping",
+          "food",
+          "architecture"
+        ],
+        "neighborhood": "Kampong Glam",
+        "blurb": "Malay-Arab quarter around the gold-domed Sultan Mosque, with Haji Lane's shops and murals; the mosque shuts at prayer times."
+      },
+      {
+        "id": "singapore-sentosa",
+        "name": "Sentosa Island",
+        "lat": 1.2493,
+        "lon": 103.8222,
+        "category": "beach",
+        "durationHours": 4,
+        "costUSD": 4,
+        "bestTime": "afternoon",
+        "tags": [
+          "beach",
+          "family"
+        ],
+        "neighborhood": "Sentosa",
+        "blurb": "Resort island with three man-made beaches linked by a free shuttle; walk over on the boardwalk from VivoCity or ride the monorail."
+      },
+      {
+        "id": "singapore-fort-canning-park",
+        "name": "Fort Canning Park",
+        "lat": 1.2945,
+        "lon": 103.846,
+        "category": "nature",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "history"
+        ],
+        "neighborhood": "Civic District",
+        "blurb": "Hilltop park with colonial gates, a spice garden and the Battlebox wartime bunker; shaded paths, 10 minutes from the National Gallery."
+      },
+      {
+        "id": "singapore-joo-chiat-katong",
+        "name": "Joo Chiat and Katong",
+        "lat": 1.3128,
+        "lon": 103.9015,
+        "category": "neighborhood",
+        "durationHours": 2,
+        "costUSD": 10,
+        "bestTime": "morning",
+        "tags": [
+          "culture",
+          "food",
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "Katong",
+        "blurb": "Peranakan district of pastel shophouses on Koon Seng Road and laksa stalls on East Coast Road; MRT to Marine Parade."
+      },
+      {
+        "id": "singapore-macritchie-treetop-walk",
+        "name": "MacRitchie TreeTop Walk",
+        "lat": 1.3607,
+        "lon": 103.8125,
+        "category": "nature",
+        "durationHours": 4,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "closedDays": [
+          1
+        ],
+        "tags": [
+          "hiking",
+          "nature",
+          "wildlife"
+        ],
+        "neighborhood": "Central Catchment",
+        "blurb": "Rainforest loop to a 250 m suspension bridge in the canopy; about 7 km return from Venus Drive, bridge closed Mondays."
+      }
+    ],
+    "tips": [
+      "Tap a contactless bank card on MRT and buses; no need to buy a transit card for a short stay.",
+      "Hawker centres are the best-value meals; return your tray, and a packet of tissues on a table means it is taken.",
+      "Carry an umbrella all year; showers are short but heavy, especially November to January."
+    ]
+  },
+  {
+    "id": "bali",
+    "name": "Bali",
+    "aliases": [
+      "Ubud",
+      "Denpasar",
+      "Seminyak",
+      "Kuta",
+      "Canggu",
+      "Pulau Bali"
+    ],
+    "country": "Indonesia",
+    "countryCode": "ID",
+    "region": "asia",
+    "lat": -8.5069,
+    "lon": 115.2625,
+    "timezone": "Asia/Makassar",
+    "currency": "IDR",
+    "languages": [
+      "Indonesian",
+      "Balinese"
+    ],
+    "airport": "DPS",
+    "tagline": "Rice terraces, water temples and surf beaches on Indonesia's Hindu island.",
+    "tags": [
+      "beach",
+      "culture",
+      "nature",
+      "wellness",
+      "romance",
+      "adventure",
+      "photography",
+      "hiking"
+    ],
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "climate": {
+      "avgHighC": [
+        30,
+        30,
+        31,
+        31,
+        30,
+        29,
+        29,
+        29,
+        30,
+        31,
+        31,
+        30
+      ],
+      "rainyDays": [
+        18,
+        16,
+        14,
+        9,
+        6,
+        5,
+        4,
+        3,
+        4,
+        8,
+        12,
+        17
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 25,
+        "food": 12,
+        "transport": 8,
+        "activities": 10
+      },
+      "mid": {
+        "stay": 80,
+        "food": 30,
+        "transport": 20,
+        "activities": 25
+      },
+      "luxury": {
+        "stay": 350,
+        "food": 90,
+        "transport": 50,
+        "activities": 80
+      }
+    },
+    "minDays": 4,
+    "idealDays": 7,
+    "pois": [
+      {
+        "id": "bali-tegallalang-rice-terraces",
+        "name": "Tegallalang Rice Terraces",
+        "lat": -8.4312,
+        "lon": 115.2793,
+        "category": "nature",
+        "durationHours": 1.5,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "photography",
+          "culture"
+        ],
+        "neighborhood": "Tegallalang",
+        "blurb": "Stepped rice paddies 20 minutes north of Ubud; arrive before 9:00 for soft light and fewer tour buses."
+      },
+      {
+        "id": "bali-uluwatu-temple",
+        "name": "Uluwatu Temple",
+        "lat": -8.8291,
+        "lon": 115.0849,
+        "category": "temple",
+        "durationHours": 2.5,
+        "costUSD": 13,
+        "bestTime": "evening",
+        "tags": [
+          "culture",
+          "photography",
+          "music"
+        ],
+        "neighborhood": "Uluwatu",
+        "blurb": "Clifftop sea temple 70 m above the surf; the sunset kecak dance sells out, so buy tickets by 17:00."
+      },
+      {
+        "id": "bali-tanah-lot",
+        "name": "Tanah Lot",
+        "lat": -8.6212,
+        "lon": 115.0868,
+        "category": "temple",
+        "durationHours": 1.5,
+        "costUSD": 5,
+        "bestTime": "afternoon",
+        "tags": [
+          "culture",
+          "photography",
+          "romance"
+        ],
+        "neighborhood": "Tabanan",
+        "blurb": "Sea temple on a tidal rock outcrop; visit near low tide to walk to its base and stay for sunset."
+      },
+      {
+        "id": "bali-sacred-monkey-forest",
+        "name": "Sacred Monkey Forest Sanctuary",
+        "lat": -8.5188,
+        "lon": 115.2585,
+        "category": "nature",
+        "durationHours": 1.5,
+        "costUSD": 6,
+        "bestTime": "afternoon",
+        "tags": [
+          "wildlife",
+          "nature",
+          "family"
+        ],
+        "neighborhood": "Ubud",
+        "blurb": "Forested temple complex with hundreds of long-tailed macaques; keep food, sunglasses and loose items packed away."
+      },
+      {
+        "id": "bali-tirta-empul",
+        "name": "Tirta Empul",
+        "lat": -8.4156,
+        "lon": 115.3153,
+        "category": "temple",
+        "durationHours": 1.5,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "culture",
+          "wellness",
+          "history"
+        ],
+        "neighborhood": "Tampaksiring",
+        "blurb": "Spring-fed water temple where Balinese bathe for purification; sarongs are lent at the gate."
+      },
+      {
+        "id": "bali-mount-batur",
+        "name": "Mount Batur Sunrise Trek",
+        "lat": -8.242,
+        "lon": 115.375,
+        "category": "nature",
+        "durationHours": 6,
+        "costUSD": 45,
+        "bestTime": "morning",
+        "startTime": "03:30",
+        "tags": [
+          "hiking",
+          "adventure",
+          "nature",
+          "photography"
+        ],
+        "neighborhood": "Kintamani",
+        "blurb": "Active 1,717 m volcano climbed before dawn for sunrise over the caldera lake; about 2 hours up with a guide."
+      },
+      {
+        "id": "bali-ubud-art-market",
+        "name": "Ubud Art Market",
+        "lat": -8.5069,
+        "lon": 115.2626,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 10,
+        "bestTime": "any",
+        "tags": [
+          "shopping",
+          "art",
+          "culture"
+        ],
+        "neighborhood": "Ubud",
+        "blurb": "Stalls of baskets, sarongs and woodcarving opposite Ubud Palace; bargain politely, starting near half the asking price."
+      },
+      {
+        "id": "bali-seminyak-beach",
+        "name": "Seminyak Beach",
+        "lat": -8.6913,
+        "lon": 115.156,
+        "category": "beach",
+        "durationHours": 3,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "beach",
+          "nightlife",
+          "romance"
+        ],
+        "neighborhood": "Seminyak",
+        "blurb": "Wide grey-sand surf beach lined with beanbag bars; strong currents, so swim between the flags."
+      },
+      {
+        "id": "bali-ulun-danu-beratan",
+        "name": "Ulun Danu Beratan Temple",
+        "lat": -8.2752,
+        "lon": 115.1668,
+        "category": "temple",
+        "durationHours": 1.5,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "culture",
+          "photography",
+          "architecture"
+        ],
+        "neighborhood": "Bedugul",
+        "blurb": "Lake temple with tiered shrines that seem to float on Lake Beratan at 1,200 m; bring a layer and come before the midday mist."
+      },
+      {
+        "id": "bali-jatiluwih-rice-terraces",
+        "name": "Jatiluwih Rice Terraces",
+        "lat": -8.3703,
+        "lon": 115.1315,
+        "category": "nature",
+        "durationHours": 2,
+        "costUSD": 3.5,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "hiking",
+          "photography"
+        ],
+        "neighborhood": "Jatiluwih",
+        "blurb": "UNESCO-listed subak rice terraces, far wider and quieter than Tegallalang; marked walking loops take 45 minutes to 3 hours."
+      },
+      {
+        "id": "bali-tirta-gangga",
+        "name": "Tirta Gangga Water Palace",
+        "lat": -8.412,
+        "lon": 115.5873,
+        "category": "landmark",
+        "durationHours": 1.5,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "photography",
+          "culture"
+        ],
+        "neighborhood": "Karangasem",
+        "blurb": "Royal water garden of fountains, koi ponds and stepping stones from 1946; about 2 hours' drive east of Ubud."
+      },
+      {
+        "id": "bali-campuhan-ridge-walk",
+        "name": "Campuhan Ridge Walk",
+        "lat": -8.5038,
+        "lon": 115.2546,
+        "category": "nature",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "hiking",
+          "nature",
+          "photography"
+        ],
+        "neighborhood": "Ubud",
+        "blurb": "Paved 2 km ridge path through tall grass starting by Gunung Lebah temple; no shade, so walk before 8:00 or near dusk."
+      },
+      {
+        "id": "bali-goa-gajah",
+        "name": "Goa Gajah (Elephant Cave)",
+        "lat": -8.5234,
+        "lon": 115.2871,
+        "category": "temple",
+        "durationHours": 1,
+        "costUSD": 3.5,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Bedulu",
+        "blurb": "Cave shrine roughly 1,000 years old, entered through a carved demon's mouth, with bathing pools; 10 minutes' drive from Ubud."
+      },
+      {
+        "id": "bali-sanur-beach",
+        "name": "Sanur Beach",
+        "lat": -8.6835,
+        "lon": 115.2655,
+        "category": "beach",
+        "durationHours": 3,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "beach",
+          "family"
+        ],
+        "neighborhood": "Sanur",
+        "blurb": "Calm reef-sheltered beach with a 5 km paved seafront path for walking or cycling; the east-facing shore suits sunrise."
+      }
+    ],
+    "tips": [
+      "Traffic is slow: plan one area per day and allow 1.5 hours between Ubud and the south coast.",
+      "Wear a sarong and sash at temples; most lend or rent them at the entrance.",
+      "Foreign visitors pay a one-off 150,000 IDR tourist levy; pay online before arrival and keep the QR code.",
+      "Do not drink tap water, and use ride-hailing apps or a booked driver rather than unmetered street taxis."
+    ]
+  },
+  {
+    "id": "hanoi",
+    "name": "Hanoi",
+    "aliases": [
+      "Ha Noi",
+      "Hà Nội",
+      "Thang Long"
+    ],
+    "country": "Vietnam",
+    "countryCode": "VN",
+    "region": "asia",
+    "lat": 21.0285,
+    "lon": 105.8542,
+    "timezone": "Asia/Ho_Chi_Minh",
+    "currency": "VND",
+    "languages": [
+      "Vietnamese"
+    ],
+    "airport": "HAN",
+    "tagline": "A thousand-year-old capital of lakes, tube houses and pho at dawn.",
+    "tags": [
+      "food",
+      "culture",
+      "history",
+      "city",
+      "budget",
+      "architecture"
+    ],
+    "bestMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "climate": {
+      "avgHighC": [
+        20,
+        21,
+        23,
+        28,
+        32,
+        33,
+        33,
+        32,
+        31,
+        29,
+        25,
+        22
+      ],
+      "rainyDays": [
+        8,
+        11,
+        15,
+        13,
+        14,
+        15,
+        16,
+        17,
+        14,
+        9,
+        7,
+        5
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 18,
+        "food": 10,
+        "transport": 4,
+        "activities": 6
+      },
+      "mid": {
+        "stay": 60,
+        "food": 25,
+        "transport": 8,
+        "activities": 18
+      },
+      "luxury": {
+        "stay": 220,
+        "food": 70,
+        "transport": 25,
+        "activities": 50
+      }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      {
+        "id": "hanoi-hoan-kiem-lake",
+        "name": "Hoan Kiem Lake and Ngoc Son Temple",
+        "lat": 21.0288,
+        "lon": 105.8525,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "culture",
+          "city",
+          "photography"
+        ],
+        "neighborhood": "Hoan Kiem",
+        "blurb": "Lake at the city's heart with a red bridge to a small island temple; streets around it go car-free on weekends."
+      },
+      {
+        "id": "hanoi-old-quarter",
+        "name": "Old Quarter",
+        "lat": 21.034,
+        "lon": 105.85,
+        "category": "neighborhood",
+        "durationHours": 3,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "culture",
+          "food",
+          "shopping",
+          "city"
+        ],
+        "neighborhood": "Old Quarter",
+        "blurb": "Maze of 36 trade streets with tube houses, street food and scooters; explore on foot and cross roads steadily."
+      },
+      {
+        "id": "hanoi-temple-of-literature",
+        "name": "Temple of Literature",
+        "lat": 21.0281,
+        "lon": 105.8357,
+        "category": "temple",
+        "durationHours": 1,
+        "costUSD": 3,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "culture"
+        ],
+        "neighborhood": "Dong Da",
+        "blurb": "Confucian temple founded in 1070, later Vietnam's first university; five calm courtyards, quietest at opening."
+      },
+      {
+        "id": "hanoi-ho-chi-minh-mausoleum",
+        "name": "Ho Chi Minh Mausoleum",
+        "lat": 21.0368,
+        "lon": 105.8346,
+        "category": "landmark",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "closedDays": [
+          1,
+          5
+        ],
+        "tags": [
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Ba Dinh",
+        "blurb": "Granite tomb of Ho Chi Minh on Ba Dinh Square; open mornings only, closed Monday and Friday, dress modestly."
+      },
+      {
+        "id": "hanoi-hoa-lo-prison",
+        "name": "Hoa Lo Prison",
+        "lat": 21.0253,
+        "lon": 105.8466,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 2,
+        "bestTime": "afternoon",
+        "tags": [
+          "history"
+        ],
+        "neighborhood": "Hoan Kiem",
+        "blurb": "Remains of the French colonial prison later nicknamed the Hanoi Hilton; the audio guide is worth the extra fee."
+      },
+      {
+        "id": "hanoi-water-puppet-theatre",
+        "name": "Thang Long Water Puppet Theatre",
+        "lat": 21.0317,
+        "lon": 105.8534,
+        "category": "experience",
+        "durationHours": 1,
+        "costUSD": 6,
+        "bestTime": "evening",
+        "tags": [
+          "culture",
+          "music",
+          "family"
+        ],
+        "neighborhood": "Hoan Kiem",
+        "blurb": "50-minute show of lacquered puppets on water with live folk music; book same-day seats at the lakeside box office."
+      },
+      {
+        "id": "hanoi-dong-xuan-market",
+        "name": "Dong Xuan Market",
+        "lat": 21.0382,
+        "lon": 105.8496,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 5,
+        "bestTime": "any",
+        "tags": [
+          "shopping",
+          "food",
+          "budget"
+        ],
+        "neighborhood": "Old Quarter",
+        "blurb": "Hanoi's largest covered market, mostly wholesale; the alley beside it has cheap bun cha and noodle stalls."
+      },
+      {
+        "id": "hanoi-museum-of-ethnology",
+        "name": "Vietnam Museum of Ethnology",
+        "lat": 21.0406,
+        "lon": 105.7987,
+        "category": "museum",
+        "durationHours": 2,
+        "costUSD": 2,
+        "bestTime": "afternoon",
+        "closedDays": [
+          1
+        ],
+        "tags": [
+          "culture",
+          "history",
+          "family"
+        ],
+        "neighborhood": "Cau Giay",
+        "blurb": "Indoor galleries plus full-size houses of Vietnam's 54 ethnic groups in the garden; closed Mondays, 20 min by taxi."
+      },
+      {
+        "id": "hanoi-imperial-citadel",
+        "name": "Imperial Citadel of Thang Long",
+        "lat": 21.0352,
+        "lon": 105.8403,
+        "category": "landmark",
+        "durationHours": 1.5,
+        "costUSD": 4,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Ba Dinh",
+        "blurb": "UNESCO-listed seat of Vietnamese dynasties with the Doan Mon gate and a wartime command bunker; 10 minutes' walk from the mausoleum."
+      },
+      {
+        "id": "hanoi-tran-quoc-pagoda",
+        "name": "Tran Quoc Pagoda",
+        "lat": 21.0479,
+        "lon": 105.8367,
+        "category": "temple",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "culture",
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "West Lake",
+        "blurb": "Hanoi's oldest pagoda, with an 11-tier red brick tower on a West Lake islet; free entry, best in late-afternoon light."
+      },
+      {
+        "id": "hanoi-womens-museum",
+        "name": "Vietnamese Women's Museum",
+        "lat": 21.0236,
+        "lon": 105.8519,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 1.5,
+        "bestTime": "any",
+        "tags": [
+          "culture",
+          "history"
+        ],
+        "neighborhood": "Hoan Kiem",
+        "blurb": "Well-labelled museum on women's roles in family life, war and fashion; a 10-minute walk south of Hoan Kiem Lake."
+      },
+      {
+        "id": "hanoi-st-josephs-cathedral",
+        "name": "St Joseph's Cathedral",
+        "lat": 21.0288,
+        "lon": 105.849,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "architecture",
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Hoan Kiem",
+        "blurb": "Neo-Gothic cathedral of 1886 west of Hoan Kiem Lake; interior opens around Mass times, and the square is lined with cafes."
+      },
+      {
+        "id": "hanoi-fine-arts-museum",
+        "name": "Vietnam Fine Arts Museum",
+        "lat": 21.0306,
+        "lon": 105.837,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 1.5,
+        "bestTime": "afternoon",
+        "tags": [
+          "art",
+          "culture",
+          "history"
+        ],
+        "neighborhood": "Ba Dinh",
+        "blurb": "Lacquer and silk paintings and Cham sculpture in a colonial-era building; directly north of the Temple of Literature."
+      },
+      {
+        "id": "hanoi-bat-trang",
+        "name": "Bat Trang Ceramics Village",
+        "lat": 20.9757,
+        "lon": 105.9125,
+        "category": "experience",
+        "durationHours": 4,
+        "costUSD": 8,
+        "bestTime": "morning",
+        "tags": [
+          "art",
+          "shopping",
+          "culture"
+        ],
+        "neighborhood": "Bat Trang",
+        "blurb": "Riverside pottery village 13 km southeast with kilns and a ceramics market; try the wheel at a workshop, bus 47A from Long Bien."
+      }
+    ],
+    "tips": [
+      "Cross streets at a slow, steady pace without stopping or darting; the scooters flow around you.",
+      "Use Grab for fixed-price car and motorbike rides; some street taxis have rigged meters.",
+      "December to February is cool, grey and drizzly; pack a light jacket."
+    ]
+  },
+  {
+    "id": "siem-reap",
+    "name": "Siem Reap",
+    "aliases": [
+      "Angkor Wat",
+      "Angkor",
+      "Siemreap",
+      "Siem Riep"
+    ],
+    "country": "Cambodia",
+    "countryCode": "KH",
+    "region": "asia",
+    "lat": 13.3618,
+    "lon": 103.8597,
+    "timezone": "Asia/Phnom_Penh",
+    "currency": "KHR",
+    "languages": [
+      "Khmer"
+    ],
+    "airport": "SAI",
+    "tagline": "Gateway to Angkor's temples, with a relaxed river town to come back to.",
+    "tags": [
+      "history",
+      "culture",
+      "architecture",
+      "photography",
+      "budget",
+      "adventure"
+    ],
+    "bestMonths": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "climate": {
+      "avgHighC": [
+        32,
+        33,
+        35,
+        36,
+        35,
+        33,
+        32,
+        32,
+        31,
+        31,
+        31,
+        31
+      ],
+      "rainyDays": [
+        1,
+        1,
+        3,
+        7,
+        15,
+        17,
+        18,
+        18,
+        19,
+        16,
+        7,
+        2
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 15,
+        "food": 10,
+        "transport": 8,
+        "activities": 20
+      },
+      "mid": {
+        "stay": 50,
+        "food": 22,
+        "transport": 15,
+        "activities": 30
+      },
+      "luxury": {
+        "stay": 220,
+        "food": 60,
+        "transport": 35,
+        "activities": 60
+      }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      {
+        "id": "siem-reap-angkor-wat",
+        "name": "Angkor Wat",
+        "lat": 13.4125,
+        "lon": 103.867,
+        "category": "temple",
+        "durationHours": 3,
+        "costUSD": 37,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "photography",
+          "culture"
+        ],
+        "neighborhood": "Angkor",
+        "blurb": "12th-century temple-mountain and the world's largest religious monument; pass sold at the official office, not the gate."
+      },
+      {
+        "id": "siem-reap-bayon",
+        "name": "Bayon",
+        "lat": 13.4412,
+        "lon": 103.859,
+        "category": "temple",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "Angkor Thom",
+        "blurb": "Angkor Thom's central temple with over 200 giant smiling stone faces; entry is covered by the Angkor pass."
+      },
+      {
+        "id": "siem-reap-ta-prohm",
+        "name": "Ta Prohm",
+        "lat": 13.435,
+        "lon": 103.8893,
+        "category": "temple",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "nature",
+          "photography"
+        ],
+        "neighborhood": "Angkor",
+        "blurb": "Monastery left half-swallowed by silk-cotton and strangler fig roots; quietest right at opening or after 15:00."
+      },
+      {
+        "id": "siem-reap-banteay-srei",
+        "name": "Banteay Srei",
+        "lat": 13.5989,
+        "lon": 103.9628,
+        "category": "temple",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "art",
+          "architecture"
+        ],
+        "neighborhood": "Banteay Srei",
+        "blurb": "Small 10th-century temple of pink sandstone with the finest carving at Angkor; about 45 minutes north by tuk-tuk."
+      },
+      {
+        "id": "siem-reap-phnom-bakheng",
+        "name": "Phnom Bakheng",
+        "lat": 13.4238,
+        "lon": 103.856,
+        "category": "viewpoint",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "photography",
+          "history",
+          "hiking"
+        ],
+        "neighborhood": "Angkor",
+        "blurb": "Hilltop temple for sunset views toward Angkor Wat; capped at 300 people, so climb by 16:30."
+      },
+      {
+        "id": "siem-reap-old-market",
+        "name": "Old Market (Phsar Chas)",
+        "lat": 13.3541,
+        "lon": 103.8555,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "shopping",
+          "food",
+          "budget"
+        ],
+        "neighborhood": "Old Market",
+        "blurb": "Riverside market of spices, dried fish, silk and souvenirs; the food section is liveliest before 9:00."
+      },
+      {
+        "id": "siem-reap-pub-street",
+        "name": "Pub Street",
+        "lat": 13.3547,
+        "lon": 103.8549,
+        "category": "nightlife",
+        "durationHours": 2,
+        "costUSD": 15,
+        "bestTime": "evening",
+        "tags": [
+          "nightlife",
+          "food",
+          "music"
+        ],
+        "neighborhood": "Old Market",
+        "blurb": "Pedestrianised strip of bars and restaurants that fills after dark; draft beer is cheap and nearby lanes are calmer."
+      },
+      {
+        "id": "siem-reap-kampong-phluk",
+        "name": "Kampong Phluk Floating Village",
+        "lat": 13.2108,
+        "lon": 103.9744,
+        "category": "experience",
+        "durationHours": 4,
+        "costUSD": 25,
+        "bestTime": "afternoon",
+        "tags": [
+          "culture",
+          "nature",
+          "photography"
+        ],
+        "neighborhood": "Tonle Sap",
+        "blurb": "Stilt-house village on the edge of Tonle Sap reached by boat; water levels are best from August to January."
+      },
+      {
+        "id": "siem-reap-preah-khan",
+        "name": "Preah Khan",
+        "lat": 13.462,
+        "lon": 103.8715,
+        "category": "temple",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "Angkor",
+        "blurb": "Sprawling 12th-century monastery of long corridors and tree-topped walls on the grand circuit; included in the Angkor pass."
+      },
+      {
+        "id": "siem-reap-terrace-of-the-elephants",
+        "name": "Terrace of the Elephants and Baphuon",
+        "lat": 13.4459,
+        "lon": 103.8587,
+        "category": "landmark",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "art"
+        ],
+        "neighborhood": "Angkor Thom",
+        "blurb": "Carved royal terraces and the steep Baphuon temple-mountain, a 5-minute walk north of Bayon; covered by the Angkor pass."
+      },
+      {
+        "id": "siem-reap-banteay-kdei",
+        "name": "Banteay Kdei and Srah Srang",
+        "lat": 13.4297,
+        "lon": 103.8985,
+        "category": "temple",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Angkor",
+        "blurb": "Quiet Bayon-style monastery facing the Srah Srang royal reservoir, 1 km southeast of Ta Prohm; covered by the Angkor pass."
+      },
+      {
+        "id": "siem-reap-beng-mealea",
+        "name": "Beng Mealea",
+        "lat": 13.476,
+        "lon": 104.238,
+        "category": "temple",
+        "durationHours": 5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "adventure",
+          "photography",
+          "nature"
+        ],
+        "neighborhood": "Beng Mealea",
+        "blurb": "Unrestored jungle-covered temple explored on wooden walkways, 65 km east; 1.5 hours each way by car, covered by the Angkor pass."
+      },
+      {
+        "id": "siem-reap-angkor-national-museum",
+        "name": "Angkor National Museum",
+        "lat": 13.3664,
+        "lon": 103.86,
+        "category": "museum",
+        "durationHours": 2,
+        "costUSD": 12,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "art",
+          "culture"
+        ],
+        "neighborhood": "Town Centre",
+        "blurb": "Air-conditioned galleries on Khmer kings and gods, plus a hall of 1,000 Buddhas; most useful before your first temple day."
+      },
+      {
+        "id": "siem-reap-royal-independence-gardens",
+        "name": "Royal Independence Gardens",
+        "lat": 13.3637,
+        "lon": 103.8588,
+        "category": "nature",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "nature",
+          "culture"
+        ],
+        "neighborhood": "Town Centre",
+        "blurb": "Shady park by the royal residence with the Preah Ang Chek shrine and fruit bats in the trees; a short walk from the museum."
+      }
+    ],
+    "tips": [
+      "Buy the Angkor pass at the official ticket centre or online: about 37 USD for 1 day, 62 for 3 days, 72 for 7.",
+      "US dollars are accepted everywhere; bring clean small notes, as torn bills are refused.",
+      "Temples require covered shoulders and knees; a tuk-tuk for the small circuit costs about 15-20 USD a day.",
+      "The newer airport (SAI) is about 45 km from town; allow an hour for the transfer."
+    ]
+  },
+  {
+    "id": "kathmandu",
+    "name": "Kathmandu",
+    "aliases": [
+      "Katmandu",
+      "Kathmandu Valley",
+      "काठमाडौं"
+    ],
+    "country": "Nepal",
+    "countryCode": "NP",
+    "region": "asia",
+    "lat": 27.7172,
+    "lon": 85.324,
+    "timezone": "Asia/Kathmandu",
+    "currency": "NPR",
+    "languages": [
+      "Nepali",
+      "Newari"
+    ],
+    "airport": "KTM",
+    "tagline": "Stupas, palace squares and Himalayan trailheads in one chaotic valley.",
+    "tags": [
+      "culture",
+      "history",
+      "hiking",
+      "adventure",
+      "budget",
+      "architecture",
+      "photography"
+    ],
+    "bestMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "climate": {
+      "avgHighC": [
+        19,
+        21,
+        25,
+        28,
+        29,
+        29,
+        28,
+        29,
+        28,
+        27,
+        23,
+        20
+      ],
+      "rainyDays": [
+        1,
+        3,
+        3,
+        5,
+        10,
+        16,
+        22,
+        21,
+        14,
+        4,
+        1,
+        1
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 15,
+        "food": 10,
+        "transport": 4,
+        "activities": 8
+      },
+      "mid": {
+        "stay": 50,
+        "food": 22,
+        "transport": 10,
+        "activities": 20
+      },
+      "luxury": {
+        "stay": 200,
+        "food": 60,
+        "transport": 30,
+        "activities": 60
+      }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      {
+        "id": "kathmandu-boudhanath",
+        "name": "Boudhanath Stupa",
+        "lat": 27.7215,
+        "lon": 85.362,
+        "category": "temple",
+        "durationHours": 1.5,
+        "costUSD": 3,
+        "bestTime": "evening",
+        "tags": [
+          "culture",
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "Boudha",
+        "blurb": "One of the world's largest stupas and the centre of Tibetan Buddhism in Nepal; walk the kora clockwise at dusk."
+      },
+      {
+        "id": "kathmandu-swayambhunath",
+        "name": "Swayambhunath (Monkey Temple)",
+        "lat": 27.7149,
+        "lon": 85.2903,
+        "category": "temple",
+        "durationHours": 1.5,
+        "costUSD": 1.5,
+        "bestTime": "morning",
+        "tags": [
+          "culture",
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Swayambhu",
+        "blurb": "Hilltop stupa nicknamed the Monkey Temple, up 365 steps with valley views; go early before the haze builds."
+      },
+      {
+        "id": "kathmandu-durbar-square",
+        "name": "Kathmandu Durbar Square",
+        "lat": 27.7045,
+        "lon": 85.3066,
+        "category": "landmark",
+        "durationHours": 2,
+        "costUSD": 8,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "culture"
+        ],
+        "neighborhood": "Basantapur",
+        "blurb": "Old royal palace square of pagoda temples and the Kumari's house; ask at the site office to extend your ticket free."
+      },
+      {
+        "id": "kathmandu-pashupatinath",
+        "name": "Pashupatinath Temple",
+        "lat": 27.7104,
+        "lon": 85.3488,
+        "category": "temple",
+        "durationHours": 1.5,
+        "costUSD": 8,
+        "bestTime": "afternoon",
+        "tags": [
+          "culture",
+          "history"
+        ],
+        "neighborhood": "Gaushala",
+        "blurb": "Nepal's holiest Hindu temple with cremation ghats on the Bagmati; non-Hindus watch from the east bank terraces."
+      },
+      {
+        "id": "kathmandu-bhaktapur-durbar-square",
+        "name": "Bhaktapur Durbar Square",
+        "lat": 27.6722,
+        "lon": 85.4283,
+        "category": "landmark",
+        "durationHours": 4,
+        "costUSD": 14,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "food",
+          "photography"
+        ],
+        "neighborhood": "Bhaktapur",
+        "blurb": "Best-preserved medieval Newar city, 13 km east; see the five-tier Nyatapola temple and try juju dhau curd."
+      },
+      {
+        "id": "kathmandu-patan-durbar-square",
+        "name": "Patan Durbar Square",
+        "lat": 27.6727,
+        "lon": 85.3253,
+        "category": "landmark",
+        "durationHours": 2.5,
+        "costUSD": 8,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "architecture",
+          "art"
+        ],
+        "neighborhood": "Patan",
+        "blurb": "Palace square of Newar temples across the Bagmati in Lalitpur; the Patan Museum inside is included in the ticket."
+      },
+      {
+        "id": "kathmandu-thamel",
+        "name": "Thamel",
+        "lat": 27.7154,
+        "lon": 85.3123,
+        "category": "neighborhood",
+        "durationHours": 2,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "shopping",
+          "nightlife",
+          "food",
+          "music"
+        ],
+        "neighborhood": "Thamel",
+        "blurb": "Tourist quarter of trekking shops, bakeries and live-music bars; rent or buy trek gear here and haggle."
+      },
+      {
+        "id": "kathmandu-asan-bazaar",
+        "name": "Asan Bazaar",
+        "lat": 27.7076,
+        "lon": 85.312,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "shopping",
+          "food",
+          "culture"
+        ],
+        "neighborhood": "Asan",
+        "blurb": "Six-street junction market where locals buy spices, brassware and vegetables; busiest and best before 10:00."
+      },
+      {
+        "id": "kathmandu-garden-of-dreams",
+        "name": "Garden of Dreams",
+        "lat": 27.7141,
+        "lon": 85.3145,
+        "category": "nature",
+        "durationHours": 1,
+        "costUSD": 3,
+        "bestTime": "afternoon",
+        "tags": [
+          "nature",
+          "architecture",
+          "romance"
+        ],
+        "neighborhood": "Thamel",
+        "blurb": "Restored 1920s walled garden of pavilions and lawns at Thamel's edge; a quiet break from the traffic, with a cafe inside."
+      },
+      {
+        "id": "kathmandu-changu-narayan",
+        "name": "Changu Narayan Temple",
+        "lat": 27.7163,
+        "lon": 85.4279,
+        "category": "temple",
+        "durationHours": 1.5,
+        "costUSD": 3,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "culture"
+        ],
+        "neighborhood": "Changunarayan",
+        "blurb": "Hilltop Vishnu temple with stone carving from the 5th century onward; 6 km north of Bhaktapur, so combine the two."
+      },
+      {
+        "id": "kathmandu-nagarkot",
+        "name": "Nagarkot Viewpoint",
+        "lat": 27.715,
+        "lon": 85.52,
+        "category": "viewpoint",
+        "durationHours": 5,
+        "costUSD": 10,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "photography",
+          "hiking"
+        ],
+        "neighborhood": "Nagarkot",
+        "blurb": "Ridge village at about 2,100 m, 30 km east, with a wide Himalayan panorama on clear mornings; best October to March."
+      },
+      {
+        "id": "kathmandu-narayanhiti-palace-museum",
+        "name": "Narayanhiti Palace Museum",
+        "lat": 27.715,
+        "lon": 85.318,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 7.5,
+        "bestTime": "morning",
+        "closedDays": [
+          2,
+          3
+        ],
+        "tags": [
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Durbar Marg",
+        "blurb": "Former royal palace, a museum since the monarchy ended in 2008; cameras go in lockers, closed Tuesday and Wednesday."
+      },
+      {
+        "id": "kathmandu-kopan-monastery",
+        "name": "Kopan Monastery",
+        "lat": 27.742,
+        "lon": 85.363,
+        "category": "temple",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "culture",
+          "wellness",
+          "photography"
+        ],
+        "neighborhood": "Kopan",
+        "blurb": "Tibetan Buddhist monastery on a hill north of Boudhanath with valley views; visitor hours vary, so check before going."
+      },
+      {
+        "id": "kathmandu-patan-golden-temple",
+        "name": "Golden Temple (Hiranya Varna Mahavihar)",
+        "lat": 27.6752,
+        "lon": 85.3246,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 1,
+        "bestTime": "afternoon",
+        "tags": [
+          "culture",
+          "architecture",
+          "art"
+        ],
+        "neighborhood": "Patan",
+        "blurb": "Gilded 12th-century Newar Buddhist monastery courtyard, 200 m north of Patan Durbar Square; leather items stay outside."
+      }
+    ],
+    "tips": [
+      "Dust and traffic fumes are heavy; a mask helps on busy roads, especially in the dry season.",
+      "Walk clockwise around stupas and prayer wheels, and remove shoes before entering temples.",
+      "Carry cash in rupees; ATMs cluster in Thamel and small shops rarely take cards.",
+      "Mountain views are clearest October to December; monsoon cloud hides the peaks from June to September."
+    ]
+  },
+  {
+    "id": "jaipur",
+    "name": "Jaipur",
+    "aliases": [
+      "Pink City",
+      "Jeypore",
+      "जयपुर"
+    ],
+    "country": "India",
+    "countryCode": "IN",
+    "region": "asia",
+    "lat": 26.9124,
+    "lon": 75.7873,
+    "timezone": "Asia/Kolkata",
+    "currency": "INR",
+    "languages": [
+      "Hindi",
+      "Rajasthani"
+    ],
+    "airport": "JAI",
+    "tagline": "Rajasthan's pink-walled capital of hill forts, palaces and gem bazaars.",
+    "tags": [
+      "history",
+      "architecture",
+      "culture",
+      "shopping",
+      "photography",
+      "food"
+    ],
+    "bestMonths": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3
+    ],
+    "climate": {
+      "avgHighC": [
+        23,
+        26,
+        32,
+        37,
+        40,
+        39,
+        34,
+        32,
+        34,
+        34,
+        29,
+        24
+      ],
+      "rainyDays": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        5,
+        12,
+        11,
+        5,
+        1,
+        0,
+        0
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 15,
+        "food": 8,
+        "transport": 4,
+        "activities": 8
+      },
+      "mid": {
+        "stay": 55,
+        "food": 20,
+        "transport": 10,
+        "activities": 18
+      },
+      "luxury": {
+        "stay": 280,
+        "food": 70,
+        "transport": 30,
+        "activities": 50
+      }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      {
+        "id": "jaipur-amber-fort",
+        "name": "Amber Fort",
+        "lat": 26.9855,
+        "lon": 75.8513,
+        "category": "landmark",
+        "durationHours": 3,
+        "costUSD": 6,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "Amer",
+        "blurb": "Hilltop Rajput fort-palace 11 km north with the mirrored Sheesh Mahal; walk or take a jeep up, skip the elephants."
+      },
+      {
+        "id": "jaipur-hawa-mahal",
+        "name": "Hawa Mahal",
+        "lat": 26.9239,
+        "lon": 75.8267,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 2.5,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "photography",
+          "history"
+        ],
+        "neighborhood": "Pink City",
+        "blurb": "Five-storey pink sandstone screen of 953 windows; the facade is best seen from the cafes across the street."
+      },
+      {
+        "id": "jaipur-city-palace",
+        "name": "City Palace",
+        "lat": 26.9258,
+        "lon": 75.8237,
+        "category": "museum",
+        "durationHours": 2,
+        "costUSD": 8,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "architecture",
+          "art"
+        ],
+        "neighborhood": "Pink City",
+        "blurb": "Royal residence still partly lived in, with courtyards, textiles and armoury; the four painted gates are the highlight."
+      },
+      {
+        "id": "jaipur-jantar-mantar",
+        "name": "Jantar Mantar",
+        "lat": 26.9248,
+        "lon": 75.8246,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 2.5,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Pink City",
+        "blurb": "18th-century observatory of giant masonry instruments including a 27 m sundial; hire a guide to make sense of it."
+      },
+      {
+        "id": "jaipur-nahargarh-fort",
+        "name": "Nahargarh Fort",
+        "lat": 26.9373,
+        "lon": 75.8155,
+        "category": "viewpoint",
+        "durationHours": 2,
+        "costUSD": 2.5,
+        "bestTime": "evening",
+        "tags": [
+          "photography",
+          "history",
+          "romance"
+        ],
+        "neighborhood": "Nahargarh",
+        "blurb": "Ridge-top fort overlooking the whole city; come an hour before sunset and arrange your ride back in advance."
+      },
+      {
+        "id": "jaipur-johari-bazaar",
+        "name": "Johari Bazaar",
+        "lat": 26.9196,
+        "lon": 75.828,
+        "category": "market",
+        "durationHours": 2,
+        "costUSD": 15,
+        "bestTime": "evening",
+        "closedDays": [
+          0
+        ],
+        "tags": [
+          "shopping",
+          "food",
+          "culture"
+        ],
+        "neighborhood": "Pink City",
+        "blurb": "Old-city bazaar for gemstones, silver and bandhani textiles; many shops close on Sunday, so bargain hard midweek."
+      },
+      {
+        "id": "jaipur-jal-mahal",
+        "name": "Jal Mahal",
+        "lat": 26.9535,
+        "lon": 75.8462,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "photography",
+          "architecture"
+        ],
+        "neighborhood": "Amer Road",
+        "blurb": "Palace that appears to float on Man Sagar Lake; viewed from the lakeside promenade only, no entry inside."
+      },
+      {
+        "id": "jaipur-albert-hall-museum",
+        "name": "Albert Hall Museum",
+        "lat": 26.9117,
+        "lon": 75.8195,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 3.5,
+        "bestTime": "afternoon",
+        "tags": [
+          "art",
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Ram Niwas Garden",
+        "blurb": "Indo-Saracenic museum in Ram Niwas Garden with miniatures, carpets and an Egyptian mummy; lit up at night."
+      },
+      {
+        "id": "jaipur-jaigarh-fort",
+        "name": "Jaigarh Fort",
+        "lat": 26.9851,
+        "lon": 75.8457,
+        "category": "landmark",
+        "durationHours": 2,
+        "costUSD": 2.5,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "Amer",
+        "blurb": "Ridge fort above Amber with the huge Jaivana cannon and long rampart walks; reach it by road or the uphill path from Amber."
+      },
+      {
+        "id": "jaipur-chand-baori",
+        "name": "Chand Baori Stepwell (Abhaneri)",
+        "lat": 27.0072,
+        "lon": 76.6067,
+        "category": "landmark",
+        "durationHours": 5,
+        "costUSD": 3.5,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "Abhaneri",
+        "blurb": "9th-century stepwell with some 3,500 steps in 13 tiers, 95 km east off the Agra road; hire a car for the half-day trip."
+      },
+      {
+        "id": "jaipur-galta-ji",
+        "name": "Galta Ji (Monkey Temple)",
+        "lat": 26.9172,
+        "lon": 75.859,
+        "category": "temple",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "culture",
+          "wildlife",
+          "photography"
+        ],
+        "neighborhood": "Galta",
+        "blurb": "Temple complex with spring-fed tanks in a rocky gorge, home to hundreds of macaques; keep food hidden, camera fee applies."
+      },
+      {
+        "id": "jaipur-panna-meena-ka-kund",
+        "name": "Panna Meena ka Kund",
+        "lat": 26.9882,
+        "lon": 75.853,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "photography",
+          "history"
+        ],
+        "neighborhood": "Amer",
+        "blurb": "16th-century stepwell with criss-cross stairs, a 10-minute walk behind Amber Fort; free, but climbing the steps is banned."
+      },
+      {
+        "id": "jaipur-birla-mandir",
+        "name": "Birla Mandir",
+        "lat": 26.8922,
+        "lon": 75.8155,
+        "category": "temple",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "architecture",
+          "culture"
+        ],
+        "neighborhood": "Moti Dungri",
+        "blurb": "White marble Lakshmi Narayan temple of 1988 below Moti Dungri hill; free, closed around midday, no photos inside."
+      },
+      {
+        "id": "jaipur-gaitore-ki-chhatriyan",
+        "name": "Gaitore Ki Chhatriyan (Royal Cenotaphs)",
+        "lat": 26.9408,
+        "lon": 75.824,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 1,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "Brahmpuri",
+        "blurb": "Carved marble cenotaphs of Jaipur's maharajas in a quiet valley below Nahargarh; small fee, rarely crowded."
+      }
+    ],
+    "tips": [
+      "A composite ticket (about 1,000 INR for foreigners) covers Amber Fort, Hawa Mahal, Jantar Mantar, Nahargarh and Albert Hall for two days.",
+      "April to June tops 40 C; sightsee at opening time and rest through the afternoon.",
+      "Agree auto-rickshaw fares before you get in, or use Uber or Ola for fixed prices."
+    ]
+  }
+]

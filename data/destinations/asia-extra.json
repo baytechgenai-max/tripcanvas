@@ -1,0 +1,194 @@
+[
+  {
+    "id": "kuala-lumpur",
+    "name": "Kuala Lumpur",
+    "aliases": ["KL", "K.L."],
+    "country": "Malaysia",
+    "countryCode": "MY",
+    "region": "asia",
+    "lat": 3.139,
+    "lon": 101.6869,
+    "timezone": "Asia/Kuala_Lumpur",
+    "currency": "MYR",
+    "languages": ["Malay", "English", "Chinese", "Tamil"],
+    "airport": "KUL",
+    "tagline": "Twin towers, humid nights and three cuisines meeting under the same rain.",
+    "tags": ["food", "culture", "architecture", "city", "shopping", "photography"],
+    "bestMonths": [1, 2, 6, 7],
+    "climate": {
+      "avgHighC": [32, 33, 33, 33, 33, 32, 32, 32, 32, 32, 31, 31],
+      "rainyDays": [11, 12, 15, 15, 13, 9, 9, 11, 13, 16, 18, 15]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 18, "food": 12, "transport": 3, "activities": 8 },
+      "mid": { "stay": 55, "food": 28, "transport": 6, "activities": 20 },
+      "luxury": { "stay": 220, "food": 90, "transport": 20, "activities": 50 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "kuala-lumpur-petronas-twin-towers", "name": "Petronas Twin Towers", "lat": 3.1578, "lon": 101.7117, "category": "landmark", "durationHours": 2, "costUSD": 20, "bestTime": "evening", "closedDays": [1], "tags": ["architecture", "city", "photography"], "neighborhood": "KLCC", "blurb": "452 m twin towers with a skybridge and 86th-floor deck; tickets are by timed slot, closed Mondays." },
+      { "id": "kuala-lumpur-batu-caves", "name": "Batu Caves", "lat": 3.2374, "lon": 101.6839, "category": "temple", "durationHours": 3.5, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "nature", "photography"], "neighborhood": "Gombak", "blurb": "Hindu shrine in a limestone cave up 272 rainbow steps, guarded by a 43 m statue; go before 9am for cooler air." },
+      { "id": "kuala-lumpur-merdeka-square", "name": "Merdeka Square (Dataran Merdeka)", "lat": 3.1477, "lon": 101.6935, "category": "landmark", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "City Centre", "blurb": "The old cricket green where Malaysia's flag was first raised in 1957, ringed by colonial buildings and a tall flagpole." },
+      { "id": "kuala-lumpur-tower", "name": "KL Tower (Menara Kuala Lumpur)", "lat": 3.1528, "lon": 101.7037, "category": "viewpoint", "durationHours": 1.5, "costUSD": 22, "bestTime": "evening", "tags": ["city", "photography", "family"], "neighborhood": "Bukit Nanas", "blurb": "421 m telecom tower with an indoor observation deck and open-air sky box; come at dusk for the tower-lit skyline." },
+      { "id": "kuala-lumpur-thean-hou-temple", "name": "Thean Hou Temple", "lat": 3.1218, "lon": 101.6876, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["culture", "architecture", "photography"], "neighborhood": "Robson Heights", "blurb": "Six-tier Chinese temple to the sea goddess, with lanterns, fortune tellers and a rooftop view over the city." },
+      { "id": "kuala-lumpur-central-market", "name": "Central Market", "lat": 3.1458, "lon": 101.6956, "category": "market", "durationHours": 1.5, "costUSD": 10, "bestTime": "afternoon", "tags": ["food", "shopping", "art"], "neighborhood": "City Centre", "blurb": "1930s art deco produce hall turned craft market: batik, pewter and souvenirs, with a food court upstairs." },
+      { "id": "kuala-lumpur-jalan-alor", "name": "Jalan Alor Food Street", "lat": 3.1446, "lon": 101.7078, "category": "food", "durationHours": 2, "costUSD": 15, "bestTime": "evening", "tags": ["food", "nightlife"], "neighborhood": "Bukit Bintang", "blurb": "Open-air lane of hawker stalls and seafood restaurants; busiest after 7pm, when tables spill across the road." },
+      { "id": "kuala-lumpur-islamic-arts-museum", "name": "Islamic Arts Museum Malaysia", "lat": 3.1419, "lon": 101.6898, "category": "museum", "durationHours": 2, "costUSD": 5, "bestTime": "any", "tags": ["art", "culture", "history"], "neighborhood": "Lake Gardens", "blurb": "Calm lakeside museum with one of the world's finest Islamic art collections, including scale models of great mosques." },
+      { "id": "kuala-lumpur-national-mosque", "name": "National Mosque (Masjid Negara)", "lat": 3.1419, "lon": 101.6917, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "architecture"], "neighborhood": "Lake Gardens", "blurb": "1965 mosque with a folded-plate roof and a 73 m minaret; non-Muslims visit outside prayer times, robes provided." },
+      { "id": "kuala-lumpur-klcc-park", "name": "KLCC Park", "lat": 3.1556, "lon": 101.7148, "category": "nature", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["nature", "family", "city"], "neighborhood": "KLCC", "blurb": "Fifty acres of lawns, a children's pool and a jogging loop beneath the twin towers; the fountain show runs after dark." },
+      { "id": "kuala-lumpur-bukit-bintang", "name": "Bukit Bintang", "lat": 3.1467, "lon": 101.7112, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["shopping", "nightlife", "food"], "neighborhood": "Bukit Bintang", "blurb": "KL's shopping and nightlife core: malls, street food and rooftop bars within a few walkable blocks." },
+      { "id": "kuala-lumpur-little-india-brickfields", "name": "Little India (Brickfields)", "lat": 3.129, "lon": 101.684, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["food", "culture"], "neighborhood": "Brickfields", "blurb": "Indian quarter near KL Sentral: banana-leaf restaurants, spice shops and the 19th-century Kandaswamy Temple." }
+    ],
+    "tips": [
+      "Grab is the reliable taxi app; metered street taxis often refuse the meter, so agree a price or book in the app.",
+      "Buy a Touch 'n Go card for the LRT, MRT and monorail; it also pays at many convenience stores.",
+      "Dress respectfully at the National Mosque and temples; robes are lent free at the mosque entrance.",
+      "KLIA is about 55 km south; the KLIA Ekspres train reaches KL Sentral in 28 minutes."
+    ]
+  },
+  {
+    "id": "ho-chi-minh-city",
+    "name": "Ho Chi Minh City",
+    "aliases": ["Saigon", "HCMC", "Sai Gon"],
+    "country": "Vietnam",
+    "countryCode": "VN",
+    "region": "asia",
+    "lat": 10.7769,
+    "lon": 106.7009,
+    "timezone": "Asia/Ho_Chi_Minh",
+    "currency": "VND",
+    "languages": ["Vietnamese"],
+    "airport": "SGN",
+    "tagline": "Motorbike rivers, French-colonial facades and banh mi eaten on a plastic stool.",
+    "tags": ["food", "history", "culture", "city", "nightlife", "budget"],
+    "bestMonths": [12, 1, 2, 3],
+    "climate": {
+      "avgHighC": [32, 33, 34, 35, 34, 32, 32, 32, 32, 32, 32, 31],
+      "rainyDays": [2, 1, 2, 4, 13, 18, 20, 20, 21, 20, 12, 5]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 12, "food": 10, "transport": 2, "activities": 6 },
+      "mid": { "stay": 40, "food": 25, "transport": 5, "activities": 15 },
+      "luxury": { "stay": 180, "food": 70, "transport": 15, "activities": 40 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "ho-chi-minh-city-ben-thanh-market", "name": "Ben Thanh Market", "lat": 10.7725, "lon": 106.698, "category": "market", "durationHours": 1.5, "costUSD": 10, "bestTime": "morning", "tags": ["food", "shopping", "budget"], "neighborhood": "District 1", "blurb": "1914 covered market for coffee, fabric and souvenirs; the surrounding food stalls stay open past midnight." },
+      { "id": "ho-chi-minh-city-war-remnants-museum", "name": "War Remnants Museum", "lat": 10.7795, "lon": 106.6921, "category": "museum", "durationHours": 2, "costUSD": 2, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "District 3", "blurb": "Three floors on the Vietnam War, with photographs, captured aircraft and the tiger cages; heavy but essential." },
+      { "id": "ho-chi-minh-city-independence-palace", "name": "Reunification Palace (Independence Palace)", "lat": 10.7769, "lon": 106.6953, "category": "landmark", "durationHours": 1.5, "costUSD": 3, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "District 1", "blurb": "1960s presidential palace preserved as it was in April 1975, when a tank crashed through its gates." },
+      { "id": "ho-chi-minh-city-central-post-office", "name": "Saigon Central Post Office", "lat": 10.78, "lon": 106.7, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "District 1", "blurb": "Working post office in a Gothic-revival arcade built in the 1880s, with old maps painted inside the vault." },
+      { "id": "ho-chi-minh-city-notre-dame-cathedral", "name": "Notre-Dame Cathedral Basilica of Saigon", "lat": 10.7797, "lon": 106.6992, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "District 1", "blurb": "1880 brick cathedral facing the post office; under long restoration, so admire the facade from the square." },
+      { "id": "ho-chi-minh-city-cu-chi-tunnels", "name": "Cu Chi Tunnels", "lat": 11.0608, "lon": 106.5286, "category": "experience", "durationHours": 5, "costUSD": 12, "bestTime": "morning", "tags": ["history", "adventure"], "neighborhood": "Cu Chi", "blurb": "Network of wartime tunnels 50 km northwest, with crawl sections and firing ranges; go with a guide in the cooler morning." },
+      { "id": "ho-chi-minh-city-bui-vien", "name": "Bui Vien Walking Street", "lat": 10.7677, "lon": 106.6939, "category": "nightlife", "durationHours": 2.5, "costUSD": 15, "bestTime": "evening", "tags": ["nightlife", "food", "music"], "neighborhood": "District 1", "blurb": "Backpacker strip of bars, cheap beer and street food that keeps going until the small hours." },
+      { "id": "ho-chi-minh-city-bitexco-skydeck", "name": "Bitexco Financial Tower Skydeck", "lat": 10.7717, "lon": 106.7044, "category": "viewpoint", "durationHours": 1, "costUSD": 8, "bestTime": "evening", "tags": ["city", "photography"], "neighborhood": "District 1", "blurb": "Glass-walled deck on the 49th floor of the city's landmark tower, looking down the Saigon River and over District 1." },
+      { "id": "ho-chi-minh-city-thien-hau-temple", "name": "Thien Hau Temple", "lat": 10.7529, "lon": 106.6612, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "history", "photography"], "neighborhood": "Cholon", "blurb": "Cantonese temple in Cholon, wreathed in incense spirals, built by 19th-century Chinese settlers." },
+      { "id": "ho-chi-minh-city-binh-tay-market", "name": "Binh Tay Market", "lat": 10.7493, "lon": 106.6507, "category": "market", "durationHours": 1.5, "costUSD": 5, "bestTime": "morning", "tags": ["food", "shopping", "budget"], "neighborhood": "Cholon", "blurb": "Wholesale market in a 1920s pagoda-style building; go early for dried goods, coffee and bulk snacks." },
+      { "id": "ho-chi-minh-city-fine-arts-museum", "name": "Ho Chi Minh City Museum of Fine Arts", "lat": 10.7694, "lon": 106.7, "category": "museum", "durationHours": 1.5, "costUSD": 2, "bestTime": "afternoon", "tags": ["art", "architecture"], "neighborhood": "District 1", "blurb": "Three floors of Vietnamese art in a 1920s colonial villa; the carved staircases and tiled halls are half the visit." },
+      { "id": "ho-chi-minh-city-nguyen-hue", "name": "Nguyen Hue Walking Street", "lat": 10.7741, "lon": 106.7036, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["city", "food", "photography"], "neighborhood": "District 1", "blurb": "Broad pedestrian boulevard from the river to City Hall, lined with cafes and lit-up towers at night." }
+    ],
+    "tips": [
+      "Grab or Be for cars and motorbike taxis; agree the fare before any street taxi ride.",
+      "Cross roads at a slow, steady pace; motorbikes flow around pedestrians rather than stopping.",
+      "Carry small dong notes for markets and street food; 500,000 notes are hard to break.",
+      "The Cu Chi tunnels are 50 km out; book a morning tour or taxi and be back by mid-afternoon."
+    ]
+  },
+  {
+    "id": "busan",
+    "name": "Busan",
+    "aliases": ["Pusan", "부산"],
+    "country": "South Korea",
+    "countryCode": "KR",
+    "region": "asia",
+    "lat": 35.1796,
+    "lon": 129.0756,
+    "timezone": "Asia/Seoul",
+    "currency": "KRW",
+    "languages": ["Korean"],
+    "airport": "PUS",
+    "tagline": "Sea cliffs, temple bells and a raw fish market on Korea's breezy second city.",
+    "tags": ["beach", "food", "culture", "city", "nature", "family"],
+    "bestMonths": [4, 5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [8, 10, 14, 18, 22, 25, 28, 29, 26, 22, 16, 10],
+      "rainyDays": [5, 6, 8, 8, 9, 10, 14, 12, 9, 5, 6, 4]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 30, "food": 20, "transport": 4, "activities": 6 },
+      "mid": { "stay": 85, "food": 45, "transport": 8, "activities": 20 },
+      "luxury": { "stay": 300, "food": 130, "transport": 30, "activities": 60 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "busan-haeundae-beach", "name": "Haeundae Beach", "lat": 35.1586, "lon": 129.1605, "category": "beach", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "city", "family"], "neighborhood": "Haeundae", "blurb": "1.5 km city beach backed by hotels, with a coastal walk to Dongbaekseom; crowded in July and August." },
+      { "id": "busan-gamcheon-culture-village", "name": "Gamcheon Culture Village", "lat": 35.0963, "lon": 129.0088, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["culture", "art", "photography"], "neighborhood": "Saha", "blurb": "Terraced hillside village of pastel houses and murals, resettled by artists; buy a map and keep to marked lanes." },
+      { "id": "busan-jagalchi-market", "name": "Jagalchi Market", "lat": 35.0967, "lon": 129.03, "category": "market", "durationHours": 1.5, "costUSD": 15, "bestTime": "morning", "tags": ["food", "culture"], "neighborhood": "Nampo", "blurb": "Korea's largest seafood market: tanks of live fish downstairs, cheap sashimi and grilled shellfish upstairs." },
+      { "id": "busan-haedong-yonggungsa", "name": "Haedong Yonggungsa Temple", "lat": 35.1883, "lon": 129.2233, "category": "temple", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "nature", "photography"], "neighborhood": "Gijang", "blurb": "Buddhist temple on a rocky shore, the only major Korean temple built right above the sea; buses run from Haeundae." },
+      { "id": "busan-gwangalli-beach", "name": "Gwangalli Beach", "lat": 35.1542, "lon": 129.1206, "category": "beach", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["beach", "nightlife", "photography"], "neighborhood": "Suyeong", "blurb": "Crescent bay facing the lit Gwangan Bridge; best at night, with waterfront cafes and weekend fireworks." },
+      { "id": "busan-taejongdae", "name": "Taejongdae Park", "lat": 35.05, "lon": 129.0831, "category": "nature", "durationHours": 2.5, "costUSD": 3, "bestTime": "morning", "tags": ["nature", "hiking", "photography"], "neighborhood": "Yeongdo", "blurb": "Clifftop park on the southern tip of Yeongdo, with a lighthouse, sea views and a small train around the loop." },
+      { "id": "busan-biff-square", "name": "BIFF Square", "lat": 35.0988, "lon": 129.029, "category": "market", "durationHours": 1.5, "costUSD": 10, "bestTime": "evening", "tags": ["food", "culture", "shopping"], "neighborhood": "Nampo", "blurb": "Street-food square around the Busan film festival: seed hotteok, fish cakes and hand-cut noodles." },
+      { "id": "busan-beomeosa", "name": "Beomeosa Temple", "lat": 35.2839, "lon": 129.0681, "category": "temple", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "history", "nature"], "neighborhood": "Geumjeong", "blurb": "Head temple of the Jogye order at the foot of Geumjeongsan, founded in 678; metro line 1 plus a short bus." },
+      { "id": "busan-tower", "name": "Busan Tower (Yongdusan Park)", "lat": 35.1012, "lon": 129.0323, "category": "viewpoint", "durationHours": 0.75, "costUSD": 8, "bestTime": "evening", "tags": ["city", "photography"], "neighborhood": "Nampo", "blurb": "120 m tower in a hilltop park above Nampo, with a small aquarium and port views from the observation deck." },
+      { "id": "busan-songdo-skywalk", "name": "Songdo Skywalk", "lat": 35.0762, "lon": 129.018, "category": "experience", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["nature", "photography"], "neighborhood": "Songdo", "blurb": "Curved glass walkway over the water at Songdo Beach, with a cable car across the bay if you want more." },
+      { "id": "busan-gukje-market", "name": "Gukje Market", "lat": 35.101, "lon": 129.028, "category": "market", "durationHours": 1, "costUSD": 8, "bestTime": "morning", "tags": ["shopping", "food", "budget"], "neighborhood": "Nampo", "blurb": "Sprawling postwar market of clothes, kitchenware and snacks; wander into the neighbouring alley markets." },
+      { "id": "busan-dongbaekseom", "name": "Dongbaekseom Island", "lat": 35.1538, "lon": 129.1521, "category": "nature", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["nature", "photography", "romance"], "neighborhood": "Haeundae", "blurb": "Forested islet linked to Haeundae by boardwalk, with a coastal path past APEC Nurimaru and the bay's best views." }
+    ],
+    "tips": [
+      "A T-money card covers the Busan metro, buses and convenience stores; station machines have English menus.",
+      "Haeundae and Gwangalli are packed in late July and August; book rooms weeks ahead.",
+      "Line 2 links Seomyeon, Gwangalli and Haeundae; line 1 covers Nampo, Jagalchi and Busan Station.",
+      "Many small restaurants close one day a week, often Monday; check hours before a long trip across town."
+    ]
+  },
+  {
+    "id": "mumbai",
+    "name": "Mumbai",
+    "aliases": ["Bombay", "मुंबई"],
+    "country": "India",
+    "countryCode": "IN",
+    "region": "asia",
+    "lat": 19.076,
+    "lon": 72.8777,
+    "timezone": "Asia/Kolkata",
+    "currency": "INR",
+    "languages": ["Marathi", "Hindi", "English"],
+    "airport": "BOM",
+    "tagline": "Art deco seafront, colonial stone and Bollywood dreams in India's restless megacity.",
+    "tags": ["city", "history", "architecture", "food", "culture", "photography"],
+    "bestMonths": [11, 12, 1, 2, 3],
+    "climate": {
+      "avgHighC": [31, 31, 32, 33, 33, 32, 30, 29, 30, 33, 34, 32],
+      "rainyDays": [0, 0, 0, 0, 1, 17, 23, 22, 14, 3, 0, 0]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 15, "food": 8, "transport": 2, "activities": 5 },
+      "mid": { "stay": 55, "food": 22, "transport": 5, "activities": 12 },
+      "luxury": { "stay": 220, "food": 70, "transport": 15, "activities": 35 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "mumbai-gateway-of-india", "name": "Gateway of India", "lat": 18.922, "lon": 72.8347, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Colaba", "blurb": "1924 basalt arch on the harbour, built for a royal visit; ferries to Elephanta leave from the pier behind it." },
+      { "id": "mumbai-taj-mahal-palace", "name": "Taj Mahal Palace Hotel", "lat": 18.922, "lon": 72.8333, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "history", "luxury"], "neighborhood": "Colaba", "blurb": "1903 Indo-Saracenic hotel facing the Gateway; walk the lobby or have a drink to see the domes and staircases." },
+      { "id": "mumbai-csmt", "name": "Chhatrapati Shivaji Maharaj Terminus", "lat": 18.9398, "lon": 72.8354, "category": "landmark", "durationHours": 0.75, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "history"], "neighborhood": "Fort", "blurb": "Victorian Gothic railway terminus opened in 1888, still the city's busiest station and a UNESCO site." },
+      { "id": "mumbai-marine-drive", "name": "Marine Drive", "lat": 18.9426, "lon": 72.8233, "category": "viewpoint", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["city", "photography", "romance"], "neighborhood": "Churchgate", "blurb": "3.6 km seafront promenade curving round Back Bay, called the Queen's Necklace for its night lights." },
+      { "id": "mumbai-elephanta-caves", "name": "Elephanta Caves", "lat": 18.9633, "lon": 72.9314, "category": "temple", "durationHours": 5, "costUSD": 8, "bestTime": "morning", "closedDays": [1], "tags": ["history", "culture"], "neighborhood": "Elephanta Island", "blurb": "Rock-cut cave temples on an island an hour by ferry, with huge carved Shiva panels; closed Mondays." },
+      { "id": "mumbai-colaba-causeway", "name": "Colaba Causeway", "lat": 18.9208, "lon": 72.8305, "category": "market", "durationHours": 1.5, "costUSD": 10, "bestTime": "afternoon", "tags": ["shopping", "food", "budget"], "neighborhood": "Colaba", "blurb": "Street market of clothes, jewellery, books and antiques; bargain hard and keep an eye on your bag." },
+      { "id": "mumbai-csmvs", "name": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya", "lat": 18.9267, "lon": 72.8322, "category": "museum", "durationHours": 2, "costUSD": 8, "bestTime": "afternoon", "tags": ["art", "history", "architecture"], "neighborhood": "Fort", "blurb": "Mumbai's main museum, with Indus Valley artefacts, miniature paintings and sculpture in a domed 1922 building." },
+      { "id": "mumbai-dhobi-ghat", "name": "Dhobi Ghat (Mahalaxmi)", "lat": 18.9827, "lon": 72.8253, "category": "experience", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "photography"], "neighborhood": "Mahalaxmi", "blurb": "Open-air laundry where hundreds of washers scrub clothes in stone troughs; view from the bridge above." },
+      { "id": "mumbai-haji-ali-dargah", "name": "Haji Ali Dargah", "lat": 18.985, "lon": 72.81, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["culture", "architecture", "photography"], "neighborhood": "Worli", "blurb": "White marble Sufi shrine on a causeway into the sea; check the tide, as the path floods at high water." },
+      { "id": "mumbai-siddhivinayak", "name": "Siddhivinayak Temple", "lat": 19.0169, "lon": 72.8304, "category": "temple", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "history"], "neighborhood": "Prabhadevi", "blurb": "Mumbai's most visited Ganesh temple, its doors plated in gold; queues move fast but mobiles are banned inside." },
+      { "id": "mumbai-juhu-beach", "name": "Juhu Beach", "lat": 19.0971, "lon": 72.8269, "category": "beach", "durationHours": 1.5, "costUSD": 3, "bestTime": "evening", "tags": ["food", "family", "city"], "neighborhood": "Juhu", "blurb": "Long suburban beach of bhelpuri stalls and sunset crowds; the water is not clean enough for swimming." },
+      { "id": "mumbai-bandra-worli-sea-link", "name": "Bandra-Worli Sea Link", "lat": 19.0364, "lon": 72.8172, "category": "landmark", "durationHours": 0.75, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "photography", "city"], "neighborhood": "Bandra", "blurb": "Cable-stayed bridge over Mahim Bay; see it lit at night from Bandstand promenade, where film-star houses line the road." }
+    ],
+    "tips": [
+      "Use the Metro or app cabs; suburban trains are fastest but brutally crowded at rush hour.",
+      "The monsoon runs roughly June to September; streets flood, so carry a light rain jacket and spare time.",
+      "Cover shoulders and knees at temples and carry socks for the Haji Ali Dargah and Siddhivinayak.",
+      "Elephanta ferries sail from the Gateway of India but are suspended in rough monsoon weather."
+    ]
+  }
+]

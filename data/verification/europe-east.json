@@ -1,0 +1,786 @@
+[
+  {
+    "id": "prague-charles-bridge",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (Charles Bridge)",
+    "note": "source 50.0864, 14.4119; within 50 m"
+  },
+  {
+    "id": "prague-castle",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (Prague Castle); latlong.net",
+    "note": "source about 50.0900, 14.4000; within 150 m"
+  },
+  {
+    "id": "prague-old-town-square",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (Prague astronomical clock); Atlas Obscura",
+    "note": "clock at 50.0870, 14.4207; file point is in the square about 70 m away"
+  },
+  {
+    "id": "prague-jewish-museum",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (Old Jewish Cemetery, Prague)",
+    "note": "source 50.0897, 14.4172; exact match"
+  },
+  {
+    "id": "prague-petrin-hill",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (Petrin Lookout Tower)",
+    "note": "source 50.0835, 14.3951; exact match"
+  },
+  {
+    "id": "prague-letna-beer-garden",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "mapy.com (Letensky zamecek, Letenske sady 341); gazetteer listing for Letensky zamecek",
+    "note": "the beer garden (Zahradky Letna) is the terrace at Letensky zamecek; two sources agree on 50.0964, 14.4256, about 80 m from the file point"
+  },
+  {
+    "id": "prague-u-fleku",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia / Wikidata (U Fleku)",
+    "note": "source 50.0788, 14.4172; within 20 m"
+  },
+  {
+    "id": "prague-vysehrad",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (Vysehrad)",
+    "note": "source 50.0642, 14.4194; about 115 m, inside the fortress"
+  },
+  {
+    "id": "prague-mala-strana",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (St. Nicholas Church, Mala Strana); latlong.net",
+    "note": "source about 50.0880, 14.4032; the church site lists 50.0880, 14.3994, about 270 m west, still within tolerance"
+  },
+  {
+    "id": "prague-strahov-monastery",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Sygic Travel; Structurae (Strahov Monastery)",
+    "note": "source 50.0862, 14.3897; within 30 m"
+  },
+  {
+    "id": "prague-national-museum",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (National Museum, Prague)",
+    "note": "source 50.0788, 14.4308; within 25 m"
+  },
+  {
+    "id": "prague-wallenstein-garden",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "waymarking.com; Wikipedia (Wallenstein Palace)",
+    "note": "source about 50.0900, 14.4070; match"
+  },
+  {
+    "id": "prague-karlstejn-castle",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (Karlstejn Castle)",
+    "note": "source 49.9394, 14.1881; within 20 m"
+  },
+  {
+    "id": "prague-naplavka",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Sygic Travel (Vltava riverside)",
+    "note": "source 50.0703, 14.4141; about 155 m along the same embankment"
+  },
+  {
+    "id": "vienna-schonbrunn-palace",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (Schonbrunn Palace); latlong.net",
+    "note": "source 48.1845, 16.3119; within 25 m"
+  },
+  {
+    "id": "vienna-st-stephens-cathedral",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (St. Stephen's Cathedral, Vienna); latlong.net",
+    "note": "source 48.2085, 16.3731; exact match"
+  },
+  {
+    "id": "vienna-hofburg",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (Hofburg); aroundus.com (Sisi Museum)",
+    "note": "Hofburg 48.2064, 16.3653; Sisi Museum entrance 48.2077, 16.3656, about 120 m from the file point"
+  },
+  {
+    "id": "vienna-kunsthistorisches-museum",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "latitude.to; gps-latitude-longitude.com",
+    "note": "source 48.2038, 16.3617; within 15 m"
+  },
+  {
+    "id": "vienna-belvedere",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "GeoNames (Schloss Belvedere); Sygic Travel (Upper Belvedere)",
+    "note": "source 48.1916, 16.3809; within 10 m"
+  },
+  {
+    "id": "vienna-naschmarkt",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (Naschmarkt); wien.gv.at",
+    "note": "source 48.1989, 16.3636; within 50 m"
+  },
+  {
+    "id": "vienna-prater",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (Wiener Riesenrad); latitude.to",
+    "note": "source 48.2167, 16.3959 (Riesenrad); within 10 m"
+  },
+  {
+    "id": "vienna-state-opera",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia / Wikidata (Vienna State Opera); latlong.net",
+    "note": "source 48.2031, 16.3689; within 20 m"
+  },
+  {
+    "id": "vienna-albertina",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (Albertina); Europe In Frame",
+    "note": "source 48.2047, 16.3683; within 20 m"
+  },
+  {
+    "id": "vienna-karlskirche",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (Karlskirche)",
+    "note": "source 48.1983, 16.3719; within 10 m"
+  },
+  {
+    "id": "vienna-leopold-museum",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (Leopold Museum)",
+    "note": "source 48.2026, 16.3591; within 10 m"
+  },
+  {
+    "id": "vienna-kahlenberg",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "searched: result summary gives about 48.2764, 16.3331 and says sources range 16.333 to 16.345 E depending on summit, transmitter or viewing platform, with no figure attributed to a named page; file point 48.2752, 16.3370 is inside that range (about 320 m from the summary figure); value left unchanged"
+  },
+  {
+    "id": "vienna-cafe-central",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "searched: result summary gives 48.2103, 16.3653 (Herrengasse 14), about 15 m from the file point, but the figure was not attributed to a named page; value left unchanged"
+  },
+  {
+    "id": "vienna-hundertwasserhaus",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (Hundertwasserhaus)",
+    "note": "source 48.2072, 16.3942; within 15 m"
+  },
+  {
+    "id": "budapest-parliament",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (Hungarian Parliament Building); latlong.net",
+    "note": "source 47.5069, 19.0456; latlong.net 47.5071, 19.0457; within 25 m"
+  },
+  {
+    "id": "budapest-fishermans-bastion",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (Fisherman's Bastion); latlong.net",
+    "note": "Wikipedia 47.5027, 19.0344; latlong.net 47.5019, 19.0351; file point lies between them, within 65 m of each"
+  },
+  {
+    "id": "budapest-szechenyi-baths",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "searched: result summary gives 47.5186, 19.0819 (Allatkerti korut 9-11), about 55 m from the file point, but the figure was not attributed to a named page; value left unchanged"
+  },
+  {
+    "id": "budapest-buda-castle",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (Buda Castle); latlong.net",
+    "note": "source 47.4961, 19.0397; latlong.net 47.4962, 19.0395; within 15 m"
+  },
+  {
+    "id": "budapest-st-stephens-basilica",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (St. Stephen's Basilica); sacred-destinations.com",
+    "note": "source 47.5008, 19.0539; within 15 m"
+  },
+  {
+    "id": "budapest-great-market-hall",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "searched: result summary gives 47.4867, 19.0589 (Vamhaz korut 1-3), about 40 m from the file point, but the figure was not attributed to a named page; value left unchanged"
+  },
+  {
+    "id": "budapest-dohany-synagogue",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (Dohany Street Synagogue); GeoNames",
+    "note": "source 47.4958, 19.0608; within 20 m"
+  },
+  {
+    "id": "budapest-szimpla-kert",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "latlong.net (Szimpla Kert); Wikipedia; Sygic Travel",
+    "note": "source 47.4970, 19.0633 (Kazinczy u. 14); within 10 m"
+  },
+  {
+    "id": "budapest-heroes-square",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Wikipedia (Heroes' Square, Budapest)",
+    "note": "source 47.5150, 19.0778; within 15 m"
+  },
+  {
+    "id": "budapest-matthias-church",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "searched: result summary gives 47.5019, 19.0342 (Szentharomsag ter 2), matching the file point, but the figure was not attributed to a named page; value left unchanged"
+  },
+  {
+    "id": "budapest-gellert-hill",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "budapest-margaret-island",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "budapest-house-of-terror",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "budapest-szentendre",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "istanbul-hagia-sophia",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hagia_Sophia",
+    "note": "latlong.net gives 41.008469, 28.980261 and a guide 41.0085, 28.9799; the file point is about 20 m away. latitude.to gives 41.0052, 28.9747, about 450 m off and a likely rounded entry."
+  },
+  {
+    "id": "istanbul-blue-mosque",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "istanbul-topkapi-palace",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "istanbul-grand-bazaar",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "istanbul-basilica-cistern",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "istanbul-galata-tower",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "istanbul-bosphorus-ferry",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "istanbul-kadikoy-market",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "istanbul-suleymaniye-mosque",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "istanbul-dolmabahce-palace",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "istanbul-spice-bazaar",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "istanbul-istiklal-avenue",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "istanbul-balat-fener",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "istanbul-buyukada",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "athens-acropolis",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Acropolis_of_Athens",
+    "note": "Parthenon 37.9715, 23.7266 (Wikipedia infobox), Acropolis generally 37.9715, 23.7257; latlong.net 37.970833, 23.726110. The file point is about 44 m away."
+  },
+  {
+    "id": "athens-acropolis-museum",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "athens-ancient-agora",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "athens-plaka",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "athens-national-archaeological-museum",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "athens-central-market",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "athens-lycabettus",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "athens-panathenaic-stadium",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "athens-syntagma-national-garden",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "athens-temple-of-olympian-zeus",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "athens-monastiraki-flea-market",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "athens-philopappos-hill",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "athens-benaki-museum",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "athens-cape-sounion",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "santorini-oia",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Oia,_Greece",
+    "note": "Village entry. Wikipedia and Google Maps give 36.461871, 25.378024; travelmath 36-28-0 N, 25-22-0 E. The file point is about 57 m from the nearest."
+  },
+  {
+    "id": "santorini-fira-oia-hike",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "santorini-akrotiri",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "santorini-red-beach",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "santorini-nea-kameni",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "santorini-skaros-rock",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "santorini-santo-wines",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "santorini-perissa-beach",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "santorini-fira",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "santorini-pyrgos",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "santorini-ancient-thera",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "santorini-kamari-beach",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "santorini-prehistoric-thera-museum",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "santorini-akrotiri-lighthouse",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "dubrovnik-city-walls",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Walls_of_Dubrovnik",
+    "note": "Wall circuit around the old town. Wikipedia city point 42.6403, 18.1083 and Wikidata Walls of Dubrovnik 42.6400, 18.1080; the file point is about 184 m away. The circuit runs ~1.9 km."
+  },
+  {
+    "id": "dubrovnik-stradun",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "dubrovnik-mount-srd",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "dubrovnik-fort-lovrijenac",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "dubrovnik-lokrum",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "dubrovnik-rectors-palace",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "dubrovnik-gundulic-market",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "dubrovnik-banje-beach",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "dubrovnik-franciscan-monastery",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "dubrovnik-buza-bar",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "dubrovnik-cathedral",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "dubrovnik-lapad-bay",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "dubrovnik-cavtat",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "dubrovnik-gruz-market",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "copenhagen-nyhavn",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Nyhavn",
+    "note": "Canal district. latlong.net 55.679939, 12.590821 and Wikidata 55.679869, 12.590411; the file point is about 27 m away. latitude.to and mapcarta have clearly off points for the same canal."
+  },
+  {
+    "id": "copenhagen-tivoli-gardens",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tivoli_Gardens",
+    "note": "Wikipedia 55.67361, 12.56833 and latlong.net 55.673672, 12.567418; the file point is about 17 m away. GeoNames and latitude.to point at a broader node and are outliers."
+  },
+  {
+    "id": "copenhagen-little-mermaid",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(statue)",
+    "note": "Wikipedia/Wikidata 55.69286, 12.59926 and Apple Maps 55.69286, 12.59928; the file point is about 0 m away."
+  },
+  {
+    "id": "copenhagen-rosenborg-castle",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Rosenborg_Castle",
+    "note": "Wikipedia 55.68556, 12.57778, Wikidata 55.68567, 12.57747 and GeoNames 55.68568, 12.57724; the file point is about 13 m away."
+  },
+  {
+    "id": "copenhagen-christiansborg-palace",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Christiansborg_Palace",
+    "note": "Wikipedia infobox 55.6763, 12.5806, latlong.net 55.676308, 12.580217 and the OSM tower node; the file point is about 23 m away. latitude.to gives 55.6722, 12.5740, about 400 m off."
+  },
+  {
+    "id": "copenhagen-torvehallerne",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "copenhagen-round-tower",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "copenhagen-louisiana-museum",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "copenhagen-amalienborg",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "copenhagen-church-of-our-saviour",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "copenhagen-glyptotek",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "copenhagen-assistens-jaegersborggade",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "copenhagen-frederiksberg-gardens",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  },
+  {
+    "id": "copenhagen-kodbyen",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "not checked: the session web search budget ran out before this POI was searched; value left unchanged"
+  }
+]

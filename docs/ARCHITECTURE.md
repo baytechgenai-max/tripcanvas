@@ -1,0 +1,79 @@
+# Architecture
+
+TripCanvas is an MCP server plus one HTML view. There is no database, no backend service beyond the
+MCP server, and no network access at runtime.
+
+```
+┌──────────────────────────── host (Claude, ChatGPT, VS Code, Goose …) ────────────────────────────┐
+│                                                                                                  │
+│   model ──tools/call──▶ MCP client ──POST──▶ TripCanvas server (stdio or Streamable HTTP)          │
+│                              │                        │                                           │
+│                              │                        ├─ resolve cities, plan days, cost the trip  │
+│                              │                        ├─ read data/destinations/*.json (offline)   │
+│                              │                        └─ return text + structuredContent           │
+│                              │                                                                   │
+│   view (iframe, ui://tripcanvas/view.html) ◀── ui/notifications/tool-result ◀── AppBridge          │
+│        │                                                                                          │
+│        ├─ canvas globe, itinerary, budget                                                         │
+│        ├─ tools/call (tier, pace, train, ± day, remove a stop, explore filters, export)            │
+│        ├─ ui/download-file (Markdown, .ics)                                                       │
+│        ├─ ui/request-display-mode (full screen)                                                   │
+│        └─ ui/update-model-context (tell the model what the user changed)                          │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+## Pieces
+
+- **`backend/src/engine/`** holds the planning logic as pure functions: resolve a name, order the
+  route, allocate days, group sights into days by distance, respect opening days and fixed hours,
+  cost three tiers, time trains over a graph of direct services with changes (`rail.ts`; its
+  durations are approximate and not yet checked against timetables, so they ship as estimates),
+  export Markdown and iCalendar. `provenance.ts` holds the verified share and the data note that
+  closes every text result (`dataQuality` in `structuredContent`). The engine takes the dataset as an
+  argument, so tests can pass a synthetic city.
+- **`backend/src/server.ts`** registers four tools (two of them with the view attached), two prompts, and the
+  `ui://tripcanvas/view.html` resource. Every result carries a plain-text summary as well, so hosts
+  without MCP Apps still work. Text a caller typed is only ever quoted back cleaned and capped
+  (`engine/echo.ts`: control and reordering characters removed, 40 characters, five items and "N
+  more"); an unexpected exception is logged and answered with a fixed message, never its own text.
+  Every tool input is size-limited in its schema (`INPUT_LIMITS`: 200 characters per name,
+  interest, sight id or date; 2 000 for `destinations` or `interests` as text; 12 cities, 40
+  interests, 200 excluded sights), so an oversized call is refused at validation with the field and
+  the limit named. Over HTTP the body is capped at 100 kB (a request at every limit is about 52 kB).
+- **`frontend/`** renders `structuredContent` and calls back through the host. Every result passes
+  `ui/model.ts` (`readModel`) first, which checks the shape the layouts read, within the server's
+  limits; a malformed one keeps the current view and shows a toast. `main.ts` owns the
+  host connection, the canvas globe (`globe.ts`), focus and toasts; the panel is drawn by one of
+  three layouts (`themes/`: Classic, Timeline, Compact) behind the contract in `ui/types.ts`, and
+  shared wording such as journey text comes from `ui/` (`legs.ts`), so layouts never format it
+  themselves ([docs/UI.md](UI.md)). It never uses `innerHTML`, and the single-file build has no
+  external assets, so it needs no CSP exceptions. The build packs the land outline's arcs into
+  compact text (`topo-pack.ts`, applied in `vite.config.ts`; lossless, 54 → 21 kB) and leaves out
+  the MCP client package's modules the view never uses (it needs only `Protocol`).
+- **`data/`** is the product: plain JSON, validated by `scripts/validate-data.mjs` and checked
+  against sources with logs in `data/verification/`.
+
+## The planning loop
+
+1. The model calls `plan_trip`; the host shows the view and sends it the result.
+2. The user taps a tier or pace, adds a day, or removes a stop. The view calls the tool again with
+   the trip's echoed request plus the change, then sends the model a short context update. A
+   change made while a call is in flight waits for it and is applied to the plan it returns (only
+   the newest waiting change is kept); a call that fails redraws the last good plan.
+3. The view can also export: it calls `export_trip`, then asks the host to save the file.
+
+Because the request is echoed on the trip, a re-plan is reproducible: the same request gives the same
+schedule and budget, which the test suite checks over 500 random trips.
+
+## Testing
+
+| Layer | Where | What it proves |
+|---|---|---|
+| Engine | `backend/test/*.test.ts` | invariants across all 66 cities and every pace, a seeded fuzz test, closures, fixed hours, midnight, exports, an independent iCalendar parse |
+| Protocol | `scripts/smoke.mjs` | real MCP over stdio and HTTP: tools, prompts, resource, validation errors, Host header guard, GET/DELETE 405, the SDK client connecting without errors |
+| View units | `frontend/test/*.test.mjs` | theme resolution and the narrow rule, CSS scope per layout, contrast of colour tokens, where focus goes after a re-render, radio-group keys, journey text in every layout, explore cards (globe on hover and focus), globe pin picking |
+| View | `scripts/e2e-host.mjs` | the built view inside a real `AppBridge` host in headless Chrome: re-plan, export, full screen, refused download, layout switching, keyboard focus and radio groups in all three layouts, train changes, explore by keyboard with requests in flight, the globe's pick, keys and reduced motion, the narrow-host pick, no network requests, the browser demo |
+| Layout | `scripts/layout-check.mjs` | no horizontal overflow from 320 to 1100 px, light and dark, in every layout on five fixtures, plus the narrow-host pick |
+| Accessibility | `scripts/a11y-check.mjs` | axe-core with no violations, in every layout on five fixtures and the placeholder |
+| Rendering | `scripts/ui-snapshot.mjs`, `scripts/view-timing.mjs` | render equivalence of the panel against a saved record; view timings and the settled globe's cost, A/B across builds |
+| Data | `scripts/validate-data.mjs`, `scripts/verification-status.mjs` | schema, land check, distances, tag limits, verification log integrity |

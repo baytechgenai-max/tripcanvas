@@ -1,0 +1,76 @@
+import type { ExploreResult, Leg, Trip } from '../../../backend/src/types';
+
+/** What a theme renders. The globe and the MCP wiring stay outside every theme. */
+export type ViewModel =
+  | { kind: 'trip'; trip: Trip }
+  | { kind: 'explore'; explore: ExploreResult };
+
+/**
+ * The text for one journey between cities, the same in every layout. A layout shows `chip` on the
+ * arrival day and `alt` (when present) beside it; a one-line digest may use `short`.
+ */
+export interface LegText {
+  /** "Train from Edinburgh via London · 9.7 h · $210 per person" (no "via" for a direct leg). */
+  chip: string;
+  /** The first alternative: "or Flight 3.3 h · $180", "or Train via London · 9.7 h · $210". */
+  alt?: string;
+  /** "Train from Edinburgh via London", for a layout's one-line day digest. */
+  short: string;
+  /** "via London" when the train changes, so a layout can also show the changes on their own. */
+  via?: string;
+}
+
+export interface ThemeInfo {
+  id: string;
+  name: string;
+  description: string;
+}
+
+/**
+ * Everything a theme may ask the app to do. Themes never call the server or touch the globe
+ * directly; they go through these actions, which keeps every layout a pure view.
+ */
+export interface ThemeActions {
+  /** Ask the server to plan a trip (used by explore cards). */
+  plan(args: Record<string, unknown>): void;
+  /** Ask the server to rank destinations (used by explore filters). */
+  explore(args: Record<string, unknown>): void;
+  /** Re-plan the current trip with a patch to its echoed request. */
+  replan(patch: Record<string, unknown>): void;
+  exportTrip(format: 'markdown' | 'ics'): void;
+  requestFullscreen(): void;
+  setTheme(id: string): void;
+  /** Move the globe to a city (an explore card on hover or keyboard focus: `showOnGlobe()` in ui/dom.ts). */
+  focusCity(lat: number, lon: number): void;
+  /**
+   * Jump to a card by id (the city strip): scrolls to it, opens it if the layout folds it (a
+   * `<details>` that is a direct child of the card), and moves keyboard focus to its heading.
+   */
+  scrollTo(id: string): void;
+  /**
+   * The text for a journey between cities, including where a train changes. Layouts show this
+   * rather than building their own from the leg's fields.
+   */
+  describeLeg(leg: Leg): LegText;
+  /** What the host allows, so a theme can hide controls that would only toast. */
+  can(feature: 'fullscreen' | 'download'): boolean;
+  themes: ThemeInfo[];
+  currentTheme: string;
+}
+
+/**
+ * A UI theme: a full replacement for the contents of the panel next to the globe.
+ *
+ * Contract, so the app, the tests and the host stay independent of any one layout:
+ * - `render` replaces the container's children; it owns no other DOM.
+ * - A trip's day cards are `section.day` with `h2.cardtitle`; the first day in each city has
+ *   `id="city-<destinationId>"`, and explore cards have `id="x-<cityId>"` (the globe scrolls to them).
+ * - Controls keep these accessible names: "Budget tier", "Pace", "Between cities", "UI theme";
+ *   explore filters keep "Month", "Region" and "Travel style". Actions are `button.ghost`.
+ * - Removing a stop is `button.x` with an aria-label starting "Remove ".
+ * - An arrival day shows `div.travel` with `span.chip` = `describeLeg(leg).chip` and, when there
+ *   is one, `span.chip.alt` = `.alt`, so train changes ("via London") read the same everywhere.
+ */
+export interface Theme extends ThemeInfo {
+  render(container: HTMLElement, model: ViewModel, actions: ThemeActions): void;
+}

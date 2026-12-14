@@ -1,0 +1,240 @@
+# TripCanvas — status
+
+**One line:** an offline-first travel planner that renders as a live globe plus a day-by-day
+itinerary inside your AI chat, built on the open MCP Apps standard. No API keys, no accounts,
+66 cities and 888 sights shipped as JSON.
+
+**Stage:** feature-complete 0.1.0, unreleased. The local suite is green; the owner decided the
+open questions on 2026-12-11 (below). Release is blocked on repo/CI/network steps and on the
+GitHub organization's name. This file is the single status/progress record — update it in place
+rather than adding new ones.
+
+_Last updated: 2026-12-13 (review of the 12-12 optimize rounds: four bugs fixed, see Recent changes)._
+
+## Health
+
+| Area | State | Evidence |
+|---|---|---|
+| Build | green | view 350.7 kB single HTML (103.3 kB gzip; was 385.6 / 108.8 before round 1, 347.2 after; +0.7 kB forced-colour rules in round 2, +2.7 kB for the result gate in round 3), server 70.4 kB (esbuild; 67.3 before round 3, 69.2 before round 4) |
+| Types | green | `npm run typecheck` (backend + frontend) |
+| Engine tests | green | 86/86 (12-13 review adds 3 in `roundtrip.test.ts`: a request a plan echoes is accepted again and gives back the same trip, incl. the largest legal trips and 150 seeded ones; round 4 adds 4 input-limit tests in `limits.test.ts`, through the real SDK in memory: one over every limit refused with the field and limit named, round 3's floods refused in under 200 ms, requests at the limits accepted, every tool string bounded in the published schema; round 3 adds 6 hostile-input tests: prototype names, bounded and plain echoes, export escaping checked with `ical.js`; adds a 60 000-character destination turned down in under 300 ms, and the data-note check: verified share matches `data/verification/`), incl. 500-case fuzz, dataset invariants, 8 schedule-edge and 8 rail tests (one checks the graph: positive, listed once, one network per link, connected, symmetric routes) |
+| View tests | green | 97/97 (12-13 review adds 3 in `long-stay.test.mjs`: day steppers on a 45-day stay in every layout): malformed and markup-laden results in every layout (300 real results pass the gate, 600 seeded mutations per layout turned away or rendered cleanly, no element or `innerHTML` from text, oversized results turned away), theme resolution incl. the narrow rule, CSS-scope enforcement, focus targets, radio-group keys and markup, AA colour pairs and no hard-coded theme colours, journey text (`describeLeg`) and every layout rendering it, explore cards turning the globe on hover and focus in every layout, globe pin picking and N/P stepping, the packed land outline round-tripping exactly |
+| MCP smoke | green | stdio + HTTP on a free port, foreign Host rejected, `GET`/`DELETE /mcp` 405, the SDK client connects with no errors, malformed / oversized bodies get JSON-RPC errors (400 / 413, no stack), a second server on a taken port exits 1, "constructor" is an unknown place (round 3), round 3's 3000-interest flood and a 5 MB name refused at validation, 40 unknown interests answer in under 40 kB with no control characters, a request at every limit (~52 kB) fits the HTTP body cap and one over gets the same error over HTTP (round 4), view under the 370 kB budget; also run (with `npm run examples`) against the packed tarball in `/tmp/tc-r2/pack` (12-12 round 2) |
+| Examples | green | `docs/EXAMPLES.md` matches live server output |
+| In-host e2e | green | AppBridge + headless Chrome: skeleton, narrow auto-pick → saved choice, Classic → Timeline → Compact switch, keyboard focus step and arrow keys in the tier/pace radio groups (plus a failed re-plan), train changes ("via London", taken and offered), Explore by keyboard with calls held in flight, and the globe (pick, N/P, browser keys, right press, reduced motion, no frames when settled, card focus), all in three layouts; no stale globe after the OS colour scheme flips or reduced motion is switched on mid-march (12-13); free ports; malformed results turned away with a toast; runs against any build (`TRIPCANVAS_E2E_VIEW`); the globe section runs alongside the host flow: 13.1–13.6 s (was 18–19), 12 of 12 runs green (8 alone, 4 as concurrent pairs) |
+| Layout | green | 128 overflow cases (320/390/768/1100 px, light + dark, three layouts, placeholder, over-budget and rail-with-changes fixtures) + 4 auto-pick cases; 5.5–6 s, contexts side by side (was 13–17 s, 171 s before round 1) |
+| Accessibility | green | axe-core 32/32, no violations (three layouts, placeholder, over-budget and rail fixtures); over-budget badge ~7:1 dark / 5.45:1 light; forced colours 6/6: a chosen switch is filled differently from the rest (was 0/6: identical in every layout); 6–7 s (was 12–14) |
+| Visual regression | green | panel 36/36 identical to `.ui-snapshot/record-2026-12-12-cpu.json` (the script's default; saved from the loop 5 build), 15 of 15 runs. The 1-in-8-runs pixel flake was GPU rasterization (11 of 2880 GPU captures off by 1–2 levels on corner pixels, 0 of 3240 on the CPU); snapshots now rasterize on the CPU, ~8 s (was 15). The 12-11 `record.json` is retired (Chrome 159 draws selects 4 px wider) |
+| Data | amber | 66 cities / 888 sights validate; verified still 485/888 (55%), 18 corrected; verification deferred by the owner, unverified sights and rail times ship labelled as estimates |
+| Engine speed | green | plan 0.10–0.44 ms (12-12 round 2, alternating A/B vs the previous resolver, load ~15): max trip 0.79–0.92 → 0.33–0.44 ms, 8 cities 0.61–0.67 → 0.33–0.39 ms (name lookup cached and bounded); a 90 kB destination 5.6 s → 12 ms over HTTP; round 3 fuzz (6000 engine calls, hostile input): max 86 → 21 ms, no call over 50 ms, responses at most 14 kB (was 1.9 MB) |
+| View speed | green | main thread per second (A/B vs loop 5, 12-12): settled 12-city trip 21.5 → 12.3 ms, settled Explore and reduced motion ~6 → 0.0 ms, waiting spin 121 → 64 ms; 40-day re-render about a fifth faster; first paint flat (FCP 52 → 48 ms, globe first frame 28.5 → 30.5 ms, ranges overlap) |
+| Package | amber | real `npm pack -w backend` (12-12 round 2): 238.2 kB, 15 files, view byte-identical with all three layouts, tarball smoke + examples OK; packed before the server fixes of rounds 2 and 3, so re-pack at release |
+| Container | amber | `tripcanvas:rehearsal-2026-12-11-loop4` (260 MB) predates loop 5; not rebuilt (local VM disk 99% full, no Docker commands run). Build context 1.5 MB |
+
+## What ships today
+
+- **Planning engine:** route ordering + day allocation, closing days, fixed start times,
+  day trips, three budget tiers, train mode with flight alternatives (trains only within one rail
+  network, timed over a graph of direct services with changes, approximate and unverified
+  durations; a leg with no practical train flies with a warning), country tours.
+- **View:** canvas globe; three layouts behind a theme contract — Classic (sidebar itinerary),
+  Timeline (reading-first vertical timeline) and Compact (one line per day, days open on demand;
+  about a quarter of the height). Narrow hosts (≤ 480 px) auto-pick Timeline unless the URL, a
+  saved choice or the host chose a layout; configurable via `tripcanvas-ui-narrow`. Skeleton
+  state before the first tool result. Tier / pace / mode switches (keyboard radio groups; a change
+  made while a call is in flight waits and runs after it); add/remove days and stops; city strip;
+  train changes shown in words in every layout ("Train from Edinburgh via London"); exports (.ics,
+  Markdown); full screen. Globe: arrows rotate, +/- zoom, N/P step through the cities (announced),
+  click a pin to jump to its card (opens Compact's folded day), explore cards turn it on hover and
+  keyboard focus, reduced motion respected; it draws only when something changes. Under forced
+  colours (Windows High Contrast) the chosen switches use the system highlight.
+- **MCP surface:** `plan_trip`, `explore_destinations`, `get_destination`, `export_trip`, two
+  prompts, stdio and stateless HTTP transports. Every result's text ends with the data note
+  ("485 of 888 sights are checked against a source; the rest, and all train times, are unverified
+  estimates") and its `structuredContent` carries `dataQuality`.
+
+## Recent changes
+
+- **2026-12-13, review of the 12-12 optimize rounds** — no features. Read the four rounds' changes
+  for bugs; each suspicion got a failing test first. Fixed: a trip with a city over 30 days (60 in
+  Tokyo, 31 in Rome) planned but could not be re-planned or exported from the view (its echoed
+  request broke the per-city cap of 30; now 60 in the schema, engine and day steppers, which also
+  jumped a 45-day stay to 30); a budget under $0.50 echoed `budgetUSD: 0`, which the schema refuses;
+  switching reduced motion on mid-march often froze the route (Chrome drops the change event for a
+  media query the loop had just read; the loop now compares); the globe kept its old colours when
+  the OS scheme flipped with no host theme. Discarded with evidence: the faster resolver (120 000
+  queries identical to a rebuilt old resolver), `topo-pack`, the result gate (12 267 real plans and
+  2 000 explores, 0 rejected), the input limits otherwise, ICS folding and Markdown escaping (3 000
+  hostile names). Gate: typecheck, build, engine 86/86, view 97/97, smoke, examples, data, e2e,
+  layout 128 + 4, a11y, snapshot 36/36. Under heavy load (a game at ~450% CPU) two wall-clock
+  budgets tripped on some runs, old and new code alike (A/B in the log).
+  [Log](logs/2026-12-13-review.md).
+- **2026-12-12, optimize round 4** — no features. Size limits on every tool input (a call by the
+  team lead for the owner, [pending owner review](key_decisions/2026-12-12-optimize-calls.md)):
+  200 characters per name, interest, sight id or date; 2 000 for `destinations` / `interests` as
+  text; 12 cities, 40 interests, 200 excluded sights; days 60 unchanged. Published in the schema
+  (`maxLength` / `maxItems`); one over gets a tool error naming the field and the limit
+  (`interests: at most 40 items`), over stdio and HTTP, without echoing the input. Round 3's floods
+  now stop at validation (0.2–0.3 ms server time); no `docs/EXAMPLES.md` change. HTTP body cap
+  stated as 100 kB (unchanged; a request at every limit is ~52 kB) and its 413 names the limit.
+  Over stdio the SDK's line reader still dominates multi-MB messages (0.25–0.48 → 0.22–0.41 s).
+  [Log](logs/2026-12-12-optimize.md#round-4-input-size-limits).
+- **2026-12-12, optimize round 3** — no features. Seeded fuzz of all four tools over stdio, HTTP
+  and the engine (hostile unicode, NUL, RTL overrides, prototype names, floods, wrong types, deep
+  nesting, repeated keys). Fixes with evidence and regression tests: "constructor" as a destination
+  threw inside the resolver and the caller got "alias.split is not a function" (as an interest it
+  echoed "function Object() { [native code] }"); typed text was quoted back unbounded (3000 unknown
+  interests: 1.9 MB answer, now ~10 kB) and with NUL / RTL overrides (now cleaned, 40 characters,
+  five items and "N more", 24 interests read); any unexpected exception's text went to the caller
+  (now logged, fixed message); iCalendar let a bare CR or NUL through; typed links / HTML went into
+  the Markdown notes unescaped. View: a malformed result threw in every layout (36 of 39 probes) or
+  printed "$NaN"; `ui/model.ts` now gates every result (toast, current view kept, bounded DOM).
+  e2e 18 → 13 s (globe checks run alongside). [Log](logs/2026-12-12-optimize.md#round-3-hostile-and-extreme-input-exports-the-views-gate-a-faster-e2e).
+
+- **2026-12-12, optimize loop** — no features. Globe: asks for animation frames only while
+  something moves (settled Explore / reduced motion ~6 → 0 ms/s), stops off screen, and draws the
+  marching route and the waiting spin ~30 times a second at clock speed (settled trip 21.5 → 12.3,
+  waiting 121 → 64 ms/s). View 385.6 → 347.2 kB: land arcs packed losslessly
+  (`frontend/src/topo-pack.ts`, identical pixels) and unused MCP client modules dropped. Cached
+  `Intl` formatters: 40-day re-render ~20% faster (an eager version delayed first paint by ~8 ms
+  and was made lazy). Fixes with evidence: `GET`/`DELETE /mcp` answered 404 and the SDK client
+  logged "Failed to open SSE stream" on every connection (now 405); a right press on the globe
+  started a drag that never ended on macOS; smoke used a fixed port. Gate 4 min 36 s → about a
+  minute (layout/a11y no longer wait 1.2 s per page for a globe they do not check).
+  [Log](logs/2026-12-12-optimize.md).
+- **2026-12-12, optimize round 2** — no features. Snapshot flake root-caused: GPU rasterization
+  shifts a few anti-aliased corner pixels now and then (11 of 2880 captures; 0 of 3240 on the CPU),
+  so `ui-snapshot` rasterizes on the CPU and records carry browser + raster; the 12-11 record is
+  retired and the default is `record-2026-12-12-cpu.json` (15/15 runs green). Release
+  re-rehearsed from a real tarball. Fixes with evidence: a 90 kB destination held the server 5.6 s
+  (now 12 ms; name lookup also ~2× faster for every plan); malformed / oversized HTTP bodies got an
+  HTML page with the stack (now JSON-RPC errors); a taken port printed "listening" and exited 0;
+  under forced colours the chosen tier/pace/mode looked like the others in every layout (now the
+  system highlight, checked by `npm run a11y`). Layout, a11y and snapshot checks run their contexts
+  side by side: gate plus snapshot 61 → 43 s. [Log](logs/2026-12-12-optimize.md#round-2-the-snapshot-flake-the-render-record-release-re-rehearsal-robustness-forced-colours).
+- **2026-12-11, owner decisions** — recorded in the ADRs (below). Follow-ups: the data note in
+  every tool result and the Markdown export (`backend/src/engine/provenance.ts`, `dataQuality` in
+  `structuredContent`, a test that keeps 485/888 in step with the logs, a smoke assertion);
+  README, `backend/README.md`, `docs/EXAMPLES.md` (intro only; the quoted output is unchanged),
+  `docs/ARCHITECTURE.md`, `data/SCHEMA.md`, CHANGELOG; `backend/package.json` gains `author`
+  and `ORG-TBD` placeholder `repository` / `homepage` / `bugs`. `LICENSE` already named
+  "TripCanvas contributors" (and the package copy matches).
+- **2026-12-11, loop 5** — Interaction pass on Explore and the globe, nine fixes with tests or e2e
+  steps: a second change while a call is in flight was dropped (two quick arrows ended on the
+  first choice; now the newest waits and runs); keyboard focus on an explore card did not turn the
+  globe; clicks were matched to true, not drawn, pin positions (9 of 39 clicks on Kyoto/Osaka picked
+  the wrong city or nothing); Ctrl/Alt/Meta keys on the globe were swallowed (page zoom, back);
+  no keyboard way to pick a city (N/P now); Compact jumps landed on folded days; reduced motion
+  still eased; label halos spiked; the demo's "8 days in Japan" planned 12. Globe redraw: 60 frames
+  a second in every state → only on change, plus an offscreen land layer: settled 12-city trip
+  122 → 18 ms/s main thread. `docs/screenshots/` regenerated (new "via" set in all three layouts,
+  light and dark); README, ARCHITECTURE, UI, SCHEMA brought in line with the code.
+  [Log](logs/2026-12-11-loop5.md).
+- **2026-12-11, loop 4** — Train changes in the view: all three layouts show "via London" on the
+  arrival chip, the alternative chip and Compact's day digest. The text comes from a new
+  `ThemeActions.describeLeg` (`frontend/src/ui/legs.ts`), so no layout builds journey text itself;
+  trips without changes render identically (36/36). Rail graph sanity test, which found two real
+  asymmetries: fractional-hour sums rounded 40 of 562 routes 0.1 h low (Edinburgh → Rome 19.3 h,
+  back 19.4 h) and a tie (Berlin ↔ Budapest) gave different changes each way; routes are now summed
+  in minutes and searched once per pair (no leg switches between train and flight). Rail durations
+  marked unverified in `rail.ts`, `data/SCHEMA.md` and the readiness review. `.dockerignore` cuts
+  the build context from 98 MB to 1.5 MB; image rebuilt and smoke-tested.
+  [Log](logs/2026-12-11-loop3.md#loop-4-train-changes-in-the-view-rail-graph-sanity-docker-context).
+- **2026-12-11, loop 3** — Rail detours: trains are timed over a graph of direct services
+  (`backend/src/engine/rail.ts`, approximate timetable durations, 45 min per change, 30 min station
+  access) instead of the straight line. Edinburgh → Amsterdam 4.4 h → 9.7 h via London (now flies
+  by default, train offered); Madrid → Paris 6.7 → 10.6 h via Barcelona; Paris → Rome 7.0 → 11.7 h
+  via Milan; Lisbon → Seville 2.3 h → no practical train; Beijing → Shanghai 6.8 → 5.0 h. Legs name
+  their changes (`via`). Train-mode arrival days are timed by the train (they used the flight).
+  `docs/EXAMPLES.md` train example updated. UI: tier, pace, mode and style switches are radio
+  groups (roving tabindex, arrows, Home/End) in all three layouts; a failed re-plan resyncs the
+  switch. Release re-rehearsed: pack, tarball smoke, Docker. [Log](logs/2026-12-11-loop3.md).
+- **2026-12-11** — two parallel streams. Engine: 4 planner bugs fixed with 8 regression tests
+  (trains across seas, train mode flying silently, overlapping late-day stops, NaN inputs);
+  the data validator now rejects fixed starts that run past midnight. Release rehearsal:
+  `LICENSE` now ships in the package (236.9 kB), packed tarball and Docker image smoke-tested.
+  UI: Classic's CSS moved to a scoped `classic.css` with strict isolation enforced by a test
+  (a new layout inherits 8 rules instead of 56; Classic/Timeline pixel-identical, 24/24);
+  skeleton replaces the empty paragraph; narrow hosts default to Timeline; third layout Compact.
+  UI loop 2: over-budget badge contrast fixed with `--bad`/`--bad-ink` tokens (dark 4.18 → ~7:1)
+  and an over-budget a11y fixture; keyboard focus no longer falls to the page after removing a
+  stop, Undo, full-screen toggle, city strip or an explore card (12 failing checks → 0); e2e and
+  demo use free ports; Compact screenshots in `docs/screenshots/`.
+  Dataset verification made no progress (no search route). Logs:
+  [data/engine](logs/2026-12-11-data-engine-stream.md), [UI](logs/2026-12-11-ui-stream.md).
+- **2026-12-05** — test/optimize pass: 10 frontend tests for theme resolution; benchmark covers
+  the max-size trip; Docker image and `npm pack` rehearsed; verification slice of 13 sights
+  (2 Beijing GCJ-02 corrections). Coverage 472 → 485 of 888 (55%).
+- **2026-12-04** — pluggable UI themes: `frontend/src/ui/` contract + registry, `classic` and
+  `timeline` layouts, Layout picker, scoped theme CSS, theme-switch e2e.
+- **2026-12-03** — full green suite, Docker image exercised, npm pack with corrected data;
+  120 concurrent HTTP calls in 294 ms.
+- **2026-12-02/03** — resolver hardening (countries, typos, known-elsewhere), interest
+  canonicalisation, train mode, GCJ-02 corrections for China.
+
+## Known gaps / next
+
+1. **Data verification deferred (known gap)** — 485/888 (55%). The owner chose on 12-11 to ship
+   unverified sights and rail times labelled as estimates and to verify later. No web search on this
+   backend (`WebSearch` returns 400), `WebFetch` could not reach any domain, and `curl` was
+   denied; nothing is logged from memory because each entry needs a real source. The resumable
+   slices are listed in the [data log](logs/2026-12-11-data-engine-stream.md) (`npm run
+   verification -- --list`): asia-east 10 (Shanghai/Beijing need a GCJ-02 check), asia-extra 19,
+   americas-extra 20, then americas 71, europe-east 70, asia-south 70, africa-me-oceania 52,
+   europe-extra 49, africa-me-oceania-extra 41, europe-west 1 (403 total). Resuming needs a
+   search route.
+2. **Release blockers** ([readiness review](reviews/2026-12-11-release-readiness.md)):
+   - no repository yet: nothing to tag; `backend/package.json` `repository` / `homepage` / `bugs`
+     and the `backend/README.md` source link use the `ORG-TBD` placeholder until the org is named;
+   - CI not enabled: copy `infra/github/workflows/ci.yml` to `.github/workflows/`, get one green run;
+   - clean install from the registry and the `tripcanvas-mcp` npm name check both need network;
+   - then tag v0.1.0 (the first published version; no bump), publish (`npm publish -w backend`,
+     `--provenance` from CI).
+3. **Rail durations unverified (known gap, shipped as estimates)** — all 54 links in `RAIL_LINKS`
+   are from general knowledge; check them against published timetables when web access exists
+   (procedure in `data/SCHEMA.md`, "Rail timetable"), then move the graph to `data/`. Night trains, seasonal works and cross-border fares are not modelled; Taiwan, Hong
+   Kong and India have no rail graph.
+4. **Smaller items** — re-measure `npm run bench` on a fully idle machine (load ~15 in round 2);
+   re-pack (after the server fixes of rounds 2 and 3) and rebuild the Docker image once the VM has disk; the
+   `ui-snapshot` record needs re-saving after a Chrome update (`--fixtures-from`, see `docs/UI.md`); the view's footer
+   says "planning estimates" but not the verified share (no view change was made for it); a dragged
+   globe still projects the land every frame (1.7 ms); the marching route and idle spin run at
+   ~30 fps for cost (`SLOW_FRAME_MS` in `globe.ts` if 60 is preferred); update the stale lines in `CLAUDE.md`
+   (owner's call; six listed in the [loop 5 log](logs/2026-12-11-loop5.md#stale-lines-in-claudemd-for-the-owner-not-edited), plus the engine list now also misses `provenance.ts` and `echo.ts`, the frontend list `topo-pack.ts` and `ui/model.ts`); review the input size limits added in round 4 ([call](key_decisions/2026-12-12-optimize-calls.md), pending owner review). A multi-megabyte stdio message still costs 0.2–0.4 s in the SDK's line reader before validation (it re-concatenates and rescans its buffer per chunk; its own size cap drops a line without a reply): upstream. From the 12-13 review: a device-pixel-ratio change at the same CSS size (window moved to another display) is not followed by the globe's canvas, and headless Chrome cannot emulate one to test a fix; two wall-clock budgets (`hostile.test.ts` 300 ms, the smoke's 2 s 5 MB refusal) trip under heavy machine load; delete the two probe files `backend/test/_probe_r5.test.ts` and `frontend/test/_probe_model.test.mjs` (the second adds ~10 s or more to `npm test`).
+
+## Owner decisions (2026-12-11)
+
+- **Narrow default:** Timeline at 480 px or less; Compact stays opt-in only and is never a
+  default. Revisit with real-host feedback. [ADR §2–3](key_decisions/2026-12-11-ui-isolation-narrow-default-compact.md#2-the-narrow-host-rule-timeline-at-480-px-or-less-below-every-explicit-setting)
+- **CSS:** strict per-layout isolation (~35 duplicated rules), no shared primitives sheet. [ADR §1](key_decisions/2026-12-11-ui-isolation-narrow-default-compact.md#1-strict-style-isolation-duplicate-rules-rather-than-share-a-primitives-sheet)
+- **Data verification:** skipped for now; unverified sights and rail durations ship labelled as
+  estimates with the verified share shown (485/888). Kept as known gaps 1 and 3.
+- **Rail thresholds:** the train leads up to 7 h, offered up to 12 h.
+- **Rail graph:** stays in the engine for 0.1; moves to `data/` once verified.
+- **Release:** 0.1.0 is the first published version, under a GitHub organization; copyright
+  "TripCanvas contributors".
+- Records: [owner decisions](key_decisions/2026-12-11-owner-decisions.md).
+
+**Still pending:** the GitHub organization's name (replace `ORG-TBD` in `backend/package.json`
+and `backend/README.md`).
+
+## Verify it
+
+```bash
+npm run typecheck && npm run build
+npm test                 # engine tests + view tests (theme config, CSS scope)
+npm run smoke && npm run examples
+npm run e2e              # in-host, needs Chrome
+npm run preview && npm run layout && npm run a11y
+node --import tsx scripts/ui-snapshot.mjs compare   # render equivalence vs .ui-snapshot/record-2026-12-12-cpu.json
+node --import tsx scripts/view-timing.mjs           # view + globe timings; pass builds to A/B them
+node scripts/layout-check.mjs .preview/shots        # also screenshots (docs/UI.md says which to copy)
+npm run validate:data && npm run verification
+npm run bench && npm run report
+```
+
+## Pointers
+
+- Product/docs: `README.md`, `docs/UI.md`, `docs/EXAMPLES.md`.
+- Decisions and reviews: `key_decisions/`, `reviews/`, `logs/`.
+- Data: `data/destinations/`, `data/verification/`, `data/SCHEMA.md`.

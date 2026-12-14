@@ -1,0 +1,2685 @@
+[
+  {
+    "id": "cape-town",
+    "name": "Cape Town",
+    "aliases": [
+      "Kaapstad",
+      "iKapa",
+      "Mother City"
+    ],
+    "country": "South Africa",
+    "countryCode": "ZA",
+    "region": "africa",
+    "lat": -33.9249,
+    "lon": 18.4241,
+    "timezone": "Africa/Johannesburg",
+    "currency": "ZAR",
+    "languages": [
+      "English",
+      "Afrikaans",
+      "Xhosa"
+    ],
+    "airport": "CPT",
+    "tagline": "A flat-topped mountain above two oceans, with penguins, vineyards and a hard history.",
+    "tags": [
+      "nature",
+      "hiking",
+      "beach",
+      "food",
+      "history",
+      "wildlife",
+      "photography",
+      "city"
+    ],
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      10,
+      11,
+      12
+    ],
+    "climate": {
+      "avgHighC": [
+        26,
+        27,
+        25,
+        23,
+        20,
+        18,
+        18,
+        18,
+        19,
+        21,
+        24,
+        25
+      ],
+      "rainyDays": [
+        3,
+        3,
+        4,
+        7,
+        10,
+        12,
+        11,
+        12,
+        9,
+        6,
+        4,
+        4
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 40,
+        "food": 20,
+        "transport": 8,
+        "activities": 15
+      },
+      "mid": {
+        "stay": 110,
+        "food": 45,
+        "transport": 20,
+        "activities": 40
+      },
+      "luxury": {
+        "stay": 400,
+        "food": 120,
+        "transport": 60,
+        "activities": 120
+      }
+    },
+    "minDays": 3,
+    "idealDays": 5,
+    "pois": [
+      {
+        "id": "cape-town-table-mountain",
+        "name": "Table Mountain Aerial Cableway",
+        "lat": -33.9482,
+        "lon": 18.4031,
+        "category": "nature",
+        "durationHours": 3,
+        "costUSD": 25,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "hiking",
+          "photography"
+        ],
+        "neighborhood": "Table Mountain",
+        "blurb": "Rotating cable car to the 1,085 m plateau; it closes in high wind, so go on your first clear morning."
+      },
+      {
+        "id": "cape-town-cape-point",
+        "name": "Cape Point and Cape of Good Hope",
+        "lat": -34.3568,
+        "lon": 18.497,
+        "category": "nature",
+        "durationHours": 4,
+        "costUSD": 22,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "hiking",
+          "wildlife",
+          "photography"
+        ],
+        "neighborhood": "Cape Peninsula",
+        "blurb": "Cliff-top lighthouse and the signposted Cape at the tip of the peninsula; keep food away from the baboons."
+      },
+      {
+        "id": "cape-town-boulders-beach",
+        "name": "Boulders Beach Penguin Colony",
+        "lat": -34.1972,
+        "lon": 18.451,
+        "category": "beach",
+        "durationHours": 1.5,
+        "costUSD": 11,
+        "bestTime": "morning",
+        "tags": [
+          "wildlife",
+          "beach",
+          "family"
+        ],
+        "neighborhood": "Simon's Town",
+        "blurb": "Boardwalks over a colony of African penguins among granite boulders; arrive before 10am to avoid tour buses."
+      },
+      {
+        "id": "cape-town-robben-island",
+        "name": "Robben Island",
+        "lat": -33.8067,
+        "lon": 18.3662,
+        "category": "museum",
+        "durationHours": 4,
+        "costUSD": 35,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Table Bay",
+        "blurb": "Ferry and guided tour of the prison that held Nelson Mandela; book days ahead and expect cancellations in swell."
+      },
+      {
+        "id": "cape-town-kirstenbosch",
+        "name": "Kirstenbosch National Botanical Garden",
+        "lat": -33.9875,
+        "lon": 18.4327,
+        "category": "nature",
+        "durationHours": 2.5,
+        "costUSD": 12,
+        "bestTime": "afternoon",
+        "tags": [
+          "nature",
+          "family",
+          "hiking"
+        ],
+        "neighborhood": "Newlands",
+        "blurb": "Fynbos and protea gardens on Table Mountain's eastern slope; walk the Boomslang canopy bridge."
+      },
+      {
+        "id": "cape-town-va-waterfront",
+        "name": "V&A Waterfront",
+        "lat": -33.9036,
+        "lon": 18.4205,
+        "category": "neighborhood",
+        "durationHours": 2.5,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "shopping",
+          "food",
+          "family"
+        ],
+        "neighborhood": "Waterfront",
+        "blurb": "Working harbour with shops, restaurants and seals on the quays; the easiest and safest place for an evening stroll."
+      },
+      {
+        "id": "cape-town-bo-kaap",
+        "name": "Bo-Kaap",
+        "lat": -33.9209,
+        "lon": 18.415,
+        "category": "neighborhood",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "culture",
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Bo-Kaap",
+        "blurb": "Steep cobbled streets of brightly painted Cape Malay houses; residents live here, so ask before photographing people."
+      },
+      {
+        "id": "cape-town-old-biscuit-mill",
+        "name": "Old Biscuit Mill Neighbourgoods Market",
+        "lat": -33.9275,
+        "lon": 18.4577,
+        "category": "market",
+        "durationHours": 2,
+        "costUSD": 15,
+        "bestTime": "morning",
+        "closedDays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "tags": [
+          "food",
+          "shopping"
+        ],
+        "neighborhood": "Woodstock",
+        "blurb": "Saturday food market in a converted Woodstock mill; come hungry by 10am and take a ride-hail rather than walking in."
+      },
+      {
+        "id": "cape-town-lions-head",
+        "name": "Lion's Head",
+        "lat": -33.935,
+        "lon": 18.389,
+        "category": "viewpoint",
+        "durationHours": 2.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "hiking",
+          "nature",
+          "photography"
+        ],
+        "neighborhood": "Signal Hill",
+        "blurb": "Spiral trail to a 669 m summit with views of city and ocean; allow 2 hours return, and expect ladders and chains near the top."
+      },
+      {
+        "id": "cape-town-camps-bay-beach",
+        "name": "Camps Bay Beach",
+        "lat": -33.9507,
+        "lon": 18.3776,
+        "category": "beach",
+        "durationHours": 2.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "beach",
+          "photography",
+          "food"
+        ],
+        "neighborhood": "Camps Bay",
+        "blurb": "Palm-lined white-sand beach under the Twelve Apostles; the Atlantic is icy, so most people come for sundowners on the strip."
+      },
+      {
+        "id": "cape-town-district-six-museum",
+        "name": "District Six Museum",
+        "lat": -33.9278,
+        "lon": 18.4238,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 4,
+        "bestTime": "morning",
+        "closedDays": [
+          0
+        ],
+        "tags": [
+          "history",
+          "culture"
+        ],
+        "neighborhood": "District Six",
+        "blurb": "Small museum on the 60,000 residents forcibly removed under apartheid; ex-residents lead some tours. Closed Sundays."
+      },
+      {
+        "id": "cape-town-kalk-bay",
+        "name": "Kalk Bay",
+        "lat": -34.1278,
+        "lon": 18.4486,
+        "category": "neighborhood",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "food",
+          "shopping",
+          "culture"
+        ],
+        "neighborhood": "Kalk Bay",
+        "blurb": "Fishing harbour village on False Bay with seals on the quay, antique shops and fish and chips; a natural stop before Boulders."
+      },
+      {
+        "id": "cape-town-groot-constantia",
+        "name": "Groot Constantia",
+        "lat": -34.0271,
+        "lon": 18.4243,
+        "category": "food",
+        "durationHours": 2,
+        "costUSD": 8,
+        "bestTime": "afternoon",
+        "tags": [
+          "food",
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Constantia",
+        "blurb": "South Africa's oldest wine estate, founded 1685, with a Cape Dutch manor house and cellar tastings; 15 minutes' drive from Kirstenbosch."
+      },
+      {
+        "id": "cape-town-companys-garden",
+        "name": "The Company's Garden",
+        "lat": -33.9279,
+        "lon": 18.4174,
+        "category": "nature",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "nature",
+          "history",
+          "family"
+        ],
+        "neighborhood": "City Bowl",
+        "blurb": "Park begun in the 1650s as the Dutch East India Company's vegetable plot, beside Parliament; a shady break between museums."
+      }
+    ],
+    "tips": [
+      "Wind and cloud close the Table Mountain cableway often; keep the plan flexible and check its status that morning.",
+      "Use ride-hailing after dark instead of walking between neighbourhoods, even for short hops.",
+      "Hire a car or join a tour for the Cape Peninsula loop; public transport does not reach Cape Point.",
+      "Summer is December to February; June to August is cool, wet and good value."
+    ]
+  },
+  {
+    "id": "marrakech",
+    "name": "Marrakech",
+    "aliases": [
+      "Marrakesh",
+      "Marrakush",
+      "Red City"
+    ],
+    "country": "Morocco",
+    "countryCode": "MA",
+    "region": "africa",
+    "lat": 31.6295,
+    "lon": -7.9811,
+    "timezone": "Africa/Casablanca",
+    "currency": "MAD",
+    "languages": [
+      "Arabic",
+      "Tamazight",
+      "French"
+    ],
+    "airport": "RAK",
+    "tagline": "A red-walled medina of souks, riads and palaces under the High Atlas.",
+    "tags": [
+      "culture",
+      "history",
+      "shopping",
+      "food",
+      "architecture",
+      "photography",
+      "budget",
+      "music"
+    ],
+    "bestMonths": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ],
+    "climate": {
+      "avgHighC": [
+        18,
+        20,
+        23,
+        25,
+        29,
+        33,
+        37,
+        37,
+        32,
+        28,
+        22,
+        19
+      ],
+      "rainyDays": [
+        6,
+        6,
+        6,
+        6,
+        3,
+        1,
+        1,
+        1,
+        3,
+        5,
+        6,
+        6
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 30,
+        "food": 15,
+        "transport": 4,
+        "activities": 10
+      },
+      "mid": {
+        "stay": 90,
+        "food": 35,
+        "transport": 10,
+        "activities": 25
+      },
+      "luxury": {
+        "stay": 380,
+        "food": 100,
+        "transport": 40,
+        "activities": 80
+      }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      {
+        "id": "marrakech-jemaa-el-fnaa",
+        "name": "Jemaa el-Fnaa",
+        "lat": 31.6258,
+        "lon": -7.9891,
+        "category": "market",
+        "durationHours": 2,
+        "costUSD": 8,
+        "bestTime": "evening",
+        "tags": [
+          "food",
+          "culture",
+          "nightlife",
+          "music"
+        ],
+        "neighborhood": "Medina",
+        "blurb": "Main square that fills with grill stalls, musicians and storytellers after dusk; agree prices before you sit down."
+      },
+      {
+        "id": "marrakech-jardin-majorelle",
+        "name": "Jardin Majorelle",
+        "lat": 31.6417,
+        "lon": -8.0033,
+        "category": "nature",
+        "durationHours": 1.5,
+        "costUSD": 17,
+        "bestTime": "morning",
+        "tags": [
+          "art",
+          "nature",
+          "photography"
+        ],
+        "neighborhood": "Gueliz",
+        "blurb": "Cobalt-blue villa and cactus garden once owned by Yves Saint Laurent; timed tickets are sold online, so book ahead."
+      },
+      {
+        "id": "marrakech-bahia-palace",
+        "name": "Bahia Palace",
+        "lat": 31.6216,
+        "lon": -7.9833,
+        "category": "landmark",
+        "durationHours": 1.5,
+        "costUSD": 10,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Mellah",
+        "blurb": "19th-century vizier's palace of painted cedar ceilings and tiled courtyards; arrive at opening before the groups."
+      },
+      {
+        "id": "marrakech-koutoubia-mosque",
+        "name": "Koutoubia Mosque",
+        "lat": 31.6237,
+        "lon": -7.9937,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Medina",
+        "blurb": "12th-century mosque whose 77 m minaret is the city's landmark; non-Muslims cannot enter but the gardens are open."
+      },
+      {
+        "id": "marrakech-ben-youssef-madrasa",
+        "name": "Ben Youssef Madrasa",
+        "lat": 31.6319,
+        "lon": -7.9861,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history",
+          "art"
+        ],
+        "neighborhood": "Medina",
+        "blurb": "Former Quranic college with a carved stucco and zellij courtyard; small, so it is calmest in the first hour."
+      },
+      {
+        "id": "marrakech-medina-souks",
+        "name": "Medina Souks (Souk Semmarine)",
+        "lat": 31.6295,
+        "lon": -7.9879,
+        "category": "market",
+        "durationHours": 2.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "shopping",
+          "culture",
+          "photography"
+        ],
+        "neighborhood": "Medina",
+        "blurb": "Covered lanes of leather, lamps, spices and carpets north of the square; haggle from about a third of the first price."
+      },
+      {
+        "id": "marrakech-saadian-tombs",
+        "name": "Saadian Tombs",
+        "lat": 31.6172,
+        "lon": -7.9886,
+        "category": "landmark",
+        "durationHours": 0.75,
+        "costUSD": 10,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Kasbah",
+        "blurb": "Sealed-up 16th-century royal mausoleum rediscovered in 1917; the queue for the Hall of Twelve Columns can be long."
+      },
+      {
+        "id": "marrakech-el-badi-palace",
+        "name": "El Badi Palace",
+        "lat": 31.6184,
+        "lon": -7.9858,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 10,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Kasbah",
+        "blurb": "Vast ruined Saadian palace with sunken gardens and nesting storks; little shade, so avoid midday in summer."
+      },
+      {
+        "id": "marrakech-le-jardin-secret",
+        "name": "Le Jardin Secret",
+        "lat": 31.6306,
+        "lon": -7.9893,
+        "category": "nature",
+        "durationHours": 1,
+        "costUSD": 10,
+        "bestTime": "any",
+        "tags": [
+          "nature",
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Mouassine",
+        "blurb": "Restored riad gardens in the Mouassine quarter with a tower you can climb for medina views; a calm break from the souks."
+      },
+      {
+        "id": "marrakech-yves-saint-laurent-museum",
+        "name": "Yves Saint Laurent Museum",
+        "lat": 31.6428,
+        "lon": -8.0031,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 13,
+        "bestTime": "morning",
+        "closedDays": [
+          3
+        ],
+        "tags": [
+          "art",
+          "culture",
+          "architecture"
+        ],
+        "neighborhood": "Gueliz",
+        "blurb": "Terracotta-brick museum of Yves Saint Laurent's couture next to Jardin Majorelle; buy a combined ticket. Closed Wednesdays."
+      },
+      {
+        "id": "marrakech-maison-de-la-photographie",
+        "name": "Maison de la Photographie",
+        "lat": 31.6334,
+        "lon": -7.9843,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 5,
+        "bestTime": "afternoon",
+        "tags": [
+          "art",
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Medina",
+        "blurb": "Three floors of vintage photographs of Morocco from 1870 to 1950 in a restored riad; the roof terrace cafe has wide views."
+      },
+      {
+        "id": "marrakech-ourika-valley",
+        "name": "Ourika Valley and Setti Fatma",
+        "lat": 31.2257,
+        "lon": -7.6755,
+        "category": "nature",
+        "durationHours": 6,
+        "costUSD": 30,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "hiking",
+          "culture"
+        ],
+        "neighborhood": "Ourika Valley",
+        "blurb": "Atlas foothill valley 90 minutes south, ending at Setti Fatma's riverside cafes and waterfalls; the first cascade is a short scramble."
+      },
+      {
+        "id": "marrakech-menara-gardens",
+        "name": "Menara Gardens",
+        "lat": 31.613,
+        "lon": -8.0217,
+        "category": "nature",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "nature",
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Menara",
+        "blurb": "12th-century olive groves around a large basin and pavilion, with the Atlas behind on clear days; free, and a taxi ride out."
+      },
+      {
+        "id": "marrakech-dar-si-said",
+        "name": "Dar Si Said Museum",
+        "lat": 31.6234,
+        "lon": -7.9836,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 3,
+        "bestTime": "any",
+        "tags": [
+          "art",
+          "culture",
+          "architecture"
+        ],
+        "neighborhood": "Riad Zitoun",
+        "blurb": "Museum of Moroccan carpets and weaving in a 19th-century palace with painted ceilings; five minutes' walk from Bahia Palace."
+      }
+    ],
+    "tips": [
+      "Carry small dirham notes; many stalls and petit taxis will not take cards or break large bills.",
+      "Insist petit taxis use the meter or agree the fare before getting in.",
+      "July and August regularly top 38 C; sightsee early and retreat to your riad through the afternoon.",
+      "Dress modestly in the medina, with shoulders and knees covered, especially near mosques."
+    ]
+  },
+  {
+    "id": "cairo",
+    "name": "Cairo",
+    "aliases": [
+      "Al-Qahirah",
+      "Al Qahira",
+      "Giza"
+    ],
+    "country": "Egypt",
+    "countryCode": "EG",
+    "region": "africa",
+    "lat": 30.0444,
+    "lon": 31.2357,
+    "timezone": "Africa/Cairo",
+    "currency": "EGP",
+    "languages": [
+      "Arabic"
+    ],
+    "airport": "CAI",
+    "tagline": "The last ancient wonder on the edge of a loud, layered city on the Nile.",
+    "tags": [
+      "history",
+      "culture",
+      "architecture",
+      "city",
+      "budget",
+      "photography",
+      "food"
+    ],
+    "bestMonths": [
+      1,
+      2,
+      3,
+      10,
+      11,
+      12
+    ],
+    "climate": {
+      "avgHighC": [
+        19,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        34,
+        33,
+        30,
+        25,
+        20
+      ],
+      "rainyDays": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 25,
+        "food": 10,
+        "transport": 4,
+        "activities": 15
+      },
+      "mid": {
+        "stay": 80,
+        "food": 30,
+        "transport": 12,
+        "activities": 35
+      },
+      "luxury": {
+        "stay": 280,
+        "food": 90,
+        "transport": 40,
+        "activities": 90
+      }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      {
+        "id": "cairo-pyramids-of-giza",
+        "name": "Pyramids of Giza and the Sphinx",
+        "lat": 29.9792,
+        "lon": 31.1342,
+        "category": "landmark",
+        "durationHours": 3,
+        "costUSD": 14,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "Giza",
+        "blurb": "The three great pyramids and the Sphinx on one plateau ticket; be there at opening for cooler air and thinner crowds."
+      },
+      {
+        "id": "cairo-grand-egyptian-museum",
+        "name": "Grand Egyptian Museum",
+        "lat": 29.9942,
+        "lon": 31.119,
+        "category": "museum",
+        "durationHours": 4,
+        "costUSD": 30,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "art",
+          "culture"
+        ],
+        "neighborhood": "Giza",
+        "blurb": "Huge museum beside the pyramids holding the complete Tutankhamun collection; book a timed ticket online."
+      },
+      {
+        "id": "cairo-khan-el-khalili",
+        "name": "Khan el-Khalili",
+        "lat": 30.0477,
+        "lon": 31.2622,
+        "category": "market",
+        "durationHours": 2,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "shopping",
+          "culture",
+          "food"
+        ],
+        "neighborhood": "Islamic Cairo",
+        "blurb": "Medieval bazaar of lamps, spices and brassware; bargain hard, then take mint tea at the old El Fishawy cafe."
+      },
+      {
+        "id": "cairo-saladin-citadel",
+        "name": "Citadel of Saladin",
+        "lat": 30.0299,
+        "lon": 31.2611,
+        "category": "landmark",
+        "durationHours": 2,
+        "costUSD": 11,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "Islamic Cairo",
+        "blurb": "Hilltop fortress with the Ottoman-style Muhammad Ali Mosque and wide city views; clearest before the midday haze."
+      },
+      {
+        "id": "cairo-saqqara",
+        "name": "Saqqara and the Step Pyramid",
+        "lat": 29.8713,
+        "lon": 31.2165,
+        "category": "landmark",
+        "durationHours": 3,
+        "costUSD": 12,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Saqqara",
+        "blurb": "Djoser's Step Pyramid, the oldest of all, plus painted tombs; hire a driver for the half day and pair with Dahshur."
+      },
+      {
+        "id": "cairo-egyptian-museum",
+        "name": "Egyptian Museum (Tahrir)",
+        "lat": 30.0478,
+        "lon": 31.2336,
+        "category": "museum",
+        "durationHours": 2,
+        "costUSD": 11,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "art"
+        ],
+        "neighborhood": "Downtown",
+        "blurb": "The 1902 museum on Tahrir Square, still packed with statues and sarcophagi; quieter since star pieces moved to Giza."
+      },
+      {
+        "id": "cairo-ibn-tulun-mosque",
+        "name": "Mosque of Ibn Tulun",
+        "lat": 30.0287,
+        "lon": 31.2495,
+        "category": "temple",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Sayyida Zeinab",
+        "blurb": "Vast 9th-century brick mosque with a spiral minaret you can climb; free, but tip the shoe attendant."
+      },
+      {
+        "id": "cairo-coptic-cairo",
+        "name": "Coptic Cairo and the Hanging Church",
+        "lat": 30.0053,
+        "lon": 31.2302,
+        "category": "neighborhood",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture",
+          "architecture"
+        ],
+        "neighborhood": "Old Cairo",
+        "blurb": "Walled quarter of early churches and a synagogue beside Mar Girgis metro station; keep shoulders and knees covered."
+      },
+      {
+        "id": "cairo-al-muizz-street",
+        "name": "Al-Muizz Street",
+        "lat": 30.0508,
+        "lon": 31.2616,
+        "category": "neighborhood",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "Islamic Cairo",
+        "blurb": "Pedestrian spine of Fatimid Cairo lined with Mamluk mosques and the Qalawun complex; walk it from Bab al-Futuh south to the bazaar."
+      },
+      {
+        "id": "cairo-sultan-hassan-mosque",
+        "name": "Mosque-Madrasa of Sultan Hassan",
+        "lat": 30.0322,
+        "lon": 31.2567,
+        "category": "temple",
+        "durationHours": 1,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Islamic Cairo",
+        "blurb": "Towering 14th-century Mamluk mosque-madrasa below the Citadel; one ticket also covers the Al-Rifa'i Mosque facing it."
+      },
+      {
+        "id": "cairo-al-azhar-mosque",
+        "name": "Al-Azhar Mosque",
+        "lat": 30.0457,
+        "lon": 31.2627,
+        "category": "temple",
+        "durationHours": 0.75,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Islamic Cairo",
+        "blurb": "Mosque founded in 970 and seat of one of the world's oldest universities; free to enter outside prayer times; shoes off, modest dress."
+      },
+      {
+        "id": "cairo-museum-of-islamic-art",
+        "name": "Museum of Islamic Art",
+        "lat": 30.0444,
+        "lon": 31.2524,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 7,
+        "bestTime": "any",
+        "tags": [
+          "art",
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Bab al-Khalq",
+        "blurb": "One of the largest collections of Islamic art anywhere, from carved wood to Mamluk lamps, at Bab al-Khalq; rarely crowded."
+      },
+      {
+        "id": "cairo-al-azhar-park",
+        "name": "Al-Azhar Park",
+        "lat": 30.0407,
+        "lon": 31.2647,
+        "category": "nature",
+        "durationHours": 1.5,
+        "costUSD": 1,
+        "bestTime": "afternoon",
+        "tags": [
+          "nature",
+          "photography",
+          "family"
+        ],
+        "neighborhood": "Darb al-Ahmar",
+        "blurb": "Hilltop landscaped park on a former rubbish mound with views across the old city's minarets to the Citadel; best near sunset."
+      },
+      {
+        "id": "cairo-gayer-anderson-museum",
+        "name": "Gayer-Anderson Museum",
+        "lat": 30.0284,
+        "lon": 31.2503,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 4,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "art",
+          "architecture"
+        ],
+        "neighborhood": "Sayyida Zeinab",
+        "blurb": "Two joined 16th and 17th-century houses furnished by a British collector, against Ibn Tulun's wall; see the rooftop terrace."
+      }
+    ],
+    "tips": [
+      "Use Uber or Careem instead of street taxis: the fare is fixed up front and there is no haggling.",
+      "At Giza, ignore unofficial guides and camel touts near the gate; set any ride price before you mount.",
+      "Entry fees for foreigners rise often and many sites are card-only; carry a bank card as well as cash.",
+      "Roads are quietest on Friday mornings, but mosques close to visitors around midday prayers."
+    ]
+  },
+  {
+    "id": "zanzibar",
+    "name": "Zanzibar",
+    "aliases": [
+      "Stone Town",
+      "Unguja",
+      "Zanzibar City"
+    ],
+    "country": "Tanzania",
+    "countryCode": "TZ",
+    "region": "africa",
+    "lat": -6.1622,
+    "lon": 39.1921,
+    "timezone": "Africa/Dar_es_Salaam",
+    "currency": "TZS",
+    "languages": [
+      "Swahili",
+      "English"
+    ],
+    "airport": "ZNZ",
+    "tagline": "Swahili stone alleys, spice farms and white-sand beaches on the Indian Ocean.",
+    "tags": [
+      "beach",
+      "culture",
+      "history",
+      "food",
+      "romance",
+      "nature",
+      "wildlife"
+    ],
+    "bestMonths": [
+      1,
+      2,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "climate": {
+      "avgHighC": [
+        32,
+        32,
+        32,
+        30,
+        29,
+        29,
+        28,
+        29,
+        30,
+        31,
+        31,
+        32
+      ],
+      "rainyDays": [
+        7,
+        6,
+        12,
+        19,
+        14,
+        5,
+        4,
+        4,
+        4,
+        7,
+        13,
+        11
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 35,
+        "food": 15,
+        "transport": 6,
+        "activities": 15
+      },
+      "mid": {
+        "stay": 110,
+        "food": 35,
+        "transport": 20,
+        "activities": 40
+      },
+      "luxury": {
+        "stay": 450,
+        "food": 100,
+        "transport": 60,
+        "activities": 100
+      }
+    },
+    "minDays": 3,
+    "idealDays": 6,
+    "pois": [
+      {
+        "id": "zanzibar-stone-town",
+        "name": "Stone Town Old Quarter",
+        "lat": -6.163,
+        "lon": 39.19,
+        "category": "neighborhood",
+        "durationHours": 3,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture",
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "Stone Town",
+        "blurb": "UNESCO-listed maze of coral-stone houses and carved doors; you will get lost, so wander by day and take a guide once."
+      },
+      {
+        "id": "zanzibar-forodhani-gardens",
+        "name": "Forodhani Gardens Night Market",
+        "lat": -6.1611,
+        "lon": 39.1877,
+        "category": "market",
+        "durationHours": 1.5,
+        "costUSD": 8,
+        "bestTime": "evening",
+        "tags": [
+          "food",
+          "culture",
+          "nightlife"
+        ],
+        "neighborhood": "Stone Town",
+        "blurb": "Seafront park where grills serve seafood skewers and Zanzibar pizza after sunset; confirm the price of each item first."
+      },
+      {
+        "id": "zanzibar-nungwi-beach",
+        "name": "Nungwi Beach",
+        "lat": -5.7265,
+        "lon": 39.292,
+        "category": "beach",
+        "durationHours": 4,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "beach",
+          "romance",
+          "photography"
+        ],
+        "neighborhood": "Nungwi",
+        "blurb": "Northern-tip beach where the tide stays swimmable all day; stay for dhows sailing past at sunset."
+      },
+      {
+        "id": "zanzibar-jozani-forest",
+        "name": "Jozani Forest",
+        "lat": -6.2333,
+        "lon": 39.4083,
+        "category": "nature",
+        "durationHours": 2,
+        "costUSD": 12,
+        "bestTime": "morning",
+        "tags": [
+          "wildlife",
+          "nature",
+          "family"
+        ],
+        "neighborhood": "Jozani",
+        "blurb": "Home of the endemic red colobus monkey, with a mangrove boardwalk; entry includes a guide."
+      },
+      {
+        "id": "zanzibar-prison-island",
+        "name": "Prison Island (Changuu)",
+        "lat": -6.1195,
+        "lon": 39.1667,
+        "category": "experience",
+        "durationHours": 3,
+        "costUSD": 20,
+        "bestTime": "morning",
+        "tags": [
+          "wildlife",
+          "history",
+          "family"
+        ],
+        "neighborhood": "Stone Town",
+        "blurb": "Half-hour boat ride to an islet with giant Aldabra tortoises and a former quarantine station; agree the boat fare first."
+      },
+      {
+        "id": "zanzibar-slave-market-cathedral",
+        "name": "Old Slave Market and Anglican Cathedral",
+        "lat": -6.1628,
+        "lon": 39.1936,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Stone Town",
+        "blurb": "Cathedral built over the last open slave market, with holding cells and a memorial; the guided visit is worth it."
+      },
+      {
+        "id": "zanzibar-darajani-market",
+        "name": "Darajani Market",
+        "lat": -6.1637,
+        "lon": 39.1946,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "culture",
+          "shopping"
+        ],
+        "neighborhood": "Stone Town",
+        "blurb": "The town's main produce, fish and spice market; busiest and most pungent before 10am, and good for buying cloves."
+      },
+      {
+        "id": "zanzibar-paje-beach",
+        "name": "Paje Beach",
+        "lat": -6.2667,
+        "lon": 39.5333,
+        "category": "beach",
+        "durationHours": 4,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "beach",
+          "adventure"
+        ],
+        "neighborhood": "Paje",
+        "blurb": "Long east-coast lagoon known for kitesurfing; the sea retreats far at low tide, so check the tide table before swimming."
+      },
+      {
+        "id": "zanzibar-kizimbani-spice-farms",
+        "name": "Kizimbani Spice Farms",
+        "lat": -6.0906,
+        "lon": 39.2647,
+        "category": "experience",
+        "durationHours": 3,
+        "costUSD": 20,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "nature",
+          "culture"
+        ],
+        "neighborhood": "Kizimbani",
+        "blurb": "Guided walk through plots of clove, nutmeg, vanilla and cinnamon with tasting, inland from Stone Town; book via your guesthouse."
+      },
+      {
+        "id": "zanzibar-kendwa-beach",
+        "name": "Kendwa Beach",
+        "lat": -5.753,
+        "lon": 39.2895,
+        "category": "beach",
+        "durationHours": 4,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "beach",
+          "romance",
+          "photography"
+        ],
+        "neighborhood": "Kendwa",
+        "blurb": "Wide west-facing beach just south of Nungwi with little tidal retreat, so you can swim all day; known for its sunsets."
+      },
+      {
+        "id": "zanzibar-old-fort",
+        "name": "Old Fort (Ngome Kongwe)",
+        "lat": -6.1621,
+        "lon": 39.1885,
+        "category": "landmark",
+        "durationHours": 0.75,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "culture",
+          "shopping"
+        ],
+        "neighborhood": "Stone Town",
+        "blurb": "Omani fort from around 1700 beside Forodhani Gardens, with craft stalls and an open-air theatre in the courtyard; free to enter."
+      },
+      {
+        "id": "zanzibar-jambiani-beach",
+        "name": "Jambiani Beach",
+        "lat": -6.322,
+        "lon": 39.548,
+        "category": "beach",
+        "durationHours": 3,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "beach",
+          "culture"
+        ],
+        "neighborhood": "Jambiani",
+        "blurb": "Quiet fishing-village beach south of Paje where women farm seaweed on the flats at low tide; walk out with a local guide."
+      },
+      {
+        "id": "zanzibar-mnarani-turtle-pond",
+        "name": "Mnarani Marine Turtle Conservation Pond",
+        "lat": -5.7225,
+        "lon": 39.3015,
+        "category": "experience",
+        "durationHours": 1,
+        "costUSD": 10,
+        "bestTime": "any",
+        "tags": [
+          "wildlife",
+          "family"
+        ],
+        "neighborhood": "Nungwi",
+        "blurb": "Community-run tidal lagoon by Nungwi lighthouse where rescued green and hawksbill turtles are reared; you can feed them seaweed."
+      },
+      {
+        "id": "zanzibar-hamamni-persian-baths",
+        "name": "Hamamni Persian Baths",
+        "lat": -6.1632,
+        "lon": 39.1903,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 2,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Stone Town",
+        "blurb": "Empty but intact public bathhouse built for Sultan Barghash in the late 19th century; a quick stop with a small entry fee."
+      }
+    ],
+    "tips": [
+      "East-coast beaches drain at low tide; check a tide table before choosing where to swim that day.",
+      "Long rains fall March to May, when some lodges close; June to October is dry and breezy.",
+      "Zanzibar is mostly Muslim: cover shoulders and knees in Stone Town and keep swimwear for the beach.",
+      "A half-day spice farm tour from Stone Town is easy to book through your guesthouse."
+    ]
+  },
+  {
+    "id": "dubai",
+    "name": "Dubai",
+    "aliases": [
+      "Dubayy",
+      "DXB"
+    ],
+    "country": "United Arab Emirates",
+    "countryCode": "AE",
+    "region": "middle-east",
+    "lat": 25.2048,
+    "lon": 55.2708,
+    "timezone": "Asia/Dubai",
+    "currency": "AED",
+    "languages": [
+      "Arabic",
+      "English"
+    ],
+    "airport": "DXB",
+    "tagline": "Record-breaking towers, old creekside souks and desert dunes within an hour of each other.",
+    "tags": [
+      "city",
+      "luxury",
+      "shopping",
+      "architecture",
+      "family",
+      "beach",
+      "food"
+    ],
+    "bestMonths": [
+      1,
+      2,
+      3,
+      11,
+      12
+    ],
+    "climate": {
+      "avgHighC": [
+        24,
+        25,
+        28,
+        33,
+        38,
+        40,
+        41,
+        41,
+        39,
+        35,
+        30,
+        26
+      ],
+      "rainyDays": [
+        2,
+        3,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 70,
+        "food": 25,
+        "transport": 8,
+        "activities": 20
+      },
+      "mid": {
+        "stay": 180,
+        "food": 60,
+        "transport": 20,
+        "activities": 60
+      },
+      "luxury": {
+        "stay": 600,
+        "food": 180,
+        "transport": 70,
+        "activities": 150
+      }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      {
+        "id": "dubai-burj-khalifa",
+        "name": "Burj Khalifa",
+        "lat": 25.1972,
+        "lon": 55.2744,
+        "category": "viewpoint",
+        "durationHours": 1.5,
+        "costUSD": 48,
+        "bestTime": "afternoon",
+        "tags": [
+          "architecture",
+          "city",
+          "photography"
+        ],
+        "neighborhood": "Downtown Dubai",
+        "blurb": "World's tallest building at 828 m; book the level 124 deck online, as sunset slots cost more and sell out."
+      },
+      {
+        "id": "dubai-fountain",
+        "name": "The Dubai Fountain",
+        "lat": 25.1953,
+        "lon": 55.2755,
+        "category": "experience",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "family",
+          "romance",
+          "photography"
+        ],
+        "neighborhood": "Downtown Dubai",
+        "blurb": "Free choreographed water shows on the lake below Burj Khalifa every half hour in the evening; watch from the mall promenade."
+      },
+      {
+        "id": "dubai-al-fahidi",
+        "name": "Al Fahidi Historical Neighbourhood",
+        "lat": 25.2637,
+        "lon": 55.2999,
+        "category": "neighborhood",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture",
+          "architecture"
+        ],
+        "neighborhood": "Bur Dubai",
+        "blurb": "Restored wind-tower houses and courtyards from pre-oil Dubai; then cross the creek by abra for 1 dirham."
+      },
+      {
+        "id": "dubai-deira-souks",
+        "name": "Deira Gold and Spice Souks",
+        "lat": 25.2708,
+        "lon": 55.2975,
+        "category": "market",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "shopping",
+          "culture",
+          "food"
+        ],
+        "neighborhood": "Deira",
+        "blurb": "Lanes of gold jewellery, saffron and frankincense; liveliest after 5pm, and bargaining is expected."
+      },
+      {
+        "id": "dubai-burj-al-arab",
+        "name": "Burj Al Arab",
+        "lat": 25.1412,
+        "lon": 55.1852,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "architecture",
+          "luxury",
+          "beach",
+          "photography"
+        ],
+        "neighborhood": "Umm Suqeim",
+        "blurb": "Sail-shaped hotel on its own island; entry needs a booking, so most people view it from the public beach beside it."
+      },
+      {
+        "id": "dubai-desert-conservation-reserve",
+        "name": "Dubai Desert Conservation Reserve Safari",
+        "lat": 24.8167,
+        "lon": 55.6667,
+        "category": "experience",
+        "durationHours": 6,
+        "costUSD": 80,
+        "bestTime": "afternoon",
+        "tags": [
+          "adventure",
+          "nature",
+          "wildlife"
+        ],
+        "neighborhood": "Desert",
+        "blurb": "Protected dunes with Arabian oryx about 50 minutes out; afternoon safaris end with a camp dinner. Use a licensed operator."
+      },
+      {
+        "id": "dubai-jumeirah-mosque",
+        "name": "Jumeirah Mosque",
+        "lat": 25.2339,
+        "lon": 55.2655,
+        "category": "temple",
+        "durationHours": 1.25,
+        "costUSD": 10,
+        "bestTime": "morning",
+        "tags": [
+          "culture",
+          "architecture"
+        ],
+        "neighborhood": "Jumeirah",
+        "blurb": "One of the few Dubai mosques open to non-Muslims, on guided morning visits; modest dress, scarves lent at the door."
+      },
+      {
+        "id": "dubai-museum-of-the-future",
+        "name": "Museum of the Future",
+        "lat": 25.2192,
+        "lon": 55.2819,
+        "category": "museum",
+        "durationHours": 2,
+        "costUSD": 41,
+        "bestTime": "any",
+        "tags": [
+          "architecture",
+          "family",
+          "art"
+        ],
+        "neighborhood": "Trade Centre",
+        "blurb": "Ring-shaped building covered in Arabic calligraphy with immersive exhibits; timed tickets often sell out days ahead."
+      },
+      {
+        "id": "dubai-the-dubai-mall",
+        "name": "The Dubai Mall",
+        "lat": 25.1985,
+        "lon": 55.2796,
+        "category": "market",
+        "durationHours": 2.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "shopping",
+          "family",
+          "food"
+        ],
+        "neighborhood": "Downtown Dubai",
+        "blurb": "Vast mall at the foot of Burj Khalifa with an aquarium tank visible for free and an ice rink; quietest on weekday mornings."
+      },
+      {
+        "id": "dubai-marina-walk",
+        "name": "Dubai Marina Walk",
+        "lat": 25.0805,
+        "lon": 55.1403,
+        "category": "neighborhood",
+        "durationHours": 2,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "city",
+          "food",
+          "architecture"
+        ],
+        "neighborhood": "Dubai Marina",
+        "blurb": "Seven-kilometre promenade around a canal of skyscrapers, lined with cafes; walk on to JBR beach or return by the tram."
+      },
+      {
+        "id": "dubai-the-view-at-the-palm",
+        "name": "Palm Jumeirah and The View at The Palm",
+        "lat": 25.1136,
+        "lon": 55.1389,
+        "category": "viewpoint",
+        "durationHours": 1.5,
+        "costUSD": 27,
+        "bestTime": "afternoon",
+        "tags": [
+          "architecture",
+          "photography",
+          "city"
+        ],
+        "neighborhood": "Palm Jumeirah",
+        "blurb": "Observation deck 240 m up on level 52 of The Palm Tower, the only way to see the island's palm shape short of a flight; book online."
+      },
+      {
+        "id": "dubai-kite-beach",
+        "name": "Kite Beach",
+        "lat": 25.1636,
+        "lon": 55.2062,
+        "category": "beach",
+        "durationHours": 2.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "beach",
+          "family",
+          "food"
+        ],
+        "neighborhood": "Umm Suqeim",
+        "blurb": "Public beach with kitesurfers, a running track, food trucks and a clear view of Burj Al Arab; free, with showers and changing rooms."
+      },
+      {
+        "id": "dubai-frame",
+        "name": "Dubai Frame",
+        "lat": 25.2355,
+        "lon": 55.3003,
+        "category": "viewpoint",
+        "durationHours": 1,
+        "costUSD": 14,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "photography",
+          "city"
+        ],
+        "neighborhood": "Zabeel",
+        "blurb": "150 m picture-frame tower in Zabeel Park with a glass-floored bridge, framing old Dubai one way and the skyline the other."
+      },
+      {
+        "id": "dubai-etihad-museum",
+        "name": "Etihad Museum",
+        "lat": 25.241,
+        "lon": 55.2673,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 7,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "culture",
+          "architecture"
+        ],
+        "neighborhood": "Jumeirah",
+        "blurb": "Museum on the site where the UAE was founded in 1971, telling the union's story; a ten-minute walk from Jumeirah Mosque."
+      }
+    ],
+    "tips": [
+      "The metro Red Line links the airport, Downtown and the Marina; buy a Nol card at any station.",
+      "From June to September highs pass 40 C; plan indoor days then, or visit November to March.",
+      "Alcohol is served only in licensed venues, mostly hotels; public drunkenness is an offence."
+    ]
+  },
+  {
+    "id": "petra",
+    "name": "Petra",
+    "aliases": [
+      "Wadi Musa",
+      "Al-Batra",
+      "Rose City"
+    ],
+    "country": "Jordan",
+    "countryCode": "JO",
+    "region": "middle-east",
+    "lat": 30.3206,
+    "lon": 35.4792,
+    "timezone": "Asia/Amman",
+    "currency": "JOD",
+    "languages": [
+      "Arabic"
+    ],
+    "airport": "AMM",
+    "tagline": "A Nabataean city carved into rose sandstone, reached on foot through a narrow canyon.",
+    "tags": [
+      "history",
+      "hiking",
+      "architecture",
+      "photography",
+      "adventure",
+      "culture"
+    ],
+    "bestMonths": [
+      3,
+      4,
+      5,
+      9,
+      10,
+      11
+    ],
+    "climate": {
+      "avgHighC": [
+        12,
+        14,
+        18,
+        23,
+        27,
+        31,
+        33,
+        33,
+        30,
+        25,
+        19,
+        14
+      ],
+      "rainyDays": [
+        6,
+        6,
+        5,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3,
+        5
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 35,
+        "food": 15,
+        "transport": 5,
+        "activities": 40
+      },
+      "mid": {
+        "stay": 100,
+        "food": 35,
+        "transport": 10,
+        "activities": 50
+      },
+      "luxury": {
+        "stay": 300,
+        "food": 90,
+        "transport": 40,
+        "activities": 90
+      }
+    },
+    "minDays": 1,
+    "idealDays": 2,
+    "pois": [
+      {
+        "id": "petra-treasury",
+        "name": "The Treasury (Al-Khazneh)",
+        "lat": 30.3222,
+        "lon": 35.4517,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 70,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "Petra Archaeological Park",
+        "blurb": "Petra's 40 m carved facade at the end of the Siq; best light is around 9 to 11am. Cost shown is the one-day park ticket."
+      },
+      {
+        "id": "petra-siq",
+        "name": "The Siq",
+        "lat": 30.3228,
+        "lon": 35.458,
+        "category": "nature",
+        "durationHours": 0.75,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Petra Archaeological Park",
+        "blurb": "1.2 km slot canyon that forms the entrance to Petra; walk it at the 6am opening to have it nearly to yourself."
+      },
+      {
+        "id": "petra-monastery",
+        "name": "The Monastery (Ad Deir)",
+        "lat": 30.3381,
+        "lon": 35.4308,
+        "category": "landmark",
+        "durationHours": 3,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "hiking",
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Petra Archaeological Park",
+        "blurb": "Petra's largest facade, up about 800 rock-cut steps from the basin; the front is sunlit in the afternoon."
+      },
+      {
+        "id": "petra-royal-tombs",
+        "name": "Royal Tombs",
+        "lat": 30.3268,
+        "lon": 35.4478,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Petra Archaeological Park",
+        "blurb": "Four grand tomb facades cut into the east cliff, including the Urn Tomb; they glow in late-afternoon light."
+      },
+      {
+        "id": "petra-high-place-of-sacrifice",
+        "name": "High Place of Sacrifice",
+        "lat": 30.319,
+        "lon": 35.447,
+        "category": "viewpoint",
+        "durationHours": 2.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "hiking",
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Petra Archaeological Park",
+        "blurb": "Steep 45-minute stair climb to a mountaintop altar with views over the valley; descend via Wadi Farasa."
+      },
+      {
+        "id": "petra-little-petra",
+        "name": "Little Petra (Siq al-Barid)",
+        "lat": 30.375,
+        "lon": 35.4517,
+        "category": "landmark",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Beidha",
+        "blurb": "Small free Nabataean site 15 minutes' drive north, with a rare painted ceiling and far fewer visitors."
+      },
+      {
+        "id": "petra-by-night",
+        "name": "Petra by Night",
+        "lat": 30.3222,
+        "lon": 35.4517,
+        "category": "experience",
+        "durationHours": 2,
+        "costUSD": 24,
+        "bestTime": "evening",
+        "closedDays": [
+          0,
+          2,
+          5,
+          6
+        ],
+        "startTime": "20:30",
+        "tags": [
+          "romance",
+          "photography",
+          "music"
+        ],
+        "neighborhood": "Petra Archaeological Park",
+        "blurb": "Candlelit walk through the Siq to the Treasury with Bedouin music; runs Monday, Wednesday and Thursday evenings."
+      },
+      {
+        "id": "petra-wadi-musa-restaurants",
+        "name": "Wadi Musa Town Centre Restaurants",
+        "lat": 30.3206,
+        "lon": 35.4792,
+        "category": "food",
+        "durationHours": 1.5,
+        "costUSD": 12,
+        "bestTime": "evening",
+        "tags": [
+          "food",
+          "culture"
+        ],
+        "neighborhood": "Wadi Musa",
+        "blurb": "Simple restaurants around the central roundabout serve mansaf and maqluba; cheaper than eating near the park gate."
+      },
+      {
+        "id": "petra-al-khubtha-trail",
+        "name": "Al-Khubtha Trail (Treasury Viewpoint)",
+        "lat": 30.3229,
+        "lon": 35.4521,
+        "category": "viewpoint",
+        "durationHours": 2.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "hiking",
+          "photography",
+          "history"
+        ],
+        "neighborhood": "Petra Archaeological Park",
+        "blurb": "Stair path from the Royal Tombs to a clifftop ledge looking straight down on the Treasury; allow 2 to 3 hours return."
+      },
+      {
+        "id": "petra-colonnaded-street",
+        "name": "Colonnaded Street and Great Temple",
+        "lat": 30.329,
+        "lon": 35.4425,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Petra Archaeological Park",
+        "blurb": "Petra's paved Roman-era main street past the Great Temple to Qasr al-Bint; flat, shadeless and on the way to the Monastery."
+      },
+      {
+        "id": "petra-theatre",
+        "name": "Street of Facades and Theatre",
+        "lat": 30.3245,
+        "lon": 35.4468,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "Petra Archaeological Park",
+        "blurb": "Rows of tall tomb fronts leading to a theatre cut from solid rock for several thousand spectators; you view it from the path."
+      },
+      {
+        "id": "petra-byzantine-church",
+        "name": "Petra Church (Byzantine Church)",
+        "lat": 30.3303,
+        "lon": 35.4436,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "art"
+        ],
+        "neighborhood": "Petra Archaeological Park",
+        "blurb": "5th-century church under a shelter with well-preserved floor mosaics of animals and seasons; a short climb north of the main street."
+      },
+      {
+        "id": "petra-shobak-castle",
+        "name": "Shobak Castle",
+        "lat": 30.5314,
+        "lon": 35.5606,
+        "category": "landmark",
+        "durationHours": 2.5,
+        "costUSD": 2,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "Shobak",
+        "blurb": "Ruined 12th-century Crusader castle on a hilltop 30 minutes north of Wadi Musa; bring a torch for the long escape tunnel."
+      },
+      {
+        "id": "petra-museum",
+        "name": "Petra Museum",
+        "lat": 30.3247,
+        "lon": 35.4683,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "culture",
+          "art"
+        ],
+        "neighborhood": "Wadi Musa",
+        "blurb": "Modern free museum by the visitor centre with Nabataean sculpture and a clear history of the site; open into the evening."
+      }
+    ],
+    "tips": [
+      "Buy the Jordan Pass before you fly: it includes Petra entry and waives the visa fee if you stay three nights.",
+      "Start at the 6am opening; by 10am the Siq is crowded and in summer the valley is very hot.",
+      "Expect 15 to 20 km of walking in a full day; bring sturdy shoes, sun cover and at least 2 litres of water.",
+      "The free Petra Museum beside the visitor centre is a good stop on your arrival evening."
+    ]
+  },
+  {
+    "id": "sydney",
+    "name": "Sydney",
+    "aliases": [
+      "Warrane",
+      "Harbour City"
+    ],
+    "country": "Australia",
+    "countryCode": "AU",
+    "region": "oceania",
+    "lat": -33.8688,
+    "lon": 151.2093,
+    "timezone": "Australia/Sydney",
+    "currency": "AUD",
+    "languages": [
+      "English"
+    ],
+    "airport": "SYD",
+    "tagline": "Harbour city of sails and steel, ocean pools and surf beaches a bus ride from downtown.",
+    "tags": [
+      "city",
+      "beach",
+      "food",
+      "nature",
+      "family",
+      "culture",
+      "architecture",
+      "wildlife"
+    ],
+    "bestMonths": [
+      3,
+      4,
+      9,
+      10,
+      11
+    ],
+    "climate": {
+      "avgHighC": [
+        26,
+        26,
+        25,
+        23,
+        20,
+        17,
+        17,
+        18,
+        20,
+        22,
+        24,
+        25
+      ],
+      "rainyDays": [
+        8,
+        9,
+        10,
+        9,
+        9,
+        9,
+        7,
+        6,
+        7,
+        8,
+        8,
+        8
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 80,
+        "food": 35,
+        "transport": 10,
+        "activities": 15
+      },
+      "mid": {
+        "stay": 190,
+        "food": 70,
+        "transport": 15,
+        "activities": 45
+      },
+      "luxury": {
+        "stay": 550,
+        "food": 180,
+        "transport": 60,
+        "activities": 130
+      }
+    },
+    "minDays": 3,
+    "idealDays": 5,
+    "pois": [
+      {
+        "id": "sydney-opera-house",
+        "name": "Sydney Opera House",
+        "lat": -33.8568,
+        "lon": 151.2153,
+        "category": "landmark",
+        "durationHours": 1.5,
+        "costUSD": 30,
+        "bestTime": "any",
+        "tags": [
+          "architecture",
+          "culture",
+          "music"
+        ],
+        "neighborhood": "Circular Quay",
+        "blurb": "Jorn Utzon's sail-roofed performance hall; the one-hour guided tour gets you inside if you are not seeing a show."
+      },
+      {
+        "id": "sydney-harbour-bridge",
+        "name": "Sydney Harbour Bridge",
+        "lat": -33.8523,
+        "lon": 151.2108,
+        "category": "viewpoint",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "photography",
+          "city"
+        ],
+        "neighborhood": "The Rocks",
+        "blurb": "Walk the free pedestrian path on the eastern side for harbour views; the Pylon Lookout is a cheap alternative to the climb."
+      },
+      {
+        "id": "sydney-bondi-beach",
+        "name": "Bondi Beach",
+        "lat": -33.8908,
+        "lon": 151.2743,
+        "category": "beach",
+        "durationHours": 3,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "beach",
+          "hiking",
+          "photography"
+        ],
+        "neighborhood": "Bondi",
+        "blurb": "Famous surf beach; swim between the flags, then walk the 6 km clifftop path south to Coogee."
+      },
+      {
+        "id": "sydney-royal-botanic-garden",
+        "name": "Royal Botanic Garden",
+        "lat": -33.8642,
+        "lon": 151.2166,
+        "category": "nature",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "nature",
+          "family",
+          "photography"
+        ],
+        "neighborhood": "Farm Cove",
+        "blurb": "Free harbourside gardens; follow the seawall to Mrs Macquarie's Chair for the classic Opera House and bridge view."
+      },
+      {
+        "id": "sydney-the-rocks",
+        "name": "The Rocks",
+        "lat": -33.8599,
+        "lon": 151.209,
+        "category": "neighborhood",
+        "durationHours": 2,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "history",
+          "food",
+          "nightlife"
+        ],
+        "neighborhood": "The Rocks",
+        "blurb": "Sandstone lanes of the first colonial settlement, with some of the city's oldest pubs; weekend markets fill the streets."
+      },
+      {
+        "id": "sydney-manly-ferry",
+        "name": "Manly Ferry and Manly Beach",
+        "lat": -33.797,
+        "lon": 151.288,
+        "category": "experience",
+        "durationHours": 4,
+        "costUSD": 13,
+        "bestTime": "afternoon",
+        "tags": [
+          "beach",
+          "nature",
+          "family"
+        ],
+        "neighborhood": "Manly",
+        "blurb": "30-minute public ferry from Circular Quay past the Heads to a surf beach; tap on with a contactless card."
+      },
+      {
+        "id": "sydney-taronga-zoo",
+        "name": "Taronga Zoo",
+        "lat": -33.843,
+        "lon": 151.2412,
+        "category": "experience",
+        "durationHours": 4,
+        "costUSD": 36,
+        "bestTime": "morning",
+        "tags": [
+          "wildlife",
+          "family"
+        ],
+        "neighborhood": "Mosman",
+        "blurb": "Hillside zoo with koalas, kangaroos and harbour views; arrive by ferry from Circular Quay and work downhill."
+      },
+      {
+        "id": "sydney-paddys-markets",
+        "name": "Paddy's Markets and Chinatown",
+        "lat": -33.8795,
+        "lon": 151.204,
+        "category": "market",
+        "durationHours": 1.5,
+        "costUSD": 15,
+        "bestTime": "afternoon",
+        "tags": [
+          "food",
+          "shopping",
+          "budget"
+        ],
+        "neighborhood": "Haymarket",
+        "blurb": "Long-running indoor market for produce and souvenirs, next to Dixon Street's noodle and dumpling shops; closed Mon and Tue."
+      },
+      {
+        "id": "sydney-art-gallery-of-nsw",
+        "name": "Art Gallery of New South Wales",
+        "lat": -33.8688,
+        "lon": 151.2174,
+        "category": "museum",
+        "durationHours": 2,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "art",
+          "culture"
+        ],
+        "neighborhood": "The Domain",
+        "blurb": "Free state gallery on the Domain with strong Australian and Aboriginal collections and a newer north building; open late Wednesdays."
+      },
+      {
+        "id": "sydney-watsons-bay",
+        "name": "Watsons Bay and The Gap",
+        "lat": -33.844,
+        "lon": 151.2825,
+        "category": "viewpoint",
+        "durationHours": 3,
+        "costUSD": 10,
+        "bestTime": "afternoon",
+        "tags": [
+          "nature",
+          "food",
+          "photography"
+        ],
+        "neighborhood": "Watsons Bay",
+        "blurb": "Harbour-mouth village reached by ferry from Circular Quay; walk up to The Gap's ocean cliffs, then eat fish and chips on the wharf."
+      },
+      {
+        "id": "sydney-blue-mountains",
+        "name": "Blue Mountains (Echo Point and Three Sisters)",
+        "lat": -33.7325,
+        "lon": 150.3118,
+        "category": "nature",
+        "durationHours": 8,
+        "costUSD": 12,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "hiking",
+          "photography"
+        ],
+        "neighborhood": "Katoomba",
+        "blurb": "Sandstone escarpment and eucalypt valleys two hours west by train to Katoomba; Echo Point lookout is free, and go on a clear day."
+      },
+      {
+        "id": "sydney-queen-victoria-building",
+        "name": "Queen Victoria Building",
+        "lat": -33.8717,
+        "lon": 151.2067,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "architecture",
+          "shopping",
+          "history"
+        ],
+        "neighborhood": "CBD",
+        "blurb": "1898 Romanesque arcade filling a city block, with stained glass, tiled floors and two mechanical clocks that chime on the hour."
+      },
+      {
+        "id": "sydney-st-marys-cathedral",
+        "name": "St Mary's Cathedral and Hyde Park",
+        "lat": -33.8712,
+        "lon": 151.2133,
+        "category": "temple",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "CBD",
+        "blurb": "Gothic Revival sandstone cathedral facing the fig-lined avenue of Hyde Park; free entry, and the crypt has a mosaic floor."
+      },
+      {
+        "id": "sydney-chinese-garden-of-friendship",
+        "name": "Chinese Garden of Friendship",
+        "lat": -33.8765,
+        "lon": 151.2027,
+        "category": "nature",
+        "durationHours": 1,
+        "costUSD": 8,
+        "bestTime": "afternoon",
+        "tags": [
+          "nature",
+          "culture",
+          "family"
+        ],
+        "neighborhood": "Darling Harbour",
+        "blurb": "Walled Cantonese-style garden of ponds, pavilions and a teahouse at the south end of Darling Harbour; pairs well with Chinatown lunch."
+      }
+    ],
+    "tips": [
+      "Tap any contactless bank card on trains, buses, light rail and ferries; daily and weekly fare caps apply.",
+      "The sun is fierce year-round: wear SPF 50 and swim only between the red and yellow flags.",
+      "Seasons are reversed: December to February is hot and humid, June to August mild and cool.",
+      "The airport train reaches the city centre in about 15 minutes but adds a station access surcharge."
+    ]
+  },
+  {
+    "id": "queenstown",
+    "name": "Queenstown",
+    "aliases": [
+      "Tahuna",
+      "Queenstown NZ"
+    ],
+    "country": "New Zealand",
+    "countryCode": "NZ",
+    "region": "oceania",
+    "lat": -45.0312,
+    "lon": 168.6626,
+    "timezone": "Pacific/Auckland",
+    "currency": "NZD",
+    "languages": [
+      "English",
+      "Maori"
+    ],
+    "airport": "ZQN",
+    "tagline": "Lake-and-mountain town that invented commercial bungy and never slowed down.",
+    "tags": [
+      "adventure",
+      "nature",
+      "hiking",
+      "photography",
+      "family",
+      "romance"
+    ],
+    "bestMonths": [
+      1,
+      2,
+      3,
+      7,
+      8,
+      12
+    ],
+    "climate": {
+      "avgHighC": [
+        22,
+        22,
+        19,
+        15,
+        11,
+        8,
+        8,
+        10,
+        13,
+        16,
+        18,
+        20
+      ],
+      "rainyDays": [
+        8,
+        7,
+        8,
+        8,
+        9,
+        9,
+        8,
+        9,
+        9,
+        10,
+        9,
+        9
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 70,
+        "food": 30,
+        "transport": 8,
+        "activities": 30
+      },
+      "mid": {
+        "stay": 180,
+        "food": 65,
+        "transport": 20,
+        "activities": 90
+      },
+      "luxury": {
+        "stay": 550,
+        "food": 160,
+        "transport": 60,
+        "activities": 220
+      }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      {
+        "id": "queenstown-skyline-gondola",
+        "name": "Skyline Gondola (Bob's Peak)",
+        "lat": -45.0283,
+        "lon": 168.6558,
+        "category": "viewpoint",
+        "durationHours": 2,
+        "costUSD": 39,
+        "bestTime": "afternoon",
+        "tags": [
+          "photography",
+          "family",
+          "adventure"
+        ],
+        "neighborhood": "Queenstown Central",
+        "blurb": "Steep cable car to a lookout 450 m above the lake, with luge tracks at the top; clearest views are late afternoon."
+      },
+      {
+        "id": "queenstown-kawarau-bridge-bungy",
+        "name": "Kawarau Bridge Bungy",
+        "lat": -45.009,
+        "lon": 168.899,
+        "category": "experience",
+        "durationHours": 1.5,
+        "costUSD": 160,
+        "bestTime": "morning",
+        "tags": [
+          "adventure",
+          "history"
+        ],
+        "neighborhood": "Gibbston",
+        "blurb": "The 43 m bridge where commercial bungy began in 1988; watching from the viewing deck is free."
+      },
+      {
+        "id": "queenstown-tss-earnslaw",
+        "name": "TSS Earnslaw Steamship Cruise",
+        "lat": -45.0335,
+        "lon": 168.6585,
+        "category": "experience",
+        "durationHours": 1.5,
+        "costUSD": 55,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "family",
+          "nature"
+        ],
+        "neighborhood": "Steamer Wharf",
+        "blurb": "1912 coal-fired steamer crossing Lake Wakatipu to Walter Peak; you can go below to watch the stokers at work."
+      },
+      {
+        "id": "queenstown-shotover-jet",
+        "name": "Shotover Jet",
+        "lat": -44.986,
+        "lon": 168.674,
+        "category": "experience",
+        "durationHours": 1,
+        "costUSD": 100,
+        "bestTime": "morning",
+        "tags": [
+          "adventure"
+        ],
+        "neighborhood": "Arthurs Point",
+        "blurb": "Jet boat that skims canyon walls and spins 360 degrees on the Shotover River; you will get wet, so dress for it."
+      },
+      {
+        "id": "queenstown-fergburger",
+        "name": "Fergburger",
+        "lat": -45.0311,
+        "lon": 168.659,
+        "category": "food",
+        "durationHours": 0.75,
+        "costUSD": 14,
+        "bestTime": "evening",
+        "tags": [
+          "food",
+          "budget"
+        ],
+        "neighborhood": "Queenstown Central",
+        "blurb": "Burger joint with a near-permanent queue on Shotover Street; open late, and phoning your order ahead skips most of the wait."
+      },
+      {
+        "id": "queenstown-arrowtown",
+        "name": "Arrowtown",
+        "lat": -44.942,
+        "lon": 168.833,
+        "category": "neighborhood",
+        "durationHours": 2.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "culture",
+          "photography"
+        ],
+        "neighborhood": "Arrowtown",
+        "blurb": "Preserved 1860s gold-rush village 20 minutes away, with a restored Chinese miners' settlement; best in April colour."
+      },
+      {
+        "id": "queenstown-glenorchy",
+        "name": "Glenorchy",
+        "lat": -44.85,
+        "lon": 168.387,
+        "category": "nature",
+        "durationHours": 4,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "photography",
+          "hiking"
+        ],
+        "neighborhood": "Glenorchy",
+        "blurb": "Tiny village at the head of the lake after a 45-minute scenic drive; fill the tank first and stop at Bennetts Bluff."
+      },
+      {
+        "id": "queenstown-gardens",
+        "name": "Queenstown Gardens",
+        "lat": -45.0365,
+        "lon": 168.6625,
+        "category": "nature",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "nature",
+          "family"
+        ],
+        "neighborhood": "Queenstown Central",
+        "blurb": "Free lakeside peninsula park with a flat loop trail and an 18-basket disc golf course, five minutes from the centre."
+      },
+      {
+        "id": "queenstown-hill-time-walk",
+        "name": "Queenstown Hill Time Walk",
+        "lat": -45.017,
+        "lon": 168.683,
+        "category": "viewpoint",
+        "durationHours": 2.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "hiking",
+          "nature",
+          "photography"
+        ],
+        "neighborhood": "Queenstown Hill",
+        "blurb": "Steep forest track from Belfast Terrace to the Basket of Dreams sculpture and a 907 m summit; allow 2 to 3 hours return."
+      },
+      {
+        "id": "queenstown-wanaka",
+        "name": "Wanaka",
+        "lat": -44.697,
+        "lon": 169.134,
+        "category": "nature",
+        "durationHours": 6,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "photography"
+        ],
+        "neighborhood": "Wanaka",
+        "blurb": "Lakeside town an hour away over the Crown Range, with the lone willow known as That Wanaka Tree; stop at the Cardrona Hotel."
+      },
+      {
+        "id": "queenstown-lake-hayes",
+        "name": "Lake Hayes",
+        "lat": -44.982,
+        "lon": 168.809,
+        "category": "nature",
+        "durationHours": 2.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "hiking",
+          "photography"
+        ],
+        "neighborhood": "Lake Hayes",
+        "blurb": "Small mirror-calm lake between Queenstown and Arrowtown with an easy 8 km loop track; reflections are best on still mornings."
+      },
+      {
+        "id": "queenstown-gibbston-valley-wineries",
+        "name": "Gibbston Valley Wineries",
+        "lat": -45.025,
+        "lon": 168.956,
+        "category": "food",
+        "durationHours": 2.5,
+        "costUSD": 20,
+        "bestTime": "afternoon",
+        "tags": [
+          "food",
+          "nature"
+        ],
+        "neighborhood": "Gibbston",
+        "blurb": "Pinot noir vineyards along the Kawarau Gorge past the bungy bridge; Gibbston Valley Winery runs tours of its rock wine cave."
+      },
+      {
+        "id": "queenstown-kiwi-park",
+        "name": "Kiwi Park",
+        "lat": -45.0297,
+        "lon": 168.657,
+        "category": "experience",
+        "durationHours": 1.5,
+        "costUSD": 30,
+        "bestTime": "any",
+        "tags": [
+          "wildlife",
+          "family"
+        ],
+        "neighborhood": "Queenstown Central",
+        "blurb": "Small wildlife park at the gondola base where you can see live kiwi in dark houses, plus tuatara; time it for a conservation show."
+      },
+      {
+        "id": "queenstown-onsen-hot-pools",
+        "name": "Onsen Hot Pools",
+        "lat": -44.985,
+        "lon": 168.68,
+        "category": "experience",
+        "durationHours": 1.5,
+        "costUSD": 60,
+        "bestTime": "evening",
+        "tags": [
+          "wellness",
+          "romance"
+        ],
+        "neighborhood": "Arthurs Point",
+        "blurb": "Private cedar hot tubs on a cliff above the Shotover River at Arthurs Point; book well ahead, as sunset slots go first."
+      }
+    ],
+    "tips": [
+      "Book bungy, jet boats and Milford Sound trips ahead for December to February and the July ski weeks.",
+      "Milford Sound is a 12 to 13 hour coach day from here; a fly-cruise-fly trip cuts it to about 5 hours.",
+      "Weather turns fast in any season; carry a warm layer and a rain shell even on summer hikes.",
+      "Summer daylight lasts past 9pm, so evenings suit the gondola or a lakefront walk."
+    ]
+  }
+]

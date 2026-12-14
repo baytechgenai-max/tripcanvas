@@ -1,0 +1,347 @@
+# UI themes
+
+The panel beside the globe is a **theme**: a self-contained layout that renders the current
+`ViewModel` and asks the app to do things through a small actions interface. The globe, the MCP
+client, toasts and focus handling stay in `main.ts` and are the same for every layout.
+
+Three layouts ship today:
+
+| id | name | What it is |
+|---|---|---|
+| `classic` | Classic | The original sidebar itinerary: controls row, budget card, day cards in a column. The default. |
+| `timeline` | Timeline | A reading-first vertical timeline with a connecting line, built to stay readable at 320 px. Picked automatically for frames 480 px wide or less (see below). |
+| `compact` | Compact | A one-screen summary for small inline frames: one-line days that open on demand, controls on one scrolling row, short explore cards in a grid. A 40-day trip is about 3,900 px tall at 390 px, against about 19,400 in Classic. |
+
+All three appear in the view's Layout picker (`select[aria-label="UI theme"]`), so switching never
+depends on one theme's markup.
+
+Classic and Timeline on desktop (1100 px):
+
+| Classic | Timeline |
+|---|---|
+| ![Classic trip](screenshots/trip.png) | ![Timeline trip](screenshots/trip-timeline.png) |
+| ![Classic explore](screenshots/explore.png) | ![Timeline explore](screenshots/explore-timeline.png) |
+
+Compact, at phone width (390 px) and on desktop (1100 px), light and dark:
+
+| Compact, 390 px light | Compact, 390 px dark |
+|---|---|
+| ![Compact trip at 390 px, light](screenshots/trip-compact-light-390.png) | ![Compact trip at 390 px, dark](screenshots/trip-compact-dark-390.png) |
+
+| Compact, desktop light | Compact, desktop dark |
+|---|---|
+| ![Compact trip on desktop, light](screenshots/trip-compact-light-desktop.png) | ![Compact trip on desktop, dark](screenshots/trip-compact-dark-desktop.png) |
+
+Train changes in words, in all three layouts at 390 px (Edinburgh → Amsterdam → Paris → Madrid by
+train: "Train from Edinburgh via London"; Compact shows it in the folded day's one-line digest):
+
+| | Classic | Timeline | Compact |
+|---|---|---|---|
+| light | ![Classic, train via London, light](screenshots/via-classic-light-390.png) | ![Timeline, train via London, light](screenshots/via-timeline-light-390.png) | ![Compact, trains via London and Barcelona, light](screenshots/via-compact-light-390.png) |
+| dark | ![Classic, train via London, dark](screenshots/via-classic-dark-390.png) | ![Timeline, train via London, dark](screenshots/via-timeline-dark-390.png) | ![Compact, trains via London and Barcelona, dark](screenshots/via-compact-dark-390.png) |
+
+To regenerate them: `npm run build && npm run preview && node scripts/layout-check.mjs .preview/shots`.
+The layout check saves a viewport screenshot (2x) of every case at 320, 390 and 1100 px as
+`<page>-<layout>-<scheme>-<width>.png`, plus, for the `rail` page, one scrolled to its first train
+change as `rail-<layout>-<scheme>-<width>-via.png`. Copy:
+
+| docs/screenshots/ | from .preview/shots/ |
+|---|---|
+| `trip.png`, `trip-timeline.png` | `trip-classic-light-1100.png`, `trip-timeline-light-1100.png` |
+| `explore.png`, `explore-timeline.png` | `explore-classic-light-1100.png`, `explore-timeline-light-1100.png` |
+| `trip-compact-<scheme>-390.png`, `trip-compact-<scheme>-desktop.png` | `trip-compact-<scheme>-390.png`, `trip-compact-<scheme>-1100.png` |
+| `via-<layout>-<scheme>-390.png` | `rail-<layout>-<scheme>-390-via.png` |
+
+`demo.png` (the README's browser demo) comes from the e2e run: `node scripts/e2e-host.mjs
+/tmp/host.png docs/screenshots/demo.png` saves the demo page with its "8 days in Japan" preset.
+
+## The contract (`frontend/src/ui/types.ts`)
+
+```ts
+type ViewModel = { kind: 'trip'; trip: Trip } | { kind: 'explore'; explore: ExploreResult };
+
+interface Theme extends ThemeInfo {
+  id: string;          // stable id, also the data-theme-id value
+  name: string;        // picker label
+  description: string; // picker tooltip / gallery text
+  render(container: HTMLElement, model: ViewModel, actions: ThemeActions): void;
+}
+```
+
+`render` replaces the container's children. The container is the existing `.panel` element;
+`main.ts` sets `data-theme-id="<id>"` on it and re-renders the same model when the theme changes.
+A theme owns nothing else in the document.
+
+`ThemeActions` is the only way out of a theme:
+
+- `plan(args)` / `explore(args)` — ask the server to plan a trip or re-rank destinations.
+- `replan(patch)` — re-plan the current trip with a patch to its echoed request.
+- `exportTrip('markdown' | 'ics')`, `requestFullscreen()` — host features.
+- `setTheme(id)` — switch layouts; `themePicker(actions)` calls this and main.ts remembers the choice.
+- `focusCity(lat, lon)` — turn the globe to a city. Explore cards call it on hover and when
+  keyboard focus enters the card: spread `showOnGlobe(actions, lat, lon)` (from `ui/dom.ts`) into
+  the card's props rather than wiring `onmouseenter` alone, which left keyboard users behind.
+- `scrollTo(id)` — jump to `city-<id>` / `x-<id>` (the city strip). It scrolls, opens the card if
+  the layout folds it (a `<details>` that is a direct child of the card, as in Compact), and moves
+  keyboard focus to the card's first `h2`, like an in-page link. Globe picks scroll and open the
+  same cards but leave focus on the globe.
+- `can('fullscreen' | 'download')` — whether the host supports a control; hide controls that would
+  only toast.
+- `describeLeg(leg)` — the text for a journey between cities (`LegText`: `chip`, `alt`, `short`,
+  `via`), including where a train changes: `Train from Edinburgh via London · 9.7 h · $110 per
+  person`, `or Train via London · 9.7 h · $110`. Layouts show this text rather than building their
+  own from the leg, so a new field reaches every layout from one place
+  (`frontend/src/ui/legs.ts`). A direct leg reads as it always did; the changes are words, not an
+  icon, so screen readers and the text-only digest carry them too.
+- `themes` and `currentTheme` — what the picker needs.
+
+Themes never call the server, the globe or the MCP client directly, and never use `innerHTML`; all
+user-facing text is set as text nodes. A theme can trust the model's shape: `main.ts` hands it only
+results that pass `readModel` (`frontend/src/ui/model.ts`: every field a layout reads, finite
+numbers, known enum values, at most 60 days, 12 cities, 24 explore results and 2 000 characters per
+text). A field a new theme starts to read belongs in that check; `frontend/test/hostile-model.test.mjs`
+renders seeded malformed and markup-laden results in every registered theme.
+
+## Which theme loads (`frontend/src/ui/config.ts`)
+
+`resolveTheme()` checks, in order, and returns the id with its source:
+
+1. `?theme=<id>` in the URL (`url`) — previews, screenshots, demos; not persisted.
+2. `localStorage['tripcanvas.ui.theme']` (`saved`) — the visitor's last picker choice.
+3. `<meta name="tripcanvas-ui-theme" content="<id>">` (`meta`) — a deploy-time default set by the host page.
+4. `window.TRIPCANVAS_UI_THEME` (`window`) — an embedding hook set before the view loads.
+5. **The narrow-host rule** (`narrow`) — when the frame is 480 px wide or less, `timeline`.
+6. `classic` (`default`), the built-in default.
+
+1–2 are the visitor's choice and 3–4 the embedder's; both always beat the automatic pick in 5,
+which only fills in when nobody has chosen. An automatic pick (5 or 6) is measured again at the
+first paint, once the host has sized the frame, and then kept for the life of the view, so the
+layout never flips under the visitor when the frame resizes or goes full screen. A width of 0
+(a frame with no size yet) never triggers it. The panel carries the outcome as
+`data-theme-source`, which the e2e and layout checks assert.
+
+The narrow rule is configurable with `<meta name="tripcanvas-ui-narrow" content="...">` or
+`window.TRIPCANVAS_UI_NARROW` (the meta tag wins):
+
+| value | effect |
+|---|---|
+| `off` (also `none`, `false`, or `false` as a JS value) | no automatic pick |
+| `compact` | pick Compact instead, at the default 480 px |
+| `600` or `600px` | keep Timeline, up to 600 px |
+| `compact 400` | both |
+| `{ theme: 'compact', maxWidth: 400 }` | the same, as an object (window hook only) |
+
+Anything unreadable keeps the default rule. An unknown theme id falls back to Classic through
+`themeById()` in `frontend/src/ui/registry.ts`.
+
+## Keyboard focus across re-renders (`frontend/src/ui/focus.ts`)
+
+Every re-plan, layout switch and full-screen toggle replaces the panel, so the focused control is
+destroyed. `main.ts` records it first and `pickFocus()` chooses where focus goes after the render:
+
+1. the same control, matched by its accessible name or the first word of its text (a tier, pace or
+   layout switch, a `+ day` stepper, an explore filter). If it is now disabled (`− day` at one
+   day), the nearest usable control after it;
+2. otherwise a control of the same element and classes at the same position: after removing a stop,
+   the stop that took its place (or the previous one, if the next is inside a closed day); after
+   `Undo`, the button now first in the actions row; `Full screen` becomes `Exit full screen`;
+3. otherwise the new view's `h1` (an explore card's plan button became a trip).
+
+Focus is read when the result lands, not when the call started, so a second key pressed while the
+first request was in flight is the one that counts. Focus never falls back to the document body.
+Themes get this for free as long as controls keep
+stable names and classes (the DOM contract below). `frontend/test/focus.test.mjs` covers the choice;
+the e2e's "keyboard flow" step drives every case with Enter or Space in all three layouts.
+
+## Switch groups: the radio-group pattern (`segmented()` in `frontend/src/ui/dom.ts`)
+
+The tier, pace and travel-mode switches (and Explore's travel style) follow the WAI-ARIA radio
+group pattern, so every layout gets the same keyboard model without writing any of it:
+
+- the group is `role="radiogroup"` with its `aria-label`; each option is a `button` with
+  `role="radio"` and `aria-checked`;
+- one tab stop per group (roving `tabindex`): the checked option has `tabindex="0"`, the others
+  `-1`, so Tab moves past the group in one step;
+- Right/Down and Left/Up move to the next and previous option (wrapping) and select it; Home and End
+  jump to the first and last; Space, Enter or a click select the focused option. Arrows with Alt,
+  Ctrl or Meta are left to the browser;
+- the new choice shows at once and re-plans; the re-render keeps focus on it (by its first word, see
+  above). If the call fails, `main.ts` redraws the last good result, so the switch never shows a
+  choice that is not the plan on screen;
+- a request made while another is in flight (two quick arrow presses, a second filter) waits and
+  runs when the first lands; only the newest waiting request is kept. A re-plan waits as its patch
+  and is applied to the plan on screen at that moment, so it cannot undo the change before it.
+  Until 2026-12-11 the second request was dropped and the switch fell back to the first choice.
+
+`frontend/test/segmented.test.mjs` covers the keys and the markup; the e2e's "arrow keys" step
+drives Home, End and both arrows in the tier and pace groups of all three layouts, plus a re-plan
+that fails, and its "explore by keyboard" step presses two arrows with the first call held in
+flight, in Explore's travel style and the trip's tier, in every layout.
+
+## The globe (`frontend/src/globe.ts`, shared by every layout)
+
+- **Keys** (the canvas is one tab stop): arrows rotate, `+` / `-` zoom, `N` / `P` step to the next
+  or previous city (route order for a trip, rank order in Explore), turn the globe to it, ring its
+  pin, scroll the panel to its card and name it in a polite live region ("Kyoto, city 2 of 3").
+  Focus stays on the globe so the keys keep working. Keys with Ctrl, Alt or Meta are left to the
+  browser (page zoom, back).
+- **Pointer:** drag to rotate; a click or tap on a pin scrolls to its card. Close cities are drawn
+  nudged apart, and the click is matched against where each pin is drawn, within 16 px
+  (`pickPin()` in `frontend/src/globe-pins.ts`). Only the primary button drags, and a drag whose
+  release went elsewhere (a context menu, another window) ends at the next bare mouse move.
+- **Reduced motion** (`prefers-reduced-motion: reduce`, also when it changes while the view is
+  open): no idle spin, the globe jumps to a trip instead of easing, the route's dashes hold still.
+- **Cost:** it draws only when something changed (a drag, a key, an easing step, the spin, the
+  marching route, new points, a resize, new colours), and asks for animation frames only while
+  something moves, so a settled Explore view or any view under reduced motion costs nothing
+  (every input path wakes it; scrolled out of view or in a hidden tab it stops until it is seen
+  again). The ocean, graticule and land are kept on an offscreen layer and re-projected only when
+  the view moves, and the slow motions (the marching route of a settled trip, the idle spin while
+  the view waits for its first result) are redrawn about 30 times a second, at a speed set by the
+  clock rather than the display's refresh rate. So the marching route costs a copy plus the route
+  and pins (main thread, 12-city trip: about 120 → 18 ms per second in loop 5, 22 → 12 in the
+  12-12 pass; settled Explore and reduced motion about 6 → 0.1; the waiting spin 121 → 64,
+  measured with `scripts/view-timing.mjs`).
+- **For tests:** opened standalone, `window.tripcanvas.pins()` returns each drawn pin's index,
+  label and position in CSS pixels. The e2e's "globe" step uses it in every layout.
+
+## Before the first result
+
+Until the first tool result arrives, the shell (not a theme) shows a skeleton of an itinerary
+(title, facts, a row of controls, two day cards) under a caption. Inside a host the blocks pulse
+(still under `prefers-reduced-motion`), the panel has `aria-busy="true"`, and the caption is a live
+region that names the request as soon as the tool input arrives ("Planning 8 days in Tokyo, Kyoto
+and Osaka…"). A cancelled call or an error before any result stops the pulse and shows the usage
+hint. Standalone (no host) the outline stays still with the hint, since nothing is coming. A
+visually hidden `role="heading"` names the view; it is deliberately not an `h1`, because the
+checks read a visible `h1` as "a result has rendered".
+
+## Adding a theme
+
+1. **Write the module.** Create `frontend/src/themes/<id>.ts` exporting a `Theme`:
+   `{ id, name, description, render }`. Build DOM with `h()` and the helpers in
+   `frontend/src/ui/dom.ts` (`segmented`, `themePicker`, `showOnGlobe`, `money`, `price`, `fmtDate`,
+   `MODE`, `DISCLAIMER`); journey text comes from `actions.describeLeg`.
+2. **Write its CSS.** A theme inherits no look (see Isolation below), so it needs a stylesheet:
+   `frontend/src/themes/<id>.css`, imported by the theme module, every selector scoped under
+   `.panel[data-theme-id='<id>']`. Start from a copy of whichever existing sheet is closest;
+   `compact.css` is the self-contained example.
+3. **Register it.** Add the theme to the `themes` array in `frontend/src/ui/registry.ts` (array order
+   is picker order; leave `DEFAULT_THEME_ID` alone unless the default really changes) and to
+   `scripts/themes.mjs` with its preview suffix, hook and `?theme=` query, so `preview`, `layout` and
+   `a11y` cover it too. `frontend/test/css-scope.test.mjs` fails until both lists match.
+4. **Verify it.** `npm test` (scope and registration), `npm run build && npm run preview`, then
+   `npm run layout` and `npm run a11y` (both walk every preview page in every layout registered in
+   `scripts/themes.mjs`). For end-to-end coverage, add a step for it to the layout-switch section of
+   `scripts/e2e-host.mjs` (all three shipped layouts have one).
+
+A theme that keeps view-only state (Compact's open days) may read the panel's current DOM at the
+start of `render`; it must not keep module-level state. Compact checks for its own `.cp-days`
+container first, so a switch from another layout starts fresh.
+
+## DOM contract essentials
+
+The e2e suite, the globe (it scrolls to ids) and the accessibility checks depend on these names.
+All three shipped themes satisfy them; a new theme must too. Elements may sit inside a
+disclosure (Compact folds each day's body and the explore interests into `<details>`), as long as
+they are in the DOM and day headings stay outside `<summary>`, where they keep their heading role.
+
+**Trip view**
+
+- `h1` with the trip title; `p.sub` with the facts.
+- `.seg` groups (from `segmented()`) with `aria-label` exactly `Budget tier`, `Pace`, `Between
+  cities`; buttons `Budget $X`, `Mid $X`, `Luxury $X`; `Relaxed`, `Balanced`, `Packed`;
+  `Quickest way`, `By train`. Each group is a `role="radiogroup"` of `role="radio"` buttons with
+  `aria-checked`, the checked one also carrying `.on` (see "Switch groups" above). Include `themePicker(actions)` (`label.themepick` +
+  `select[aria-label="UI theme"]`).
+- `.budget` containing `.budget .total`.
+- `div.actions` with `button.ghost` texts `Calendar (.ics)` and `Markdown`; `Full screen` /
+  `Exit full screen` only when `actions.can('fullscreen')`; `Undo N removal(s)` while
+  `excludePois` is non-empty; `+1 day in <last city>` when the trip is under 60 days.
+- `ul.warn > li` for warnings.
+- One `section.day` per day, with `h2.cardtitle` reading `Day N · City · Title`; the first day of
+  each city has `id="city-<destinationId>"`.
+- Arrival days show `div.travel` with `span.chip` = `actions.describeLeg(leg).chip`
+  (`Train from Edinburgh via London · 9.7 h · $110 per person`) and, when present,
+  `span.chip.alt` = `.alt`. A one-line day digest (Compact's `summary`) uses `.short`.
+- Removing a stop: `button.x` with `aria-label="Remove <name>"` calling
+  `actions.replan({ excludePois: [...current, poiId] })`.
+- More than one city: `nav.citystrip` with `button.ghost.mini.nav`, text `1. Tokyo · 3d`, calling
+  `actions.scrollTo('city-<id>')`.
+- Tips: a `section.day` with `strong` `Good to know` and a `ul`. Footer: `p.foot` with
+  `DISCLAIMER`.
+
+**Explore view**
+
+- `h1` `Where to go`; `p.sub` `Top N of M matches` (or the no-match text).
+- `.controls.filters` with `select[aria-label="Month"]`, `select[aria-label="Region"]`, a `.seg`
+  group with `aria-label="Travel style"`, and interest buttons `button.ghost.mini` carrying
+  `aria-pressed`.
+- Optional `ul.warn` notes.
+- Cards as `section.day` with `id="x-<cityId>"` and `...showOnGlobe(actions, lat, lon)` (globe on
+  hover and keyboard focus), `h2.cardtitle` `<City>, <Country>`, a `.chip` with
+  `$X/day`, tagline / reasons / highlights lines, and `button.cta` with
+  `aria-label="Plan N days in <City>"` calling
+  `actions.plan({ destinations: [id], days: idealDays, month, interests, style })`.
+- Footer disclaimer.
+
+`scripts/preview.mjs` writes one preview page per sample and layout (registered in
+`scripts/themes.mjs`: `trip.html`, `trip-timeline.html`, `trip-compact.html`, etc.) plus
+`empty.html`, the view before any result. The samples are `trip` (8 days in Japan), `explore`,
+`world` (40 days, 12 cities), `over` (over budget with one stop removed, so the red badge, the
+budget warning and the Undo button are scanned too) and `rail` (Edinburgh → Amsterdam → Paris →
+Madrid by train, two changes: the longest journey text). Open each with its `?theme=<id>`: without it, a remembered choice or the narrow-host rule
+may pick another layout. `scripts/layout-check.mjs` and `scripts/a11y-check.mjs` visit every page in
+every layout and the placeholder; the layout check also asserts the narrow-host pick at each width.
+`scripts/e2e-host.mjs` switches layouts live and asserts the trip survives the switch.
+
+## Isolation rule
+
+`frontend/src/style.css` is the **shared base** and holds only:
+
+- design tokens on `:root` (colours, including `--good`/`--good-ink` and `--bad`/`--bad-ink` for the
+  budget badge and `--cat-0`…`--cat-4` for cost breakdowns, radius, font). Theme sheets take every
+  colour from these tokens; literal colours are allowed only in print rules.
+  `frontend/test/tokens.test.mjs` checks that each fill/ink pair meets WCAG AA in light and dark;
+- page chrome: `body`, `#app`, the globe, the toast, the busy/full-screen states, print chrome;
+- focus rings (`button:focus-visible`, `select:focus-visible`);
+- the two components every theme gets from `ui/dom.ts`: `.seg` (`segmented()`) and `.themepick`
+  (`themePicker()`);
+- the shell's placeholder (`.skeleton`, `.sk-*`, `.empty`, `.sr-only`).
+
+Everything else is a theme's. Each layout's stylesheet lives in `frontend/src/themes/<id>.css`, is
+imported by that theme module, and every selector is scoped to the theme's own panel:
+
+```css
+.panel[data-theme-id='compact'] .day { ... }
+:where(.panel[data-theme-id='classic']) .day { ... }   /* same scope, zero added specificity */
+```
+
+No global element selectors, no `:root`/`body` overrides, no styling of the globe, the toast or the
+host chrome, and no assumptions about siblings of `.panel`. A theme's rules disappear with its
+module and cannot change how another layout looks.
+
+Classic's panel rules moved out of `style.css` into `classic.css` on 2026-12-11. They use the
+`:where()` form so each rule keeps the weight it had as a global rule. Timeline's sheet starts
+with a small `:where()` "foundation" holding the defaults it used to inherit, so its existing rules
+override them exactly as before. Compact is written self-contained, with plain scoped selectors.
+
+Three checks keep this true:
+
+- `frontend/test/css-scope.test.mjs` (part of `npm test`) fails on any unscoped selector in a
+  theme sheet, a literal colour outside a print rule, any theme-owned class in `style.css`, or a
+  theme missing from the registry or `scripts/themes.mjs`.
+- `node scripts/ui-snapshot.mjs probe` lists the rules that reach the panel of a layout that ships
+  no CSS. Today that is 8 (`*`, `.seg`, `.themepick` and the print rule). Before the move it was 56.
+- `node --import tsx scripts/ui-snapshot.mjs save|compare [record.json]` records every panel
+  element's computed style, box and a pixel hash, in every layout, at 320 and 768 px, light and
+  dark, and fails on any difference. Run `save` before a CSS refactor and `compare` after it
+  (`--skip label.themepick` ignores the picker, whose width changes when a layout is added). The
+  Classic extraction was verified this way: 24 of 24 cases rendered identically. Pixels are
+  rasterized on the CPU (`--disable-gpu`), because the GPU path now and then shifted a few
+  anti-aliased corner pixels by one or two levels with nothing changed. A record notes the browser
+  and raster path it was made with, and `compare` warns when either differs; with no record named,
+  it uses `.ui-snapshot/record-2026-12-12-cpu.json`. A browser update can move boxes (Chrome 159
+  draws `<select>` 4 px wider, which retired the 12-11 `record.json`): re-save the record from the
+  previous build with `save <new.json> --html <old build> --fixtures-from <old record>`, then
+  compare the current build against it.

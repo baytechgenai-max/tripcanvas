@@ -1,0 +1,242 @@
+// Rail timings. A straight line badly underestimates many train trips: Edinburgh to Amsterdam is
+// 660 km as the crow flies, but the train runs through London and takes about 9 hours. So trains
+// are timed over a small graph of direct services with approximate timetable durations, and a trip
+// that changes trains pays a fixed connection allowance per change. Pure data and logic, no I/O.
+//
+// The durations are approximate fastest typical timetable times, rounded to the tenth of an hour,
+// not live schedules. Hubs that are not destinations (Brussels, Milan, Verona, Frankfurt, Hamburg,
+// Berlin, Vigo) exist so connections route the way real ones do.
+//
+// UNVERIFIED: every duration in RAIL_LINKS was written from general knowledge of the 2025-26
+// timetables, with no access to a timetable source, and none has been checked against one. Treat
+// them as planning estimates, like the dataset's costs: 0.1 ships them labelled that way (owner
+// decision, key_decisions/2026-12-11-owner-decisions.md; see provenance.ts). Later, check each link
+// against the operator's published timetable and note the source (see data/SCHEMA.md, "Rail
+// timetable"), then move the graph to data/. Links most likely to be off: Madrid-Lisbon,
+// Madrid-Vigo-Porto, Munich-Prague and Paris-Milan, where service has changed in recent years.
+// backend/test/rail.test.ts keeps the graph sane (symmetric, positive, plausible speeds, connected
+// within each network) but cannot tell whether a duration is right.
+import type { LatLon } from '../types.js';
+import { haversineKm } from './geo.js';
+
+/**
+ * Countries where a fast intercity rail network makes the train an obvious choice, keyed to the
+ * network they belong to. Trains only run inside one network: there is no rail across the Korea
+ * Strait, the Yellow Sea or the Taiwan Strait, while the Channel Tunnel joins Britain to the rest
+ * of Europe.
+ */
+export const RAIL_NETWORK: Readonly<Record<string, string>> = {
+  JP: 'japan',
+  KR: 'korea',
+  CN: 'china',
+  TW: 'taiwan',
+  ...Object.fromEntries(['FR', 'GB', 'NL', 'BE', 'DE', 'CH', 'ES', 'PT', 'IT', 'CZ', 'AT', 'HU', 'DK', 'SE'].map((c) => [c, 'europe'])),
+};
+
+/** Time allowed for each change of train: walking between platforms plus a typical wait. */
+export const CHANGE_HOURS = 0.75;
+
+/** Getting to the first station and from the last, so train hours compare door to door with flights. */
+export const STATION_HOURS = 0.5;
+
+/**
+ * Where two cities share a network but the graph has no route (a destination added without rail
+ * edges, or a library caller's own city), the straight line is stretched by this much and run at
+ * the old average speed. Tests keep every shipped rail city on the graph, so this is a fallback only.
+ */
+export const FALLBACK_DETOUR = 1.25;
+const FALLBACK_KMH = 170;
+
+/** Station locations (approximate city centres). Destination nodes match `data/destinations`. */
+export const RAIL_NODES: Readonly<Record<string, LatLon>> = {
+  // Japan, Korea, China
+  tokyo: { lat: 35.6812, lon: 139.7671 },
+  kyoto: { lat: 35.0116, lon: 135.7681 },
+  osaka: { lat: 34.6937, lon: 135.5023 },
+  seoul: { lat: 37.5665, lon: 126.978 },
+  busan: { lat: 35.1796, lon: 129.0756 },
+  beijing: { lat: 39.9042, lon: 116.4074 },
+  shanghai: { lat: 31.2304, lon: 121.4737 },
+  // Europe: destinations
+  london: { lat: 51.5074, lon: -0.1278 },
+  edinburgh: { lat: 55.9533, lon: -3.1883 },
+  paris: { lat: 48.8566, lon: 2.3522 },
+  amsterdam: { lat: 52.3676, lon: 4.9041 },
+  madrid: { lat: 40.4168, lon: -3.7038 },
+  barcelona: { lat: 41.3874, lon: 2.1686 },
+  seville: { lat: 37.3891, lon: -5.9845 },
+  lisbon: { lat: 38.7223, lon: -9.1393 },
+  porto: { lat: 41.1579, lon: -8.6291 },
+  rome: { lat: 41.9028, lon: 12.4964 },
+  florence: { lat: 43.7696, lon: 11.2558 },
+  venice: { lat: 45.4408, lon: 12.3155 },
+  munich: { lat: 48.1351, lon: 11.582 },
+  vienna: { lat: 48.2082, lon: 16.3738 },
+  prague: { lat: 50.0755, lon: 14.4378 },
+  budapest: { lat: 47.4979, lon: 19.0402 },
+  copenhagen: { lat: 55.6761, lon: 12.5683 },
+  // Europe: hubs that are not destinations
+  brussels: { lat: 50.8358, lon: 4.336 },
+  milan: { lat: 45.4864, lon: 9.2041 },
+  verona: { lat: 45.429, lon: 10.982 },
+  frankfurt: { lat: 50.1071, lon: 8.6638 },
+  hamburg: { lat: 53.553, lon: 10.0067 },
+  berlin: { lat: 52.5251, lon: 13.3694 },
+  vigo: { lat: 42.235, lon: -8.713 },
+};
+
+/** Direct services: [from, to, approximate hours]. Each runs both ways. */
+export const RAIL_LINKS: ReadonlyArray<readonly [string, string, number]> = [
+  // Japan: Tokaido Shinkansen (Nozomi)
+  ['tokyo', 'kyoto', 2.2],
+  ['tokyo', 'osaka', 2.5],
+  ['kyoto', 'osaka', 0.5],
+  // Korea: KTX
+  ['seoul', 'busan', 2.7],
+  // China: Beijing-Shanghai high-speed line
+  ['beijing', 'shanghai', 4.5],
+  // Britain and the Channel Tunnel
+  ['edinburgh', 'london', 4.4],
+  ['london', 'paris', 2.3],
+  ['london', 'brussels', 2],
+  ['london', 'amsterdam', 4],
+  // North-west Europe
+  ['paris', 'brussels', 1.4],
+  ['paris', 'amsterdam', 3.3],
+  ['brussels', 'amsterdam', 1.9],
+  ['brussels', 'frankfurt', 3],
+  ['paris', 'frankfurt', 3.8],
+  ['paris', 'munich', 5.7],
+  ['frankfurt', 'amsterdam', 4],
+  ['frankfurt', 'munich', 3.2],
+  ['frankfurt', 'hamburg', 3.7],
+  ['frankfurt', 'berlin', 4.1],
+  ['hamburg', 'berlin', 1.8],
+  ['hamburg', 'amsterdam', 5.3],
+  ['berlin', 'amsterdam', 6.2],
+  ['hamburg', 'copenhagen', 4.8],
+  ['munich', 'berlin', 4],
+  ['munich', 'hamburg', 5.6],
+  // Iberia: no through train Madrid-Lisbon (about 10 h with changes via Badajoz); Porto via Vigo
+  ['paris', 'barcelona', 6.6],
+  ['barcelona', 'madrid', 2.7],
+  ['madrid', 'seville', 2.6],
+  ['barcelona', 'seville', 5.5],
+  ['madrid', 'lisbon', 10],
+  ['madrid', 'vigo', 4.3],
+  ['vigo', 'porto', 2.4],
+  ['lisbon', 'porto', 2.9],
+  // Italy and the Alps
+  ['paris', 'milan', 7.2],
+  ['milan', 'florence', 1.9],
+  ['milan', 'venice', 2.4],
+  ['milan', 'rome', 3.2],
+  ['milan', 'verona', 1.2],
+  ['florence', 'rome', 1.5],
+  ['florence', 'venice', 2.1],
+  ['verona', 'venice', 1.2],
+  ['verona', 'munich', 5.4],
+  ['verona', 'florence', 1.5],
+  ['verona', 'rome', 3],
+  ['rome', 'venice', 3.8],
+  ['munich', 'venice', 6.7],
+  // Central Europe
+  ['munich', 'vienna', 4],
+  ['munich', 'prague', 5.8],
+  ['munich', 'budapest', 7],
+  ['vienna', 'prague', 4],
+  ['vienna', 'budapest', 2.7],
+  ['vienna', 'venice', 7],
+  ['prague', 'budapest', 6.7],
+  ['prague', 'berlin', 4.3],
+];
+
+export interface RailRoute {
+  /** Time on the rails: services plus CHANGE_HOURS per change (no station access). */
+  hours: number;
+  /** Track-ish length: the sum of each service's straight line, never less than the direct line. */
+  km: number;
+  /** Where the trip changes trains, as display names (empty for a direct service). */
+  via: string[];
+}
+
+// Costs are summed in whole minutes, not fractional hours: floating-point sums depend on the order
+// of addition, so A to B and B to A could round to different tenths (19.3 h one way, 19.4 h back).
+const CHANGE_MINUTES = Math.round(CHANGE_HOURS * 60);
+const adjacency = new Map<string, Array<{ to: string; minutes: number }>>();
+for (const [a, b, hours] of RAIL_LINKS) {
+  for (const [x, y] of [[a, b], [b, a]] as const) {
+    if (!adjacency.has(x)) adjacency.set(x, []);
+    adjacency.get(x)!.push({ to: y, minutes: Math.round(hours * 60) });
+  }
+}
+
+const routeCache = new Map<string, RailRoute | null>();
+
+/** Fastest route on the rail graph between two node ids, or undefined when none exists. */
+export function railRoute(fromId: string, toId: string): RailRoute | undefined {
+  if (fromId === toId || !adjacency.has(fromId) || !adjacency.has(toId)) return undefined;
+  // Each pair is searched once, in a fixed order, and the other direction is that route reversed.
+  // Two routes can tie (Berlin to Budapest is 11.75 h via Munich or via Prague), and a search from
+  // each end could pick a different one, so the way back would show other changes and distance.
+  if (fromId > toId) {
+    const there = railRoute(toId, fromId);
+    return there && { ...there, via: [...there.via].reverse() };
+  }
+  const key = `${fromId}>${toId}`;
+  if (!routeCache.has(key)) routeCache.set(key, dijkstra(fromId, toId));
+  return routeCache.get(key) ?? undefined;
+}
+
+function dijkstra(from: string, to: string): RailRoute | null {
+  // Cost of reaching a node = service hours + a change allowance before every service but the first.
+  const best = new Map<string, number>([[from, 0]]);
+  const prev = new Map<string, string>();
+  const done = new Set<string>();
+  for (;;) {
+    let node: string | undefined;
+    for (const [n, h] of best) if (!done.has(n) && (node === undefined || h < best.get(node)!)) node = n;
+    if (node === undefined) return null;
+    if (node === to) break;
+    done.add(node);
+    const base = best.get(node)! + (node === from ? 0 : CHANGE_MINUTES);
+    for (const e of adjacency.get(node) ?? []) {
+      const h = base + e.minutes;
+      if (!done.has(e.to) && h < (best.get(e.to) ?? Infinity)) {
+        best.set(e.to, h);
+        prev.set(e.to, node);
+      }
+    }
+  }
+  const path = [to];
+  while (path[0] !== from) path.unshift(prev.get(path[0])!);
+  let km = 0;
+  for (let i = 1; i < path.length; i++) km += haversineKm(RAIL_NODES[path[i - 1]], RAIL_NODES[path[i]]);
+  // Minutes to tenths of an hour, rounding halves up in both directions alike.
+  return { hours: Math.round(best.get(to)! / 6) / 10, km: Math.max(km, haversineKm(RAIL_NODES[from], RAIL_NODES[to])), via: path.slice(1, -1).map(nodeName) };
+}
+
+/** "brussels" -> "Brussels": node ids are city slugs. */
+const nodeName = (id: string): string => id.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+
+/** Same network, by country code. */
+export function sameRailNetwork(a: { countryCode: string }, b: { countryCode: string }): boolean {
+  return RAIL_NETWORK[a.countryCode] !== undefined && RAIL_NETWORK[a.countryCode] === RAIL_NETWORK[b.countryCode];
+}
+
+/**
+ * Door-to-door train time and route length between two cities on one network: the graph route
+ * plus STATION_HOURS when there is one, otherwise the stretched straight line. Undefined when the
+ * cities share no network.
+ */
+export function trainTrip(
+  a: { id: string; countryCode: string },
+  b: { id: string; countryCode: string },
+  straightKm: number,
+): { hours: number; km: number; via: string[]; timetabled: boolean } | undefined {
+  if (!sameRailNetwork(a, b)) return undefined;
+  const route = railRoute(a.id, b.id);
+  if (route) return { ...route, hours: Math.round((route.hours + STATION_HOURS) * 10) / 10, timetabled: true };
+  const km = straightKm * FALLBACK_DETOUR;
+  return { hours: Math.round((km / FALLBACK_KMH + STATION_HOURS) * 10) / 10, km, via: [], timetabled: false };
+}

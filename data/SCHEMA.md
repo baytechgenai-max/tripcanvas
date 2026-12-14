@@ -1,0 +1,130 @@
+# TripCanvas data schema
+
+Every file in `data/destinations/*.json` is a JSON **array of destinations**. The dataset is
+hand-curated, offline and key-free: it is what lets TripCanvas plan a trip with zero API calls.
+
+All numbers are **approximate planning estimates**, not live prices. Validate with:
+
+```bash
+node scripts/validate-data.mjs                       # everything
+node scripts/validate-data.mjs data/destinations/x.json   # one file
+```
+
+A complete example lives in `data/examples/destination.example.json` (truncated to 2 POIs;
+real entries need at least 6, ideally 8). Allowed vocabulary lives in `data/vocabulary.json`.
+
+## Destination
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | string | kebab-case, globally unique, e.g. `mexico-city` |
+| `name` | string | Common English name |
+| `aliases` | string[] (optional) | Other names people type: local names, old names, the island or region |
+| `country` | string | English country name |
+| `countryCode` | string | ISO 3166-1 alpha-2, upper case |
+| `region` | string | One of `vocabulary.regions` |
+| `lat`, `lon` | number | City centre, decimal degrees, 4 decimals |
+| `timezone` | string | IANA zone, e.g. `Asia/Tokyo` |
+| `currency` | string | ISO 4217 code |
+| `languages` | string[] | Main local languages |
+| `airport` | string (optional) | Main IATA code |
+| `tagline` | string | One vivid line, 100 characters max |
+| `tags` | string[] | 3 to 8 values from `vocabulary.tags` |
+| `bestMonths` | number[] | Months 1-12 that are the best time to visit |
+| `climate.avgHighC` | number[12] | Average daily high per month, Jan to Dec, Celsius |
+| `climate.rainyDays` | number[12] | Average days with rain per month, Jan to Dec |
+| `dailyCostUSD` | object | Three tiers: `budget`, `mid`, `luxury` (see below) |
+| `minDays`, `idealDays` | integer | Shortest sensible stay and the stay we would recommend |
+| `pois` | Poi[] | 6 or more, **ordered most iconic first** |
+| `tips` | string[] | 2 to 4 practical, specific tips, 160 characters max each |
+
+### `dailyCostUSD` tiers
+
+Each tier is `{ stay, food, transport, activities }` in US dollars:
+
+- `stay`: one room for one night (sleeps two). Hostel private / simple guesthouse for `budget`,
+  a good 3-4 star hotel for `mid`, 5-star for `luxury`.
+- `food`: per person per day.
+- `transport`: local transport per person per day.
+- `activities`: typical paid activities per person per day.
+
+Tiers must increase: budget total < mid total < luxury total.
+
+## Poi (point of interest)
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | string | `<destination id>-<slug>`, globally unique |
+| `name` | string | Name a visitor would search for |
+| `lat`, `lon` | number | Real WGS-84 coordinates of the place, 4 decimals, within 90 km of the city centre |
+| `category` | string | One of `vocabulary.poiCategories` |
+| `durationHours` | number | Typical visit, 0.5 to 8 |
+| `costUSD` | number | Entry or typical spend per person, 0 if free |
+| `bestTime` | string | One of `vocabulary.timesOfDay` |
+| `startTime` | string (optional) | Fixed start as `HH:MM`, only for sights that work at one hour: a sunrise trek, a nightly show. Start plus `durationHours` must end by midnight |
+| `closedDays` | number[] (optional) | Weekdays the sight is closed, 0 = Sunday to 6 = Saturday. Given a start date, the planner reorders days to avoid them |
+| `tags` | string[] | 1 to 5 values from `vocabulary.tags` |
+| `neighborhood` | string (optional) | District name, used to title days |
+| `blurb` | string | Concrete and useful, 140 characters max |
+
+## Verification logs
+
+`data/verification/<file>.json` records what has been checked against an outside source. It is an
+array with one entry per sight:
+
+```json
+{ "id": "lisbon-belem-tower", "checked": "2026-12-03", "status": "confirmed", "source": "https://example.org/belem-tower", "note": "" }
+```
+
+- `status` is `confirmed` (matches the source), `corrected` (the data was changed; `note` says
+  `lat/lon old -> new`), or `unconfirmed` (searched but no reliable answer).
+- `source` is required unless the status is `unconfirmed`.
+- Coordinates are WGS-84 (what GPS, Wikipedia and OpenStreetMap use). Mainland China is the trap:
+  Chinese map services publish GCJ-02 coordinates, which sit roughly 500 m east of the WGS-84
+  point (about +0.005 degrees of longitude in Shanghai, +0.006 in Beijing). The first check of
+  Shanghai and Beijing found half the sights carrying that offset. A point about 500 m east of
+  its Wikipedia figure in China is a datum error, not a rounding difference.
+- Duplicate ids are merged (a checked entry wins), so logs written by several people are safe.
+
+`npm run verification` prints the coverage and checks the logs; `--strict` fails on malformed logs
+(this runs in CI), `--fix` merges duplicates, and `--list` prints the ids still to check.
+
+## Rail timetable (in the engine, not in `data/`)
+
+Train times come from a small graph of direct services in `backend/src/engine/rail.ts`:
+`RAIL_NODES` (stations: destinations plus a few hubs that are not destinations, such as Brussels
+and Milan) and `RAIL_LINKS` (`[from, to, hours]`, each running both ways). A trip is timed over the
+fastest route, plus 45 min per change and 30 min to reach and leave the stations, and its changes
+are shown as "via London" in the view, the text summary and both exports.
+
+**The durations are approximate and unverified.** They were written from general knowledge of
+recent timetables, with no timetable source to hand, and none has been checked against an
+operator's published timetable. Read them like the dataset's costs: good enough to choose between
+a train and a flight, not to catch a train. Night trains, seasonal engineering works and
+cross-border fares are not modelled, and Taiwan, Hong Kong and India have no rail graph.
+0.1 ships them labelled as estimates (owner decision, 2026-12-11): every tool result says so in its
+text and in `structuredContent.dataQuality.railTimesVerified: false`. The graph stays in the engine
+for 0.1 and moves to `data/` once it is verified.
+
+When you check or change a link:
+
+1. Use the operator's published timetable (or a journey planner such as the operator's own) for
+   the fastest regular service, and round to the tenth of an hour.
+2. Put the source and the date you checked it in a comment on the link.
+3. Run `npm test -w backend`. `backend/test/rail.test.ts` fails if a link is not positive, is
+   listed twice, joins two networks, runs faster than 320 km/h or slower than 30 km/h, or leaves a
+   network disconnected; it checks that every pair on a network routes the same both ways (hours,
+   distance, and the changes reversed); and it holds 11 reference journeys to ±0.3 h, so a
+   deliberate change there needs its expected value updated too.
+4. Run `npm run examples`: `docs/EXAMPLES.md` quotes a train journey and fails if its time moved.
+
+How the planner uses the result (constants in `backend/src/engine/planner.ts`): a train leads when
+it takes 7 h or less door to door (`TRAIN_DEFAULT_MAX_HOURS`) and is offered beside the flight up
+to 12 h (`TRAIN_MAX_HOURS`).
+
+## Contributing a city
+
+1. Add it to the file for its region (or start a new file).
+2. Run the validator until it passes.
+3. Check coordinates against a source and add entries to the verification log.
+4. Open a pull request. Coordinates and costs are reviewed by a human before merge.

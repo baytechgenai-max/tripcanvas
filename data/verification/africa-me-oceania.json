@@ -1,0 +1,786 @@
+[
+  {
+    "id": "cape-town-table-mountain",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Table_Mountain_Aerial_Cableway",
+    "note": "Lower cable station cited as 33 56 54 S 18 24 11 E (-33.9484, 18.4032), about 25 m from the file point; upper station and generic mountain points are 500 m to 1.5 km away but the file pin matches the lower station."
+  },
+  {
+    "id": "cape-town-cape-point",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://wlol.arlhs.com/lighthouse/SAF7.html",
+    "note": ""
+  },
+  {
+    "id": "cape-town-boulders-beach",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Boulders_Beach",
+    "note": ""
+  },
+  {
+    "id": "cape-town-robben-island",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Robben_Island",
+    "note": "Island centre cited as -33.805, 18.370, about 350 m from the file point and on the island."
+  },
+  {
+    "id": "cape-town-kirstenbosch",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/kirstenbosch-national-botanical-garden-cape-town-south-africa-33692.html",
+    "note": ""
+  },
+  {
+    "id": "cape-town-va-waterfront",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://travel.sygic.com/cs/poi/v-a-waterfront-poi:19396673",
+    "note": ""
+  },
+  {
+    "id": "cape-town-bo-kaap",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://mapcarta.com/28405792",
+    "note": ""
+  },
+  {
+    "id": "cape-town-old-biscuit-mill",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://aroundus.com/p/174813494-old-biscuit-mill",
+    "note": ""
+  },
+  {
+    "id": "cape-town-lions-head",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://summitpost.org/lion-s-head/151892",
+    "note": ""
+  },
+  {
+    "id": "cape-town-camps-bay-beach",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://mapcarta.com/W5087973",
+    "note": ""
+  },
+  {
+    "id": "cape-town-district-six-museum",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/District_Six_Museum",
+    "note": ""
+  },
+  {
+    "id": "cape-town-kalk-bay",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kalk_Bay",
+    "note": ""
+  },
+  {
+    "id": "cape-town-groot-constantia",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.entryninja.com/events/77171-3-of-4-summer-trail-run-series",
+    "note": "File point matches the on-estate restaurant listing (-34.0267, 18.4247); Wikipedia's estate point (-34.0311, 18.4189) is about 670 m away, still inside the estate. Unchanged."
+  },
+  {
+    "id": "cape-town-companys-garden",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://aroundus.com/p/4352107-companys-garden",
+    "note": ""
+  },
+  {
+    "id": "marrakech-jemaa-el-fnaa",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/jemaa-el-fnaa-marrakesh-morocco-27212.html",
+    "note": ""
+  },
+  {
+    "id": "marrakech-jardin-majorelle",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://atlasobscura.com/places/jardin-majorelle",
+    "note": ""
+  },
+  {
+    "id": "marrakech-bahia-palace",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.wikipedia.org/wiki/Bahia_Palace",
+    "note": ""
+  },
+  {
+    "id": "marrakech-koutoubia-mosque",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.sacred-destinations.com/morocco/marrakesh-koutoubia-mosque",
+    "note": ""
+  },
+  {
+    "id": "marrakech-ben-youssef-madrasa",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.sacred-destinations.com/morocco/marrakesh-ben-youssef-medersa",
+    "note": ""
+  },
+  {
+    "id": "marrakech-medina-souks",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://aroundus.com/p/172762454-souk-semmarine",
+    "note": ""
+  },
+  {
+    "id": "marrakech-saadian-tombs",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://aroundus.com/p/8474142-saadian-tombs",
+    "note": ""
+  },
+  {
+    "id": "marrakech-el-badi-palace",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://structurae.net/en/structures/el-badi-palace",
+    "note": ""
+  },
+  {
+    "id": "marrakech-le-jardin-secret",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://aroundus.com/p/170674401-le-jardin-secret",
+    "note": ""
+  },
+  {
+    "id": "marrakech-yves-saint-laurent-museum",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Yves_Saint_Laurent_Museum_in_Marrakesh",
+    "note": ""
+  },
+  {
+    "id": "marrakech-maison-de-la-photographie",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://travel.sygic.com/en/poi/house-of-photography-poi:41649",
+    "note": "Single source, about 155 m from the file point."
+  },
+  {
+    "id": "marrakech-ourika-valley",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.geodatos.net/en/coordinates/morocco/setti-fatma",
+    "note": ""
+  },
+  {
+    "id": "marrakech-menara-gardens",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://travel.sygic.com/en/poi/menara-gardens-poi:8732",
+    "note": ""
+  },
+  {
+    "id": "marrakech-dar-si-said",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://tripomatic.com/en/poi/dar-si-said-museum-poi:8707",
+    "note": "Single source."
+  },
+  {
+    "id": "cairo-pyramids-of-giza",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/the-great-pyramid-of-giza-the-oldest-wonder-of-the-ancient-world-34229.html",
+    "note": ""
+  },
+  {
+    "id": "cairo-grand-egyptian-museum",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://travel.sygic.com/ko/poi/grand-egyptian-museum-poi:30943752",
+    "note": "Coordinates only; opening status in the blurb was not checked."
+  },
+  {
+    "id": "cairo-khan-el-khalili",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://wikipedia.com/wiki/Khan_al-Khalili",
+    "note": ""
+  },
+  {
+    "id": "cairo-saladin-citadel",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.wikipedia.org/wiki/Cairo_Citadel",
+    "note": ""
+  },
+  {
+    "id": "cairo-saqqara",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.sacred-destinations.com/egypt/saqqara-step-pyramid-of-djoser",
+    "note": ""
+  },
+  {
+    "id": "cairo-egyptian-museum",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/the-egyptian-museum-cairo-egypt-139.html",
+    "note": ""
+  },
+  {
+    "id": "cairo-ibn-tulun-mosque",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
+    "note": ""
+  },
+  {
+    "id": "cairo-coptic-cairo",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2422298",
+    "note": ""
+  },
+  {
+    "id": "cairo-al-muizz-street",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://aroundus.com/p/11273777-al-mansour-qalawun-complex",
+    "note": "Street; file point is about 150 m north of the Qalawun complex."
+  },
+  {
+    "id": "cairo-sultan-hassan-mosque",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.sacred-destinations.com/egypt/cairo-sultan-hassan-mosque",
+    "note": ""
+  },
+  {
+    "id": "cairo-al-azhar-mosque",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.sacred-destinations.com/egypt/cairo-al-azhar-university",
+    "note": ""
+  },
+  {
+    "id": "cairo-museum-of-islamic-art",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q3330629",
+    "note": ""
+  },
+  {
+    "id": "cairo-al-azhar-park",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.Wikipedia.com/wiki/Al-Azhar_Park",
+    "note": ""
+  },
+  {
+    "id": "cairo-gayer-anderson-museum",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://aroundus.com/p/11274401-gayer-anderson-museum",
+    "note": ""
+  },
+  {
+    "id": "zanzibar-stone-town",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.wikiwand.com/en/Stone_Town",
+    "note": ""
+  },
+  {
+    "id": "zanzibar-forodhani-gardens",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Forodhani_Gardens",
+    "note": ""
+  },
+  {
+    "id": "zanzibar-nungwi-beach",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.beachatlas.com/nungwi-beach",
+    "note": ""
+  },
+  {
+    "id": "zanzibar-jozani-forest",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://EN.wikipedia.com/wiki/Jozani_Chwaka_Bay_National_Park",
+    "note": "Park; sources range from 39.404 to 39.420 E at the same latitude, file point lies between them."
+  },
+  {
+    "id": "zanzibar-prison-island",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.atlasobscura.com/places/changuu-prison-island",
+    "note": ""
+  },
+  {
+    "id": "zanzibar-slave-market-cathedral",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Christ_Church,_Zanzibar",
+    "note": ""
+  },
+  {
+    "id": "zanzibar-darajani-market",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Darajani_Market",
+    "note": "Wikipedia gives -6.1621, 39.1935, about 215 m from the file point; within tolerance, unchanged."
+  },
+  {
+    "id": "zanzibar-paje-beach",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://mapcarta.com/Paje",
+    "note": ""
+  },
+  {
+    "id": "zanzibar-kizimbani-spice-farms",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://mapcarta.com/W82247213",
+    "note": "OSM 'Spice Farm' polygon (way 82247213) at -6.0930, 39.2665, about 330 m from the file point; village centre -6.0844, 39.2647 about 690 m. Both inside the 1 km tolerance for a farm/estate area. Wikipedia's 9.06 S value is off-island and was disregarded."
+  },
+  {
+    "id": "zanzibar-kendwa-beach",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.beachatlas.com/kendwa",
+    "note": ""
+  },
+  {
+    "id": "zanzibar-old-fort",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.com/wiki/Old_Fort_of_Zanzibar",
+    "note": ""
+  },
+  {
+    "id": "zanzibar-jambiani-beach",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://beachatlas.com/jambiani",
+    "note": ""
+  },
+  {
+    "id": "zanzibar-mnarani-turtle-pond",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://mapcarta.com/N8420172817",
+    "note": "OpenStreetMap node for the pond cited at -5.7224, 39.3027, about 135 m from the file point; neighbouring Baraka aquarium is a different site a few hundred metres away."
+  },
+  {
+    "id": "zanzibar-hamamni-persian-baths",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q3632906",
+    "note": ""
+  },
+  {
+    "id": "dubai-burj-khalifa",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/burj-khalifa-dubai-uae-3994.html",
+    "note": "Sources agree on 25.1972, 55.2743 (Wikipedia 25.19714, 55.27411; latlong.net 25.19753, 55.27429), within about 30 m of the file point."
+  },
+  {
+    "id": "dubai-fountain",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dubai_Fountain",
+    "note": "Wikidata, OpenStreetMap-derived listings and Apple Maps cluster at 25.1951-25.1958, 55.2751-55.2760; the file point is about 24 m from 25.1955, 55.2756."
+  },
+  {
+    "id": "dubai-al-fahidi",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Al_Bastakiya",
+    "note": "Apple Maps 25.2641, 55.3003, Mapcarta about 25.2638, 55.3002 and the Wikipedia-sourced coffee museum inside the district 25.2635, 55.3008; the file point is about 37 m from the district centre."
+  },
+  {
+    "id": "dubai-deira-souks",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Sources disagree by about 600 m: latitude.to gives 25.2697, 55.2925 and Wikidata (Q5310547) 25.2717, 55.2986. The shared search budget stopped a cross-check, so the value is unchanged; both points are inside the Al Ras / Gold Souq area."
+  },
+  {
+    "id": "dubai-burj-al-arab",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "dubai-desert-conservation-reserve",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dubai_Desert_Conservation_Reserve",
+    "note": "Wikipedia's reserve point is 24.827, 55.641, about 2.8 km from the file point; the reserve covers 225 sq km, so the file point is a sensible point inside it. Unchanged."
+  },
+  {
+    "id": "dubai-jumeirah-mosque",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "dubai-museum-of-the-future",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "dubai-the-dubai-mall",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "dubai-marina-walk",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "dubai-the-view-at-the-palm",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "dubai-kite-beach",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "dubai-frame",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "dubai-etihad-museum",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "petra-treasury",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "petra-siq",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "petra-monastery",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "petra-royal-tombs",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "petra-high-place-of-sacrifice",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "petra-little-petra",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "petra-by-night",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked. Running evenings and the 20:30 startTime were not verified."
+  },
+  {
+    "id": "petra-wadi-musa-restaurants",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "petra-al-khubtha-trail",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "petra-colonnaded-street",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "petra-theatre",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "petra-byzantine-church",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "petra-shobak-castle",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "petra-museum",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "sydney-opera-house",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "sydney-harbour-bridge",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "sydney-bondi-beach",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "sydney-royal-botanic-garden",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "sydney-the-rocks",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "sydney-manly-ferry",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "sydney-taronga-zoo",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "sydney-paddys-markets",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "sydney-art-gallery-of-nsw",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "sydney-watsons-bay",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "sydney-blue-mountains",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "sydney-queen-victoria-building",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "sydney-st-marys-cathedral",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "sydney-chinese-garden-of-friendship",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "queenstown-skyline-gondola",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "queenstown-kawarau-bridge-bungy",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "queenstown-tss-earnslaw",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "queenstown-shotover-jet",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "queenstown-fergburger",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "queenstown-arrowtown",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "queenstown-glenorchy",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "queenstown-gardens",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "queenstown-hill-time-walk",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "queenstown-wanaka",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "queenstown-lake-hayes",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "queenstown-gibbston-valley-wineries",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "queenstown-kiwi-park",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  },
+  {
+    "id": "queenstown-onsen-hot-pools",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Not checked: web search budget ran out and page fetches were blocked before this POI was reached."
+  }
+]

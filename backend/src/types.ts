@@ -1,0 +1,198 @@
+// Shared types for the TripCanvas backend. The view (frontend/) mirrors the output types.
+
+export type BudgetTier = 'budget' | 'mid' | 'luxury';
+export type Pace = 'relaxed' | 'balanced' | 'packed';
+export type TimeOfDay = 'morning' | 'afternoon' | 'evening' | 'any';
+export type LegMode = 'flight' | 'train' | 'drive';
+
+export interface LatLon {
+  lat: number;
+  lon: number;
+}
+
+export interface TierCost {
+  stay: number;
+  food: number;
+  transport: number;
+  activities: number;
+}
+
+export interface Poi extends LatLon {
+  id: string;
+  name: string;
+  category: string;
+  durationHours: number;
+  costUSD: number;
+  bestTime: TimeOfDay;
+  /** Fixed start as HH:MM, for sights that only work at one hour (sunrise treks, shows). */
+  startTime?: string;
+  /** Weekdays the sight is closed: 0 = Sunday ... 6 = Saturday. */
+  closedDays?: number[];
+  tags: string[];
+  neighborhood?: string;
+  blurb: string;
+}
+
+export interface Destination extends LatLon {
+  id: string;
+  name: string;
+  aliases?: string[];
+  country: string;
+  countryCode: string;
+  region: string;
+  timezone: string;
+  currency: string;
+  languages: string[];
+  airport?: string;
+  tagline: string;
+  tags: string[];
+  bestMonths: number[];
+  climate: { avgHighC: number[]; rainyDays: number[] };
+  dailyCostUSD: Record<BudgetTier, TierCost>;
+  minDays: number;
+  idealDays: number;
+  pois: Poi[];
+  tips: string[];
+}
+
+// ---------- plan_trip ----------
+
+/** Normalised request. Echoed back on the trip so the view can tweak it and re-plan. */
+export interface PlanRequest {
+  destinations: Array<{ query: string; days?: number }>;
+  days?: number;
+  travelers: number;
+  style?: BudgetTier;
+  budgetUSD?: number;
+  pace: Pace;
+  interests: string[];
+  startDate?: string;
+  month?: number;
+  optimizeRoute: boolean;
+  excludePois: string[];
+  /** 'auto' picks the usual mode; 'train' takes the train wherever the dataset finds both a train and a flight. */
+  travelMode?: 'auto' | 'train';
+}
+
+export interface PlannedStop extends LatLon {
+  poiId: string;
+  name: string;
+  category: string;
+  slot: 'morning' | 'afternoon' | 'evening';
+  start: string;
+  end: string;
+  durationHours: number;
+  costUSD: number;
+  neighborhood?: string;
+  blurb: string;
+}
+
+export interface Leg {
+  fromId: string;
+  toId: string;
+  from: string;
+  to: string;
+  distanceKm: number;
+  mode: LegMode;
+  hours: number;
+  /** Per person, for the trip's budget tier. */
+  costUSD: number;
+  /** Per person. */
+  co2Kg: number;
+  /** Train legs only: where the route changes trains, e.g. ["London"] for Edinburgh to Amsterdam. */
+  via?: string[];
+  /** Modes that would also serve this leg, with their figures. */
+  alternatives?: Array<Pick<Leg, 'mode' | 'hours' | 'costUSD' | 'co2Kg' | 'via'>>;
+}
+
+export interface DayPlan {
+  day: number;
+  date?: string;
+  destinationId: string;
+  city: string;
+  title: string;
+  stops: PlannedStop[];
+  walkKm: number;
+  /** Paid activities this day, per person. */
+  costUSD: number;
+  note?: string;
+  /** Set on the day you arrive in a new city. */
+  travel?: Leg;
+}
+
+export interface TripCity extends LatLon {
+  id: string;
+  name: string;
+  country: string;
+  countryCode: string;
+  days: number;
+  tagline: string;
+  bestMonths: number[];
+  inSeason?: boolean;
+  weather?: { month: number; avgHighC: number; rainyDays: number };
+}
+
+export interface TripBudget {
+  tier: BudgetTier;
+  currency: 'USD';
+  travelers: number;
+  total: number;
+  perPerson: number;
+  perPersonPerDay: number;
+  breakdown: { stay: number; food: number; localTransport: number; activities: number; intercity: number };
+  byCity: Array<{ id: string; name: string; total: number }>;
+  /** What the same trip costs in every tier, so the UI can offer a one-tap switch. */
+  alternatives: Record<BudgetTier, number>;
+  limit?: number;
+  fits?: boolean;
+  delta?: number;
+}
+
+export interface Trip {
+  kind: 'trip';
+  id: string;
+  title: string;
+  totalDays: number;
+  travelers: number;
+  pace: Pace;
+  startDate?: string;
+  endDate?: string;
+  cities: TripCity[];
+  legs: Leg[];
+  days: DayPlan[];
+  budget: TripBudget;
+  totals: { distanceKm: number; co2Kg: number; stops: number; walkKm: number };
+  tips: string[];
+  warnings: string[];
+  request: PlanRequest;
+}
+
+// ---------- explore_destinations ----------
+
+export interface ExploreItem extends LatLon {
+  id: string;
+  name: string;
+  country: string;
+  countryCode: string;
+  region: string;
+  tagline: string;
+  tags: string[];
+  bestMonths: number[];
+  inSeason?: boolean;
+  weather?: { month: number; avgHighC: number; rainyDays: number };
+  /** Per person per day for the requested style (room cost split between two). */
+  dailyUSD: number;
+  idealDays: number;
+  score: number;
+  reasons: string[];
+  highlights: string[];
+}
+
+export interface ExploreResult {
+  kind: 'explore';
+  query: { month?: number; interests: string[]; maxDailyUSD?: number; region?: string; style: BudgetTier; limit: number };
+  total: number;
+  results: ExploreItem[];
+  /** Things the caller should know, such as an interest that matched nothing. */
+  notes?: string[];
+}

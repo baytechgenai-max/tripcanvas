@@ -1,0 +1,472 @@
+/* Compact theme: a one-screen summary for small inline frames.
+   Self-contained: nothing here relies on another layout's rules (style.css only provides
+   tokens, page chrome and the shared .seg / .themepick components), and every selector is
+   scoped to this theme's panel. */
+
+.panel[data-theme-id='compact'] {
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+/* ---------- head ---------- */
+
+.panel[data-theme-id='compact'] .cp-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
+  margin-top: 8px;
+}
+
+.panel[data-theme-id='compact'] h1 {
+  flex: 1 1 14em;
+  min-width: 0;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.panel[data-theme-id='compact'] .themepick {
+  margin-left: 0;
+}
+
+.panel[data-theme-id='compact'] .sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--fg2);
+}
+
+.panel[data-theme-id='compact'] .blurb {
+  margin: 4px 0 0;
+  color: var(--fg2);
+}
+
+.panel[data-theme-id='compact'] .foot {
+  margin: 12px 0 2px;
+  font-size: 11px;
+  color: var(--fg2);
+}
+
+/* ---------- budget: one line, a thin bar and the breakdown as text ---------- */
+
+.panel[data-theme-id='compact'] .budget {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg2);
+}
+
+.panel[data-theme-id='compact'] .cp-budgetline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+}
+
+.panel[data-theme-id='compact'] .budget .total {
+  font-size: 20px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel[data-theme-id='compact'] .cp-pp {
+  font-size: 12px;
+  color: var(--fg2);
+}
+
+.panel[data-theme-id='compact'] .badge {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: var(--good);
+  color: var(--good-ink);
+}
+
+.panel[data-theme-id='compact'] .badge.over {
+  background: var(--bad);
+  color: var(--bad-ink);
+}
+
+.panel[data-theme-id='compact'] .bar {
+  display: flex;
+  gap: 2px;
+  height: 4px;
+  margin: 7px 0 5px;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.panel[data-theme-id='compact'] .c0 { background: var(--cat-0); }
+.panel[data-theme-id='compact'] .c1 { background: var(--cat-1); }
+.panel[data-theme-id='compact'] .c2 { background: var(--cat-2); }
+.panel[data-theme-id='compact'] .c3 { background: var(--cat-3); }
+.panel[data-theme-id='compact'] .c4 { background: var(--cat-4); }
+
+.panel[data-theme-id='compact'] .cp-breakdown {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--fg2);
+}
+
+/* ---------- controls: one row that scrolls sideways ---------- */
+
+.panel[data-theme-id='compact'] .controls {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding-bottom: 2px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.panel[data-theme-id='compact'] .controls .seg {
+  flex: none;
+  border-radius: 8px;
+}
+
+.panel[data-theme-id='compact'] .seg button {
+  padding: 4px 9px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.panel[data-theme-id='compact'] .filters {
+  flex-wrap: wrap;
+  align-items: center;
+  overflow-x: visible;
+}
+
+.panel[data-theme-id='compact'] select {
+  font: inherit;
+  font-size: 12px;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px 8px;
+  max-width: 100%;
+}
+
+.panel[data-theme-id='compact'] .cp-interests {
+  flex-basis: 100%;
+  font-size: 12px;
+}
+
+.panel[data-theme-id='compact'] .cp-interests summary {
+  cursor: pointer;
+  color: var(--fg2);
+  padding: 2px 0;
+}
+
+.panel[data-theme-id='compact'] .cp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+/* ---------- buttons ---------- */
+
+.panel[data-theme-id='compact'] .ghost {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.panel[data-theme-id='compact'] .ghost:hover {
+  background: var(--bg2);
+}
+
+.panel[data-theme-id='compact'] .mini {
+  padding: 1px 7px;
+  font-size: 11.5px;
+}
+
+.panel[data-theme-id='compact'] .mini:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.panel[data-theme-id='compact'] .ghost.mini.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Forced colours drop the accent fill, the only sign of a pressed chip: use the system highlight. */
+@media (forced-colors: active) {
+  .panel[data-theme-id='compact'] .ghost.mini.on {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+.panel[data-theme-id='compact'] .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.panel[data-theme-id='compact'] .citystrip {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+  padding-bottom: 2px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.panel[data-theme-id='compact'] .citystrip .mini {
+  flex: none;
+  white-space: nowrap;
+}
+
+.panel[data-theme-id='compact'] .warn {
+  margin: 8px 0 0;
+  padding: 6px 10px 6px 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--fg2);
+}
+
+/* ---------- days: a dense list, each row opens to the full day ---------- */
+
+.panel[data-theme-id='compact'] .cp-days {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.panel[data-theme-id='compact'] .day {
+  padding: 7px 0 7px 10px;
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid transparent;
+  scroll-margin-top: 8px;
+}
+
+/* The first day in each city marks the start of a stay. */
+.panel[data-theme-id='compact'] .day.start {
+  border-left-color: var(--accent);
+}
+
+.panel[data-theme-id='compact'] h2.cardtitle {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.panel[data-theme-id='compact'] details > summary {
+  cursor: pointer;
+  margin-top: 1px;
+  font-size: 12px;
+  color: var(--fg2);
+}
+
+.panel[data-theme-id='compact'] details[open] > summary {
+  margin-bottom: 4px;
+}
+
+.panel[data-theme-id='compact'] .chip {
+  display: inline-block;
+  padding: 0 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg2);
+  color: var(--fg2);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.panel[data-theme-id='compact'] .chip.good {
+  background: var(--good);
+  border-color: var(--good);
+  color: var(--good-ink);
+}
+
+.panel[data-theme-id='compact'] .chip.alt {
+  background: transparent;
+}
+
+.panel[data-theme-id='compact'] .travel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+/* Journey chips carry long text, so they wrap instead of overflowing. */
+.panel[data-theme-id='compact'] .travel .chip {
+  white-space: normal;
+  max-width: 100%;
+}
+
+.panel[data-theme-id='compact'] .cityline {
+  font-size: 12px;
+}
+
+.panel[data-theme-id='compact'] .stepper {
+  display: inline-flex;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.panel[data-theme-id='compact'] .stops {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel[data-theme-id='compact'] .stop {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  gap: 0 8px;
+  align-items: start;
+  padding: 5px 0;
+  border-top: 1px dashed var(--line);
+}
+
+.panel[data-theme-id='compact'] .stop .time {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg2);
+  padding-top: 1px;
+}
+
+.panel[data-theme-id='compact'] .stop .body {
+  min-width: 0;
+}
+
+.panel[data-theme-id='compact'] .stop .name {
+  font-weight: 600;
+}
+
+.panel[data-theme-id='compact'] .stop .name .chip {
+  margin-left: 5px;
+  font-weight: 400;
+}
+
+.panel[data-theme-id='compact'] .stop .blurb {
+  margin-top: 1px;
+  font-size: 12px;
+}
+
+.panel[data-theme-id='compact'] .x {
+  border: 0;
+  background: transparent;
+  color: var(--fg2);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 1px 6px;
+  border-radius: 6px;
+  opacity: 0.6;
+}
+
+.panel[data-theme-id='compact'] .x:hover {
+  opacity: 1;
+  background: var(--bg2);
+}
+
+.panel[data-theme-id='compact'] .dayfoot {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+}
+
+.panel[data-theme-id='compact'] .cp-tips {
+  font-size: 12.5px;
+}
+
+.panel[data-theme-id='compact'] .cp-tips ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  color: var(--fg2);
+}
+
+/* ---------- explore: short cards, two columns when there is room ---------- */
+
+.panel[data-theme-id='compact'] .cp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.panel[data-theme-id='compact'] .cp-card {
+  display: flex;
+  flex-direction: column;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-left-width: 1px;
+  border-radius: 10px;
+}
+
+.panel[data-theme-id='compact'] .dayhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.panel[data-theme-id='compact'] .dayhead .chip {
+  flex: none;
+}
+
+/* Reasons, weather and highlights stay readable but never run longer than two lines. */
+.panel[data-theme-id='compact'] .cp-why {
+  font-size: 12px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.panel[data-theme-id='compact'] .cta {
+  align-self: flex-start;
+  margin-top: auto;
+  border: 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.panel[data-theme-id='compact'] .cp-card .cta {
+  margin-top: 8px;
+}
+
+/* ---------- print: drop the controls; closed days print their one-line digest ---------- */
+
+@media print {
+  .panel[data-theme-id='compact'] .controls,
+  .panel[data-theme-id='compact'] .citystrip,
+  .panel[data-theme-id='compact'] .actions,
+  .panel[data-theme-id='compact'] .stepper {
+    display: none !important;
+  }
+
+  .panel[data-theme-id='compact'] .day {
+    break-inside: avoid;
+  }
+
+  .panel[data-theme-id='compact'] .bar {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

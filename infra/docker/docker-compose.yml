@@ -1,0 +1,9 @@
+# Run from the project root: docker compose -f infra/docker/docker-compose.yml up --build
+services:
+  tripcanvas:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+    ports:
+      - "127.0.0.1:3001:3001"
+    restart: unless-stopped

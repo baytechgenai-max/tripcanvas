@@ -1,0 +1,62 @@
+{
+  "name": "tripcanvas-mcp",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "TripCanvas: plan trips on a live globe inside your AI chat. An offline-first travel MCP App built on MCP Apps.",
+  "license": "MIT",
+  "author": "TripCanvas contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ORG-TBD/tripcanvas.git",
+    "directory": "backend"
+  },
+  "homepage": "https://github.com/ORG-TBD/tripcanvas#readme",
+  "bugs": {
+    "url": "https://github.com/ORG-TBD/tripcanvas/issues"
+  },
+  "bin": {
+    "tripcanvas-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx src/index.ts --http",
+    "build": "node ../scripts/build-backend.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@modelcontextprotocol/core": "^2.4.0",
+    "@modelcontextprotocol/express": "^2.0.2",
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "ical.js": "^2.2.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-apps",
+    "mcp-server",
+    "travel",
+    "trip-planner",
+    "itinerary",
+    "travel-planner",
+    "globe"
+  ]
+}

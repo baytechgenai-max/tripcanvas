@@ -1,0 +1,79 @@
+[
+  {
+    "id": "melbourne-federation-square",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.wikipedia.org/wiki/Federation_Square",
+    "note": "Wikipedia gives -37.8178, 144.9687, about 40 m from the file."
+  },
+  {
+    "id": "melbourne-queen-victoria-market",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/queen-victoria-market-melbourne-vic-australia-33145.html",
+    "note": "latlong.net and travel.sygic.com give about -37.8076, 144.9566."
+  },
+  {
+    "id": "melbourne-royal-botanic-gardens",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://wikiwand.com/en/Royal_Botanic_Gardens_Victoria",
+    "note": "Wikipedia gives -37.8334, 144.9803; the file is about 340 m north, inside the gardens (large park)."
+  },
+  {
+    "id": "melbourne-flinders-street-station",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://EN.wikipedia.com/wiki/Flinders_Street_station",
+    "note": "Wikipedia gives 37°49′05″S 144°58′01″E (-37.818, 144.967)."
+  },
+  {
+    "id": "melbourne-ngv-international",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.com/wiki/Art_Bulletin_of_Victoria",
+    "note": "Wikipedia (National Gallery of Victoria) gives -37.8225, 144.96889, about 10 m from the file."
+  },
+  {
+    "id": "melbourne-hosier-lane",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Search summary gave -37.8166, 144.9691 (same as the file) but did not attribute the figure to a named page."
+  },
+  {
+    "id": "melbourne-mcg-tour",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Search summary gave -37.819954, 144.983398 and 37°49′12″S 144°59′0″E (within 20 m of the file) but did not attribute the figures to a named page."
+  },
+  {
+    "id": "melbourne-eureka-skydeck",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Search summary gave -37.8217, 144.9644 and -37.821327, 144.964554 (within 50 m of the file) but did not attribute the figures to a named page."
+  },
+  {
+    "id": "melbourne-st-kilda-beach",
+    "checked": "2026-12-03",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Search summary gave two unattributed figures, -37.86784, 144.97397 and -37.8638, 144.9657; the file is about 350 m and 830 m from them."
+  },
+  {
+    "id": "melbourne-brighton-bathing-boxes",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Brighton_Bathing_Boxes",
+    "note": "Wikipedia gives 37°55′08″S 144°59′14″E (-37.9189, 144.9872), about 165 m from the file."
+  },
+  {
+    "id": "melbourne-lygon-street",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.findlatitudeandlongitude.com/l/306+Lygon+Street%2C+Carlton/524519/",
+    "note": "306 Lygon Street, Carlton is at -37.799819, 144.967115, about 60 m from the file (street)."
+  }
+]

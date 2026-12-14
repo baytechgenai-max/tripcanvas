@@ -1,0 +1,89 @@
+/* Classic theme: the sidebar itinerary. These rules used to live in style.css, where every
+   layout inherited them; they now apply only inside the panel Classic owns.
+
+   The scope is wrapped in :where() so it adds no specificity: each rule keeps exactly the
+   weight it had as a global rule, which is what makes this move render-identical (checked by
+   scripts/ui-snapshot.mjs). Shared pieces stay in style.css: tokens, page chrome, focus rings,
+   and the two shared components from ui/dom.ts (.seg and .themepick). */
+
+:where(.panel[data-theme-id='classic']) h1 { font-size: 20px; line-height: 1.25; margin: 10px 0 2px; }
+:where(.panel[data-theme-id='classic']) .sub,
+:where(.panel[data-theme-id='classic']) .blurb,
+:where(.panel[data-theme-id='classic']) .foot { color: var(--fg2); margin: 2px 0; }
+:where(.panel[data-theme-id='classic']) .foot { font-size: 12px; margin-top: 14px; }
+
+:where(.panel[data-theme-id='classic']) .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+
+/* ---------- budget card ---------- */
+
+:where(.panel[data-theme-id='classic']) .budget { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; background: var(--bg2); }
+:where(.panel[data-theme-id='classic']) .budget .total { font-size: 22px; font-weight: 700; }
+:where(.panel[data-theme-id='classic']) .budget .badge { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--good); color: var(--good-ink); vertical-align: middle; }
+:where(.panel[data-theme-id='classic']) .budget .badge.over { background: var(--bad); color: var(--bad-ink); }
+:where(.panel[data-theme-id='classic']) .bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin: 10px 0 8px; gap: 2px; }
+:where(.panel[data-theme-id='classic']) .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--fg2); }
+:where(.panel[data-theme-id='classic']) .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+:where(.panel[data-theme-id='classic']) .c0 { background: var(--cat-0); }
+:where(.panel[data-theme-id='classic']) .c1 { background: var(--cat-1); }
+:where(.panel[data-theme-id='classic']) .c2 { background: var(--cat-2); }
+:where(.panel[data-theme-id='classic']) .c3 { background: var(--cat-3); }
+:where(.panel[data-theme-id='classic']) .c4 { background: var(--cat-4); }
+
+:where(.panel[data-theme-id='classic']) .warn { margin: 10px 0 0; padding: 8px 12px 8px 28px; border-radius: var(--radius); border: 1px solid var(--line); color: var(--fg2); font-size: 13px; }
+:where(.panel[data-theme-id='classic']) .warn li { margin: 2px 0; }
+
+/* ---------- day cards ---------- */
+
+:where(.panel[data-theme-id='classic']) .day { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; margin-top: 10px; scroll-margin-top: 8px; }
+:where(.panel[data-theme-id='classic']) .dayhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+:where(.panel[data-theme-id='classic']) .dayhead small { color: var(--fg2); white-space: nowrap; }
+:where(.panel[data-theme-id='classic']) .chip { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--bg2); border: 1px solid var(--line); color: var(--fg2); white-space: nowrap; }
+:where(.panel[data-theme-id='classic']) .travel { margin-top: 6px; }
+/* Journey chips carry long text (mode, cities, hours), so they wrap instead of overflowing. */
+:where(.panel[data-theme-id='classic']) .travel .chip { white-space: normal; max-width: 100%; }
+:where(.panel[data-theme-id='classic']) .stops { list-style: none; margin: 8px 0 0; padding: 0; }
+:where(.panel[data-theme-id='classic']) .stop { display: flex; gap: 10px; padding: 7px 0; border-top: 1px dashed var(--line); align-items: flex-start; }
+:where(.panel[data-theme-id='classic']) .stop .time { font-variant-numeric: tabular-nums; color: var(--fg2); width: 42px; flex: none; padding-top: 1px; }
+:where(.panel[data-theme-id='classic']) .stop .body { flex: 1; min-width: 0; }
+:where(.panel[data-theme-id='classic']) .stop .name { font-weight: 600; }
+:where(.panel[data-theme-id='classic']) .stop .name .chip { margin-left: 6px; font-weight: 400; }
+:where(.panel[data-theme-id='classic']) .x { border: 0; background: transparent; color: var(--fg2); font-size: 18px; line-height: 1; cursor: pointer; padding: 2px 6px; border-radius: 6px; opacity: 0.5; }
+:where(.panel[data-theme-id='classic']) .x:hover { opacity: 1; background: var(--bg2); }
+:where(.panel[data-theme-id='classic']) .cta { margin-top: 8px; border: 0; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 600; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+
+/* ---------- actions, city strip, small controls ---------- */
+
+:where(.panel[data-theme-id='classic']) .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+:where(.panel[data-theme-id='classic']) .bycity { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+:where(.panel[data-theme-id='classic']) .citystrip { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 2px; scrollbar-width: thin; }
+:where(.panel[data-theme-id='classic']) .citystrip .mini { white-space: nowrap; flex: none; }
+:where(.panel[data-theme-id='classic']) .ghost { border: 1px solid var(--line); background: transparent; color: var(--fg); font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+:where(.panel[data-theme-id='classic']) .ghost:hover { background: var(--bg2); }
+:where(.panel[data-theme-id='classic']) .cityline { margin: 6px 0 2px; }
+:where(.panel[data-theme-id='classic']) .stepper { white-space: nowrap; }
+:where(.panel[data-theme-id='classic']) .mini { padding: 1px 8px; font-size: 12px; margin-left: 4px; }
+:where(.panel[data-theme-id='classic']) .mini:disabled { opacity: 0.4; cursor: default; }
+:where(.panel[data-theme-id='classic']) .mini.on,
+:where(.panel[data-theme-id='classic']) .ghost.mini.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+/* Forced colours drop the accent fill, the only sign of a pressed chip: use the system highlight. */
+@media (forced-colors: active) {
+  :where(.panel[data-theme-id='classic']) .mini.on,
+  :where(.panel[data-theme-id='classic']) .ghost.mini.on { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+}
+:where(.panel[data-theme-id='classic']) .filters { align-items: center; gap: 6px; }
+:where(.panel[data-theme-id='classic']) .filters .mini { margin-left: 0; }
+:where(.panel[data-theme-id='classic']) select { font: inherit; font-size: 13px; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; max-width: 100%; }
+:where(.panel[data-theme-id='classic']) .chip.good { background: var(--good); border-color: var(--good); color: var(--good-ink); }
+:where(.panel[data-theme-id='classic']) .chip.alt { background: transparent; color: var(--fg2); }
+:where(.panel[data-theme-id='classic']) .dayfoot { font-size: 12px; margin: 6px 0 0; padding-top: 6px; border-top: 1px dashed var(--line); }
+:where(.panel[data-theme-id='classic']) h2.cardtitle { font-size: 15px; margin: 0; line-height: 1.3; }
+
+@media print {
+  :where(.panel[data-theme-id='classic']) .citystrip,
+  :where(.panel[data-theme-id='classic']) .controls,
+  :where(.panel[data-theme-id='classic']) .actions,
+  :where(.panel[data-theme-id='classic']) .stepper { display: none !important; }
+  :where(.panel[data-theme-id='classic']) .day,
+  :where(.panel[data-theme-id='classic']) .budget { break-inside: avoid; border-color: #bbb; }
+  :where(.panel[data-theme-id='classic']) .bar { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

@@ -1,0 +1,396 @@
+[
+  {
+    "id": "new-york",
+    "name": "New York",
+    "aliases": ["NYC", "New York City", "Manhattan", "The Big Apple", "Brooklyn"],
+    "country": "United States",
+    "countryCode": "US",
+    "region": "americas",
+    "lat": 40.7128,
+    "lon": -74.006,
+    "timezone": "America/New_York",
+    "currency": "USD",
+    "languages": ["English", "Spanish"],
+    "airport": "JFK",
+    "tagline": "Skyscrapers, world-class museums and a different cuisine on every block.",
+    "tags": ["city", "culture", "food", "art", "architecture", "shopping", "nightlife"],
+    "bestMonths": [4, 5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [4, 6, 10, 17, 22, 27, 29, 29, 25, 18, 12, 7],
+      "rainyDays": [11, 10, 11, 11, 11, 11, 10, 10, 9, 9, 9, 11]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 110, "food": 35, "transport": 8, "activities": 15 },
+      "mid": { "stay": 280, "food": 80, "transport": 15, "activities": 45 },
+      "luxury": { "stay": 750, "food": 220, "transport": 60, "activities": 120 }
+    },
+    "minDays": 3,
+    "idealDays": 5,
+    "pois": [
+      { "id": "new-york-statue-of-liberty", "name": "Statue of Liberty", "lat": 40.6892, "lon": -74.0445, "category": "landmark", "durationHours": 3.5, "costUSD": 26, "bestTime": "morning", "tags": ["history", "photography"], "neighborhood": "New York Harbor", "blurb": "Ferry from Battery Park to Liberty and Ellis Islands; book crown or pedestal access weeks ahead." },
+      { "id": "new-york-central-park", "name": "Central Park", "lat": 40.7829, "lon": -73.9654, "category": "nature", "durationHours": 2.5, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "family", "photography"], "neighborhood": "Central Park", "blurb": "843 acres of lawns, lakes and woods; enter at 72nd St for Bethesda Terrace and Bow Bridge." },
+      { "id": "new-york-times-square", "name": "Times Square", "lat": 40.758, "lon": -73.9855, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["city", "photography", "nightlife"], "neighborhood": "Midtown", "blurb": "Neon crossroads of Broadway; best after dark, and the TKTS booth sells same-day theatre discounts." },
+      { "id": "new-york-brooklyn-bridge", "name": "Brooklyn Bridge", "lat": 40.7061, "lon": -73.9969, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "photography", "history"], "neighborhood": "Lower Manhattan", "blurb": "Walk the 1883 bridge's raised promenade from Brooklyn towards Manhattan for skyline views; go early." },
+      { "id": "new-york-metropolitan-museum-of-art", "name": "Metropolitan Museum of Art", "lat": 40.7794, "lon": -73.9632, "category": "museum", "durationHours": 3, "costUSD": 30, "bestTime": "afternoon", "tags": ["art", "history", "culture"], "neighborhood": "Upper East Side", "blurb": "Five thousand years of art in one building; pick two or three wings rather than trying it all." },
+      { "id": "new-york-top-of-the-rock", "name": "Top of the Rock", "lat": 40.7593, "lon": -73.9794, "category": "viewpoint", "durationHours": 1.5, "costUSD": 40, "bestTime": "evening", "tags": ["photography", "architecture", "city"], "neighborhood": "Midtown", "blurb": "Rockefeller Center deck with the Empire State Building in frame; reserve a sunset slot." },
+      { "id": "new-york-9-11-memorial-and-museum", "name": "9/11 Memorial and Museum", "lat": 40.7115, "lon": -74.0134, "category": "museum", "durationHours": 2.5, "costUSD": 36, "bestTime": "afternoon", "tags": ["history"], "neighborhood": "Financial District", "blurb": "Twin reflecting pools on the tower footprints (free) plus an underground museum; allow two hours." },
+      { "id": "new-york-chelsea-market", "name": "Chelsea Market", "lat": 40.7424, "lon": -74.0061, "category": "market", "durationHours": 1.5, "costUSD": 25, "bestTime": "afternoon", "tags": ["food", "shopping"], "neighborhood": "Chelsea", "blurb": "Food hall in a former biscuit factory; combine with a walk along the High Line just outside." },
+      { "id": "new-york-high-line", "name": "The High Line", "lat": 40.748, "lon": -74.0048, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "any", "tags": ["city", "architecture", "photography"], "neighborhood": "Chelsea", "blurb": "Elevated park on an old freight rail line from Gansevoort St to 34th St; walk north to end at Hudson Yards." },
+      { "id": "new-york-american-museum-of-natural-history", "name": "American Museum of Natural History", "lat": 40.7813, "lon": -73.974, "category": "museum", "durationHours": 3, "costUSD": 30, "bestTime": "afternoon", "tags": ["family", "history", "culture"], "neighborhood": "Upper West Side", "blurb": "Dinosaur halls, the blue whale model and a planetarium on Central Park West; reserve timed entry online." },
+      { "id": "new-york-museum-of-modern-art", "name": "Museum of Modern Art (MoMA)", "lat": 40.7614, "lon": -73.9776, "category": "museum", "durationHours": 2.5, "costUSD": 30, "bestTime": "afternoon", "tags": ["art", "culture"], "neighborhood": "Midtown", "blurb": "Van Gogh's Starry Night and Monet's Water Lilies hang on floor five; start at the top and work down." },
+      { "id": "new-york-grand-central-terminal", "name": "Grand Central Terminal", "lat": 40.7527, "lon": -73.9772, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "history"], "neighborhood": "Midtown East", "blurb": "1913 Beaux-Arts station with a star-painted ceiling; try the whispering gallery outside the Oyster Bar." },
+      { "id": "new-york-greenwich-village", "name": "Greenwich Village and Washington Square Park", "lat": 40.7308, "lon": -73.9973, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["city", "food", "music"], "neighborhood": "Greenwich Village", "blurb": "Brownstone streets, jazz clubs and the marble arch of Washington Square Park; good for an unplanned wander." },
+      { "id": "new-york-dumbo", "name": "DUMBO and Brooklyn Bridge Park", "lat": 40.7033, "lon": -73.989, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["photography", "city"], "neighborhood": "DUMBO", "blurb": "Cobbled waterfront under two bridges with skyline views; walk here straight off the Brooklyn Bridge." }
+    ],
+    "tips": [
+      "Tap a contactless card or phone at subway turnstiles (OMNY); fares are capped once you hit the weekly limit.",
+      "Tip 18-20% at sit-down restaurants; sales tax is not included in menu prices.",
+      "The Staten Island Ferry is free and passes close to the Statue of Liberty."
+    ]
+  },
+  {
+    "id": "san-francisco",
+    "name": "San Francisco",
+    "aliases": ["SF", "San Fran", "Bay Area"],
+    "country": "United States",
+    "countryCode": "US",
+    "region": "americas",
+    "lat": 37.7749,
+    "lon": -122.4194,
+    "timezone": "America/Los_Angeles",
+    "currency": "USD",
+    "languages": ["English"],
+    "airport": "SFO",
+    "tagline": "Fog-wrapped hills, a red-orange bridge and some of America's best eating.",
+    "tags": ["city", "food", "culture", "nature", "architecture", "photography"],
+    "bestMonths": [4, 5, 9, 10],
+    "climate": {
+      "avgHighC": [14, 16, 17, 18, 19, 21, 21, 22, 23, 22, 18, 14],
+      "rainyDays": [11, 10, 10, 6, 3, 1, 0, 1, 1, 4, 8, 11]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 100, "food": 35, "transport": 8, "activities": 12 },
+      "mid": { "stay": 240, "food": 75, "transport": 15, "activities": 40 },
+      "luxury": { "stay": 650, "food": 200, "transport": 60, "activities": 110 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "san-francisco-golden-gate-bridge", "name": "Golden Gate Bridge", "lat": 37.8199, "lon": -122.4783, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "photography"], "neighborhood": "Presidio", "blurb": "Walk or cycle the 2.7 km span from the Welcome Center; bring a windproof layer even in summer." },
+      { "id": "san-francisco-alcatraz-island", "name": "Alcatraz Island", "lat": 37.8267, "lon": -122.423, "category": "landmark", "durationHours": 3, "costUSD": 48, "bestTime": "morning", "tags": ["history", "photography"], "neighborhood": "San Francisco Bay", "blurb": "Ferry from Pier 33 to the former prison with an audio cellhouse tour; tickets sell out weeks ahead." },
+      { "id": "san-francisco-fishermans-wharf", "name": "Fisherman's Wharf and Pier 39", "lat": 37.8087, "lon": -122.4098, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "any", "tags": ["family", "food"], "neighborhood": "Fisherman's Wharf", "blurb": "Touristy waterfront, but the sea lions lounging on Pier 39's docks are free and worth the stop." },
+      { "id": "san-francisco-ferry-building-marketplace", "name": "Ferry Building Marketplace", "lat": 37.7955, "lon": -122.3937, "category": "market", "durationHours": 1.5, "costUSD": 20, "bestTime": "morning", "tags": ["food", "shopping"], "neighborhood": "Embarcadero", "blurb": "Local food stalls inside the 1898 ferry terminal; the Saturday morning farmers market is the big one." },
+      { "id": "san-francisco-golden-gate-park", "name": "Golden Gate Park", "lat": 37.7694, "lon": -122.4862, "category": "nature", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "family", "art"], "neighborhood": "Golden Gate Park", "blurb": "Larger than Central Park: gardens, a bison paddock and two museums; the Japanese Tea Garden charges entry." },
+      { "id": "san-francisco-chinatown", "name": "Chinatown", "lat": 37.7941, "lon": -122.4078, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "any", "tags": ["culture", "food", "history"], "neighborhood": "Chinatown", "blurb": "Oldest Chinatown in North America; enter via Dragon's Gate on Grant Ave, then explore Stockton St shops." },
+      { "id": "san-francisco-mission-district", "name": "Mission District", "lat": 37.7599, "lon": -122.4148, "category": "neighborhood", "durationHours": 2.5, "costUSD": 15, "bestTime": "evening", "tags": ["food", "art", "nightlife"], "neighborhood": "Mission", "blurb": "Mural alleys like Balmy and Clarion by day, then Mission-style burritos and bars along Valencia St." },
+      { "id": "san-francisco-twin-peaks", "name": "Twin Peaks", "lat": 37.7544, "lon": -122.4477, "category": "viewpoint", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["photography", "nature"], "neighborhood": "Twin Peaks", "blurb": "280 m hilltop with a 360-degree city and bay panorama; skip it if fog is sitting on the hills." },
+      { "id": "san-francisco-lombard-street", "name": "Lombard Street", "lat": 37.8021, "lon": -122.4187, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["photography", "city"], "neighborhood": "Russian Hill", "blurb": "Eight brick hairpin turns between Hyde and Leavenworth; walk the side stairs or arrive on the Powell-Hyde cable car." },
+      { "id": "san-francisco-palace-of-fine-arts", "name": "Palace of Fine Arts", "lat": 37.8029, "lon": -122.4484, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "photography", "romance"], "neighborhood": "Marina", "blurb": "Roman-style rotunda and lagoon left over from the 1915 exposition; free, and a short walk from Crissy Field." },
+      { "id": "san-francisco-north-beach-coit-tower", "name": "North Beach and Coit Tower", "lat": 37.8024, "lon": -122.4058, "category": "neighborhood", "durationHours": 2, "costUSD": 10, "bestTime": "afternoon", "tags": ["food", "culture", "photography"], "neighborhood": "North Beach", "blurb": "Italian quarter of cafes and City Lights bookstore; climb Telegraph Hill to Coit Tower, whose lift charges a fee." },
+      { "id": "san-francisco-painted-ladies", "name": "Painted Ladies and Alamo Square", "lat": 37.7763, "lon": -122.4328, "category": "viewpoint", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "photography"], "neighborhood": "Alamo Square", "blurb": "Row of Victorian houses with the downtown skyline behind; afternoon sun lights the facades from the park slope." },
+      { "id": "san-francisco-lands-end", "name": "Lands End Trail", "lat": 37.78, "lon": -122.5116, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["hiking", "nature", "photography"], "neighborhood": "Outer Richmond", "blurb": "Clifftop coastal trail from the Sutro Baths ruins with Golden Gate views; muddy after rain, wear proper shoes." },
+      { "id": "san-francisco-muir-woods", "name": "Muir Woods National Monument", "lat": 37.892, "lon": -122.5715, "category": "nature", "durationHours": 4, "costUSD": 15, "bestTime": "morning", "tags": ["nature", "hiking", "family"], "neighborhood": "Marin County", "blurb": "Old-growth coast redwoods on easy boardwalk loops north of the bridge; parking or shuttle must be reserved ahead." }
+    ],
+    "tips": [
+      "Pack layers: summer fog keeps the city cool, and September and October are usually the warmest months.",
+      "A Clipper card (or the phone version) works on Muni, BART, cable cars and ferries.",
+      "Never leave bags visible in a parked car; break-ins are common at tourist spots."
+    ]
+  },
+  {
+    "id": "mexico-city",
+    "name": "Mexico City",
+    "aliases": ["CDMX", "Ciudad de Mexico", "Mexico DF", "DF"],
+    "country": "Mexico",
+    "countryCode": "MX",
+    "region": "americas",
+    "lat": 19.4326,
+    "lon": -99.1332,
+    "timezone": "America/Mexico_City",
+    "currency": "MXN",
+    "languages": ["Spanish"],
+    "airport": "MEX",
+    "tagline": "Aztec ruins, mural-filled palaces and tacos on every corner at 2,240 m.",
+    "tags": ["food", "culture", "history", "art", "city", "budget", "architecture"],
+    "bestMonths": [2, 3, 4, 10, 11],
+    "climate": {
+      "avgHighC": [22, 24, 26, 27, 27, 25, 24, 24, 23, 23, 23, 22],
+      "rainyDays": [2, 2, 3, 7, 13, 19, 23, 22, 19, 10, 4, 2]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 35, "food": 15, "transport": 3, "activities": 8 },
+      "mid": { "stay": 100, "food": 40, "transport": 10, "activities": 20 },
+      "luxury": { "stay": 350, "food": 120, "transport": 35, "activities": 60 }
+    },
+    "minDays": 3,
+    "idealDays": 5,
+    "pois": [
+      { "id": "mexico-city-zocalo", "name": "Zocalo and Metropolitan Cathedral", "lat": 19.4326, "lon": -99.1332, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Centro Historico", "blurb": "Vast main square flanked by the cathedral and National Palace; the Templo Mayor ruins sit beside it." },
+      { "id": "mexico-city-national-museum-of-anthropology", "name": "National Museum of Anthropology", "lat": 19.426, "lon": -99.1863, "category": "museum", "durationHours": 3, "costUSD": 5, "bestTime": "morning", "closedDays": [1], "tags": ["history", "culture"], "neighborhood": "Chapultepec", "blurb": "Mexico's finest museum, home of the Aztec Sun Stone; closed Mondays, start with the Mexica hall." },
+      { "id": "mexico-city-teotihuacan", "name": "Teotihuacan", "lat": 19.6925, "lon": -98.8438, "category": "landmark", "durationHours": 5, "costUSD": 5, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Teotihuacan", "blurb": "Ancient city with the Pyramids of the Sun and Moon, 50 km out; arrive at 8am before heat and crowds." },
+      { "id": "mexico-city-frida-kahlo-museum", "name": "Frida Kahlo Museum (Casa Azul)", "lat": 19.3551, "lon": -99.1625, "category": "museum", "durationHours": 1.5, "costUSD": 16, "bestTime": "afternoon", "tags": ["art", "culture"], "neighborhood": "Coyoacan", "blurb": "Kahlo's cobalt-blue family home; timed tickets are sold online only and sell out days ahead." },
+      { "id": "mexico-city-chapultepec-castle", "name": "Chapultepec Castle", "lat": 19.4204, "lon": -99.1819, "category": "landmark", "durationHours": 2, "costUSD": 5, "bestTime": "afternoon", "closedDays": [1], "tags": ["history", "architecture", "photography"], "neighborhood": "Chapultepec", "blurb": "Hilltop castle and history museum with views down Paseo de la Reforma; closed Mondays." },
+      { "id": "mexico-city-palacio-de-bellas-artes", "name": "Palacio de Bellas Artes", "lat": 19.4352, "lon": -99.1412, "category": "landmark", "durationHours": 1, "costUSD": 5, "bestTime": "any", "tags": ["art", "architecture"], "neighborhood": "Centro Historico", "blurb": "Marble opera house with Rivera and Orozco murals upstairs; the cafe in Sears opposite has the classic view." },
+      { "id": "mexico-city-mercado-de-coyoacan", "name": "Mercado de Coyoacan", "lat": 19.352, "lon": -99.1612, "category": "market", "durationHours": 1, "costUSD": 10, "bestTime": "afternoon", "tags": ["food", "shopping"], "neighborhood": "Coyoacan", "blurb": "Neighbourhood market known for its tostada stalls; pair it with the Frida Kahlo Museum a short walk away." },
+      { "id": "mexico-city-plaza-garibaldi", "name": "Plaza Garibaldi", "lat": 19.4405, "lon": -99.1392, "category": "nightlife", "durationHours": 1.5, "costUSD": 15, "bestTime": "evening", "tags": ["music", "nightlife", "culture"], "neighborhood": "Centro Historico", "blurb": "Mariachi bands play for hire on the square nightly; take a ride-hail there and back after dark." },
+      { "id": "mexico-city-templo-mayor", "name": "Templo Mayor", "lat": 19.435, "lon": -99.1319, "category": "museum", "durationHours": 1.5, "costUSD": 5, "bestTime": "morning", "closedDays": [1], "tags": ["history", "culture"], "neighborhood": "Centro Historico", "blurb": "Excavated main temple of Aztec Tenochtitlan beside the cathedral, with a museum of offerings; closed Mondays." },
+      { "id": "mexico-city-xochimilco", "name": "Xochimilco Canals", "lat": 19.2572, "lon": -99.103, "category": "experience", "durationHours": 3.5, "costUSD": 20, "bestTime": "afternoon", "tags": ["culture", "family", "music"], "neighborhood": "Xochimilco", "blurb": "Canals plied by painted trajinera boats, hired per boat by the hour at posted official rates; liveliest at weekends." },
+      { "id": "mexico-city-roma-condesa", "name": "Roma and Condesa", "lat": 19.412, "lon": -99.1695, "category": "neighborhood", "durationHours": 2.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["food", "architecture", "city"], "neighborhood": "Condesa", "blurb": "Leafy Art Deco streets around Parque Mexico and Avenida Amsterdam, packed with cafes and taquerias; easy on foot." },
+      { "id": "mexico-city-basilica-of-guadalupe", "name": "Basilica of Our Lady of Guadalupe", "lat": 19.4847, "lon": -99.1172, "category": "temple", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "history", "architecture"], "neighborhood": "Villa de Guadalupe", "blurb": "Mexico's main pilgrimage site, with old and modern basilicas; a moving walkway passes beneath the Virgin's image." },
+      { "id": "mexico-city-torre-latinoamericana", "name": "Torre Latinoamericana", "lat": 19.4339, "lon": -99.1406, "category": "viewpoint", "durationHours": 1, "costUSD": 11, "bestTime": "evening", "tags": ["photography", "city", "architecture"], "neighborhood": "Centro Historico", "blurb": "1956 skyscraper with an observation deck on the 44th floor, a block from Bellas Artes; views are clearest after rain." },
+      { "id": "mexico-city-san-angel", "name": "San Angel", "lat": 19.3456, "lon": -99.192, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["art", "shopping", "history"], "neighborhood": "San Angel", "blurb": "Cobbled colonial quarter in the south; the Bazaar Sabado art and craft market around Plaza San Jacinto is Saturdays only." }
+    ],
+    "tips": [
+      "At 2,240 m altitude, take the first day easy and drink plenty of water.",
+      "Most museums close on Mondays; plan markets and neighbourhood walks for that day.",
+      "Use ride-hailing apps rather than street taxis, especially at night.",
+      "Eat at busy street stalls with high turnover and stick to bottled or filtered water."
+    ]
+  },
+  {
+    "id": "vancouver",
+    "name": "Vancouver",
+    "aliases": ["Vancouver BC", "YVR", "Van City"],
+    "country": "Canada",
+    "countryCode": "CA",
+    "region": "americas",
+    "lat": 49.2827,
+    "lon": -123.1207,
+    "timezone": "America/Vancouver",
+    "currency": "CAD",
+    "languages": ["English"],
+    "airport": "YVR",
+    "tagline": "Glass towers between ocean and rainforest, with mountains a bus ride away.",
+    "tags": ["nature", "city", "food", "hiking", "family", "adventure", "photography"],
+    "bestMonths": [6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [7, 8, 10, 13, 17, 20, 22, 22, 19, 14, 9, 6],
+      "rainyDays": [19, 15, 17, 14, 12, 10, 6, 6, 8, 15, 20, 19]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 80, "food": 30, "transport": 8, "activities": 12 },
+      "mid": { "stay": 190, "food": 65, "transport": 14, "activities": 35 },
+      "luxury": { "stay": 480, "food": 170, "transport": 50, "activities": 100 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "vancouver-stanley-park-seawall", "name": "Stanley Park Seawall", "lat": 49.3043, "lon": -123.1443, "category": "nature", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "family", "photography"], "neighborhood": "Stanley Park", "blurb": "9 km waterfront loop around a forested peninsula; rent a bike on Denman St and ride counterclockwise." },
+      { "id": "vancouver-granville-island-public-market", "name": "Granville Island Public Market", "lat": 49.2726, "lon": -123.135, "category": "market", "durationHours": 2, "costUSD": 20, "bestTime": "afternoon", "tags": ["food", "shopping", "art"], "neighborhood": "Granville Island", "blurb": "Covered market of produce, bakeries and seafood under the bridge; arrive by mini-ferry across False Creek." },
+      { "id": "vancouver-capilano-suspension-bridge-park", "name": "Capilano Suspension Bridge Park", "lat": 49.3429, "lon": -123.1149, "category": "experience", "durationHours": 2.5, "costUSD": 55, "bestTime": "morning", "tags": ["nature", "adventure", "family"], "neighborhood": "North Vancouver", "blurb": "137 m footbridge swaying 70 m above a canyon, plus treetop walkways; free shuttle from downtown." },
+      { "id": "vancouver-grouse-mountain", "name": "Grouse Mountain", "lat": 49.3801, "lon": -123.0817, "category": "viewpoint", "durationHours": 3, "costUSD": 60, "bestTime": "afternoon", "tags": ["nature", "hiking", "photography"], "neighborhood": "North Vancouver", "blurb": "Gondola to a 1,100 m summit with city views; or hike the steep Grouse Grind and ride down." },
+      { "id": "vancouver-gastown", "name": "Gastown", "lat": 49.2844, "lon": -123.1089, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["history", "food", "nightlife"], "neighborhood": "Gastown", "blurb": "Cobbled original townsite with the Steam Clock; best in the evening for its bars and restaurants." },
+      { "id": "vancouver-museum-of-anthropology", "name": "Museum of Anthropology at UBC", "lat": 49.2694, "lon": -123.2594, "category": "museum", "durationHours": 2, "costUSD": 20, "bestTime": "afternoon", "tags": ["culture", "history", "art"], "neighborhood": "UBC", "blurb": "Towering First Nations totem poles and carvings in an Arthur Erickson hall; 30 min by bus from downtown." },
+      { "id": "vancouver-english-bay-beach", "name": "English Bay Beach", "lat": 49.2863, "lon": -123.1432, "category": "beach", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["beach", "romance", "photography"], "neighborhood": "West End", "blurb": "Downtown's sunset beach, lined with logs to lean on; grab takeaway from Denman St and stay for dusk." },
+      { "id": "vancouver-lynn-canyon-park", "name": "Lynn Canyon Park", "lat": 49.3436, "lon": -123.0183, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["hiking", "nature", "budget"], "neighborhood": "North Vancouver", "blurb": "Free suspension bridge and forest trails to 30 Foot Pool; the no-cost alternative to Capilano." },
+      { "id": "vancouver-queen-elizabeth-park", "name": "Queen Elizabeth Park", "lat": 49.2418, "lon": -123.1126, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "any", "tags": ["nature", "photography", "family"], "neighborhood": "Riley Park", "blurb": "Quarry gardens on the city's highest point with skyline and mountain views; the Bloedel Conservatory dome charges entry." },
+      { "id": "vancouver-kitsilano-beach", "name": "Kitsilano Beach", "lat": 49.2745, "lon": -123.154, "category": "beach", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "family"], "neighborhood": "Kitsilano", "blurb": "Sandy beach with North Shore views and a large outdoor saltwater pool in summer; West 4th Ave shops are a short walk." },
+      { "id": "vancouver-canada-place", "name": "Canada Place and Coal Harbour", "lat": 49.2888, "lon": -123.1111, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["city", "architecture", "photography"], "neighborhood": "Downtown", "blurb": "Sail-roofed cruise pier with harbour and seaplane views; follow the seawall west to Coal Harbour and Stanley Park." },
+      { "id": "vancouver-dr-sun-yat-sen-garden", "name": "Dr. Sun Yat-Sen Classical Chinese Garden", "lat": 49.2797, "lon": -123.104, "category": "nature", "durationHours": 1, "costUSD": 12, "bestTime": "morning", "tags": ["culture", "architecture", "photography"], "neighborhood": "Chinatown", "blurb": "Ming-style scholar's garden in Chinatown; the public park next door is free, and Gastown is a 10-minute walk." },
+      { "id": "vancouver-art-gallery", "name": "Vancouver Art Gallery", "lat": 49.2829, "lon": -123.1204, "category": "museum", "durationHours": 1.5, "costUSD": 22, "bestTime": "afternoon", "tags": ["art", "culture"], "neighborhood": "Downtown", "blurb": "Emily Carr paintings and changing exhibitions in the former courthouse on Robson Square; allow about 90 minutes." },
+      { "id": "vancouver-sea-to-sky-gondola", "name": "Sea to Sky Gondola", "lat": 49.6754, "lon": -123.1585, "category": "viewpoint", "durationHours": 5, "costUSD": 50, "bestTime": "morning", "tags": ["nature", "hiking", "photography"], "neighborhood": "Squamish", "blurb": "Gondola near Squamish, about an hour's drive north, to a suspension bridge and viewpoints over Howe Sound." }
+    ],
+    "tips": [
+      "Tap a contactless card on SkyTrain, buses and the SeaBus; the Canada Line reaches the airport in about 25 minutes.",
+      "Rain is likely from October to April; pack a waterproof jacket rather than relying on an umbrella.",
+      "North Shore trails are real wilderness: carry water and layers and check trail conditions first."
+    ]
+  },
+  {
+    "id": "cusco",
+    "name": "Cusco",
+    "aliases": ["Cuzco", "Qosqo", "Machu Picchu", "Sacred Valley"],
+    "country": "Peru",
+    "countryCode": "PE",
+    "region": "americas",
+    "lat": -13.532,
+    "lon": -71.9675,
+    "timezone": "America/Lima",
+    "currency": "PEN",
+    "languages": ["Spanish", "Quechua"],
+    "airport": "CUZ",
+    "tagline": "Inca capital of fitted stone and colonial plazas, gateway to Machu Picchu.",
+    "tags": ["history", "culture", "hiking", "adventure", "architecture", "photography", "nature"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [19, 19, 19, 20, 20, 20, 20, 21, 21, 21, 21, 20],
+      "rainyDays": [18, 16, 14, 8, 3, 1, 1, 2, 6, 9, 12, 15]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 30, "food": 15, "transport": 4, "activities": 20 },
+      "mid": { "stay": 90, "food": 35, "transport": 10, "activities": 50 },
+      "luxury": { "stay": 380, "food": 100, "transport": 40, "activities": 150 }
+    },
+    "minDays": 3,
+    "idealDays": 5,
+    "pois": [
+      { "id": "cusco-machu-picchu", "name": "Machu Picchu", "lat": -13.1631, "lon": -72.545, "category": "landmark", "durationHours": 8, "costUSD": 60, "bestTime": "morning", "tags": ["history", "hiking", "photography"], "neighborhood": "Machu Picchu", "blurb": "15th-century Inca citadel reached by train to Aguas Calientes; timed entry tickets sell out months ahead." },
+      { "id": "cusco-plaza-de-armas", "name": "Plaza de Armas and Cusco Cathedral", "lat": -13.5168, "lon": -71.9788, "category": "landmark", "durationHours": 1.5, "costUSD": 11, "bestTime": "evening", "tags": ["history", "architecture"], "neighborhood": "Centro Historico", "blurb": "Arcaded main square on Inca foundations, prettiest when lit at dusk; the cathedral charges entry." },
+      { "id": "cusco-sacsayhuaman", "name": "Sacsayhuaman", "lat": -13.5098, "lon": -71.9817, "category": "landmark", "durationHours": 2, "costUSD": 19, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Sacsayhuaman", "blurb": "Inca fortress of colossal fitted stones above town; entry is by the Boleto Turistico, not single ticket." },
+      { "id": "cusco-qorikancha", "name": "Qorikancha", "lat": -13.5202, "lon": -71.9755, "category": "temple", "durationHours": 1, "costUSD": 4, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Centro Historico", "blurb": "Inca Temple of the Sun, its precise stone walls topped by the Santo Domingo convent; pay in soles." },
+      { "id": "cusco-ollantaytambo", "name": "Ollantaytambo", "lat": -13.2584, "lon": -72.2633, "category": "landmark", "durationHours": 3, "costUSD": 19, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Sacred Valley", "blurb": "Living Inca town below steep fortress terraces; most Machu Picchu trains leave from here." },
+      { "id": "cusco-pisac", "name": "Pisac Ruins and Market", "lat": -13.407, "lon": -71.844, "category": "landmark", "durationHours": 3.5, "costUSD": 19, "bestTime": "morning", "tags": ["history", "hiking", "shopping"], "neighborhood": "Sacred Valley", "blurb": "Hilltop Inca terraces above a craft-market town; taxi up to the ruins and walk down in about 90 minutes." },
+      { "id": "cusco-san-pedro-market", "name": "San Pedro Market", "lat": -13.5211, "lon": -71.9831, "category": "market", "durationHours": 1, "costUSD": 6, "bestTime": "morning", "tags": ["food", "shopping", "budget"], "neighborhood": "San Pedro", "blurb": "Central market for fresh juices, set lunches and textiles; keep your phone and wallet zipped away." },
+      { "id": "cusco-san-blas", "name": "San Blas", "lat": -13.515, "lon": -71.9745, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["art", "shopping", "photography"], "neighborhood": "San Blas", "blurb": "Steep artisan quarter of whitewashed lanes and workshops; climb slowly, the altitude bites here." },
+      { "id": "cusco-moray-maras", "name": "Moray and Maras Salt Pans", "lat": -13.3297, "lon": -72.1973, "category": "landmark", "durationHours": 4, "costUSD": 25, "bestTime": "morning", "tags": ["history", "photography", "nature"], "neighborhood": "Sacred Valley", "blurb": "Circular Inca farming terraces and hillside salt pans nearby; Moray is on the Boleto Turistico, the pans charge separately." },
+      { "id": "cusco-twelve-angled-stone", "name": "Twelve-Angled Stone (Hatun Rumiyoc)", "lat": -13.516, "lon": -71.9763, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "architecture", "photography"], "neighborhood": "Centro Historico", "blurb": "Inca wall on Hatun Rumiyoc street with a famous twelve-cornered block; free, and on the walk up to San Blas." },
+      { "id": "cusco-museo-inka", "name": "Museo Inka", "lat": -13.5157, "lon": -71.9783, "category": "museum", "durationHours": 1.5, "costUSD": 5, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Centro Historico", "blurb": "Colonial mansion holding Inca ceramics, textiles, mummies and goldwork; not on the Boleto Turistico, pay at the door." },
+      { "id": "cusco-cristo-blanco", "name": "Cristo Blanco Viewpoint", "lat": -13.5097, "lon": -71.9774, "category": "viewpoint", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["photography", "city"], "neighborhood": "Sacsayhuaman", "blurb": "White Christ statue looking over the city's tiled roofs; a short walk from Sacsayhuaman, so do both together." },
+      { "id": "cusco-la-merced", "name": "La Merced Church and Convent", "lat": -13.5184, "lon": -71.9797, "category": "temple", "durationHours": 1, "costUSD": 4, "bestTime": "morning", "tags": ["history", "architecture", "art"], "neighborhood": "Centro Historico", "blurb": "Baroque church and cloister two blocks from the plaza; its small museum displays a jewelled gold monstrance." },
+      { "id": "cusco-centro-de-textiles-tradicionales", "name": "Centro de Textiles Tradicionales del Cusco", "lat": -13.5206, "lon": -71.9764, "category": "museum", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["culture", "shopping", "art"], "neighborhood": "Centro Historico", "blurb": "Free museum and shop on Avenida El Sol where Andean weavers work at backstrap looms; close to Qorikancha." }
+    ],
+    "tips": [
+      "Cusco sits at 3,400 m: rest on day one, or start lower in the Sacred Valley and work your way up.",
+      "Book Machu Picchu entry and train tickets well ahead for May to September; bring your passport on the day.",
+      "The Boleto Turistico covers 16 sites including Sacsayhuaman, Pisac and Ollantaytambo for about 130 soles."
+    ]
+  },
+  {
+    "id": "buenos-aires",
+    "name": "Buenos Aires",
+    "aliases": ["BA", "Baires", "CABA", "Capital Federal"],
+    "country": "Argentina",
+    "countryCode": "AR",
+    "region": "americas",
+    "lat": -34.6037,
+    "lon": -58.3816,
+    "timezone": "America/Argentina/Buenos_Aires",
+    "currency": "ARS",
+    "languages": ["Spanish"],
+    "airport": "EZE",
+    "tagline": "Grand boulevards, late-night steak dinners and tango in old-world cafes.",
+    "tags": ["food", "culture", "nightlife", "music", "architecture", "city", "art"],
+    "bestMonths": [3, 4, 5, 9, 10, 11],
+    "climate": {
+      "avgHighC": [30, 29, 27, 23, 19, 16, 15, 18, 20, 23, 26, 29],
+      "rainyDays": [8, 7, 8, 8, 7, 7, 7, 7, 7, 10, 9, 8]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 40, "food": 20, "transport": 3, "activities": 8 },
+      "mid": { "stay": 110, "food": 45, "transport": 8, "activities": 25 },
+      "luxury": { "stay": 380, "food": 130, "transport": 35, "activities": 70 }
+    },
+    "minDays": 3,
+    "idealDays": 5,
+    "pois": [
+      { "id": "buenos-aires-plaza-de-mayo", "name": "Plaza de Mayo and Casa Rosada", "lat": -34.6083, "lon": -58.3712, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Monserrat", "blurb": "Political heart of Argentina facing the pink presidential palace; the Madres march Thursdays at 3:30pm." },
+      { "id": "buenos-aires-recoleta-cemetery", "name": "Recoleta Cemetery", "lat": -34.5875, "lon": -58.3934, "category": "landmark", "durationHours": 1.5, "costUSD": 8, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Recoleta", "blurb": "City of ornate mausoleums including Eva Peron's (Duarte family tomb); foreigners pay an entry fee." },
+      { "id": "buenos-aires-caminito", "name": "La Boca and Caminito", "lat": -34.6392, "lon": -58.3628, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["art", "photography", "culture"], "neighborhood": "La Boca", "blurb": "Painted tin houses and tango dancers on a short street museum; visit by day and stay on the main streets." },
+      { "id": "buenos-aires-teatro-colon", "name": "Teatro Colon", "lat": -34.6011, "lon": -58.3831, "category": "landmark", "durationHours": 1.5, "costUSD": 15, "bestTime": "afternoon", "tags": ["music", "architecture", "culture"], "neighborhood": "San Nicolas", "blurb": "1908 opera house famed for its acoustics; take the guided tour or book cheap upper-tier seats." },
+      { "id": "buenos-aires-san-telmo-market", "name": "San Telmo Market", "lat": -34.6185, "lon": -58.3733, "category": "market", "durationHours": 2, "costUSD": 15, "bestTime": "afternoon", "tags": ["food", "shopping", "history"], "neighborhood": "San Telmo", "blurb": "1897 iron market hall of food stalls and antiques; on Sundays the Defensa street fair fills the area." },
+      { "id": "buenos-aires-palermo-soho", "name": "Palermo Soho", "lat": -34.5885, "lon": -58.43, "category": "neighborhood", "durationHours": 2.5, "costUSD": 0, "bestTime": "evening", "tags": ["food", "nightlife", "shopping"], "neighborhood": "Palermo", "blurb": "Low-rise streets of boutiques, bars and parrillas around Plaza Serrano; dinner here starts after 9pm." },
+      { "id": "buenos-aires-malba", "name": "MALBA", "lat": -34.5772, "lon": -58.4034, "category": "museum", "durationHours": 1.5, "costUSD": 8, "bestTime": "afternoon", "closedDays": [2], "tags": ["art", "culture"], "neighborhood": "Palermo", "blurb": "Latin American modern art including Kahlo and Berni; closed Tuesdays, reduced price on Wednesdays." },
+      { "id": "buenos-aires-cafe-tortoni", "name": "Cafe Tortoni", "lat": -34.6088, "lon": -58.3787, "category": "food", "durationHours": 1, "costUSD": 12, "bestTime": "any", "tags": ["food", "history", "culture"], "neighborhood": "Monserrat", "blurb": "The city's oldest cafe (1858), all marble tables and stained glass; order churros with hot chocolate." },
+      { "id": "buenos-aires-el-ateneo-grand-splendid", "name": "El Ateneo Grand Splendid", "lat": -34.596, "lon": -58.3943, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "culture", "shopping"], "neighborhood": "Recoleta", "blurb": "Bookshop inside a 1919 theatre with a cafe on the old stage; free to enter, about 15 minutes' walk from Recoleta Cemetery." },
+      { "id": "buenos-aires-puerto-madero", "name": "Puerto Madero and Puente de la Mujer", "lat": -34.6079, "lon": -58.365, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "city", "romance"], "neighborhood": "Puerto Madero", "blurb": "Converted brick docklands with Calatrava's Puente de la Mujer footbridge; stroll at dusk, a few blocks behind Casa Rosada." },
+      { "id": "buenos-aires-bosques-de-palermo", "name": "Bosques de Palermo and Rosedal", "lat": -34.5713, "lon": -58.4173, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "family", "romance"], "neighborhood": "Palermo", "blurb": "Lakes, lawns and the Rosedal rose garden in the city's biggest park; the Rosedal shuts on Mondays." },
+      { "id": "buenos-aires-museo-nacional-de-bellas-artes", "name": "Museo Nacional de Bellas Artes", "lat": -34.584, "lon": -58.393, "category": "museum", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "closedDays": [1], "tags": ["art", "culture"], "neighborhood": "Recoleta", "blurb": "Argentina's main fine arts collection, from Rembrandt and Goya to local masters; closed Mondays, near Recoleta Cemetery." },
+      { "id": "buenos-aires-palacio-barolo", "name": "Palacio Barolo", "lat": -34.6096, "lon": -58.3857, "category": "viewpoint", "durationHours": 1.5, "costUSD": 20, "bestTime": "afternoon", "tags": ["architecture", "history", "photography"], "neighborhood": "Monserrat", "blurb": "1923 office tower designed around Dante's Divine Comedy; guided tours climb to the lighthouse dome for city views." },
+      { "id": "buenos-aires-tigre-delta", "name": "Tigre and the Parana Delta", "lat": -34.4208, "lon": -58.5797, "category": "experience", "durationHours": 5, "costUSD": 15, "bestTime": "morning", "tags": ["nature", "family"], "neighborhood": "Tigre", "blurb": "Riverside town 30 km north by Mitre line train from Retiro; boats leave the Estacion Fluvial for the delta channels." }
+    ],
+    "tips": [
+      "Prices and exchange rates move fast; check the current rate situation before choosing between cash and cards.",
+      "Get a SUBE card at a kiosk or Subte station; it works on all city buses and the metro.",
+      "Locals dine late: restaurants fill from 9pm and clubs rarely get going before 2am."
+    ]
+  },
+  {
+    "id": "rio-de-janeiro",
+    "name": "Rio de Janeiro",
+    "aliases": ["Rio", "Cidade Maravilhosa", "Copacabana", "Ipanema"],
+    "country": "Brazil",
+    "countryCode": "BR",
+    "region": "americas",
+    "lat": -22.9068,
+    "lon": -43.1729,
+    "timezone": "America/Sao_Paulo",
+    "currency": "BRL",
+    "languages": ["Portuguese"],
+    "airport": "GIG",
+    "tagline": "Granite peaks, rainforest and long beaches wrapped around a samba-loving city.",
+    "tags": ["beach", "nature", "nightlife", "music", "culture", "photography", "hiking", "city"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [30, 31, 30, 28, 26, 25, 25, 26, 26, 27, 28, 29],
+      "rainyDays": [13, 11, 12, 10, 9, 7, 7, 7, 10, 12, 13, 14]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 40, "food": 20, "transport": 5, "activities": 10 },
+      "mid": { "stay": 110, "food": 45, "transport": 12, "activities": 30 },
+      "luxury": { "stay": 420, "food": 130, "transport": 40, "activities": 80 }
+    },
+    "minDays": 3,
+    "idealDays": 5,
+    "pois": [
+      { "id": "rio-de-janeiro-christ-the-redeemer", "name": "Christ the Redeemer", "lat": -22.9519, "lon": -43.2105, "category": "landmark", "durationHours": 2.5, "costUSD": 22, "bestTime": "morning", "tags": ["photography", "architecture"], "neighborhood": "Corcovado", "blurb": "30 m statue atop Corcovado; ride the cog train from Cosme Velho and go at opening on a clear day." },
+      { "id": "rio-de-janeiro-sugarloaf-mountain", "name": "Sugarloaf Mountain", "lat": -22.9492, "lon": -43.1545, "category": "viewpoint", "durationHours": 2, "costUSD": 35, "bestTime": "evening", "tags": ["photography", "nature", "romance"], "neighborhood": "Urca", "blurb": "Two cable cars climb to a 396 m granite peak; time it for sunset as the city lights come on." },
+      { "id": "rio-de-janeiro-copacabana-beach", "name": "Copacabana Beach", "lat": -22.9711, "lon": -43.1822, "category": "beach", "durationHours": 2.5, "costUSD": 0, "bestTime": "morning", "tags": ["beach", "city"], "neighborhood": "Copacabana", "blurb": "4 km crescent of sand with a wave-pattern promenade; rent a chair from a barraca, leave valuables behind." },
+      { "id": "rio-de-janeiro-ipanema-beach", "name": "Ipanema Beach", "lat": -22.987, "lon": -43.204, "category": "beach", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "photography"], "neighborhood": "Ipanema", "blurb": "More stylish than Copacabana; crowds applaud the sunset from Arpoador rock at the eastern end." },
+      { "id": "rio-de-janeiro-selaron-steps", "name": "Selaron Steps", "lat": -22.9153, "lon": -43.179, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["art", "photography"], "neighborhood": "Lapa", "blurb": "215 steps covered in tiles from 60+ countries by artist Jorge Selaron; arrive before 9am for clear photos." },
+      { "id": "rio-de-janeiro-tijuca-national-park", "name": "Tijuca National Park", "lat": -22.957, "lon": -43.279, "category": "nature", "durationHours": 4, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "hiking", "wildlife"], "neighborhood": "Tijuca", "blurb": "Urban rainforest with waterfalls and peak trails; go with a guide or group and start early." },
+      { "id": "rio-de-janeiro-lapa", "name": "Lapa Arches and Samba Bars", "lat": -22.913, "lon": -43.18, "category": "nightlife", "durationHours": 3, "costUSD": 20, "bestTime": "evening", "tags": ["nightlife", "music"], "neighborhood": "Lapa", "blurb": "Samba clubs and street bars under the white aqueduct arches; liveliest Friday and Saturday nights." },
+      { "id": "rio-de-janeiro-confeitaria-colombo", "name": "Confeitaria Colombo", "lat": -22.9051, "lon": -43.1773, "category": "food", "durationHours": 1, "costUSD": 15, "bestTime": "afternoon", "closedDays": [0], "tags": ["food", "history", "architecture"], "neighborhood": "Centro", "blurb": "1894 belle epoque tea room with towering mirrors; come on a weekday for pastries, closed Sundays." },
+      { "id": "rio-de-janeiro-jardim-botanico", "name": "Jardim Botanico (Botanical Garden)", "lat": -22.9674, "lon": -43.2243, "category": "nature", "durationHours": 2, "costUSD": 14, "bestTime": "morning", "tags": ["nature", "photography", "family"], "neighborhood": "Jardim Botanico", "blurb": "1808 botanical garden with an avenue of royal palms and an orchid house below Corcovado; mornings are coolest." },
+      { "id": "rio-de-janeiro-santa-teresa", "name": "Santa Teresa", "lat": -22.9216, "lon": -43.186, "category": "neighborhood", "durationHours": 2, "costUSD": 4, "bestTime": "afternoon", "tags": ["art", "culture", "food"], "neighborhood": "Santa Teresa", "blurb": "Hilltop quarter of old mansions, studios and bars reached by the yellow tram from Centro; visit by day." },
+      { "id": "rio-de-janeiro-parque-lage", "name": "Parque Lage", "lat": -22.9603, "lon": -43.2118, "category": "nature", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "architecture", "photography"], "neighborhood": "Jardim Botanico", "blurb": "Free park whose mansion courtyard cafe frames Corcovado; about 15 minutes' walk from the Botanical Garden." },
+      { "id": "rio-de-janeiro-museu-do-amanha", "name": "Museum of Tomorrow (Museu do Amanha)", "lat": -22.8944, "lon": -43.1795, "category": "museum", "durationHours": 2, "costUSD": 6, "bestTime": "afternoon", "tags": ["architecture", "family", "culture"], "neighborhood": "Centro", "blurb": "Calatrava-designed science museum on the Praca Maua waterfront; book a timed ticket online to skip the queue." },
+      { "id": "rio-de-janeiro-real-gabinete-portugues", "name": "Royal Portuguese Reading Room", "lat": -22.9054, "lon": -43.1822, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "history", "photography"], "neighborhood": "Centro", "blurb": "Neo-Manueline library with tiers of carved bookshelves; free, weekdays only, a few blocks from Confeitaria Colombo." },
+      { "id": "rio-de-janeiro-mac-niteroi", "name": "Niteroi Contemporary Art Museum (MAC)", "lat": -22.9078, "lon": -43.1258, "category": "museum", "durationHours": 3, "costUSD": 4, "bestTime": "afternoon", "tags": ["architecture", "art", "photography"], "neighborhood": "Niteroi", "blurb": "Niemeyer's saucer-shaped art museum across the bay; take the ferry from Praca XV, then a bus or taxi along the shore." }
+    ],
+    "tips": [
+      "Carry only what you need to the beach and keep phones out of sight on the street.",
+      "Ride-hailing and the metro are cheap and reliable; the metro links Centro, Copacabana and Ipanema.",
+      "Check the sky before buying Christ the Redeemer or Sugarloaf tickets: cloud can hide both views.",
+      "December to March is hot, humid and stormy, and prices soar around New Year and Carnival."
+    ]
+  },
+  {
+    "id": "cartagena",
+    "name": "Cartagena",
+    "aliases": ["Cartagena de Indias", "Cartagena Colombia"],
+    "country": "Colombia",
+    "countryCode": "CO",
+    "region": "americas",
+    "lat": 10.423,
+    "lon": -75.549,
+    "timezone": "America/Bogota",
+    "currency": "COP",
+    "languages": ["Spanish"],
+    "airport": "CTG",
+    "tagline": "Walled Caribbean port of pastel balconies, sea forts and sultry nights.",
+    "tags": ["history", "beach", "architecture", "romance", "food", "nightlife", "photography"],
+    "bestMonths": [12, 1, 2, 3, 4],
+    "climate": {
+      "avgHighC": [31, 31, 31, 32, 32, 32, 32, 32, 32, 31, 31, 31],
+      "rainyDays": [1, 0, 1, 4, 10, 12, 10, 12, 14, 16, 11, 4]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 35, "food": 15, "transport": 4, "activities": 10 },
+      "mid": { "stay": 110, "food": 40, "transport": 10, "activities": 30 },
+      "luxury": { "stay": 400, "food": 110, "transport": 35, "activities": 80 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "cartagena-walled-city", "name": "Walled City (Ciudad Amurallada)", "lat": 10.4229, "lon": -75.5491, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Centro", "blurb": "Colonial core of balconied streets and plazas behind the Clock Tower gate; explore before the 10am heat." },
+      { "id": "cartagena-castillo-san-felipe", "name": "Castillo San Felipe de Barajas", "lat": 10.4226, "lon": -75.5392, "category": "landmark", "durationHours": 1.5, "costUSD": 9, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "San Lazaro", "blurb": "Huge Spanish hilltop fort riddled with tunnels; there is little shade, so go at opening or after 4pm." },
+      { "id": "cartagena-getsemani", "name": "Getsemani", "lat": 10.4208, "lon": -75.5459, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["nightlife", "art", "food"], "neighborhood": "Getsemani", "blurb": "Mural-covered quarter outside the walls; Plaza de la Trinidad fills with street food and dancers at night." },
+      { "id": "cartagena-las-murallas", "name": "Las Murallas (City Walls)", "lat": 10.4263, "lon": -75.5527, "category": "viewpoint", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["romance", "photography", "history"], "neighborhood": "Centro", "blurb": "Walk the colonial ramparts at sunset; the Santo Domingo bastion faces west over the Caribbean." },
+      { "id": "cartagena-rosario-islands", "name": "Rosario Islands", "lat": 10.179, "lon": -75.739, "category": "beach", "durationHours": 8, "costUSD": 60, "bestTime": "morning", "tags": ["beach", "nature"], "neighborhood": "Islas del Rosario", "blurb": "Coral archipelago about an hour away by boat; day trips leave the Muelle de la Bodeguita by 9am." },
+      { "id": "cartagena-convento-de-la-popa", "name": "Convento de la Popa", "lat": 10.4203, "lon": -75.5262, "category": "viewpoint", "durationHours": 1, "costUSD": 5, "bestTime": "morning", "tags": ["history", "photography"], "neighborhood": "La Popa", "blurb": "17th-century convent on the city's highest hill; take a taxi up and agree the waiting fare first." },
+      { "id": "cartagena-palace-of-the-inquisition", "name": "Palace of the Inquisition", "lat": 10.4227, "lon": -75.5512, "category": "museum", "durationHours": 1, "costUSD": 6, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Centro", "blurb": "Baroque palace on Plaza de Bolivar covering the Inquisition tribunal and city history; a shaded midday stop." },
+      { "id": "cartagena-bazurto-market", "name": "Bazurto Market", "lat": 10.4143, "lon": -75.5263, "category": "market", "durationHours": 2, "costUSD": 15, "bestTime": "morning", "tags": ["food", "culture"], "neighborhood": "Bazurto", "blurb": "Chaotic local market for fried fish and tropical fruit; go on a guided tour and leave valuables behind." },
+      { "id": "cartagena-san-pedro-claver", "name": "San Pedro Claver Church and Convent", "lat": 10.4219, "lon": -75.5513, "category": "temple", "durationHours": 1, "costUSD": 5, "bestTime": "morning", "tags": ["history", "architecture", "culture"], "neighborhood": "Centro", "blurb": "17th-century church and cloister of the Jesuit who ministered to enslaved Africans; his remains lie in the altar." },
+      { "id": "cartagena-las-bovedas", "name": "Las Bovedas and San Diego", "lat": 10.4291, "lon": -75.5476, "category": "market", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["shopping", "history", "architecture"], "neighborhood": "San Diego", "blurb": "23 vaults built into the northern walls in the 1790s as military stores, now craft shops; San Diego's plaza is nearby." },
+      { "id": "cartagena-bocagrande-beach", "name": "Bocagrande Beach", "lat": 10.404, "lon": -75.5572, "category": "beach", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["beach", "city"], "neighborhood": "Bocagrande", "blurb": "City beach on the high-rise peninsula, a short taxi from the walls; grey sand, calm water and persistent vendors." },
+      { "id": "cartagena-parque-del-centenario", "name": "Parque del Centenario", "lat": 10.4222, "lon": -75.5475, "category": "nature", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["wildlife", "family", "budget"], "neighborhood": "Getsemani", "blurb": "Shady park between the Clock Tower and Getsemani where sloths, iguanas and monkeys live in the trees; look up." },
+      { "id": "cartagena-volcan-del-totumo", "name": "Volcan del Totumo", "lat": 10.7444, "lon": -75.2414, "category": "experience", "durationHours": 5, "costUSD": 30, "bestTime": "morning", "tags": ["adventure", "wellness", "nature"], "neighborhood": "Santa Catalina", "blurb": "Small mud volcano about 50 km north-east where you float in the warm crater; go by tour and bring small notes for tips." },
+      { "id": "cartagena-la-boquilla-mangroves", "name": "La Boquilla Mangroves", "lat": 10.4786, "lon": -75.4925, "category": "experience", "durationHours": 2.5, "costUSD": 15, "bestTime": "morning", "tags": ["nature", "wildlife", "culture"], "neighborhood": "La Boquilla", "blurb": "Fishing village north of the airport; local guides pole canoes through the mangrove tunnels of Cienaga de la Virgen." }
+    ],
+    "tips": [
+      "Heat and humidity are intense year-round: sightsee early and late, and rest at midday.",
+      "Taxis have no meters; agree the fare before getting in.",
+      "Decline unsolicited beach massages and oysters, or fix the price first; surprise bills are a common scam."
+    ]
+  }
+]

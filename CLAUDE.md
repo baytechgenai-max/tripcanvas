@@ -1,0 +1,52 @@
+# TripCanvas
+
+A travel MCP App: an offline-first travel planner whose in-chat view is a canvas globe with a
+day-by-day itinerary and a tunable budget. Everything is built on the MCP Apps standard
+(`@modelcontextprotocol/ext-apps` 2.x on the v2 MCP SDK); the view calls server tools and reports
+what the user changed back to the model.
+
+## Layout
+
+- `backend/src/engine/` pure planning logic, no I/O. Change it with tests in `backend/test/`.
+  - `planner.ts` route order, day allocation, grouping, timing, closures, budget.
+  - `search.ts` name resolution and `explore_destinations` ranking.
+  - `export.ts` Markdown and iCalendar output.
+- `backend/src/server.ts` tool registration and the `ui://tripcanvas/view.html` resource.
+- `backend/src/index.ts` stdio (default) and `--http` Streamable HTTP entry point.
+- `frontend/src/` the view. `main.ts` cables the host, the globe and the theme actions; `globe.ts`
+  is the canvas globe; `ui/` holds the theme seam (`types.ts` contract, `dom.ts` helpers,
+  `config.ts` theme resolution, `registry.ts` list); `themes/` holds the layouts (`classic.ts`,
+  `timeline.ts`) and their scoped CSS. The build is a single self-contained HTML file; it must stay
+  free of network requests.
+- `data/destinations/*.json` the dataset (schema in `data/SCHEMA.md`, vocabulary in
+  `data/vocabulary.json`, verification logs in `data/verification/`).
+- `scripts/` data validator, build, smoke, e2e, demo, layout check, preview, verification report.
+- `infra/` Dockerfile, compose file and CI workflow (copy `infra/github/workflows/ci.yml` to
+  `.github/workflows/` to enable).
+
+## Commands
+
+`npm run build` then:
+
+- `npm test` engine tests, including a 500-case seeded fuzz test and dataset invariants.
+- `npm run smoke` real MCP over stdio against the built server.
+- `npm run e2e` the built view inside a real AppBridge host in headless Chrome (needs Chrome).
+- `npm run demo` a browser host with a form in place of the model, on port 4173.
+- `npm run preview` then `npm run layout` (overflow from 320 to 1100 px, light and dark, in both
+  layouts) and `npm run a11y` (axe-core in both layouts).
+- `npm run examples` fails when `docs/EXAMPLES.md` no longer matches the server's output; update the
+  page whenever tool text or the dataset changes.
+- `npm run bench` engine timings; `npm run report` dataset summary.
+- `npm run validate:data` and `npm run verification` for the dataset. The verification script takes
+  `--strict` (CI), `--fix` (merge duplicate log entries) and `--list` (ids still to check).
+
+## Conventions
+
+- The server returns a plain-text summary plus `structuredContent`; hosts without MCP Apps still work.
+- The view never uses innerHTML; user-facing text is set as text nodes.
+- Layouts are isolated themes: a theme renders only inside `.panel`, talks to the app through
+  `ThemeActions`, keeps the DOM contract in `docs/UI.md`, and scopes any CSS of its own under
+  `.panel[data-theme-id="<id>"]` (the shared base and tokens stay in `frontend/src/style.css`).
+- Tools are read-only and closed-world; annotate them so hosts can trust them.
+- When the search budget allows, verify dataset facts against outside sources and log them in
+  `data/verification/<file>.json`.

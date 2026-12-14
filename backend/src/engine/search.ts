@@ -1,0 +1,438 @@
+import type { BudgetTier, Destination, ExploreItem, ExploreResult } from '../types.js';
+import { echoList, head, plain } from './echo.js';
+import { round } from './geo.js';
+
+/** Lower-case, strip accents and punctuation: 'São Paulo, Brazil' -> 'sao paulo brazil'. */
+export function norm(s: string): string {
+  return s
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+}
+
+export function levenshtein(a: string, b: string): number {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+/**
+ * Edit distance where swapping two neighbouring letters counts once: 'Prauge' is one slip from 'Prague'.
+ * Every edit changes the length by at most one, so the length gap is a lower bound. When that bound
+ * is already past `cap`, the exact value cannot matter to the caller: the bound is returned and the
+ * |a| x |b| table is skipped (a 90 kB destination string held the server for 5.6 s).
+ */
+export function typoDistance(a: string, b: string, cap = Infinity): number {
+  const gap = Math.abs(a.length - b.length);
+  if (gap > cap) return gap;
+  // Three rolling rows (two back for a swap) instead of the whole table.
+  let back = new Uint32Array(b.length + 1);
+  let prev = Uint32Array.from({ length: b.length + 1 }, (_, j) => j);
+  let cur = new Uint32Array(b.length + 1);
+  for (let i = 1; i <= a.length; i++) {
+    cur[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, back[j - 2] + 1);
+      cur[j] = v;
+    }
+    [back, prev, cur] = [prev, cur, back];
+  }
+  return prev[b.length];
+}
+
+/**
+ * Real places that a city-name rule would claim: one slip away ('Paros'), a short prefix ('Kobe'),
+ * or a covered name plus another word ('Venice Beach', 'Paris Texas'). They are never read as that city.
+ */
+const KNOWN_ELSEWHERE = new Set(['paros', 'vence', 'kobe', 'xian', 'venice beach', 'paris texas']);
+
+// A resolve asks for every city's keys up to six times, and norm() is the costly part of that
+// (Unicode decomposition plus two regular expressions), so each destination's keys are kept.
+const keyCache = new WeakMap<Destination, string[]>();
+function keysOf(d: Destination): string[] {
+  let keys = keyCache.get(d);
+  if (!keys) keyCache.set(d, (keys = [d.id.replace(/-/g, ' '), d.name, ...(d.aliases ?? [])].map(norm).filter(Boolean)));
+  return keys;
+}
+
+/** Common ways to name a country (normalised) -> country code(s), or a city id where one city is meant. */
+const COUNTRY_ALIASES: Record<string, string> = {
+  usa: 'US',
+  us: 'US',
+  'u s a': 'US',
+  'u s': 'US',
+  'united states of america': 'US',
+  america: 'US',
+  'the states': 'US',
+  uk: 'GB|UK',
+  'u k': 'GB|UK',
+  britain: 'GB|UK',
+  'great britain': 'GB|UK',
+  england: 'london',
+  scotland: 'edinburgh',
+  uae: 'AE',
+  'u a e': 'AE',
+  emirates: 'AE',
+  holland: 'NL',
+  korea: 'KR',
+  turkiye: 'TR',
+  'viet nam': 'VN',
+  'czech republic': 'CZ',
+};
+
+/**
+ * Cities for a query that names a country ('Japan', 'USA', 'two weeks in Italy'),
+ * best-covered city first so the country is represented by its fullest entry.
+ */
+function citiesForCountry(q: string, dests: Destination[]): { cities: Destination[]; whole: boolean } {
+  const words = ` ${q} `;
+  const rank = (list: Destination[]): Destination[] =>
+    [...list].sort((a, b) => b.pois.length - a.pois.length || b.idealDays - a.idealDays);
+  // True when the query is the country plus filler ('two weeks in italy'), false for 'naples italy'.
+  const fillerOnly = (name: string): boolean =>
+    words
+      .replace(` ${name} `, ' ')
+      .split(' ')
+      .filter(Boolean)
+      .every((w) => FILLER.has(w) || /^\d+$/.test(w));
+  const forAlias = (alias: string): Destination[] => {
+    const codes = alias.split('|');
+    return dests.filter((d) => d.id === alias || codes.includes(d.countryCode.toUpperCase()));
+  };
+  // The query is exactly a country name or a known alias.
+  const exact = dests.filter((d) => norm(d.country) === q);
+  if (exact.length) return { cities: rank(exact), whole: true };
+  // Own keys only: 'constructor' is not a country (it reached Object.prototype and threw).
+  if (Object.hasOwn(COUNTRY_ALIASES, q)) {
+    const hit = forAlias(COUNTRY_ALIASES[q]);
+    if (hit.length) return { cities: rank(hit), whole: true };
+  }
+  // A country inside a phrase: the longest name or alias wins ('south korea' before 'korea').
+  const names = new Map<string, Destination[]>();
+  for (const d of dests) {
+    const c = norm(d.country);
+    names.set(c, [...(names.get(c) ?? []), d]);
+  }
+  for (const [k, alias] of Object.entries(COUNTRY_ALIASES)) {
+    if (names.has(k)) continue;
+    const hit = forAlias(alias);
+    if (hit.length) names.set(k, hit);
+  }
+  const found = [...names.keys()]
+    // Two-letter forms ('us', 'uk') are ordinary words too, so they only count beside filler.
+    .filter((k) => words.includes(` ${k} `) && (k.length >= 3 || fillerOnly(k)))
+    .sort((x, y) => y.length - x.length)[0];
+  if (!found) return { cities: [], whole: false };
+  return { cities: rank(names.get(found)!), whole: fillerOnly(found) };
+}
+
+/** Words that can surround a country name without naming another place: 'two weeks in Italy', 'Japan trip'. */
+const FILLER = new Set(
+  'a an the in to of for on at around across through road trip tour holiday holidays vacation visit visiting travel travelling traveling go going somewhere anywhere week weeks day days month months night nights one two three four five six seven eight nine ten couple few long short weekend my our i we want would like plan planning see explore exploring summer winter spring autumn fall next this year'.split(
+    ' ',
+  ),
+);
+
+export interface Resolution {
+  match?: Destination;
+  /** How the match was made; 'country' means we picked the top city of a country. */
+  via?: 'exact' | 'prefix' | 'contains' | 'fuzzy' | 'country';
+  suggestions: string[];
+}
+
+/** Resolve free text ('tokyo', 'NYC', 'Kyoto, Japan', 'Lisboa', 'Barcelna') to a destination. */
+export function resolveDestination(query: string, dests: Destination[]): Resolution {
+  const q = norm(query);
+  if (!q) return { suggestions: [] };
+
+  for (const d of dests) if (keysOf(d).includes(q)) return { match: d, via: 'exact', suggestions: [] };
+
+  // 'kyoto japan' / 'paris france'
+  for (const d of dests) {
+    const country = norm(d.country);
+    if (keysOf(d).some((k) => q === `${k} ${country}` || q === `${k} ${d.countryCode.toLowerCase()}`)) {
+      return { match: d, via: 'exact', suggestions: [] };
+    }
+  }
+
+  const elsewhere = KNOWN_ELSEWHERE.has(q);
+
+  if (q.length >= 3) {
+    const prefix = elsewhere ? [] : dests.filter((d) => keysOf(d).some((k) => k.startsWith(q)));
+    // A unique prefix is a match only when it covers at least half the name: 'Singapor', not 'Kobe' for København.
+    if (prefix.length === 1 && keysOf(prefix[0]).some((k) => k.startsWith(q) && q.length * 2 >= k.length)) {
+      return { match: prefix[0], via: 'prefix', suggestions: [] };
+    }
+    // The query mentions a known city as a whole word: 'a week in tokyo'.
+    const words = ` ${q} `;
+    const contained = elsewhere ? [] : dests
+      .map((d) => ({ d, len: Math.max(0, ...keysOf(d).filter((k) => k.length >= 3 && words.includes(` ${k} `)).map((k) => k.length)) }))
+      .filter((x) => x.len > 0)
+      .sort((a, b) => b.len - a.len);
+    if (contained.length) return { match: contained[0].d, via: 'contains', suggestions: [] };
+    if (prefix.length >= 1) return { suggestions: prefix.slice(0, 4).map((d) => d.name) };
+  }
+
+  // A country name beats a near-miss city name: 'Vietnam' is not a typo for Vienna.
+  const country = citiesForCountry(q, dests);
+  if (country.cities.length) {
+    const names = country.cities.slice(0, 4).map((d) => d.name);
+    // 'Naples, Italy' names a place the dataset lacks: offer the country's cities, do not swap one in.
+    if (!country.whole) return { suggestions: names };
+    return { match: country.cities[0], via: 'country', suggestions: names };
+  }
+
+  // Distances past this decide nothing below (suggestions stop at it, a typo match at 2), so they
+  // need not be exact; typoDistance then answers from the lengths alone.
+  const cap = Math.max(3, q.length / 2);
+  const ranked = dests
+    .map((d) => {
+      const keys = keysOf(d);
+      return {
+        d,
+        dist: Math.min(...keys.map((k) => typoDistance(q, k, cap))),
+        // A slip rarely changes the first letter: 'Zurich' is not Munich and 'Sofia' is not Oia.
+        typo: Math.min(Infinity, ...keys.filter((k) => k[0] === q[0]).map((k) => typoDistance(q, k, cap))),
+      };
+    })
+    .sort((a, b) => a.dist - b.dist);
+  const byTypo = [...ranked].sort((a, b) => a.typo - b.typo);
+  const best = byTypo[0];
+  // One slip for ordinary names, two only for long ones: 'Dublin' is not a typo for Dubai.
+  const allowed = q.length >= 10 ? 2 : q.length >= 5 ? 1 : 0;
+  if (!elsewhere && best && best.typo <= allowed && (byTypo.length < 2 || byTypo[1].typo > best.typo)) {
+    return { match: best.d, via: 'fuzzy', suggestions: [] };
+  }
+  if (elsewhere) return { suggestions: [] };
+
+  return { suggestions: ranked.slice(0, 3).filter((r) => r.dist <= cap).map((r) => r.d.name) };
+}
+
+/** Per person per day, splitting the room between two. */
+export function dailyPerPerson(d: Destination, tier: BudgetTier): number {
+  const c = d.dailyCostUSD[tier];
+  return c.stay / 2 + c.food + c.transport + c.activities;
+}
+
+export function weatherFor(d: Destination, month?: number): { month: number; avgHighC: number; rainyDays: number } | undefined {
+  if (!month) return undefined;
+  return { month, avgHighC: d.climate.avgHighC[month - 1], rainyDays: d.climate.rainyDays[month - 1] };
+}
+
+export interface ExploreParams {
+  month?: number;
+  /** A list, or free text such as "food, history". */
+  interests?: string | string[];
+  maxDailyUSD?: number;
+  region?: string;
+  style?: BudgetTier;
+  limit?: number;
+}
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export const monthName = (m: number): string => MONTHS[m - 1] ?? '';
+
+/** Everyday words for the tags the dataset uses. */
+const INTEREST_SYNONYMS: Record<string, string> = {
+  kids: 'family',
+  children: 'family',
+  museum: 'culture',
+  museums: 'culture',
+  temple: 'history',
+  temples: 'history',
+  ruins: 'history',
+  wine: 'food',
+  cuisine: 'food',
+  eating: 'food',
+  restaurants: 'food',
+  'street food': 'food',
+  bars: 'nightlife',
+  clubs: 'nightlife',
+  party: 'nightlife',
+  trekking: 'hiking',
+  trek: 'hiking',
+  walking: 'hiking',
+  outdoors: 'nature',
+  scenery: 'nature',
+  animals: 'wildlife',
+  safari: 'wildlife',
+  spa: 'wellness',
+  relaxation: 'wellness',
+  romantic: 'romance',
+  honeymoon: 'romance',
+  cheap: 'budget',
+  backpacking: 'budget',
+  photos: 'photography',
+  buildings: 'architecture',
+  galleries: 'art',
+  concerts: 'music',
+};
+
+/** Map a typed interest onto a tag the data knows: 'Beaches' -> 'beach', 'night life' -> 'nightlife', 'kids' -> 'family'. */
+function canonInterest(text: string, known: Set<string>): string {
+  const s = text.toLowerCase().trim().replace(/\s+/g, ' ');
+  if (!s || known.has(s)) return s;
+  const candidates = [s.replace(/[\s-]+/g, ''), s.replace(/ies$/, 'y'), s.replace(/es$/, ''), s.replace(/s$/, '')];
+  for (const c of candidates) if (c && known.has(c)) return c;
+  // Own keys only: 'constructor' or '__proto__' would read Object.prototype and echo "function Object()".
+  return Object.hasOwn(INTEREST_SYNONYMS, s) ? INTEREST_SYNONYMS[s] : s;
+}
+
+/** Every tag and category the dataset uses. */
+function knownTags(dests: Destination[]): Set<string> {
+  const known = new Set<string>();
+  for (const d of dests) {
+    for (const t of d.tags) known.add(t);
+    for (const p of d.pois) {
+      known.add(p.category);
+      for (const t of p.tags) known.add(t);
+    }
+  }
+  return known;
+}
+
+/** Interests read per call; no request needs more, and each one is quoted back when it matches nothing. */
+export const MAX_INTERESTS = 24;
+
+/**
+ * The typed interests a call reads: the first MAX_INTERESTS, each cut to 64 characters (longer than
+ * any tag or synonym) and kept to plain text, so thousands of long strings, NUL or a right-to-left
+ * override cannot blow up the work or ride along in the echoed request.
+ */
+export function readInterests(list: readonly string[]): { list: string[]; dropped: number } {
+  return { list: list.slice(0, MAX_INTERESTS).map((t) => plain(head(t, 64))).filter(Boolean), dropped: Math.max(0, list.length - MAX_INTERESTS) };
+}
+
+/** Normalise a list of typed interests against the tags and categories the dataset uses. */
+export function canonInterests(list: string[], dests: Destination[]): string[] {
+  const known = knownTags(dests);
+  return [...new Set(list.map((t) => canonInterest(t, known)).filter(Boolean))];
+}
+
+/** Interests (already normalised) that match no tag or category anywhere in the dataset. */
+export function unmatchedInterests(list: string[], dests: Destination[]): string[] {
+  const known = knownTags(dests);
+  return list.filter((t) => !known.has(t));
+}
+
+/** Rank destinations for 'where should I go?' questions. */
+export function exploreDestinations(params: ExploreParams, dests: Destination[]): ExploreResult {
+  const style: BudgetTier = params.style ?? 'mid';
+  const raw = typeof params.interests === 'string' ? params.interests.split(/\s*(?:,|;|&|\+|\band\b)\s*/i) : (params.interests ?? []);
+  const typed = readInterests([...new Set(raw.map((t) => t.toLowerCase().trim()).filter(Boolean))]);
+  const interests = canonInterests(typed.list, dests);
+  const unmatched = unmatchedInterests(interests, dests);
+  const notes = typed.dropped ? [`Only the first ${MAX_INTERESTS} interests were read; ${typed.dropped} more were left out.`] : [];
+  if (unmatched.length) {
+    notes.push(
+      `Nothing is tagged ${echoList(unmatched)}, so ${unmatched.length === 1 ? 'that interest' : 'those interests'} did not affect the ranking. Tags that work include food, history, art, nature, nightlife, hiking, beach and family.`,
+    );
+  }
+  const month = params.month && params.month >= 1 && params.month <= 12 ? Math.round(params.month) : undefined;
+  const region = params.region?.toLowerCase().trim() || undefined;
+  const limit = Math.min(Math.max(params.limit ?? 8, 1), 24);
+
+  const items: ExploreItem[] = [];
+  for (const d of dests) {
+    if (region && d.region !== region) continue;
+    const daily = round(dailyPerPerson(d, style));
+    if (params.maxDailyUSD !== undefined && daily > params.maxDailyUSD) continue;
+
+    const reasons: string[] = [];
+    let score = 0;
+
+    const matched = interests.filter((t) => d.tags.includes(t));
+    const poiMatches = interests.filter((t) => !matched.includes(t) && d.pois.some((p) => p.tags.includes(t) || p.category === t));
+    score += matched.length * 3 + poiMatches.length * 1.5;
+    if (matched.length) reasons.push(`Strong for ${matched.join(', ')}`);
+    else if (poiMatches.length) reasons.push(`Has ${poiMatches.join(', ')} options`);
+
+    let inSeason: boolean | undefined;
+    if (month) {
+      inSeason = d.bestMonths.includes(month);
+      if (inSeason) {
+        score += 2.5;
+        reasons.push(`${monthName(month)} is prime season`);
+      } else {
+        const near = d.bestMonths.some((m) => Math.min(Math.abs(m - month), 12 - Math.abs(m - month)) === 1);
+        if (near) {
+          score += 1;
+          reasons.push(`${monthName(month)} is shoulder season: fewer crowds`);
+        }
+        // Out of season, bad weather is a reason to go elsewhere rather than just a missing bonus.
+        const w = weatherFor(d, month)!;
+        if (w.rainyDays >= 15) {
+          score -= 1.5;
+          reasons.push(`${monthName(month)} is its wet season (about ${w.rainyDays} rainy days)`);
+        }
+        if (w.avgHighC >= 36) {
+          score -= 1;
+          reasons.push(`Very hot in ${monthName(month)} (about ${w.avgHighC}°C)`);
+        }
+        if (w.avgHighC <= 3) {
+          score -= 1;
+          reasons.push(`Cold in ${monthName(month)} (about ${w.avgHighC}°C)`);
+        }
+      }
+    }
+
+    if (params.maxDailyUSD !== undefined) {
+      const headroom = (params.maxDailyUSD - daily) / params.maxDailyUSD;
+      score += Math.min(1.5, headroom * 2);
+      reasons.push(`About $${daily}/day per person, under your $${params.maxDailyUSD} cap`);
+    } else {
+      reasons.push(`About $${daily}/day per person (${style})`);
+    }
+
+    const highlights = [...d.pois]
+      .sort((a, b) => {
+        const am = interests.filter((t) => a.tags.includes(t) || a.category === t).length;
+        const bm = interests.filter((t) => b.tags.includes(t) || b.category === t).length;
+        return bm - am;
+      })
+      .slice(0, 3)
+      .map((p) => p.name);
+
+    items.push({
+      id: d.id,
+      name: d.name,
+      country: d.country,
+      countryCode: d.countryCode,
+      region: d.region,
+      lat: d.lat,
+      lon: d.lon,
+      tagline: d.tagline,
+      tags: d.tags,
+      bestMonths: d.bestMonths,
+      inSeason,
+      weather: weatherFor(d, month),
+      dailyUSD: daily,
+      idealDays: d.idealDays,
+      score: round(score, 2),
+      reasons,
+      highlights,
+    });
+  }
+
+  items.sort((a, b) => b.score - a.score || a.dailyUSD - b.dailyUSD || a.name.localeCompare(b.name));
+  return {
+    kind: 'explore',
+    query: { month, interests, maxDailyUSD: params.maxDailyUSD, region, style, limit },
+    total: items.length,
+    results: items.slice(0, limit),
+    ...(notes.length ? { notes } : {}),
+  };
+}

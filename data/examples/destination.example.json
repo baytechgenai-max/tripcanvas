@@ -1,0 +1,60 @@
+{
+  "id": "lisbon",
+  "name": "Lisbon",
+  "aliases": ["Lisboa"],
+  "country": "Portugal",
+  "countryCode": "PT",
+  "region": "europe",
+  "lat": 38.7223,
+  "lon": -9.1393,
+  "timezone": "Europe/Lisbon",
+  "currency": "EUR",
+  "languages": ["Portuguese"],
+  "airport": "LIS",
+  "tagline": "Sun-washed hills, tiled facades and custard tarts by the Tagus.",
+  "tags": ["food", "culture", "history", "city", "budget", "photography"],
+  "bestMonths": [4, 5, 6, 9, 10],
+  "climate": {
+    "avgHighC": [15, 16, 19, 20, 22, 26, 28, 29, 27, 23, 18, 15],
+    "rainyDays": [10, 9, 7, 8, 6, 2, 1, 1, 4, 8, 10, 11]
+  },
+  "dailyCostUSD": {
+    "budget": { "stay": 45, "food": 25, "transport": 6, "activities": 10 },
+    "mid": { "stay": 130, "food": 55, "transport": 12, "activities": 25 },
+    "luxury": { "stay": 380, "food": 140, "transport": 45, "activities": 70 }
+  },
+  "minDays": 2,
+  "idealDays": 4,
+  "pois": [
+    {
+      "id": "lisbon-belem-tower",
+      "name": "Belem Tower",
+      "lat": 38.6916,
+      "lon": -9.216,
+      "category": "landmark",
+      "durationHours": 1,
+      "costUSD": 9,
+      "bestTime": "morning",
+      "tags": ["history", "architecture", "photography"],
+      "neighborhood": "Belem",
+      "blurb": "16th-century river fortress that watched the caravels leave; go early to beat the queue."
+    },
+    {
+      "id": "lisbon-time-out-market",
+      "name": "Time Out Market",
+      "lat": 38.7067,
+      "lon": -9.1459,
+      "category": "market",
+      "durationHours": 1.5,
+      "costUSD": 20,
+      "bestTime": "evening",
+      "tags": ["food", "nightlife"],
+      "neighborhood": "Cais do Sodre",
+      "blurb": "Food hall where the city's best chefs run stalls; share plates at the long communal tables."
+    }
+  ],
+  "tips": [
+    "Buy a Viva Viagem card: metro, trams and ferries all take it.",
+    "The hills are steep and the cobbles slippery; bring shoes with grip."
+  ]
+}

@@ -1,0 +1,205 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { allDestinations } from '../src/data.js';
+import { haversineKm } from '../src/engine/geo.js';
+import { planTrip, TRAIN_DEFAULT_MAX_HOURS, TRAIN_MAX_HOURS } from '../src/engine/planner.js';
+import { FALLBACK_DETOUR, RAIL_LINKS, RAIL_NETWORK, RAIL_NODES, railRoute, STATION_HOURS, trainTrip } from '../src/engine/rail.js';
+
+// Rail times used to be the straight line at 170 km/h, so a train that detours through a hub looked
+// as fast as a direct one: Edinburgh to Amsterdam showed a 4.4 h train. These tests pin the graph
+// model that replaced it. Reference durations are approximate fastest typical timetable times.
+
+test('Edinburgh to Amsterdam goes through London and takes about 9-10 hours, so it flies by default', () => {
+  const t = planTrip({ destinations: ['Edinburgh', 'Amsterdam'], days: 6 });
+  const leg = t.legs[0];
+  assert.equal(leg.mode, 'flight', 'a 9 h train should not beat a 3 h flight by default (it was a 4.4 h train)');
+  const alt = leg.alternatives?.[0];
+  assert.equal(alt?.mode, 'train');
+  assert.deepEqual(alt?.via, ['London']);
+  assert.ok(alt!.hours >= 9 && alt!.hours <= 10, `train ${alt!.hours} h`);
+  // Asked for the train, the trip takes it and says where it changes.
+  const rail = planTrip({ destinations: ['Edinburgh', 'Amsterdam'], days: 6, travelMode: 'train' });
+  assert.equal(rail.legs[0].mode, 'train');
+  assert.deepEqual(rail.legs[0].via, ['London']);
+  assert.equal(rail.legs[0].hours, alt!.hours);
+  assert.equal(rail.legs[0].alternatives?.[0]?.mode, 'flight');
+  assert.equal(rail.legs[0].alternatives?.[0]?.via, undefined, 'a flight has no changes');
+  assert.ok(!rail.warnings.some((w) => w.startsWith('No practical train')));
+});
+
+test('time on the rails matches approximate timetables for direct and connecting trips', () => {
+  // [from, to, approximate fastest timetable hours including changes, where it changes]
+  const reference: Array<[string, string, number, string[]]> = [
+    ['tokyo', 'kyoto', 2.2, []], // Nozomi 2h15
+    ['seoul', 'busan', 2.7, []], // KTX about 2h40
+    ['beijing', 'shanghai', 4.5, []], // G trains 4h20-4h50
+    ['london', 'paris', 2.3, []], // Eurostar 2h16
+    ['edinburgh', 'london', 4.4, []], // LNER about 4h20
+    ['lisbon', 'porto', 2.9, []], // Alfa Pendular about 2h50
+    ['edinburgh', 'amsterdam', 9.2, ['London']], // via London, about 9 h
+    ['madrid', 'paris', 10, ['Barcelona']], // via Barcelona, about 10 h
+    ['paris', 'rome', 11.2, ['Milan']], // via Milan, about 11 h
+    ['munich', 'rome', 9.2, ['Verona']], // via Verona, about 9-9.5 h
+    ['amsterdam', 'copenhagen', 10.9, ['Hamburg']], // via Hamburg, about 10-11 h
+  ];
+  for (const [a, b, hours, via] of reference) {
+    const r = railRoute(a, b)!;
+    assert.ok(r, `${a}-${b} has no route`);
+    assert.ok(Math.abs(r.hours - hours) <= 0.3, `${a}-${b}: ${r.hours} h on the rails, expected about ${hours} h`);
+    assert.deepEqual(r.via, via, `${a}-${b} changes at ${r.via.join(', ')}`);
+    assert.equal(railRoute(b, a)!.hours, r.hours, `${a}-${b} is not symmetric`);
+  }
+});
+
+test('detours that used to look like short trains are now long, or not offered at all', () => {
+  // Straight-line times before the change: Lisbon-Madrid 3.5 h, Lisbon-Seville 2.3 h, Munich-Venice 2.3 h.
+  const madrid = planTrip({ destinations: ['Lisbon', 'Madrid'], days: 6 }).legs[0];
+  assert.equal(madrid.mode, 'flight', 'no through train Lisbon-Madrid');
+  assert.ok(madrid.alternatives![0].hours >= 10);
+  const seville = planTrip({ destinations: ['Lisbon', 'Seville'], days: 6, travelMode: 'train' });
+  assert.equal(seville.legs[0].mode, 'flight');
+  assert.equal(seville.legs[0].alternatives, undefined, 'a 14 h rail trip is not a day trip option');
+  assert.ok(seville.warnings.some((w) => w.startsWith('No practical train for Lisbon to Seville')));
+  const venice = planTrip({ destinations: ['Munich', 'Venice'], days: 6, travelMode: 'train' }).legs[0];
+  assert.equal(venice.mode, 'train');
+  assert.ok(venice.hours >= 6.5 && venice.hours <= 7.5, `Munich-Venice ${venice.hours} h (direct EC about 6h40)`);
+});
+
+test('the default mode follows door-to-door train time and the train is an option only within a day', () => {
+  const rail = allDestinations().filter((d) => RAIL_NETWORK[d.countryCode]);
+  for (const a of rail) {
+    for (const b of rail) {
+      if (a.id >= b.id) continue;
+      const leg = planTrip({ destinations: [a.id, b.id], days: 4, optimizeRoute: false }).legs[0];
+      const km = haversineKm(a, b);
+      const train = trainTrip(a, b, km);
+      const where = `${a.id}-${b.id}`;
+      if (leg.mode === 'train') assert.ok(leg.hours <= TRAIN_DEFAULT_MAX_HOURS, `${where}: a ${leg.hours} h train leads`);
+      const altTrain = leg.alternatives?.find((x) => x.mode === 'train');
+      if (altTrain) assert.ok(altTrain.hours <= TRAIN_MAX_HOURS, `${where}: a ${altTrain.hours} h train is offered`);
+      if (train && km >= 150 && train.hours > TRAIN_MAX_HOURS) assert.equal(leg.alternatives, undefined, `${where}: no alternative expected`);
+      for (const t of [leg, ...(leg.alternatives ?? [])]) {
+        if (t.mode !== 'train') assert.equal(t.via, undefined, `${where}: ${t.mode} with a via`);
+        // Nothing on the network beats about 320 km/h on average over the straight line.
+        else assert.ok(km / (t.hours - STATION_HOURS) <= 320, `${where}: ${t.hours} h is implausibly fast for ${Math.round(km)} km`);
+      }
+    }
+  }
+});
+
+test('every shipped rail city is on the rail graph, at its dataset location', () => {
+  const byNetwork = new Map<string, string[]>();
+  for (const d of allDestinations()) {
+    const net = RAIL_NETWORK[d.countryCode];
+    if (net) byNetwork.set(net, [...(byNetwork.get(net) ?? []), d.id]);
+  }
+  for (const d of allDestinations()) {
+    const net = RAIL_NETWORK[d.countryCode];
+    if (!net || byNetwork.get(net)!.length < 2) continue; // a city alone on its network needs no links
+    const node = RAIL_NODES[d.id];
+    assert.ok(node, `${d.id} is in a rail country but not on the rail graph: add it to RAIL_NODES and RAIL_LINKS`);
+    assert.ok(haversineKm(node, d) <= 25, `${d.id}: rail node is ${Math.round(haversineKm(node, d))} km from the dataset point`);
+    for (const other of byNetwork.get(net)!) {
+      if (other !== d.id) assert.ok(railRoute(d.id, other), `${d.id} cannot reach ${other} by rail`);
+    }
+  }
+  for (const [a, b, hours] of RAIL_LINKS) {
+    assert.ok(RAIL_NODES[a] && RAIL_NODES[b], `link ${a}-${b} names an unknown node`);
+    const km = haversineKm(RAIL_NODES[a], RAIL_NODES[b]);
+    assert.ok(hours > 0 && km / hours <= 320 && km / hours >= 30, `link ${a}-${b}: ${hours} h for ${Math.round(km)} km`);
+  }
+});
+
+test('cities on a network but off the graph fall back to a stretched straight line', () => {
+  const a = { id: 'test-a', countryCode: 'FR' };
+  const b = { id: 'test-b', countryCode: 'DE' };
+  const t = trainTrip(a, b, 340)!;
+  assert.equal(t.timetabled, false);
+  assert.equal(t.km, 340 * FALLBACK_DETOUR);
+  assert.equal(t.hours, Math.round(((340 * FALLBACK_DETOUR) / 170 + STATION_HOURS) * 10) / 10);
+  assert.equal(trainTrip(a, { id: 'test-c', countryCode: 'US' }, 340), undefined, 'no shared network, no train');
+  assert.equal(trainTrip({ id: 'seoul', countryCode: 'KR' }, { id: 'tokyo', countryCode: 'JP' }, 1159), undefined);
+});
+
+test('a train-mode arrival day is timed by the train, not by the flight it replaced', () => {
+  // Before: arrival days were always timed with the auto-mode leg, so after a 10.6 h train from
+  // Madrid the Louvre was booked at 13:50 (the flight's arrival), and any arrival was capped at 16:00.
+  const t = planTrip({ destinations: ['Madrid', 'Paris', 'Rome'], days: 10, travelMode: 'train' });
+  for (const d of t.days.filter((x) => x.travel)) {
+    const leg = d.travel!;
+    assert.equal(leg.mode, 'train');
+    const arrives = 8 + leg.hours; // journeys leave at 08:00
+    for (const s of d.stops) {
+      const [h, m] = s.start.split(':').map(Number);
+      assert.ok(h + m / 60 >= arrives, `${d.city}: ${s.name} at ${s.start}, but the train gets in about ${arrives.toFixed(1)}`);
+    }
+    // More than a working day on the rails leaves no daytime sights.
+    if (leg.hours > 8) assert.ok(d.stops.every((s) => s.start >= '18:00'), `${d.city}: daytime stop after a ${leg.hours} h train`);
+  }
+});
+
+// The durations themselves are unverified (see the header of rail.ts and data/SCHEMA.md, "Rail
+// timetable"); this test only keeps the graph's shape sane, whatever the figures turn out to be.
+test('the rail graph is sane: links positive, listed once, symmetric, inside one network, each network connected', () => {
+  // Hubs are not destinations, so their country is given here; destination nodes use the dataset's.
+  const HUB_COUNTRY: Record<string, string> = { brussels: 'BE', milan: 'IT', verona: 'IT', frankfurt: 'DE', hamburg: 'DE', berlin: 'DE', vigo: 'ES' };
+  const country = new Map(allDestinations().map((d) => [d.id, d.countryCode]));
+  const networkOf = (id: string): string => {
+    const cc = country.get(id) ?? HUB_COUNTRY[id];
+    assert.ok(cc, `rail node ${id} is neither a destination nor a known hub: add it to HUB_COUNTRY`);
+    const net = RAIL_NETWORK[cc];
+    assert.ok(net, `rail node ${id} (${cc}) is in no rail network`);
+    return net;
+  };
+
+  // Every link: a real, positive, finite duration between two different known nodes, listed once
+  // (a-b and b-a would be two figures for one service), and inside a single network.
+  const seen = new Set<string>();
+  const linked = new Set<string>();
+  for (const [a, b, hours] of RAIL_LINKS) {
+    assert.ok(RAIL_NODES[a] && RAIL_NODES[b], `link ${a}-${b} names an unknown node`);
+    assert.notEqual(a, b, `link ${a}-${b} goes nowhere`);
+    assert.ok(Number.isFinite(hours) && hours > 0, `link ${a}-${b}: ${hours} h is not a positive duration`);
+    const pair = [a, b].sort().join('|');
+    assert.ok(!seen.has(pair), `link ${a}-${b} is listed twice (in one direction or the other)`);
+    seen.add(pair);
+    assert.equal(networkOf(a), networkOf(b), `link ${a}-${b} joins two networks`);
+    linked.add(a).add(b);
+  }
+  for (const id of Object.keys(RAIL_NODES)) assert.ok(linked.has(id), `rail node ${id} has no link`);
+
+  // Each network is one connected piece: a breadth-first walk from any node reaches every other.
+  const byNetwork = new Map<string, string[]>();
+  for (const id of Object.keys(RAIL_NODES)) byNetwork.set(networkOf(id), [...(byNetwork.get(networkOf(id)) ?? []), id]);
+  for (const [net, nodes] of byNetwork) {
+    const reached = new Set([nodes[0]]);
+    for (const queue = [nodes[0]]; queue.length; ) {
+      const at = queue.shift()!;
+      for (const [a, b] of RAIL_LINKS) {
+        const next = a === at ? b : b === at ? a : undefined;
+        if (next && !reached.has(next)) reached.add(next) && queue.push(next);
+      }
+    }
+    assert.deepEqual(nodes.filter((n) => !reached.has(n)), [], `the ${net} rail network is not connected from ${nodes[0]}`);
+  }
+
+  // Routes are symmetric: the same time, length and changes (reversed) in both directions.
+  const ids = Object.keys(RAIL_NODES);
+  let pairs = 0;
+  for (const a of ids) {
+    for (const b of ids) {
+      if (a >= b || networkOf(a) !== networkOf(b)) continue;
+      const there = railRoute(a, b);
+      const back = railRoute(b, a);
+      assert.ok(there && back, `${a} and ${b} share a network but have no route`);
+      assert.ok(there.hours > 0, `${a} to ${b}: ${there.hours} h`);
+      assert.equal(back.hours, there.hours, `${a}-${b}: ${there.hours} h one way, ${back.hours} h back`);
+      assert.ok(Math.abs(back.km - there.km) < 1e-6, `${a}-${b}: ${there.km} km one way, ${back.km} km back`);
+      assert.deepEqual([...back.via].reverse(), there.via, `${a}-${b}: changes differ by direction`);
+      pairs++;
+    }
+  }
+  const expected = [...byNetwork.values()].reduce((n, nodes) => n + (nodes.length * (nodes.length - 1)) / 2, 0);
+  assert.equal(pairs, expected, 'every pair of nodes on a network should have been checked');
+  assert.ok(pairs >= 250, `the graph should hold a few hundred pairs, got ${pairs}`);
+});

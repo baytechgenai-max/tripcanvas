@@ -1,0 +1,326 @@
+#!/usr/bin/env node
+// End-to-end smoke test: spawns the built server and speaks raw MCP JSON-RPC over stdio.
+// Usage: npm run build && node scripts/smoke.mjs
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const child = spawn(process.execPath, [join(root, 'backend', 'dist', 'index.js')], { stdio: ['pipe', 'pipe', 'inherit'] });
+
+let buf = '';
+let nextId = 1;
+const pending = new Map();
+
+child.stdout.on('data', (chunk) => {
+  buf += chunk;
+  let i;
+  while ((i = buf.indexOf('\n')) >= 0) {
+    const line = buf.slice(0, i).trim();
+    buf = buf.slice(i + 1);
+    if (!line) continue;
+    const msg = JSON.parse(line);
+    const p = pending.get(msg.id);
+    if (!p) continue;
+    pending.delete(msg.id);
+    if (msg.error) p.reject(new Error(JSON.stringify(msg.error)));
+    else p.resolve(msg.result);
+  }
+});
+
+const send = (m) => child.stdin.write(`${JSON.stringify(m)}\n`);
+const request = (method, params) =>
+  new Promise((res, rej) => {
+    const id = nextId++;
+    const timer = setTimeout(() => rej(new Error(`timeout waiting for ${method}`)), 10_000);
+    pending.set(id, {
+      resolve: (v) => {
+        clearTimeout(timer);
+        res(v);
+      },
+      reject: (e) => {
+        clearTimeout(timer);
+        rej(e);
+      },
+    });
+    send({ jsonrpc: '2.0', id, method, params });
+  });
+
+const VIEW = 'ui://tripcanvas/view.html';
+
+try {
+  const init = await request('initialize', {
+    protocolVersion: '2025-06-18',
+    capabilities: {},
+    clientInfo: { name: 'tripcanvas-smoke', version: '0.0.0' },
+  });
+  console.log(`initialize: ${init.serverInfo.name} ${init.serverInfo.version}, protocol ${init.protocolVersion}`);
+  send({ jsonrpc: '2.0', method: 'notifications/initialized' });
+
+  const { tools } = await request('tools/list', {});
+  const names = tools.map((t) => t.name).sort();
+  console.log(`tools: ${names.join(', ')}`);
+  assert.deepEqual(names, ['explore_destinations', 'export_trip', 'get_destination', 'plan_trip']);
+  for (const name of ['plan_trip', 'explore_destinations']) {
+    const tool = tools.find((t) => t.name === name);
+    assert.equal(tool._meta?.ui?.resourceUri, VIEW, `${name} must point at the view`);
+  }
+  for (const name of ['plan_trip', 'explore_destinations', 'export_trip']) {
+    const tool = tools.find((t) => t.name === name);
+    assert.equal(tool.inputSchema?.type, 'object');
+    assert.equal(tool.annotations?.readOnlyHint, true, `${name} should be read-only`);
+    assert.equal(tool.annotations?.openWorldHint, false, `${name} should be closed-world`);
+  }
+  const plain = tools.find((t) => t.name === 'get_destination');
+  assert.equal(plain._meta?.ui, undefined, 'get_destination has no UI');
+
+  const plan = await request('tools/call', {
+    name: 'plan_trip',
+    arguments: { destinations: ['Tokyo', 'Kyoto'], days: 6, month: 4, interests: ['food'] },
+  });
+  assert.ok(!plan.isError, 'plan_trip should succeed');
+  const trip = plan.structuredContent;
+  assert.equal(trip.kind, 'trip');
+  assert.equal(trip.totalDays, 6);
+  assert.equal(trip.days.length, 6);
+  // Unverified figures ship labelled as estimates, in the data and in the text.
+  assert.equal(trip.dataQuality?.estimates, true, 'plan_trip carries dataQuality');
+  assert.equal(trip.dataQuality.railTimesVerified, false);
+  assert.match(plan.content[0].text, /sights are checked against a source; the rest, and all train times, are unverified estimates\.$/);
+  console.log(`plan_trip: ${trip.title}, ${trip.totals.stops} stops, $${trip.budget.total} (${trip.budget.tier})`);
+  console.log(plan.content[0].text.split('\n').slice(0, 5).join('\n'));
+
+  const bad = await request('tools/call', { name: 'plan_trip', arguments: { destinations: ['Atlantis'] } });
+  assert.equal(bad.isError, true, 'unknown city should be a tool error');
+  console.log(`plan_trip (unknown city): ${bad.content[0].text}`);
+
+  // Country names and everyday interest words work on the built server too.
+  const country = await request('tools/call', {
+    name: 'plan_trip',
+    arguments: { destinations: 'Vietnam and Korea', days: 8, interests: 'temples and street food' },
+  });
+  assert.ok(!country.isError, country.content?.[0]?.text);
+  assert.deepEqual(country.structuredContent.cities.map((c) => c.name), ['Hanoi', 'Seoul']);
+  assert.deepEqual(country.structuredContent.request.interests, ['temple', 'food']);
+  assert.match(country.content[0].text, /"Vietnam" is a country, so the plan uses Hanoi/, 'country resolution should be explained');
+  // An unknown place inside a known country is reported, with that country's cities as suggestions.
+  const nap = await request('tools/call', { name: 'plan_trip', arguments: { destinations: ['Naples, Italy'] } });
+  assert.equal(nap.isError, true);
+  assert.match(nap.content[0].text, /Did you mean: .*Rome/, 'suggestions should name the country\'s cities');
+  // An interest that matches nothing is said, not dropped.
+  const odd = await request('tools/call', { name: 'plan_trip', arguments: { destinations: ['Rome'], days: 2, interests: 'food, quidditch' } });
+  assert.ok(!odd.isError);
+  assert.match(odd.content[0].text, /No sights are tagged "quidditch"/);
+  // The train option prices the trip and keeps the flight as the alternative.
+  const rail = await request('tools/call', {
+    name: 'plan_trip',
+    arguments: { destinations: ['Madrid', 'Paris'], days: 6, travelMode: 'train' },
+  });
+  assert.ok(!rail.isError);
+  assert.equal(rail.structuredContent.legs[0].mode, 'train');
+  assert.equal(rail.structuredContent.legs[0].alternatives?.[0]?.mode, 'flight');
+  console.log(`plan_trip (train): ${rail.content[0].text.split('\n')[1]}`);
+
+  // Text-only hosts must still be told when to leave for a day trip.
+  const lisbon = await request('tools/call', { name: 'plan_trip', arguments: { destinations: ['Lisbon'], days: 4 } });
+  assert.ok(!lisbon.isError);
+  assert.match(lisbon.content[0].text, /Sintra.*Day trip: leave Lisbon by about \d\d:\d\d/, 'the day-trip note should be in the text summary');
+  assert.ok(!lisbon.content[0].text.includes('=>') && !lisbon.content[0].text.includes('${'), 'plan text contains code');
+
+  const explore = await request('tools/call', {
+    name: 'explore_destinations',
+    arguments: { month: 10, interests: ['food', 'history'], maxDailyUSD: 150, limit: 5 },
+  });
+  assert.equal(explore.structuredContent.kind, 'explore');
+  assert.ok(explore.structuredContent.results.length > 0);
+  // The text summary must be real rows: one numbered line per result, naming it, with no code in it.
+  const exploreLines = explore.content[0].text.split('\n');
+  const first = explore.structuredContent.results[0];
+  assert.ok(exploreLines[1].startsWith(`1. ${first.name}, ${first.country}.`), `unexpected explore text: ${exploreLines[1]}`);
+  assert.ok(!explore.content[0].text.includes('=>') && !explore.content[0].text.includes('${'), 'explore text contains code');
+  assert.equal((exploreLines[1].match(/\/day per person/g) ?? []).length, 1, 'the daily cost should be stated once');
+  console.log(`explore_destinations: ${explore.structuredContent.results.map((r) => r.name).join(', ')}`);
+
+  const dest = await request('tools/call', { name: 'get_destination', arguments: { name: 'Lisboa' } });
+  assert.ok(!dest.isError);
+  assert.ok(dest.content[0].text.startsWith('Lisbon, Portugal:'), 'get_destination text should be a readable brief');
+  assert.ok(dest.content[0].text.includes('Sights:') && !dest.content[0].text.trimStart().startsWith('{'));
+  console.log(`get_destination: ${dest.structuredContent.destination.name}`);
+
+  // Hostile input (round 3): 'constructor' reached Object.prototype and came back as the exception's
+  // text ("alias.split is not a function"); 3000 unknown interests came back in a 1.9 MB answer.
+  for (const [name, args] of [
+    ['get_destination', { name: 'constructor' }],
+    ['plan_trip', { destinations: ['Rome', 'constructor'] }],
+  ]) {
+    const r = await request('tools/call', { name, arguments: args });
+    assert.equal(r.isError, true, `${name} constructor should be a tool error`);
+    assert.match(r.content[0].text, /^Not in the TripCanvas dataset yet: constructor\./, r.content[0].text);
+  }
+  // Round 4: every tool's input has size limits. Round 3's flood (3000 interests of 200+ characters)
+  // is now refused at validation, naming the field and the limit, without echoing the input...
+  const flood = Array.from({ length: 3000 }, (_, i) => `nope${i}${'x'.repeat(200)}\u0000‮`);
+  for (const [name, args] of [
+    ['plan_trip', { destinations: ['Lisbon'], interests: flood }],
+    ['explore_destinations', { interests: flood }],
+    ['get_destination', { name: 'x'.repeat(5_000_000) }],
+  ]) {
+    const t0 = performance.now();
+    const r = await request('tools/call', { name, arguments: args });
+    const ms = performance.now() - t0;
+    assert.equal(r.isError, true, `${name}: oversized input should be refused`);
+    assert.match(r.content[0].text, /^Input validation error: Invalid arguments for tool \w+: (interests: at most 40 items|name: at most 200 characters)$/, r.content[0].text);
+    assert.ok(ms < 2000, `${name}: refused in ${ms.toFixed(0)} ms`);
+  }
+  // ...and inside the limits the engine still reads 24 interests, says what it left out and echoes
+  // no control characters.
+  const forty = Array.from({ length: 40 }, (_, i) => `nope${i}${'x'.repeat(190)}\u0000‮`);
+  for (const [name, args] of [
+    ['plan_trip', { destinations: ['Lisbon'], interests: forty }],
+    ['explore_destinations', { interests: forty }],
+  ]) {
+    const r = await request('tools/call', { name, arguments: args });
+    assert.ok(!r.isError, name);
+    const size = JSON.stringify(r).length;
+    assert.ok(size < 40_000, `${name}: ${size} bytes for 40 unknown interests`);
+    assert.doesNotMatch(r.content[0].text, /[\u0000‮]/, `${name}: control characters echoed`);
+    assert.match(r.content[0].text, /Only the first 24 interests were read; 16 more were left out\./);
+  }
+  console.log('hostile input: prototype names are unknown places, oversized input refused at validation, 40 interests answered in under 40 kB, no control characters echoed');
+
+  const ics = await request('tools/call', {
+    name: 'export_trip',
+    arguments: { destinations: ['Tokyo', 'Kyoto'], days: 6, startDate: '2027-04-05', format: 'ics' },
+  });
+  assert.ok(!ics.isError, 'export_trip should succeed');
+  assert.ok(ics.structuredContent.text.startsWith('BEGIN:VCALENDAR'));
+  const noDate = await request('tools/call', {
+    name: 'export_trip',
+    arguments: { destinations: ['Tokyo'], days: 2, format: 'ics' },
+  });
+  assert.equal(noDate.isError, true, 'a calendar without dates should be a tool error');
+  console.log(`export_trip: ${ics.structuredContent.filename}, ${ics.structuredContent.text.split('BEGIN:VEVENT').length - 1} events`);
+
+  const { prompts } = await request('prompts/list', {});
+  assert.deepEqual(prompts.map((p) => p.name).sort(), ['plan-a-trip', 'where-to-go']);
+  const prompt = await request('prompts/get', { name: 'plan-a-trip', arguments: { destinations: 'Tokyo, Kyoto', days: '6' } });
+  assert.match(prompt.messages[0].content.text, /plan_trip/);
+  console.log(`prompts: ${prompts.map((p) => p.name).join(', ')}`);
+
+  const { resources } = await request('resources/list', {});
+  assert.ok(resources.some((r) => r.uri === VIEW), 'view resource must be listed');
+  const read = await request('resources/read', { uri: VIEW });
+  const item = read.contents[0];
+  assert.equal(item.mimeType, 'text/html;profile=mcp-app');
+  assert.ok(item.text.length > 50_000, 'view should be the built single-file app');
+  // Budget: 347 kB on 2026-12-12 (was 386 kB before the land outline was packed); this leaves
+  // room for features but catches the outline going back to JSON (+32 kB) or a stray dependency.
+  assert.ok(item.text.length < 370_000, `view is ${item.text.length} bytes; keep it under the size budget`);
+  assert.ok(!/<script[^>]+src="https?:/i.test(item.text) && !/<link[^>]+href="https?:/i.test(item.text), 'the view must not load external assets');
+  console.log(`resource: ${item.mimeType}, ${(item.text.length / 1024).toFixed(0)} kB`);
+
+  // The same server over Streamable HTTP, stateless, as a web host would call it, on a port the
+  // OS picks (a fixed port could reach a stale server left by another run and pass on its answers).
+  const { startServer } = await import('./free-port.mjs');
+  const { child: http, port, url } = await startServer(join(root, 'backend', 'dist', 'index.js'));
+  try {
+    const res = await fetch(`${url}/mcp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 99, method: 'tools/call', params: { name: 'explore_destinations', arguments: { region: 'asia', limit: 2 } } }),
+    });
+    const body = await res.text();
+    const data = body.split('\n').find((l) => l.startsWith('data: '));
+    const msg = JSON.parse(data ? data.slice(6) : body);
+    assert.equal(msg.result.structuredContent.results.length, 2, 'HTTP tool call failed');
+    // Stateless: no server stream (GET) and no session to end (DELETE) -> 405, which clients
+    // accept; a 404 made the SDK client report "Failed to open SSE stream" on every connection.
+    for (const method of ['GET', 'DELETE']) {
+      const r = await fetch(`${url}/mcp`, { method, headers: { Accept: 'text/event-stream' } });
+      await r.text();
+      assert.equal(r.status, 405, `${method} /mcp should answer 405, got ${r.status}`);
+      assert.equal(r.headers.get('allow'), 'POST', `${method} /mcp should name POST in Allow`);
+    }
+    // The MCP SDK's own client connects, lists the tools and calls one without reporting errors.
+    const { Client, StreamableHTTPClientTransport } = await import('@modelcontextprotocol/client');
+    const errors = [];
+    const client = new Client({ name: 'tripcanvas-smoke', version: '0' });
+    client.onerror = (e) => errors.push(e.message);
+    await client.connect(new StreamableHTTPClientTransport(new URL(`${url}/mcp`)));
+    const listed = await client.listTools();
+    const called = await client.callTool({ name: 'explore_destinations', arguments: { limit: 1 } });
+    // The client opens its server stream in the background after the handshake: give it a moment.
+    await new Promise((r) => setTimeout(r, 300));
+    await client.close();
+    assert.equal(listed.tools.length, 4, 'the SDK client should list four tools');
+    assert.ok(!called.isError, 'the SDK client tool call failed');
+    assert.deepEqual(errors, [], 'the SDK client reported errors');
+    // fetch() silently drops a custom Host header, so the check goes through node:http.
+    const { request } = await import('node:http');
+    const blockedStatus = await new Promise((resolve, reject) => {
+      const req = request({ host: '127.0.0.1', port, path: '/health', headers: { Host: 'evil.example.com' } }, (r) => {
+        r.resume();
+        resolve(r.statusCode);
+      });
+      req.on('error', reject);
+      req.end();
+    });
+    assert.equal(blockedStatus, 403, 'foreign Host header should be rejected');
+    // A malformed or oversized body gets a JSON-RPC error, not Express's HTML page (which carries
+    // the stack and local paths outside production).
+    for (const [what, body, status, code] of [
+      ['malformed JSON', '{bad', 400, -32700],
+      ['a body over 100 kB', JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: { pad: 'x'.repeat(150_000) } }), 413, -32600],
+    ]) {
+      const r = await fetch(`${url}/mcp`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' }, body });
+      const text = await r.text();
+      assert.equal(r.status, status, `${what} should answer ${status}, got ${r.status}`);
+      assert.equal(JSON.parse(text).error?.code, code, `${what} should get JSON-RPC error ${code}: ${text.slice(0, 120)}`);
+      if (status === 413) assert.match(JSON.parse(text).error.message, /the limit is 100 kB/, text);
+    }
+    // Size limits over HTTP: a request at every schema limit at once fits the 100 kB body cap and is
+    // planned; one field over its limit gets the same validation error as over stdio.
+    const callHttp = async (args) => {
+      const r = await fetch(`${url}/mcp`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 7, method: 'tools/call', params: { name: 'plan_trip', arguments: args } }),
+      });
+      const t = await r.text();
+      const line = t.split('\n').find((l) => l.startsWith('data: '));
+      return { status: r.status, msg: JSON.parse(line ? line.slice(6) : t) };
+    };
+    const pad = (s, n) => s + ' '.repeat(n - s.length);
+    const maximal = {
+      destinations: Array.from({ length: 12 }, (_, i) => ({ query: pad(['Rome', 'Florence', 'Venice', 'Paris'][i % 4], 200), days: 1 })),
+      interests: Array.from({ length: 40 }, (_, i) => pad(`food${i}`, 200)),
+      excludePois: Array.from({ length: 200 }, (_, i) => pad(`p${i}`, 200)),
+      startDate: pad('2027-05-01', 200),
+    };
+    const atLimit = await callHttp(maximal);
+    assert.equal(atLimit.status, 200, `a request at every limit should fit the body cap, got ${atLimit.status}`);
+    assert.ok(!atLimit.msg.result.isError, atLimit.msg.result.content?.[0]?.text);
+    const over = await callHttp({ ...maximal, interests: [...maximal.interests, 'food'] });
+    assert.equal(over.msg.result.isError, true, 'an oversized field over HTTP should be refused');
+    assert.match(over.msg.result.content[0].text, /interests: at most 40 items/);
+    // A second server on a taken port must fail loudly, not print "listening" and exit 0.
+    const clash = spawn(process.execPath, [join(root, 'backend', 'dist', 'index.js'), '--http', '--port', String(port)], { stdio: ['ignore', 'ignore', 'pipe'] });
+    let clashErr = '';
+    clash.stderr.on('data', (d) => (clashErr += d));
+    const clashCode = await new Promise((resolve) => clash.once('exit', resolve));
+    assert.equal(clashCode, 1, `a server on a taken port should exit 1, got ${clashCode}: ${clashErr}`);
+    assert.ok(!/listening/.test(clashErr), `a server on a taken port claimed to listen: ${clashErr}`);
+    console.log('http transport: tool call ok, GET/DELETE 405, SDK client clean, foreign Host rejected, bad bodies get JSON-RPC errors, size limits hold, port clash exits 1');
+  } finally {
+    http.kill();
+  }
+
+  console.log('\nSMOKE OK');
+  child.kill();
+  process.exit(0);
+} catch (e) {
+  console.error(`\nSMOKE FAILED: ${e.message}`);
+  child.kill();
+  process.exit(1);
+}

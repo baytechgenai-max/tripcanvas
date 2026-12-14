@@ -1,0 +1,205 @@
+[
+  {
+    "id": "kuala-lumpur-petronas-twin-towers",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/petronas-twin-towers-malaysia-22800.html",
+    "note": ""
+  },
+  {
+    "id": "kuala-lumpur-batu-caves",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.geodatos.net/en/coordinates/malaysia/batu-caves",
+    "note": ""
+  },
+  {
+    "id": "kuala-lumpur-merdeka-square",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.wikipedia.org/wiki/Dataran_Merdeka",
+    "note": ""
+  },
+  {
+    "id": "kuala-lumpur-tower",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/kuala-lumpur-tower-kuala-lumpur-malaysia-22528.html",
+    "note": ""
+  },
+  {
+    "id": "kuala-lumpur-thean-hou-temple",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Thean_Hou_Temple",
+    "note": ""
+  },
+  {
+    "id": "kuala-lumpur-central-market",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.wikipedia.com/wiki/Pasar_Seni",
+    "note": ""
+  },
+  {
+    "id": "kuala-lumpur-jalan-alor",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "Web search results for Jalan Alor (travel.sygic.com, aroundus.com, penang-traveltips.com)",
+    "note": "Sources cluster around 3.1457-3.1464, 101.7087-101.7096; file is within about 300 m, inside the 1 km street tolerance."
+  },
+  {
+    "id": "kuala-lumpur-islamic-arts-museum",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Islamic_Arts_Museum_Malaysia",
+    "note": ""
+  },
+  {
+    "id": "kuala-lumpur-national-mosque",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Mosque_of_Malaysia",
+    "note": ""
+  },
+  {
+    "id": "kuala-lumpur-klcc-park",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.wikipedia.org/wiki/KLCC_Park",
+    "note": ""
+  },
+  {
+    "id": "kuala-lumpur-bukit-bintang",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/bukit-bintang-kuala-lumpur-federal-territory-of-kuala-lumpur-malaysia-13523.html",
+    "note": ""
+  },
+  {
+    "id": "kuala-lumpur-little-india-brickfields",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Brickfields,_Kuala_Lumpur",
+    "note": ""
+  },
+  {
+    "id": "ho-chi-minh-city-ben-thanh-market",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://latitude.to/articles-by-country/vn/vietnam/18840/ben-thanh-market",
+    "note": ""
+  },
+  {
+    "id": "ho-chi-minh-city-war-remnants-museum",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.wikipedia.org/wiki/War_Remnants_Museum",
+    "note": ""
+  },
+  {
+    "id": "ho-chi-minh-city-independence-palace",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/independence-palace-ho-chi-minh-city-vietnam-1279.html",
+    "note": "Search results give 10.7769, 106.6953, matching the file."
+  },
+  {
+    "id": "ho-chi-minh-city-central-post-office",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.com/wiki/Saigon_Central_Post_Office",
+    "note": "Wikipedia gives 10.7800, 106.7000; Atlas Obscura gives 10.7799, 106.6999."
+  },
+  {
+    "id": "ho-chi-minh-city-notre-dame-cathedral",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.com/wiki/Notre-Dame_Saigon",
+    "note": "Sources give about 10.7797, 106.6990; file is about 20 m away."
+  },
+  {
+    "id": "ho-chi-minh-city-cu-chi-tunnels",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://travel.sygic.com/en/poi/cu-chi-tunnels-poi:21985",
+    "note": "File matches the Ben Dinh site: Sygic gives 11.0629, 106.5292 (about 240 m away) and thesmartlocal.com gives 11.0622, 106.5295 (about 185 m). latitude.to gives 11.0566, 106.5223 (about 830 m). The separate Ben Duoc site is near 11.1425, 106.4624."
+  },
+  {
+    "id": "ho-chi-minh-city-bui-vien",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/B%C3%B9i_Vi%E1%BB%87n_Street",
+    "note": "Wikipedia gives 10.7674, 106.6940; file is about 35 m away."
+  },
+  {
+    "id": "ho-chi-minh-city-bitexco-skydeck",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://wikipedia.com/wiki/Bitexco_Financial_Tower",
+    "note": "Sources give 10.7717, 106.7044."
+  },
+  {
+    "id": "ho-chi-minh-city-thien-hau-temple",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.com/wiki/Thien_Hau_Temple_(Cholon)",
+    "note": "Wikipedia gives 10.7529, 106.6612."
+  },
+  {
+    "id": "ho-chi-minh-city-binh-tay-market",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.com/wiki/Binh_Tay_Market",
+    "note": "Sources give 10.7494, 106.6511; file is about 45 m away."
+  },
+  {
+    "id": "ho-chi-minh-city-fine-arts-museum",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ho_Chi_Minh_City_Museum_of_Fine_Arts",
+    "note": "Wikipedia gives 10.7694, 106.7000."
+  },
+  {
+    "id": "ho-chi-minh-city-nguyen-hue",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://Www.wikipedia.org/wiki/Nguy%E1%BB%85n_Hu%E1%BB%87_Boulevard",
+    "note": "Sources give 10.7741, 106.7036 for the boulevard."
+  },
+  {
+    "id": "busan-haeundae-beach",
+    "checked": "2026-12-05",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Haeundae_Beach",
+    "note": "Wikipedia gives 35.15855, 129.16053, about 6 m from the dataset point."
+  },
+  {
+    "id": "busan-gamcheon-culture-village",
+    "checked": "2026-12-05",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Gamcheon_Culture_Village",
+    "note": "Wikipedia gives 35.097, 129.009, about 70 m away; Mapcarta gives 35.09629, 129.0088, closer still."
+  },
+  {
+    "id": "mumbai-gateway-of-india",
+    "checked": "2026-12-05",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Gateway_of_India",
+    "note": "Wikipedia gives 18.9219826, 72.8346581, about 2 m from the dataset point."
+  },
+  {
+    "id": "mumbai-elephanta-caves",
+    "checked": "2026-12-05",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Elephanta_Caves",
+    "note": "Wikipedia gives 18.96333, 72.93139, essentially identical to the dataset point. The cited page did not state opening days, so the Monday closure is neither confirmed nor contradicted."
+  },
+  {
+    "id": "mumbai-dhobi-ghat",
+    "checked": "2026-12-05",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dhobi_Ghat_(Mumbai)",
+    "note": "Wikipedia gives 18.982922, 72.825408, about 27 m from the dataset point."
+  }
+]

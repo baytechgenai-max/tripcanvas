@@ -1,0 +1,289 @@
+[
+  {
+    "id": "porto",
+    "name": "Porto",
+    "aliases": ["Oporto"],
+    "country": "Portugal",
+    "countryCode": "PT",
+    "region": "europe",
+    "lat": 41.1579,
+    "lon": -8.6291,
+    "timezone": "Europe/Lisbon",
+    "currency": "EUR",
+    "languages": ["Portuguese"],
+    "airport": "OPO",
+    "tagline": "Port wine cellars, tiled churches and a riverfront that glows at sunset.",
+    "tags": ["food", "culture", "history", "architecture", "city", "photography", "budget"],
+    "bestMonths": [4, 5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [14, 15, 17, 18, 20, 23, 25, 26, 24, 21, 17, 15],
+      "rainyDays": [14, 12, 11, 11, 9, 5, 2, 2, 5, 10, 13, 14]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 45, "food": 22, "transport": 5, "activities": 8 },
+      "mid": { "stay": 110, "food": 50, "transport": 10, "activities": 20 },
+      "luxury": { "stay": 300, "food": 110, "transport": 30, "activities": 55 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "porto-ribeira", "name": "Ribeira", "lat": 41.1408, "lon": -8.6131, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["food", "nightlife", "photography"], "neighborhood": "Ribeira", "blurb": "The old riverside quarter of arcaded houses and cafe terraces; eat early or late to dodge the tour groups." },
+      { "id": "porto-dom-luis-bridge", "name": "Dom Luis I Bridge", "lat": 41.1395, "lon": -8.6090, "category": "landmark", "durationHours": 0.75, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "photography", "history"], "neighborhood": "Ribeira", "blurb": "Two-deck iron bridge of 1886; walk the top deck to Gaia for the classic look back at the riverfront." },
+      { "id": "porto-livraria-lello", "name": "Livraria Lello", "lat": 41.1469, "lon": -8.6148, "category": "experience", "durationHours": 1, "costUSD": 8, "bestTime": "morning", "tags": ["culture", "architecture"], "neighborhood": "Cedofeita", "blurb": "Ornate 1906 bookshop with a red staircase; timed tickets sell out, so book online and arrive at opening." },
+      { "id": "porto-sao-bento-station", "name": "Sao Bento Station", "lat": 41.1456, "lon": -8.6106, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "photography", "history"], "neighborhood": "Se", "blurb": "Working station whose tiled hall shows Portuguese history in 20,000 azulejos; quietest before 9:00." },
+      { "id": "porto-cathedral", "name": "Porto Cathedral", "lat": 41.1427, "lon": -8.6111, "category": "landmark", "durationHours": 1, "costUSD": 3, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Se", "blurb": "Romanesque fortress cathedral above the river; the tiled cloister and terrace view are worth the small fee." },
+      { "id": "porto-clerigos-tower", "name": "Clerigos Tower", "lat": 41.1457, "lon": -8.6145, "category": "viewpoint", "durationHours": 1, "costUSD": 9, "bestTime": "afternoon", "tags": ["architecture", "photography", "history"], "neighborhood": "Cedofeita", "blurb": "Baroque tower with 240 steps to the best rooftop view of the old town; climb late afternoon for softer light." },
+      { "id": "porto-bolhao-market", "name": "Mercado do Bolhao", "lat": 41.1492, "lon": -8.6065, "category": "market", "durationHours": 1, "costUSD": 5, "bestTime": "morning", "closedDays": [0], "tags": ["food", "shopping"], "neighborhood": "Baixa", "blurb": "Restored 19th-century market with produce, bacalhau and cheap tascas; closed Sundays, liveliest before noon." },
+      { "id": "porto-bolsa-palace", "name": "Palacio da Bolsa", "lat": 41.1414, "lon": -8.6151, "category": "landmark", "durationHours": 1, "costUSD": 13, "bestTime": "afternoon", "tags": ["architecture", "history", "culture"], "neighborhood": "Ribeira", "blurb": "Neoclassical stock exchange with a gilded Moorish hall; visits are by guided tour, roughly every half hour." },
+      { "id": "porto-gaia-cellars", "name": "Port Wine Cellars of Gaia", "lat": 41.1377, "lon": -8.6139, "category": "food", "durationHours": 2, "costUSD": 20, "bestTime": "afternoon", "tags": ["food", "history", "culture"], "neighborhood": "Vila Nova de Gaia", "blurb": "Port lodges across the river run cellar tours and tastings; book one tasting rather than three to pace yourself." },
+      { "id": "porto-serralves", "name": "Museu de Serralves", "lat": 41.1590, "lon": -8.6590, "category": "museum", "durationHours": 2.5, "costUSD": 20, "bestTime": "afternoon", "closedDays": [1], "tags": ["art", "nature", "architecture"], "neighborhood": "Lordelo do Ouro", "blurb": "Art deco villa, contemporary museum and sculpture park; closed Mondays and the garden alone needs an hour." },
+      { "id": "porto-foz-do-douro", "name": "Foz do Douro", "lat": 41.1489, "lon": -8.6772, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["beach", "nature", "photography"], "neighborhood": "Foz do Douro", "blurb": "Where the Douro meets the Atlantic: a seafront promenade, lighthouse and sunset bars; tram 1 comes here." },
+      { "id": "porto-matosinhos", "name": "Matosinhos Seafront", "lat": 41.1775, "lon": -8.6895, "category": "food", "durationHours": 2, "costUSD": 28, "bestTime": "afternoon", "tags": ["food", "beach", "budget"], "neighborhood": "Matosinhos", "blurb": "Fishing port with grilled-fish restaurants facing the beach; pick a full room of locals and order the catch." }
+    ],
+    "tips": [
+      "The vintage tram 1 runs along the river to Foz for about 3 euros; it beats the bus for the views.",
+      "Port cellars are in Gaia, not Porto: cross the upper deck of the Luis I bridge and walk down.",
+      "Many restaurants close on Sunday and Monday; book dinner ahead from May to September."
+    ]
+  },
+  {
+    "id": "madrid",
+    "name": "Madrid",
+    "aliases": ["Madrid"],
+    "country": "Spain",
+    "countryCode": "ES",
+    "region": "europe",
+    "lat": 40.4168,
+    "lon": -3.7038,
+    "timezone": "Europe/Madrid",
+    "currency": "EUR",
+    "languages": ["Spanish"],
+    "airport": "MAD",
+    "tagline": "Grand art museums, late-night tapas and a royal heart that never sleeps.",
+    "tags": ["art", "culture", "food", "nightlife", "history", "city", "architecture"],
+    "bestMonths": [3, 4, 5, 9, 10],
+    "climate": {
+      "avgHighC": [10, 12, 16, 18, 23, 29, 33, 32, 27, 20, 14, 10],
+      "rainyDays": [6, 5, 5, 7, 6, 3, 1, 1, 3, 6, 6, 6]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 55, "food": 28, "transport": 8, "activities": 12 },
+      "mid": { "stay": 150, "food": 60, "transport": 12, "activities": 30 },
+      "luxury": { "stay": 400, "food": 150, "transport": 40, "activities": 80 }
+    },
+    "minDays": 3,
+    "idealDays": 4,
+    "pois": [
+      { "id": "madrid-prado", "name": "Prado Museum", "lat": 40.4138, "lon": -3.6921, "category": "museum", "durationHours": 3, "costUSD": 15, "bestTime": "morning", "tags": ["art", "history", "culture"], "neighborhood": "Paseo del Prado", "blurb": "Velazquez, Goya and Bosch in Spain's greatest gallery; free 18:00-20:00, but go at opening with a booked ticket." },
+      { "id": "madrid-royal-palace", "name": "Royal Palace of Madrid", "lat": 40.4179, "lon": -3.7143, "category": "landmark", "durationHours": 2.5, "costUSD": 15, "bestTime": "morning", "tags": ["history", "architecture", "luxury"], "neighborhood": "Palacio", "blurb": "3,000 rooms of royal excess plus a fine armory; parts close for state events, so book the first slot." },
+      { "id": "madrid-plaza-mayor", "name": "Plaza Mayor", "lat": 40.4155, "lon": -3.7074, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "history", "food"], "neighborhood": "Centro", "blurb": "Arcaded square of 1619 with frescoed facades; the cafes are touristy, so have one drink and move on." },
+      { "id": "madrid-retiro-park", "name": "Retiro Park", "lat": 40.4153, "lon": -3.6845, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "romance", "family"], "neighborhood": "Retiro", "blurb": "Royal park with a boating lake, crystal palace and peacocks; rent a rowboat late afternoon on weekdays." },
+      { "id": "madrid-reina-sofia", "name": "Reina Sofia Museum", "lat": 40.4080, "lon": -3.6946, "category": "museum", "durationHours": 2, "costUSD": 12, "bestTime": "afternoon", "closedDays": [2], "tags": ["art", "culture"], "neighborhood": "Atocha", "blurb": "Modern Spanish art with Picasso's Guernica as the draw; closed Tuesdays and no photos in that room." },
+      { "id": "madrid-san-miguel-market", "name": "Mercado de San Miguel", "lat": 40.4154, "lon": -3.7089, "category": "market", "durationHours": 1.5, "costUSD": 20, "bestTime": "evening", "tags": ["food", "nightlife"], "neighborhood": "Centro", "blurb": "Gourmet market hall of tapas counters and vermouth; busy after 20:00, so arrive at 19:00 to get a seat." },
+      { "id": "madrid-puerta-del-sol", "name": "Puerta del Sol", "lat": 40.4169, "lon": -3.7035, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["city", "history"], "neighborhood": "Centro", "blurb": "Kilometre zero of Spain's roads and the city's meeting point; pair it with a walk down Gran Via." },
+      { "id": "madrid-thyssen", "name": "Thyssen-Bornemisza Museum", "lat": 40.4161, "lon": -3.6950, "category": "museum", "durationHours": 2, "costUSD": 14, "bestTime": "afternoon", "closedDays": [1], "tags": ["art", "culture"], "neighborhood": "Paseo del Prado", "blurb": "Private collection running from Duccio to Pop Art; closed Mondays and far quieter than the Prado." },
+      { "id": "madrid-gran-via", "name": "Gran Via", "lat": 40.4200, "lon": -3.7058, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "nightlife", "photography"], "neighborhood": "Centro", "blurb": "1920s boulevard of ornate facades, shops and rooftop bars; walk it after dark when the signs are lit." },
+      { "id": "madrid-templo-debod", "name": "Templo de Debod", "lat": 40.4240, "lon": -3.7177, "category": "viewpoint", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["history", "photography", "romance"], "neighborhood": "Moncloa", "blurb": "Egyptian temple gifted in 1968, in a park with the best west-facing sunset view of the palace." },
+      { "id": "madrid-san-gines", "name": "Chocolateria San Gines", "lat": 40.4168, "lon": -3.7068, "category": "food", "durationHours": 1, "costUSD": 6, "bestTime": "evening", "tags": ["food", "culture", "history"], "neighborhood": "Centro", "blurb": "Churros and thick chocolate since 1894, now round the clock; go after midnight or mid-afternoon to skip queues." },
+      { "id": "madrid-toledo", "name": "Toledo", "lat": 39.8569, "lon": -4.0236, "category": "landmark", "durationHours": 5, "costUSD": 45, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Toledo", "blurb": "Walled medieval city 35 minutes by high-speed train; the cathedral and maze of lanes fill a half day." }
+    ],
+    "tips": [
+      "Museums are free in their last hours; the Prado is free 18:00-20:00 from Monday to Saturday.",
+      "Dinner starts at 21:00 or later; restaurants are calm at 19:00 if you want to eat early.",
+      "Get a 10-trip Metrobus ticket for the metro and buses; single tickets cost more.",
+      "Watch bags on Sol and Gran Via; pickpockets work the crowds."
+    ]
+  },
+  {
+    "id": "seville",
+    "name": "Seville",
+    "aliases": ["Sevilla"],
+    "country": "Spain",
+    "countryCode": "ES",
+    "region": "europe",
+    "lat": 37.3891,
+    "lon": -5.9845,
+    "timezone": "Europe/Madrid",
+    "currency": "EUR",
+    "languages": ["Spanish"],
+    "airport": "SVQ",
+    "tagline": "Orange-blossom squares, Moorish palaces and flamenco after dark.",
+    "tags": ["history", "architecture", "food", "culture", "romance", "photography", "city"],
+    "bestMonths": [3, 4, 5, 10, 11],
+    "climate": {
+      "avgHighC": [16, 18, 21, 23, 27, 32, 36, 35, 31, 25, 20, 16],
+      "rainyDays": [6, 5, 5, 6, 4, 1, 0, 0, 2, 5, 6, 7]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 45, "food": 25, "transport": 6, "activities": 10 },
+      "mid": { "stay": 120, "food": 50, "transport": 10, "activities": 25 },
+      "luxury": { "stay": 320, "food": 120, "transport": 30, "activities": 60 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "seville-real-alcazar", "name": "Real Alcazar", "lat": 37.3830, "lon": -5.9903, "category": "landmark", "durationHours": 2.5, "costUSD": 16, "bestTime": "morning", "tags": ["history", "architecture", "art"], "neighborhood": "Santa Cruz", "blurb": "Moorish palace of tiled courtyards and gardens; take the first entry and see the upper rooms before the crowds." },
+      { "id": "seville-cathedral", "name": "Seville Cathedral and Giralda", "lat": 37.3859, "lon": -5.9930, "category": "landmark", "durationHours": 2, "costUSD": 13, "bestTime": "morning", "tags": ["architecture", "history", "art"], "neighborhood": "Centro", "blurb": "The world's largest Gothic cathedral, with Columbus's tomb and a 35-ramp climb up the Giralda; go before 11:00 mass." },
+      { "id": "seville-plaza-de-espana", "name": "Plaza de Espana", "lat": 37.3772, "lon": -5.9869, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "romance", "photography"], "neighborhood": "Maria Luisa Park", "blurb": "Curving 1929 pavilion with a canal and tiled benches for every province; row a boat in the late afternoon." },
+      { "id": "seville-santa-cruz", "name": "Santa Cruz Quarter", "lat": 37.3860, "lon": -5.9905, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["city", "history", "food"], "neighborhood": "Santa Cruz", "blurb": "Whitewashed old Jewish quarter of narrow alleys and orange trees; get lost, then find a plaza for tapas." },
+      { "id": "seville-metropol-parasol", "name": "Metropol Parasol", "lat": 37.3933, "lon": -5.9917, "category": "viewpoint", "durationHours": 1, "costUSD": 6, "bestTime": "evening", "tags": ["architecture", "photography"], "neighborhood": "La Encarnacion", "blurb": "Wooden mushroom canopy with a rooftop walkway; go up 30 minutes before sunset for the best light." },
+      { "id": "seville-triana", "name": "Triana", "lat": 37.3837, "lon": -6.0038, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["food", "nightlife", "city"], "neighborhood": "Triana", "blurb": "Ceramics and flamenco quarter across the river; the Calle Betis bars face the lit-up skyline." },
+      { "id": "seville-flamenco-casa-memoria", "name": "Casa de la Memoria Flamenco", "lat": 37.3926, "lon": -5.9932, "category": "experience", "durationHours": 1, "costUSD": 24, "bestTime": "evening", "tags": ["music", "culture", "nightlife"], "neighborhood": "Santa Cruz", "blurb": "Small flamenco salon near the cathedral; book online, and the early show leaves the rest of the night free." },
+      { "id": "seville-mercado-triana", "name": "Mercado de Triana", "lat": 37.3856, "lon": -6.0033, "category": "market", "durationHours": 1, "costUSD": 8, "bestTime": "morning", "closedDays": [0], "tags": ["food", "shopping"], "neighborhood": "Triana", "blurb": "Triana's riverside market with a stall that cooks what you buy; closed Sundays, best before noon." },
+      { "id": "seville-rinconcillo", "name": "El Rinconcillo", "lat": 37.3941, "lon": -5.9914, "category": "food", "durationHours": 1.5, "costUSD": 22, "bestTime": "evening", "tags": ["food", "history"], "neighborhood": "Centro", "blurb": "Tapas bar founded in 1670, with sherry casks and a marble counter; order the espinacas con garbanzos." },
+      { "id": "seville-casa-de-pilatos", "name": "Casa de Pilatos", "lat": 37.3897, "lon": -5.9873, "category": "landmark", "durationHours": 1.5, "costUSD": 13, "bestTime": "afternoon", "tags": ["architecture", "history", "art"], "neighborhood": "Centro", "blurb": "16th-century palace of the Dukes of Medinaceli with azulejo courtyards; the upper floor is a separate tour." },
+      { "id": "seville-torre-del-oro", "name": "Torre del Oro", "lat": 37.3826, "lon": -5.9964, "category": "viewpoint", "durationHours": 0.5, "costUSD": 4, "bestTime": "afternoon", "tags": ["history", "photography"], "neighborhood": "Arenal", "blurb": "13th-century riverside watchtower with a small maritime museum; the balcony view is short but sweet." },
+      { "id": "seville-italica", "name": "Italica", "lat": 37.4436, "lon": -6.0442, "category": "landmark", "durationHours": 2.5, "costUSD": 2, "bestTime": "morning", "closedDays": [1], "tags": ["history", "architecture"], "neighborhood": "Santiponce", "blurb": "Roman city founded in 206 BC with a huge amphitheatre; 20 minutes by bus from Plaza de Armas, closed Mondays." }
+    ],
+    "tips": [
+      "July and August reach 40C; sightsee before noon, then rest through the afternoon like the locals.",
+      "Book Alcazar and cathedral tickets online; walk-up queues can last an hour in spring.",
+      "Tapas are ordered in rounds, not all at once; the bill is often chalked on the bar.",
+      "Street orange trees are bitter and sprayed; buy oranges at a market instead."
+    ]
+  },
+  {
+    "id": "venice",
+    "name": "Venice",
+    "aliases": ["Venezia"],
+    "country": "Italy",
+    "countryCode": "IT",
+    "region": "europe",
+    "lat": 45.4408,
+    "lon": 12.3155,
+    "timezone": "Europe/Rome",
+    "currency": "EUR",
+    "languages": ["Italian"],
+    "airport": "VCE",
+    "tagline": "Canals, gondolas and a floating city that has barely changed in 600 years.",
+    "tags": ["romance", "architecture", "art", "history", "culture", "photography", "luxury"],
+    "bestMonths": [4, 5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [7, 9, 13, 17, 22, 26, 29, 29, 24, 19, 12, 8],
+      "rainyDays": [7, 6, 7, 8, 8, 8, 6, 6, 6, 7, 8, 7]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 70, "food": 35, "transport": 12, "activities": 15 },
+      "mid": { "stay": 220, "food": 80, "transport": 20, "activities": 40 },
+      "luxury": { "stay": 700, "food": 200, "transport": 60, "activities": 100 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "venice-piazza-san-marco", "name": "Piazza San Marco", "lat": 45.4342, "lon": 12.3388, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history", "photography"], "neighborhood": "San Marco", "blurb": "Europe's drawing room, ringed by arcades and the campanile; come before 8:30 to see it nearly empty." },
+      { "id": "venice-st-marks-basilica", "name": "St Mark's Basilica", "lat": 45.4345, "lon": 12.3397, "category": "landmark", "durationHours": 1, "costUSD": 5, "bestTime": "morning", "tags": ["architecture", "art", "history"], "neighborhood": "San Marco", "blurb": "Byzantine church of golden mosaics; entry is cheap but the queue is not, so reserve a timed slot online." },
+      { "id": "venice-doges-palace", "name": "Doge's Palace", "lat": 45.4337, "lon": 12.3402, "category": "museum", "durationHours": 2.5, "costUSD": 32, "bestTime": "morning", "tags": ["history", "art", "architecture"], "neighborhood": "San Marco", "blurb": "Gothic seat of the Venetian republic, with the Bridge of Sighs; the ticket also covers the Correr museums." },
+      { "id": "venice-rialto-bridge", "name": "Rialto Bridge", "lat": 45.4380, "lon": 12.3358, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "photography", "romance"], "neighborhood": "San Polo", "blurb": "Stone arch of 1591 over the Grand Canal; the view from the Riva del Vin side at dusk is the postcard." },
+      { "id": "venice-gondola-ride", "name": "Gondola Ride", "lat": 45.4339, "lon": 12.3369, "category": "experience", "durationHours": 0.75, "costUSD": 95, "bestTime": "evening", "tags": ["romance", "architecture", "photography"], "neighborhood": "San Marco", "blurb": "Half-hour loop through the small canals near San Marco; agree the price and route before stepping in." },
+      { "id": "venice-rialto-market", "name": "Rialto Market", "lat": 45.4397, "lon": 12.3346, "category": "market", "durationHours": 1, "costUSD": 8, "bestTime": "morning", "closedDays": [0], "tags": ["food", "shopping"], "neighborhood": "San Polo", "blurb": "Produce and fish market working since 1097; arrive before 10:00, and it is closed on Sundays." },
+      { "id": "venice-accademia", "name": "Gallerie dell'Accademia", "lat": 45.4313, "lon": 12.3283, "category": "museum", "durationHours": 2, "costUSD": 16, "bestTime": "afternoon", "closedDays": [1], "tags": ["art", "culture"], "neighborhood": "Dorsoduro", "blurb": "Venetian painting from Bellini to Titian, including Leonardo's drawing; closed Mondays, book ahead in summer." },
+      { "id": "venice-peggy-guggenheim", "name": "Peggy Guggenheim Collection", "lat": 45.4308, "lon": 12.3317, "category": "museum", "durationHours": 1.5, "costUSD": 17, "bestTime": "afternoon", "closedDays": [2], "tags": ["art", "culture"], "neighborhood": "Dorsoduro", "blurb": "Modern art in a Grand Canal palazzo with a sculpture garden; closed Tuesdays, and the terrace is a good pause." },
+      { "id": "venice-santa-maria-della-salute", "name": "Santa Maria della Salute", "lat": 45.4309, "lon": 12.3346, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "art", "history"], "neighborhood": "Dorsoduro", "blurb": "Dome of 1687 raised after the plague, at the canal mouth; the sacristy paintings cost a few euros extra." },
+      { "id": "venice-murano-burano", "name": "Murano and Burano", "lat": 45.4586, "lon": 12.3530, "category": "experience", "durationHours": 5, "costUSD": 25, "bestTime": "morning", "tags": ["art", "shopping", "photography"], "neighborhood": "Murano", "blurb": "Glass furnaces on Murano and painted houses on Burano; a day vaporetto pass covers both islands." },
+      { "id": "venice-caffe-florian", "name": "Caffe Florian", "lat": 45.4343, "lon": 12.3383, "category": "food", "durationHours": 1, "costUSD": 25, "bestTime": "evening", "tags": ["food", "music", "history"], "neighborhood": "San Marco", "blurb": "Coffee house of 1720 on the square, with an orchestra and a cover charge; sit inside to halve the bill." },
+      { "id": "venice-dorsoduro", "name": "Dorsoduro and the Zattere", "lat": 45.4292, "lon": 12.3266, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["city", "food", "photography"], "neighborhood": "Dorsoduro", "blurb": "Quiet quarter of galleries and sunny quays; walk the Zattere promenade to San Trovaso for a spritz." }
+    ],
+    "tips": [
+      "Buy a vaporetto pass before arrival; single rides cost 9.50 euros and add up fast.",
+      "Sleep in Cannaregio or Dorsoduro for cheaper rooms and quieter nights than San Marco.",
+      "Aperitivo in Campo Santa Margherita costs a fraction of a cafe on St Mark's Square.",
+      "Cross the city on foot where you can; vaporetti are slow and crowded at peak hours."
+    ]
+  },
+  {
+    "id": "munich",
+    "name": "Munich",
+    "aliases": ["München", "Muenchen"],
+    "country": "Germany",
+    "countryCode": "DE",
+    "region": "europe",
+    "lat": 48.1351,
+    "lon": 11.5820,
+    "timezone": "Europe/Berlin",
+    "currency": "EUR",
+    "languages": ["German"],
+    "airport": "MUC",
+    "tagline": "Beer halls, baroque palaces and Alpine day trips from a tidy Bavarian capital.",
+    "tags": ["culture", "history", "food", "architecture", "city", "family"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [3, 5, 10, 15, 19, 22, 24, 24, 19, 14, 8, 4],
+      "rainyDays": [10, 9, 10, 10, 12, 12, 11, 11, 9, 9, 10, 10]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 60, "food": 30, "transport": 8, "activities": 12 },
+      "mid": { "stay": 180, "food": 65, "transport": 12, "activities": 30 },
+      "luxury": { "stay": 480, "food": 160, "transport": 40, "activities": 80 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "munich-marienplatz", "name": "Marienplatz and the Glockenspiel", "lat": 48.1374, "lon": 11.5755, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "startTime": "11:00", "tags": ["architecture", "history", "city"], "neighborhood": "Altstadt", "blurb": "Neo-gothic town hall whose Glockenspiel plays at 11:00 and 12:00; the tower lift has a small fee." },
+      { "id": "munich-frauenkirche", "name": "Frauenkirche", "lat": 48.1386, "lon": 11.5739, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "history"], "neighborhood": "Altstadt", "blurb": "Brick cathedral with twin domes and the devil's footprint legend; free entry, and the towers stay shut." },
+      { "id": "munich-nymphenburg", "name": "Nymphenburg Palace", "lat": 48.1583, "lon": 11.5036, "category": "landmark", "durationHours": 2.5, "costUSD": 12, "bestTime": "morning", "tags": ["architecture", "history", "nature"], "neighborhood": "Nymphenburg", "blurb": "Baroque summer palace with a hall of beauties and a long canal; park pavilions need a separate ticket." },
+      { "id": "munich-residenz", "name": "Munich Residence", "lat": 48.1415, "lon": 11.5783, "category": "museum", "durationHours": 2, "costUSD": 12, "bestTime": "afternoon", "tags": ["history", "architecture", "art"], "neighborhood": "Altstadt", "blurb": "Wittelsbach palace of more than 100 rooms and a jewel treasury; the Antiquarium alone justifies the ticket." },
+      { "id": "munich-englischer-garten", "name": "Englischer Garten", "lat": 48.1607, "lon": 11.5937, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "food", "family"], "neighborhood": "Schwabing", "blurb": "Vast park with a beer garden under the chestnuts and surfers on the Eisbach; a bike covers it best." },
+      { "id": "munich-viktualienmarkt", "name": "Viktualienmarkt", "lat": 48.1352, "lon": 11.5761, "category": "market", "durationHours": 1, "costUSD": 8, "bestTime": "morning", "closedDays": [0], "tags": ["food", "shopping"], "neighborhood": "Altstadt", "blurb": "Open-air food market beside Marienplatz, with cheese stalls and its own beer garden; closed Sundays." },
+      { "id": "munich-hofbrauhaus", "name": "Hofbrauhaus", "lat": 48.1378, "lon": 11.5798, "category": "food", "durationHours": 2, "costUSD": 30, "bestTime": "evening", "tags": ["food", "nightlife", "history"], "neighborhood": "Altstadt", "blurb": "Brewery tavern since 1589 with long shared tables and a brass band; order a Mass and the roast pork." },
+      { "id": "munich-deutsches-museum", "name": "Deutsches Museum", "lat": 48.1299, "lon": 11.5836, "category": "museum", "durationHours": 3, "costUSD": 16, "bestTime": "morning", "tags": ["culture", "history", "family"], "neighborhood": "Isarvorstadt", "blurb": "Science and technology museum with planes, ships and a mine; pick two floors, it is too big for one visit." },
+      { "id": "munich-alte-pinakothek", "name": "Alte Pinakothek", "lat": 48.1484, "lon": 11.5700, "category": "museum", "durationHours": 2, "costUSD": 10, "bestTime": "afternoon", "closedDays": [1], "tags": ["art", "culture"], "neighborhood": "Maxvorstadt", "blurb": "Old masters from Durer to Rubens in a calm gallery; closed Mondays, and Sunday entry costs one euro." },
+      { "id": "munich-bmw-museum", "name": "BMW Museum", "lat": 48.1769, "lon": 11.5594, "category": "museum", "durationHours": 1.5, "costUSD": 12, "bestTime": "morning", "closedDays": [1], "tags": ["culture", "family", "architecture"], "neighborhood": "Olympiapark", "blurb": "BMW's bowl-shaped museum traces cars and motorbikes; closed Mondays, and BMW Welt next door is free." },
+      { "id": "munich-olympiapark", "name": "Olympiapark", "lat": 48.1731, "lon": 11.5466, "category": "viewpoint", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["nature", "architecture", "family"], "neighborhood": "Olympiapark", "blurb": "1972 Olympic grounds under a tented roof; climb Olympiaberg for sunset or take the tower lift for Alps views." },
+      { "id": "munich-neuschwanstein", "name": "Neuschwanstein Castle", "lat": 47.5576, "lon": 10.7498, "category": "landmark", "durationHours": 6, "costUSD": 22, "bestTime": "morning", "tags": ["history", "architecture", "family"], "neighborhood": "Schwangau", "blurb": "Ludwig II's fairytale castle, about 2.5 hours by train and bus; timed tickets sell out, book weeks ahead." }
+    ],
+    "tips": [
+      "Buy an MVV day ticket for trams and U-Bahn; validate it on the platform before boarding.",
+      "Beer garden rule: buy your beer first, then sit; most gardens allow your own food.",
+      "Shops close on Sundays; stock up on Saturday or eat at the main station.",
+      "Neuschwanstein tickets are timed and sell out; reserve online weeks ahead and take the early train."
+    ]
+  },
+  {
+    "id": "edinburgh",
+    "name": "Edinburgh",
+    "aliases": ["Edinburgh, Scotland"],
+    "country": "United Kingdom",
+    "countryCode": "GB",
+    "region": "europe",
+    "lat": 55.9533,
+    "lon": -3.1883,
+    "timezone": "Europe/London",
+    "currency": "GBP",
+    "languages": ["English"],
+    "airport": "EDI",
+    "tagline": "Castle on a crag, medieval closes and hills that end in the sea.",
+    "tags": ["history", "culture", "nature", "hiking", "architecture", "city", "photography"],
+    "bestMonths": [5, 6, 7, 8],
+    "climate": {
+      "avgHighC": [7, 8, 10, 12, 15, 18, 19, 19, 17, 14, 10, 7],
+      "rainyDays": [13, 10, 11, 9, 10, 9, 10, 10, 10, 12, 12, 13]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 55, "food": 30, "transport": 8, "activities": 12 },
+      "mid": { "stay": 170, "food": 65, "transport": 12, "activities": 30 },
+      "luxury": { "stay": 450, "food": 150, "transport": 35, "activities": 80 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "edinburgh-castle", "name": "Edinburgh Castle", "lat": 55.9486, "lon": -3.1999, "category": "landmark", "durationHours": 2, "costUSD": 27, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Old Town", "blurb": "Castle on a volcanic crag holding the crown jewels and Mons Meg; book online and arrive at opening." },
+      { "id": "edinburgh-royal-mile", "name": "Royal Mile", "lat": 55.9500, "lon": -3.1880, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "city", "architecture"], "neighborhood": "Old Town", "blurb": "Paved spine of the Old Town from castle to palace, lined with closes and pipers; explore the side alleys." },
+      { "id": "edinburgh-arthurs-seat", "name": "Arthur's Seat", "lat": 55.9445, "lon": -3.1618, "category": "nature", "durationHours": 2.5, "costUSD": 0, "bestTime": "morning", "tags": ["hiking", "nature", "photography"], "neighborhood": "Holyrood Park", "blurb": "Extinct volcano of 251 m with a loch and city views; the main path from Holyrood takes about an hour up." },
+      { "id": "edinburgh-holyroodhouse", "name": "Palace of Holyroodhouse", "lat": 55.9527, "lon": -3.1722, "category": "landmark", "durationHours": 1.5, "costUSD": 24, "bestTime": "morning", "tags": ["history", "architecture", "art"], "neighborhood": "Old Town", "blurb": "The monarch's Scottish residence, with Mary Queen of Scots' rooms and abbey ruins; shut when royals stay." },
+      { "id": "edinburgh-national-museum", "name": "National Museum of Scotland", "lat": 55.9469, "lon": -3.1897, "category": "museum", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "culture", "family"], "neighborhood": "Old Town", "blurb": "Scottish history from standing stones to Dolly the sheep, plus a rooftop terrace; free and open daily." },
+      { "id": "edinburgh-grassmarket", "name": "Grassmarket", "lat": 55.9475, "lon": -3.1965, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["food", "nightlife", "history"], "neighborhood": "Old Town", "blurb": "Old market square below the castle with pub tables facing the crag; good for a pint after the castle." },
+      { "id": "edinburgh-victoria-street", "name": "Victoria Street", "lat": 55.9483, "lon": -3.1947, "category": "neighborhood", "durationHours": 0.75, "costUSD": 0, "bestTime": "afternoon", "tags": ["shopping", "photography", "city"], "neighborhood": "Old Town", "blurb": "Curving cobbled lane of colourful shopfronts above Grassmarket; the terrace at the top is the photo." },
+      { "id": "edinburgh-calton-hill", "name": "Calton Hill", "lat": 55.9553, "lon": -3.1825, "category": "viewpoint", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["photography", "history", "city"], "neighborhood": "New Town", "blurb": "Hill of monuments ten minutes from Princes Street; climb for sunset over the castle and Arthur's Seat." },
+      { "id": "edinburgh-greyfriars", "name": "Greyfriars Kirkyard", "lat": 55.9467, "lon": -3.1925, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "culture", "photography"], "neighborhood": "Old Town", "blurb": "16th-century churchyard with the Greyfriars Bobby grave and covenanting history; entry is free." },
+      { "id": "edinburgh-botanic-garden", "name": "Royal Botanic Garden", "lat": 55.9652, "lon": -3.2093, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "family", "photography"], "neighborhood": "Inverleith", "blurb": "Victorian glasshouses and rock gardens a mile north of the centre; free entry, glasshouses open from 10:00." },
+      { "id": "edinburgh-sheep-heid-inn", "name": "The Sheep Heid Inn", "lat": 55.9414, "lon": -3.1482, "category": "food", "durationHours": 2, "costUSD": 28, "bestTime": "evening", "tags": ["food", "history"], "neighborhood": "Duddingston", "blurb": "Scotland's oldest pub, licensed since 1360, beside Duddingston Loch; book a table, Sunday roasts go fast." },
+      { "id": "edinburgh-stirling-castle", "name": "Stirling Castle", "lat": 56.1239, "lon": -3.9460, "category": "landmark", "durationHours": 5, "costUSD": 24, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Stirling", "blurb": "Royal fortress on a crag 50 minutes by train, with the Wallace Monument nearby; a solid half-day out." }
+    ],
+    "tips": [
+      "Weather changes by the hour; carry a waterproof shell even in July.",
+      "The Royal Mile's bagpipe shops and tartan mills are tourist traps; walk one street over.",
+      "Book castle, palace and Stirling tickets online; summer slots run out days ahead.",
+      "Midges are worst near lochs at dusk from June to August; pack repellent for hill walks."
+    ]
+  }
+]

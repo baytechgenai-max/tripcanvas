@@ -1,0 +1,217 @@
+# Changelog
+
+## 0.1.0 (unreleased)
+
+First version.
+
+### Server
+
+- Tools: `plan_trip`, `explore_destinations`, `get_destination`, `export_trip` (Markdown and iCalendar).
+- Prompts: `plan-a-trip`, `where-to-go`.
+- Transports: stdio and stateless Streamable HTTP with a Host header allow-list. `GET` and `DELETE`
+  on `/mcp` answer 405 (they answered 404, and the MCP SDK client reported "Failed to open SSE
+  stream: Not Found" on every connection).
+- Destinations and interests are accepted as lists or as free text ("Tokyo, Kyoto and Osaka").
+- Country names and common forms ("USA", "UK", "two weeks in Italy") resolve to the best-covered
+  city, and everyday interest words ("beaches", "night life", "kids") map onto the dataset's tags.
+  An interest that matches nothing is reported instead of being dropped silently.
+- A country given on its own with days to spare becomes a tour of its cities ("Italy" for 14 days
+  plans Rome, Florence and Venice); beside one of its own cities it adds a different one.
+- Typos are read (swapped letters included) without turning other places into covered cities:
+  "Dublin", "Zurich", "Sofia" and "Naples, Italy" are reported as not covered, with suggestions.
+- A very long destination string is turned down in milliseconds: the typo check compared it
+  letter by letter with every city name, so one 90 kB request held the server for 5.6 s (now 12 ms;
+  same results on 20 000 sample queries). Name lookup also keeps each city's normalised names and
+  uses three rolling rows for the typo distance, which halves planning time (max trip 0.79–0.92 →
+  0.33–0.44 ms, 8 cities 0.61–0.67 → 0.33–0.39 ms).
+- HTTP: a malformed or oversized body gets a JSON-RPC error (`-32700` parse error, 400; `-32600`,
+  413) instead of Express's HTML error page, which carried the stack and local file paths outside
+  production. A port that is taken or invalid now stops the server with a message and a non-zero
+  exit; a taken port printed "listening" and exited 0.
+- Hostile input: "constructor" as a destination (or `get_destination` name) threw inside the
+  resolver and the caller got "alias.split is not a function"; as an interest it was reported as
+  `"function Object() { [native code] }"` ("__proto__" as `"[object Object]"`). Lookups now use own
+  keys only, and any unexpected error is logged and answered with a fixed message instead of its
+  text. Typed text quoted back in warnings and errors is cleaned and capped (no NUL or right-to-left
+  override, 40 characters, five items and "N more"): 3000 unknown interests gave a 1.9 MB answer and
+  now about 10 kB. At most 24 interests are read (the rest are named as left out), and unknown sight
+  ids in `excludePois` are not echoed back in the trip's `request`.
+- Exports: iCalendar text values turn a bare CR into `\n` and drop other control characters (a bare
+  CR or NUL went out raw); in the Markdown export, typed text in the notes is escaped, so a typed
+  link or HTML tag shows as text.
+- Input size limits on every tool, published in the schemas (`maxLength` / `maxItems`): 200
+  characters per city name, interest, sight id, date or `get_destination` name; 2 000 for
+  `destinations` or `interests` written as text; at most 12 cities (unchanged), 40 interests and 200
+  excluded sights. A call over a limit gets a tool error naming the field and the limit, for
+  example `interests: at most 40 items`, over stdio and HTTP alike, and nothing of the input is
+  echoed. The HTTP body cap is now stated (100 kB, as before; a request at every limit is about
+  52 kB) and its 413 says "the limit is 100 kB". Pending owner review
+  (`key_decisions/2026-12-12-optimize-calls.md`).
+
+### Planning
+
+- A city can take the whole trip (up to 60 days). A city's own days were capped at 30, so a trip
+  with a longer stay (60 days in Tokyo, 31 in Rome) planned fine but could not be re-planned or
+  exported from the view: the request it echoed was refused (`destinations.0.days: Too big`).
+- A budget under 50 cents counts as $1: it was rounded to 0, which the echoed request could not
+  send again.
+- Route ordering (first stop fixed, nearest neighbour plus 2-opt) and day allocation by ideal stay.
+- Days grouped by distance; evening sights attached one per day; day trips kept apart from city days
+  and timed from arrival, with a note saying when to leave.
+- Fixed start times (sunrise treks, night shows) and closing days: with a start date, days are
+  reordered and single sights moved off the days they are closed.
+- Three budget tiers with a per-city split; the best tier that fits a budget is chosen and suggested.
+
+- `travelMode: "train"` takes the train on every leg that has a rail option (most of Europe, Japan,
+  Korea, China); each leg then carries the flight as an alternative, with its time, price and CO2.
+  A train needs both cities on one rail network (Europe including Great Britain, Japan, Korea,
+  China, Taiwan), so there are no trains across seas such as Seoul to Tokyo. A leg with no rail
+  link flies, with a warning that says so.
+- Train times come from a graph of direct services with approximate timetable durations, plus
+  45 minutes per change and half an hour to and from the stations, instead of the straight line.
+  A trip that changes trains says where (`via` on the leg, and in the text and both exports).
+  Edinburgh to Amsterdam was a 4.4 h train; it is now about 9.7 h via London and flies by default.
+  A train leads when it takes 7 h or less door to door and is offered as the alternative up to 12 h.
+  Train fares and CO2 follow the route's length.
+  The durations are approximate and not yet checked against published timetables
+  (see `data/SCHEMA.md`, "Rail timetable"); 0.1.0 ships them labelled as estimates.
+- Every tool result labels what is unverified: its text ends with "485 of 888 sights are checked
+  against a source; the rest, and all train times, are unverified estimates", the Markdown export
+  ends with the same note, and `structuredContent.dataQuality` carries `estimates`,
+  `verifiedSights`, `totalSights` and `railTimesVerified: false`. A test keeps the numbers in step
+  with `data/verification/`.
+- A train route reads the same both ways: the same time, length and changes (reversed). Times were
+  summed in fractional hours, so half-tenths could round down, in one direction (Edinburgh to Rome
+  19.3 h, back 19.4 h) or both (London to Barcelona); and Berlin to Budapest, which ties via Munich
+  or Prague, showed different changes each way. Routes are now summed in whole minutes and searched
+  once per pair: 40 of 562 station-to-station routes read 0.1 h more (London to Barcelona 10.1 → 10.2 h
+  door to door) and one changes its "via". No leg switches between train and flight.
+- In train mode, arrival days are timed by the train rather than by the flight it replaced, and a
+  train that gets in after a full working day leaves only the evening.
+- A stop never starts before the previous one ends or before the day starts. A stop that cannot
+  finish by 23:55 is left out, with a warning naming it, and is not charged.
+- When the engine is used as a library, `NaN` for days, travelers or a city's days counts as not
+  given, instead of producing `NaN` totals and a "$NaN" budget.
+
+### View
+
+- The day steppers move one day on any stay; on a city over 30 days "One day fewer" asked for 30.
+- The globe follows the system light / dark setting when the host gives no theme (it kept the old
+  colours), and switching reduced motion on while the route marches brings it to rest (it often
+  froze mid-march: Chrome drops the change event for a media query the page has just read).
+- Malformed tool results are turned away with a toast and the current view stays: a missing field
+  or a null day threw inside every layout (the placeholder kept spinning), a string amount printed
+  "$NaN", and nothing bounded how many cards a result could ask for.
+- Canvas globe with auto-zoom, label placement, keyboard control and reduced-motion support.
+- Itinerary with tier and pace switches, add or drop a day per city, remove and restore stops,
+  city strip, per-day cost and walking distance, weather and season per city.
+- A "By train" switch next to the pace one; the other mode stays visible on each arrival day.
+- Every layout says where a train changes, in words: "Train from Edinburgh via London · 9.7 h",
+  and "or Train via London · 9.7 h" when the train is the alternative; Compact's one-line day
+  digest names it too. The journey text comes from one place, `ThemeActions.describeLeg`, so
+  layouts no longer build it themselves; a leg without changes reads exactly as before.
+- Explore view with month, region, travel style and interest filters, and planning straight from a card.
+- Export buttons, full screen, light and dark themes, print styles.
+- Switchable layouts: Classic (the sidebar itinerary), Timeline (a reading-first vertical
+  timeline) and Compact (one line per day with the full day on demand, for small inline frames),
+  chosen from the Layout picker and remembered per browser. `?theme=` overrides a
+  remembered choice; a host `<meta>` tag or `window.TRIPCANVAS_UI_THEME` sets the default for a
+  visitor who has not picked yet. Each layout's CSS is scoped to its `data-theme-id` and inherits
+  nothing from another layout; only tokens and page chrome are shared.
+  See [docs/UI.md](docs/UI.md).
+- In a frame 480 px wide or less, a visitor with no saved or host-set layout gets Timeline.
+  Hosts can change or turn off the rule with `<meta name="tripcanvas-ui-narrow">` or
+  `window.TRIPCANVAS_UI_NARROW`.
+- An itinerary outline shows before the first result, and names the trip once the tool input arrives.
+- Keyboard focus returns to the control that was used after each re-plan.
+- The tier, pace, travel-mode and travel-style switches are radio groups: one Tab stop each, arrow
+  keys move and select, Home and End jump to the ends. A re-plan that fails puts the switch back.
+- Focus lands on a sensible control after removing a stop, Undo, the full-screen toggle, the city
+  strip and planning from an explore card, in all three layouts.
+- The over-budget badge uses new `--bad` / `--bad-ink` tokens and meets WCAG AA in every layout
+  and theme (dark mode was 4.18:1); its light-mode colour changes slightly.
+- A second change made while a re-plan or re-query is in flight (two quick arrow presses in a
+  switch, a second filter) waits and runs when the first lands, instead of being dropped; only the
+  newest waits, and a waiting re-plan applies to the plan on screen at that moment.
+- Keyboard focus on an explore card turns the globe to its city, as hovering does, in every layout.
+- The globe: N and P step through the cities (turning to each, ringing its pin, scrolling to its
+  card and naming it for screen readers) with focus kept on the globe; a click picks the pin where
+  it is drawn, so cities drawn apart (Kyoto and Osaka) no longer pick the wrong one or nothing; keys
+  with Ctrl, Alt or Meta are left to the browser (page zoom and back were swallowed); a jump from
+  the globe or the city strip opens Compact's folded day.
+- Reduced motion: the globe jumps to a new trip instead of easing to it for about a second, and
+  follows the setting if it changes while the view is open.
+- The globe draws only when something changed, and keeps the land on an offscreen layer while only
+  the route moves: a settled view costs 5–18 ms of main-thread time per second instead of about
+  120 (12-city trip, 18 vs 122 ms/s). Label halos have round joins, which removes the white spikes
+  beside some city names (the M of Madrid).
+- The globe asks for animation frames only while something moves (a settled Explore view or any
+  view under reduced motion now costs about 0.1 ms of main-thread time per second instead of 6),
+  stops while scrolled out of view or in a hidden tab, and draws its slow motions (a settled
+  trip's marching route, the idle spin while waiting for the first result) about 30 times a second
+  at a speed set by the clock rather than the display's refresh rate (12-city trip 22 → 12 ms/s;
+  waiting spin 121 → 64 ms/s).
+- A right press on the globe no longer starts a drag. On macOS the context menu takes the release,
+  so the globe followed the bare mouse and ignored new trips and explore cards until the next
+  click; a drag whose release went elsewhere now ends at the next move with no button down.
+- The view is 347 kB (102 kB gzipped) instead of 386 kB: the land outline ships as packed text and
+  is unpacked losslessly at start-up (identical globe pixels), and parts of the MCP client package
+  the view never uses (its `Client`, OAuth and schema-validator modules) are left out. Dates,
+  months and prices reuse their formatters, so re-rendering a 40-day trip takes about a fifth less
+  time.
+- Forced colours (Windows High Contrast): the chosen tier, pace and travel mode, and pressed filter
+  chips, use the system highlight. The mode drops the accent fill, so the chosen button looked like
+  the others in all three layouts.
+
+### Data
+
+- 66 cities and 888 points of interest, with closing days where well known.
+- Verification logs in `data/verification/`; run `npm run verification` for current coverage.
+  As of 2026-12-11, 485 of 888 sights (55%) are checked against an outside source and 18 were
+  corrected, including a GCJ-02 datum fix across Shanghai and Beijing (points roughly 500 m east
+  of their WGS-84 position). Coordinates are WGS-84; see `data/SCHEMA.md`.
+- The data validator rejects a fixed start time whose duration runs past midnight.
+
+### Tooling
+
+- Engine tests including a 500-case seeded fuzz test and an independent iCalendar parse.
+- Smoke test over real MCP (stdio and HTTP), in-host end-to-end test in headless Chrome, browser demo,
+  layout and accessibility checks, a check that the documented examples still match the server,
+  benchmark, dataset report, Dockerfile and CI workflow.
+- A test that fails when a layout's CSS is unscoped or reaches outside its panel, a render-equivalence
+  check for CSS refactors (`scripts/ui-snapshot.mjs`) and an A/B view-timing script (`scripts/view-timing.mjs`).
+- The npm package includes `LICENSE` (MIT, copyright TripCanvas contributors) and carries
+  `repository`, `homepage` and `bugs` fields whose GitHub organization is a marked placeholder
+  (`ORG-TBD`) until it is named.
+- The e2e test and the browser demo pick free ports, so parallel runs cannot collide.
+- Tests fail when a colour pair misses AA or a theme stylesheet hard-codes a colour.
+- Rail tests pin approximate timetable durations, keep every shipped rail city on the rail graph,
+  and check every pair of rail cities for the default-mode and alternative rules. A graph test checks
+  every link is positive, listed once and inside one network, every network is connected, and every
+  route is symmetric.
+- The preview, layout and accessibility checks include a train trip with changes (`rail`); the e2e
+  test checks the "via" text in all three layouts, for the train taken and the train offered.
+- The e2e test drives Explore with the keyboard in all three layouts, with requests held in flight,
+  and the globe (pick, N / P, browser keys, reduced motion, card focus) on the standalone view; it
+  can run against another build (`TRIPCANVAS_E2E_VIEW`) and saves `docs/screenshots/demo.png`. The
+  layout check also saves a screenshot of each layout scrolled to a train change. The view timing
+  script reports the globe's first frame and the settled view's main-thread cost.
+- The layout and accessibility checks wait for fonts and a rendered frame instead of a fixed 1.2 s
+  per page (the globe is not part of either check; screenshots still wait): 171 → 25 s and
+  56 → 19 s, so the whole local gate runs in about a minute instead of 4.5 min. The e2e test also
+  checks that a settled globe asks for no animation frames, and the view timing script reports a
+  settled Explore view and a trip under reduced motion.
+- The accessibility check also renders each layout in forced-colours mode and fails when a chosen
+  switch is filled like the others. Smoke checks the HTTP error bodies and that a second server on
+  a taken port exits 1.
+- `scripts/ui-snapshot.mjs` rasterizes on the CPU: on the GPU path about 1 run in 8 failed on a few
+  anti-aliased corner pixels with no change in the build (11 of 2880 captures; 0 of 3240 on the
+  CPU). Records note the browser and raster path, the default is `record-2026-12-12-cpu.json`, and
+  `--fixtures-from` re-baselines an old record's trip data under a new browser.
+- The layout, accessibility and render-equivalence checks run their widths and colour schemes side
+  by side in separate browser contexts and print the same report in the same order: 12.8–16.6 →
+  5.5–6.0 s, 12.3–14.2 → 6.3–7.4 s and 14.9–15.4 → 7.8–8.3 s (alternating runs). The local gate
+  with the snapshot compare takes about 43 s.
+- The browser demo's "8 days in Japan" button plans 8 days (it planned the ideal 12).
+- `.dockerignore` leaves out the browser-check output (`.ui-snapshot/`, `.preview-extremes/`) and
+  project records, so the Docker build context is 1.5 MB instead of 98 MB.
