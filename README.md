@@ -22,7 +22,7 @@ of the AI model.
 
 **Or connect a client with nothing installed:** a hosted copy of the server answers at
 `https://tripcanvas-mcp.baytech-genai.workers.dev/mcp` (Streamable HTTP, stateless, no account,
-rate-limited).
+rate-limited; see [infra/remote/README.md](infra/remote/README.md)).
 
 ## The reference MCP App
 
