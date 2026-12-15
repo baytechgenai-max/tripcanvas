@@ -24,6 +24,13 @@ MCP server, and no network access at runtime.
 
 ## Pieces
 
+The repository uses the same top-level split as its sibling apps (`frontend/`, `backend/`, `data/`,
+`infra/`), with one difference: there is no separate `code/` folder. The planning engine, the only
+shared library code, is pure and has no other consumer, so it lives with the server in
+`backend/src/engine/` and ships in the one `tripcanvas-mcp` package; the build scripts and data
+checks live in `scripts/`. A fork that wants the engine as its own package can move
+`backend/src/engine/` to `code/` without other changes, because nothing in it imports from the server.
+
 - **`backend/src/engine/`** holds the planning logic as pure functions: resolve a name, order the
   route, allocate days, group sights into days by distance, respect opening days and fixed hours,
   cost three tiers, time trains over a graph of direct services with changes (`rail.ts`; its
