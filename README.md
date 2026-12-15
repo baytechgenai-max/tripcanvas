@@ -143,6 +143,77 @@ Then try:
 
 > Where should I go in October for food and history under $120 a day?
 
+## Use it in your chat app
+
+**Not yet run in these apps; the owner's check is in progress.** The steps below follow each app's
+documented way to add an MCP server. Until the check is done, nothing here claims the view renders
+in them. Build first (`npm install && npm run build` in your clone).
+
+### Claude Desktop
+
+Open Claude > Settings > Developer > Edit Config (`claude_desktop_config.json`), merge the
+`mcpServers` entry from [Desktop clients](#desktop-clients-stdio) into it, then quit Claude fully
+and reopen it. Claude Desktop starts servers without your shell's `PATH`, so if `node` comes from
+nvm, fnm or Volta, put the full path from `which node` in `"command"`.
+
+### VS Code
+
+Save this as `.vscode/mcp.json` in a folder you open, press Start above the entry, then use the
+Chat view in Agent mode:
+
+```json
+{
+  "servers": {
+    "tripcanvas": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/absolute/path/to/tripcanvas/backend/dist/index.js"]
+    }
+  }
+}
+```
+
+### Claude on the web and ChatGPT (developer mode)
+
+These connect to a URL, so they need a public HTTPS address. TripCanvas runs on your machine, so
+use a temporary tunnel ([`cloudflared`](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/trycloudflare/),
+no account needed):
+
+```bash
+npm run start:http -- --allow-origin https://claude.ai --allow-origin https://chatgpt.com   # terminal 1
+cloudflared tunnel --url http://127.0.0.1:3001 --http-host-header 127.0.0.1:3001   # terminal 2
+```
+
+Use the printed `https://<random>.trycloudflare.com/mcp` as the URL:
+
+- **Claude on the web:** Settings > Connectors > Add custom connector, paste the URL, no OAuth. In
+  a chat, "+" > Connectors > switch it on.
+- **ChatGPT:** Settings > Apps & Connectors > Advanced settings > Developer mode on. Then Create,
+  paste the URL, Authentication: No authentication. In a chat, "+" > Developer mode > pick it.
+
+**Security:** while the tunnel runs, anyone who has the URL can call the server. There is no login.
+TripCanvas only plans from its offline data and stores nothing, but it still runs on your machine
+and uses its CPU. Stop both commands with Ctrl-C when you are done, and remove the connector.
+
+Two flags are there because the server is strict by default. It refuses a request whose browser
+`Origin` is not localhost, and these apps may send their own: `--allow-origin` (repeatable, or
+`TRIPCANVAS_ALLOWED_ORIGINS`, comma-separated) names the ones to accept, and every other origin
+is still refused. It also accepts only local `Host` names, so `--http-host-header` makes the tunnel
+send one. If a connector fails with "Invalid Origin", add the origin it names.
+
+### DeepSeek Harness
+
+Core DeepSeek Harness (`dsh`) is an MCP client only: add TripCanvas as a stdio MCP server with the
+same command and arguments as above (see DeepSeek Harness's docs for where the entry goes), and
+the tools and their text replies work. The interactive view does not render in core `dsh`.
+
+The community host plugin [`dsh-mcp-apps`](https://www.npmjs.com/package/dsh-mcp-apps) (0.3.1)
+renders MCP App views. From reading its code (not run with TripCanvas): it drops a result's `_meta`
+but keeps `structuredContent`, which is what this view draws from, so the first itinerary should
+show. Every change you make in the view (tier, pace, days, export) is a call from the view to the
+server, and the plugin denies those by default; set `allowAppToolCalls` to `'allow'` or
+`'approve'` for this server to use them.
+
 ## Tools
 
 | Tool | What it does | UI |

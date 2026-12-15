@@ -62,6 +62,11 @@ _Last updated: 2026-12-15 (claims fix: docs and numbers matched to the code and 
 
 ## Recent changes
 
+- **2026-12-15, host steps and interview kit (docs only)** — README "Use it in your chat app":
+  Claude Desktop, VS Code, Claude web and ChatGPT through a `cloudflared` tunnel (with
+  `--allow-origin`), DeepSeek Harness (core `dsh` shows no view; `dsh-mcp-apps` limits). Marked not
+  yet run in those apps. `docs/USER_INTERVIEWS.md`: the V3 interview kit with an empty results
+  table. [log](logs/2026-12-15-hosts-and-interviews.md)
 - **2026-12-15, OpenStreetMap pass and re-check** — 786 → 826 of 888 sights verified (93%).
   `scripts/verify-osm.mjs` checks the sights Wikipedia did not settle against OpenStreetMap
   (Nominatim, 1 request/s, cached; rules in `scripts/verify/osm-match.mjs`: same name rules and
