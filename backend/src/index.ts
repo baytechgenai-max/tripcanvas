@@ -6,13 +6,15 @@ import { createRateLimiter, rateLimitFromEnv } from './rate-limit.js';
 
 // Usage: tripcanvas-mcp            (stdio, for desktop clients)
 //        tripcanvas-mcp --http     (Streamable HTTP on 127.0.0.1:3001/mcp)
-// Flags: --port, --host. Env: PORT, HOST, TRIPCANVAS_ALLOWED_HOSTS (comma-separated hostnames).
+// Flags: --port, --host, --allow-origin. Env: PORT, HOST, TRIPCANVAS_ALLOWED_HOSTS (comma-separated
+// hostnames), TRIPCANVAS_ALLOWED_ORIGINS (comma-separated browser origins).
 const args = process.argv.slice(2);
 const BODY_LIMIT_KB = 100;
 const flag = (name: string): string | undefined => {
   const i = args.indexOf(name);
   return i >= 0 ? args[i + 1] : undefined;
 };
+const flagAll = (name: string): string[] => args.flatMap((a, i) => (a === name && args[i + 1] ? [args[i + 1]!] : []));
 
 if (args.includes('--help') || args.includes('-h')) {
   console.log(`TripCanvas MCP ${VERSION}
@@ -25,9 +27,13 @@ Flags:
   --http             Streamable HTTP instead of stdio
   --port <number>    HTTP port (default 3001, or PORT)
   --host <address>   HTTP bind address (default 127.0.0.1, or HOST)
+  --allow-origin <origin>
+                     also accept requests from this browser origin, e.g. https://claude.ai
+                     (repeatable; default: only localhost origins and clients that send none)
 
 Environment:
   PORT, HOST, TRIPCANVAS_ALLOWED_HOSTS (comma-separated Host header allow-list),
+  TRIPCANVAS_ALLOWED_ORIGINS (comma-separated, same as --allow-origin),
   TRIPCANVAS_DATA_DIR, TRIPCANVAS_VIEW_HTML,
   TRIPCANVAS_RATE_LIMIT=on (abuse limits for a public endpoint; see infra/remote/README.md)`);
   process.exit(0);
@@ -45,7 +51,24 @@ if (args.includes('--http')) {
   // Body cap, stated rather than inherited from Express (the same 100 kB). The tool schemas' size
   // limits (server.ts INPUT_LIMITS) put a request at every limit at once near 52 kB in ASCII; a real
   // request is about 1 kB. See key_decisions/2026-12-12-optimize-calls.md.
-  const app = createMcpExpressApp({ host, allowedHosts, jsonLimit: `${BODY_LIMIT_KB}kb` });
+  // Origin allow-list. By default the SDK accepts requests with no Origin (CLI and desktop clients)
+  // and localhost origins, and refuses any other browser origin. A web chat app reached through a
+  // tunnel (claude.ai, chatgpt.com) may send its own origin, so it has to be named here.
+  const extraOrigins = [...flagAll('--allow-origin'), ...(process.env.TRIPCANVAS_ALLOWED_ORIGINS ?? '').split(',')]
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const originHosts = extraOrigins.map((o) => {
+    try {
+      const u = new URL(o.includes('://') ? o : `https://${o}`);
+      if (u.pathname !== '/' || u.search || u.hash) throw new Error('path');
+      return u.hostname;
+    } catch {
+      console.error(`--allow-origin: "${o}" is not an origin like https://claude.ai`);
+      process.exit(2);
+    }
+  });
+  const allowedOrigins = originHosts.length ? ['localhost', '127.0.0.1', '[::1]', ...originHosts] : undefined;
+  const app = createMcpExpressApp({ host, allowedHosts, ...(allowedOrigins ? { allowedOrigins } : {}), jsonLimit: `${BODY_LIMIT_KB}kb` });
 
   app.get('/health', (_req, res) => {
     res.json({ ok: true, name: 'tripcanvas', version: VERSION });
@@ -104,7 +127,7 @@ if (args.includes('--http')) {
       console.error(`TripCanvas MCP: cannot listen on ${host}:${port}: ${error.message}`);
       process.exit(1);
     }
-    console.error(`TripCanvas MCP ${VERSION} listening on http://${host}:${port}/mcp${limiter ? ' (rate limits on)' : ''}`);
+    console.error(`TripCanvas MCP ${VERSION} listening on http://${host}:${port}/mcp${limiter ? ' (rate limits on)' : ''}${originHosts.length ? ` (also accepting origins: ${originHosts.join(', ')})` : ''}`);
   });
   // A public endpoint should not hold a socket for a slow client: every real request is ~1 kB and
   // answered in milliseconds. Node's defaults are 60 s for headers and 300 s for a whole request.
