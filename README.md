@@ -21,6 +21,12 @@ Three layouts, here at phone width with a train that changes in London (more in 
 server both run in the page (no backend, no network requests after load), with a form in place
 of the AI model.
 
+![TripCanvas in the browser demo: "Lisbon, Barcelona, Rome" is typed and planned, the globe turns from Japan to Europe and draws the route, then the budget tier switches from Mid to Luxury and Budget and the total and the itinerary follow](docs/screenshots/demo-clip.gif)
+
+_An 11-second clip, recorded from the browser demo; in a chat app the view looks the same but has not
+been recorded in a real host yet. [MP4](docs/screenshots/demo-clip.mp4); remake it with
+`scripts/record-clip.mjs` and `scripts/cut-clip.sh`._
+
 
 ## The reference MCP App
 

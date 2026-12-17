@@ -62,6 +62,7 @@ _Last updated: 2026-12-15 (claims fix: docs and numbers matched to the code and 
 
 ## Recent changes
 
+- **2026-12-17, README demo clip** — `docs/screenshots/demo-clip.mp4` (10.9 s, 390 kB) and `.gif` (1.4 MB), recorded headless from the local web-demo build (plan a trip, globe turns, tier switch); remake with `scripts/record-clip.mjs` + `scripts/cut-clip.sh`. Not recorded in a real chat host.
 - **2026-12-15, host steps and interview kit (docs only)** — README "Use it in your chat app":
   Claude Desktop, VS Code, Claude web and ChatGPT through a `cloudflared` tunnel (with
   `--allow-origin`), DeepSeek Harness (core `dsh` shows no view; `dsh-mcp-apps` limits). Marked not
