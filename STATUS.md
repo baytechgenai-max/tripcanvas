@@ -10,7 +10,7 @@ open questions on 2026-12-11 (below). Release is blocked on the npm name, the Gi
 organization's name and publishing (Known gaps 2). Not yet run in a real chat host. This file is the single status/progress record — update it in place
 rather than adding new ones.
 
-_Last updated: 2026-12-15 (claims fix: docs and numbers matched to the code and CI; see Recent changes)._
+_Last updated: 2026-12-17 (hexagon push: `check:app`, an MCP App check for any server; see Recent changes)._
 
 ## Health
 
@@ -34,6 +34,7 @@ _Last updated: 2026-12-15 (claims fix: docs and numbers matched to the code and 
 | Package | amber | real `npm pack -w backend` (12-12 round 2): 238.2 kB, 15 files, view byte-identical with all three layouts, tarball smoke + examples OK; packed before the server fixes of rounds 2 and 3, so re-pack at release |
 | Web demo | green | live at <https://tripcanvas-30u.pages.dev> (Cloudflare Pages project `tripcanvas`): the real server runs in the page; `npm run web:check` local and `--url` live green (starter trip, presets, re-plan from the view, Explore, typed trip, refused oversized input, axe on the page, no outside requests under CSP `connect-src 'none'`); leak scan clean; host.js 304 kB gzip (budget 360) |
 | Hosted endpoint | off | **Taken down 2026-12-15 01:00 HKT** (security review H1: it shared the account's daily Workers quota with live sites; see `key_decisions/2026-12-15-remote-endpoint.md`). No hosted endpoint is running and none is linked from the docs. While it ran (Cloudflare Workers free plan, 2026-12-15): SDK client check `node infra/remote/check-remote.mjs <url>` passed (initialize, 4 tools, `plan_trip`, the `ui://` view); Host check, 100 kB body cap, ~120 req/min per address plus in-code per-address/global/in-flight caps; free plan stops at 100k requests/day. Redeploy only to an isolated account (`infra/remote/README.md`, `ALLOWED_HOSTS` is now a placeholder). Details: `key_decisions/2026-12-15-remote-endpoint.md` |
+| MCP App check | green | `npm run check:app` (protocol + the view in `AppBridge`, `--strict`): TripCanvas 20/20 in 3.1 s; `npm run check:app:selftest` 9/9 one-defect views; 14 offline tests in `scripts/test/app-check.test.mjs`. Also run on 7 official ext-apps examples ([review](reviews/2026-12-17-hexagon.md)). CI steps added, not yet run (Actions budget) |
 | Fork skeleton | green | `npm run skeleton:check`: 18 files, no travel code, typecheck, build, 5 MCP tests and the AppBridge e2e of the generated App, ~15 s |
 | Quick start (D4) | green | CI `quickstart` job, last green on `main` in run 49372930526 (first added on branch `ci/quickstart`, PR #1): the README blocks marked `<!-- quickstart -->` run in order on a fresh ubuntu runner with Node 20 (install, build, both HTTP servers, the demo, web:build, web:check), then the stdio server from the README's config, `/health` and MCP over HTTP, the Host allow-list and the demo page are checked; 7 commands, 4 checks, 28 s. No README bug found. `scripts/quickstart-check.mjs`, `logs/2026-12-15-quickstart.md` |
 | Container | amber | `tripcanvas:rehearsal-2026-12-11-loop4` (260 MB) predates loop 5; not rebuilt (local VM disk 99% full, no Docker commands run). Build context 1.5 MB |
@@ -62,6 +63,17 @@ _Last updated: 2026-12-15 (claims fix: docs and numbers matched to the code and 
 
 ## Recent changes
 
+- **2026-12-17, hexagon push: the MCP App check** — decided to win developers first (evidence:
+  travellers cannot install it today, ext-apps downloads 7.8 M → 45.3 M a month June → November,
+  and no starter or framework checks an existing App automatically). `scripts/app-check.mjs`
+  (`npm run check:app`) checks any MCP App server, stdio or URL, any language: 12 protocol checks
+  (UI tool, MIME type, self-contained view, size, descriptions, hints, input limits, text plus
+  `structuredContent`, oversized input refused) and, with `--render`, 5 in the official
+  `AppBridge` (handshake, draws the result, error result, network, console), each with its fix.
+  The skeleton ships it and `skeleton:check` requires 0 warnings. TripCanvas's view and the
+  skeleton's now set `app.onerror` (handler exceptions were swallowed). Fixed: `app-check.mjs` and
+  `make-skeleton.mjs` did nothing when started through a symlinked path (macOS `/tmp`).
+  [Review and scorecard](reviews/2026-12-17-hexagon.md), [log](logs/2026-12-17-hexagon.md).
 - **2026-12-17, README demo clip** — `docs/screenshots/demo-clip.mp4` (10.9 s, 390 kB) and `.gif` (1.4 MB), recorded headless from the local web-demo build (plan a trip, globe turns, tier switch); remake with `scripts/record-clip.mjs` + `scripts/cut-clip.sh`. Not recorded in a real chat host.
 - **2026-12-15, host steps and interview kit (docs only)** — README "Use it in your chat app":
   Claude Desktop, VS Code, Claude web and ChatGPT through a `cloudflared` tunnel (with

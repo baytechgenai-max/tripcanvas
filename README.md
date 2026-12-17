@@ -76,7 +76,14 @@ each finding:
 Tools get arguments generated from their schema; give real ones with `--call tool='{"a":1}'` or
 `--calls file.json`. `--strict` also fails on warnings (for CI), `--json` prints the findings as
 JSON. TripCanvas runs it on itself (`npm run check:app`), and the skeleton ships it.
-CHECK_RESULTS_PLACEHOLDER
+
+On TripCanvas it passes all 20 checks in about 3 s. On seven of the official
+[ext-apps examples](https://github.com/modelcontextprotocol/ext-apps/tree/main/examples)
+(published `@modelcontextprotocol/server-*` 2.2.0) it found, for example, tools without a
+read-only hint (6 of 7), unbounded text inputs (3 of 7), views that keep showing the old result
+when a call fails (7 of 7) and one view that throws on it. Details in
+[reviews/2026-12-17-hexagon.md](reviews/2026-12-17-hexagon.md). It checks against the official
+`AppBridge`, not inside ChatGPT or Claude themselves.
 
 The travel side is honest about its size: 66 cities and 888 sights, of which 826 are checked
 against a source; the other sights and all train times are estimates (see [About the data](#about-the-data)).
