@@ -3,7 +3,8 @@
 // Object.prototype, typed text was echoed back without a bound (a 1.9 MB answer for 3000 short
 // unknown interests) and with NUL or a right-to-left override in it, unknown sight ids rode along
 // in the echoed request, typed links and HTML went into the Markdown notes as is, and an
-// iCalendar TEXT value let a bare CR or NUL through.
+// iCalendar TEXT value let a bare CR or NUL through. Bounds are sizes, counts and CPU time, never
+// wall-clock time (2026-12-17: 3061 ms against a 2000 ms wall-clock bound on a loaded machine).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import ICAL from 'ical.js';
@@ -14,10 +15,14 @@ import { PlanError, planTrip } from '../src/engine/planner.js';
 import { exploreDestinations, resolveDestination } from '../src/engine/search.js';
 
 const dests = allDestinations();
-const timed = <T>(f: () => T): [T, number] => {
-  const t0 = performance.now();
+// CPU time this process spent in `f` (user + system, ms). Unlike wall-clock time it does not grow
+// while the process waits for a core, so a busy machine does not fail the bound: the wall-clock
+// version failed at 3061 ms against 2000 under load while the work itself had not changed.
+const cpuMs = <T>(f: () => T): [T, number] => {
+  const t0 = process.cpuUsage();
   const v = f();
-  return [v, performance.now() - t0];
+  const d = process.cpuUsage(t0);
+  return [v, (d.user + d.system) / 1000];
 };
 
 test('object-prototype names are ordinary unknown words', () => {
@@ -38,21 +43,36 @@ test('object-prototype names are ordinary unknown words', () => {
 });
 
 test('typed text is echoed back bounded and plain', () => {
+  // 3000 unknown interests of 20 000 characters each: 60 MB of input. Before round 3 the warning
+  // quoted every one of them in full (a 60 MB warning). The guards are sizes and counts, which do
+  // not depend on how busy the machine is.
   const junk = Array.from({ length: 3000 }, (_, i) => `nope${i} ${'x'.repeat(20_000)}`);
-  const [t, ms] = timed(() => planTrip({ destinations: ['Lisbon'], interests: junk }));
+  const [t, cpu] = cpuMs(() => planTrip({ destinations: ['Lisbon'], interests: junk }));
   const warning = t.warnings.find((w) => w.includes('No sights are tagged'));
   assert.ok(warning && warning.length < 600, `the warning is ${warning?.length} characters (60 MB before round 3)`);
   assert.match(warning, /and 19 more/);
   assert.ok(t.warnings.some((w) => w.startsWith('Only the first 24 interests were read; 2976 more')));
   assert.ok(JSON.stringify(t).length < 30_000, `trip JSON ${JSON.stringify(t).length}`);
-  // The size checks above are the real guard (the round-3 bug produced a 60 MB warning). The time bound
-  // only catches a pathological blow-up: 300 ms failed on loaded machines and a CI runner (431 ms).
-  assert.ok(ms < 2000, `${ms.toFixed(0)} ms`);
 
-  const [x, xms] = timed(() => exploreDestinations({ interests: junk.join(', ') }, dests));
+  // The answer does not grow with the input: the same 3000 interests at 100 characters each give
+  // the same warnings and the same echoed request, so nothing past the clipped head is carried.
+  const short = Array.from({ length: 3000 }, (_, i) => `nope${i} ${'x'.repeat(100)}`);
+  const ts = planTrip({ destinations: ['Lisbon'], interests: short });
+  assert.deepEqual(t.warnings, ts.warnings);
+  assert.deepEqual(t.request.interests, ts.request.interests);
+  assert.equal(JSON.stringify(t).length, JSON.stringify(ts).length);
+
+  // Only a pathological blow-up (quadratic work on 60 MB) should trip this, and it is CPU time, not
+  // wall-clock time: it measures the work, not the queue for a core.
+  assert.ok(cpu < 5000, `${cpu.toFixed(0)} ms of CPU`);
+
+  const [x, xcpu] = cpuMs(() => exploreDestinations({ interests: junk.join(', ') }, dests));
   assert.ok(JSON.stringify(x).length < 30_000, `explore JSON ${JSON.stringify(x).length}`);
   assert.ok(x.query.interests.length <= 24 && x.query.interests.every((i) => i.length <= 64));
-  assert.ok(xms < 2000, `${xms.toFixed(0)} ms`);
+  const xs = exploreDestinations({ interests: short.join(', ') }, dests);
+  assert.deepEqual(x.query.interests, xs.query.interests);
+  assert.deepEqual(x.notes, xs.notes);
+  assert.ok(xcpu < 5000, `${xcpu.toFixed(0)} ms of CPU`);
 
   // Twelve long unknown destinations: the error names five, each cut short.
   try {
