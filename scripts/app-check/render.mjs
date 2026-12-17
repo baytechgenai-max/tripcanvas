@@ -1,6 +1,7 @@
 // The render half of `npm run check:app`: the App's own view inside the official AppBridge
 // (scripts/e2e/host.ts) in headless Chrome, driven the way a chat host drives it. Needs Chrome
 // (or set APP_CHECK_CHANNEL=chromium). Returns findings in the same shape as checks.mjs.
+import { existsSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,18 +22,23 @@ function finding(id, level, title, detail = '', fix = '') {
  */
 export async function renderChecks({ client, view, tool, args, result, timeoutMs = 15_000, verbose = false }) {
   const findings = [];
-  const [{ build }, { chromium }] = await Promise.all([import('esbuild'), import('playwright-core')]);
-  const hostJs = (
-    await build({
-      entryPoints: [resolve(here, '..', 'e2e', 'host.ts')],
-      bundle: true,
-      format: 'esm',
-      platform: 'browser',
-      target: 'es2022',
-      write: false,
-      logLevel: 'silent',
-    })
-  ).outputFiles[0].text;
+  const { chromium } = await import('playwright-core');
+  // The published package ships the host prebuilt (host.js next to this file); in this repository
+  // it is bundled from scripts/e2e/host.ts on the fly.
+  const prebuilt = join(here, 'host.js');
+  const hostJs = existsSync(prebuilt)
+    ? readFileSync(prebuilt, 'utf8')
+    : (
+        await (await import('esbuild')).build({
+          entryPoints: [resolve(here, '..', 'e2e', 'host.ts')],
+          bundle: true,
+          format: 'esm',
+          platform: 'browser',
+          target: 'es2022',
+          write: false,
+          logLevel: 'silent',
+        })
+      ).outputFiles[0].text;
   const hostHtml =
     '<!doctype html><meta charset="utf-8"><title>app-check host</title>' +
     '<body style="margin:0"><iframe id="view" style="width:100%;height:640px;border:0"></iframe>' +

@@ -61,6 +61,10 @@ node scripts/app-check.mjs --render -- node path/to/your/server.js   # a stdio s
 node scripts/app-check.mjs --render --url http://127.0.0.1:3001/mcp  # a Streamable HTTP server
 ```
 
+The same check also builds as a standalone package, `mcp-app-check` (`node tools/mcp-app-check/build.mjs`,
+then `npm pack`), which installs and runs outside this repository with no build tool; it is not on
+npm yet. `npm run check:app:package` packs it, installs it in an empty folder and runs it on TripCanvas.
+
 It reads your tools and views and calls each tool that has a UI, then (with `--render`) loads the
 view in the official `AppBridge` in headless Chrome, and prints PASS / WARN / FAIL with the fix for
 each finding:

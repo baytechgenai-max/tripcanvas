@@ -8,3 +8,4 @@ backend/assets/
 .preview-extremes/
 .ui-snapshot/
 .web-demo/
+tools/mcp-app-check/dist/
