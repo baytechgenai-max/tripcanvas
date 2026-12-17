@@ -254,3 +254,22 @@ test('--calls reads a file of arguments per tool', () => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('the command runs when started through a symlinked path (macOS /tmp is one)', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const { symlinkSync } = await import('node:fs');
+  const { fileURLToPath } = await import('node:url');
+  const dir = mkdtempSync(join(tmpdir(), 'app-check-link-'));
+  try {
+    const scripts = fileURLToPath(new URL('..', import.meta.url));
+    symlinkSync(scripts, join(dir, 'scripts'), 'dir');
+    for (const entry of ['app-check.mjs', 'make-skeleton.mjs']) {
+      const r = spawnSync(process.execPath, [join(dir, 'scripts', entry)], { encoding: 'utf8' });
+      // With no arguments both print their usage and exit 2; a silent exit 0 means main never ran.
+      assert.equal(r.status, 2, `${entry} through a symlink exited ${r.status}: ${r.stderr}`);
+      assert.match(r.stderr, /Usage/);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

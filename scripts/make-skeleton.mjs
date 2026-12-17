@@ -8,7 +8,7 @@
 //   scripts/e2e/host.ts (the AppBridge host), scripts/free-port.mjs, the MCP App check
 //   (scripts/app-check.mjs, scripts/app-check/) and the dependency versions.
 // What it writes from scripts/skeleton/template/: the server, the view, the tests, the configs.
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -115,7 +115,8 @@ export function makeSkeleton(out, { name = 'hello-app', title = 'Hello App' } = 
   return out;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Node resolves the main module through symlinks (on macOS /tmp is /private/tmp); argv[1] does not.
+if (process.argv[1] && realpathSync(resolve(process.argv[1])) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const opt = (flag) => {
     const i = args.indexOf(flag);

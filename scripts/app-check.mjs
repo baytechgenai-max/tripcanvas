@@ -18,7 +18,7 @@
 // structuredContent, oversized input refused) and, with --render, the view half
 // (scripts/app-check/render.mjs: handshake, drawing a result, an error result, network, console).
 // Exit status: 0 when nothing failed, 1 when a check failed, 2 on bad usage or no connection.
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { protocolChecks } from './app-check/checks.mjs';
@@ -136,4 +136,5 @@ async function main() {
   }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
+// Node resolves the main module through symlinks (on macOS /tmp is /private/tmp); argv[1] does not.
+if (process.argv[1] && realpathSync(resolve(process.argv[1])) === fileURLToPath(import.meta.url)) await main();

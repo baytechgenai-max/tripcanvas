@@ -61,10 +61,14 @@ export async function renderChecks({ client, view, tool, args, result, timeoutMs
     browser = await chromium.launch({ channel: process.env.APP_CHECK_CHANNEL ?? 'chrome', headless: true });
     const page = await browser.newPage({ viewport: { width: 900, height: 700 } });
     page.setDefaultTimeout(timeoutMs);
-    const errors = [];
+    const errors = []; // console errors and uncaught exceptions, in order
+    const uncaught = []; // uncaught exceptions only
     const outside = [];
     const relative = [];
-    page.on('pageerror', (e) => errors.push(String(e).slice(0, 200)));
+    page.on('pageerror', (e) => {
+      errors.push(String(e).slice(0, 200));
+      uncaught.push(String(e).slice(0, 200));
+    });
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text().slice(0, 200)));
     page.on('request', (r) => {
       const url = r.url();
@@ -118,17 +122,20 @@ export async function renderChecks({ client, view, tool, args, result, timeoutMs
 
     // 3. An error result (what a host passes on when the call fails): shown, and nothing throws.
     const errorsBefore = errors.length;
+    const uncaughtBefore = uncaught.length;
     await page.evaluate((text) => window.host.raw({ isError: true, content: [{ type: 'text', text }] }), ERROR_TEXT);
     const shown = await frame
       .waitForFunction((text) => (document.body?.innerText ?? '').includes(text), ERROR_TEXT, { timeout: 3000 })
       .then(() => true)
       .catch(() => false);
-    const threw = errors.slice(errorsBefore);
+    const threw = uncaught.slice(uncaughtBefore);
+    const logged = errors.slice(errorsBefore).filter((e) => !threw.includes(e));
     if (threw.length) {
       findings.push(finding('error-result', 'fail', 'The view threw on an error result', threw.slice(0, 2).join(' | '),
         'An error result has `isError: true`, text content and no structuredContent: check for it before reading the data.'));
     } else if (!shown) {
-      findings.push(finding('error-result', 'warn', 'The view does not show an error result', 'the error text never appeared; the user sees the old or an empty view',
+      findings.push(finding('error-result', 'warn', 'The view does not show an error result',
+        `the error text never appeared; the user sees the old or an empty view${logged.length ? ` (it logged: ${logged[0].slice(0, 120)})` : ''}`,
         'When `result.isError` is true, show its text instead of the last good result.'));
     } else findings.push(finding('error-result', 'pass', 'The view shows an error result as text and keeps running'));
 
