@@ -37,7 +37,8 @@
     "web:check": "node scripts/web-demo-check.mjs",
     "skeleton": "node scripts/make-skeleton.mjs",
     "skeleton:check": "node scripts/skeleton-check.mjs",
-    "check:app": "node scripts/app-check.mjs --render --strict --calls scripts/app-check.calls.json -- node backend/dist/index.js"
+    "check:app": "node scripts/app-check.mjs --render --strict --calls scripts/app-check.calls.json -- node backend/dist/index.js",
+    "check:app:selftest": "node scripts/app-check-selftest.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",

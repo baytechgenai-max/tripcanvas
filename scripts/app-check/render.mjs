@@ -8,6 +8,8 @@ import { declaredDomains, isDeclared } from './rules.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ERROR_TEXT = 'The tool failed (app-check error result).';
+/** A logged JavaScript exception: the App SDK catches a handler's exception and logs it. */
+const EXCEPTION = /\b(TypeError|ReferenceError|RangeError|SyntaxError)\b/;
 
 function finding(id, level, title, detail = '', fix = '') {
   return { id, level, title, detail, fix: level === 'pass' || level === 'skip' ? '' : fix };
@@ -101,7 +103,9 @@ export async function renderChecks({ client, view, tool, args, result, timeoutMs
     const watch = () =>
       frame.evaluate(() => {
         window.__appCheck = { mutations: 0 };
-        new MutationObserver((list) => (window.__appCheck.mutations += list.length)).observe(document, {
+        // The App SDK measures the page for auto-resize by restyling <html> and <body>: not a render.
+        const own = (m) => m.type === 'attributes' && (m.target === document.documentElement || m.target === document.body);
+        new MutationObserver((list) => (window.__appCheck.mutations += list.filter((m) => !own(m)).length)).observe(document, {
           subtree: true, childList: true, attributes: true, characterData: true,
         });
       });
@@ -128,15 +132,15 @@ export async function renderChecks({ client, view, tool, args, result, timeoutMs
       .waitForFunction((text) => (document.body?.innerText ?? '').includes(text), ERROR_TEXT, { timeout: 3000 })
       .then(() => true)
       .catch(() => false);
-    const threw = uncaught.slice(uncaughtBefore);
-    const logged = errors.slice(errorsBefore).filter((e) => !threw.includes(e));
+    const logged = errors.slice(errorsBefore).filter((e) => !uncaught.slice(uncaughtBefore).includes(e));
+    const threw = [...uncaught.slice(uncaughtBefore), ...logged.filter((e) => EXCEPTION.test(e))];
     if (threw.length) {
       findings.push(finding('error-result', 'fail', 'The view threw on an error result', threw.slice(0, 2).join(' | '),
         'An error result has `isError: true`, text content and no structuredContent: check for it before reading the data.'));
     } else if (!shown) {
       findings.push(finding('error-result', 'warn', 'The view does not show an error result',
         `the error text never appeared; the user sees the old or an empty view${logged.length ? ` (it logged: ${logged[0].slice(0, 120)})` : ''}`,
-        'When `result.isError` is true, show its text instead of the last good result.'));
+        'When `result.isError` is true, show its text instead of the last good result. Set `app.onerror = console.error`, or an exception in a handler is swallowed and this check cannot see it.'));
     } else findings.push(finding('error-result', 'pass', 'The view shows an error result as text and keeps running'));
 
     // 4. Network: what a real host's CSP would block, and paths that only exist on a dev server.

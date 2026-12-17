@@ -30,6 +30,9 @@ root.append(canvas, panel, toastEl, globeStatus);
 
 const globe = new Globe(canvas);
 const app = new App({ name: 'TripCanvas', version: '0.1.0' });
+// The SDK catches an exception thrown in a handler (ontoolresult, ...) and passes it here; without
+// this line it disappears without a trace. `npm run check:app` reads the console for it.
+app.onerror = (e) => console.error(e);
 const embedded = window.parent !== window;
 
 // ---------- before the first result ----------

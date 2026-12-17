@@ -63,6 +63,9 @@ function show(result: { isError?: boolean; content?: unknown; structuredContent?
 }
 
 const app = new App({ name: '__TITLE__', version: '0.1.0' });
+// The SDK catches an exception thrown in a handler (ontoolresult, ...) and passes it here; without
+// this line it disappears without a trace. `npm run check:app` reads the console for it.
+app.onerror = (e) => console.error(e);
 
 function applyContext(ctx: McpUiHostContext | undefined): void {
   if (!ctx) return;
