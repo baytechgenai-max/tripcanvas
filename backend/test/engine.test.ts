@@ -186,14 +186,22 @@ test('a very long destination is turned down quickly (no edit-distance table per
   assert.equal(typoDistance('x'.repeat(50), 'paris'), 50);
   // 60 000 characters took about 3 s each before (one 90 kB request held the HTTP server for
   // 5.6 s); now a few milliseconds.
+  // CPU time, not wall-clock: a busy machine makes the process wait for a core without the work
+  // growing, and the wall-clock version flaked under load. 300 ms of CPU still fails the old 3 s code.
+  const cpuMs = (f: () => void): number => {
+    const t0 = process.cpuUsage();
+    f();
+    const d = process.cpuUsage(t0);
+    return (d.user + d.system) / 1000;
+  };
   for (const q of ['x'.repeat(60_000), 'Tokyoo'.repeat(10_000), `two weeks in ${'z'.repeat(60_000)}`]) {
-    const start = performance.now();
-    const r = resolveDestination(q, dests);
-    const ms = performance.now() - start;
-    assert.equal(r.match, undefined);
-    assert.ok(ms < 300, `resolving a ${q.length}-character query took ${ms.toFixed(0)} ms`);
+    let r: ReturnType<typeof resolveDestination> | undefined;
+    const ms = cpuMs(() => {
+      r = resolveDestination(q, dests);
+    });
+    assert.equal(r!.match, undefined);
+    assert.ok(ms < 300, `resolving a ${q.length}-character query took ${ms.toFixed(0)} ms of CPU`);
   }
-  const start = performance.now();
-  assert.throws(() => planTrip({ destinations: ['y'.repeat(60_000), 'Kyoto'] }), PlanError);
-  assert.ok(performance.now() - start < 300);
+  const ms = cpuMs(() => assert.throws(() => planTrip({ destinations: ['y'.repeat(60_000), 'Kyoto'] }), PlanError));
+  assert.ok(ms < 300, `${ms.toFixed(0)} ms of CPU`);
 });

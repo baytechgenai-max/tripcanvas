@@ -12,10 +12,13 @@ async function connect() {
   const server = createServer();
   const client = new Client({ name: 'limits-test', version: '0' });
   await Promise.all([server.connect(a), client.connect(b)]);
+  // `ms` is CPU time of this process (client and in-memory server together), not wall-clock: under
+  // load the wall-clock bounds flaked while the work itself had not changed.
   const call = async (name: string, args: Record<string, unknown>) => {
-    const t0 = performance.now();
+    const t0 = process.cpuUsage();
     const r = (await client.callTool({ name, arguments: args })) as { isError?: boolean; content: { text: string }[] };
-    return { ...r, text: r.content[0]?.text ?? '', ms: performance.now() - t0 };
+    const d = process.cpuUsage(t0);
+    return { ...r, text: r.content[0]?.text ?? '', ms: (d.user + d.system) / 1000 };
   };
   return { call, close: () => client.close() };
 }
@@ -78,13 +81,13 @@ test("round 3's floods fail fast at validation", async () => {
     const r = await call('plan_trip', args);
     assert.equal(r.isError, true);
     assert.match(r.text, want, r.text);
-    assert.ok(r.ms < 200, `refused in ${r.ms.toFixed(1)} ms`);
+    assert.ok(r.ms < 200, `refused in ${r.ms.toFixed(1)} ms of CPU`);
   }
   // Megabyte strings are refused on their length, not read.
   const big = await call('plan_trip', { destinations: long(5_000_000) });
   assert.equal(big.isError, true);
   assert.match(big.text, /destinations: at most 2000 characters/);
-  assert.ok(big.ms < 500, `5 MB string refused in ${big.ms.toFixed(1)} ms`);
+  assert.ok(big.ms < 500, `5 MB string refused in ${big.ms.toFixed(1)} ms of CPU`);
   await close();
 });
 
