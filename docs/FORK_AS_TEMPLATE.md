@@ -35,7 +35,7 @@ npm run build && npm test && npm run e2e && npm run check:app
 | `scripts/e2e/host.ts` | TripCanvas's own test host around the official `AppBridge`, copied as is |
 | `scripts/e2e-host.mjs` | the e2e: a tool result renders with the host's theme, the view calls the server and updates the model's context, an error and a malformed result are shown as text, no outside requests, no console errors |
 | `scripts/free-port.mjs` | starts the built server on a port the OS picks, so parallel runs never collide |
-| `scripts/app-check.mjs`, `scripts/app-check/` | the MCP App check (`npm run check:app`): protocol, input limits, text plus `structuredContent`, oversized input, and the view in `AppBridge`; the same script works on any MCP App server ([README](../README.md#check-your-own-mcp-app)) |
+| `scripts/app-check.mjs`, `scripts/app-check/` | the MCP App check (`npm run check:app`): protocol, input limits, text plus `structuredContent`, oversized input, and the view in `AppBridge`; the same script works on any MCP App server ([README](../README.md#check-your-mcp-app-in-one-command)) |
 
 The dependency versions are the ones TripCanvas is tested with, read from its `package.json` files
 when the skeleton is written. The skeleton keeps TripCanvas's MIT licence notice; add your own

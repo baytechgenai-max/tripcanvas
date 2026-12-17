@@ -1,11 +1,95 @@
 # TripCanvas
 
-**Plan a trip on a live globe, inside your AI chat.** TripCanvas is a travel MCP App: ask for a
-trip and get a day-by-day itinerary, a route on a draggable globe and a budget you can retune with
-one tap, built to render right in the conversation in MCP Apps hosts (so far tested in the official
-AppBridge in headless Chrome, not yet in a real chat app).
+**Is your MCP App right? Find out in one command.** This repository holds two things:
 
-No API keys. No accounts. No network calls. It plans from a curated offline dataset.
+- **`mcp-app-check`**, a check for any [MCP App](https://github.com/modelcontextprotocol/ext-apps)
+  server (a tool whose result renders as a UI inside the chat), in any language, with no test to
+  write. It runs your server, calls its tools, loads its view in the official `AppBridge` in
+  headless Chrome and tells you what a chat host would trip over, with the fix for each finding.
+- **TripCanvas**, the reference MCP App the check was built from: a travel planner that draws a
+  day-by-day trip on a live globe, with no API keys and no network calls. Read it, fork it, or
+  plan a trip with it.
+
+## Check your MCP App in one command
+
+From a clone of this repository (after `npm install`):
+
+```bash
+node scripts/app-check.mjs --render -- node path/to/your/server.js   # a stdio server
+node scripts/app-check.mjs --render --url http://127.0.0.1:3001/mcp  # a Streamable HTTP server
+```
+
+On the official `scenario-modeler` example (`@modelcontextprotocol/server-scenario-modeler` 2.2.0,
+rerun 2026-12-17) it reports, among 14 passes:
+
+```
+FAIL  The view threw on an error result
+      TypeError: Cannot destructure property 'templates' of 'd.structuredContent' as it is undefined.
+      fix: An error result has `isError: true`, text content and no structuredContent: check for it before reading the data.
+```
+
+That is what a user meets the first time the tool fails: the view throws instead of saying what
+went wrong. Every finding is PASS / WARN / FAIL with its fix:
+
+- **Protocol:** a tool declares a UI; the view is served as `text/html;profile=mcp-app`, listed,
+  one self-contained file (or its outside origins declared in `_meta.ui.csp`), and not huge; tools
+  have descriptions and read-only / destructive hints; every string and list in every input has a
+  size limit; results carry text for the model **and** `structuredContent` for the view; one field
+  over its limit is refused, fast and without echoing the input.
+- **View (`--render`):** it completes `ui/initialize`, draws the result, shows an error result
+  instead of throwing, makes no request a host would block, and logs no console errors.
+
+What it found on seven of the official
+[ext-apps examples](https://github.com/modelcontextprotocol/ext-apps/tree/main/examples)
+(published `@modelcontextprotocol/server-*` 2.2.0): tools without a read-only hint (6 of 7),
+unbounded text inputs (3 of 7), views that keep showing the old result when a call fails (7 of 7)
+and the view above that throws on it. On this portfolio's other Apps it found unbounded inputs,
+missing hints and views that ignored error results (fixed in Baton; FounderKit was clean):
+[docs/APP_CHECK_FINDINGS.md](docs/APP_CHECK_FINDINGS.md). Details for the official examples are
+in [reviews/2026-12-17-hexagon.md](reviews/2026-12-17-hexagon.md).
+
+Tools get arguments generated from their schema; give real ones with `--call tool='{"a":1}'` or
+`--calls file.json`. `--strict` also fails on warnings (for CI), `--json` prints the findings as
+JSON. TripCanvas runs it on itself (`npm run check:app`: 20 of 20 pass, about 3 s), and the fork
+skeleton ships it.
+
+**Limits, plainly:** it checks against the official `AppBridge` in headless Chrome, not inside
+ChatGPT or Claude themselves, and `--render` needs Google Chrome (or Playwright's Chromium). It
+also builds as a standalone package, `mcp-app-check` (`node tools/mcp-app-check/build.mjs`, then
+`npm pack`; [tools/mcp-app-check/README.md](tools/mcp-app-check/README.md)), which installs and
+runs outside this repository with no build tool, but it is **not on npm yet**.
+`npm run check:app:package` packs it, installs it in an empty folder and runs it on TripCanvas.
+
+## TripCanvas, the reference MCP App
+
+The check grew out of TripCanvas, which is meant to be read and forked. It is a complete [MCP App](https://github.com/modelcontextprotocol/ext-apps)
+(a tool whose result renders as a UI inside the chat) with the parts a real one needs, each in
+one place and each tested:
+
+| Pattern | Where to look |
+|---|---|
+| **View / server split.** The server owns the logic and the data; the view only draws results and asks for changes. The planning engine is pure functions with no I/O. | [`backend/src/server.ts`](backend/src/server.ts), [`backend/src/engine/`](backend/src/engine/), [`frontend/src/main.ts`](frontend/src/main.ts) |
+| **One `ui://` resource, one file.** The view builds to a single self-contained HTML file (scripts, styles and land outlines inlined) and is served as `ui://tripcanvas/view.html`; the tools point at it with `_meta.ui.resourceUri`. | [`frontend/vite.config.ts`](frontend/vite.config.ts), `registerAppResource` in [`server.ts`](backend/src/server.ts) |
+| **Text for the model, `structuredContent` for the view.** Every result has a plain-text summary (hosts without MCP Apps still work) and the full data for the view; the view reports what the user changed back with `updateModelContext`. | `tripSummary` and `asStructured` in [`server.ts`](backend/src/server.ts); [docs/EXAMPLES.md](docs/EXAMPLES.md) |
+| **Results are input.** The view checks every result's shape before a layout sees it, and turns a bad one away with a message instead of throwing. | [`frontend/src/ui/model.ts`](frontend/src/ui/model.ts), [`frontend/test/hostile-model.test.mjs`](frontend/test/hostile-model.test.mjs) |
+| **Host theming.** The host's theme, colour variables and fonts are applied and followed when they change; the view's own tokens are fallbacks, and every text/fill pair is checked for WCAG AA in light and dark. | `applyContext` in [`main.ts`](frontend/src/main.ts), [`frontend/src/style.css`](frontend/src/style.css), [`frontend/test/tokens.test.mjs`](frontend/test/tokens.test.mjs) |
+| **Accessibility.** Switches are real radio groups, keyboard focus survives re-renders, the globe works from the keyboard and announces its city, reduced motion and forced colours are honoured; axe-core runs on every layout. | [`frontend/src/ui/focus.ts`](frontend/src/ui/focus.ts), [`frontend/src/ui/dom.ts`](frontend/src/ui/dom.ts), [`scripts/a11y-check.mjs`](scripts/a11y-check.mjs), [docs/UI.md](docs/UI.md) |
+| **Offline data.** No API keys and no outbound requests: the dataset ships as JSON and the tests fail if the view requests anything outside its host. Every result says how much of the data is verified. | [`data/`](data/), [`backend/src/engine/provenance.ts`](backend/src/engine/provenance.ts) |
+| **Input limits.** Every string and list in every tool has a published size limit, so oversized input is refused at validation with the field and the limit named. | `INPUT_LIMITS` in [`server.ts`](backend/src/server.ts), [`backend/test/limits.test.ts`](backend/test/limits.test.ts) |
+| **Testing an App in a test host.** A host of about 120 lines around the official `AppBridge` embeds the built view in headless Chrome and drives it like a chat client would: tool input and results, calls back to the server, downloads, display modes, model-context updates. | [`scripts/e2e/host.ts`](scripts/e2e/host.ts), [`scripts/e2e-host.mjs`](scripts/e2e-host.mjs) |
+| **Running with no server at all.** The same MCP server runs inside a web page over the SDK's in-memory transport, which is how the [browser demo](#for-travellers) is built. | [`scripts/web-demo/`](scripts/web-demo/), [`scripts/build-web-demo.mjs`](scripts/build-web-demo.mjs) |
+
+To start your own App from it, see [docs/FORK_AS_TEMPLATE.md](docs/FORK_AS_TEMPLATE.md):
+`npm run skeleton -- ../my-app` writes a minimal "hello" App with the same layout and the same
+AppBridge test harness, and `npm run skeleton:check` proves that skeleton builds and passes its e2e.
+
+## For travellers
+
+**Plan a trip on a live globe, inside your AI chat.** Ask for a trip and get a day-by-day
+itinerary, a route on a draggable globe and a budget you can retune with one tap, built to render
+right in the conversation in MCP Apps hosts (so far tested in the official AppBridge in headless
+Chrome, not yet in a real chat app). No API keys. No accounts. No network calls. It plans from a
+curated offline dataset.
 
 | Plan a trip | Explore where to go |
 |---|---|
@@ -28,75 +112,15 @@ been recorded in a real host yet. [MP4](docs/screenshots/demo-clip.mp4); remake 
 `scripts/record-clip.mjs` and `scripts/cut-clip.sh`._
 
 
-## The reference MCP App
-
-TripCanvas is also meant to be read and forked. It is a complete [MCP App](https://github.com/modelcontextprotocol/ext-apps)
-(a tool whose result renders as a UI inside the chat) with the parts a real one needs, each in
-one place and each tested:
-
-| Pattern | Where to look |
-|---|---|
-| **View / server split.** The server owns the logic and the data; the view only draws results and asks for changes. The planning engine is pure functions with no I/O. | [`backend/src/server.ts`](backend/src/server.ts), [`backend/src/engine/`](backend/src/engine/), [`frontend/src/main.ts`](frontend/src/main.ts) |
-| **One `ui://` resource, one file.** The view builds to a single self-contained HTML file (scripts, styles and land outlines inlined) and is served as `ui://tripcanvas/view.html`; the tools point at it with `_meta.ui.resourceUri`. | [`frontend/vite.config.ts`](frontend/vite.config.ts), `registerAppResource` in [`server.ts`](backend/src/server.ts) |
-| **Text for the model, `structuredContent` for the view.** Every result has a plain-text summary (hosts without MCP Apps still work) and the full data for the view; the view reports what the user changed back with `updateModelContext`. | `tripSummary` and `asStructured` in [`server.ts`](backend/src/server.ts); [docs/EXAMPLES.md](docs/EXAMPLES.md) |
-| **Results are input.** The view checks every result's shape before a layout sees it, and turns a bad one away with a message instead of throwing. | [`frontend/src/ui/model.ts`](frontend/src/ui/model.ts), [`frontend/test/hostile-model.test.mjs`](frontend/test/hostile-model.test.mjs) |
-| **Host theming.** The host's theme, colour variables and fonts are applied and followed when they change; the view's own tokens are fallbacks, and every text/fill pair is checked for WCAG AA in light and dark. | `applyContext` in [`main.ts`](frontend/src/main.ts), [`frontend/src/style.css`](frontend/src/style.css), [`frontend/test/tokens.test.mjs`](frontend/test/tokens.test.mjs) |
-| **Accessibility.** Switches are real radio groups, keyboard focus survives re-renders, the globe works from the keyboard and announces its city, reduced motion and forced colours are honoured; axe-core runs on every layout. | [`frontend/src/ui/focus.ts`](frontend/src/ui/focus.ts), [`frontend/src/ui/dom.ts`](frontend/src/ui/dom.ts), [`scripts/a11y-check.mjs`](scripts/a11y-check.mjs), [docs/UI.md](docs/UI.md) |
-| **Offline data.** No API keys and no outbound requests: the dataset ships as JSON and the tests fail if the view requests anything outside its host. Every result says how much of the data is verified. | [`data/`](data/), [`backend/src/engine/provenance.ts`](backend/src/engine/provenance.ts) |
-| **Input limits.** Every string and list in every tool has a published size limit, so oversized input is refused at validation with the field and the limit named. | `INPUT_LIMITS` in [`server.ts`](backend/src/server.ts), [`backend/test/limits.test.ts`](backend/test/limits.test.ts) |
-| **Testing an App in a test host.** A host of about 120 lines around the official `AppBridge` embeds the built view in headless Chrome and drives it like a chat client would: tool input and results, calls back to the server, downloads, display modes, model-context updates. | [`scripts/e2e/host.ts`](scripts/e2e/host.ts), [`scripts/e2e-host.mjs`](scripts/e2e-host.mjs) |
-| **Running with no server at all.** The same MCP server runs inside a web page over the SDK's in-memory transport, which is how the browser demo above is built. | [`scripts/web-demo/`](scripts/web-demo/), [`scripts/build-web-demo.mjs`](scripts/build-web-demo.mjs) |
-
-To start your own App from it, see [docs/FORK_AS_TEMPLATE.md](docs/FORK_AS_TEMPLATE.md):
-`npm run skeleton -- ../my-app` writes a minimal "hello" App with the same layout and the same
-AppBridge test harness, and `npm run skeleton:check` proves that skeleton builds and passes its e2e.
-
-### Check your own MCP App
-
-The patterns above are also a check you can run on **any** MCP App server, in any language,
-without writing a test. From a clone of this repository (after `npm install`):
-
-```bash
-node scripts/app-check.mjs --render -- node path/to/your/server.js   # a stdio server
-node scripts/app-check.mjs --render --url http://127.0.0.1:3001/mcp  # a Streamable HTTP server
-```
-
-The same check also builds as a standalone package, `mcp-app-check` (`node tools/mcp-app-check/build.mjs`,
-then `npm pack`), which installs and runs outside this repository with no build tool; it is not on
-npm yet. `npm run check:app:package` packs it, installs it in an empty folder and runs it on TripCanvas.
-
-It reads your tools and views and calls each tool that has a UI, then (with `--render`) loads the
-view in the official `AppBridge` in headless Chrome, and prints PASS / WARN / FAIL with the fix for
-each finding:
-
-- **Protocol:** a tool declares a UI; the view is served as `text/html;profile=mcp-app`, listed,
-  one self-contained file (or its outside origins declared in `_meta.ui.csp`), and not huge; tools
-  have descriptions and read-only / destructive hints; every string and list in every input has a
-  size limit; results carry text for the model **and** `structuredContent` for the view; one field
-  over its limit is refused, fast and without echoing the input.
-- **View (`--render`):** it completes `ui/initialize`, draws the result, shows an error result
-  instead of throwing, makes no request a host would block, and logs no console errors.
-
-Tools get arguments generated from their schema; give real ones with `--call tool='{"a":1}'` or
-`--calls file.json`. `--strict` also fails on warnings (for CI), `--json` prints the findings as
-JSON. TripCanvas runs it on itself (`npm run check:app`), and the skeleton ships it.
-
-On TripCanvas it passes all 20 checks in about 3 s. On seven of the official
-[ext-apps examples](https://github.com/modelcontextprotocol/ext-apps/tree/main/examples)
-(published `@modelcontextprotocol/server-*` 2.2.0) it found, for example, tools without a
-read-only hint (6 of 7), unbounded text inputs (3 of 7), views that keep showing the old result
-when a call fails (7 of 7) and one view that throws on it. Details in
-[reviews/2026-12-17-hexagon.md](reviews/2026-12-17-hexagon.md). It checks against the official
-`AppBridge`, not inside ChatGPT or Claude themselves.
-
 The travel side is honest about its size: 66 cities and 888 sights, of which 826 are checked
 against a source; the other sights and all train times are estimates (see [About the data](#about-the-data)).
 
-## Why this one
+### Why plan a trip with it
+
 
 - **It is an app, not a wall of text.** Built on the open [MCP Apps](https://github.com/modelcontextprotocol/ext-apps)
   standard, made for hosts that support MCP Apps. So far the view has been tested in the official
-  `AppBridge` in headless Chrome (see above), not yet in a real chat host.
+  `AppBridge` in headless Chrome (see [the check](#check-your-mcp-app-in-one-command)), not yet in a real chat host.
 - **Zero setup.** 66 cities and 888 points of interest ship in the repo as plain JSON. Nothing to
   sign up for, nothing to rate-limit.
 - **The UI talks back.** Switch budget tier, pace or how you travel between cities (train or the
