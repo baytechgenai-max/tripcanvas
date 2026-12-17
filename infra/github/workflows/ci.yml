@@ -43,6 +43,8 @@ jobs:
       - run: npm run preview
       - run: npm run layout
       - run: npm run a11y
+      - run: npm run check:app
+      - run: npm run skeleton:check
 
   quickstart:
     # The README quick start, followed literally on a fresh runner as a new user would from a clone

@@ -51,6 +51,33 @@ To start your own App from it, see [docs/FORK_AS_TEMPLATE.md](docs/FORK_AS_TEMPL
 `npm run skeleton -- ../my-app` writes a minimal "hello" App with the same layout and the same
 AppBridge test harness, and `npm run skeleton:check` proves that skeleton builds and passes its e2e.
 
+### Check your own MCP App
+
+The patterns above are also a check you can run on **any** MCP App server, in any language,
+without writing a test. From a clone of this repository (after `npm install`):
+
+```bash
+node scripts/app-check.mjs --render -- node path/to/your/server.js   # a stdio server
+node scripts/app-check.mjs --render --url http://127.0.0.1:3001/mcp  # a Streamable HTTP server
+```
+
+It reads your tools and views and calls each tool that has a UI, then (with `--render`) loads the
+view in the official `AppBridge` in headless Chrome, and prints PASS / WARN / FAIL with the fix for
+each finding:
+
+- **Protocol:** a tool declares a UI; the view is served as `text/html;profile=mcp-app`, listed,
+  one self-contained file (or its outside origins declared in `_meta.ui.csp`), and not huge; tools
+  have descriptions and read-only / destructive hints; every string and list in every input has a
+  size limit; results carry text for the model **and** `structuredContent` for the view; one field
+  over its limit is refused, fast and without echoing the input.
+- **View (`--render`):** it completes `ui/initialize`, draws the result, shows an error result
+  instead of throwing, makes no request a host would block, and logs no console errors.
+
+Tools get arguments generated from their schema; give real ones with `--call tool='{"a":1}'` or
+`--calls file.json`. `--strict` also fails on warnings (for CI), `--json` prints the findings as
+JSON. TripCanvas runs it on itself (`npm run check:app`), and the skeleton ships it.
+CHECK_RESULTS_PLACEHOLDER
+
 The travel side is honest about its size: 66 cities and 888 sights, of which 826 are checked
 against a source; the other sights and all train times are estimates (see [About the data](#about-the-data)).
 

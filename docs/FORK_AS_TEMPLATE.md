@@ -20,7 +20,7 @@ git clone <this repo> tripcanvas && cd tripcanvas && npm install
 npm run skeleton -- ../my-app --name my-app --title "My App"
 cd ../my-app
 npm install
-npm run build && npm test && npm run e2e
+npm run build && npm test && npm run e2e && npm run check:app
 ```
 
 `scripts/make-skeleton.mjs` writes:
@@ -35,6 +35,7 @@ npm run build && npm test && npm run e2e
 | `scripts/e2e/host.ts` | TripCanvas's own test host around the official `AppBridge`, copied as is |
 | `scripts/e2e-host.mjs` | the e2e: a tool result renders with the host's theme, the view calls the server and updates the model's context, an error and a malformed result are shown as text, no outside requests, no console errors |
 | `scripts/free-port.mjs` | starts the built server on a port the OS picks, so parallel runs never collide |
+| `scripts/app-check.mjs`, `scripts/app-check/` | the MCP App check (`npm run check:app`): protocol, input limits, text plus `structuredContent`, oversized input, and the view in `AppBridge`; the same script works on any MCP App server ([README](../README.md#check-your-own-mcp-app)) |
 
 The dependency versions are the ones TripCanvas is tested with, read from its `package.json` files
 when the skeleton is written. The skeleton keeps TripCanvas's MIT licence notice; add your own
@@ -42,7 +43,7 @@ copyright line above it.
 
 **How we know the skeleton works:** `npm run skeleton:check` in TripCanvas writes the skeleton to a
 temporary folder, checks that no travel code came along, and runs the skeleton's own typecheck,
-build, tests and e2e there (about 15 s). `npm test` also covers the generator without building it.
+build, tests, e2e and `check:app` there (the check must pass with no warnings). `npm test` also covers the generator without building it.
 
 Then replace `say_hello` with your tool. Keep these rules; they are what the tests protect:
 
@@ -100,6 +101,7 @@ Do this when you want the layouts, the layout/accessibility/snapshot checks or t
 |---|---|
 | `scripts/e2e/host.ts`, `scripts/free-port.mjs` | the AppBridge host and safe ports; the e2e, both demos and the skeleton use them |
 | `scripts/e2e-host.mjs` | rewrite its steps for your tool; keep the shape: start the built server, load the built view behind `AppBridge`, assert on the view, fail on any outside request or console error |
+| `scripts/app-check.mjs`, `scripts/app-check/`, `scripts/app-check.calls.json` | `npm run check:app`: the general MCP App check; change the calls file to your tools' arguments |
 | `scripts/smoke.mjs` | real MCP over stdio and HTTP against the built server, including the Host header guard and malformed bodies |
 | `frontend/src/ui/` (`types.ts`, `config.ts`, `registry.ts`, `focus.ts`, `dom.ts`, `model.ts`) | the theme seam, focus kept across re-renders, radio-group switches, the result gate; see [docs/UI.md](UI.md) |
 | `frontend/test/tokens.test.mjs`, `css-scope.test.mjs`, `focus.test.mjs`, `segmented.test.mjs`, `ui-config.test.mjs` | colour contrast of the tokens, per-layout CSS isolation, focus and keyboard rules |
@@ -107,7 +109,7 @@ Do this when you want the layouts, the layout/accessibility/snapshot checks or t
 | `scripts/demo.mjs`, `scripts/web-demo/`, `scripts/build-web-demo.mjs`, `scripts/web-demo-check.mjs` | the browser demos (below) |
 | `infra/` | Dockerfile and the CI workflow (this repository runs it from `.github/workflows/ci.yml`; a fork copies `infra/github/workflows/ci.yml` there) |
 
-After each round of deleting, run `npm run typecheck && npm run build && npm test && npm run e2e`.
+After each round of deleting, run `npm run typecheck && npm run build && npm test && npm run e2e && npm run check:app`.
 
 ## 3. A browser demo with no server
 
