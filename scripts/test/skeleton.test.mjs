@@ -15,7 +15,7 @@ test('the skeleton has the harness, its own name and nothing of the travel domai
   try {
     const out = makeSkeleton(join(tmp, 'app'), { name: 'quiz-app', title: 'Quiz App' });
     const files = list(out);
-    for (const f of ['package.json', 'backend/src/server.ts', 'frontend/src/main.ts', 'scripts/e2e/host.ts', 'scripts/e2e-host.mjs', 'scripts/free-port.mjs', '.gitignore', 'LICENSE']) {
+    for (const f of ['package.json', 'backend/src/server.ts', 'frontend/src/main.ts', 'scripts/e2e/host.ts', 'scripts/e2e-host.mjs', 'scripts/free-port.mjs', 'scripts/app-check.mjs', 'scripts/app-check/rules.mjs', 'scripts/app-check/checks.mjs', 'scripts/app-check/render.mjs', '.gitignore', 'LICENSE']) {
       assert.ok(files.includes(f), `${f} missing: ${files.join(', ')}`);
     }
     const credits = /TripCanvas\s+contributors|Copied\s+from\s+TripCanvas|kept\s+from\s+TripCanvas|TripCanvas\s+reference\s+skeleton|`scripts\/make-skeleton\.mjs`\s+in\s+TripCanvas/g;
@@ -26,6 +26,7 @@ test('the skeleton has the harness, its own name and nothing of the travel domai
     }
     const pkg = JSON.parse(readFileSync(join(out, 'package.json'), 'utf8'));
     assert.equal(pkg.name, 'quiz-app');
+    assert.match(pkg.scripts['check:app'], /app-check\.mjs --render --strict -- node backend\/dist\/index\.js/);
     assert.match(pkg.dependencies['@modelcontextprotocol/ext-apps'], /^\^?\d/);
     assert.match(readFileSync(join(out, 'backend/src/server.ts'), 'utf8'), /ui:\/\/quiz-app\/view\.html/);
     // The host is TripCanvas's own, so the skeleton tests with exactly what TripCanvas tests with.

@@ -1,5 +1,6 @@
 // Minimal MCP Apps host for end-to-end tests: embeds the built view in an iframe and bridges
 // it to the real server through the test runner's /call endpoint (see scripts/e2e-host.mjs).
+// `npm run check:app` drives any App's view with it (scripts/app-check/render.mjs).
 // The browser demos reuse it: `npm run demo` (same /call endpoint) and the static web demo
 // (scripts/build-web-demo.mjs), which runs the MCP server inside the page through HOST_CALL.
 import { AppBridge, PostMessageTransport } from '@modelcontextprotocol/ext-apps/app-bridge';
@@ -111,6 +112,11 @@ iframe.src = 'view.html';
   async result(structuredContent: Json): Promise<void> {
     await ready;
     await bridge.sendToolResult({ content: [{ type: 'text', text: 'hand-made result' }], structuredContent });
+  },
+  /** Any result exactly as given, for example an error result with no structuredContent. */
+  async raw(result: Json): Promise<void> {
+    await ready;
+    await bridge.sendToolResult(result as any);
   },
   /** What a host does when the model calls a tool that has a UI. */
   async show(name: string, args: Json): Promise<boolean> {

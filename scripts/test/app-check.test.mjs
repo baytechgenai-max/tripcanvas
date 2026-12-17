@@ -1,0 +1,256 @@
+// `npm run check:app` (scripts/app-check.mjs): the rules offline, the protocol checks against a
+// real SDK server in memory (a correct App passes everything) and against fake clients that each
+// carry one defect (each defect is caught, with a fix). The render half is run by the gate on the
+// built TripCanvas and on the generated skeleton (`npm run check:app`, `npm run skeleton:check`).
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { Client } from '@modelcontextprotocol/client';
+import { McpServer, InMemoryTransport } from '@modelcontextprotocol/server';
+import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE } from '@modelcontextprotocol/ext-apps/server';
+import { z } from 'zod';
+import { protocolChecks } from '../app-check/checks.mjs';
+import { parseArgs, report } from '../app-check.mjs';
+import {
+  MCP_APP_MIME,
+  isDeclared,
+  limitGaps,
+  overLimitArgs,
+  sampleArgs,
+  summarize,
+  uiUriOf,
+  viewReferences,
+} from '../app-check/rules.mjs';
+
+const byId = (findings, id) => findings.filter((f) => f.id === id);
+const levelOf = (findings, id) => byId(findings, id).map((f) => f.level);
+
+test('limitGaps names unbounded strings and lists, and accepts bounded ones', () => {
+  const schema = {
+    type: 'object',
+    properties: {
+      name: { type: 'string', maxLength: 50 },
+      note: { type: 'string' },
+      mode: { type: 'string', enum: ['a', 'b'] },
+      day: { type: 'string', format: 'date' },
+      tags: { type: 'array', items: { type: 'string' } },
+      stops: { type: 'array', maxItems: 3, items: { type: 'object', properties: { id: { type: 'string' } } } },
+      where: { anyOf: [{ type: 'string', maxLength: 9 }, { type: 'array', items: { type: 'string', maxLength: 9 } }] },
+    },
+  };
+  assert.deepEqual(limitGaps(schema).sort(), [
+    'note: string without maxLength',
+    'stops[].id: string without maxLength',
+    'tags: list without maxItems',
+    'tags[]: string without maxLength',
+    'where: list without maxItems',
+  ]);
+  assert.deepEqual(limitGaps({ type: 'object', properties: { n: { type: 'number' } } }), []);
+});
+
+test('sampleArgs fills required fields from defaults, enums, unions and bounds', () => {
+  const schema = {
+    type: 'object',
+    required: ['city', 'days', 'mode', 'when', 'list', 'flag'],
+    properties: {
+      city: { type: 'string', minLength: 6, maxLength: 8 },
+      days: { type: 'integer', minimum: 2 },
+      mode: { type: 'string', enum: ['train', 'fly'] },
+      when: { anyOf: [{ type: 'null' }, { type: 'string', default: 'May' }] },
+      list: { type: 'array', minItems: 1, items: { type: 'number', default: 7 } },
+      flag: { type: 'boolean' },
+      optional: { type: 'string' },
+    },
+  };
+  assert.deepEqual(sampleArgs(schema), { city: 'testxx', days: 2, mode: 'train', when: 'May', list: [7], flag: false });
+});
+
+test('overLimitArgs goes one character over the first top-level string limit', () => {
+  const schema = { type: 'object', properties: { n: { type: 'number' }, q: { anyOf: [{ type: 'string', maxLength: 4 }, { type: 'array' }] } } };
+  const over = overLimitArgs(schema, { n: 1 });
+  assert.equal(over.field, 'q');
+  assert.equal(over.limit, 4);
+  assert.deepEqual(over.args, { n: 1, q: 'xxxxx' });
+  assert.equal(overLimitArgs({ type: 'object', properties: { q: { type: 'string' } } }), undefined);
+});
+
+test('viewReferences separates relative paths from outside URLs and ignores inline data', () => {
+  const html = `<!doctype html><link rel="stylesheet" href="/assets/app.css"><link rel="canonical" href="/x">
+    <script type="module" src="./main.js"></script><script src="https://cdn.example.com/lib.js"></script>
+    <img src="data:image/png;base64,AAAA"><img src='//img.example.org/a.png'><style>@import url("https://fonts.example.net/f.css");</style>
+    <a href="/not-loaded">link</a>`;
+  const refs = viewReferences(html);
+  assert.deepEqual(refs.relative.sort(), ['./main.js', '/assets/app.css']);
+  assert.deepEqual(refs.absolute.sort(), ['https://cdn.example.com/lib.js', 'https://fonts.example.net/f.css', 'https://img.example.org/a.png']);
+  assert.deepEqual(viewReferences('<script>const a = 1</script><div>hi</div>'), { absolute: [], relative: [] });
+});
+
+test('isDeclared matches exact hosts and *.domain wildcards only', () => {
+  assert.ok(isDeclared('https://api.example.com/x', ['https://api.example.com']));
+  assert.ok(isDeclared('https://a.b.example.com/x', ['*.example.com']));
+  assert.ok(!isDeclared('https://example.com.evil.net/x', ['*.example.com']));
+  assert.ok(!isDeclared('https://other.com/x', ['https://api.example.com']));
+  assert.ok(!isDeclared('not a url', ['*']));
+});
+
+test('uiUriOf reads the nested key and the older flat key', () => {
+  assert.equal(uiUriOf({ _meta: { ui: { resourceUri: 'ui://a/v.html' } } }), 'ui://a/v.html');
+  assert.equal(uiUriOf({ _meta: { 'ui/resourceUri': 'ui://b/v.html' } }), 'ui://b/v.html');
+  assert.equal(uiUriOf({}), undefined);
+});
+
+/** A correct App, built with the real SDK and ext-apps helpers, served in memory. */
+async function goodApp() {
+  const server = new McpServer({ name: 'good-app', version: '1.0.0' });
+  const URI = 'ui://good-app/view.html';
+  registerAppTool(
+    server,
+    'show_word',
+    {
+      title: 'Show a word',
+      description: 'Shows a word in a card.',
+      inputSchema: z.object({ word: z.string().max(20), tags: z.array(z.string().max(10)).max(3).optional() }),
+      annotations: { readOnlyHint: true },
+      _meta: { ui: { resourceUri: URI } },
+    },
+    async ({ word }) => ({ content: [{ type: 'text', text: `The word is ${word}.` }], structuredContent: { word } }),
+  );
+  server.registerTool(
+    'count',
+    { description: 'Counts letters.', inputSchema: z.object({ word: z.string().max(20) }), annotations: { readOnlyHint: true } },
+    async ({ word }) => ({ content: [{ type: 'text', text: String(word.length) }] }),
+  );
+  registerAppResource(server, 'View', URI, {}, async () => ({
+    contents: [{ uri: URI, mimeType: RESOURCE_MIME_TYPE, text: '<!doctype html><title>v</title><script type="module">document.title = "ok"</script>' }],
+  }));
+  const [a, b] = InMemoryTransport.createLinkedPair();
+  const client = new Client({ name: 'test', version: '0' });
+  await Promise.all([server.connect(a), client.connect(b)]);
+  return client;
+}
+
+test('a correct App built with the SDK passes every protocol check', async () => {
+  const client = await goodApp();
+  try {
+    const { findings } = await protocolChecks(client);
+    const s = summarize(findings);
+    assert.equal(s.fail, 0, report(findings));
+    assert.equal(s.warn, 0, report(findings));
+    for (const id of ['ui-tool', 'view-mime', 'view-listed', 'view-self-contained', 'view-size', 'tool-description', 'tool-annotations', 'input-limits', 'tool-call', 'text-fallback', 'structured-content', 'oversized-input']) {
+      assert.deepEqual(levelOf(findings, id), ['pass'], `${id}: ${report(findings)}`);
+    }
+    assert.match(byId(findings, 'oversized-input')[0].title, /show_word\.word at 21 characters \(limit 20\) refused/);
+  } finally {
+    await client.close();
+  }
+});
+
+/** A fake client: one tool with a UI, its view, and a handler, each overridable to add a defect. */
+function fakeClient({ tool = {}, view = {}, listed = true, call } = {}) {
+  const URI = 'ui://fake/view.html';
+  const t = {
+    name: 'show',
+    description: 'Shows it.',
+    annotations: { readOnlyHint: true },
+    inputSchema: { type: 'object', required: ['q'], properties: { q: { type: 'string', maxLength: 10 } } },
+    _meta: { ui: { resourceUri: URI } },
+    ...tool,
+  };
+  const content = { uri: URI, mimeType: MCP_APP_MIME, text: '<!doctype html><p>hi</p>', ...view };
+  const defaultCall = ({ arguments: args }) =>
+    String(args.q ?? '').length > 10
+      ? { isError: true, content: [{ type: 'text', text: 'q: at most 10 characters' }] }
+      : { content: [{ type: 'text', text: `got ${args.q}` }], structuredContent: { q: args.q } };
+  return {
+    calls: [],
+    async listTools() {
+      return { tools: [t] };
+    },
+    async listResources() {
+      return { resources: listed ? [{ uri: URI, name: 'v' }] : [] };
+    },
+    async readResource() {
+      return { contents: [content] };
+    },
+    async callTool(params) {
+      this.calls.push(params);
+      return (call ?? defaultCall)(params);
+    },
+  };
+}
+
+test('the fake baseline passes, so each case below adds exactly one defect', async () => {
+  const { findings } = await protocolChecks(fakeClient());
+  const s = summarize(findings);
+  assert.deepEqual([s.fail, s.warn], [0, 0], report(findings));
+});
+
+test('each defect is caught at the right level, with a fix', async () => {
+  const cases = [
+    ['no UI on any tool', { tool: { _meta: {} } }, 'ui-tool', 'fail'],
+    ['wrong MIME type', { view: { mimeType: 'text/html' } }, 'view-mime', 'fail'],
+    ['view not listed', { listed: false }, 'view-listed', 'warn'],
+    ['relative script', { view: { text: '<!doctype html><script type="module" src="/assets/index.js"></script>' } }, 'view-self-contained', 'fail'],
+    ['undeclared CDN', { view: { text: '<script src="https://cdn.example.com/x.js"></script>' } }, 'view-self-contained', 'fail'],
+    ['huge view', { view: { text: `<p>${'x'.repeat(1_600_000)}</p>` } }, 'view-size', 'warn'],
+    ['no description', { tool: { description: '' } }, 'tool-description', 'warn'],
+    ['no annotations', { tool: { annotations: undefined } }, 'tool-annotations', 'warn'],
+    ['no input limit', { tool: { inputSchema: { type: 'object', required: ['q'], properties: { q: { type: 'string' } } } } }, 'input-limits', 'warn'],
+    ['no text content', { call: () => ({ content: [], structuredContent: { q: 1 } }) }, 'text-fallback', 'fail'],
+    ['no structuredContent', { call: () => ({ content: [{ type: 'text', text: 'hi' }] }) }, 'structured-content', 'warn'],
+    ['limit published, not enforced', { call: ({ arguments: a }) => ({ content: [{ type: 'text', text: `got ${a.q}` }], structuredContent: {} }) }, 'oversized-input', 'fail'],
+    [
+      'refusal echoes the flood',
+      { call: ({ arguments: a }) => (a.q.length > 10 ? { isError: true, content: [{ type: 'text', text: `bad: ${a.q.repeat(500)}` }] } : { content: [{ type: 'text', text: 'ok' }], structuredContent: {} }) },
+      'oversized-input',
+      'warn',
+    ],
+    ['tool call throws', { call: () => { throw new Error('boom'); } }, 'tool-call', 'fail'],
+  ];
+  for (const [name, setup, id, level] of cases) {
+    const { findings } = await protocolChecks(fakeClient(setup));
+    const hits = byId(findings, id);
+    assert.ok(hits.some((f) => f.level === level), `${name}: expected ${id} ${level}\n${report(findings)}`);
+    for (const f of hits.filter((h) => h.level === level)) assert.ok(f.fix.length > 20, `${name}: ${id} has no fix`);
+  }
+});
+
+test('a CDN declared in _meta.ui.csp is accepted', async () => {
+  const { findings } = await protocolChecks(
+    fakeClient({ view: { text: '<script src="https://cdn.example.com/x.js"></script>', _meta: { ui: { csp: { resourceDomains: ['https://cdn.example.com'] } } } } }),
+  );
+  assert.deepEqual(levelOf(findings, 'view-self-contained'), ['pass']);
+});
+
+test('--call arguments are used instead of generated ones', async () => {
+  const client = fakeClient();
+  await protocolChecks(client, { calls: { show: { q: 'Lisbon' } } });
+  assert.deepEqual(client.calls[0].arguments, { q: 'Lisbon' });
+  assert.equal(client.calls[1].arguments.q.length, 11, 'the oversized probe builds on the given arguments');
+});
+
+test('the command line: stdio or URL, repeatable --call, clear errors', () => {
+  const a = parseArgs(['--render', '--call', 'plan={"d":1}', '--', 'node', 'server.js', '--stdio']);
+  assert.deepEqual([a.render, a.command, a.args, a.calls], [true, 'node', ['server.js', '--stdio'], { plan: { d: 1 } }]);
+  assert.equal(parseArgs(['--url', 'http://127.0.0.1:3001/mcp']).url, 'http://127.0.0.1:3001/mcp');
+  assert.throws(() => parseArgs([]), /either/);
+  assert.throws(() => parseArgs(['--url', 'x', '--', 'node']), /either/);
+  assert.throws(() => parseArgs(['--call', 'plan={bad', '--', 'node']), /not valid JSON/);
+  assert.throws(() => parseArgs(['--nope', '--', 'node']), /unknown option/);
+});
+
+test('--calls reads a file of arguments per tool', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'app-check-'));
+  try {
+    const file = join(dir, 'calls.json');
+    writeFileSync(file, JSON.stringify({ plan: { d: 2 }, other: {} }));
+    assert.deepEqual(parseArgs(['--calls', file, '--', 'node', 's.js']).calls, { plan: { d: 2 }, other: {} });
+    writeFileSync(file, '[1]');
+    assert.throws(() => parseArgs(['--calls', file, '--', 'node']), /want \{/);
+    assert.throws(() => parseArgs(['--calls', join(dir, 'none.json'), '--', 'node']), /no such file/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

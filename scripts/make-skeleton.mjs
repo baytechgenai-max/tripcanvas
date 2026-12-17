@@ -5,7 +5,8 @@
 // Usage: node scripts/make-skeleton.mjs <out-dir> [--name my-app] [--title "My App"]
 //   The folder must not exist or must be empty. Then: cd <out-dir> && npm install && npm run build && npm test && npm run e2e
 // What it takes from this repo as is (so the skeleton never drifts from what TripCanvas tests with):
-//   scripts/e2e/host.ts (the AppBridge host), scripts/free-port.mjs, and the dependency versions.
+//   scripts/e2e/host.ts (the AppBridge host), scripts/free-port.mjs, the MCP App check
+//   (scripts/app-check.mjs, scripts/app-check/) and the dependency versions.
 // What it writes from scripts/skeleton/template/: the server, the view, the tests, the configs.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -105,6 +106,9 @@ export function makeSkeleton(out, { name = 'hello-app', title = 'Hello App' } = 
   mkdirSync(join(out, 'scripts', 'e2e'), { recursive: true });
   writeFileSync(join(out, 'scripts', 'e2e', 'host.ts'), host(name));
   cpSync(join(root, 'scripts', 'free-port.mjs'), join(out, 'scripts', 'free-port.mjs'));
+  // The MCP App check, as is: `npm run check:app` in the skeleton runs it against the skeleton's server.
+  cpSync(join(root, 'scripts', 'app-check.mjs'), join(out, 'scripts', 'app-check.mjs'));
+  cpSync(join(root, 'scripts', 'app-check'), join(out, 'scripts', 'app-check'), { recursive: true });
   cpSync(join(root, 'LICENSE'), join(out, 'LICENSE'));
   // The licence names "TripCanvas contributors": the skeleton is a copy of their work, so it keeps
   // that notice (MIT) and the new project adds its own line above it.

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Proves the fork skeleton works: writes it with scripts/make-skeleton.mjs into a temporary folder,
 // checks that no travel-domain code came along, then runs the skeleton's own gate there:
-// typecheck, build, its MCP tests and its AppBridge e2e in headless Chrome.
+// typecheck, build, its MCP tests, its AppBridge e2e in headless Chrome and the MCP App check
+// (scripts/app-check.mjs --render --strict: every check passes, no warnings).
 // The temporary folder borrows this repo's node_modules (a symlink), so no network install is needed.
 // Usage: node scripts/skeleton-check.mjs [--keep]   (--keep leaves the folder and prints its path)
 import assert from 'node:assert/strict';
@@ -46,7 +47,7 @@ try {
   assert.deepEqual(leftovers, [], `travel-domain words reached the skeleton:\n${leftovers.join('\n')}`);
   console.log(`skeleton: ${written.length} files, no travel-domain code (${written.join(', ')})`);
 
-  for (const [script, expect] of [['typecheck', null], ['build', /index\.html/], ['test', /(?:#|ℹ) fail 0/], ['e2e', /E2E OK/]]) {
+  for (const [script, expect] of [['typecheck', null], ['build', /index\.html/], ['test', /(?:#|ℹ) fail 0/], ['e2e', /E2E OK/], ['check:app', / 0 warning\(s\), 0 failed/]]) {
     const t0 = Date.now();
     const r = spawnSync('npm', ['run', script], { cwd: app, encoding: 'utf8', env: process.env });
     const out = `${r.stdout}\n${r.stderr}`;

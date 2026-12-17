@@ -1,0 +1,196 @@
+// The protocol half of `npm run check:app`: everything a host sees of an MCP App before anything
+// is drawn. Takes a connected MCP `Client`, so tests can hand it an in-memory server and the CLI
+// a stdio or HTTP one. Each finding: { id, level: 'pass'|'warn'|'fail'|'skip', title, detail, fix }.
+import { gzipSync } from 'node:zlib';
+import {
+  MCP_APP_MIME,
+  declaredDomains,
+  isDeclared,
+  isModelVisible,
+  limitGaps,
+  overLimitArgs,
+  sampleArgs,
+  textOf,
+  uiUriOf,
+  viewReferences,
+} from './rules.mjs';
+
+/** Views over this size (bytes, uncompressed) are flagged: every chat turn that shows one loads it. */
+export const VIEW_SIZE_WARN = 1_500_000;
+/** A refusal should come back fast and small: it should not echo a flood back to the model. */
+export const REFUSAL_MAX_MS = 1000;
+export const REFUSAL_MAX_BYTES = 4096;
+
+const FIX = {
+  ui: 'Point the tool at its view: `_meta: { ui: { resourceUri: "ui://<app>/view.html" } }` (registerAppTool from @modelcontextprotocol/ext-apps/server does this).',
+  mime: `Serve the view with mimeType "${MCP_APP_MIME}" (RESOURCE_MIME_TYPE from @modelcontextprotocol/ext-apps/server).`,
+  listed: 'Register the view with registerAppResource so it appears in resources/list; some hosts prefetch views from the list.',
+  relative: 'A ui:// resource has no origin, so relative script/style/image paths load nothing. Build the view into one self-contained HTML file (vite-plugin-singlefile, or inline at build time).',
+  csp: 'The host\'s Content-Security-Policy blocks outside origins unless the resource declares them: add `_meta: { ui: { csp: { resourceDomains: [...], connectDomains: [...] } } }` to the resource contents, or inline the asset.',
+  size: 'Inline less: drop unused dependencies, tree-shake, compress data. A minimal view is about 230 kB, almost all of it the ext-apps protocol code.',
+  annotations: 'Declare `annotations: { readOnlyHint: true }` (or destructiveHint / openWorldHint) so hosts can decide whether to ask the user before a call.',
+  description: 'Give every tool a description: it is what the model reads to decide when to call it.',
+  limits: 'Bound every string and list in the input schema (zod: .max(n)). Hosts and models see the limits, and oversized input is refused at validation instead of reaching your code.',
+  text: 'Return a readable summary in `content` as well as `structuredContent`: hosts without MCP Apps show only the text, and it is what the model reasons over.',
+  structured: 'Return the data the view draws in `structuredContent`, so the view does not parse text meant for the model.',
+  oversized: 'Add a limit (.max(n)) to the field so validation refuses it, and keep the error short; never echo the input back.',
+  call: 'Pass real arguments with --call <tool>=\'{"...":...}\' so the check can call the tool.',
+};
+
+function finding(id, level, title, detail = '', fix = '') {
+  return { id, level, title, detail, fix: level === 'pass' || level === 'skip' ? '' : fix };
+}
+
+function bytes(value) {
+  return Buffer.byteLength(typeof value === 'string' ? value : JSON.stringify(value ?? null));
+}
+
+/**
+ * Run the protocol checks. `calls` maps a tool name to the arguments to call it with; tools not in
+ * it are called with arguments generated from their schema. Returns { findings, tools, views,
+ * results } so the render step can reuse what was fetched.
+ */
+export async function protocolChecks(client, { calls = {}, timeoutMs = 15_000 } = {}) {
+  const findings = [];
+  const { tools } = await client.listTools();
+  const uiTools = tools.filter((t) => uiUriOf(t));
+  const modelUiTools = uiTools.filter(isModelVisible);
+
+  if (!uiTools.length) {
+    findings.push(finding('ui-tool', 'fail', 'No tool declares a UI', `${tools.length} tool(s), none with _meta.ui.resourceUri`, FIX.ui));
+    return { findings, tools, views: new Map(), results: new Map() };
+  }
+  findings.push(finding('ui-tool', 'pass', `${uiTools.length} of ${tools.length} tool(s) declare a UI`, uiTools.map((t) => `${t.name} -> ${uiUriOf(t)}`).join(', ')));
+
+  // The views: readable, the right MIME type, listed, self-contained, a sane size.
+  let listed = new Set();
+  try {
+    const { resources } = await client.listResources();
+    listed = new Set(resources.map((r) => r.uri));
+  } catch {
+    // A server without resources/list: reported below as "not listed".
+  }
+  const views = new Map();
+  for (const uri of new Set(uiTools.map(uiUriOf))) {
+    let content;
+    try {
+      const { contents } = await client.readResource({ uri });
+      content = contents.find((c) => c.uri === uri) ?? contents[0];
+    } catch (e) {
+      findings.push(finding('view-read', 'fail', `${uri} cannot be read`, String(e?.message ?? e).slice(0, 200), FIX.ui));
+      continue;
+    }
+    const html = typeof content?.text === 'string' ? content.text : content?.blob ? Buffer.from(content.blob, 'base64').toString('utf8') : '';
+    views.set(uri, { html, content });
+    findings.push(
+      content?.mimeType === MCP_APP_MIME
+        ? finding('view-mime', 'pass', `${uri} is served as ${MCP_APP_MIME}`)
+        : finding('view-mime', 'fail', `${uri} has mimeType ${JSON.stringify(content?.mimeType)}`, `hosts render only ${MCP_APP_MIME}`, FIX.mime),
+    );
+    findings.push(
+      listed.has(uri)
+        ? finding('view-listed', 'pass', `${uri} is in resources/list`)
+        : finding('view-listed', 'warn', `${uri} is not in resources/list`, 'reading it works, listing it does not', FIX.listed),
+    );
+    const refs = viewReferences(html);
+    const domains = declaredDomains(content);
+    const undeclared = refs.absolute.filter((u) => !isDeclared(u, domains));
+    if (refs.relative.length) {
+      findings.push(finding('view-self-contained', 'fail', `${uri} loads ${refs.relative.length} relative path(s)`, refs.relative.slice(0, 5).join(', '), FIX.relative));
+    } else if (undeclared.length) {
+      findings.push(finding('view-self-contained', 'fail', `${uri} loads ${undeclared.length} outside URL(s) its CSP does not declare`, undeclared.slice(0, 5).join(', '), FIX.csp));
+    } else if (refs.absolute.length) {
+      findings.push(finding('view-self-contained', 'pass', `${uri} loads ${refs.absolute.length} outside URL(s), all declared in _meta.ui.csp`, refs.absolute.slice(0, 5).join(', ')));
+    } else {
+      findings.push(finding('view-self-contained', 'pass', `${uri} is one self-contained file (no outside references in its markup)`));
+    }
+    const size = bytes(html);
+    const gz = gzipSync(html).length;
+    const sizeText = `${(size / 1000).toFixed(1)} kB (${(gz / 1000).toFixed(1)} kB gzip)`;
+    findings.push(
+      size > VIEW_SIZE_WARN
+        ? finding('view-size', 'warn', `${uri} is ${sizeText}`, `over ${VIEW_SIZE_WARN / 1e6} MB`, FIX.size)
+        : finding('view-size', 'pass', `${uri} is ${sizeText}`),
+    );
+  }
+
+  // The tools: descriptions, annotations and input limits, for every tool the model can call.
+  const modelTools = tools.filter(isModelVisible);
+  const noDesc = modelTools.filter((t) => !t.description?.trim());
+  findings.push(
+    noDesc.length
+      ? finding('tool-description', 'warn', `${noDesc.length} tool(s) have no description`, noDesc.map((t) => t.name).join(', '), FIX.description)
+      : finding('tool-description', 'pass', 'Every tool has a description'),
+  );
+  const noHints = modelTools.filter((t) => t.annotations?.readOnlyHint === undefined && t.annotations?.destructiveHint === undefined);
+  findings.push(
+    noHints.length
+      ? finding('tool-annotations', 'warn', `${noHints.length} of ${modelTools.length} tool(s) say neither readOnlyHint nor destructiveHint`, noHints.map((t) => t.name).join(', '), FIX.annotations)
+      : finding('tool-annotations', 'pass', 'Every tool declares readOnlyHint or destructiveHint'),
+  );
+  const gaps = modelTools.flatMap((t) => limitGaps(t.inputSchema).map((g) => `${t.name}.${g}`));
+  findings.push(
+    gaps.length
+      ? finding('input-limits', 'warn', `${gaps.length} input field(s) have no size limit`, gaps.slice(0, 8).join('; ') + (gaps.length > 8 ? '; ...' : ''), FIX.limits)
+      : finding('input-limits', 'pass', 'Every string and list in every input schema has a size limit'),
+  );
+
+  // Call each UI tool the model can call: text for the model and the host, data for the view.
+  const results = new Map();
+  for (const tool of modelUiTools) {
+    const args = calls[tool.name] ?? sampleArgs(tool.inputSchema);
+    const how = calls[tool.name] ? 'given arguments' : `generated arguments ${JSON.stringify(args).slice(0, 120)}`;
+    let result;
+    const t0 = performance.now();
+    try {
+      result = await client.callTool({ name: tool.name, arguments: args }, { timeout: timeoutMs });
+    } catch (e) {
+      findings.push(finding('tool-call', 'fail', `${tool.name} threw a protocol error`, `${how}: ${String(e?.message ?? e).slice(0, 200)}`, FIX.call));
+      continue;
+    }
+    const ms = performance.now() - t0;
+    results.set(tool.name, { args, result, ms });
+    if (result.isError) {
+      findings.push(finding('tool-call', 'warn', `${tool.name} returned an error with ${how}`, textOf(result).slice(0, 200), FIX.call));
+      continue;
+    }
+    findings.push(finding('tool-call', 'pass', `${tool.name} answered in ${ms.toFixed(0)} ms (${(bytes(result) / 1000).toFixed(1)} kB)`, how));
+    findings.push(
+      textOf(result)
+        ? finding('text-fallback', 'pass', `${tool.name} returns text for the model and for hosts without MCP Apps`, textOf(result).split('\n')[0].slice(0, 100))
+        : finding('text-fallback', 'fail', `${tool.name} returns no text content`, 'a host without MCP Apps shows nothing, and the model sees nothing', FIX.text),
+    );
+    findings.push(
+      result.structuredContent && typeof result.structuredContent === 'object'
+        ? finding('structured-content', 'pass', `${tool.name} returns structuredContent for the view`)
+        : finding('structured-content', 'warn', `${tool.name} returns no structuredContent`, 'the view has to parse text written for the model', FIX.structured),
+    );
+  }
+
+  // One field over its limit is refused, quickly, without echoing the flood back.
+  const probe = modelUiTools.map((t) => ({ tool: t, over: overLimitArgs(t.inputSchema, results.get(t.name)?.args ?? calls[t.name] ?? sampleArgs(t.inputSchema)) })).find((p) => p.over);
+  if (!probe) {
+    findings.push(finding('oversized-input', 'skip', 'Oversized input not probed: no top-level string in a UI tool has a maxLength'));
+  } else {
+    const { tool, over } = probe;
+    const t0 = performance.now();
+    let refused;
+    let size = 0;
+    try {
+      const r = await client.callTool({ name: tool.name, arguments: over.args }, { timeout: timeoutMs });
+      refused = r.isError === true;
+      size = bytes(r);
+    } catch (e) {
+      refused = true; // a JSON-RPC error is a refusal too
+      size = bytes(String(e?.message ?? e));
+    }
+    const ms = performance.now() - t0;
+    const what = `${tool.name}.${over.field} at ${over.limit + 1} characters (limit ${over.limit})`;
+    if (!refused) findings.push(finding('oversized-input', 'fail', `${what} was accepted`, 'the published limit is not enforced', FIX.oversized));
+    else if (ms > REFUSAL_MAX_MS || size > REFUSAL_MAX_BYTES) {
+      findings.push(finding('oversized-input', 'warn', `${what} refused, but slowly or at length`, `${ms.toFixed(0)} ms, ${size} bytes back`, FIX.oversized));
+    } else findings.push(finding('oversized-input', 'pass', `${what} refused in ${ms.toFixed(0)} ms, ${size} bytes back`));
+  }
+
+  return { findings, tools, views, results };
+}

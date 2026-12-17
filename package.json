@@ -36,7 +36,8 @@
     "web:build": "node --import tsx scripts/build-web-demo.mjs",
     "web:check": "node scripts/web-demo-check.mjs",
     "skeleton": "node scripts/make-skeleton.mjs",
-    "skeleton:check": "node scripts/skeleton-check.mjs"
+    "skeleton:check": "node scripts/skeleton-check.mjs",
+    "check:app": "node scripts/app-check.mjs --render --strict --calls scripts/app-check.calls.json -- node backend/dist/index.js"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",
