@@ -10,6 +10,8 @@
   day-by-day trip on a live globe, with no API keys and no network calls. Read it, fork it, or
   plan a trip with it.
 
+**Live demo, no install:** <https://tripcanvas-30u.pages.dev> (the real view and server, running in your browser).
+
 ## Check your MCP App in one command
 
 From a clone of this repository (after `npm install`):
