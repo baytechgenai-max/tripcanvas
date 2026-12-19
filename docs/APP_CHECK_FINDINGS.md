@@ -36,7 +36,7 @@ stdio with throwaway data, `--render --strict`):
 | TripCanvas | this branch | 20 | 0 | 0 | `npm run check:app`. Also 20/0/0 **without** `--calls` now: the generated `plan_trip` arguments are `{"destinations":["Tokyo"]}`, from "names such as Tokyo" in the field's description. The 12-17 check gave 17/1/0 that way (`{"destinations":["test"]}` was refused) |
 | Baton | `7af6fa3` | 17 | 0 | 0 | the 12-17 fixes hold; the oversized `q` (501 characters) is refused in 1 ms with 172 bytes back |
 | Vibe Atlas | `26c74e9` | 20 | 0 | 0 | was 17/2/0 at `111a72e`: its 8 unbounded inputs and the error result are fixed |
-| FounderKit | `2a55d33` | 41 | 0 | 0 | with `--calls` for the investor tools, as on 12-17. On generated arguments alone 38/1/0: `remove_investor` refuses `{}` ("Pass an investor id or name."), and the check does not retry it with every field because it declares `destructiveHint: true` (by design) |
+| FounderKit | `2a55d33` | 41 | 0 | 0 | (2026-12-19 QA4 note: since the destructive-tool fix the checker skips `remove_investor` unless asked, so these 41/0/0 and 38/1/0 now need `--allow-destructive`; without it FounderKit `a1fd73d` gives 16 pass, 9 skipped) with `--calls` for the investor tools, as on 12-17. On generated arguments alone 38/1/0: `remove_investor` refuses `{}` ("Pass an investor id or name."), and the check does not retry it with every field because it declares `destructiveHint: true` (by design) |
 
 Commands: as below (Baton: a hub on a free port and `baton init`, then `code/dist/mcp.js`; Atlas:
 `--stdio --root` a copy of this repository's `scripts/`; FounderKit: `FOUNDERKIT_HOME` a temporary
