@@ -15,10 +15,12 @@ test('the skeleton has the harness, its own name and nothing of the travel domai
   try {
     const out = makeSkeleton(join(tmp, 'app'), { name: 'quiz-app', title: 'Quiz App' });
     const files = list(out);
-    for (const f of ['package.json', 'backend/src/server.ts', 'frontend/src/main.ts', 'scripts/e2e/host.ts', 'scripts/e2e-host.mjs', 'scripts/free-port.mjs', 'scripts/app-check.mjs', 'scripts/app-check/rules.mjs', 'scripts/app-check/checks.mjs', 'scripts/app-check/render.mjs', '.gitignore', 'LICENSE']) {
+    for (const f of ['package.json', 'backend/src/server.ts', 'frontend/src/main.ts', 'scripts/e2e/host.ts', 'scripts/e2e-host.mjs', 'scripts/free-port.mjs', 'scripts/app-check.mjs', 'scripts/app-check/rules.mjs', 'scripts/app-check/checks.mjs', 'scripts/app-check/render.mjs', 'scripts/app-check/args.mjs', 'scripts/app-check/output.mjs', '.gitignore', 'LICENSE']) {
       assert.ok(files.includes(f), `${f} missing: ${files.join(', ')}`);
     }
-    const credits = /TripCanvas\s+contributors|Copied\s+from\s+TripCanvas|kept\s+from\s+TripCanvas|TripCanvas\s+reference\s+skeleton|`scripts\/make-skeleton\.mjs`\s+in\s+TripCanvas/g;
+    // The check's field-name hints (scripts/app-check/args.mjs) name common input fields such as
+    // "city"; they are part of the generic check, not travel code.
+    const credits = /TripCanvas\s+contributors|Copied\s+from\s+TripCanvas|kept\s+from\s+TripCanvas|TripCanvas\s+reference\s+skeleton|`scripts\/make-skeleton\.mjs`\s+in\s+TripCanvas|if \(has\('city', 'destination', [^\n]*\)\) return \[[^\n]*\];/g;
     for (const f of files) {
       const text = readFileSync(join(out, f), 'utf8');
       assert.ok(!/__APP__|__TITLE__|__DEPENDENCIES__/.test(text), `${f} has a placeholder left`);

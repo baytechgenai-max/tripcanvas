@@ -273,3 +273,44 @@ test('the command runs when started through a symlinked path (macOS /tmp is one)
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+// ext-apps 2.2.0 (2026-12-16): entrypoints on tools and display modes on views, checked only
+// where an App declares them.
+test('entrypoints: well-formed, on a UI tool, and the tool answers {} as a host opens it', async () => {
+  const open = { inputSchema: { type: 'object', properties: { q: { type: 'string', maxLength: 10 } } } };
+  const cases = [
+    ['a global entrypoint the tool answers', { tool: { ...open, _meta: { ui: { resourceUri: 'ui://fake/view.html', entrypoints: [{ type: 'global' }] } } } }, 'pass'],
+    ['a thread entrypoint plus an unknown type', { tool: { ...open, _meta: { ui: { resourceUri: 'ui://fake/view.html', entrypoints: [{ type: 'thread' }, { type: 'sidebar' }] } } } }, 'warn'],
+    ['a malformed entry', { tool: { ...open, _meta: { ui: { resourceUri: 'ui://fake/view.html', entrypoints: [{ type: 'global' }, 'global'] } } } }, 'fail'],
+    ['not a list', { tool: { ...open, _meta: { ui: { resourceUri: 'ui://fake/view.html', entrypoints: { type: 'global' } } } } }, 'fail'],
+    ['a required field the host cannot give', { tool: { _meta: { ui: { resourceUri: 'ui://fake/view.html', entrypoints: [{ type: 'global' }] } } } }, 'fail'],
+    ['the tool refuses {}', {
+      tool: { ...open, _meta: { ui: { resourceUri: 'ui://fake/view.html', entrypoints: [{ type: 'global' }] } } },
+      call: ({ arguments: a }) => (a.q ? { content: [{ type: 'text', text: 'ok' }], structuredContent: {} } : { isError: true, content: [{ type: 'text', text: 'Give q.' }] }),
+    }, 'fail'],
+  ];
+  for (const [name, setup, level] of cases) {
+    const { findings } = await protocolChecks(fakeClient(setup));
+    assert.deepEqual(levelOf(findings, 'entrypoints'), [level], `${name}\n${report(findings)}`);
+    if (level !== 'pass') assert.match(byId(findings, 'entrypoints')[0].fix, /entrypoints/);
+  }
+  const refused = await protocolChecks(fakeClient(cases[5][1]));
+  assert.match(byId(refused.findings, 'entrypoints')[0].detail, /called with \{\} as a host opens it, it returned an error: Give q\./);
+  // Nothing declared, nothing reported.
+  assert.deepEqual(levelOf((await protocolChecks(fakeClient())).findings, 'entrypoints'), []);
+});
+
+test('display modes on the view resource: known modes, and the preferred one among them', async () => {
+  const cases = [
+    ['inline and fullscreen, preferring inline', { availableDisplayModes: ['inline', 'fullscreen'], preferredDisplayMode: 'inline' }, 'pass'],
+    ['an unknown mode', { availableDisplayModes: ['inline', 'sidebar'] }, 'warn'],
+    ['an empty list', { availableDisplayModes: [] }, 'warn'],
+    ['preferring a mode it does not list', { availableDisplayModes: ['inline'], preferredDisplayMode: 'pip' }, 'fail'],
+    ['not a list', { availableDisplayModes: 'inline' }, 'fail'],
+  ];
+  for (const [name, ui, level] of cases) {
+    const { findings } = await protocolChecks(fakeClient({ view: { _meta: { ui } } }));
+    assert.deepEqual(levelOf(findings, 'display-modes'), [level], `${name}\n${report(findings)}`);
+  }
+  assert.deepEqual(levelOf((await protocolChecks(fakeClient())).findings, 'display-modes'), []);
+});

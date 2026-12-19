@@ -5,12 +5,25 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { declaredDomains, isDeclared } from './rules.mjs';
+import { DISPLAY_MODES, declaredDomains, isDeclared } from './rules.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ERROR_TEXT = 'The tool failed (app-check error result).';
 /** A logged JavaScript exception: the App SDK catches a handler's exception and logs it. */
 const EXCEPTION = /\b(TypeError|ReferenceError|RangeError|SyntaxError)\b/;
+/** The view state (ext-apps 2.2.0) the check's host accepts: bytes of the state as compact JSON. */
+export const VIEW_STATE_MAX_BYTES = 65_536;
+
+/** The host page's script, run before host.js: offer view state, with `saved` handed back. */
+function offerViewState(page, saved) {
+  return page.addInitScript((offer) => {
+    if (window === window.top) window.HOST_VIEW_STATE = offer;
+  }, { maxBytes: VIEW_STATE_MAX_BYTES, saved });
+}
+
+function sameList(a, b) {
+  return a.length === b.length && a.every((x) => b.includes(x));
+}
 
 function finding(id, level, title, detail = '', fix = '') {
   return { id, level, title, detail, fix: level === 'pass' || level === 'skip' ? '' : fix };
@@ -73,6 +86,7 @@ export async function renderChecks({ client, view, tool, args, result, timeoutMs
     const uncaught = []; // uncaught exceptions only
     const outside = [];
     const relative = [];
+    await offerViewState(page, null);
     page.on('pageerror', (e) => {
       errors.push(String(e).slice(0, 200));
       uncaught.push(String(e).slice(0, 200));
@@ -104,6 +118,22 @@ export async function renderChecks({ client, view, tool, args, result, timeoutMs
       return findings;
     }
     findings.push(finding('view-init', 'pass', `The view loaded and connected to the host in ${initMs.toFixed(0)} ms`));
+
+    // Display modes (ext-apps 2.2.0): the resource's list is what hosts read before rendering; the
+    // view's appCapabilities.availableDisplayModes is deprecated but should still carry the same
+    // list for older hosts. Checked only when either declares modes.
+    const appModes = (await page.evaluate(() => window.host.appCapabilities?.()?.availableDisplayModes ?? null).catch(() => null)) ?? undefined;
+    const resModes = Array.isArray(view.uiMeta?.availableDisplayModes) ? view.uiMeta.availableDisplayModes : undefined;
+    if (appModes || resModes) {
+      const fix = 'Declare the modes on the resource (`_meta.ui.availableDisplayModes`, ext-apps 2.2.0), and pass the same list as `availableDisplayModes` in the App\'s capabilities (`new App(info, { availableDisplayModes })`) for hosts that do not read the resource yet.';
+      if (appModes && !resModes) {
+        findings.push(finding('view-display-modes', 'warn', `The view declares display modes ${appModes.join(', ')} only in its capabilities`, 'appCapabilities.availableDisplayModes is deprecated: hosts read the resource\'s _meta.ui before the view loads', fix));
+      } else if (resModes && !appModes) {
+        findings.push(finding('view-display-modes', 'warn', 'The view does not repeat its display modes in its capabilities', `the resource declares ${resModes.join(', ')}; hosts that do not read it yet see none`, fix));
+      } else if (!sameList(appModes.filter((m) => DISPLAY_MODES.includes(m)), resModes.filter((m) => DISPLAY_MODES.includes(m)))) {
+        findings.push(finding('view-display-modes', 'warn', 'The view\'s display modes differ from its resource\'s', `capabilities: ${appModes.join(', ')}; resource: ${resModes.join(', ')}`, fix));
+      } else findings.push(finding('view-display-modes', 'pass', `The view and its resource declare the same display modes (${resModes.join(', ')})`));
+    }
 
     // 2. The tool's input and result arrive: the view changes.
     const watch = () =>
@@ -170,9 +200,44 @@ export async function renderChecks({ client, view, tool, args, result, timeoutMs
             'Run the check with --verbose to see every message, fix the first one, run again.')
         : finding('view-errors', 'pass', 'No console errors or uncaught exceptions'),
     );
+    // 6. View state (ext-apps 2.2.0): when the view saved state during the run, render it again
+    // with that state handed back, as a host does after a reload. Checked only when it saves.
+    const saves = await page.evaluate(() => window.host.viewStates ?? []).catch(() => []);
+    if (saves.length) findings.push(await restoreCheck({ browser, base, saves, args, result, timeoutMs, verbose }));
     return findings;
   } finally {
     await browser?.close();
     await new Promise((r) => web.close(r));
+  }
+}
+
+/** Load the view again with the last state it saved, then draw the same result: it must not throw. */
+async function restoreCheck({ browser, base, saves, args, result, timeoutMs, verbose }) {
+  const saved = [...saves].reverse().find((v) => v && typeof v === 'object') ?? null;
+  const bytes = Buffer.byteLength(JSON.stringify(saved ?? null));
+  const fix = 'Read `app.getHostContext()?.viewState` after `connect()` and check its shape (keep a `version` field) before using it; a state saved by an older build of the view comes back too.';
+  if (!saved) return finding('view-state', 'pass', `The view saved its state ${saves.length} time(s), last as null (cleared)`);
+  const page = await browser.newPage({ viewport: { width: 900, height: 700 } });
+  try {
+    page.setDefaultTimeout(timeoutMs);
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(String(e).slice(0, 200)));
+    page.on('console', (m) => m.type() === 'error' && errors.push(m.text().slice(0, 200)));
+    await offerViewState(page, saved);
+    await page.goto(`${base}/`);
+    await page.waitForFunction(() => window.host);
+    const ready = await page
+      .evaluate((ms) => Promise.race([window.host.ready.then(() => true), new Promise((r) => setTimeout(() => r(false), ms))]), timeoutMs)
+      .catch(() => false);
+    if (!ready) return finding('view-state', 'fail', 'The view does not load again from the state it saved', `never completed ui/initialize with its saved state (${bytes} bytes) handed back`, fix);
+    await page.evaluate(({ args, result }) => window.host.input(args).then(() => window.host.raw(result)), { args, result });
+    // Give a restore that throws asynchronously (after a frame or a timer) a moment to surface.
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 300))));
+    if (errors.length) {
+      return finding('view-state', 'fail', 'The view throws when it loads again from the state it saved', errors.slice(0, verbose ? 10 : 2).join(' | '), fix);
+    }
+    return finding('view-state', 'pass', `The view saved its state ${saves.length} time(s) (${bytes} bytes) and loads again from it without errors`);
+  } finally {
+    await page.close().catch(() => {});
   }
 }

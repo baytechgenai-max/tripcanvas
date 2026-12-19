@@ -5,6 +5,8 @@ import { gzipSync } from 'node:zlib';
 import {
   MCP_APP_MIME,
   declaredDomains,
+  displayModeProblems,
+  entrypointProblems,
   isDeclared,
   isModelVisible,
   limitGaps,
@@ -33,12 +35,23 @@ const FIX = {
   limits: 'Bound every string and list in the input schema (zod: .max(n)). Hosts and models see the limits, and oversized input is refused at validation instead of reaching your code.',
   text: 'Return a readable summary in `content` as well as `structuredContent`: hosts without MCP Apps show only the text, and it is what the model reasons over.',
   structured: 'Return the data the view draws in `structuredContent`, so the view does not parse text meant for the model.',
+  entrypoints: 'Declare `_meta.ui.entrypoints` as a list of `{ type: "global" }` or `{ type: "thread" }` on a tool with a UI, and make the tool answer `{}`: that is how a host opens it from its own UI (ext-apps 2.2.0).',
+  displayModes: 'List the modes the view supports in the resource\'s `_meta.ui.availableDisplayModes` ("inline", "fullscreen", "pip"), and put `preferredDisplayMode` among them (ext-apps 2.2.0).',
   oversized: 'Add a limit (.max(n)) to the field so validation refuses it, and keep the error short; never echo the input back.',
   call: 'Pass real arguments with --call <tool>=\'{"...":...}\' (or --calls file.json), or give the field an example in its input schema (zod: .meta({ examples: [...] }), or "for example ..." in its description): the check and the model both read it.',
 };
 
 function finding(id, level, title, detail = '', fix = '') {
   return { id, level, title, detail, fix: level === 'pass' || level === 'skip' ? '' : fix };
+}
+
+/** One finding for a list of problems: the worst level, every problem in the detail. */
+function worst(id, problems, passTitle, fix, subject) {
+  if (!problems.length) return finding(id, 'pass', passTitle);
+  const level = problems.some((p) => p.level === 'fail') ? 'fail' : 'warn';
+  const head = problems.find((p) => p.level === level).text;
+  const title = subject ? `${subject}: ${head}` : head;
+  return finding(id, level, title.length > 140 ? `${title.slice(0, 137)}...` : title, problems.map((p) => p.text).join('; '), fix);
 }
 
 function bytes(value) {
@@ -65,9 +78,11 @@ export async function protocolChecks(client, { calls = {}, timeoutMs = 15_000, n
 
   // The views: readable, the right MIME type, listed, self-contained, a sane size.
   let listed = new Set();
+  const listedMeta = new Map();
   try {
     const { resources } = await client.listResources();
     listed = new Set(resources.map((r) => r.uri));
+    for (const r of resources) listedMeta.set(r.uri, r._meta);
   } catch {
     // A server without resources/list: reported below as "not listed".
   }
@@ -82,7 +97,9 @@ export async function protocolChecks(client, { calls = {}, timeoutMs = 15_000, n
       continue;
     }
     const html = typeof content?.text === 'string' ? content.text : content?.blob ? Buffer.from(content.blob, 'base64').toString('utf8') : '';
-    views.set(uri, { html, content });
+    // Hosts read _meta.ui from the resources/read content item, the resources/list entry as fallback.
+    const uiMeta = content?._meta?.ui ?? listedMeta.get(uri)?.ui;
+    views.set(uri, { html, content, uiMeta });
     findings.push(
       content?.mimeType === MCP_APP_MIME
         ? finding('view-mime', 'pass', `${uri} is served as ${MCP_APP_MIME}`)
@@ -108,6 +125,8 @@ export async function protocolChecks(client, { calls = {}, timeoutMs = 15_000, n
     const size = bytes(html);
     const gz = gzipSync(html).length;
     const sizeText = `${(size / 1000).toFixed(1)} kB (${(gz / 1000).toFixed(1)} kB gzip)`;
+    const modes = displayModeProblems(uiMeta);
+    if (modes) findings.push(worst('display-modes', modes.problems, `${uri} declares display modes ${modes.modes.join(', ') || '(none)'}${modes.preferred ? `, preferring ${modes.preferred}` : ''}`, FIX.displayModes, uri));
     findings.push(
       size > VIEW_SIZE_WARN
         ? finding('view-size', 'warn', `${uri} is ${sizeText}`, `over ${VIEW_SIZE_WARN / 1e6} MB`, FIX.size)
@@ -181,6 +200,26 @@ export async function protocolChecks(client, { calls = {}, timeoutMs = 15_000, n
         ? finding('structured-content', 'pass', `${tool.name} returns structuredContent for the view`)
         : finding('structured-content', 'warn', `${tool.name} returns no structuredContent`, 'the view has to parse text written for the model', FIX.structured),
     );
+  }
+
+  // Entrypoints (ext-apps 2.2.0): the user opens the view from the host's own UI, and the host
+  // calls the tool with {}. Checked only on tools that declare them.
+  for (const tool of tools) {
+    const ep = entrypointProblems(tool);
+    if (!ep) continue;
+    const problems = [...ep.problems];
+    if (ep.entries.length && uiUriOf(tool) && !problems.some((p) => p.level === 'fail')) {
+      const earlier = results.get(tool.name);
+      let r = earlier && JSON.stringify(earlier.args) === '{}' ? earlier.result : undefined;
+      try {
+        r ??= await client.callTool({ name: tool.name, arguments: {} }, { timeout: timeoutMs });
+        if (r.isError) problems.push({ level: 'fail', text: `called with {} as a host opens it, it returned an error: ${textOf(r).slice(0, 160)}` });
+      } catch (e) {
+        problems.push({ level: 'fail', text: `called with {} as a host opens it, it threw: ${String(e?.message ?? e).slice(0, 160)}` });
+      }
+    }
+    const types = ep.entries.map((e) => e.type).join(', ');
+    findings.push(worst('entrypoints', problems, `${tool.name} can be opened from the host's UI (${types}) and answers {}`, FIX.entrypoints, tool.name));
   }
 
   // One field over its limit is refused, quickly, without echoing the flood back.

@@ -13,14 +13,15 @@ import { MCP_APP_MIME } from './app-check/rules.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 /** A view: the App SDK bundled with `body` (code that runs with `app`, `out` and `show` in scope). */
-async function view(body, { connect = true } = {}) {
+async function view(body, { connect = true, capabilities, after = '' } = {}) {
   const src = `
     import { App } from '@modelcontextprotocol/ext-apps';
     const out = document.createElement('p');
     document.body.append(out);
-    const app = new App({ name: 'fixture', version: '0' });
+    const app = new App({ name: 'fixture', version: '0' }${capabilities ? `, ${JSON.stringify(capabilities)}` : ''});
     ${body}
     ${connect ? 'await app.connect();' : ''}
+    ${after}
   `;
   const js = (
     await build({ stdin: { contents: src, resolveDir: root, loader: 'js' }, bundle: true, format: 'esm', platform: 'browser', target: 'es2022', write: false, logLevel: 'silent' })
@@ -46,6 +47,16 @@ const cases = [
   ['logs a console error while rendering', `${good} console.error('something broke');`, {}, { 'view-errors': 'fail' }],
   ['ignores the result', `app.ontoolresult = () => {};`, {}, { 'view-render': 'warn' }],
   ['never connects to the host', good, {}, { 'view-init': 'fail' }, { connect: false }],
+  // ext-apps 2.2.0: view state and display modes, checked only when the view uses them.
+  ['saves its state and loads again from it', good, {},
+    { 'view-state': 'pass', 'view-errors': 'pass' },
+    { after: `const saved = app.getHostContext()?.viewState; if (saved?.version === 1) out.dataset.restored = saved.word; await app.setViewState({ version: 1, word: 'hi' });` }],
+  ['throws on the state it saved', good, {},
+    { 'view-state': 'fail' },
+    { after: `const saved = app.getHostContext()?.viewState; if (saved) out.textContent = saved.list.join(','); await app.setViewState({ version: 1, word: 'hi' });` }],
+  ['declares display modes only in its capabilities', good, {}, { 'view-display-modes': 'warn' }, { capabilities: { availableDisplayModes: ['inline', 'fullscreen'] } }],
+  ['declares the same display modes on the resource and in its capabilities', good, { uiMeta: { availableDisplayModes: ['fullscreen', 'inline'] } },
+    { 'view-display-modes': 'pass' }, { capabilities: { availableDisplayModes: ['inline', 'fullscreen'] } }],
 ];
 
 let failed = 0;
@@ -54,7 +65,7 @@ for (const [name, body, contentExtra, expect, opts] of cases) {
   const html = await view(body, opts);
   const findings = await renderChecks({
     client,
-    view: { html, content: { uri: 'ui://fixture/view.html', mimeType: MCP_APP_MIME, text: html, ...contentExtra } },
+    view: { html, uiMeta: contentExtra.uiMeta, content: { uri: 'ui://fixture/view.html', mimeType: MCP_APP_MIME, text: html, ...contentExtra } },
     tool: 'show_word',
     args: { word: 'hi' },
     result,
@@ -64,6 +75,8 @@ for (const [name, body, contentExtra, expect, opts] of cases) {
   try {
     for (const [id, level] of Object.entries(expect)) assert.equal(got[id], level, `${id}: expected ${level}, got ${got[id]}`);
     for (const f of findings) if (f.level === 'fail' || f.level === 'warn') assert.ok(f.fix, `${f.id} has no fix`);
+    // A view that does not use a 2.2.0 feature gets no line for it.
+    for (const id of ['view-state', 'view-display-modes']) if (!(id in expect)) assert.equal(got[id], undefined, `${id} reported for a view that does not use it`);
     console.log(`ok   ${name}: ${Object.entries(expect).map(([id, l]) => `${id} ${l}`).join(', ')}`);
   } catch (e) {
     failed++;

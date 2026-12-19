@@ -33,13 +33,37 @@ const iframe = document.getElementById('view') as HTMLIFrameElement;
 const calls: Json[] = [];
 const contexts: Json[] = [];
 
+// View state (ext-apps 2.2.0, ui/set-view-state) is offered only when the page sets HOST_VIEW_STATE
+// = { maxBytes, saved, readOnly? } before this script runs (`npm run check:app` does); `saved` is
+// what the view gets back as hostContext.viewState. Without it the host behaves as before.
+const viewStateOffer = (window as any).HOST_VIEW_STATE as { maxBytes: number; saved?: Json | null; readOnly?: boolean } | undefined;
+const viewStates: (Json | null)[] = [];
+
 const bridge = new AppBridge(
   null,
   { name: 'tripcanvas-test-host', version: '0.0.0' },
-  { serverTools: {}, logging: {}, downloadFile: {}, updateModelContext: { text: {} } } as any,
+  {
+    serverTools: {},
+    logging: {},
+    downloadFile: {},
+    updateModelContext: { text: {} },
+    ...(viewStateOffer ? { viewState: { maxBytes: viewStateOffer.maxBytes, ...(viewStateOffer.readOnly ? { readOnly: true } : {}) } } : {}),
+  } as any,
   // Tests force the dark theme to prove the host's theme is applied; the demo page sets its own.
-  { hostContext: { theme: (window as any).HOST_THEME ?? 'dark', availableDisplayModes: ['inline', 'fullscreen'] } } as any,
+  {
+    hostContext: {
+      theme: (window as any).HOST_THEME ?? 'dark',
+      availableDisplayModes: ['inline', 'fullscreen'],
+      ...(viewStateOffer ? { viewState: viewStateOffer.saved ?? null } : {}),
+    },
+  } as any,
 );
+if (viewStateOffer) {
+  bridge.onsetviewstate = async ({ state }) => {
+    viewStates.push(state as Json | null);
+    return {};
+  };
+}
 
 bridge.oncalltool = async (params) => {
   calls.push(params as Json);
@@ -99,6 +123,9 @@ iframe.src = 'view.html';
   contexts,
   downloads,
   displayRequests,
+  viewStates,
+  /** What the view declared in ui/initialize (its appCapabilities), once it has connected. */
+  appCapabilities: () => bridge.getAppCapabilities() ?? null,
   async showJson(name: string, args: Json) {
     await ready;
     return call({ name, arguments: args });

@@ -15,6 +15,60 @@ export function uiUriOf(tool) {
   return typeof uri === 'string' ? uri : undefined;
 }
 
+/** ext-apps 2.2.0 (2026-12-16): the display modes and entrypoint types the specification defines. */
+export const DISPLAY_MODES = ['inline', 'fullscreen', 'pip'];
+export const ENTRYPOINT_TYPES = ['global', 'thread'];
+
+/**
+ * What is wrong with a tool's `_meta.ui.entrypoints` (ext-apps 2.2.0), or undefined when it has
+ * none. A host opens an entrypoint by calling the tool with `{}`. Returns { entries, problems },
+ * each problem { level: 'fail' | 'warn', text }.
+ */
+export function entrypointProblems(tool) {
+  const raw = tool?._meta?.ui?.entrypoints;
+  if (raw === undefined) return undefined;
+  const problems = [];
+  if (!Array.isArray(raw)) {
+    problems.push({ level: 'fail', text: `_meta.ui.entrypoints is ${JSON.stringify(raw)?.slice(0, 40)}, not a list` });
+    return { entries: [], problems };
+  }
+  const entries = raw.filter((e) => e && typeof e === 'object' && !Array.isArray(e) && typeof e.type === 'string');
+  const malformed = raw.length - entries.length;
+  if (malformed) {
+    problems.push({ level: 'fail', text: `${malformed} entr${malformed === 1 ? 'y is' : 'ies are'} not an object with a string "type" (a host that validates _meta.ui with the SDK schema drops the whole object, the view included)` });
+  }
+  const unknown = [...new Set(entries.map((e) => e.type).filter((t) => !ENTRYPOINT_TYPES.includes(t)))];
+  if (unknown.length) problems.push({ level: 'warn', text: `unknown type(s) ${unknown.join(', ')}: hosts ignore them (the specification defines ${ENTRYPOINT_TYPES.join(' and ')})` });
+  if (!uiUriOf(tool)) problems.push({ level: 'warn', text: 'the tool declares no UI resource, so its entrypoints have no effect' });
+  if (!raw.length) problems.push({ level: 'warn', text: 'the list is empty' });
+  const required = tool?.inputSchema?.required ?? [];
+  if (required.length) problems.push({ level: 'fail', text: `a host opens it with {}, but the input schema requires ${required.join(', ')}` });
+  return { entries, problems };
+}
+
+/**
+ * What is wrong with a view resource's display modes (`_meta.ui.availableDisplayModes`,
+ * `preferredDisplayMode`, ext-apps 2.2.0), or undefined when it declares neither.
+ */
+export function displayModeProblems(uiMeta) {
+  const modes = uiMeta?.availableDisplayModes;
+  const preferred = uiMeta?.preferredDisplayMode;
+  if (modes === undefined && preferred === undefined) return undefined;
+  const problems = [];
+  if (modes !== undefined && !Array.isArray(modes)) problems.push({ level: 'fail', text: `availableDisplayModes is ${JSON.stringify(modes)?.slice(0, 40)}, not a list` });
+  const list = Array.isArray(modes) ? modes : [];
+  const unknown = list.filter((m) => !DISPLAY_MODES.includes(m));
+  if (unknown.length) {
+    problems.push({ level: 'warn', text: `unknown mode(s) ${unknown.map((m) => JSON.stringify(m)).join(', ')}: the specification defines ${DISPLAY_MODES.join(', ')}; hosts must ignore others, but the SDK's McpUiResourceMetaSchema rejects the whole _meta.ui (csp included) for one` });
+  }
+  if (Array.isArray(modes) && !modes.length) problems.push({ level: 'warn', text: 'availableDisplayModes is empty: no mode to show the view in' });
+  if (preferred !== undefined) {
+    if (!DISPLAY_MODES.includes(preferred)) problems.push({ level: 'warn', text: `preferredDisplayMode ${JSON.stringify(preferred)} is not a mode the specification defines` });
+    else if (Array.isArray(modes) && !modes.includes(preferred)) problems.push({ level: 'fail', text: `preferredDisplayMode "${preferred}" is not in availableDisplayModes (it must be listed there)` });
+  }
+  return { modes: list, preferred, problems };
+}
+
 /** Tools the view may be shown for (visibility includes "model", the default). */
 export function isModelVisible(tool) {
   const vis = tool?._meta?.ui?.visibility;
