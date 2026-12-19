@@ -3,11 +3,17 @@
 // each built with the real ext-apps App and carrying one defect, are loaded into the same
 // AppBridge host, and each defect must come back at the right level. Needs Chrome, like the e2e.
 // Usage: node scripts/app-check-selftest.mjs
+//
+// Timing: every wait is event-driven except the bound on a view that never connects, so the
+// cases use the check's own default bounds (15 s for the handshake, 60 s for the host page to
+// load), not tighter ones: a loaded machine makes the run slower, not red. One case pays the
+// full 15 s ("never connects"). A run that cannot render at all (no Chrome) is reported as a
+// failed case with the reason, not a stack trace.
 import assert from 'node:assert/strict';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
-import { renderChecks } from './app-check/render.mjs';
+import { LOAD_TIMEOUT_MS, renderChecks } from './app-check/render.mjs';
 import { MCP_APP_MIME } from './app-check/rules.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -62,17 +68,18 @@ const cases = [
 let failed = 0;
 const t0 = performance.now();
 for (const [name, body, contentExtra, expect, opts] of cases) {
-  const html = await view(body, opts);
-  const findings = await renderChecks({
-    client,
-    view: { html, uiMeta: contentExtra.uiMeta, content: { uri: 'ui://fixture/view.html', mimeType: MCP_APP_MIME, text: html, ...contentExtra } },
-    tool: 'show_word',
-    args: { word: 'hi' },
-    result,
-    timeoutMs: 4000,
-  });
-  const got = Object.fromEntries(findings.map((f) => [f.id, f.level]));
+  let findings = [];
+  let got = {};
   try {
+    const html = await view(body, opts);
+    findings = await renderChecks({
+      client,
+      view: { html, uiMeta: contentExtra.uiMeta, content: { uri: 'ui://fixture/view.html', mimeType: MCP_APP_MIME, text: html, ...contentExtra } },
+      tool: 'show_word',
+      args: { word: 'hi' },
+      result,
+    });
+    got = Object.fromEntries(findings.map((f) => [f.id, f.level]));
     for (const [id, level] of Object.entries(expect)) assert.equal(got[id], level, `${id}: expected ${level}, got ${got[id]}`);
     for (const f of findings) if (f.level === 'fail' || f.level === 'warn') assert.ok(f.fix, `${f.id} has no fix`);
     // A view that does not use a 2.2.0 feature gets no line for it.
@@ -83,6 +90,23 @@ for (const [name, body, contentExtra, expect, opts] of cases) {
     console.log(`FAIL ${name}: ${e.message}\n     ${JSON.stringify(got)}\n     ${findings.filter((f) => f.level !== 'pass').map((f) => `${f.id}: ${f.detail}`).join(' / ')}`);
   }
 }
-console.log(`\n${cases.length - failed}/${cases.length} cases in ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+// The check's own failure (its host page never loads; here a 1 ms bound) is an error the CLI turns
+// into exit 2 and the --json error object, not an uncaught exception (QA 2026-12-19, B-5).
+const total = cases.length + 1;
+try {
+  const html = await view(good);
+  const outcome = await renderChecks({
+    client, view: { html, content: { uri: 'ui://fixture/view.html', mimeType: MCP_APP_MIME, text: html } }, tool: 'show_word', args: { word: 'hi' }, result, loadTimeoutMs: 1,
+  }).then(() => 'resolved', (e) => e);
+  assert.ok(outcome instanceof Error, `expected the check to report it could not run, got ${outcome}`);
+  assert.equal(outcome.code, 'browser');
+  assert.match(outcome.message, /host page did not load in Chrome within 1 ms/);
+  assert.ok(LOAD_TIMEOUT_MS >= 30_000, 'the default load bound is generous');
+  console.log('ok   the host page does not load in time: an error with code "browser" (exit 2 in the CLI)');
+} catch (e) {
+  failed++;
+  console.log(`FAIL the host page does not load in time: ${e.message}`);
+}
+console.log(`\n${total - failed}/${total} cases in ${((performance.now() - t0) / 1000).toFixed(1)} s`);
 if (failed) process.exit(1);
 console.log('APP-CHECK SELFTEST OK');

@@ -5,7 +5,9 @@ branding:
   icon: check-square
   color: blue
 
-# Needs the `mcp-app-check` npm package, which is NOT published yet. Until it is, set `package`
+# Needs the `mcp-app-check` npm package, which is NOT published yet. The `package` input has no
+# default on purpose: the npm name is not registered, and a default like `mcp-app-check@^0.2.0`
+# would install whatever a stranger publishes under it. Until it is published, set `package`
 # to a tarball you built (`node tools/mcp-app-check/build.mjs && cd tools/mcp-app-check/dist &&
 # npm pack`), e.g. `package: ./mcp-app-check-0.2.0.tgz`. Copy-paste workflow:
 # tools/mcp-app-check/README.md, "In GitHub Actions".
@@ -42,9 +44,9 @@ inputs:
     required: false
     default: '.'
   package:
-    description: 'What to install, as an npm install spec (a version range, or a path to a tarball).'
-    required: false
-    default: 'mcp-app-check@^0.2.0'
+    description: 'Required. What to install, as an npm install spec: a path to a tarball you built (e.g. ./mcp-app-check-0.2.0.tgz), or, once the package is on npm, an exact version (mcp-app-check@0.2.0).'
+    required: true
+    default: ''
   browser:
     description: 'chrome (the runner''s Google Chrome; ubuntu-latest has it) or chromium (download Playwright''s Chromium first).'
     required: false
@@ -62,6 +64,10 @@ runs:
         MCP_APP_CHECK_CWD: ${{ inputs.working-directory }}
       run: |
         set -euo pipefail
+        if [ -z "$MCP_APP_CHECK_PACKAGE" ]; then
+          echo "::error title=mcp-app-check::Set the package input: a tarball path (./mcp-app-check-0.2.0.tgz) or an exact npm version. There is no default while the npm name is unpublished."
+          exit 2
+        fi
         dir="$RUNNER_TEMP/mcp-app-check"
         mkdir -p "$dir"
         spec="$MCP_APP_CHECK_PACKAGE"

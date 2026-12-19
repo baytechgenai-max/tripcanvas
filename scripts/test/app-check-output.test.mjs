@@ -3,13 +3,13 @@
 // offline and then end to end against a small stdio App (scripts/test/fixtures/app-check-server.mjs).
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from '../app-check.mjs';
-import { escapeData, escapeProperty, exitCodeFor, githubReport, jsonError, jsonReport, stepSummary } from '../app-check/output.mjs';
+import { escapeData, escapeProperty, exitCodeFor, githubReport, jsonError, jsonReport, neutralizeCommands, stepSummary } from '../app-check/output.mjs';
 import { CHECKER, summarize } from '../app-check/rules.mjs';
 
 const CLI = fileURLToPath(new URL('../app-check.mjs', import.meta.url));
@@ -46,7 +46,7 @@ test('the JSON report has a stable, versioned shape', () => {
   assert.match(r.checker.version, /^\d+\.\d+\.\d+$/);
   assert.deepEqual(r.summary, { pass: 1, warn: 1, fail: 1, skip: 1, total: 3, ok: false });
   assert.equal(r.exitCode, 1);
-  assert.deepEqual(r.options, { render: true, strict: false });
+  assert.deepEqual(r.options, { render: true, strict: false, allowDestructive: false });
   for (const f of r.findings) assert.deepEqual(Object.keys(f), ['id', 'level', 'title', 'detail', 'fix']);
   assert.deepEqual(r.findings.map((f) => f.level), ['pass', 'warn', 'fail', 'skip']);
   const clean = jsonReport({ target: { url: 'http://x/mcp' }, options: { strict: true }, findings: findings.slice(0, 2), seconds: 0 });
@@ -75,6 +75,36 @@ test('--format github: one ::error per failure, one ::warning per warning, with 
   assert.match(strict, /^::error title=MCP App check%3A 1 of 1 tool/m);
   assert.doesNotMatch(strict, /^::warning/m);
   assert.match(githubReport(findings.slice(0, 2)), /MCP App check passed: 1 passed, 1 warning\(s\), 0 failed$/);
+});
+
+/**
+ * Every line GitHub's runner would read as a workflow command: it splits at CR, LF and CRLF,
+ * trims leading whitespace, and runs `::name...` lines and old-style `##[name]` anywhere.
+ */
+function commandLines(out) {
+  // (A line that is already a `::` command is not parsed again for `##[`.)
+  return out.split(/\r\n|\r|\n/).filter((l) => /^[\s\u0085]*::/.test(l) || l.includes('##['));
+}
+
+// Server-controlled strings (tool names, error texts, console messages) reach the report; in a
+// GitHub log they must not become commands: ::error, ::add-mask::, ::stop-commands:: (QA B-4).
+test('--format github: no server string can start a workflow command', () => {
+  const evil = [
+    { id: 'tool-call', level: 'warn', title: 'show_word\n::error title=INJECTED::y returned an error', detail: 'no\n::add-mask::secret\r::warning::cr\n  \t::stop-commands::tok\n\u0085::notice::nel\nx ##[error]old', fix: 'Pass --call.' },
+    { id: 'ui-tool', level: 'pass', title: 'ok\r\n::error::crlf', detail: '::debug::v', fix: '' },
+  ];
+  for (const verbose of [false, true]) {
+    const out = githubReport(evil, { verbose });
+    assert.deepEqual(commandLines(out), [
+      '::warning title=MCP App check%3A show_word%0A%3A%3Aerror title=INJECTED%3A%3Ay returned an error::no%0A::add-mask::secret%0D::warning::cr%0A  \t::stop-commands::tok%0A\u0085::notice::nel%0Ax ##[error]old%0AFix: Pass --call.',
+      '::group::MCP App check: all 2 findings',
+      '::endgroup::',
+    ], out);
+    assert.match(out, /^: :error title=INJECTED::y returned an error$/m, 'still readable in the folded report');
+    assert.match(out, /^ {2}\t: :stop-commands::tok$/m);
+    assert.match(out, /# #\[error\]old/);
+  }
+  assert.equal(neutralizeCommands('a::b\n ::c'), 'a::b\n : :c', 'only a leading :: is a command');
 });
 
 test('the step summary lists every warning and failure with its fix', () => {
@@ -139,6 +169,85 @@ test('end to end: no connection or bad usage exits 2, in the chosen format', () 
   const gh = run(['--format', 'github', '--', join(tmpdir(), 'no-such-server-binary')]);
   assert.equal(gh.status, 2);
   assert.match(gh.stdout, /^::error title=MCP App check could not run::Could not connect/m);
+});
+
+test('end to end: a destructive UI tool is not called unless --call names it', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'app-check-destructive-'));
+  try {
+    const marker = join(dir, 'called');
+    const env = { APP_CHECK_FIXTURE: 'destructive', APP_CHECK_MARKER: marker };
+    const r = run(['--json', '--', process.execPath, FIXTURE], env);
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(existsSync(marker), false, 'the server never ran delete_all_trips');
+    const call = JSON.parse(r.stdout).findings.find((f) => f.id === 'tool-call');
+    assert.equal(call.level, 'skip');
+    assert.match(call.detail, /--call delete_all_trips=<json>/);
+    const text = run(['--', process.execPath, FIXTURE], env);
+    assert.match(text.stdout, /^SKIP {2}delete_all_trips not called: it declares destructiveHint: true$/m);
+    const given = run(['--json', '--call', 'delete_all_trips={}', '--', process.execPath, FIXTURE], env);
+    assert.equal(given.status, 0, given.stderr);
+    assert.equal(readFileSync(marker, 'utf8'), 'called\n', 'called once, with the given arguments, and not probed');
+    rmSync(marker);
+    const allowed = run(['--json', '--allow-destructive', '--', process.execPath, FIXTURE], env);
+    assert.equal(allowed.status, 0, allowed.stderr);
+    assert.equal(JSON.parse(allowed.stdout).options.allowDestructive, true);
+    assert.ok(existsSync(marker), '--allow-destructive calls it');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('end to end: --format github on a server whose error text carries workflow commands', () => {
+  const r = run(['--format', 'github', '--', process.execPath, FIXTURE], { APP_CHECK_FIXTURE: 'inject' });
+  assert.equal(r.status, 0, r.stderr);
+  const lines = commandLines(r.stdout);
+  assert.ok(lines.length >= 3, r.stdout);
+  for (const l of lines) assert.match(l, /^::(warning title=MCP App check%3A |group::MCP App check: |endgroup::$)/, `not a command of ours: ${JSON.stringify(l)}`);
+  assert.match(r.stdout, /^: :error title=INJECTED::y/m);
+});
+
+// When the check cannot run (here: --render and no browser) the answer is still the documented
+// one: the --json error object and exit 2, not an empty stdout and a stack trace (QA B-5).
+test('end to end: no browser for --render exits 2 with the error object, in every format', () => {
+  const env = { APP_CHECK_FIXTURE: 'clean', APP_CHECK_CHANNEL: 'app-check-no-such-browser' };
+  const json = run(['--render', '--json', '--', process.execPath, FIXTURE], env);
+  assert.equal(json.status, 2, json.stdout + json.stderr);
+  const r = JSON.parse(json.stdout);
+  assert.equal(r.error.code, 'browser');
+  assert.match(r.error.message, /Could not start the browser \(channel "app-check-no-such-browser"\).*APP_CHECK_CHANNEL=chromium/);
+  assert.equal(r.exitCode, 2);
+  assert.doesNotMatch(json.stderr, /^\s+at /m, 'no stack trace');
+  const gh = run(['--render', '--format', 'github', '--', process.execPath, FIXTURE], env);
+  assert.equal(gh.status, 2);
+  assert.match(gh.stdout, /^::error title=MCP App check could not run::Could not start the browser/m);
+  const text = run(['--render', '--', process.execPath, FIXTURE], env);
+  assert.equal(text.status, 2);
+  assert.match(text.stderr, /Could not start the browser/);
+  assert.doesNotMatch(text.stderr, /^\s+at /m);
+});
+
+test('end to end: a server that breaks the protocol mid-check exits 2 with an "internal" error object', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'app-check-broken-'));
+  try {
+    // Initializes, then answers tools/list with a string instead of a list.
+    const server = join(dir, 'broken.mjs');
+    writeFileSync(server, `import { createInterface } from 'node:readline';
+createInterface({ input: process.stdin }).on('line', (l) => {
+  const m = JSON.parse(l);
+  const reply = (result) => process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: m.id, result }) + '\\n');
+  if (m.method === 'initialize') reply({ protocolVersion: m.params.protocolVersion, capabilities: { tools: {} }, serverInfo: { name: 'broken', version: '0' } });
+  else if (m.method === 'tools/list') reply({ tools: '::error::not a list' });
+});
+`);
+    const json = run(['--json', '--', process.execPath, server]);
+    assert.equal(json.status, 2, json.stdout + json.stderr);
+    const r = JSON.parse(json.stdout);
+    assert.equal(r.error.code, 'internal');
+    assert.match(r.error.message, /^The check stopped: .*tools\/list/);
+    assert.doesNotMatch(json.stderr, /^\s+at /m);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('summarize counts skips apart from the total', () => {

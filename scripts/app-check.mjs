@@ -9,6 +9,8 @@
 //   --render              also load the view in the official AppBridge in headless Chrome
 //   --call <tool>=<json>  arguments for a tool (repeatable); others get arguments from their schema
 //   --calls <file.json>   the same for several tools: { "<tool>": { ...arguments } }
+//   --allow-destructive   also call tools that declare destructiveHint: true with generated
+//                         arguments (by default they are called only when --call/--calls names them)
 //   --format <f>          text (default), json, or github (workflow annotations for GitHub Actions)
 //   --json                the same as --format json: one JSON object, shape in tools/mcp-app-check/README.md
 //   --verbose             print details for passing checks too
@@ -18,25 +20,32 @@
 // type, a self-contained view, size, descriptions, annotations, input limits, text plus
 // structuredContent, oversized input refused) and, with --render, the view half
 // (scripts/app-check/render.mjs: handshake, drawing a result, an error result, network, console).
-// Exit status: 0 when nothing failed, 1 when a check failed (or warned, with --strict), 2 on bad
-// usage or no connection.
+// Exit status: 0 when nothing failed, 1 when a check failed (or warned, with --strict), 2 when the
+// check could not run (bad usage, no connection, no browser for --render, or an internal error);
+// with --json that is an { error } object, never an empty stdout or a stack trace.
 import { appendFileSync, readFileSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { protocolChecks } from './app-check/checks.mjs';
-import { EXIT, escapeData, escapeProperty, exitCodeFor, githubReport, jsonError, jsonReport, report, stepSummary } from './app-check/output.mjs';
+import { EXIT, escapeData, escapeProperty, exitCodeFor, githubReport, jsonError, jsonReport, neutralizeCommands, report, stepSummary } from './app-check/output.mjs';
 import { CHECKER, summarize, uiUriOf } from './app-check/rules.mjs';
 
 export { report };
 
 const FORMATS = ['text', 'json', 'github'];
 
-/** Bad usage or no connection: said in the chosen format, exit 2. */
+/** Set once a report or an error object is on stdout, so a late failure cannot print a second one. */
+let answered = false;
+
+/** The check could not run (usage, connect, browser, internal): said in the chosen format, exit 2. */
 function giveUp(format, code, msg) {
+  if (answered) return;
+  answered = true;
   if (format === 'json') console.log(JSON.stringify(jsonError(code, msg), null, 2));
   else if (format === 'github') console.log(`::error title=${escapeProperty('MCP App check could not run')}::${escapeData(msg)}`);
   if (format !== 'json' || code === 'usage') {
-    console.error(msg);
+    // In a GitHub log a raw message could start a workflow command (the server may have written it).
+    console.error(format === 'github' ? neutralizeCommands(msg) : msg);
     if (code === 'usage') {
       console.error('Usage: node scripts/app-check.mjs [--render] [--call tool=json] [--format text|json|github] [--strict] -- <command> [args...]\n' +
         '       node scripts/app-check.mjs [options] --url http://127.0.0.1:3001/mcp');
@@ -55,7 +64,7 @@ function formatOf(argv) {
 }
 
 export function parseArgs(argv) {
-  const opts = { render: false, format: 'text', verbose: false, strict: false, calls: {}, url: undefined, command: undefined, args: [] };
+  const opts = { render: false, format: 'text', verbose: false, strict: false, allowDestructive: false, calls: {}, url: undefined, command: undefined, args: [] };
   const dash = argv.indexOf('--');
   const own = dash >= 0 ? argv.slice(0, dash) : argv;
   if (dash >= 0) [opts.command, ...opts.args] = argv.slice(dash + 1);
@@ -70,6 +79,7 @@ export function parseArgs(argv) {
     }
     else if (a === '--verbose') opts.verbose = true;
     else if (a === '--strict') opts.strict = true;
+    else if (a === '--allow-destructive') opts.allowDestructive = true;
     else if (a === '--url') opts.url = own[++i];
     else if (a === '--calls') {
       const file = own[++i];
@@ -128,7 +138,7 @@ async function main() {
   const t0 = performance.now();
   try {
     const server = client.getServerVersion?.() ?? null;
-    const { findings, tools, views, results } = await protocolChecks(client, { calls: opts.calls });
+    const { findings, tools, views, results } = await protocolChecks(client, { calls: opts.calls, allowDestructive: opts.allowDestructive });
     if (opts.render) {
       const ok = tools.map((t) => ({ t, r: results.get(t.name) })).find(({ t, r }) => r && !r.result.isError && views.has(uiUriOf(t)));
       if (!ok) findings.push({ id: 'view-init', level: 'skip', title: 'Render skipped: no UI tool answered without an error (pass --call)', detail: '', fix: '' });
@@ -141,6 +151,8 @@ async function main() {
     const seconds = Number(((performance.now() - t0) / 1000).toFixed(1));
     const exitCode = exitCodeFor(s, opts.strict);
     const target = opts.url ? { url: opts.url } : { command: opts.command, args: opts.args };
+    if (answered) return;
+    answered = true;
     if (opts.format === 'json') {
       console.log(JSON.stringify(jsonReport({ target, server, options: opts, findings, seconds, exitCode }), null, 2));
     } else if (opts.format === 'github') {
@@ -159,10 +171,30 @@ async function main() {
       console.log(`${seconds} s`);
     }
     process.exitCode = exitCode;
+  } catch (e) {
+    // No browser for --render, or something stopped the check (the server broke the protocol,
+    // a bug here): the documented error, exit 2, never a stack trace instead of the report.
+    giveUp(opts.format, e?.code === 'browser' ? 'browser' : 'internal', e?.code === 'browser' ? e.message : `The check stopped: ${e?.message ?? e}`);
   } finally {
     await client.close().catch(() => {});
   }
 }
 
+/** Last resort for failures outside main's own try (a transport error thrown later, say). */
+function onUncaught(e) {
+  const format = formatOf(process.argv.slice(2));
+  if (answered) {
+    console.error(`MCP App check: after the report: ${format === 'github' ? neutralizeCommands(String(e?.message ?? e)) : e?.message ?? e}`);
+    return;
+  }
+  giveUp(format, 'internal', `The check stopped: ${e?.message ?? e}`);
+  // The server or the browser may hold the event loop open: leave once stdout is written.
+  process.stdout.write('', () => process.exit(EXIT.usage));
+}
+
 // Node resolves the main module through symlinks (on macOS /tmp is /private/tmp); argv[1] does not.
-if (process.argv[1] && realpathSync(resolve(process.argv[1])) === fileURLToPath(import.meta.url)) await main();
+if (process.argv[1] && realpathSync(resolve(process.argv[1])) === fileURLToPath(import.meta.url)) {
+  process.on('uncaughtException', onUncaught);
+  process.on('unhandledRejection', onUncaught);
+  await main();
+}

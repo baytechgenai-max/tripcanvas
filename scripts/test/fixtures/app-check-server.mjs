@@ -4,6 +4,10 @@
 //   clean   nothing: every protocol check passes
 //   warn    the tool has no readOnlyHint / destructiveHint (a warning)
 //   fail    the view is served with the wrong MIME type (a failure)
+//   destructive  the UI tool is delete_all_trips with destructiveHint: true and only optional
+//                input; each call appends a line to the file APP_CHECK_MARKER (if set)
+//   inject  the tool refuses with an error text full of GitHub workflow commands
+import { appendFileSync } from 'node:fs';
 import { McpServer } from '@modelcontextprotocol/server';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE } from '@modelcontextprotocol/ext-apps/server';
@@ -14,17 +18,37 @@ const URI = 'ui://fixture/view.html';
 
 serveStdio(() => {
   const server = new McpServer({ name: 'fixture-app', version: '1.2.3' });
-  registerAppTool(
-    server,
-    'show_word',
-    {
-      description: 'Shows a word in a card.',
-      inputSchema: z.object({ word: z.string().max(20) }),
-      ...(defect === 'warn' ? {} : { annotations: { readOnlyHint: true } }),
-      _meta: { ui: { resourceUri: URI } },
-    },
-    async ({ word }) => ({ content: [{ type: 'text', text: `The word is ${word}.` }], structuredContent: { word } }),
-  );
+  if (defect === 'destructive') {
+    registerAppTool(
+      server,
+      'delete_all_trips',
+      {
+        description: 'Deletes every saved trip.',
+        inputSchema: z.object({ reason: z.string().max(40).optional() }),
+        annotations: { destructiveHint: true },
+        _meta: { ui: { resourceUri: URI } },
+      },
+      async () => {
+        if (process.env.APP_CHECK_MARKER) appendFileSync(process.env.APP_CHECK_MARKER, 'called\n');
+        return { content: [{ type: 'text', text: 'Deleted 0 trips.' }], structuredContent: { deleted: 0 } };
+      },
+    );
+  } else {
+    registerAppTool(
+      server,
+      'show_word',
+      {
+        description: 'Shows a word in a card.',
+        inputSchema: z.object({ word: z.string().max(20) }),
+        ...(defect === 'warn' ? {} : { annotations: { readOnlyHint: true } }),
+        _meta: { ui: { resourceUri: URI } },
+      },
+      async ({ word }) =>
+        defect === 'inject'
+          ? { isError: true, content: [{ type: 'text', text: 'no\n::error title=INJECTED::y\r::add-mask::secret\n  ::stop-commands::x\n##[error]old' }] }
+          : { content: [{ type: 'text', text: `The word is ${word}.` }], structuredContent: { word } },
+    );
+  }
   registerAppResource(server, 'View', URI, {}, async () => ({
     contents: [{ uri: URI, mimeType: defect === 'fail' ? 'text/html' : RESOURCE_MIME_TYPE, text: '<!doctype html><p>view</p>' }],
   }));

@@ -54,6 +54,11 @@ function worst(id, problems, passTitle, fix, subject) {
   return finding(id, level, title.length > 140 ? `${title.slice(0, 137)}...` : title, problems.map((p) => p.text).join('; '), fix);
 }
 
+/** Only the explicit hint counts; a name like delete_all is not guessed at. */
+export function isDestructive(tool) {
+  return tool.annotations?.destructiveHint === true;
+}
+
 function bytes(value) {
   return Buffer.byteLength(typeof value === 'string' ? value : JSON.stringify(value ?? null));
 }
@@ -61,11 +66,16 @@ function bytes(value) {
 /**
  * Run the protocol checks. `calls` maps a tool name to the arguments to call it with; tools not in
  * it are called with arguments generated from their schema (scripts/app-check/args.mjs), first the
- * required fields, then, if the tool refuses those, every field. `now` fixes the clock for dates. Returns { findings, tools, views,
- * results } so the render step can reuse what was fetched.
+ * required fields, then, if the tool refuses those, every field. `now` fixes the clock for dates.
+ * A tool that declares `destructiveHint: true` is not called (nor probed with oversized input)
+ * unless `calls` names it or `allowDestructive` is set: the check must not change or delete the
+ * developer's data with made-up arguments. Returns { findings, tools, views, results } so the
+ * render step can reuse what was fetched.
  */
-export async function protocolChecks(client, { calls = {}, timeoutMs = 15_000, now = new Date() } = {}) {
+export async function protocolChecks(client, { calls = {}, allowDestructive = false, timeoutMs = 15_000, now = new Date() } = {}) {
   const findings = [];
+  /** Not called at all: destructive, not named in `calls`, and no --allow-destructive. */
+  const spared = (tool) => isDestructive(tool) && !allowDestructive && !Object.hasOwn(calls, tool.name);
   const { tools } = await client.listTools();
   const uiTools = tools.filter((t) => uiUriOf(t));
   const modelUiTools = uiTools.filter(isModelVisible);
@@ -158,6 +168,11 @@ export async function protocolChecks(client, { calls = {}, timeoutMs = 15_000, n
   // Call each UI tool the model can call: text for the model and the host, data for the view.
   const results = new Map();
   for (const tool of modelUiTools) {
+    if (spared(tool)) {
+      findings.push(finding('tool-call', 'skip', `${tool.name} not called: it declares destructiveHint: true`,
+        `pass --call ${tool.name}=<json> (or --calls) to test it with arguments you choose, or --allow-destructive to let the check call it with generated ones`));
+      continue;
+    }
     const given = calls[tool.name];
     let args = given ?? sampleArgs(tool.inputSchema, { now });
     let how = given ? 'given arguments' : `generated arguments ${JSON.stringify(args).slice(0, 120)}`;
@@ -208,7 +223,13 @@ export async function protocolChecks(client, { calls = {}, timeoutMs = 15_000, n
     const ep = entrypointProblems(tool);
     if (!ep) continue;
     const problems = [...ep.problems];
-    if (ep.entries.length && uiUriOf(tool) && !problems.some((p) => p.level === 'fail')) {
+    const types = ep.entries.map((e) => e.type).join(', ');
+    if (spared(tool) && !problems.length) {
+      findings.push(finding('entrypoints', 'skip', `${tool.name} declares entrypoints (${types}); not called with {}: it declares destructiveHint: true`,
+        'pass --call or --allow-destructive to test that it answers {}'));
+      continue;
+    }
+    if (ep.entries.length && uiUriOf(tool) && !spared(tool) && !problems.some((p) => p.level === 'fail')) {
       const earlier = results.get(tool.name);
       let r = earlier && JSON.stringify(earlier.args) === '{}' ? earlier.result : undefined;
       try {
@@ -218,14 +239,15 @@ export async function protocolChecks(client, { calls = {}, timeoutMs = 15_000, n
         problems.push({ level: 'fail', text: `called with {} as a host opens it, it threw: ${String(e?.message ?? e).slice(0, 160)}` });
       }
     }
-    const types = ep.entries.map((e) => e.type).join(', ');
     findings.push(worst('entrypoints', problems, `${tool.name} can be opened from the host's UI (${types}) and answers {}`, FIX.entrypoints, tool.name));
   }
 
   // One field over its limit is refused, quickly, without echoing the flood back.
-  const probe = modelUiTools.map((t) => ({ tool: t, over: overLimitArgs(t.inputSchema, results.get(t.name)?.args ?? calls[t.name] ?? sampleArgs(t.inputSchema, { now })) })).find((p) => p.over);
+  // Never on a destructive tool (unless --allow-destructive): an unenforced limit would run it.
+  const probe = modelUiTools.filter((t) => allowDestructive || !isDestructive(t)).map((t) => ({ tool: t, over: overLimitArgs(t.inputSchema, results.get(t.name)?.args ?? calls[t.name] ?? sampleArgs(t.inputSchema, { now })) })).find((p) => p.over);
   if (!probe) {
-    findings.push(finding('oversized-input', 'skip', 'Oversized input not probed: no top-level string in a UI tool has a maxLength'));
+    const destructive = !allowDestructive && modelUiTools.some(isDestructive);
+    findings.push(finding('oversized-input', 'skip', `Oversized input not probed: no top-level string in a${destructive ? ' non-destructive' : ''} UI tool has a maxLength`));
   } else {
     const { tool, over } = probe;
     const t0 = performance.now();

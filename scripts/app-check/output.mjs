@@ -39,7 +39,7 @@ export function jsonReport({ target, server = null, options = {}, findings, seco
     checker: { ...CHECKER },
     target,
     server: server ? { name: server.name ?? '', version: server.version ?? '' } : null,
-    options: { render: !!options.render, strict: !!options.strict },
+    options: { render: !!options.render, strict: !!options.strict, allowDestructive: !!options.allowDestructive },
     summary,
     exitCode: exitCode ?? exitCodeFor(summary, options.strict),
     seconds,
@@ -47,7 +47,11 @@ export function jsonReport({ target, server = null, options = {}, findings, seco
   };
 }
 
-/** The `--json` report when the check could not run: bad usage or no connection. */
+/**
+ * The `--json` report when the check could not run: `usage` (bad options), `connect` (the server
+ * could not be started or reached), `browser` (--render, and Chrome could not be started), or
+ * `internal` (anything else that stopped the check, e.g. the server broke the protocol).
+ */
 export function jsonError(code, message) {
   return { version: JSON_VERSION, checker: { ...CHECKER }, error: { code, message }, exitCode: EXIT.usage };
 }
@@ -64,6 +68,21 @@ export function escapeProperty(s) {
 }
 
 /**
+ * Text that goes to a GitHub Actions log as plain lines, made unable to run a workflow command.
+ * The runner splits output at CR, LF and CRLF, trims leading whitespace, and treats a line that
+ * then starts with `::` as a command (.NET whitespace includes U+0085) (`::error`, `::add-mask::`, `::stop-commands::`, ...), and
+ * `##[` anywhere in a line as an old-style one. Server-controlled strings (tool names, view console
+ * messages, error texts) reach the report, so every line is cleaned: a leading `::` becomes `: :`
+ * and `##[` becomes `# #[`. Lines are split the way the runner splits them.
+ */
+export function neutralizeCommands(text) {
+  return String(text)
+    .split(/\r\n|\r|\n/)
+    .map((line) => line.replace(/^([\s\u0085]*):(?=:)/, '$1: ').replaceAll('##[', '# #['))
+    .join('\n');
+}
+
+/**
  * `--format github`: one `::error` per failure and one `::warning` per warning, titled with the
  * finding, the detail and the fix in the message, then the plain report and a summary line. With
  * `strict`, warnings are `::error` too, since they fail the run.
@@ -77,7 +96,8 @@ export function githubReport(findings, { strict = false, label = 'MCP App check'
     lines.push(`::${kind} title=${escapeProperty(`${label}: ${f.title}`)}::${escapeData(message)}`);
   }
   const s = summarize(findings);
-  lines.push(`::group::${escapeData(`${label}: all ${findings.length} findings`)}`, report(findings, { verbose }), '::endgroup::');
+  // The plain report is the only part not escaped as command data: neutralized line by line.
+  lines.push(`::group::${escapeData(`${label}: all ${findings.length} findings`)}`, neutralizeCommands(report(findings, { verbose })), '::endgroup::');
   const verdict = exitCodeFor(s, strict) ? 'failed' : 'passed';
   lines.push(`${label} ${verdict}: ${s.pass} passed, ${s.warn} warning(s), ${s.fail} failed${s.skip ? `, ${s.skip} skipped` : ''}`);
   return lines.join('\n');

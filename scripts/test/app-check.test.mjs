@@ -231,6 +231,42 @@ test('--call arguments are used instead of generated ones', async () => {
   assert.equal(client.calls[1].arguments.q.length, 11, 'the oversized probe builds on the given arguments');
 });
 
+// A destructive tool (destructiveHint: true) is never called with made-up arguments by default:
+// the check would delete or change the developer's real data (QA 2026-12-19, B-3).
+test('a tool that declares destructiveHint: true is called only when named in --call or with --allow-destructive', async () => {
+  const destructive = { tool: { name: 'delete_all', annotations: { destructiveHint: true } } };
+  const spared = fakeClient(destructive);
+  const { findings } = await protocolChecks(spared);
+  assert.deepEqual(spared.calls, [], 'not called, not probed');
+  const skip = byId(findings, 'tool-call');
+  assert.deepEqual(skip.map((f) => f.level), ['skip']);
+  assert.match(skip[0].title, /delete_all not called: it declares destructiveHint: true/);
+  assert.match(skip[0].detail, /--call delete_all=<json>.*--allow-destructive/);
+  assert.deepEqual(levelOf(findings, 'oversized-input'), ['skip']);
+  assert.equal(summarize(findings).fail, 0);
+
+  const named = fakeClient(destructive);
+  const n = await protocolChecks(named, { calls: { delete_all: { q: 'one' } } });
+  assert.deepEqual(named.calls.map((c) => c.arguments), [{ q: 'one' }], 'called once with the given arguments, no oversized probe');
+  assert.deepEqual(levelOf(n.findings, 'tool-call'), ['pass']);
+  assert.deepEqual(levelOf(n.findings, 'oversized-input'), ['skip']);
+
+  const allowed = fakeClient(destructive);
+  const a = await protocolChecks(allowed, { allowDestructive: true });
+  assert.equal(allowed.calls.length, 2, 'generated call and oversized probe');
+  assert.deepEqual(levelOf(a.findings, 'oversized-input'), ['pass']);
+
+  // Entrypoints: a host opens the tool with {}; the check does not, for a destructive tool.
+  const ep = fakeClient({ tool: { name: 'delete_all', annotations: { destructiveHint: true }, inputSchema: { type: 'object', properties: {} }, _meta: { ui: { resourceUri: 'ui://fake/view.html', entrypoints: [{ type: 'global' }] } } } });
+  const e = await protocolChecks(ep);
+  assert.deepEqual(ep.calls, []);
+  assert.deepEqual(levelOf(e.findings, 'entrypoints'), ['skip']);
+  // Only the explicit hint counts: readOnlyHint false alone is not destructive.
+  const plain = fakeClient({ tool: { name: 'delete_all', annotations: { readOnlyHint: false } } });
+  await protocolChecks(plain);
+  assert.ok(plain.calls.length >= 1);
+});
+
 test('the command line: stdio or URL, repeatable --call, clear errors', () => {
   const a = parseArgs(['--render', '--call', 'plan={"d":1}', '--', 'node', 'server.js', '--stdio']);
   assert.deepEqual([a.render, a.command, a.args, a.calls], [true, 'node', ['server.js', '--stdio'], { plan: { d: 1 } }]);
@@ -239,6 +275,8 @@ test('the command line: stdio or URL, repeatable --call, clear errors', () => {
   assert.throws(() => parseArgs(['--url', 'x', '--', 'node']), /either/);
   assert.throws(() => parseArgs(['--call', 'plan={bad', '--', 'node']), /not valid JSON/);
   assert.throws(() => parseArgs(['--nope', '--', 'node']), /unknown option/);
+  assert.equal(parseArgs(['--', 'node']).allowDestructive, false);
+  assert.equal(parseArgs(['--allow-destructive', '--', 'node']).allowDestructive, true);
 });
 
 test('--calls reads a file of arguments per tool', () => {

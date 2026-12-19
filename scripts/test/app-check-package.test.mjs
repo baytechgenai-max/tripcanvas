@@ -53,6 +53,8 @@ test('the GitHub Action is composite, keeps ${{ }} out of its scripts, and its r
   const { inputs, steps } = parseAction(text);
   assert.deepEqual(Object.keys(inputs).sort(), ['args', 'browser', 'calls', 'command', 'package', 'render', 'strict', 'url', 'working-directory']);
   assert.equal(inputs.render, 'true');
+  // The npm name is not registered: no default package, or a squatter's code would run (QA B-8).
+  assert.equal(inputs.package, '', 'package has no default');
   assert.equal(inputs.strict, 'false');
   assert.deepEqual(steps.map((s) => s.name), ['Install mcp-app-check', 'Run mcp-app-check']);
   for (const s of steps) {
@@ -83,6 +85,12 @@ test('the GitHub Action is composite, keeps ${{ }} out of its scripts, and its r
     const neither = runStep({ render: 'false' });
     assert.equal(neither.status, 2);
     assert.match(neither.stdout, /Give exactly one of the inputs command or url/);
+    // The install step refuses to run without an explicit package, before npm is touched.
+    const env = { ...process.env, RUNNER_TEMP: dir, GITHUB_ENV: join(dir, 'github-env'), PATH: '/nonexistent' };
+    for (const [k, input] of Object.entries(steps[0].env)) env[k] = inputs[input];
+    const install = spawnSync('/bin/bash', ['-c', steps[0].run], { encoding: 'utf8', env, timeout: 60_000 });
+    assert.equal(install.status, 2, install.stdout + install.stderr);
+    assert.match(install.stdout, /^::error title=mcp-app-check::Set the package input/m);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

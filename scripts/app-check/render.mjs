@@ -29,13 +29,49 @@ function finding(id, level, title, detail = '', fix = '') {
   return { id, level, title, detail, fix: level === 'pass' || level === 'skip' ? '' : fix };
 }
 
+/** How long the check's own host page may take to load (event-driven: a fast machine waits ms). */
+export const LOAD_TIMEOUT_MS = 60_000;
+
+/**
+ * The check itself could not run (no browser, its own host page never loaded): not a finding
+ * about the App. The CLI turns it into the `--json` error object and exit 2. `code` is `browser`.
+ */
+export function cannotRun(code, message) {
+  return Object.assign(new Error(message), { code, cannotRun: true });
+}
+
+function firstLine(e) {
+  return String(e?.message ?? e).split('\n').find((l) => l.trim()) ?? String(e);
+}
+
+const CHROME_FIX = 'Install Google Chrome, or run `npx playwright-core install chromium` and set APP_CHECK_CHANNEL=chromium; or run without --render.';
+
+/**
+ * Open the check's host page (which then loads the view in its iframe). Waits for the host
+ * script, not the page's load event, so a view whose outside requests never finish does not
+ * look like a broken checker; the view's own handshake is timed separately.
+ */
+async function openHost(page, base, loadTimeoutMs) {
+  try {
+    await page.goto(`${base}/`, { waitUntil: 'domcontentloaded', timeout: loadTimeoutMs });
+    await page.waitForFunction(() => window.host, null, { timeout: loadTimeoutMs });
+  } catch (e) {
+    throw cannotRun('browser', `The check's own host page did not load in Chrome within ${loadTimeoutMs >= 1000 ? `${(loadTimeoutMs / 1000).toFixed(0)} s` : `${loadTimeoutMs} ms`} (is the machine overloaded?): ${firstLine(e)}`);
+  }
+}
+
 /**
  * `client` is a connected MCP client (the view's own calls go to it), `view` is { html, content }
  * from protocolChecks, `tool` / `args` / `result` one successful call of a tool that uses it.
  */
-export async function renderChecks({ client, view, tool, args, result, timeoutMs = 15_000, verbose = false }) {
+export async function renderChecks({ client, view, tool, args, result, timeoutMs = 15_000, loadTimeoutMs = LOAD_TIMEOUT_MS, verbose = false }) {
   const findings = [];
-  const { chromium } = await import('playwright-core');
+  let chromium;
+  try {
+    ({ chromium } = await import('playwright-core'));
+  } catch {
+    throw cannotRun('browser', '--render needs the playwright-core package: npm install playwright-core (and Google Chrome).');
+  }
   // The published package ships the host prebuilt (host.js next to this file); in this repository
   // it is bundled from scripts/e2e/host.ts on the fly.
   const prebuilt = join(here, 'host.js');
@@ -79,7 +115,12 @@ export async function renderChecks({ client, view, tool, args, result, timeoutMs
 
   let browser;
   try {
-    browser = await chromium.launch({ channel: process.env.APP_CHECK_CHANNEL ?? 'chrome', headless: true });
+    const channel = process.env.APP_CHECK_CHANNEL ?? 'chrome';
+    try {
+      browser = await chromium.launch({ channel, headless: true });
+    } catch (e) {
+      throw cannotRun('browser', `Could not start the browser (channel "${channel}"): ${firstLine(e).replace(/\.?\s*$/, '.')} ${CHROME_FIX}`);
+    }
     const page = await browser.newPage({ viewport: { width: 900, height: 700 } });
     page.setDefaultTimeout(timeoutMs);
     const errors = []; // console errors and uncaught exceptions, in order
@@ -103,8 +144,7 @@ export async function renderChecks({ client, view, tool, args, result, timeoutMs
 
     // 1. The view loads and completes the ui/initialize handshake with the host.
     const t0 = performance.now();
-    await page.goto(`${base}/`);
-    await page.waitForFunction(() => window.host);
+    await openHost(page, base, loadTimeoutMs);
     const ready = await page
       .evaluate((ms) => Promise.race([window.host.ready.then(() => true), new Promise((r) => setTimeout(() => r(false), ms))]), timeoutMs)
       .catch(() => false);
@@ -118,101 +158,113 @@ export async function renderChecks({ client, view, tool, args, result, timeoutMs
       return findings;
     }
     findings.push(finding('view-init', 'pass', `The view loaded and connected to the host in ${initMs.toFixed(0)} ms`));
-
-    // Display modes (ext-apps 2.2.0): the resource's list is what hosts read before rendering; the
-    // view's appCapabilities.availableDisplayModes is deprecated but should still carry the same
-    // list for older hosts. Checked only when either declares modes.
-    const appModes = (await page.evaluate(() => window.host.appCapabilities?.()?.availableDisplayModes ?? null).catch(() => null)) ?? undefined;
-    const resModes = Array.isArray(view.uiMeta?.availableDisplayModes) ? view.uiMeta.availableDisplayModes : undefined;
-    if (appModes || resModes) {
-      const fix = 'Declare the modes on the resource (`_meta.ui.availableDisplayModes`, ext-apps 2.2.0), and pass the same list as `availableDisplayModes` in the App\'s capabilities (`new App(info, { availableDisplayModes })`) for hosts that do not read the resource yet.';
-      if (appModes && !resModes) {
-        findings.push(finding('view-display-modes', 'warn', `The view declares display modes ${appModes.join(', ')} only in its capabilities`, 'appCapabilities.availableDisplayModes is deprecated: hosts read the resource\'s _meta.ui before the view loads', fix));
-      } else if (resModes && !appModes) {
-        findings.push(finding('view-display-modes', 'warn', 'The view does not repeat its display modes in its capabilities', `the resource declares ${resModes.join(', ')}; hosts that do not read it yet see none`, fix));
-      } else if (!sameList(appModes.filter((m) => DISPLAY_MODES.includes(m)), resModes.filter((m) => DISPLAY_MODES.includes(m)))) {
-        findings.push(finding('view-display-modes', 'warn', 'The view\'s display modes differ from its resource\'s', `capabilities: ${appModes.join(', ')}; resource: ${resModes.join(', ')}`, fix));
-      } else findings.push(finding('view-display-modes', 'pass', `The view and its resource declare the same display modes (${resModes.join(', ')})`));
+    try {
+      await afterInit({ page, frame, view, tool, args, result, errors, uncaught, outside, relative, browser, base, timeoutMs, loadTimeoutMs, verbose, findings });
+    } catch (e) {
+      if (e?.cannotRun) throw e;
+      // The page with the view crashed or stopped answering after it connected: say so, keep
+      // what was found, and let the run end normally.
+      findings.push(finding('view-render', 'fail', `The render check stopped early: ${firstLine(e).slice(0, 120)}`, String(e?.message ?? e).slice(0, 300),
+        'The page with the view crashed or stopped answering. Run again with --verbose; if it repeats, open the view in a browser and look for an endless loop or a crash.'));
     }
-
-    // 2. The tool's input and result arrive: the view changes.
-    const watch = () =>
-      frame.evaluate(() => {
-        window.__appCheck = { mutations: 0 };
-        // The App SDK measures the page for auto-resize by restyling <html> and <body>: not a render.
-        const own = (m) => m.type === 'attributes' && (m.target === document.documentElement || m.target === document.body);
-        new MutationObserver((list) => (window.__appCheck.mutations += list.filter((m) => !own(m)).length)).observe(document, {
-          subtree: true, childList: true, attributes: true, characterData: true,
-        });
-      });
-    await watch();
-    const t1 = performance.now();
-    await page.evaluate(({ args, result }) => window.host.input(args).then(() => window.host.raw(result)), { args, result });
-    const changed = await frame
-      .waitForFunction(() => window.__appCheck.mutations > 0, null, { timeout: 5000 })
-      .then(() => true)
-      .catch(() => false);
-    const renderMs = performance.now() - t1;
-    findings.push(
-      changed
-        ? finding('view-render', 'pass', `The view drew ${tool}'s result in ${renderMs.toFixed(0)} ms`)
-        : finding('view-render', 'warn', `The view did not change within 5 s of ${tool}'s result`, 'no DOM change seen (a canvas-only view may still have drawn)',
-            'Handle `app.ontoolresult` and draw from `result.structuredContent`.'),
-    );
-
-    // 3. An error result (what a host passes on when the call fails): shown, and nothing throws.
-    const errorsBefore = errors.length;
-    const uncaughtBefore = uncaught.length;
-    await page.evaluate((text) => window.host.raw({ isError: true, content: [{ type: 'text', text }] }), ERROR_TEXT);
-    const shown = await frame
-      .waitForFunction((text) => (document.body?.innerText ?? '').includes(text), ERROR_TEXT, { timeout: 3000 })
-      .then(() => true)
-      .catch(() => false);
-    const logged = errors.slice(errorsBefore).filter((e) => !uncaught.slice(uncaughtBefore).includes(e));
-    const threw = [...uncaught.slice(uncaughtBefore), ...logged.filter((e) => EXCEPTION.test(e))];
-    if (threw.length) {
-      findings.push(finding('error-result', 'fail', 'The view threw on an error result', threw.slice(0, 2).join(' | '),
-        'An error result has `isError: true`, text content and no structuredContent: check for it before reading the data.'));
-    } else if (!shown) {
-      findings.push(finding('error-result', 'warn', 'The view does not show an error result',
-        `the error text never appeared; the user sees the old or an empty view${logged.length ? ` (it logged: ${logged[0].slice(0, 120)})` : ''}`,
-        'When `result.isError` is true, show its text instead of the last good result. Set `app.onerror = console.error`, or an exception in a handler is swallowed and this check cannot see it.'));
-    } else findings.push(finding('error-result', 'pass', 'The view shows an error result as text and keeps running'));
-
-    // 4. Network: what a real host's CSP would block, and paths that only exist on a dev server.
-    const domains = declaredDomains(view.content);
-    const blocked = [...new Set(outside)].filter((u) => !isDeclared(u, domains));
-    if (relative.length) {
-      findings.push(finding('view-network', 'fail', `The view requested ${new Set(relative).size} relative path(s)`, [...new Set(relative)].slice(0, 5).join(', '),
-        'A ui:// resource has no origin: inline every asset into the one HTML file.'));
-    } else if (blocked.length) {
-      findings.push(finding('view-network', 'fail', `The view requested ${blocked.length} outside URL(s) its CSP does not declare`, blocked.slice(0, 5).join(', '),
-        'Declare them in the resource\'s `_meta.ui.csp` (connectDomains / resourceDomains) or inline them; a host blocks them otherwise.'));
-    } else if (outside.length) {
-      findings.push(finding('view-network', 'pass', `The view requested ${new Set(outside).size} outside URL(s), all declared in its CSP`));
-    } else findings.push(finding('view-network', 'pass', 'The view made no network requests outside its host'));
-
-    // 5. Console errors and uncaught exceptions anywhere in the run.
-    const other = errors.slice(0, errorsBefore);
-    findings.push(
-      other.length
-        ? finding('view-errors', 'fail', `${other.length} console error(s) or uncaught exception(s) while rendering`, other.slice(0, verbose ? 50 : 3).join(' | '),
-            'Run the check with --verbose to see every message, fix the first one, run again.')
-        : finding('view-errors', 'pass', 'No console errors or uncaught exceptions'),
-    );
-    // 6. View state (ext-apps 2.2.0): when the view saved state during the run, render it again
-    // with that state handed back, as a host does after a reload. Checked only when it saves.
-    const saves = await page.evaluate(() => window.host.viewStates ?? []).catch(() => []);
-    if (saves.length) findings.push(await restoreCheck({ browser, base, saves, args, result, timeoutMs, verbose }));
     return findings;
   } finally {
-    await browser?.close();
+    await browser?.close().catch(() => {});
     await new Promise((r) => web.close(r));
   }
 }
 
+/** Steps 2 to 6, after the handshake: drawing, an error result, network, console, view state. */
+async function afterInit({ page, frame, view, tool, args, result, errors, uncaught, outside, relative, browser, base, timeoutMs, loadTimeoutMs, verbose, findings }) {
+  // Display modes (ext-apps 2.2.0): the resource's list is what hosts read before rendering; the
+  // view's appCapabilities.availableDisplayModes is deprecated but should still carry the same
+  // list for older hosts. Checked only when either declares modes.
+  const appModes = (await page.evaluate(() => window.host.appCapabilities?.()?.availableDisplayModes ?? null).catch(() => null)) ?? undefined;
+  const resModes = Array.isArray(view.uiMeta?.availableDisplayModes) ? view.uiMeta.availableDisplayModes : undefined;
+  if (appModes || resModes) {
+    const fix = 'Declare the modes on the resource (`_meta.ui.availableDisplayModes`, ext-apps 2.2.0), and pass the same list as `availableDisplayModes` in the App\'s capabilities (`new App(info, { availableDisplayModes })`) for hosts that do not read the resource yet.';
+    if (appModes && !resModes) {
+      findings.push(finding('view-display-modes', 'warn', `The view declares display modes ${appModes.join(', ')} only in its capabilities`, 'appCapabilities.availableDisplayModes is deprecated: hosts read the resource\'s _meta.ui before the view loads', fix));
+    } else if (resModes && !appModes) {
+      findings.push(finding('view-display-modes', 'warn', 'The view does not repeat its display modes in its capabilities', `the resource declares ${resModes.join(', ')}; hosts that do not read it yet see none`, fix));
+    } else if (!sameList(appModes.filter((m) => DISPLAY_MODES.includes(m)), resModes.filter((m) => DISPLAY_MODES.includes(m)))) {
+      findings.push(finding('view-display-modes', 'warn', 'The view\'s display modes differ from its resource\'s', `capabilities: ${appModes.join(', ')}; resource: ${resModes.join(', ')}`, fix));
+    } else findings.push(finding('view-display-modes', 'pass', `The view and its resource declare the same display modes (${resModes.join(', ')})`));
+  }
+
+  // 2. The tool's input and result arrive: the view changes.
+  const watch = () =>
+    frame.evaluate(() => {
+      window.__appCheck = { mutations: 0 };
+      // The App SDK measures the page for auto-resize by restyling <html> and <body>: not a render.
+      const own = (m) => m.type === 'attributes' && (m.target === document.documentElement || m.target === document.body);
+      new MutationObserver((list) => (window.__appCheck.mutations += list.filter((m) => !own(m)).length)).observe(document, {
+        subtree: true, childList: true, attributes: true, characterData: true,
+      });
+    });
+  await watch();
+  const t1 = performance.now();
+  await page.evaluate(({ args, result }) => window.host.input(args).then(() => window.host.raw(result)), { args, result });
+  const changed = await frame
+    .waitForFunction(() => window.__appCheck.mutations > 0, null, { timeout: 5000 })
+    .then(() => true)
+    .catch(() => false);
+  const renderMs = performance.now() - t1;
+  findings.push(
+    changed
+      ? finding('view-render', 'pass', `The view drew ${tool}'s result in ${renderMs.toFixed(0)} ms`)
+      : finding('view-render', 'warn', `The view did not change within 5 s of ${tool}'s result`, 'no DOM change seen (a canvas-only view may still have drawn)',
+          'Handle `app.ontoolresult` and draw from `result.structuredContent`.'),
+  );
+
+  // 3. An error result (what a host passes on when the call fails): shown, and nothing throws.
+  const errorsBefore = errors.length;
+  const uncaughtBefore = uncaught.length;
+  await page.evaluate((text) => window.host.raw({ isError: true, content: [{ type: 'text', text }] }), ERROR_TEXT);
+  const shown = await frame
+    .waitForFunction((text) => (document.body?.innerText ?? '').includes(text), ERROR_TEXT, { timeout: 3000 })
+    .then(() => true)
+    .catch(() => false);
+  const logged = errors.slice(errorsBefore).filter((e) => !uncaught.slice(uncaughtBefore).includes(e));
+  const threw = [...uncaught.slice(uncaughtBefore), ...logged.filter((e) => EXCEPTION.test(e))];
+  if (threw.length) {
+    findings.push(finding('error-result', 'fail', 'The view threw on an error result', threw.slice(0, 2).join(' | '),
+      'An error result has `isError: true`, text content and no structuredContent: check for it before reading the data.'));
+  } else if (!shown) {
+    findings.push(finding('error-result', 'warn', 'The view does not show an error result',
+      `the error text never appeared; the user sees the old or an empty view${logged.length ? ` (it logged: ${logged[0].slice(0, 120)})` : ''}`,
+      'When `result.isError` is true, show its text instead of the last good result. Set `app.onerror = console.error`, or an exception in a handler is swallowed and this check cannot see it.'));
+  } else findings.push(finding('error-result', 'pass', 'The view shows an error result as text and keeps running'));
+
+  // 4. Network: what a real host's CSP would block, and paths that only exist on a dev server.
+  const domains = declaredDomains(view.content);
+  const blocked = [...new Set(outside)].filter((u) => !isDeclared(u, domains));
+  if (relative.length) {
+    findings.push(finding('view-network', 'fail', `The view requested ${new Set(relative).size} relative path(s)`, [...new Set(relative)].slice(0, 5).join(', '),
+      'A ui:// resource has no origin: inline every asset into the one HTML file.'));
+  } else if (blocked.length) {
+    findings.push(finding('view-network', 'fail', `The view requested ${blocked.length} outside URL(s) its CSP does not declare`, blocked.slice(0, 5).join(', '),
+      'Declare them in the resource\'s `_meta.ui.csp` (connectDomains / resourceDomains) or inline them; a host blocks them otherwise.'));
+  } else if (outside.length) {
+    findings.push(finding('view-network', 'pass', `The view requested ${new Set(outside).size} outside URL(s), all declared in its CSP`));
+  } else findings.push(finding('view-network', 'pass', 'The view made no network requests outside its host'));
+
+  // 5. Console errors and uncaught exceptions anywhere in the run.
+  const other = errors.slice(0, errorsBefore);
+  findings.push(
+    other.length
+      ? finding('view-errors', 'fail', `${other.length} console error(s) or uncaught exception(s) while rendering`, other.slice(0, verbose ? 50 : 3).join(' | '),
+          'Run the check with --verbose to see every message, fix the first one, run again.')
+      : finding('view-errors', 'pass', 'No console errors or uncaught exceptions'),
+  );
+  // 6. View state (ext-apps 2.2.0): when the view saved state during the run, render it again
+  // with that state handed back, as a host does after a reload. Checked only when it saves.
+  const saves = await page.evaluate(() => window.host.viewStates ?? []).catch(() => []);
+  if (saves.length) findings.push(await restoreCheck({ browser, base, saves, args, result, timeoutMs, loadTimeoutMs, verbose }));
+}
+
 /** Load the view again with the last state it saved, then draw the same result: it must not throw. */
-async function restoreCheck({ browser, base, saves, args, result, timeoutMs, verbose }) {
+async function restoreCheck({ browser, base, saves, args, result, timeoutMs, loadTimeoutMs, verbose }) {
   const saved = [...saves].reverse().find((v) => v && typeof v === 'object') ?? null;
   const bytes = Buffer.byteLength(JSON.stringify(saved ?? null));
   const fix = 'Read `app.getHostContext()?.viewState` after `connect()` and check its shape (keep a `version` field) before using it; a state saved by an older build of the view comes back too.';
@@ -224,8 +276,7 @@ async function restoreCheck({ browser, base, saves, args, result, timeoutMs, ver
     page.on('pageerror', (e) => errors.push(String(e).slice(0, 200)));
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text().slice(0, 200)));
     await offerViewState(page, saved);
-    await page.goto(`${base}/`);
-    await page.waitForFunction(() => window.host);
+    await openHost(page, base, loadTimeoutMs);
     const ready = await page
       .evaluate((ms) => Promise.race([window.host.ready.then(() => true), new Promise((r) => setTimeout(() => r(false), ms))]), timeoutMs)
       .catch(() => false);

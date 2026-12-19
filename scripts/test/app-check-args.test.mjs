@@ -256,11 +256,15 @@ test('a tool that validates formats, lengths, patterns, ranges and nesting accep
   try {
     const { findings, results } = await protocolChecks(client, { now: NOW });
     const calls = Object.fromEntries(findings.filter((f) => f.id === 'tool-call').map((f) => [f.title.split(' ')[0], f.level]));
-    assert.deepEqual(calls, { book: 'pass', find: 'pass', remove: 'warn', city: 'pass' }, report(findings));
+    assert.deepEqual(calls, { book: 'pass', find: 'pass', remove: 'skip', city: 'pass' }, report(findings));
     assert.deepEqual(results.get('find').args, { id: 'example', name: 'Example' }, 'retried with every optional field');
     assert.match(findings.find((f) => f.id === 'tool-call' && f.title.startsWith('find')).detail, /every optional field/);
     assert.deepEqual(results.get('city').args, { name: 'Porto' });
-    assert.equal(removed(), 1, 'the destructive tool was called once, not retried');
+    assert.equal(removed(), 0, 'the destructive tool is not called by default');
+    // With --allow-destructive it is called with generated arguments, once: not retried.
+    const allowed = await protocolChecks(client, { now: NOW, allowDestructive: true });
+    assert.equal(allowed.findings.find((f) => f.id === 'tool-call' && f.title.startsWith('remove')).level, 'warn');
+    assert.equal(removed(), 1, 'called once, not retried');
   } finally {
     await client.close();
   }
