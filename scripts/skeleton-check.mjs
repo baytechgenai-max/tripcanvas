@@ -11,7 +11,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync }
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DOMAIN_WORDS, makeSkeleton } from './make-skeleton.mjs';
+import { DOMAIN_ALLOWED, DOMAIN_WORDS, makeSkeleton } from './make-skeleton.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const keep = process.argv.includes('--keep');
@@ -39,7 +39,7 @@ try {
   const leftovers = [];
   for (const file of written) {
     let text = readFileSync(join(app, file), 'utf8');
-    for (const credit of CREDITS) text = text.replace(credit, '');
+    for (const credit of [...CREDITS, ...DOMAIN_ALLOWED]) text = text.replace(credit, '');
     const m = DOMAIN_WORDS.exec(text);
     if (m) leftovers.push(`${file}: "${text.slice(Math.max(0, m.index - 30), m.index + 30).replace(/\s+/g, ' ')}"`);
     assert.ok(!/__APP__|__TITLE__|__DEPENDENCIES__/.test(text), `${file} still has a placeholder`);

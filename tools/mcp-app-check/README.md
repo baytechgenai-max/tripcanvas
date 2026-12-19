@@ -17,6 +17,18 @@ in the official `AppBridge` in headless Chrome. Every finding is PASS / WARN / F
   the model and `structuredContent` for the view; an oversized field is refused fast.
 - **View (`--render`):** it completes `ui/initialize`, draws the result, shows an error result
   instead of throwing, makes no request a host would block, and logs no console errors.
+- **ext-apps 2.2.0 (2026-12-16), only where an App uses them** (an App that does not gets no
+  line for them):
+  - *entrypoints* (`_meta.ui.entrypoints` on a tool): a list of objects with a string `type`;
+    `global` / `thread` (others are ignored by hosts: a warning); on a tool with a UI; no required
+    input; and the tool answers `{}`, which is how a host opens it from its own UI;
+  - *display modes* (`_meta.ui.availableDisplayModes` / `preferredDisplayMode` on the view
+    resource): known modes (`inline`, `fullscreen`, `pip`), the preferred one listed; with
+    `--render`, the view's deprecated `appCapabilities.availableDisplayModes` carries the same
+    list, for hosts that do not read the resource yet;
+  - *view state* (`--render`): the check's host offers `ui/set-view-state` (64 KiB). When the view
+    saves state, it is loaded again with that state handed back, as after a reload, and must
+    complete `ui/initialize` and take the same result again without an error.
 
 `--render` needs `playwright-core` and Google Chrome (`APP_CHECK_CHANNEL=chromium` to use
 Playwright's Chromium instead).
@@ -81,10 +93,11 @@ or changes meaning (new fields can be added within a version).
 - `level` is `pass`, `warn`, `fail` or `skip`; `total` counts pass + warn + fail; `ok` is
   `fail == 0`. `detail` and `fix` are always strings (empty when there is nothing to say).
 - `id` names the check: `ui-tool`, `view-read`, `view-mime`, `view-listed`, `view-self-contained`,
-  `view-size`, `tool-description`, `tool-annotations`, `input-limits`, `tool-call`,
-  `text-fallback`, `structured-content`, `oversized-input`, and with `--render` `view-init`,
-  `view-render`, `error-result`, `view-network`, `view-errors`. Some ids repeat (once per view or
-  tool).
+  `display-modes`, `view-size`, `tool-description`, `tool-annotations`, `input-limits`,
+  `tool-call`, `text-fallback`, `structured-content`, `entrypoints`, `oversized-input`, and with
+  `--render` `view-init`, `view-display-modes`, `view-render`, `error-result`, `view-network`,
+  `view-errors`, `view-state`. Some ids repeat (once per view or tool); `display-modes`,
+  `entrypoints`, `view-display-modes` and `view-state` appear only for an App that uses them.
 - When the check cannot run, the object is
   `{ "version": 1, "checker": {...}, "error": { "code": "usage" | "connect", "message": "..." }, "exitCode": 2 }`.
 

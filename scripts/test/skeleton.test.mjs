@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { DOMAIN_WORDS, makeSkeleton } from '../make-skeleton.mjs';
+import { DOMAIN_ALLOWED, DOMAIN_WORDS, makeSkeleton } from '../make-skeleton.mjs';
 
 const list = (dir) =>
   readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? list(join(dir, n)).map((f) => join(n, f)) : [n])).sort();
@@ -18,13 +18,12 @@ test('the skeleton has the harness, its own name and nothing of the travel domai
     for (const f of ['package.json', 'backend/src/server.ts', 'frontend/src/main.ts', 'scripts/e2e/host.ts', 'scripts/e2e-host.mjs', 'scripts/free-port.mjs', 'scripts/app-check.mjs', 'scripts/app-check/rules.mjs', 'scripts/app-check/checks.mjs', 'scripts/app-check/render.mjs', 'scripts/app-check/args.mjs', 'scripts/app-check/output.mjs', '.gitignore', 'LICENSE']) {
       assert.ok(files.includes(f), `${f} missing: ${files.join(', ')}`);
     }
-    // The check's field-name hints (scripts/app-check/args.mjs) name common input fields such as
-    // "city"; they are part of the generic check, not travel code.
-    const credits = /TripCanvas\s+contributors|Copied\s+from\s+TripCanvas|kept\s+from\s+TripCanvas|TripCanvas\s+reference\s+skeleton|`scripts\/make-skeleton\.mjs`\s+in\s+TripCanvas|if \(has\('city', 'destination', [^\n]*\)\) return \[[^\n]*\];/g;
+    const credits = /TripCanvas\s+contributors|Copied\s+from\s+TripCanvas|kept\s+from\s+TripCanvas|TripCanvas\s+reference\s+skeleton|`scripts\/make-skeleton\.mjs`\s+in\s+TripCanvas/g;
     for (const f of files) {
       const text = readFileSync(join(out, f), 'utf8');
       assert.ok(!/__APP__|__TITLE__|__DEPENDENCIES__/.test(text), `${f} has a placeholder left`);
-      assert.ok(!DOMAIN_WORDS.test(text.replace(credits, '')), `${f} has travel-domain words`);
+      const plain = DOMAIN_ALLOWED.reduce((t, re) => t.replace(re, ''), text.replace(credits, ''));
+      assert.ok(!DOMAIN_WORDS.test(plain), `${f} has travel-domain words`);
     }
     const pkg = JSON.parse(readFileSync(join(out, 'package.json'), 'utf8'));
     assert.equal(pkg.name, 'quiz-app');

@@ -38,27 +38,54 @@ went wrong. Every finding is PASS / WARN / FAIL with its fix:
   over its limit is refused, fast and without echoing the input.
 - **View (`--render`):** it completes `ui/initialize`, draws the result, shows an error result
   instead of throwing, makes no request a host would block, and logs no console errors.
+- **ext-apps 2.2.0 (2026-12-16), where an App uses them:** entrypoints (well-formed, and the tool
+  answers `{}` as a host opens it), display modes on the resource (known modes, the preferred one
+  listed, the same list in the view's capabilities), and view state (a view that saves state is
+  loaded again with it and must not throw).
 
 What it found on seven of the official
 [ext-apps examples](https://github.com/modelcontextprotocol/ext-apps/tree/main/examples)
-(published `@modelcontextprotocol/server-*` 2.2.0): tools without a read-only hint (6 of 7),
-unbounded text inputs (3 of 7), views that keep showing the old result when a call fails (7 of 7)
-and the view above that throws on it. On this portfolio's other Apps it found unbounded inputs,
-missing hints and views that ignored error results (fixed in Baton; FounderKit was clean):
-[docs/APP_CHECK_FINDINGS.md](docs/APP_CHECK_FINDINGS.md). Details for the official examples are
-in [reviews/2026-12-17-hexagon.md](reviews/2026-12-17-hexagon.md).
+(published `@modelcontextprotocol/server-*` 2.2.0, rerun 2026-12-19): tools without a read-only
+hint (5 of 7), unbounded text inputs (2 of 7), views that keep showing the old result when a call
+fails (6 of 7) and the view above that throws on it; their 2.2.0 entrypoints and view state pass.
+On this portfolio's other Apps it found unbounded inputs, missing hints and views that ignored
+error results, since fixed: [docs/APP_CHECK_FINDINGS.md](docs/APP_CHECK_FINDINGS.md).
 
-Tools get arguments generated from their schema; give real ones with `--call tool='{"a":1}'` or
-`--calls file.json`. `--strict` also fails on warnings (for CI), `--json` prints the findings as
-JSON. TripCanvas runs it on itself (`npm run check:app`: 20 of 20 pass, about 3 s), and the fork
-skeleton ships it.
+Tools get **arguments generated from their input schema**: formats (date, email, uri, uuid, ...),
+lengths and patterns, ranges and steps, nested objects and lists, and the author's own defaults,
+examples and "for example ..." in descriptions; a tool that needs one of several optional fields
+is tried once more with all of them. TripCanvas passes on generated arguments alone. Give real
+ones with `--call tool='{"a":1}'` or `--calls file.json`.
+
+**In CI:** `--strict` fails on warnings too; `--json` prints a versioned report (`"version": 1`);
+`--format github` turns each finding into an `::error` / `::warning` annotation with its fix and
+writes a step summary. Exit status: 0 nothing failed, 1 a check failed (or warned, with
+`--strict`), 2 bad usage or no connection. A composite GitHub Action and a copy-paste workflow
+are in [tools/mcp-app-check](tools/mcp-app-check/README.md#in-github-actions) (it needs the npm
+package, which is not published yet). TripCanvas runs the check on itself (`npm run check:app`:
+20 of 20 pass, about 3 s), and the fork skeleton ships it.
+
+**How it compares.** It is not the only checker. [`mcp-app-debug`](https://www.npmjs.com/package/mcp-app-debug)
+renders the view through App Bridge in a browser with 8 PASS/FAIL checks (real CSP header,
+`ui/initialize`, `ui/ready`, app-initiated `tools/call`, protocol revision) and also grades hosts;
+MCPJam's `apps conformance` runs 8 server-side checks (UI tools, `_meta.ui`, `ui://` URIs, MIME
+type, CSP and permission shapes) with JUnit output and a versioned Apps profile; the official
+Inspector has an App review recipe (`--app-info` plus a render link you write assertions
+against). What this check adds: input size limits and an oversized-field refusal test,
+read-only / destructive hints, text for the model plus `structuredContent`, whether the view
+shows an error result instead of throwing, a fix sentence per finding, and its findings on the
+official examples. It does not grade hosts, test the 2026-07-28 stateless protocol revision, or
+emit JUnit / SARIF.
 
 **Limits, plainly:** it checks against the official `AppBridge` in headless Chrome, not inside
-ChatGPT or Claude themselves, and `--render` needs Google Chrome (or Playwright's Chromium). It
-also builds as a standalone package, `mcp-app-check` (`node tools/mcp-app-check/build.mjs`, then
-`npm pack`; [tools/mcp-app-check/README.md](tools/mcp-app-check/README.md)), which installs and
-runs outside this repository with no build tool, but it is **not on npm yet**.
-`npm run check:app:package` packs it, installs it in an empty folder and runs it on TripCanvas.
+ChatGPT or Claude themselves, and `--render` needs Google Chrome (or Playwright's Chromium). A
+canvas-only view gives "no DOM change" as a warning, and a view that does not set `app.onerror`
+hides its handler exceptions. It also builds as a standalone package, `mcp-app-check`
+(`node tools/mcp-app-check/build.mjs`, then `npm pack`;
+[tools/mcp-app-check/README.md](tools/mcp-app-check/README.md)), which installs and runs outside
+this repository with no build tool, but it is **not on npm yet**. `npm run check:app:package`
+packs it, installs it in an empty folder, runs it on TripCanvas, then runs the GitHub Action's
+two steps with bash against the same tarball.
 
 ## TripCanvas, the reference MCP App
 

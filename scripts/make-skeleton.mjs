@@ -17,6 +17,11 @@ const template = join(root, 'scripts', 'skeleton', 'template');
 
 /** Words of the travel domain that must not reach the skeleton (scripts/skeleton-check.mjs scans for them). */
 export const DOMAIN_WORDS = /tripcanvas|travel|\btrips?\b|globe|destination|itinerar|sights?\b|\bcity\b|\bcities\b/i;
+/**
+ * Text that may contain those words without being travel code: the check's field-name hints
+ * (scripts/app-check/args.mjs), which name common input fields such as "city" for any App.
+ */
+export const DOMAIN_ALLOWED = [/if \(has\('city', 'destination', [^\n]*\)\) return \[[^\n]*\];/g];
 
 function readPackage(path) {
   return JSON.parse(readFileSync(join(root, path), 'utf8'));
