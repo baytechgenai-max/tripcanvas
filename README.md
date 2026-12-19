@@ -55,12 +55,15 @@ Tools get **arguments generated from their input schema**: formats (date, email,
 lengths and patterns, ranges and steps, nested objects and lists, and the author's own defaults,
 examples and "for example ..." in descriptions; a tool that needs one of several optional fields
 is tried once more with all of them. TripCanvas passes on generated arguments alone. Give real
-ones with `--call tool='{"a":1}'` or `--calls file.json`.
+ones with `--call tool='{"a":1}'` or `--calls file.json`. A tool that declares
+`destructiveHint: true` is not called at all unless `--call` names it (or `--allow-destructive`):
+the check must not delete a developer's data with made-up input.
 
 **In CI:** `--strict` fails on warnings too; `--json` prints a versioned report (`"version": 1`);
 `--format github` turns each finding into an `::error` / `::warning` annotation with its fix and
 writes a step summary. Exit status: 0 nothing failed, 1 a check failed (or warned, with
-`--strict`), 2 bad usage or no connection. A composite GitHub Action and a copy-paste workflow
+`--strict`), 2 the check could not run (bad usage, no connection, no browser for `--render`;
+under `--json` still one JSON error object). A composite GitHub Action and a copy-paste workflow
 are in [tools/mcp-app-check](tools/mcp-app-check/README.md#in-github-actions) (it needs the npm
 package, which is not published yet). TripCanvas runs the check on itself (`npm run check:app`:
 20 of 20 pass, about 3 s), and the fork skeleton ships it.
@@ -69,10 +72,15 @@ package, which is not published yet). TripCanvas runs the check on itself (`npm 
 renders the view through App Bridge in a browser with 8 PASS/FAIL checks (real CSP header,
 `ui/initialize`, `ui/ready`, app-initiated `tools/call`, protocol revision) and also grades hosts;
 MCPJam's `apps conformance` runs 8 server-side checks (UI tools, `_meta.ui`, `ui://` URIs, MIME
-type, CSP and permission shapes) with JUnit output and a versioned Apps profile; the official
+type, CSP and permission shapes) with JSON or JUnit output and exit codes 0/1/2/3, and
+`apps render` renders one tool result headlessly through a local MCPJam Inspector, with a
+screenshot and a verdict. (Read in the released `@mcpjam/cli` 7.4.0 package and docs.mcpjam.com on
+2026-12-19: a versioned conformance profile appears for its MCP protocol suite, none for Apps.)
+The official
 Inspector has an App review recipe (`--app-info` plus a render link you write assertions
 against). What this check adds: input size limits and an oversized-field refusal test,
-read-only / destructive hints, text for the model plus `structuredContent`, whether the view
+read-only / destructive hints (MCPJam's SDK has an eval assertion for those, outside its
+`apps conformance`), text for the model plus `structuredContent`, whether the view
 shows an error result instead of throwing, a fix sentence per finding, and its findings on the
 official examples. It does not grade hosts, test the 2026-07-28 stateless protocol revision, or
 emit JUnit / SARIF.

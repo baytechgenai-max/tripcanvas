@@ -8,8 +8,10 @@ mcp-app-check --render -- node path/to/your/server.js      # a stdio server
 mcp-app-check --render --url http://127.0.0.1:3001/mcp     # a Streamable HTTP server
 ```
 
-It reads your tools and views, calls each tool that has a UI, and (with `--render`) loads the view
-in the official `AppBridge` in headless Chrome. Every finding is PASS / WARN / FAIL with its fix:
+It reads your tools and views, calls each tool that has a UI (except tools that declare
+`destructiveHint: true`, see below), and (with `--render`) loads the view in the official
+`AppBridge` in headless Chrome. Every finding is PASS / WARN / FAIL with its fix (SKIP when a
+check did not apply):
 
 - **Protocol:** a tool declares a UI; the view is served as `text/html;profile=mcp-app`, listed,
   self-contained (or declares its outside origins in `_meta.ui.csp`) and not huge; tools have
@@ -38,12 +40,28 @@ Playwright's Chromium instead).
 | Option | What it does |
 |---|---|
 | `--render` | Also load the view in the `AppBridge` in headless Chrome |
-| `--call <tool>=<json>` | Arguments for one tool (repeatable) |
+| `--call <tool>=<json>` | Arguments for one tool (repeatable); also how to test a destructive tool |
 | `--calls <file.json>` | Arguments for several tools: `{ "<tool>": { ... } }` |
+| `--allow-destructive` | Also call tools that declare `destructiveHint: true` with generated arguments (and probe them with oversized input) |
 | `--format text\|json\|github` | Output: plain text (default), JSON, or GitHub workflow annotations |
 | `--json` | Same as `--format json` |
 | `--strict` | Warnings fail the run too |
 | `--verbose` | Details for passing checks as well |
+
+## Destructive tools are not called by default
+
+The check calls your tools for real, against whatever data the server is connected to. A tool
+that declares `annotations: { destructiveHint: true }` is therefore **not called** unless you ask:
+it gets `SKIP <tool> not called: it declares destructiveHint: true`, with the way to test it, and
+is not used for the oversized-input probe (or, if it declares entrypoints, called with `{}`).
+
+- `--call <tool>=<json>` (or the same tool in `--calls`) calls it once with your arguments: point
+  the server at test data first. It is still not probed with oversized input.
+- `--allow-destructive` calls it with generated arguments and probes it like any other tool.
+  Use it only against a throwaway server.
+
+Only the explicit hint counts: a tool named `delete_all` without `destructiveHint: true` is
+called (and the check warns when a tool declares neither `readOnlyHint` nor `destructiveHint`).
 
 ## Arguments for your tools
 
@@ -98,14 +116,23 @@ or changes meaning (new fields can be added within a version).
   `--render` `view-init`, `view-display-modes`, `view-render`, `error-result`, `view-network`,
   `view-errors`, `view-state`. Some ids repeat (once per view or tool); `display-modes`,
   `entrypoints`, `view-display-modes` and `view-state` appear only for an App that uses them.
+- `options` also has `allowDestructive` (added 2026-12-19, within version 1).
 - When the check cannot run, the object is
-  `{ "version": 1, "checker": {...}, "error": { "code": "usage" | "connect", "message": "..." }, "exitCode": 2 }`.
+  `{ "version": 1, "checker": {...}, "error": { "code": "usage" | "connect" | "browser" | "internal", "message": "..." }, "exitCode": 2 }`:
+  `usage` bad options, `connect` the server could not be started or reached, `browser` `--render`
+  could not start Chrome (or its own host page did not load within 60 s), `internal` anything
+  else that stopped the check (for example the server answered `tools/list` with something that
+  is not a list). Under `--json` stdout is always one JSON object, never empty, never a stack trace.
 
 ## Output for GitHub Actions: `--format github`
 
 Each failure becomes an `::error` annotation and each warning a `::warning` (with `--strict`,
 warnings are `::error` too, since they fail the run), titled with the finding and carrying the
-detail and the fix. The full report follows in a folded group, then one summary line. When
+detail and the fix. The full report follows in a folded group, then one summary line. Every
+string a server controls (tool names, error texts, the view's console messages) is escaped in
+the annotations, and in the folded report a line that would start a workflow command (`::...`
+after leading spaces, or `##[`) is defused (`: :...`, `# #[`), so a server cannot add
+annotations, mask values or stop command processing in your log. When
 `GITHUB_STEP_SUMMARY` is set, a Markdown table of the warnings and failures is added to the job's
 summary page.
 
@@ -120,12 +147,14 @@ summary page.
 |---|---|
 | 0 | Nothing failed (warnings allowed, unless `--strict`) |
 | 1 | A check failed, or with `--strict` a check warned |
-| 2 | Bad usage, or the server could not be started or reached |
+| 2 | The check could not run: bad usage, the server could not be started or reached, no browser for `--render`, or an internal error |
 
 ## In GitHub Actions
 
 > **Needs the npm package first.** `mcp-app-check` is not on npm yet, so the workflow below does
-> not run as written today. Until it is published, build the tarball
+> not run as written today. The action's `package` input is **required and has no default**: the
+> npm name is not registered yet, and a default such as `mcp-app-check@^0.2.0` would install
+> whatever anyone publishes under that name first. Until it is published, build the tarball
 > (`node tools/mcp-app-check/build.mjs && cd tools/mcp-app-check/dist && npm pack`), commit it
 > to your repository, and set `package: ./mcp-app-check-0.2.0.tgz`; and point `uses:` at a copy
 > of [`action.yml`](action.yml) in your repository (for example `.github/actions/mcp-app-check/action.yml`,
@@ -151,15 +180,16 @@ jobs:
           command: node dist/server.js           # or url: http://127.0.0.1:3001/mcp
           strict: 'true'                         # warnings fail the job too
           # calls: test/app-check.calls.json     # real arguments for tools that need them
-          # package: ./mcp-app-check-0.2.0.tgz   # until it is on npm
+          package: ./mcp-app-check-0.2.0.tgz     # required; once on npm: mcp-app-check@0.2.0 (exact)
 ```
 
 Inputs: `command` or `url` (exactly one), `render` (default `true`), `strict` (default
-`false`), `calls`, `args` (more options, e.g. `--verbose`), `working-directory`, `package` (an
-npm install spec, default `mcp-app-check@^0.2.0`), `browser` (`chrome`, the runner's Google
-Chrome, or `chromium` to download Playwright's). Inputs reach the shell only as environment
-variables. Without the action, the same in one step:
-`npm install --no-save mcp-app-check@0.2 playwright-core@1 && npx mcp-app-check --render --strict --format github -- node dist/server.js`.
+`false`), `calls`, `args` (more options, e.g. `--verbose`, `--allow-destructive`),
+`working-directory`, `package` (required: an npm install spec, a tarball path now, an exact
+version once published; the step stops with an error when it is empty), `browser` (`chrome`,
+the runner's Google Chrome, or `chromium` to download Playwright's). Inputs reach the shell only
+as environment variables. Without the action, once the package is on npm, the same in one step:
+`npm install --no-save mcp-app-check@0.2.0 playwright-core@1 && npx mcp-app-check --render --strict --format github -- node dist/server.js`.
 
 In this repository, `npm run check:app:package` runs both steps of the action with bash, the way
 a runner would, against the packed tarball and TripCanvas; the action itself has not been run on
