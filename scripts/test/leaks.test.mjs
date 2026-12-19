@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { localIdentifiers, scanForLeaks } from '../web-demo/leaks.mjs';
+import { GENERIC_ACCOUNTS, localIdentifiers, scanForLeaks } from '../web-demo/leaks.mjs';
 
 function folder(files) {
   const dir = mkdtempSync(join(tmpdir(), 'tc-leaks-'));
@@ -67,4 +67,15 @@ test('the machine identifiers include the home directory and skip short values',
   const ids = localIdentifiers();
   assert.ok(ids.length >= 1);
   assert.ok(ids.every((s) => s.length >= 4));
+});
+
+test('generic account names (root, node, user...) and their home folders are not identifiers', () => {
+  for (const [home, username] of [['/root', 'root'], ['/home/node', 'node'], ['/home/runner', 'runner'], ['C:\\Users\\user', 'user']]) {
+    const ids = localIdentifiers({ home, username });
+    assert.ok(!ids.includes(home), `${home} skipped`);
+    assert.ok(!ids.includes(username), `${username} skipped`);
+  }
+  assert.ok(GENERIC_ACCOUNTS.has('root'));
+  const own = localIdentifiers({ home: '/home/alexandra', username: 'alexandra' });
+  assert.ok(own.includes('/home/alexandra') && own.includes('alexandra'));
 });

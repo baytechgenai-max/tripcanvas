@@ -36,16 +36,26 @@ export const ALLOWED_EMAILS = new Set([]);
 /** File names that must never be published. */
 const BAD_FILES = [/\.map$/, /(^|\/)\.env/, /(^|\/)\.git(\/|$)/, /\.pem$/, /\.key$/, /(^|\/)\.npmrc$/, /(^|\/)\.DS_Store$/];
 
+/**
+ * Account names shared by many machines (containers, CI runners, dev boxes). They say nothing about who built
+ * the bundle and occur in any JS bundle ("node", "user", "root"), so they are not treated as identifiers.
+ */
+export const GENERIC_ACCOUNTS = new Set(['root', 'node', 'user', 'users', 'runner', 'admin', 'administrator', 'ubuntu', 'debian', 'vagrant', 'docker', 'guest', 'test', 'build', 'builder', 'ec2-user', 'codespace', 'gitpod', 'vscode', 'www-data', 'app']);
+
 /** The machine's own identifiers: home directory, user name, git name and e-mail (only when long enough to be specific). */
-export function localIdentifiers() {
+export function localIdentifiers({ home = homedir(), username } = {}) {
   const ids = new Set();
   const add = (s) => {
     const v = String(s ?? '').trim();
     if (v.length >= 4) ids.add(v);
   };
-  add(homedir());
+  const generic = (name) => GENERIC_ACCOUNTS.has(String(name ?? '').trim().toLowerCase());
+  // A home folder named after a generic account (/root, /home/node) is as unspecific as the name itself.
+  const homeName = String(home ?? '').split(/[\\/]/).filter(Boolean).pop();
+  if (!generic(homeName)) add(home);
   try {
-    add(userInfo().username);
+    const name = username ?? userInfo().username;
+    if (!generic(name)) add(name);
   } catch {
     // no user record (some containers)
   }
