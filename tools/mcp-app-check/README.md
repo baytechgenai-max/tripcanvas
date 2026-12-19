@@ -18,10 +18,139 @@ in the official `AppBridge` in headless Chrome. Every finding is PASS / WARN / F
 - **View (`--render`):** it completes `ui/initialize`, draws the result, shows an error result
   instead of throwing, makes no request a host would block, and logs no console errors.
 
-Options: `--call <tool>=<json>` / `--calls <file.json>` (arguments for tools), `--json`,
-`--verbose`, `--strict` (warnings fail too). Exit status 0 = nothing failed, 1 = a check failed,
-2 = bad usage or no connection. `--render` needs `playwright-core` and Google Chrome
-(`APP_CHECK_CHANNEL=chromium` to use Playwright's Chromium instead).
+`--render` needs `playwright-core` and Google Chrome (`APP_CHECK_CHANNEL=chromium` to use
+Playwright's Chromium instead).
+
+## Options
+
+| Option | What it does |
+|---|---|
+| `--render` | Also load the view in the `AppBridge` in headless Chrome |
+| `--call <tool>=<json>` | Arguments for one tool (repeatable) |
+| `--calls <file.json>` | Arguments for several tools: `{ "<tool>": { ... } }` |
+| `--format text\|json\|github` | Output: plain text (default), JSON, or GitHub workflow annotations |
+| `--json` | Same as `--format json` |
+| `--strict` | Warnings fail the run too |
+| `--verbose` | Details for passing checks as well |
+
+## Arguments for your tools
+
+Tools without `--call` get arguments generated from their input schema, meant to be accepted by a
+tool that validates its input:
+
+- the schema author's own values first: `const`, `default`, `examples` (zod: `.meta({ examples: [...] })`),
+  `example`, the first `enum` value, and an example named in the description
+  (`"City name, for example Lisbon."`, `e.g.`, `such as`, `Example:`);
+- `format`s: `date` and `date-time` (30 days ahead), `time`, `email`, `uri`, `uuid`, `hostname`,
+  `ipv4`, `ipv6`, `duration`;
+- strings inside `minLength` / `maxLength` and matching `pattern` (character classes, groups,
+  alternation and quantifiers are followed; back-references are not);
+- numbers inside `minimum` / `maximum` and the exclusive bounds, on a `multipleOf` step;
+- nested objects (their required fields), lists (at least one item, `minItems`, distinct items
+  for `uniqueItems`, tuples), `$ref` into `$defs` / `definitions`, `allOf`, `anyOf` / `oneOf`;
+- a field's name as a last hint (`email`, `url`, `city`, `date`, `currency`, ...).
+
+Only required fields are sent at first. If the tool refuses them (some tools need one of several
+optional fields, "give an id or a name"), the check tries once more with every field filled,
+unless the tool declares `destructiveHint: true`. When a tool still refuses, the warning says so:
+give real arguments with `--call` or put an example in the schema.
+
+## Output for scripts: `--json`
+
+One JSON object on stdout. Its shape is versioned: `version` changes only when a field is removed
+or changes meaning (new fields can be added within a version).
+
+```json
+{
+  "version": 1,
+  "checker": { "name": "mcp-app-check", "version": "0.2.0" },
+  "target": { "command": "node", "args": ["dist/server.js"] },
+  "server": { "name": "my-app", "version": "1.0.0" },
+  "options": { "render": true, "strict": false },
+  "summary": { "pass": 19, "warn": 1, "fail": 0, "skip": 0, "total": 20, "ok": true },
+  "exitCode": 0,
+  "seconds": 3.1,
+  "findings": [
+    { "id": "tool-annotations", "level": "warn", "title": "1 of 3 tool(s) say neither readOnlyHint nor destructiveHint", "detail": "show_map", "fix": "Declare `annotations: { readOnlyHint: true }` ..." }
+  ]
+}
+```
+
+- `target` is `{ "command", "args" }` for a stdio server or `{ "url" }`; `server` is what the
+  server reported in `initialize`, or `null`.
+- `level` is `pass`, `warn`, `fail` or `skip`; `total` counts pass + warn + fail; `ok` is
+  `fail == 0`. `detail` and `fix` are always strings (empty when there is nothing to say).
+- `id` names the check: `ui-tool`, `view-read`, `view-mime`, `view-listed`, `view-self-contained`,
+  `view-size`, `tool-description`, `tool-annotations`, `input-limits`, `tool-call`,
+  `text-fallback`, `structured-content`, `oversized-input`, and with `--render` `view-init`,
+  `view-render`, `error-result`, `view-network`, `view-errors`. Some ids repeat (once per view or
+  tool).
+- When the check cannot run, the object is
+  `{ "version": 1, "checker": {...}, "error": { "code": "usage" | "connect", "message": "..." }, "exitCode": 2 }`.
+
+## Output for GitHub Actions: `--format github`
+
+Each failure becomes an `::error` annotation and each warning a `::warning` (with `--strict`,
+warnings are `::error` too, since they fail the run), titled with the finding and carrying the
+detail and the fix. The full report follows in a folded group, then one summary line. When
+`GITHUB_STEP_SUMMARY` is set, a Markdown table of the warnings and failures is added to the job's
+summary page.
+
+```
+::error title=MCP App check%3A The view threw on an error result::TypeError: Cannot destructure property 'templates' of 'd.structuredContent' as it is undefined.%0AFix: An error result has `isError: true`, text content and no structuredContent: check for it before reading the data.
+::warning title=MCP App check%3A 1 of 1 tool(s) say neither readOnlyHint nor destructiveHint::get-scenario-data%0AFix: Declare `annotations: { readOnlyHint: true }` ...
+```
+
+## Exit status
+
+| Code | Meaning |
+|---|---|
+| 0 | Nothing failed (warnings allowed, unless `--strict`) |
+| 1 | A check failed, or with `--strict` a check warned |
+| 2 | Bad usage, or the server could not be started or reached |
+
+## In GitHub Actions
+
+> **Needs the npm package first.** `mcp-app-check` is not on npm yet, so the workflow below does
+> not run as written today. Until it is published, build the tarball
+> (`node tools/mcp-app-check/build.mjs && cd tools/mcp-app-check/dist && npm pack`), commit it
+> to your repository, and set `package: ./mcp-app-check-0.2.0.tgz`; and point `uses:` at a copy
+> of [`action.yml`](action.yml) in your repository (for example `.github/actions/mcp-app-check/action.yml`,
+> then `uses: ./.github/actions/mcp-app-check`), since the action has no repository of its own yet.
+
+The action (`action.yml`, composite) installs the check (and `playwright-core` for `--render`),
+then runs it with `--format github` against your server's command or URL:
+
+```yaml
+# .github/workflows/mcp-app-check.yml
+name: MCP App check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest        # has Google Chrome for --render
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm run build
+      - uses: ./.github/actions/mcp-app-check   # your copy of action.yml (see the note above)
+        with:
+          command: node dist/server.js           # or url: http://127.0.0.1:3001/mcp
+          strict: 'true'                         # warnings fail the job too
+          # calls: test/app-check.calls.json     # real arguments for tools that need them
+          # package: ./mcp-app-check-0.2.0.tgz   # until it is on npm
+```
+
+Inputs: `command` or `url` (exactly one), `render` (default `true`), `strict` (default
+`false`), `calls`, `args` (more options, e.g. `--verbose`), `working-directory`, `package` (an
+npm install spec, default `mcp-app-check@^0.2.0`), `browser` (`chrome`, the runner's Google
+Chrome, or `chromium` to download Playwright's). Inputs reach the shell only as environment
+variables. Without the action, the same in one step:
+`npm install --no-save mcp-app-check@0.2 playwright-core@1 && npx mcp-app-check --render --strict --format github -- node dist/server.js`.
+
+In this repository, `npm run check:app:package` runs both steps of the action with bash, the way
+a runner would, against the packed tarball and TripCanvas; the action itself has not been run on
+GitHub yet.
 
 Built from [TripCanvas](https://github.com/baytechgenai-max/tripcanvas), the reference MCP App
 (`node tools/mcp-app-check/build.mjs`). MIT.

@@ -13,7 +13,7 @@ test('the mcp-app-check package is self-contained and runnable without this repo
   const dir = mkdtempSync(join(tmpdir(), 'mcp-app-check-pkg-'));
   try {
     const { pkg } = await buildPackage(dir);
-    for (const f of ['cli.mjs', 'app-check/args.mjs', 'app-check/checks.mjs', 'app-check/output.mjs', 'app-check/render.mjs', 'app-check/rules.mjs', 'app-check/host.js', 'README.md', 'LICENSE', 'package.json']) {
+    for (const f of ['cli.mjs', 'action.yml', 'app-check/args.mjs', 'app-check/checks.mjs', 'app-check/output.mjs', 'app-check/render.mjs', 'app-check/rules.mjs', 'app-check/host.js', 'README.md', 'LICENSE', 'package.json']) {
       assert.ok(existsSync(join(dir, f)), `${f} is in the package`);
     }
     assert.equal(pkg.name, 'mcp-app-check');
@@ -34,6 +34,55 @@ test('the mcp-app-check package is self-contained and runnable without this repo
     for (const f of ['cli.mjs', 'app-check/render.mjs', 'app-check/host.js', 'package.json']) {
       assert.ok(!/\/Users\/|\/home\/runner/.test(readFileSync(join(dir, f), 'utf8')), `${f} has no local paths`);
     }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// The GitHub Action (tools/mcp-app-check/action.yml): composite, inputs reach the shell only as
+// environment variables, and its run step builds the right command line. The run step is executed
+// here with bash against the in-repo check and a fixture App (render off, nothing installed).
+test('the GitHub Action is composite, keeps ${{ }} out of its scripts, and its run step works', async () => {
+  const { parseAction } = await import('../../tools/mcp-app-check/build.mjs');
+  const { spawnSync } = await import('node:child_process');
+  const { writeFileSync, chmodSync } = await import('node:fs');
+  const { fileURLToPath } = await import('node:url');
+  const text = readFileSync(fileURLToPath(new URL('../../tools/mcp-app-check/action.yml', import.meta.url)), 'utf8');
+  assert.match(text, /^runs:\n {2}using: composite$/m);
+  assert.match(text, /NOT published yet/, 'says the npm package must exist first');
+  const { inputs, steps } = parseAction(text);
+  assert.deepEqual(Object.keys(inputs).sort(), ['args', 'browser', 'calls', 'command', 'package', 'render', 'strict', 'url', 'working-directory']);
+  assert.equal(inputs.render, 'true');
+  assert.equal(inputs.strict, 'false');
+  assert.deepEqual(steps.map((s) => s.name), ['Install mcp-app-check', 'Run mcp-app-check']);
+  for (const s of steps) {
+    assert.ok(s.run.length > 100, `${s.name} has a script`);
+    assert.doesNotMatch(s.run, /\$\{\{/, `${s.name}: inputs reach the script through env only`);
+    for (const input of Object.values(s.env)) assert.ok(input in inputs, `${s.name} reads a declared input (${input})`);
+  }
+  assert.match(steps[1].run, /--format github/);
+
+  const dir = mkdtempSync(join(tmpdir(), 'mcp-app-check-action-'));
+  try {
+    const bin = join(dir, 'mcp-app-check');
+    const cli = fileURLToPath(new URL('../app-check.mjs', import.meta.url));
+    writeFileSync(bin, `#!/bin/sh\nexec "${process.execPath}" "${cli}" "$@"\n`);
+    chmodSync(bin, 0o755);
+    const fixture = fileURLToPath(new URL('./fixtures/app-check-server.mjs', import.meta.url));
+    const runStep = (over) => {
+      const env = { ...process.env, MCP_APP_CHECK_BIN: bin, APP_CHECK_FIXTURE: 'warn', GITHUB_STEP_SUMMARY: '' };
+      for (const [k, input] of Object.entries(steps[1].env)) env[k] = over[input] ?? inputs[input];
+      return spawnSync('bash', ['-c', steps[1].run], { encoding: 'utf8', env, timeout: 60_000 });
+    };
+    const ok = runStep({ command: `"${process.execPath}" "${fixture}"`, render: 'false' });
+    assert.equal(ok.status, 0, ok.stdout + ok.stderr);
+    assert.match(ok.stdout, /^::warning title=MCP App check%3A 1 of 1 tool\(s\) say neither/m);
+    const strict = runStep({ command: `"${process.execPath}" "${fixture}"`, render: 'false', strict: 'true', args: '--verbose' });
+    assert.equal(strict.status, 1, 'strict: the warning fails the step');
+    assert.match(strict.stdout, /^::error title=MCP App check%3A 1 of 1 tool/m);
+    const neither = runStep({ render: 'false' });
+    assert.equal(neither.status, 2);
+    assert.match(neither.stdout, /Give exactly one of the inputs command or url/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

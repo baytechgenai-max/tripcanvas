@@ -1,0 +1,109 @@
+name: mcp-app-check
+description: 'Check an MCP App server (a tool with an in-chat UI) in CI, protocol and view, with GitHub annotations for every finding.'
+author: TripCanvas contributors
+branding:
+  icon: check-square
+  color: blue
+
+# Needs the `mcp-app-check` npm package, which is NOT published yet. Until it is, set `package`
+# to a tarball you built (`node tools/mcp-app-check/build.mjs && cd tools/mcp-app-check/dist &&
+# npm pack`), e.g. `package: ./mcp-app-check-0.2.0.tgz`. Copy-paste workflow:
+# tools/mcp-app-check/README.md, "In GitHub Actions".
+#
+# Inputs reach the shell only through environment variables, never by ${{ }} inside a script.
+
+inputs:
+  command:
+    description: 'The command that starts your server over stdio, e.g. "node dist/server.js". Give this or url.'
+    required: false
+    default: ''
+  url:
+    description: 'A Streamable HTTP endpoint, e.g. http://127.0.0.1:3001/mcp (start the server in an earlier step). Give this or command.'
+    required: false
+    default: ''
+  render:
+    description: 'Also load the view in the official AppBridge in headless Chrome ("true" or "false").'
+    required: false
+    default: 'true'
+  strict:
+    description: 'Fail on warnings as well as failures ("true" or "false").'
+    required: false
+    default: 'false'
+  calls:
+    description: 'Path to a JSON file of arguments per tool, { "<tool>": { ... } }, for tools that need real input.'
+    required: false
+    default: ''
+  args:
+    description: 'More options for the check, space-separated, e.g. "--verbose".'
+    required: false
+    default: ''
+  working-directory:
+    description: 'Where to run the command (and where calls is relative to).'
+    required: false
+    default: '.'
+  package:
+    description: 'What to install, as an npm install spec (a version range, or a path to a tarball).'
+    required: false
+    default: 'mcp-app-check@^0.2.0'
+  browser:
+    description: 'chrome (the runner''s Google Chrome; ubuntu-latest has it) or chromium (download Playwright''s Chromium first).'
+    required: false
+    default: 'chrome'
+
+runs:
+  using: composite
+  steps:
+    - name: Install mcp-app-check
+      shell: bash
+      env:
+        MCP_APP_CHECK_PACKAGE: ${{ inputs.package }}
+        MCP_APP_CHECK_RENDER: ${{ inputs.render }}
+        MCP_APP_CHECK_BROWSER: ${{ inputs.browser }}
+        MCP_APP_CHECK_CWD: ${{ inputs.working-directory }}
+      run: |
+        set -euo pipefail
+        dir="$RUNNER_TEMP/mcp-app-check"
+        mkdir -p "$dir"
+        spec="$MCP_APP_CHECK_PACKAGE"
+        # A relative tarball path is relative to the working directory, not to the install folder.
+        case "$spec" in
+          ./*|../*) spec="$(cd "$MCP_APP_CHECK_CWD" && cd "$(dirname "$spec")" && pwd)/$(basename "$spec")" ;;
+        esac
+        pkgs=("$spec")
+        if [ "$MCP_APP_CHECK_RENDER" = "true" ]; then pkgs+=("playwright-core@^1.50.0"); fi
+        (cd "$dir" && printf '{"name":"mcp-app-check-runner","private":true}\n' > package.json \
+          && npm install --no-audit --no-fund --loglevel=error "${pkgs[@]}")
+        if [ "$MCP_APP_CHECK_RENDER" = "true" ] && [ "$MCP_APP_CHECK_BROWSER" = "chromium" ]; then
+          (cd "$dir" && npx --no-install playwright-core install --with-deps chromium)
+        fi
+        echo "MCP_APP_CHECK_BIN=$dir/node_modules/.bin/mcp-app-check" >> "$GITHUB_ENV"
+
+    - name: Run mcp-app-check
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        MCP_APP_CHECK_COMMAND: ${{ inputs.command }}
+        MCP_APP_CHECK_URL: ${{ inputs.url }}
+        MCP_APP_CHECK_RENDER: ${{ inputs.render }}
+        MCP_APP_CHECK_STRICT: ${{ inputs.strict }}
+        MCP_APP_CHECK_CALLS: ${{ inputs.calls }}
+        MCP_APP_CHECK_ARGS: ${{ inputs.args }}
+        APP_CHECK_CHANNEL: ${{ inputs.browser }}
+      run: |
+        set -euo pipefail
+        if [ -n "$MCP_APP_CHECK_COMMAND" ] && [ -n "$MCP_APP_CHECK_URL" ] || [ -z "$MCP_APP_CHECK_COMMAND$MCP_APP_CHECK_URL" ]; then
+          echo "::error title=mcp-app-check::Give exactly one of the inputs command or url."
+          exit 2
+        fi
+        args=(--format github)
+        if [ "$MCP_APP_CHECK_RENDER" = "true" ]; then args+=(--render); fi
+        if [ "$MCP_APP_CHECK_STRICT" = "true" ]; then args+=(--strict); fi
+        if [ -n "$MCP_APP_CHECK_CALLS" ]; then args+=(--calls "$MCP_APP_CHECK_CALLS"); fi
+        if [ -n "$MCP_APP_CHECK_ARGS" ]; then read -r -a extra <<< "$MCP_APP_CHECK_ARGS"; args+=("${extra[@]}"); fi
+        if [ -n "$MCP_APP_CHECK_URL" ]; then
+          args+=(--url "$MCP_APP_CHECK_URL")
+        else
+          # The command is a shell line the workflow author wrote; exec so the server gets the signals.
+          args+=(-- bash -c "exec $MCP_APP_CHECK_COMMAND")
+        fi
+        "$MCP_APP_CHECK_BIN" "${args[@]}"
