@@ -13,6 +13,7 @@ import { build } from 'esbuild';
 import { chmodSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CHECKER } from '../../scripts/app-check/rules.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..', '..');
@@ -24,7 +25,7 @@ const version = (rel) => JSON.parse(readFileSync(join(root, 'node_modules', rel,
 export async function buildPackage(dir = out) {
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(join(dir, 'app-check'), { recursive: true });
-  for (const f of ['checks.mjs', 'render.mjs', 'rules.mjs']) cpSync(join(root, 'scripts', 'app-check', f), join(dir, 'app-check', f));
+  for (const f of ['args.mjs', 'checks.mjs', 'output.mjs', 'render.mjs', 'rules.mjs']) cpSync(join(root, 'scripts', 'app-check', f), join(dir, 'app-check', f));
   const cli = readFileSync(join(root, 'scripts', 'app-check.mjs'), 'utf8').replaceAll('node scripts/app-check.mjs', 'mcp-app-check');
   writeFileSync(join(dir, 'cli.mjs'), cli);
   chmodSync(join(dir, 'cli.mjs'), 0o755);
@@ -41,8 +42,8 @@ export async function buildPackage(dir = out) {
   cpSync(join(here, 'README.md'), join(dir, 'README.md'));
   cpSync(join(root, 'LICENSE'), join(dir, 'LICENSE'));
   const pkg = {
-    name: 'mcp-app-check',
-    version: '0.1.0',
+    name: CHECKER.name,
+    version: CHECKER.version,
     description: 'Check any MCP App server (a tool with an in-chat UI), in any language, against the habits of a well-built one. No account, no host, no API key.',
     type: 'module',
     bin: { 'mcp-app-check': 'cli.mjs' },

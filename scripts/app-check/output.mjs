@@ -1,0 +1,106 @@
+// How `npm run check:app` reports: plain text for people, JSON for scripts (`--json`, a stable shape
+// with a version number), and GitHub workflow annotations (`--format github`). Pure functions, no
+// I/O, so each format is tested offline. The exit status rule lives here too.
+import { CHECKER, summarize } from './rules.mjs';
+
+/** The JSON report's shape version. Raised only when a field is removed or changes meaning. */
+export const JSON_VERSION = 1;
+
+/** Exit status: 0 nothing failed, 1 a check failed (or, with --strict, warned), 2 usage or connection. */
+export const EXIT = { ok: 0, failed: 1, usage: 2 };
+
+export function exitCodeFor(summary, strict = false) {
+  return summary.fail || (strict && summary.warn) ? EXIT.failed : EXIT.ok;
+}
+
+const MARK = { pass: 'PASS', warn: 'WARN', fail: 'FAIL', skip: 'SKIP' };
+
+/** The plain-text report: one line per finding, details and the fix under warnings and failures. */
+export function report(findings, { verbose = false } = {}) {
+  const lines = [];
+  for (const f of findings) {
+    lines.push(`${MARK[f.level]}  ${f.title}`);
+    if (f.detail && (verbose || f.level === 'warn' || f.level === 'fail')) lines.push(`      ${f.detail}`);
+    if (f.fix) lines.push(`      fix: ${f.fix}`);
+  }
+  const s = summarize(findings);
+  lines.push('', `${s.pass} passed, ${s.warn} warning(s), ${s.fail} failed${s.skip ? `, ${s.skip} skipped` : ''}`);
+  return lines.join('\n');
+}
+
+/**
+ * The `--json` report. `target` is { command, args } or { url }; `server` what the server said it
+ * is (or null). Findings keep their order; every field is always present (empty string when unset).
+ */
+export function jsonReport({ target, server = null, options = {}, findings, seconds, exitCode }) {
+  const summary = summarize(findings);
+  return {
+    version: JSON_VERSION,
+    checker: { ...CHECKER },
+    target,
+    server: server ? { name: server.name ?? '', version: server.version ?? '' } : null,
+    options: { render: !!options.render, strict: !!options.strict },
+    summary,
+    exitCode: exitCode ?? exitCodeFor(summary, options.strict),
+    seconds,
+    findings: findings.map(({ id, level, title, detail, fix }) => ({ id, level, title, detail: detail ?? '', fix: fix ?? '' })),
+  };
+}
+
+/** The `--json` report when the check could not run: bad usage or no connection. */
+export function jsonError(code, message) {
+  return { version: JSON_VERSION, checker: { ...CHECKER }, error: { code, message }, exitCode: EXIT.usage };
+}
+
+// GitHub workflow commands: https://docs.github.com/actions/reference/workflow-commands-for-github-actions
+/** A workflow command's message: %, CR and LF escaped. */
+export function escapeData(s) {
+  return String(s).replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A');
+}
+
+/** A workflow command's property value (title=...): also ':' and ','. */
+export function escapeProperty(s) {
+  return escapeData(s).replaceAll(':', '%3A').replaceAll(',', '%2C');
+}
+
+/**
+ * `--format github`: one `::error` per failure and one `::warning` per warning, titled with the
+ * finding, the detail and the fix in the message, then the plain report and a summary line. With
+ * `strict`, warnings are `::error` too, since they fail the run.
+ */
+export function githubReport(findings, { strict = false, label = 'MCP App check', verbose = false } = {}) {
+  const lines = [];
+  for (const f of findings) {
+    if (f.level !== 'fail' && f.level !== 'warn') continue;
+    const kind = f.level === 'fail' || strict ? 'error' : 'warning';
+    const message = [f.detail, f.fix ? `Fix: ${f.fix}` : ''].filter(Boolean).join('\n') || f.title;
+    lines.push(`::${kind} title=${escapeProperty(`${label}: ${f.title}`)}::${escapeData(message)}`);
+  }
+  const s = summarize(findings);
+  lines.push(`::group::${escapeData(`${label}: all ${findings.length} findings`)}`, report(findings, { verbose }), '::endgroup::');
+  const verdict = exitCodeFor(s, strict) ? 'failed' : 'passed';
+  lines.push(`${label} ${verdict}: ${s.pass} passed, ${s.warn} warning(s), ${s.fail} failed${s.skip ? `, ${s.skip} skipped` : ''}`);
+  return lines.join('\n');
+}
+
+function cell(s) {
+  return String(s ?? '').replaceAll('|', '\\|').replaceAll('\n', ' ');
+}
+
+/** A Markdown summary for $GITHUB_STEP_SUMMARY: the totals, then every warning and failure with its fix. */
+export function stepSummary({ findings, server, target, strict = false, seconds }) {
+  const s = summarize(findings);
+  const name = server ? `${server.name} ${server.version ?? ''}`.trim() : target?.url ?? [target?.command, ...(target?.args ?? [])].join(' ');
+  const verdict = exitCodeFor(s, strict) ? 'failed' : 'passed';
+  const lines = [
+    `### MCP App check: ${cell(name)} ${verdict}`,
+    '',
+    `${s.pass} passed, ${s.warn} warning(s), ${s.fail} failed${s.skip ? `, ${s.skip} skipped` : ''}${seconds !== undefined ? ` in ${seconds} s` : ''}${strict ? ' (--strict: warnings fail)' : ''}.`,
+  ];
+  const bad = findings.filter((f) => f.level === 'fail' || f.level === 'warn');
+  if (bad.length) {
+    lines.push('', '| Level | Finding | Detail | Fix |', '|---|---|---|---|');
+    for (const f of bad) lines.push(`| ${MARK[f.level]} | ${cell(f.title)} | ${cell(f.detail)} | ${cell(f.fix)} |`);
+  }
+  return `${lines.join('\n')}\n`;
+}

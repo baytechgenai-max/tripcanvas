@@ -1,6 +1,11 @@
 // Pure rules behind `npm run check:app` (scripts/app-check.mjs). No I/O here, so every rule can be
 // tested offline. Each rule is one habit of a well-built MCP App; the findings carry the fix.
 
+export { descriptionExamples, sampleArgs, sampleValue, stringFromPattern } from './args.mjs';
+
+/** The check's name and version: in the JSON report, and the standalone package's version. */
+export const CHECKER = { name: 'mcp-app-check', version: '0.2.0' };
+
 export const MCP_APP_MIME = 'text/html;profile=mcp-app';
 
 /** The `ui://` resource a tool renders into: `_meta.ui.resourceUri`, or the older flat key. */
@@ -43,46 +48,6 @@ export function limitGaps(schema, path = '', seen = new Set()) {
     gaps.push(...limitGaps(schema.additionalProperties, `${path}.*`, seen));
   }
   return [...new Set(gaps)];
-}
-
-/** A minimal valid-looking value for a schema: defaults and examples first, then the type. */
-export function sampleValue(schema, depth = 0) {
-  if (!schema || typeof schema !== 'object' || depth > 6) return 'test';
-  if (schema.default !== undefined) return schema.default;
-  if (Array.isArray(schema.examples) && schema.examples.length) return schema.examples[0];
-  if (schema.const !== undefined) return schema.const;
-  if (Array.isArray(schema.enum) && schema.enum.length) return schema.enum[0];
-  for (const key of ['anyOf', 'oneOf']) {
-    const subs = (schema[key] ?? []).filter((s) => !typesOf(s).includes('null'));
-    if (subs.length) return sampleValue(subs[0], depth + 1);
-  }
-  if (Array.isArray(schema.allOf) && schema.allOf.length) return sampleValue(Object.assign({}, ...schema.allOf), depth + 1);
-  const type = typesOf(schema).find((t) => t !== 'null');
-  switch (type) {
-    case 'string': {
-      const min = schema.minLength ?? 0;
-      return 'test'.padEnd(Math.min(Math.max(min, 4), schema.maxLength ?? Infinity), 'x');
-    }
-    case 'integer':
-    case 'number':
-      return schema.minimum ?? (schema.exclusiveMinimum !== undefined ? schema.exclusiveMinimum + 1 : 1);
-    case 'boolean':
-      return false;
-    case 'array': {
-      const n = schema.minItems ?? 0;
-      return Array.from({ length: n }, () => sampleValue(schema.items, depth + 1));
-    }
-    case 'object':
-    default:
-      return sampleArgs(schema, depth + 1);
-  }
-}
-
-/** Arguments that fill every required property of an object schema. */
-export function sampleArgs(schema, depth = 0) {
-  const out = {};
-  for (const name of schema?.required ?? []) out[name] = sampleValue(schema.properties?.[name], depth);
-  return out;
 }
 
 /**

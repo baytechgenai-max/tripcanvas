@@ -64,7 +64,7 @@ test('sampleArgs fills required fields from defaults, enums, unions and bounds',
       optional: { type: 'string' },
     },
   };
-  assert.deepEqual(sampleArgs(schema), { city: 'testxx', days: 2, mode: 'train', when: 'May', list: [7], flag: false });
+  assert.deepEqual(sampleArgs(schema), { city: 'Lisbon', days: 2, mode: 'train', when: 'May', list: [7], flag: false });
 });
 
 test('overLimitArgs goes one character over the first top-level string limit', () => {

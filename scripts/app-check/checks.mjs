@@ -34,7 +34,7 @@ const FIX = {
   text: 'Return a readable summary in `content` as well as `structuredContent`: hosts without MCP Apps show only the text, and it is what the model reasons over.',
   structured: 'Return the data the view draws in `structuredContent`, so the view does not parse text meant for the model.',
   oversized: 'Add a limit (.max(n)) to the field so validation refuses it, and keep the error short; never echo the input back.',
-  call: 'Pass real arguments with --call <tool>=\'{"...":...}\' so the check can call the tool.',
+  call: 'Pass real arguments with --call <tool>=\'{"...":...}\' (or --calls file.json), or give the field an example in its input schema (zod: .meta({ examples: [...] }), or "for example ..." in its description): the check and the model both read it.',
 };
 
 function finding(id, level, title, detail = '', fix = '') {
@@ -47,10 +47,11 @@ function bytes(value) {
 
 /**
  * Run the protocol checks. `calls` maps a tool name to the arguments to call it with; tools not in
- * it are called with arguments generated from their schema. Returns { findings, tools, views,
+ * it are called with arguments generated from their schema (scripts/app-check/args.mjs), first the
+ * required fields, then, if the tool refuses those, every field. `now` fixes the clock for dates. Returns { findings, tools, views,
  * results } so the render step can reuse what was fetched.
  */
-export async function protocolChecks(client, { calls = {}, timeoutMs = 15_000 } = {}) {
+export async function protocolChecks(client, { calls = {}, timeoutMs = 15_000, now = new Date() } = {}) {
   const findings = [];
   const { tools } = await client.listTools();
   const uiTools = tools.filter((t) => uiUriOf(t));
@@ -138,12 +139,27 @@ export async function protocolChecks(client, { calls = {}, timeoutMs = 15_000 } 
   // Call each UI tool the model can call: text for the model and the host, data for the view.
   const results = new Map();
   for (const tool of modelUiTools) {
-    const args = calls[tool.name] ?? sampleArgs(tool.inputSchema);
-    const how = calls[tool.name] ? 'given arguments' : `generated arguments ${JSON.stringify(args).slice(0, 120)}`;
+    const given = calls[tool.name];
+    let args = given ?? sampleArgs(tool.inputSchema, { now });
+    let how = given ? 'given arguments' : `generated arguments ${JSON.stringify(args).slice(0, 120)}`;
     let result;
-    const t0 = performance.now();
+    let t0 = performance.now();
     try {
       result = await client.callTool({ name: tool.name, arguments: args }, { timeout: timeoutMs });
+      // Refused with the required fields only: some tools need one of several optional fields
+      // ("give an id or a name"). Try once more with every field filled, unless the tool says it
+      // is destructive.
+      if (result.isError && !given && tool.annotations?.destructiveHint !== true) {
+        const full = sampleArgs(tool.inputSchema, { mode: 'full', now });
+        if (JSON.stringify(full) !== JSON.stringify(args)) {
+          const t1 = performance.now();
+          const second = await client.callTool({ name: tool.name, arguments: full }, { timeout: timeoutMs });
+          if (!second.isError) {
+            [args, result, t0] = [full, second, t1];
+            how = `generated arguments with every optional field ${JSON.stringify(full).slice(0, 120)}`;
+          } else how = `generated arguments ${JSON.stringify(args).slice(0, 120)}, and with every optional field filled`;
+        }
+      }
     } catch (e) {
       findings.push(finding('tool-call', 'fail', `${tool.name} threw a protocol error`, `${how}: ${String(e?.message ?? e).slice(0, 200)}`, FIX.call));
       continue;
@@ -168,7 +184,7 @@ export async function protocolChecks(client, { calls = {}, timeoutMs = 15_000 } 
   }
 
   // One field over its limit is refused, quickly, without echoing the flood back.
-  const probe = modelUiTools.map((t) => ({ tool: t, over: overLimitArgs(t.inputSchema, results.get(t.name)?.args ?? calls[t.name] ?? sampleArgs(t.inputSchema)) })).find((p) => p.over);
+  const probe = modelUiTools.map((t) => ({ tool: t, over: overLimitArgs(t.inputSchema, results.get(t.name)?.args ?? calls[t.name] ?? sampleArgs(t.inputSchema, { now })) })).find((p) => p.over);
   if (!probe) {
     findings.push(finding('oversized-input', 'skip', 'Oversized input not probed: no top-level string in a UI tool has a maxLength'));
   } else {

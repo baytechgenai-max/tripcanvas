@@ -7,15 +7,17 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { buildPackage } from '../../tools/mcp-app-check/build.mjs';
+import { CHECKER } from '../app-check/rules.mjs';
 
 test('the mcp-app-check package is self-contained and runnable without this repository', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'mcp-app-check-pkg-'));
   try {
     const { pkg } = await buildPackage(dir);
-    for (const f of ['cli.mjs', 'app-check/checks.mjs', 'app-check/render.mjs', 'app-check/rules.mjs', 'app-check/host.js', 'README.md', 'LICENSE', 'package.json']) {
+    for (const f of ['cli.mjs', 'app-check/args.mjs', 'app-check/checks.mjs', 'app-check/output.mjs', 'app-check/render.mjs', 'app-check/rules.mjs', 'app-check/host.js', 'README.md', 'LICENSE', 'package.json']) {
       assert.ok(existsSync(join(dir, f)), `${f} is in the package`);
     }
     assert.equal(pkg.name, 'mcp-app-check');
+    assert.equal(pkg.version, CHECKER.version, 'one version: the JSON report says the same as the package');
     assert.equal(pkg.bin['mcp-app-check'], 'cli.mjs');
     assert.deepEqual(Object.keys(pkg.dependencies), ['@modelcontextprotocol/client']);
     assert.equal(pkg.peerDependenciesMeta['playwright-core'].optional, true);

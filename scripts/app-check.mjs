@@ -9,7 +9,8 @@
 //   --render              also load the view in the official AppBridge in headless Chrome
 //   --call <tool>=<json>  arguments for a tool (repeatable); others get arguments from their schema
 //   --calls <file.json>   the same for several tools: { "<tool>": { ...arguments } }
-//   --json                print the findings as JSON
+//   --format <f>          text (default), json, or github (workflow annotations for GitHub Actions)
+//   --json                the same as --format json: one JSON object, shape in tools/mcp-app-check/README.md
 //   --verbose             print details for passing checks too
 //   --strict              exit 1 on warnings as well as failures
 //
@@ -17,29 +18,56 @@
 // type, a self-contained view, size, descriptions, annotations, input limits, text plus
 // structuredContent, oversized input refused) and, with --render, the view half
 // (scripts/app-check/render.mjs: handshake, drawing a result, an error result, network, console).
-// Exit status: 0 when nothing failed, 1 when a check failed, 2 on bad usage or no connection.
-import { readFileSync, realpathSync } from 'node:fs';
+// Exit status: 0 when nothing failed, 1 when a check failed (or warned, with --strict), 2 on bad
+// usage or no connection.
+import { appendFileSync, readFileSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { protocolChecks } from './app-check/checks.mjs';
-import { summarize, uiUriOf } from './app-check/rules.mjs';
+import { EXIT, escapeData, escapeProperty, exitCodeFor, githubReport, jsonError, jsonReport, report, stepSummary } from './app-check/output.mjs';
+import { CHECKER, summarize, uiUriOf } from './app-check/rules.mjs';
 
-function usage(msg) {
-  if (msg) console.error(msg);
-  console.error('Usage: node scripts/app-check.mjs [--render] [--call tool=json] [--json] [--strict] -- <command> [args...]\n' +
-    '       node scripts/app-check.mjs [options] --url http://127.0.0.1:3001/mcp');
-  process.exit(2);
+export { report };
+
+const FORMATS = ['text', 'json', 'github'];
+
+/** Bad usage or no connection: said in the chosen format, exit 2. */
+function giveUp(format, code, msg) {
+  if (format === 'json') console.log(JSON.stringify(jsonError(code, msg), null, 2));
+  else if (format === 'github') console.log(`::error title=${escapeProperty('MCP App check could not run')}::${escapeData(msg)}`);
+  if (format !== 'json' || code === 'usage') {
+    console.error(msg);
+    if (code === 'usage') {
+      console.error('Usage: node scripts/app-check.mjs [--render] [--call tool=json] [--format text|json|github] [--strict] -- <command> [args...]\n' +
+        '       node scripts/app-check.mjs [options] --url http://127.0.0.1:3001/mcp');
+    }
+  }
+  // exitCode, not exit(): on macOS a piped stdout is written asynchronously and exit() can cut it.
+  process.exitCode = EXIT.usage;
+}
+
+/** The --format asked for, read leniently so a usage error is still reported in that format. */
+function formatOf(argv) {
+  const own = argv.includes('--') ? argv.slice(0, argv.indexOf('--')) : argv;
+  const i = own.lastIndexOf('--format');
+  if (i >= 0 && FORMATS.includes(own[i + 1])) return own[i + 1];
+  return own.includes('--json') ? 'json' : 'text';
 }
 
 export function parseArgs(argv) {
-  const opts = { render: false, json: false, verbose: false, strict: false, calls: {}, url: undefined, command: undefined, args: [] };
+  const opts = { render: false, format: 'text', verbose: false, strict: false, calls: {}, url: undefined, command: undefined, args: [] };
   const dash = argv.indexOf('--');
   const own = dash >= 0 ? argv.slice(0, dash) : argv;
   if (dash >= 0) [opts.command, ...opts.args] = argv.slice(dash + 1);
   for (let i = 0; i < own.length; i++) {
     const a = own[i];
     if (a === '--render') opts.render = true;
-    else if (a === '--json') opts.json = true;
+    else if (a === '--json') opts.format = 'json';
+    else if (a === '--format') {
+      const f = own[++i];
+      if (!FORMATS.includes(f)) throw new Error(`--format wants one of ${FORMATS.join(', ')}, got "${f ?? ''}"`);
+      opts.format = f;
+    }
     else if (a === '--verbose') opts.verbose = true;
     else if (a === '--strict') opts.strict = true;
     else if (a === '--url') opts.url = own[++i];
@@ -69,23 +97,9 @@ export function parseArgs(argv) {
   return opts;
 }
 
-const MARK = { pass: 'PASS', warn: 'WARN', fail: 'FAIL', skip: 'SKIP' };
-
-export function report(findings, { verbose = false } = {}) {
-  const lines = [];
-  for (const f of findings) {
-    lines.push(`${MARK[f.level]}  ${f.title}`);
-    if (f.detail && (verbose || f.level === 'warn' || f.level === 'fail')) lines.push(`      ${f.detail}`);
-    if (f.fix) lines.push(`      fix: ${f.fix}`);
-  }
-  const s = summarize(findings);
-  lines.push('', `${s.pass} passed, ${s.warn} warning(s), ${s.fail} failed${s.skip ? `, ${s.skip} skipped` : ''}`);
-  return lines.join('\n');
-}
-
 async function connect(opts) {
   const { Client, StreamableHTTPClientTransport } = await import('@modelcontextprotocol/client');
-  const client = new Client({ name: 'app-check', version: '1.0.0' });
+  const client = new Client({ name: CHECKER.name, version: CHECKER.version });
   if (opts.url) {
     await client.connect(new StreamableHTTPClientTransport(new URL(opts.url)));
   } else {
@@ -97,22 +111,23 @@ async function connect(opts) {
 }
 
 async function main() {
+  const argv = process.argv.slice(2);
+  const format = formatOf(argv);
   let opts;
   try {
-    opts = parseArgs(process.argv.slice(2));
+    opts = parseArgs(argv);
   } catch (e) {
-    usage(e.message);
+    return giveUp(format, 'usage', e.message);
   }
   let client;
   try {
     client = await connect(opts);
   } catch (e) {
-    console.error(`Could not connect: ${e?.message ?? e}`);
-    process.exit(2);
+    return giveUp(format, 'connect', `Could not connect: ${e?.message ?? e}`);
   }
   const t0 = performance.now();
   try {
-    const server = client.getServerVersion?.();
+    const server = client.getServerVersion?.() ?? null;
     const { findings, tools, views, results } = await protocolChecks(client, { calls: opts.calls });
     if (opts.render) {
       const ok = tools.map((t) => ({ t, r: results.get(t.name) })).find(({ t, r }) => r && !r.result.isError && views.has(uiUriOf(t)));
@@ -123,14 +138,27 @@ async function main() {
       }
     }
     const s = summarize(findings);
-    const seconds = ((performance.now() - t0) / 1000).toFixed(1);
-    if (opts.json) console.log(JSON.stringify({ server, summary: s, seconds: Number(seconds), findings }, null, 2));
-    else {
+    const seconds = Number(((performance.now() - t0) / 1000).toFixed(1));
+    const exitCode = exitCodeFor(s, opts.strict);
+    const target = opts.url ? { url: opts.url } : { command: opts.command, args: opts.args };
+    if (opts.format === 'json') {
+      console.log(JSON.stringify(jsonReport({ target, server, options: opts, findings, seconds, exitCode }), null, 2));
+    } else if (opts.format === 'github') {
+      console.log(githubReport(findings, { strict: opts.strict, verbose: opts.verbose }));
+      console.log(`${seconds} s`);
+      if (process.env.GITHUB_STEP_SUMMARY) {
+        try {
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, stepSummary({ findings, server, target, strict: opts.strict, seconds }));
+        } catch (e) {
+          console.error(`Could not write the step summary: ${e?.message ?? e}`);
+        }
+      }
+    } else {
       console.log(`MCP App check: ${server ? `${server.name} ${server.version ?? ''}`.trim() : opts.url ?? opts.command}${opts.render ? ' (with --render)' : ''}\n`);
       console.log(report(findings, opts));
       console.log(`${seconds} s`);
     }
-    process.exitCode = s.fail || (opts.strict && s.warn) ? 1 : 0;
+    process.exitCode = exitCode;
   } finally {
     await client.close().catch(() => {});
   }
