@@ -42,6 +42,12 @@ const BAD_FILES = [/\.map$/, /(^|\/)\.env/, /(^|\/)\.git(\/|$)/, /\.pem$/, /\.ke
  */
 export const GENERIC_ACCOUNTS = new Set(['root', 'node', 'user', 'users', 'runner', 'admin', 'administrator', 'ubuntu', 'debian', 'vagrant', 'docker', 'guest', 'test', 'build', 'builder', 'ec2-user', 'codespace', 'gitpod', 'vscode', 'www-data', 'app']);
 
+/**
+ * Public by design: the project's GitHub account. The demo links to the repository under it, and
+ * maintainers commit as it, so it is not a leak when it appears in the bundle.
+ */
+export const PUBLIC_IDENTITIES = new Set(['baytechgenai-max']);
+
 /** The machine's own identifiers: home directory, user name, git name and e-mail (only when long enough to be specific). */
 export function localIdentifiers({ home = homedir(), username } = {}) {
   const ids = new Set();
@@ -61,7 +67,8 @@ export function localIdentifiers({ home = homedir(), username } = {}) {
   }
   for (const key of ['user.name', 'user.email']) {
     try {
-      add(execFileSync('git', ['config', '--get', key], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
+      const value = execFileSync('git', ['config', '--get', key], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+      if (!PUBLIC_IDENTITIES.has(value.trim().toLowerCase())) add(value);
     } catch {
       // not set
     }

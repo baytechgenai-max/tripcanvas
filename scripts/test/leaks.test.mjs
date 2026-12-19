@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { GENERIC_ACCOUNTS, localIdentifiers, scanForLeaks } from '../web-demo/leaks.mjs';
+import { GENERIC_ACCOUNTS, PUBLIC_IDENTITIES, localIdentifiers, scanForLeaks } from '../web-demo/leaks.mjs';
 
 function folder(files) {
   const dir = mkdtempSync(join(tmpdir(), 'tc-leaks-'));
@@ -64,9 +64,11 @@ test('every kind of leak is found, each in its own file', () => {
 });
 
 test('the machine identifiers include the home directory and skip short values', () => {
-  const ids = localIdentifiers();
-  assert.ok(ids.length >= 1);
-  assert.ok(ids.every((s) => s.length >= 4));
+  // On a CI runner (user "runner", home /home/runner) the defaults can be empty: both are generic.
+  assert.ok(localIdentifiers().every((s) => s.length >= 4));
+  const ids = localIdentifiers({ home: '/home/alexandra', username: 'bo' });
+  assert.ok(ids.includes('/home/alexandra'));
+  assert.ok(!ids.includes('bo'));
 });
 
 test('generic account names (root, node, user...) and their home folders are not identifiers', () => {
@@ -78,4 +80,9 @@ test('generic account names (root, node, user...) and their home folders are not
   assert.ok(GENERIC_ACCOUNTS.has('root'));
   const own = localIdentifiers({ home: '/home/alexandra', username: 'alexandra' });
   assert.ok(own.includes('/home/alexandra') && own.includes('alexandra'));
+});
+
+test('the project\'s public GitHub account is never treated as a local identifier', () => {
+  assert.ok(PUBLIC_IDENTITIES.has('baytechgenai-max'));
+  assert.ok(!localIdentifiers().includes('baytechgenai-max'));
 });
