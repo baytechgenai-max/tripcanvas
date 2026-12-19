@@ -1,4 +1,49 @@
-# mcp-app-check on the portfolio's other Apps
+# mcp-app-check findings: official examples and the portfolio's Apps
+
+## 2026-12-19 rerun (check 0.2.0: generated arguments, ext-apps 2.2.0 checks)
+
+Run with the final code of branch `r4/check` (`scripts/app-check.mjs --render --json`, in a `/tmp`
+copy), right after a machine restart (load average 28 to 36). The seconds are not benchmarks.
+"Delta" compares with the 2026-12-17 runs below.
+
+**Seven official ext-apps examples**: the published `@modelcontextprotocol/server-*` 2.2.0
+packages, installed with `--ignore-scripts` in a temporary folder and started with
+`dist/index.js --stdio`, arguments generated from each schema. Pass / warn / fail; each also has
+1 skip (no input publishes a limit the oversized-input probe could test).
+
+| Example | Pass | Warn | Fail | Findings | Delta since 12-17 |
+|---|---|---|---|---|---|
+| basic-vanillajs | 14 | 2 | 0 | no read-only hint; an error result is not shown | same |
+| budget-allocator | 16 | 1 | 0 | an error result is not shown; its `thread` entrypoint passes (the tool answers `{}`) | +1 pass: the new entrypoints check |
+| system-monitor | 16 | 1 | 0 | an error result is not shown; its `global` entrypoint passes | +1 pass: entrypoints |
+| map | 13 | 4 | 0 | no hints on 2 tools; `label` and `query` unbounded; `show-map` returns no `structuredContent`; an error result is not shown. The view saves its state (149 bytes) and loads again from it without errors | +1 pass: the new view-state check |
+| scenario-modeler | 14 | 1 | 1 | no read-only hint; **the view throws on an error result** (`TypeError: Cannot destructure property 'templates' of 'd.structuredContent' as it is undefined.`) | same |
+| wiki-explorer | 13 | 3 | 0 | no read-only hint; no DOM change after the result (canvas graph); on an error result it logs `Tool result error: ...` and shows nothing | same |
+| threejs | 12 | 4 | 0 | no hints on 2 tools; `code` unbounded; no DOM change (canvas); an error result is not shown | same counts; now with the final render rules (12-17 had only a first-version run) |
+
+Across the seven: 5 of 7 give no read-only/destructive hint, 2 of 7 have unbounded inputs, 6 of 7
+do not show an error result and 1 throws on it. (The 12-17 review's summary sentence said 6 and
+3 of 7; its own table, and this rerun, give 5 and 2.) Of the ext-apps 2.2.0 features, two examples
+declare entrypoints and one saves view state; all three pass. None declares display modes on its
+resource. Every example's tools take no required input, so the new argument generator changes
+none of these results.
+
+**The portfolio's Apps** (each built from a `git archive` of its local `main` in `/tmp`, run over
+stdio with throwaway data, `--render --strict`):
+
+| App | Commit | Pass | Warn | Fail | Notes |
+|---|---|---|---|---|---|
+| TripCanvas | this branch | 20 | 0 | 0 | `npm run check:app`. Also 20/0/0 **without** `--calls` now: the generated `plan_trip` arguments are `{"destinations":["Tokyo"]}`, from "names such as Tokyo" in the field's description. The 12-17 check gave 17/1/0 that way (`{"destinations":["test"]}` was refused) |
+| Baton | `7af6fa3` | 17 | 0 | 0 | the 12-17 fixes hold; the oversized `q` (501 characters) is refused in 1 ms with 172 bytes back |
+| Vibe Atlas | `26c74e9` | 20 | 0 | 0 | was 17/2/0 at `111a72e`: its 8 unbounded inputs and the error result are fixed |
+| FounderKit | `2a55d33` | 41 | 0 | 0 | with `--calls` for the investor tools, as on 12-17. On generated arguments alone 38/1/0: `remove_investor` refuses `{}` ("Pass an investor id or name."), and the check does not retry it with every field because it declares `destructiveHint: true` (by design) |
+
+Commands: as below (Baton: a hub on a free port and `baton init`, then `code/dist/mcp.js`; Atlas:
+`--stdio --root` a copy of this repository's `scripts/`; FounderKit: `FOUNDERKIT_HOME` a temporary
+folder). Vibe Atlas needed `esbuild` linked into its copy for its Node build (`build:node`), since
+its `node_modules` are bun's.
+
+## 2026-12-17: the portfolio's other Apps
 
 `mcp-app-check` (this repository's `scripts/app-check.mjs`, the same code as the
 `tools/mcp-app-check` package) run on the three other MCP Apps built alongside TripCanvas, on

@@ -10,7 +10,7 @@ open questions on 2026-12-11 (below). Release is blocked on the npm name, the Gi
 organization's name and publishing (Known gaps 2). Not yet run in a real chat host. This file is the single status/progress record — update it in place
 rather than adding new ones.
 
-_Last updated: 2026-12-17 (audit fixes on branch `hexagon3/checker-first`: README leads with the check, load-independent hostile test, the check run on the portfolio; see Recent changes)._
+_Last updated: 2026-12-19 (branch `r4/check`: the check's generated arguments, `--json` / `--format github`, a GitHub Action, ext-apps 2.2.0 checks, reruns on the official examples and the portfolio; see Recent changes)._
 
 ## Health
 
@@ -34,8 +34,8 @@ _Last updated: 2026-12-17 (audit fixes on branch `hexagon3/checker-first`: READM
 | Package | amber | real `npm pack -w backend` (12-12 round 2): 238.2 kB, 15 files, view byte-identical with all three layouts, tarball smoke + examples OK; packed before the server fixes of rounds 2 and 3, so re-pack at release |
 | Web demo | green | live at <https://tripcanvas-30u.pages.dev> (Cloudflare Pages project `tripcanvas`): the real server runs in the page; `npm run web:check` local and `--url` live green (starter trip, presets, re-plan from the view, Explore, typed trip, refused oversized input, axe on the page, no outside requests under CSP `connect-src 'none'`); leak scan clean; host.js 304 kB gzip (budget 360) |
 | Hosted endpoint | off | **Taken down 2026-12-15 01:00 HKT** (security review H1: it shared the account's daily Workers quota with live sites; see `key_decisions/2026-12-15-remote-endpoint.md`). No hosted endpoint is running and none is linked from the docs. While it ran (Cloudflare Workers free plan, 2026-12-15): SDK client check `node infra/remote/check-remote.mjs <url>` passed (initialize, 4 tools, `plan_trip`, the `ui://` view); Host check, 100 kB body cap, ~120 req/min per address plus in-code per-address/global/in-flight caps; free plan stops at 100k requests/day. Redeploy only to an isolated account (`infra/remote/README.md`, `ALLOWED_HOSTS` is now a placeholder). Details: `key_decisions/2026-12-15-remote-endpoint.md` |
-| MCP App check | green | `npm run check:app` (protocol + the view in `AppBridge`, `--strict`): TripCanvas 20/20 in 3.1 s; `npm run check:app:selftest` 9/9 one-defect views; 14 offline tests in `scripts/test/app-check.test.mjs`. Also run on 7 official ext-apps examples ([review](reviews/2026-12-17-hexagon.md); scenario-modeler rerun 2026-12-17: still "The view threw on an error result") and on the portfolio's other Apps ([docs/APP_CHECK_FINDINGS.md](docs/APP_CHECK_FINDINGS.md): Baton 13/3/0 → 17/0/0 after its fixes, Vibe Atlas 17/2/0, FounderKit 41/0/0). 2026-12-17 gate rerun: 20/20. CI steps added, not yet run (Actions budget) |
-| Fork skeleton | green | `npm run skeleton:check`: 18 files, no travel code, typecheck, build, 5 MCP tests and the AppBridge e2e of the generated App, ~15 s |
+| MCP App check | green | `npm run check:app` (protocol + the view in `AppBridge`, `--strict`): TripCanvas 20/20 on 2026-12-19 (also 20/20 without `--calls`: arguments generated from the schema); `npm run check:app:selftest` 13/13 one-defect views (incl. view state and display modes); 37 offline tests in `scripts/test/app-check*.test.mjs` (args, output formats, the CLI end to end on a stdio fixture, the package, the Action's run step). Output for CI: `--json` (versioned, `"version": 1`), `--format github` (annotations + step summary); exit 0 / 1 / 2. ext-apps 2.2.0 checks where an App uses them: entrypoints, display modes, view state (the repo now locks `@modelcontextprotocol/ext-apps` 2.2.0, was 2.0.4). `npm run check:app:package`: the packed 0.2.0 tarball installed in an empty `/tmp` folder passes on TripCanvas, and the GitHub Action's two steps run with bash against it (20/20). Rerun 2026-12-19 on 7 official ext-apps examples and on the portfolio ([docs/APP_CHECK_FINDINGS.md](docs/APP_CHECK_FINDINGS.md): scenario-modeler still throws on an error result; Baton 17/0/0, Vibe Atlas 20/0/0 (was 17/2/0), FounderKit 41/0/0). Not on npm; the Action has never run on GitHub. Other checkers exist (`mcp-app-debug`, MCPJam `apps conformance`): README "How it compares" |
+| Fork skeleton | green | `npm run skeleton:check`: 24 files (2026-12-19), no travel code, typecheck, build, 5 MCP tests and the AppBridge e2e of the generated App, ~15 s |
 | Quick start (D4) | green | CI `quickstart` job, last green on `main` in run 49372930526 (first added on branch `ci/quickstart`, PR #1): the README blocks marked `<!-- quickstart -->` run in order on a fresh ubuntu runner with Node 20 (install, build, both HTTP servers, the demo, web:build, web:check), then the stdio server from the README's config, `/health` and MCP over HTTP, the Host allow-list and the demo page are checked; 7 commands, 4 checks, 28 s. No README bug found. `scripts/quickstart-check.mjs`, `logs/2026-12-15-quickstart.md` |
 | Container | amber | `tripcanvas:rehearsal-2026-12-11-loop4` (260 MB) predates loop 5; not rebuilt (local VM disk 99% full, no Docker commands run). Build context 1.5 MB |
 
@@ -63,6 +63,18 @@ _Last updated: 2026-12-17 (audit fixes on branch `hexagon3/checker-first`: READM
 
 ## Recent changes
 
+- **2026-12-19, the check for CI and for ext-apps 2.2.0 (branch `r4/check`)** — arguments
+  generated from the input schema are now realistic (formats, lengths, patterns, ranges and steps,
+  nested objects and lists, `$ref`, the author's defaults, examples and "for example ..." in
+  descriptions; a refused call is tried once more with every optional field, not for destructive
+  tools): TripCanvas passes without `--calls` (was 17/1/0 that way). `--json` has a versioned
+  shape and `--format github` writes annotations with the fix and a step summary; exit codes
+  documented. A composite GitHub Action (`tools/mcp-app-check/action.yml`, file only, needs the
+  npm package first). New checks for ext-apps 2.2.0 (entrypoints, display modes, view state),
+  reported only for Apps that use them; the repo moves to ext-apps 2.2.0 (view 350.9 → 358.3 kB,
+  103 → 106 kB gzip). README: an honest comparison with `mcp-app-debug` and MCPJam, and the 12-17
+  review gets a dated correction. Gate green from `/tmp` after a machine restart (load 30–48).
+  [Log](logs/2026-12-19-r4-app-check.md).
 - **2026-12-17, audit fixes (branch `hexagon3/checker-first`)** — README now leads with
   `mcp-app-check` (what it catches, one command, its real finding on the official
   scenario-modeler example, rerun today), then TripCanvas as the reference App, then travellers;
@@ -73,7 +85,9 @@ _Last updated: 2026-12-17 (audit fixes on branch `hexagon3/checker-first`: READM
   [Log](logs/2026-12-17-r3-fixes.md).
 - **2026-12-17, hexagon push: the MCP App check** — decided to win developers first (evidence:
   travellers cannot install it today, ext-apps downloads 7.8 M → 45.3 M a month June → November,
-  and no starter or framework checks an existing App automatically). `scripts/app-check.mjs`
+  and no starter or framework ships a check of an existing App; correction 2026-12-19: other
+  tools do check one, `mcp-app-debug` and MCPJam `apps conformance`, see README "How it
+  compares"). `scripts/app-check.mjs`
   (`npm run check:app`) checks any MCP App server, stdio or URL, any language: 12 protocol checks
   (UI tool, MIME type, self-contained view, size, descriptions, hints, input limits, text plus
   `structuredContent`, oversized input refused) and, with `--render`, 5 in the official

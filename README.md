@@ -20,7 +20,7 @@ node scripts/app-check.mjs --render --url http://127.0.0.1:3001/mcp  # a Streama
 ```
 
 On the official `scenario-modeler` example (`@modelcontextprotocol/server-scenario-modeler` 2.2.0,
-rerun 2026-12-17) it reports, among 14 passes:
+rerun 2026-12-19) it reports, among 14 passes:
 
 ```
 FAIL  The view threw on an error result
