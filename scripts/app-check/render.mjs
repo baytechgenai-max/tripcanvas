@@ -85,14 +85,16 @@ export async function renderChecks({ client, view, tool, args, result, timeoutMs
   } catch {
     throw cannotRun('browser', '--render needs the playwright-core package: npm install playwright-core (and Google Chrome).');
   }
-  // The published package ships the host prebuilt (host.js next to this file); in this repository
-  // it is bundled from scripts/e2e/host.ts on the fly.
+  // In this repository the host is bundled from scripts/e2e/host.ts on the fly, so an edit to it
+  // counts at once. The standalone package and an install from git (`npx github:...`, whose
+  // `prepare` writes it) carry no host.ts, only the prebuilt host.js next to this file.
+  const source = resolve(here, '..', 'e2e', 'host.ts');
   const prebuilt = join(here, 'host.js');
-  const hostJs = existsSync(prebuilt)
+  const hostJs = !existsSync(source) && existsSync(prebuilt)
     ? readFileSync(prebuilt, 'utf8')
     : (
         await (await import('esbuild')).build({
-          entryPoints: [resolve(here, '..', 'e2e', 'host.ts')],
+          entryPoints: [source],
           bundle: true,
           format: 'esm',
           platform: 'browser',

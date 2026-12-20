@@ -45,6 +45,8 @@ jobs:
       - run: npm run a11y
       - run: npm run check:app
       - run: npm run check:app:selftest
+      # The check as a stranger runs it, no clone and no npm package: npx installs this commit from git.
+      - run: npm run check:app:git -- --render
       # The GitHub Action itself, run from this repository (no npm package), on the built server.
       - uses: ./tools/mcp-app-check
         with:
@@ -87,3 +89,4 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: npm run smoke
+      - run: npm run check:app:git

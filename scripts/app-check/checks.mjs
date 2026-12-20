@@ -9,6 +9,7 @@ import {
   entrypointProblems,
   isDeclared,
   isModelVisible,
+  legacyUriProblem,
   limitGaps,
   overLimitArgs,
   sampleArgs,
@@ -36,6 +37,7 @@ const FIX = {
   text: 'Return a readable summary in `content` as well as `structuredContent`: hosts without MCP Apps show only the text, and it is what the model reasons over.',
   structured: 'Return the data the view draws in `structuredContent`, so the view does not parse text meant for the model.',
   entrypoints: 'Declare `_meta.ui.entrypoints` as a list of `{ type: "global" }` or `{ type: "thread" }` on a tool with a UI, and make the tool answer `{}`: that is how a host opens it from its own UI (ext-apps 2.2.0).',
+  legacyUri: 'Move the view to `_meta: { ui: { resourceUri: "ui://<app>/view.html" } }`: `_meta["ui/resourceUri"]` is deprecated in ext-apps 2.2.0 and due to be removed, and a host that reads only the new key shows no view. registerAppTool from @modelcontextprotocol/ext-apps/server writes both keys, which is fine.',
   displayModes: 'List the modes the view supports in the resource\'s `_meta.ui.availableDisplayModes` ("inline", "fullscreen", "pip"), and put `preferredDisplayMode` among them (ext-apps 2.2.0).',
   oversized: 'Add a limit (.max(n)) to the field so validation refuses it, and keep the error short; never echo the input back.',
   call: 'Pass real arguments with --call <tool>=\'{"...":...}\' (or --calls file.json), or give the field an example in its input schema (zod: .meta({ examples: [...] }), or "for example ..." in its description): the check and the model both read it.',
@@ -85,6 +87,12 @@ export async function protocolChecks(client, { calls = {}, allowDestructive = fa
     return { findings, tools, views: new Map(), results: new Map() };
   }
   findings.push(finding('ui-tool', 'pass', `${uiTools.length} of ${tools.length} tool(s) declare a UI`, uiTools.map((t) => `${t.name} -> ${uiUriOf(t)}`).join(', ')));
+  // The deprecated flat key: a line only when a tool relies on it (or it disagrees with the new key).
+  const legacy = tools.map(legacyUriProblem).filter(Boolean);
+  if (legacy.length) {
+    const head = legacy.length === 1 ? legacy[0].text : `${legacy.length} tools use the deprecated _meta["ui/resourceUri"] without a matching _meta.ui.resourceUri`;
+    findings.push(finding('ui-legacy-key', 'warn', head.length > 140 ? `${head.slice(0, 137)}...` : head, legacy.map((p) => p.text).join('; '), FIX.legacyUri));
+  }
 
   // The views: readable, the right MIME type, listed, self-contained, a sane size.
   let listed = new Set();

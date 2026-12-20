@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from '../app-check.mjs';
-import { escapeData, escapeProperty, exitCodeFor, githubReport, jsonError, jsonReport, neutralizeCommands, stepSummary } from '../app-check/output.mjs';
+import { escapeData, escapeProperty, escapeXml, exitCodeFor, githubReport, jsonError, jsonReport, junitReport, neutralizeCommands, stepSummary } from '../app-check/output.mjs';
 import { CHECKER, summarize } from '../app-check/rules.mjs';
 
 const CLI = fileURLToPath(new URL('../app-check.mjs', import.meta.url));
@@ -113,6 +113,25 @@ test('the step summary lists every warning and failure with its fix', () => {
   assert.match(md, /\| Level \| Finding \| Detail \| Fix \|/);
   assert.match(md, /\| FAIL \| ui:\/\/a\/v\.html has mimeType "text\/html" \| 50% of hosts, a: b next line \| Serve it, as text\/html;profile=mcp-app\. \|/);
   assert.doesNotMatch(md, /declare a UI/, 'passes are not listed');
+});
+
+test('--format junit: one testcase per finding; failures fail, warnings fail only with --strict, skips skip; strings escaped', () => {
+  assert.equal(parseArgs(['--format', 'junit', '--', 'node', 's.js']).format, 'junit');
+  const evil = '<script>alert(1)</script> & "q" \u0007';
+  const all = [...findings, { id: 'tool-description', level: 'warn', title: `odd: ${evil}`, detail: evil, fix: 'Describe it.' }];
+  const xml = junitReport({ findings: all, server: { name: 'demo', version: '1.0.0' }, target: { command: 'node' }, seconds: 1.2 });
+  assert.match(xml, /^<\?xml version="1.0" encoding="UTF-8"\?>/);
+  assert.equal((xml.match(/<testcase /g) ?? []).length, 5);
+  assert.match(xml, /<testsuite name="MCP App check: demo 1.0.0" tests="5" failures="1" errors="0" skipped="1"/);
+  assert.match(xml, /classname="mcp-app-check.view-mime"[^>]*><failure message="ui:\/\/a\/v.html has mimeType &quot;text\/html&quot;" type="fail">/);
+  assert.match(xml, /<skipped message="Oversized input not probed"\/>/);
+  assert.match(xml, /classname="mcp-app-check.tool-annotations"[^>]*><system-out>WARN /);
+  assert.ok(!xml.includes('<script>'), 'server text is escaped');
+  assert.ok(!xml.includes('\u0007'), 'control characters are dropped (not valid in XML 1.0)');
+  assert.equal(escapeXml(`a&<>"'`), 'a&amp;&lt;&gt;&quot;&#39;');
+  const strict = junitReport({ findings: all, target: { url: 'http://x/mcp' }, strict: true });
+  assert.match(strict, /failures="3"/);
+  assert.match(strict, /classname="mcp-app-check.tool-annotations"[^>]*><failure [^>]*type="warn"/);
 });
 
 function run(args, env = {}) {
@@ -252,4 +271,11 @@ createInterface({ input: process.stdin }).on('line', (l) => {
 
 test('summarize counts skips apart from the total', () => {
   assert.deepEqual(summarize(findings), { pass: 1, warn: 1, fail: 1, skip: 1, total: 3, ok: false });
+});
+
+test('end to end: --format junit on a stdio App is JUnit XML on stdout, exit 0', () => {
+  const r = run(['--format', 'junit', '--', process.execPath, FIXTURE], { APP_CHECK_FIXTURE: 'clean' });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /^<\?xml version="1.0" encoding="UTF-8"\?>\n<testsuites name="mcp-app-check" tests="\d+" failures="0"/);
+  assert.match(r.stdout, /<testsuite name="MCP App check: fixture-app 1.2.3"/);
 });

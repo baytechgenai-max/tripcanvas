@@ -16,6 +16,7 @@ import { parseArgs, report } from '../app-check.mjs';
 import {
   MCP_APP_MIME,
   isDeclared,
+  legacyUriProblem,
   limitGaps,
   overLimitArgs,
   sampleArgs,
@@ -118,6 +119,15 @@ test('uiUriOf reads the nested key and the older flat key', () => {
   assert.equal(uiUriOf({}), undefined);
 });
 
+test('legacyUriProblem: the deprecated flat key alone or disagreeing is a problem; mirrored by registerAppTool it is not', () => {
+  const URI = 'ui://a/v.html';
+  assert.equal(legacyUriProblem({ name: 't', _meta: { ui: { resourceUri: URI } } }), undefined);
+  assert.equal(legacyUriProblem({ name: 't', _meta: { ui: { resourceUri: URI }, 'ui/resourceUri': URI } }), undefined);
+  assert.match(legacyUriProblem({ name: 't', _meta: { 'ui/resourceUri': URI } }).text, /^t declares its view only under the deprecated _meta\["ui\/resourceUri"\]/);
+  assert.match(legacyUriProblem({ name: 't', _meta: { ui: { resourceUri: URI }, 'ui/resourceUri': 'ui://a/old.html' } }).text, /two different views/);
+  assert.equal(legacyUriProblem({ name: 't' }), undefined);
+});
+
 /** A correct App, built with the real SDK and ext-apps helpers, served in memory. */
 async function goodApp() {
   const server = new McpServer({ name: 'good-app', version: '1.0.0' });
@@ -158,6 +168,10 @@ test('a correct App built with the SDK passes every protocol check', async () =>
     for (const id of ['ui-tool', 'view-mime', 'view-listed', 'view-self-contained', 'view-size', 'tool-description', 'tool-annotations', 'input-limits', 'tool-call', 'text-fallback', 'structured-content', 'oversized-input']) {
       assert.deepEqual(levelOf(findings, id), ['pass'], `${id}: ${report(findings)}`);
     }
+    // registerAppTool writes the deprecated flat key next to the new one: that is not flagged.
+    const { tools } = await client.listTools();
+    assert.equal(tools.find((t) => t.name === 'show_word')._meta['ui/resourceUri'], 'ui://good-app/view.html');
+    assert.deepEqual(byId(findings, 'ui-legacy-key'), []);
     assert.match(byId(findings, 'oversized-input')[0].title, /show_word\.word at 21 characters \(limit 20\) refused/);
   } finally {
     await client.close();
@@ -224,6 +238,8 @@ test('each defect is caught at the right level, with a fix', async () => {
       'oversized-input',
       'warn',
     ],
+    ['only the deprecated _meta["ui/resourceUri"]', { tool: { _meta: { 'ui/resourceUri': 'ui://fake/view.html' } } }, 'ui-legacy-key', 'warn'],
+    ['deprecated key disagrees with _meta.ui.resourceUri', { tool: { _meta: { ui: { resourceUri: 'ui://fake/view.html' }, 'ui/resourceUri': 'ui://fake/old.html' } } }, 'ui-legacy-key', 'warn'],
     ['tool call throws', { call: () => { throw new Error('boom'); } }, 'tool-call', 'fail'],
   ];
   for (const [name, setup, id, level] of cases) {

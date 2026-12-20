@@ -34,6 +34,7 @@ function dependencies() {
     ...readPackage('frontend/package.json').dependencies,
     ...readPackage('backend/package.json').devDependencies,
     ...readPackage('frontend/package.json').devDependencies,
+    ...readPackage('package.json').dependencies,
     ...readPackage('package.json').devDependencies,
   };
   const pick = (names) => Object.fromEntries(names.map((n) => [n, all[n] ?? (() => { throw new Error(`no version for ${n} in TripCanvas`); })()]));

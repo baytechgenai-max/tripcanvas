@@ -15,6 +15,24 @@ export function uiUriOf(tool) {
   return typeof uri === 'string' ? uri : undefined;
 }
 
+/**
+ * What is wrong with a tool's use of the deprecated flat key `_meta["ui/resourceUri"]`, or
+ * undefined. ext-apps 2.2.0 marks it deprecated in favour of `_meta.ui.resourceUri`
+ * (`RESOURCE_URI_META_KEY` in constants.d.ts; `McpUiAppToolConfig` in server/index.d.ts:
+ * "`_meta.ui.resourceUri` (preferred), `_meta["ui/resourceUri"]` (deprecated, for backward
+ * compatibility)"). registerAppTool writes both keys with the same value for older hosts, which is
+ * fine and gets no finding; a tool with only the flat key, or two keys that disagree, does.
+ */
+export function legacyUriProblem(tool) {
+  const meta = tool?._meta ?? {};
+  if (!Object.hasOwn(meta, 'ui/resourceUri')) return undefined;
+  const legacy = meta['ui/resourceUri'];
+  const nested = meta.ui?.resourceUri;
+  if (nested === undefined) return { text: `${tool.name} declares its view only under the deprecated _meta["ui/resourceUri"]` };
+  if (nested !== legacy) return { text: `${tool.name} declares two different views: _meta.ui.resourceUri ${JSON.stringify(nested)} and the deprecated _meta["ui/resourceUri"] ${JSON.stringify(legacy)?.slice(0, 60)}` };
+  return undefined;
+}
+
 /** ext-apps 2.2.0 (2026-12-16): the display modes and entrypoint types the specification defines. */
 export const DISPLAY_MODES = ['inline', 'fullscreen', 'pip'];
 export const ENTRYPOINT_TYPES = ['global', 'thread'];

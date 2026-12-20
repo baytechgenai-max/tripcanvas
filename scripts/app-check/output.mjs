@@ -124,3 +124,43 @@ export function stepSummary({ findings, server, target, strict = false, seconds 
   }
   return `${lines.join('\n')}\n`;
 }
+
+// `--format junit`, as in the standalone mcp-app-check 0.3.0.
+
+/** Text for XML: the five special characters escaped, control characters dropped. */
+export function escapeXml(s) {
+  return String(s ?? '')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+/**
+ * JUnit XML (the shape CI systems read: one testsuite, one testcase per finding). A failure is a
+ * <failure>; a warning passes, with its text in <system-out>, unless `strict`, where it fails;
+ * a skip is <skipped/>.
+ */
+export function junitReport({ findings, server = null, target, strict = false, seconds = 0 }) {
+  const s = summarize(findings);
+  const name = server ? `${server.name} ${server.version ?? ''}`.trim() : target?.url ?? [target?.command, ...(target?.args ?? [])].join(' ');
+  const failures = s.fail + (strict ? s.warn : 0);
+  const cases = findings.map((f) => {
+    const head = `<testcase classname="${escapeXml(`${CHECKER.name}.${f.id}`)}" name="${escapeXml(`${MARK[f.level]} ${f.title}`)}" time="0">`;
+    const body = [f.detail, f.fix ? `Fix: ${f.fix}` : ''].filter(Boolean).join('\n');
+    if (f.level === 'fail' || (strict && f.level === 'warn')) return `${head}<failure message="${escapeXml(f.title)}" type="${f.level}">${escapeXml(body)}</failure></testcase>`;
+    if (f.level === 'skip') return `${head}<skipped message="${escapeXml(f.title)}"/></testcase>`;
+    if (f.level === 'warn') return `${head}<system-out>${escapeXml(`WARN ${f.title}\n${body}`)}</system-out></testcase>`;
+    return `${head}</testcase>`;
+  });
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    `<testsuites name="${escapeXml(CHECKER.name)}" tests="${findings.length}" failures="${failures}" errors="0" skipped="${s.skip}" time="${seconds}">`,
+    `<testsuite name="${escapeXml(`MCP App check: ${name}`)}" tests="${findings.length}" failures="${failures}" errors="0" skipped="${s.skip}" time="${seconds}">`,
+    ...cases,
+    '</testsuite>',
+    '</testsuites>',
+  ].join('\n');
+}

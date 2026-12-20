@@ -9,3 +9,4 @@ backend/assets/
 .ui-snapshot/
 .web-demo/
 tools/mcp-app-check/dist/
+scripts/app-check/host.js
