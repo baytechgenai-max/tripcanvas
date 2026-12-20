@@ -269,7 +269,7 @@ Then try:
 
 ## Use it in your chat app
 
-**Not yet run in these apps; the owner's check is in progress.** The steps below follow each app's
+**Not yet run inside Claude, ChatGPT or VS Code themselves.** A robot has run it in two open-source MCP Apps hosts (MCP Inspector and Open WebUI); the real apps are next. The steps below follow each app's
 documented way to add an MCP server. Until the check is done, nothing here claims the view renders
 in them. Build first (`npm install && npm run build` in your clone).
 
