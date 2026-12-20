@@ -11,7 +11,7 @@ organization's name and publishing (Known gaps 2). Not yet run in a real chat ho
 rather than adding new ones.
 
 _Last updated: 2026-12-20 (branch `r9/trip-template`: start a new MCP App with no clone, `npx github:...#<commit> create my-app`, and the README's first screen offers the check, `create`, then TripCanvas; before it, branch `r7c/check`: the check with no clone via `npx github:`, the deprecated-key warning, `--format junit`; before it, branch `r6/trip`: the check from a clone and as a GitHub Action with no npm package; see Recent changes. Before it, 2026-12-19, branch `r4/qa-fix`: the check's QA fixes, see Recent changes; before it, branch `r4/check`: the check's generated arguments, `--json` / `--format github`, a GitHub Action, ext-apps 2.2.0 checks, reruns on the official examples and the portfolio; see Recent changes)._
-_Last updated: 2026-12-20 (branch `r10/trip-reorder`: reorder days and stops behind a switch that is off by default, `?reorder=on`; see Recent changes). Before it, branch `r10/check`: `--render` draws every UI tool's result and warns when the view shows a successful one as unreadable; `--strict` says on the totals line that warnings fail; see the MCP App check row). Before it, branch `r9/check-action`: the GitHub Action run from another repository, Node.js and Python workflows in its README; before it, branch `r7c/check`: the check with no clone via `npx github:`, the deprecated-key warning, `--format junit`; before it, branch `r6/trip`: the check from a clone and as a GitHub Action with no npm package; see Recent changes. Before it, 2026-12-19, branch `r4/qa-fix`: the check's QA fixes, see Recent changes; before it, branch `r4/check`: the check's generated arguments, `--json` / `--format github`, a GitHub Action, ext-apps 2.2.0 checks, reruns on the official examples and the portfolio; see Recent changes)._
+_Last updated: 2026-12-20 (branch `r10/trip-live`: optional live weather and exchange rates, off by default, `--live weather,fx`; see Recent changes). Before it, branch `r10/trip-reorder`: reorder days and stops behind a switch that is off by default, `?reorder=on`; see Recent changes). Before it, branch `r10/check`: `--render` draws every UI tool's result and warns when the view shows a successful one as unreadable; `--strict` says on the totals line that warnings fail; see the MCP App check row). Before it, branch `r9/check-action`: the GitHub Action run from another repository, Node.js and Python workflows in its README; before it, branch `r7c/check`: the check with no clone via `npx github:`, the deprecated-key warning, `--format junit`; before it, branch `r6/trip`: the check from a clone and as a GitHub Action with no npm package; see Recent changes. Before it, 2026-12-19, branch `r4/qa-fix`: the check's QA fixes, see Recent changes; before it, branch `r4/check`: the check's generated arguments, `--json` / `--format github`, a GitHub Action, ext-apps 2.2.0 checks, reruns on the official examples and the portfolio; see Recent changes)._
 
 ## Health
 
@@ -66,6 +66,19 @@ _Last updated: 2026-12-20 (branch `r10/trip-reorder`: reorder days and stops beh
   estimates") and its `structuredContent` carries `dataQuality`.
 
 ## Recent changes
+
+- **2026-12-20, live weather and exchange rates, off by default (branch `r10/trip-live`)** — the
+  README roadmap item. `--live weather,fx` or `TRIPCANVAS_LIVE` adds to `plan_trip` the Open-Meteo
+  forecast (or the same dates over the last three years of records) per city and day, and the
+  budget in every city's currency (plus an optional `currency`) at the ECB rates via Frankfurter.
+  Keyless; server-side only (the view's CSP stays `connect-src 'none'`); 4 s timeout, in-process
+  cache, one-minute back-off; any failure leaves the plan whole and says what is unavailable.
+  Marked live with source, licence, credit and fetch time in text and `structuredContent.live`;
+  the view shows a Live card only then. Off = byte-identical answers and DOM to 58a296d (snapshot
+  tests, fetch counted 0). Tests on a fake network; `npm run live:probe -- --yes` the only real
+  call (not in CI). `npm test` 123 + 114 + 117 + 5, typecheck clean, `check:app` 22/22, e2e OK
+  (new section 10 with a local stand-in), web:build + web:check OK. View 368.0 kB (budget 370).
+  [Log](logs/2026-12-20-r10-trip-live.md).
 
 - **2026-12-20, reorder days and stops behind a switch (branch `r10/trip-reorder`)** — the README
   roadmap item. Off by default; `?reorder=on` (the test host, `npm run demo` and the web demo pass

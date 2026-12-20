@@ -50,7 +50,11 @@ Environment:
 // Live adapters: off unless asked for. A typo in the list is an error, not a silent "off".
 let live: LiveAdapters | undefined;
 try {
-  live = liveFromEnv(args.includes('--live') ? (flag('--live') ?? '') : undefined, process.env);
+  const value = args.includes('--live') ? flag('--live') : undefined;
+  if (args.includes('--live') && (value === undefined || value.startsWith('--'))) {
+    throw new LiveConfigError('--live needs a list: weather, fx, or weather,fx (or off)');
+  }
+  live = liveFromEnv(value, process.env);
 } catch (e) {
   if (!(e instanceof LiveConfigError)) throw e;
   console.error(`TripCanvas MCP: ${e.message}`);
