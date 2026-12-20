@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from '../app-check.mjs';
-import { escapeData, escapeProperty, escapeXml, exitCodeFor, githubReport, jsonError, jsonReport, junitReport, neutralizeCommands, report, stepSummary } from '../app-check/output.mjs';
+import { coverageText, escapeData, escapeProperty, escapeXml, exitCodeFor, githubReport, jsonError, jsonReport, junitReport, neutralizeCommands, report, stepSummary } from '../app-check/output.mjs';
 import { CHECKER, summarize } from '../app-check/rules.mjs';
 
 const CLI = fileURLToPath(new URL('../app-check.mjs', import.meta.url));
@@ -40,7 +40,9 @@ test('exit status: 0 when nothing failed, 1 on a failure, warnings fail only wit
 
 test('the JSON report has a stable, versioned shape', () => {
   const r = jsonReport({ target: { command: 'node', args: ['s.js'] }, server: { name: 'app', version: '1.0.0' }, options: { render: true, strict: false }, findings, seconds: 1.5 });
-  assert.deepEqual(Object.keys(r), ['version', 'checker', 'target', 'server', 'options', 'summary', 'exitCode', 'seconds', 'findings']);
+  // `coverage` added within version 1 (round 13, 2026-12-21): null when the report has none.
+  assert.deepEqual(Object.keys(r), ['version', 'checker', 'target', 'server', 'options', 'summary', 'coverage', 'exitCode', 'seconds', 'findings']);
+  assert.equal(r.coverage, null);
   assert.equal(r.version, 1);
   assert.deepEqual(r.checker, CHECKER);
   assert.match(r.checker.version, /^\d+\.\d+\.\d+$/);
@@ -146,10 +148,11 @@ test('--strict says on the totals line that warnings fail, in text and in the Gi
   assert.match(githubReport(two, { strict: true }), /^MCP App check failed: 1 passed, 1 warning\(s\), 0 failed \(--strict: warnings fail\)$/m);
   const r = run(['--strict', '--', process.execPath, FIXTURE], { APP_CHECK_FIXTURE: 'warn' });
   assert.equal(r.status, 1);
-  assert.match(r.stdout, /^\d+ passed, 1 warning\(s\), 0 failed \(--strict: warnings fail\)$/m);
+  // Round 13: the tool coverage sits between the counts and the --strict note.
+  assert.match(r.stdout, /^\d+ passed, 1 warning\(s\), 0 failed \u2014 1 of 1 tool called \(--strict: warnings fail\)$/m);
   const plain = run(['--', process.execPath, FIXTURE], { APP_CHECK_FIXTURE: 'warn' });
   assert.equal(plain.status, 0);
-  assert.match(plain.stdout, /^\d+ passed, 1 warning\(s\), 0 failed$/m);
+  assert.match(plain.stdout, /^\d+ passed, 1 warning\(s\), 0 failed \u2014 1 of 1 tool called$/m);
 });
 
 test('end to end: --json on a stdio App, and the exit status for clean, warning and failing Apps', () => {
@@ -292,4 +295,106 @@ test('end to end: --format junit on a stdio App is JUnit XML on stdout, exit 0',
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /^<\?xml version="1.0" encoding="UTF-8"\?>\n<testsuites name="mcp-app-check" tests="\d+" failures="0"/);
   assert.match(r.stdout, /<testsuite name="MCP App check: fixture-app 1.2.3"/);
+});
+
+// Round 13 (2026-12-21), dogfooding: a run "passed" with 11 of 13 tools never called (they declare
+// destructiveHint: true), and a --calls entry for a renamed tool was dropped without a word. The
+// totals line now always says how many tools were called; an uncalled UI tool is a `coverage`
+// warning and an entry for a tool the server does not list a `calls-unknown-tool` warning, so
+// --strict fails on both.
+const COVERAGE = {
+  tools: 13,
+  called: 2,
+  notCalled: Array.from({ length: 11 }, (_, i) => ({ tool: `delete_${i}`, reason: 'destructive', view: true })),
+};
+
+test('the totals line says how many tools were called, in every format', () => {
+  const two = findings.slice(0, 2);
+  const cov = '2 of 13 tools called, 11 not called (destructive: pass --allow-destructive or give them arguments in --calls)';
+  assert.equal(coverageText(COVERAGE), cov);
+  assert.equal(coverageText({ tools: 3, called: 3, notCalled: [] }), 'all 3 tools called');
+  assert.equal(coverageText({ tools: 1, called: 1, notCalled: [] }), '1 of 1 tool called');
+  assert.equal(coverageText({ tools: 0, called: 0, notCalled: [] }), 'the server lists no tools');
+  assert.equal(coverageText(undefined), '', 'no coverage given: the totals line as before');
+  assert.equal(
+    coverageText({ tools: 4, called: 1, notCalled: [{ tool: 'a', reason: 'destructive', view: true }, { tool: 'b', reason: 'no-view', view: false }, { tool: 'c', reason: 'app-only', view: true }] }),
+    '1 of 4 tools called, 3 not called (1 destructive: pass --allow-destructive or give them arguments in --calls; 1 app-only: the view calls them, the check does not; 1 without a view: the check calls only UI tools)',
+  );
+  assert.equal(report(two, { coverage: COVERAGE }).split('\n').at(-1), `1 passed, 1 warning(s), 0 failed \u2014 ${cov}`);
+  assert.equal(report(two, { coverage: COVERAGE, strict: true }).split('\n').at(-1), `1 passed, 1 warning(s), 0 failed \u2014 ${cov} (--strict: warnings fail)`);
+  assert.match(githubReport(two, { coverage: COVERAGE }), new RegExp(`^MCP App check passed: 1 passed, 1 warning\\(s\\), 0 failed \u2014 2 of 13 tools called, 11 not called \\(destructive: `, 'm'));
+  assert.match(stepSummary({ findings: two, server: { name: 'app' }, seconds: 2, coverage: COVERAGE }), /^1 passed, 1 warning\(s\), 0 failed in 2 s \u2014 2 of 13 tools called, 11 not called/m);
+  assert.match(junitReport({ findings: two, server: { name: 'app' }, coverage: COVERAGE }), /<properties><property name="coverage" value="2 of 13 tools called, 11 not called \(destructive: [^"]*"\/><property name="tools" value="13"\/><property name="toolsCalled" value="2"\/><\/properties>/);
+  assert.doesNotMatch(junitReport({ findings: two, server: { name: 'app' } }), /<properties>/);
+  const json = jsonReport({ target: { command: 'node', args: [] }, findings: two, seconds: 0, coverage: COVERAGE });
+  assert.deepEqual(Object.keys(json.coverage), ['tools', 'called', 'notCalled', 'text']);
+  assert.deepEqual([json.coverage.tools, json.coverage.called, json.coverage.notCalled.length, json.coverage.text], [13, 2, 11, cov]);
+  assert.deepEqual(json.coverage.notCalled[0], { tool: 'delete_0', reason: 'destructive', view: true });
+});
+
+test('end to end: an uncalled destructive UI tool is a coverage warning; --strict fails; the totals count it', () => {
+  const env = { APP_CHECK_FIXTURE: 'mixed' };
+  const r = run(['--json', '--', process.execPath, FIXTURE], env);
+  assert.equal(r.status, 0, 'a warning, not a failure');
+  const j = JSON.parse(r.stdout);
+  assert.deepEqual([j.coverage.tools, j.coverage.called], [4, 1]);
+  assert.deepEqual(j.coverage.notCalled, [
+    { tool: 'delete_all_trips', reason: 'destructive', view: true },
+    { tool: 'save_note', reason: 'app-only', view: true },
+    { tool: 'server_time', reason: 'no-view', view: false },
+  ]);
+  const cov = j.findings.filter((f) => f.id === 'coverage');
+  assert.equal(cov.length, 1, 'one coverage finding, for the UI tool the model can call');
+  assert.equal(cov[0].level, 'warn');
+  assert.equal(cov[0].title, '1 of 2 UI tool(s) never called: their results and views went untested');
+  assert.equal(cov[0].detail, 'delete_all_trips (it declares destructiveHint: true)');
+  assert.match(cov[0].fix, /^For delete_all_trips: give real arguments in --calls .*--allow-destructive.*\.$/);
+  const strict = run(['--strict', '--', process.execPath, FIXTURE], env);
+  assert.equal(strict.status, 1, strict.stdout);
+  assert.match(strict.stdout, /^WARN {2}1 of 2 UI tool\(s\) never called: their results and views went untested$/m);
+  assert.match(strict.stdout, /^\d+ passed, 1 warning\(s\), 0 failed, \d+ skipped \u2014 1 of 4 tools called, 3 not called \(1 destructive: pass --allow-destructive or give them arguments in --calls; 1 app-only: [^;]+; 1 without a view: the check calls only UI tools\) \(--strict: warnings fail\)$/m);
+  // Given arguments, it is called: no coverage warning, --strict passes; the app-only and the
+  // view-less tool are reported in the totals, not warned about.
+  const given = run(['--strict', '--call', 'delete_all_trips={}', '--call', 'server_time={}', '--', process.execPath, FIXTURE], env);
+  assert.equal(given.status, 0, given.stdout);
+  assert.doesNotMatch(given.stdout, /never called/);
+  // An entry for a tool the check does not call is said, not dropped: a skip, not a warning.
+  assert.match(given.stdout, /^SKIP {2}--call gives arguments for server_time, which the check does not call: it has no view; the check calls only UI tools$/m);
+  assert.match(given.stdout, /\u2014 2 of 4 tools called, 2 not called \(1 app-only: .*; 1 without a view: /);
+});
+
+test('end to end: arguments for a tool the server does not list are a warning that --strict fails on', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'app-check-unknown-'));
+  try {
+    const file = join(dir, 'calls.json');
+    writeFileSync(file, JSON.stringify({ show_wrd: { word: 'hi' }, show_word: { word: 'hello' } }));
+    const r = run(['--json', '--calls', file, '--', process.execPath, FIXTURE], { APP_CHECK_FIXTURE: 'clean' });
+    assert.equal(r.status, 0, r.stderr);
+    const j = JSON.parse(r.stdout);
+    const unknown = j.findings.filter((f) => f.id === 'calls-unknown-tool');
+    assert.equal(unknown.length, 1, r.stdout);
+    assert.equal(unknown[0].level, 'warn');
+    assert.equal(unknown[0].title, `--calls ${file} gives arguments for show_wrd, a tool the server does not list`);
+    assert.equal(unknown[0].fix, "No tool named show_wrd; the server's tools are: show_word: rename the entry to the tool's current name or remove it.");
+    assert.equal(j.coverage.text, '1 of 1 tool called');
+    const strict = run(['--strict', '--calls', file, '--', process.execPath, FIXTURE], { APP_CHECK_FIXTURE: 'clean' });
+    assert.equal(strict.status, 1, strict.stdout);
+    assert.match(strict.stdout, /^WARN {2}--calls .*calls\.json gives arguments for show_wrd, a tool the server does not list$/m);
+    // The same for --call; a name that differs only in case, - or _ is named as the likely rename.
+    const flag = run(['--json', '--strict', '--call', 'Show-Word={"word":"hi"}', '--', process.execPath, FIXTURE], { APP_CHECK_FIXTURE: 'clean' });
+    assert.equal(flag.status, 1);
+    const f = JSON.parse(flag.stdout).findings.find((x) => x.id === 'calls-unknown-tool');
+    assert.equal(f.title, '--call gives arguments for Show-Word, a tool the server does not list');
+    assert.match(f.fix, /: rename the entry to show_word or remove it\.$/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('end to end: every tool called: the totals say so, and there is no coverage finding', () => {
+  const r = run(['--json', '--strict', '--', process.execPath, FIXTURE], { APP_CHECK_FIXTURE: 'clean' });
+  assert.equal(r.status, 0, r.stdout);
+  const j = JSON.parse(r.stdout);
+  assert.deepEqual(j.coverage, { tools: 1, called: 1, notCalled: [], text: '1 of 1 tool called' });
+  assert.equal(j.findings.filter((f) => /^(coverage|calls-)/.test(f.id)).length, 0);
 });

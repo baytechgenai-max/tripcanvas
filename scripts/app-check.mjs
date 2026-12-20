@@ -84,7 +84,7 @@ function formatOf(argv) {
 }
 
 export function parseArgs(argv) {
-  const opts = { render: false, format: 'text', verbose: false, strict: false, allowDestructive: false, connectTimeoutMs: CONNECT_TIMEOUT_S * 1000, calls: {}, url: undefined, command: undefined, args: [] };
+  const opts = { render: false, format: 'text', verbose: false, strict: false, allowDestructive: false, connectTimeoutMs: CONNECT_TIMEOUT_S * 1000, calls: {}, callSources: {}, url: undefined, command: undefined, args: [] };
   const dash = argv.indexOf('--');
   const own = dash >= 0 ? argv.slice(0, dash) : argv;
   if (dash >= 0) [opts.command, ...opts.args] = argv.slice(dash + 1);
@@ -122,6 +122,7 @@ export function parseArgs(argv) {
       }
       if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error(`--calls ${file}: want { "<tool>": { ...arguments } }`);
       Object.assign(opts.calls, parsed);
+      for (const name of Object.keys(parsed)) opts.callSources[name] = `--calls ${file}`;
     }
     else if (a === '--call') {
       const spec = own[++i] ?? '';
@@ -129,6 +130,7 @@ export function parseArgs(argv) {
       if (eq <= 0) throw new Error(`--call wants <tool>=<json>, got "${spec}"`);
       try {
         opts.calls[spec.slice(0, eq)] = JSON.parse(spec.slice(eq + 1));
+        opts.callSources[spec.slice(0, eq)] = '--call';
       } catch {
         throw new Error(`--call ${spec.slice(0, eq)}: the arguments are not valid JSON`);
       }
@@ -240,25 +242,25 @@ async function main() {
 async function checkAll(opts, client, { browser } = {}) {
   const t0 = performance.now();
   const server = client.getServerVersion?.() ?? null;
-  const { findings, tools, views, results } = await protocolChecks(client, { calls: opts.calls, allowDestructive: opts.allowDestructive });
+  const { findings, tools, views, results, coverage } = await protocolChecks(client, { calls: opts.calls, callSources: opts.callSources, allowDestructive: opts.allowDestructive });
   if (opts.render) findings.push(...(await renderAll({ client, tools, views, results, verbose: opts.verbose, browser })));
   const seconds = Number(((performance.now() - t0) / 1000).toFixed(1));
   const target = opts.url ? { url: opts.url } : { command: opts.command, args: opts.args };
-  return { findings, server, target, seconds, exitCode: exitCodeFor(summarize(findings), opts.strict) };
+  return { findings, server, target, seconds, coverage, exitCode: exitCodeFor(summarize(findings), opts.strict) };
 }
 
 /** The report in --format. `note` is added to the text title (--watch). */
-function printReport(opts, { findings, server, target, seconds }, { note = '' } = {}) {
+function printReport(opts, { findings, server, target, seconds, coverage }, { note = '' } = {}) {
   if (opts.format === 'json') {
-    console.log(JSON.stringify(jsonReport({ target, server, options: opts, findings, seconds, exitCode: exitCodeFor(summarize(findings), opts.strict) }), null, 2));
+    console.log(JSON.stringify(jsonReport({ target, server, options: opts, findings, seconds, coverage, exitCode: exitCodeFor(summarize(findings), opts.strict) }), null, 2));
   } else if (opts.format === 'junit') {
-    console.log(junitReport({ findings, server, target, strict: opts.strict, seconds }));
+    console.log(junitReport({ findings, server, target, strict: opts.strict, seconds, coverage }));
   } else if (opts.format === 'github') {
-    console.log(githubReport(findings, { strict: opts.strict, verbose: opts.verbose }));
+    console.log(githubReport(findings, { strict: opts.strict, verbose: opts.verbose, coverage }));
     console.log(`${seconds} s`);
     if (process.env.GITHUB_STEP_SUMMARY) {
       try {
-        appendFileSync(process.env.GITHUB_STEP_SUMMARY, stepSummary({ findings, server, target, strict: opts.strict, seconds }));
+        appendFileSync(process.env.GITHUB_STEP_SUMMARY, stepSummary({ findings, server, target, strict: opts.strict, seconds, coverage }));
       } catch (e) {
         console.error(`Could not write the step summary: ${e?.message ?? e}`);
       }
@@ -266,7 +268,7 @@ function printReport(opts, { findings, server, target, seconds }, { note = '' } 
   } else {
     const extras = [opts.render && 'with --render', note].filter(Boolean).join(', ');
     console.log(`MCP App check: ${server ? `${server.name} ${server.version ?? ''}`.trim() : opts.url ?? opts.command}${extras ? ` (${extras})` : ''}\n`);
-    console.log(report(findings, opts));
+    console.log(report(findings, { ...opts, coverage }));
     console.log(`${seconds} s`);
   }
 }

@@ -79,7 +79,7 @@ Playwright's Chromium instead).
 |---|---|
 | `--render` | Also load the view in the `AppBridge` in headless Chrome |
 | `--call <tool>=<json>` | Arguments for one tool (repeatable); also how to test a destructive tool |
-| `--calls <file.json>` | Arguments for several tools: `{ "<tool>": { ... } }` |
+| `--calls <file.json>` | Arguments for several tools: `{ "<tool>": { ... } }`. An entry for a tool the server does not list is a warning (`calls-unknown-tool`) |
 | `--allow-destructive` | Also call tools that declare `destructiveHint: true` with generated arguments (and probe them with oversized input) |
 | `--format text\|json\|github\|junit` | Output: plain text (default), JSON, GitHub workflow annotations, or JUnit XML (one `<testcase>` per finding: a failure is a `<failure>`, a skip `<skipped/>`, a warning passes with its text in `<system-out>` unless `--strict`) |
 | `--json` | Same as `--format json` |
@@ -102,6 +102,32 @@ is not used for the oversized-input probe (or, if it declares entrypoints, calle
 
 Only the explicit hint counts: a tool named `delete_all` without `destructiveHint: true` is
 called (and the check warns when a tool declares neither `readOnlyHint` nor `destructiveHint`).
+
+A destructive UI tool that is not called is also a `coverage` warning (below), so `--strict`
+fails until you give it arguments or pass `--allow-destructive`.
+
+## Which tools were called
+
+The totals line ends with the tool coverage, in every format (text, the GitHub log's last line,
+the step summary, a `coverage` property in JUnit, `coverage` in JSON):
+
+```
+15 passed, 1 warning(s), 0 failed, 11 skipped — 2 of 13 tools called, 11 not called (destructive: pass --allow-destructive or give them arguments in --calls)
+22 passed, 0 warning(s), 0 failed — 2 of 4 tools called, 2 not called (without a view: the check calls only UI tools) (--strict: warnings fail)
+```
+
+A tool is *called* when the check sent it a `tools/call` (an error answer still counts). One that
+was not has a reason: `destructive` (a UI tool with `destructiveHint: true`, no arguments given,
+no `--allow-destructive`: a `coverage` warning, since a host would draw its result and the check
+never did), `app-only` (`visibility: ["app"]`: only its view calls it; one that declares
+entrypoints is opened with `{}` and counts as called) or `no-view` (the check calls only UI
+tools). `app-only` and `no-view` tools are reported, not warned about: a host never draws their
+result by itself, and warning would fail `--strict` for every App with a helper tool.
+
+The arguments you give are checked against the server's tool list too: an entry for a tool the
+server does not list is a `calls-unknown-tool` warning (`No tool named X; the server's tools are:
+...`, naming the likely rename when only case, `-` or `_` differ), and an entry for a tool the
+check does not call is a `calls-unused` skip that says why.
 
 ## Arguments for your tools
 
@@ -138,6 +164,7 @@ or changes meaning (new fields can be added within a version).
   "server": { "name": "my-app", "version": "1.0.0" },
   "options": { "render": true, "strict": false },
   "summary": { "pass": 19, "warn": 1, "fail": 0, "skip": 0, "total": 20, "ok": true },
+  "coverage": { "tools": 3, "called": 3, "notCalled": [], "text": "all 3 tools called" },
   "exitCode": 0,
   "seconds": 3.1,
   "findings": [
@@ -152,11 +179,15 @@ or changes meaning (new fields can be added within a version).
   `fail == 0`. `detail` and `fix` are always strings (empty when there is nothing to say).
 - `id` names the check: `ui-tool`, `view-read`, `view-mime`, `view-listed`, `view-self-contained`,
   `display-modes`, `view-size`, `tool-description`, `tool-annotations`, `input-limits`,
-  `tool-call`, `text-fallback`, `structured-content`, `entrypoints`, `oversized-input`, and with
+  `tool-call`, `text-fallback`, `structured-content`, `entrypoints`, `oversized-input`, `coverage`,
+  `calls-unknown-tool`, `calls-unused`, and with
   `--render` `view-init`, `view-display-modes`, `view-render`, `error-result`, `view-network`,
   `view-errors`, `view-state`, `view-width`. Some ids repeat (once per view or tool); `display-modes`,
   `entrypoints`, `view-display-modes` and `view-state` appear only for an App that uses them.
 - `options` also has `allowDestructive` (added 2026-12-19, within version 1).
+- `coverage` (added 2026-12-21, within version 1): `tools` the server listed, `called` how many
+  the check called, `notCalled` one `{ "tool", "reason", "view" }` per other tool (`reason` is
+  `destructive`, `app-only` or `no-view`), and `text`, the words the totals line ends with.
 - When the check cannot run, the object is
   `{ "version": 1, "checker": {...}, "error": { "code": "usage" | "connect" | "browser" | "internal", "message": "..." }, "exitCode": 2 }`:
   `usage` bad options, `connect` the server could not be started or reached, `browser` `--render`

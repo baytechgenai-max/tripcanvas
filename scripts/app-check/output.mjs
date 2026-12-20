@@ -18,19 +18,52 @@ const MARK = { pass: 'PASS', warn: 'WARN', fail: 'FAIL', skip: 'SKIP' };
 /** What the totals line adds under --strict, so an exit 1 with "0 failed" says why. */
 export const STRICT_NOTE = ' (--strict: warnings fail)';
 
+/** How each reason a tool was not called reads in the totals line, with what to do about it. */
+const NOT_CALLED_TEXT = {
+  destructive: ['destructive', 'pass --allow-destructive or give them arguments in --calls'],
+  'app-only': ['app-only', 'the view calls them, the check does not'],
+  'no-view': ['without a view', 'the check calls only UI tools'],
+};
+
+/**
+ * How many of the server's tools the check called (`coverage` from protocolChecks), for the totals
+ * line: "all 3 tools called", or "2 of 13 tools called, 11 not called (destructive: pass ...)".
+ * Empty when there is no coverage to report.
+ */
+export function coverageText(coverage) {
+  if (!coverage || typeof coverage.tools !== 'number') return '';
+  const { tools, called, notCalled = [] } = coverage;
+  if (!tools) return 'the server lists no tools';
+  const noun = tools === 1 ? 'tool' : 'tools';
+  if (!notCalled.length) return tools === 1 ? '1 of 1 tool called' : `all ${tools} tools called`;
+  const reasons = Object.keys(NOT_CALLED_TEXT).filter((r) => notCalled.some((n) => n.reason === r));
+  const parts = reasons.map((r) => {
+    const k = notCalled.filter((n) => n.reason === r).length;
+    const [label, how] = NOT_CALLED_TEXT[r];
+    return `${reasons.length > 1 ? `${k} ` : ''}${label}: ${how}`;
+  });
+  return `${called} of ${tools} ${noun} called, ${notCalled.length} not called (${parts.join('; ')})`;
+}
+
+/** The totals: counts by level, then the tool coverage (when given), then STRICT_NOTE under `strict`. */
+export function totalsLine(findings, { strict = false, coverage, seconds } = {}) {
+  const s = summarize(findings);
+  const cov = coverageText(coverage);
+  return `${s.pass} passed, ${s.warn} warning(s), ${s.fail} failed${s.skip ? `, ${s.skip} skipped` : ''}${seconds !== undefined ? ` in ${seconds} s` : ''}${cov ? ` \u2014 ${cov}` : ''}${strict ? STRICT_NOTE : ''}`;
+}
+
 /**
  * The plain-text report: one line per finding, details and the fix under warnings and failures,
- * then the totals (with STRICT_NOTE under `strict`).
+ * then the totals (the tool coverage when given, STRICT_NOTE under `strict`).
  */
-export function report(findings, { verbose = false, strict = false } = {}) {
+export function report(findings, { verbose = false, strict = false, coverage } = {}) {
   const lines = [];
   for (const f of findings) {
     lines.push(`${MARK[f.level]}  ${f.title}`);
     if (f.detail && (verbose || f.level === 'warn' || f.level === 'fail')) lines.push(`      ${f.detail}`);
     if (f.fix) lines.push(`      fix: ${f.fix}`);
   }
-  const s = summarize(findings);
-  lines.push('', `${s.pass} passed, ${s.warn} warning(s), ${s.fail} failed${s.skip ? `, ${s.skip} skipped` : ''}${strict ? STRICT_NOTE : ''}`);
+  lines.push('', totalsLine(findings, { strict, coverage }));
   return lines.join('\n');
 }
 
@@ -38,7 +71,7 @@ export function report(findings, { verbose = false, strict = false } = {}) {
  * The `--json` report. `target` is { command, args } or { url }; `server` what the server said it
  * is (or null). Findings keep their order; every field is always present (empty string when unset).
  */
-export function jsonReport({ target, server = null, options = {}, findings, seconds, exitCode }) {
+export function jsonReport({ target, server = null, options = {}, findings, seconds, exitCode, coverage }) {
   const summary = summarize(findings);
   return {
     version: JSON_VERSION,
@@ -47,6 +80,7 @@ export function jsonReport({ target, server = null, options = {}, findings, seco
     server: server ? { name: server.name ?? '', version: server.version ?? '' } : null,
     options: { render: !!options.render, strict: !!options.strict, allowDestructive: !!options.allowDestructive },
     summary,
+    coverage: coverage ? { tools: coverage.tools, called: coverage.called, notCalled: (coverage.notCalled ?? []).map(({ tool, reason, view }) => ({ tool, reason, view: !!view })), text: coverageText(coverage) } : null,
     exitCode: exitCode ?? exitCodeFor(summary, options.strict),
     seconds,
     findings: findings.map(({ id, level, title, detail, fix }) => ({ id, level, title, detail: detail ?? '', fix: fix ?? '' })),
@@ -93,7 +127,7 @@ export function neutralizeCommands(text) {
  * finding, the detail and the fix in the message, then the plain report and a summary line. With
  * `strict`, warnings are `::error` too, since they fail the run.
  */
-export function githubReport(findings, { strict = false, label = 'MCP App check', verbose = false } = {}) {
+export function githubReport(findings, { strict = false, label = 'MCP App check', verbose = false, coverage } = {}) {
   const lines = [];
   for (const f of findings) {
     if (f.level !== 'fail' && f.level !== 'warn') continue;
@@ -103,9 +137,10 @@ export function githubReport(findings, { strict = false, label = 'MCP App check'
   }
   const s = summarize(findings);
   // The plain report is the only part not escaped as command data: neutralized line by line.
-  lines.push(`::group::${escapeData(`${label}: all ${findings.length} findings`)}`, neutralizeCommands(report(findings, { verbose, strict })), '::endgroup::');
+  lines.push(`::group::${escapeData(`${label}: all ${findings.length} findings`)}`, neutralizeCommands(report(findings, { verbose, strict, coverage })), '::endgroup::');
   const verdict = exitCodeFor(s, strict) ? 'failed' : 'passed';
-  lines.push(`${label} ${verdict}: ${s.pass} passed, ${s.warn} warning(s), ${s.fail} failed${s.skip ? `, ${s.skip} skipped` : ''}${strict ? STRICT_NOTE : ''}`);
+  // Tool names reach the totals through the coverage text only as counts: nothing to escape.
+  lines.push(`${label} ${verdict}: ${totalsLine(findings, { strict, coverage })}`);
   return lines.join('\n');
 }
 
@@ -114,14 +149,14 @@ function cell(s) {
 }
 
 /** A Markdown summary for $GITHUB_STEP_SUMMARY: the totals, then every warning and failure with its fix. */
-export function stepSummary({ findings, server, target, strict = false, seconds }) {
+export function stepSummary({ findings, server, target, strict = false, seconds, coverage }) {
   const s = summarize(findings);
   const name = server ? `${server.name} ${server.version ?? ''}`.trim() : target?.url ?? [target?.command, ...(target?.args ?? [])].join(' ');
   const verdict = exitCodeFor(s, strict) ? 'failed' : 'passed';
   const lines = [
     `### MCP App check: ${cell(name)} ${verdict}`,
     '',
-    `${s.pass} passed, ${s.warn} warning(s), ${s.fail} failed${s.skip ? `, ${s.skip} skipped` : ''}${seconds !== undefined ? ` in ${seconds} s` : ''}${strict ? STRICT_NOTE : ''}.`,
+    `${cell(totalsLine(findings, { strict, coverage, seconds }))}.`,
   ];
   const bad = findings.filter((f) => f.level === 'fail' || f.level === 'warn');
   if (bad.length) {
@@ -149,7 +184,7 @@ export function escapeXml(s) {
  * <failure>; a warning passes, with its text in <system-out>, unless `strict`, where it fails;
  * a skip is <skipped/>.
  */
-export function junitReport({ findings, server = null, target, strict = false, seconds = 0 }) {
+export function junitReport({ findings, server = null, target, strict = false, seconds = 0, coverage }) {
   const s = summarize(findings);
   const name = server ? `${server.name} ${server.version ?? ''}`.trim() : target?.url ?? [target?.command, ...(target?.args ?? [])].join(' ');
   const failures = s.fail + (strict ? s.warn : 0);
@@ -165,6 +200,7 @@ export function junitReport({ findings, server = null, target, strict = false, s
     '<?xml version="1.0" encoding="UTF-8"?>',
     `<testsuites name="${escapeXml(CHECKER.name)}" tests="${findings.length}" failures="${failures}" errors="0" skipped="${s.skip}" time="${seconds}">`,
     `<testsuite name="${escapeXml(`MCP App check: ${name}`)}" tests="${findings.length}" failures="${failures}" errors="0" skipped="${s.skip}" time="${seconds}">`,
+    ...(coverage ? [`<properties><property name="coverage" value="${escapeXml(coverageText(coverage))}"/><property name="tools" value="${coverage.tools}"/><property name="toolsCalled" value="${coverage.called}"/></properties>`] : []),
     ...cases,
     '</testsuite>',
     '</testsuites>',

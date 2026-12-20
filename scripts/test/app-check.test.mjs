@@ -405,3 +405,21 @@ test('display modes on the view resource: known modes, and the preferred one amo
   }
   assert.deepEqual(levelOf((await protocolChecks(fakeClient())).findings, 'display-modes'), []);
 });
+
+// Round 13: coverage counts what was sent a tools/call. An app-only tool that declares entrypoints
+// is called with {} (as a host opens it), so it counts as called and its --calls entry is not
+// "unused"; without entrypoints it is reported as app-only, and its entry as a calls-unused skip.
+test('coverage: an app-only tool opened with {} through its entrypoints counts as called', async () => {
+  const app = { tool: { inputSchema: { type: 'object', properties: {} }, _meta: { ui: { resourceUri: 'ui://fake/view.html', visibility: ['app'], entrypoints: [{ type: 'global' }] } } } };
+  const opened = fakeClient(app);
+  const a = await protocolChecks(opened, { calls: { show: {} } });
+  assert.deepEqual(opened.calls.map((c) => c.arguments), [{}]);
+  assert.deepEqual(a.coverage, { tools: 1, called: 1, notCalled: [] });
+  assert.equal(byId(a.findings, 'calls-unused').length, 0);
+  const plain = fakeClient({ tool: { _meta: { ui: { resourceUri: 'ui://fake/view.html', visibility: ['app'] } } } });
+  const p = await protocolChecks(plain, { calls: { show: { q: 'x' } }, callSources: { show: '--call' } });
+  assert.deepEqual(plain.calls, []);
+  assert.deepEqual(p.coverage.notCalled, [{ tool: 'show', reason: 'app-only', view: true }]);
+  assert.equal(byId(p.findings, 'coverage').length, 0, 'an app-only tool is reported, not warned about');
+  assert.deepEqual(byId(p.findings, 'calls-unused').map((f) => [f.level, f.title]), [['skip', '--call gives arguments for show, which the check does not call: only the view calls it (visibility: ["app"])']]);
+});

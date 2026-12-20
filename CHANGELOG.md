@@ -243,6 +243,17 @@ First version.
 
 ### Tooling
 
+- The MCP App check says how much of the App it covered (round 13, 2026-12-21, the same change as
+  the standalone mcp-app-check): the totals line ends with the tool coverage, `— all 13 tools
+  called` or `— 2 of 13 tools called, 11 not called (destructive: pass --allow-destructive or
+  give them arguments in --calls)`, in text, the GitHub log and step summary and JUnit (a
+  `coverage` property); `--json` adds `coverage` within version 1. A UI tool the model can call
+  that was not called (destructive, no arguments given) is a `coverage` warning, so `--strict`
+  fails on it; app-only tools and tools without a view are counted, not warned about. A `--calls`
+  / `--call` entry for a tool the server does not list is a `calls-unknown-tool` warning that
+  lists the server's tools (it used to be dropped without a word); an entry for a tool the check
+  does not call is a `calls-unused` skip. TripCanvas's own run: `2 of 4 tools called, 2 not called
+  (without a view: ...)`, still 0 warnings under `--strict`.
 - Start a new MCP App with no clone (round 9, 2026-12-20):
   `npx -y github:baytechgenai-max/tripcanvas#<commit> create my-app` writes the fork skeleton (one
   tool with a view, stdio and HTTP, MCP tests, the AppBridge e2e, the check) into `my-app`; then

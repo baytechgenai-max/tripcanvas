@@ -7,6 +7,9 @@
 //   destructive  the UI tool is delete_all_trips with destructiveHint: true and only optional
 //                input; each call appends a line to the file APP_CHECK_MARKER (if set)
 //   inject  the tool refuses with an error text full of GitHub workflow commands
+//   mixed   four tools: show_word (read-only, UI), delete_all_trips (destructive, UI), save_note
+//           (app-only UI: visibility ["app"]) and server_time (no view); only show_word is
+//           called by default
 import { appendFileSync } from 'node:fs';
 import { McpServer } from '@modelcontextprotocol/server';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
@@ -18,7 +21,7 @@ const URI = 'ui://fixture/view.html';
 
 serveStdio(() => {
   const server = new McpServer({ name: 'fixture-app', version: '1.2.3' });
-  if (defect === 'destructive') {
+  if (defect === 'destructive' || defect === 'mixed') {
     registerAppTool(
       server,
       'delete_all_trips',
@@ -33,7 +36,26 @@ serveStdio(() => {
         return { content: [{ type: 'text', text: 'Deleted 0 trips.' }], structuredContent: { deleted: 0 } };
       },
     );
-  } else {
+  }
+  if (defect === 'mixed') {
+    registerAppTool(
+      server,
+      'save_note',
+      {
+        description: 'Saves a note from the view.',
+        inputSchema: z.object({ note: z.string().max(200) }),
+        annotations: { readOnlyHint: false },
+        _meta: { ui: { resourceUri: URI, visibility: ['app'] } },
+      },
+      async () => ({ content: [{ type: 'text', text: 'Saved.' }] }),
+    );
+    server.registerTool(
+      'server_time',
+      { description: 'The server clock.', inputSchema: z.object({}), annotations: { readOnlyHint: true } },
+      async () => ({ content: [{ type: 'text', text: new Date().toISOString() }] }),
+    );
+  }
+  if (defect !== 'destructive') {
     registerAppTool(
       server,
       'show_word',

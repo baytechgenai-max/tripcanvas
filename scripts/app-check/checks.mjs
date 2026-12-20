@@ -40,6 +40,9 @@ const FIX = {
   legacyUri: 'Move the view to `_meta: { ui: { resourceUri: "ui://<app>/view.html" } }`: `_meta["ui/resourceUri"]` is deprecated in ext-apps 2.2.0 and due to be removed, and a host that reads only the new key shows no view. registerAppTool from @modelcontextprotocol/ext-apps/server writes both keys, which is fine.',
   displayModes: 'List the modes the view supports in the resource\'s `_meta.ui.availableDisplayModes` ("inline", "fullscreen", "pip"), and put `preferredDisplayMode` among them (ext-apps 2.2.0).',
   oversized: 'Add a limit (.max(n)) to the field so validation refuses it, and keep the error short; never echo the input back.',
+  coverage: {
+    destructive: 'give real arguments in --calls (with the server pointed at throwaway data), or pass --allow-destructive to have the check call with generated arguments',
+  },
   call: 'Pass real arguments with --call <tool>=\'{"...":...}\' (or --calls file.json), or give the field an example in its input schema (zod: .meta({ examples: [...] }), or "for example ..." in its description): the check and the model both read it.',
 };
 
@@ -57,6 +60,40 @@ function worst(id, problems, passTitle, fix, subject) {
 }
 
 /** Only the explicit hint counts; a name like delete_all is not guessed at. */
+/** Why a tool was not called, as `coverage.notCalled[].reason` says it. */
+export const NOT_CALLED = {
+  destructive: 'it declares destructiveHint: true',
+  'app-only': 'only the view calls it (visibility: ["app"])',
+  'no-view': 'it has no view; the check calls only UI tools',
+};
+
+/**
+ * Entries of `calls` that name no listed tool, and entries for tools the check does not call.
+ * `sources` maps a tool name to where its arguments came from (`--call`, a file name).
+ */
+function callsProblems(calls, tools, sources = {}) {
+  const findings = [];
+  const names = tools.map((t) => t.name);
+  const byName = new Map(tools.map((t) => [t.name, t]));
+  const listing = names.length ? `the server's tools are: ${names.slice(0, 25).join(', ')}${names.length > 25 ? `, and ${names.length - 25} more` : ''}` : 'the server lists no tools';
+  for (const name of Object.keys(calls)) {
+    const from = sources[name] ?? '--calls';
+    const tool = byName.get(name);
+    if (!tool) {
+      // Same name but for case, '-' or '_': most likely a rename.
+      const key = (s) => s.toLowerCase().replace(/[-_]/g, '');
+      const near = names.find((n) => key(n) === key(name));
+      findings.push(finding('calls-unknown-tool', 'warn', `${from} gives arguments for ${name}, a tool the server does not list`,
+        'its arguments are not used, so no tool is tested with them',
+        `No tool named ${name}; ${listing}: ${near ? `rename the entry to ${near}` : 'rename the entry to the tool\'s current name'} or remove it.`));
+    } else if ((!uiUriOf(tool) || !isModelVisible(tool)) && !entrypointProblems(tool)) {
+      findings.push(finding('calls-unused', 'skip', `${from} gives arguments for ${name}, which the check does not call: ${NOT_CALLED[uiUriOf(tool) ? 'app-only' : 'no-view']}`));
+    }
+  }
+  return findings;
+}
+
+/** Only the explicit hint counts; a name like delete_all is not guessed at. */
 export function isDestructive(tool) {
   return tool.annotations?.destructiveHint === true;
 }
@@ -71,20 +108,36 @@ function bytes(value) {
  * required fields, then, if the tool refuses those, every field. `now` fixes the clock for dates.
  * A tool that declares `destructiveHint: true` is not called (nor probed with oversized input)
  * unless `calls` names it or `allowDestructive` is set: the check must not change or delete the
- * developer's data with made-up arguments. Returns { findings, tools, views, results } so the
- * render step can reuse what was fetched.
+ * developer's data with made-up arguments. Returns { findings, tools, views, results, coverage }
+ * so the render step can reuse what was fetched. `coverage` is { tools, called, notCalled:
+ * [{ tool, reason, view }] } (reasons in NOT_CALLED); a UI tool the model can call that was not
+ * called is a `coverage` warning, since its result and its view went untested. `callSources`
+ * names where each `calls` entry came from, for the warning on an entry that names no tool.
  */
-export async function protocolChecks(client, { calls = {}, allowDestructive = false, timeoutMs = 15_000, now = new Date() } = {}) {
+export async function protocolChecks(client, { calls = {}, callSources = {}, allowDestructive = false, timeoutMs = 15_000, now = new Date() } = {}) {
   const findings = [];
+  const notCalled = [];
+  /** Tools called only by the entrypoints step (with {}), e.g. an app-only tool a host can open. */
+  const calledWithEmpty = new Set();
   /** Not called at all: destructive, not named in `calls`, and no --allow-destructive. */
   const spared = (tool) => isDestructive(tool) && !allowDestructive && !Object.hasOwn(calls, tool.name);
   const { tools } = await client.listTools();
   const uiTools = tools.filter((t) => uiUriOf(t));
   const modelUiTools = uiTools.filter(isModelVisible);
+  const coverageOf = () => {
+    const skipped = new Set(notCalled.map((n) => n.tool));
+    for (const t of tools) {
+      if (modelUiTools.includes(t) || skipped.has(t.name) || calledWithEmpty.has(t.name)) continue;
+      notCalled.push({ tool: t.name, reason: uiUriOf(t) ? 'app-only' : 'no-view', view: !!uiUriOf(t) });
+    }
+    return { tools: tools.length, called: tools.length - notCalled.length, notCalled };
+  };
+  const unknownCalls = callsProblems(calls, tools, callSources);
 
   if (!uiTools.length) {
     findings.push(finding('ui-tool', 'fail', 'No tool declares a UI', `${tools.length} tool(s), none with _meta.ui.resourceUri`, FIX.ui));
-    return { findings, tools, views: new Map(), results: new Map() };
+    findings.push(...unknownCalls);
+    return { findings, tools, views: new Map(), results: new Map(), coverage: coverageOf() };
   }
   findings.push(finding('ui-tool', 'pass', `${uiTools.length} of ${tools.length} tool(s) declare a UI`, uiTools.map((t) => `${t.name} -> ${uiUriOf(t)}`).join(', ')));
   // The deprecated flat key: a line only when a tool relies on it (or it disagrees with the new key).
@@ -177,6 +230,7 @@ export async function protocolChecks(client, { calls = {}, allowDestructive = fa
   const results = new Map();
   for (const tool of modelUiTools) {
     if (spared(tool)) {
+      notCalled.push({ tool: tool.name, reason: 'destructive', view: true });
       findings.push(finding('tool-call', 'skip', `${tool.name} not called: it declares destructiveHint: true`,
         `pass --call ${tool.name}=<json> (or --calls) to test it with arguments you choose, or --allow-destructive to let the check call it with generated ones`));
       continue;
@@ -241,6 +295,7 @@ export async function protocolChecks(client, { calls = {}, allowDestructive = fa
       const earlier = results.get(tool.name);
       let r = earlier && JSON.stringify(earlier.args) === '{}' ? earlier.result : undefined;
       try {
+        calledWithEmpty.add(tool.name);
         r ??= await client.callTool({ name: tool.name, arguments: {} }, { timeout: timeoutMs });
         if (r.isError) problems.push({ level: 'fail', text: `called with {} as a host opens it, it returned an error: ${textOf(r).slice(0, 160)}` });
       } catch (e) {
@@ -277,5 +332,16 @@ export async function protocolChecks(client, { calls = {}, allowDestructive = fa
     } else findings.push(finding('oversized-input', 'pass', `${what} refused in ${ms.toFixed(0)} ms, ${size} bytes back`));
   }
 
-  return { findings, tools, views, results };
+  // Coverage: a UI tool the model can call and the check did not is untested, result and view.
+  const coverage = coverageOf();
+  const untested = coverage.notCalled.filter((n) => n.reason === 'destructive');
+  if (untested.length) {
+    const reasons = [...new Set(untested.map((n) => n.reason))];
+    const names = (r) => untested.filter((n) => n.reason === r).map((n) => n.tool);
+    const fix = `For ${reasons.map((r) => `${names(r).join(', ')}: ${FIX.coverage[r]}`).join('; for ')}.`;
+    findings.push(finding('coverage', 'warn', `${untested.length} of ${modelUiTools.length} UI tool(s) never called: their results and views went untested`,
+      untested.map((n) => `${n.tool} (${NOT_CALLED[n.reason]})`).join(', '), fix));
+  }
+  findings.push(...unknownCalls);
+  return { findings, tools, views, results, coverage };
 }
