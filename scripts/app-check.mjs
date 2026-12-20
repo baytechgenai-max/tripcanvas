@@ -28,6 +28,7 @@ import { appendFileSync, readFileSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { protocolChecks } from './app-check/checks.mjs';
+import { explainHttp, explainStdio, watchServer } from './app-check/connect.mjs';
 import { EXIT, escapeData, escapeProperty, exitCodeFor, githubReport, jsonError, jsonReport, neutralizeCommands, report, stepSummary } from './app-check/output.mjs';
 import { CHECKER, summarize, uiUriOf } from './app-check/rules.mjs';
 
@@ -121,11 +122,25 @@ async function connect(opts) {
   const { Client, StreamableHTTPClientTransport } = await import('@modelcontextprotocol/client');
   const client = new Client({ name: CHECKER.name, version: CHECKER.version });
   if (opts.url) {
-    await client.connect(new StreamableHTTPClientTransport(new URL(opts.url)));
-  } else {
-    const { StdioClientTransport } = await import('@modelcontextprotocol/client/stdio');
-    const transport = new StdioClientTransport({ command: opts.command, args: opts.args, env: process.env, stderr: 'pipe' });
+    try {
+      await client.connect(new StreamableHTTPClientTransport(new URL(opts.url)));
+    } catch (e) {
+      await client.close().catch(() => {});
+      throw Object.assign(new Error(explainHttp(e, opts.url)), { cause: e });
+    }
+    return client;
+  }
+  const { StdioClientTransport } = await import('@modelcontextprotocol/client/stdio');
+  const transport = new StdioClientTransport({ command: opts.command, args: opts.args, env: process.env, stderr: 'pipe' });
+  // Keep the end of the server's stderr and how it exited: when it dies before answering, that is the reason.
+  const watch = watchServer(transport);
+  try {
     await client.connect(transport);
+  } catch (e) {
+    const explained = await explainStdio(e, watch, { command: opts.command, args: opts.args, verbose: opts.verbose });
+    await client.close().catch(() => {});
+    await transport.close().catch(() => {});
+    throw Object.assign(new Error(explained), { cause: e });
   }
   return client;
 }
