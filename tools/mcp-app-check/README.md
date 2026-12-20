@@ -24,7 +24,10 @@ check did not apply):
   descriptions and read-only / destructive hints; inputs have size limits; results carry text for
   the model and `structuredContent` for the view; an oversized field is refused fast.
 - **View (`--render`):** it completes `ui/initialize`, draws the result, shows an error result
-  instead of throwing, makes no request a host would block, and logs no console errors.
+  instead of throwing, makes no request a host would block, and logs no console errors. Then it
+  is loaded again in a phone-width frame (360 px) with the host context a phone host sends
+  (`platform: "mobile"`, touch, the container's width) and must not be wider than its frame (a
+  warning that names the element sticking out).
 - **ext-apps 2.2.0 (2026-12-16), only where an App uses them** (an App that does not gets no
   line for them):
   - *entrypoints* (`_meta.ui.entrypoints` on a tool): a list of objects with a string `type`;
@@ -120,7 +123,7 @@ or changes meaning (new fields can be added within a version).
   `display-modes`, `view-size`, `tool-description`, `tool-annotations`, `input-limits`,
   `tool-call`, `text-fallback`, `structured-content`, `entrypoints`, `oversized-input`, and with
   `--render` `view-init`, `view-display-modes`, `view-render`, `error-result`, `view-network`,
-  `view-errors`, `view-state`. Some ids repeat (once per view or tool); `display-modes`,
+  `view-errors`, `view-state`, `view-width`. Some ids repeat (once per view or tool); `display-modes`,
   `entrypoints`, `view-display-modes` and `view-state` appear only for an App that uses them.
 - `options` also has `allowDestructive` (added 2026-12-19, within version 1).
 - When the check cannot run, the object is

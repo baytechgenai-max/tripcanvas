@@ -38,6 +38,9 @@ const contexts: Json[] = [];
 // what the view gets back as hostContext.viewState. Without it the host behaves as before.
 const viewStateOffer = (window as any).HOST_VIEW_STATE as { maxBytes: number; saved?: Json | null; readOnly?: boolean } | undefined;
 const viewStates: (Json | null)[] = [];
+// More host context, when the page sets HOST_CONTEXT before this script runs (`npm run check:app`
+// does for its phone-width pass: platform "mobile", touch, the container's width).
+const contextExtra = ((window as any).HOST_CONTEXT ?? {}) as Record<string, Json>;
 
 const bridge = new AppBridge(
   null,
@@ -55,6 +58,7 @@ const bridge = new AppBridge(
       theme: (window as any).HOST_THEME ?? 'dark',
       availableDisplayModes: ['inline', 'fullscreen'],
       ...(viewStateOffer ? { viewState: viewStateOffer.saved ?? null } : {}),
+      ...contextExtra,
     },
   } as any,
 );

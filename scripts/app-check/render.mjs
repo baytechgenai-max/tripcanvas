@@ -21,6 +21,19 @@ function offerViewState(page, saved) {
   }, { maxBytes: VIEW_STATE_MAX_BYTES, saved });
 }
 
+/**
+ * The phone-width pass: the view is loaded again in a frame this wide (a phone in portrait), with
+ * the host context a phone host sends (`platform: "mobile"`, touch, no hover, the container's
+ * width; MCP Apps' McpUiHostContext, ext-apps 2.2.0), and must not be wider than its frame.
+ */
+export const PHONE_WIDTH = 360;
+export const PHONE_HEIGHT = 700;
+export const PHONE_CONTEXT = {
+  platform: 'mobile',
+  deviceCapabilities: { touch: true, hover: false },
+  containerDimensions: { width: PHONE_WIDTH, maxHeight: PHONE_HEIGHT },
+};
+
 function sameList(a, b) {
   return a.length === b.length && a.every((x) => b.includes(x));
 }
@@ -261,6 +274,61 @@ async function afterInit({ page, frame, view, tool, args, result, errors, uncaug
   // with that state handed back, as a host does after a reload. Checked only when it saves.
   const saves = await page.evaluate(() => window.host.viewStates ?? []).catch(() => []);
   if (saves.length) findings.push(await restoreCheck({ browser, base, saves, args, result, timeoutMs, loadTimeoutMs, verbose }));
+  // 7. A phone-width frame: the view, loaded fresh at that width, fits in it.
+  findings.push(await phoneWidthCheck({ browser, base, args, result, timeoutMs, loadTimeoutMs }));
+}
+
+/**
+ * How far a view sticks out of its frame: the document's width against the frame's, and the
+ * first element (in document order) that starts the overflow, for the detail. Runs in the view.
+ */
+function measureOverflow() {
+  const d = document.documentElement;
+  const frameWidth = d.clientWidth;
+  const contentWidth = Math.max(d.scrollWidth, document.body?.scrollWidth ?? 0);
+  let culprit = null;
+  if (contentWidth > frameWidth + 1) {
+    for (const el of document.body?.querySelectorAll('*') ?? []) {
+      const r = el.getBoundingClientRect();
+      const parent = el.parentElement?.getBoundingClientRect();
+      if (r.width > 0 && r.right > frameWidth + 1 && (!parent || parent.right <= frameWidth + 1 || el.parentElement === document.body)) {
+        const cls = typeof el.className === 'string' && el.className.trim() ? `.${el.className.trim().split(/\s+/).slice(0, 2).join('.')}` : '';
+        culprit = { tag: `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ''}${cls}`, width: Math.round(r.width), right: Math.round(r.right) };
+        break;
+      }
+    }
+  }
+  return { frameWidth, contentWidth, culprit };
+}
+
+/** Load the view in a phone-width frame, draw the same result, and measure its width. */
+async function phoneWidthCheck({ browser, base, args, result, timeoutMs, loadTimeoutMs }) {
+  const fix = 'Let the layout shrink with its frame: no fixed widths over about 320 px, `max-width: 100%` on images, canvases and video, wide tables in a wrapper with `overflow-x: auto`, a canvas sized from its container (a ResizeObserver) rather than a constant. The host context says `platform: "mobile"` and gives `containerDimensions` on a phone.';
+  const page = await browser.newPage({ viewport: { width: PHONE_WIDTH, height: PHONE_HEIGHT }, hasTouch: true });
+  try {
+    page.setDefaultTimeout(timeoutMs);
+    await page.addInitScript((extra) => {
+      if (window === window.top) window.HOST_CONTEXT = extra;
+    }, PHONE_CONTEXT);
+    await openHost(page, base, loadTimeoutMs);
+    const ready = await page
+      .evaluate((ms) => Promise.race([window.host.ready.then(() => true), new Promise((r) => setTimeout(() => r(false), ms))]), timeoutMs)
+      .catch(() => false);
+    const frame = page.frames().find((f) => f.url().endsWith('/view.html'));
+    if (!ready || !frame) return finding('view-width', 'skip', `Phone width not measured: the view did not connect again in a ${PHONE_WIDTH} px frame`);
+    await page.evaluate(({ args, result }) => window.host.input(args).then(() => window.host.raw(result)), { args, result });
+    // Let it draw: two frames, then a moment for layout that waits on a timer or a ResizeObserver.
+    await frame.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 500)))));
+    const m = await frame.evaluate(measureOverflow);
+    if (m.contentWidth > m.frameWidth + 1) {
+      const where = m.culprit ? `<${m.culprit.tag}> is ${m.culprit.width} px wide and ends at ${m.culprit.right} px` : 'the document is wider than its frame';
+      return finding('view-width', 'warn', `The view is ${m.contentWidth} px wide in a ${m.frameWidth} px frame (phone width)`,
+        `${where}; on a phone the user scrolls sideways or the host cuts it off`, fix);
+    }
+    return finding('view-width', 'pass', `The view fits a ${PHONE_WIDTH} px frame (phone width)`);
+  } finally {
+    await page.close().catch(() => {});
+  }
 }
 
 /** Load the view again with the last state it saved, then draw the same result: it must not throw. */

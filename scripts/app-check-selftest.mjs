@@ -40,7 +40,7 @@ const result = { content: [{ type: 'text', text: 'The word is hi.' }], structure
 const client = { async callTool() { return result; } };
 
 const cases = [
-  ['a correct view', good, {}, { 'view-init': 'pass', 'view-render': 'pass', 'error-result': 'pass', 'view-network': 'pass', 'view-errors': 'pass' }],
+  ['a correct view', good, {}, { 'view-init': 'pass', 'view-render': 'pass', 'error-result': 'pass', 'view-network': 'pass', 'view-errors': 'pass', 'view-width': 'pass' }],
   // The official examples set app.onerror = console.error; the SDK catches a handler's exception and hands it there.
   ['throws on an error result', `app.onerror = console.error; app.ontoolresult = (r) => { const { word } = r.structuredContent; out.textContent = 'Word: ' + word; };`, {},
     { 'error-result': 'fail' }],
@@ -53,6 +53,13 @@ const cases = [
   ['logs a console error while rendering', `${good} console.error('something broke');`, {}, { 'view-errors': 'fail' }],
   ['ignores the result', `app.ontoolresult = () => {};`, {}, { 'view-render': 'warn' }],
   ['never connects to the host', good, {}, { 'view-init': 'fail' }, { connect: false }],
+  // 2026-12-20: the view loaded again in a phone-width frame (360 px) with a phone host's context.
+  ['is wider than a phone (a fixed 800 px layout)', `${good} const w = document.createElement('div'); w.className = 'board'; w.style.width = '800px'; w.textContent = 'wide'; document.body.append(w);`, {},
+    { 'view-width': 'warn', 'view-render': 'pass' }, { detail: { 'view-width': /^<div\.board> is 800 px wide and ends at 80\d px/ } }],
+  ['scrolls a wide table inside its own box', `${good} const box = document.createElement('div'); box.style.overflowX = 'auto'; const t = document.createElement('div'); t.style.width = '800px'; t.textContent = 'wide'; box.append(t); document.body.append(box);`, {},
+    { 'view-width': 'pass' }],
+  ['narrows its layout when the host says platform mobile', good, {}, { 'view-width': 'pass' },
+    { after: `const w = document.createElement('div'); w.style.width = app.getHostContext()?.platform === 'mobile' ? '100%' : '800px'; w.textContent = 'adaptive'; document.body.append(w);` }],
   // ext-apps 2.2.0: view state and display modes, checked only when the view uses them.
   ['saves its state and loads again from it', good, {},
     { 'view-state': 'pass', 'view-errors': 'pass' },
@@ -67,7 +74,10 @@ const cases = [
 
 let failed = 0;
 const t0 = performance.now();
+// SELFTEST_ONLY=<text> runs only the cases whose name contains it (while working on one check).
+const only = process.env.SELFTEST_ONLY;
 for (const [name, body, contentExtra, expect, opts] of cases) {
+  if (only && !name.includes(only)) continue;
   let findings = [];
   let got = {};
   try {
@@ -81,6 +91,7 @@ for (const [name, body, contentExtra, expect, opts] of cases) {
     });
     got = Object.fromEntries(findings.map((f) => [f.id, f.level]));
     for (const [id, level] of Object.entries(expect)) assert.equal(got[id], level, `${id}: expected ${level}, got ${got[id]}`);
+    for (const [id, re] of Object.entries(opts?.detail ?? {})) assert.match(findings.find((f) => f.id === id)?.detail ?? '', re, `${id}: detail`);
     for (const f of findings) if (f.level === 'fail' || f.level === 'warn') assert.ok(f.fix, `${f.id} has no fix`);
     // A view that does not use a 2.2.0 feature gets no line for it.
     for (const id of ['view-state', 'view-display-modes']) if (!(id in expect)) assert.equal(got[id], undefined, `${id} reported for a view that does not use it`);
@@ -92,8 +103,8 @@ for (const [name, body, contentExtra, expect, opts] of cases) {
 }
 // The check's own failure (its host page never loads; here a 1 ms bound) is an error the CLI turns
 // into exit 2 and the --json error object, not an uncaught exception (QA 2026-12-19, B-5).
-const total = cases.length + 1;
-try {
+const total = only ? cases.filter(([name]) => name.includes(only)).length : cases.length + 1;
+if (!only) try {
   const html = await view(good);
   const outcome = await renderChecks({
     client, view: { html, content: { uri: 'ui://fixture/view.html', mimeType: MCP_APP_MIME, text: html } }, tool: 'show_word', args: { word: 'hi' }, result, loadTimeoutMs: 1,

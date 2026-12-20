@@ -1,5 +1,22 @@
 # mcp-app-check findings: official examples and the portfolio's Apps
 
+## 2026-12-20: the view at phone width (`view-width`)
+
+New with `--render`: the view is loaded again in a 360 px frame (a phone in portrait) with the
+host context a phone host sends (`platform: "mobile"`, touch, no hover, `containerDimensions`;
+MCP Apps' `McpUiHostContext`), draws the same result, and must not be wider than its frame. A
+warning, naming the first element that sticks out.
+
+Run on the 20 published official examples that start over stdio
+(`@modelcontextprotocol/server-*` 2.2.0, arguments generated from the schema):
+
+- **19 fit** in 360 px.
+- **`transcript`**: `WARN The view is 376 px wide in a 360 px frame (phone width)`, detail
+  `<div.controls-right> is 198 px wide and ends at 376 px`: its control row does not wrap.
+
+TripCanvas fits (`npm run check:app`: 21 of 21 pass). A warning, not a failure: a host may scale
+or scroll an inline frame, and 360 px is one phone width, not every host's.
+
 ## 2026-12-19 rerun (check 0.2.0: generated arguments, ext-apps 2.2.0 checks)
 
 Run with the final code of branch `r4/check` (`scripts/app-check.mjs --render --json`, in a `/tmp`

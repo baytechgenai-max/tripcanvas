@@ -48,7 +48,10 @@ went wrong. Every finding is PASS / WARN / FAIL with its fix:
   size limit; results carry text for the model **and** `structuredContent` for the view; one field
   over its limit is refused, fast and without echoing the input.
 - **View (`--render`):** it completes `ui/initialize`, draws the result, shows an error result
-  instead of throwing, makes no request a host would block, and logs no console errors.
+  instead of throwing, makes no request a host would block, and logs no console errors. Then it
+  is loaded again in a phone-width frame (360 px) with the host context a phone host sends
+  (`platform: "mobile"`, touch, the container's width) and must not be wider than its frame (a
+  warning that names the element sticking out).
 - **ext-apps 2.2.0 (2026-12-16), where an App uses them:** entrypoints (well-formed, and the tool
   answers `{}` as a host opens it), display modes on the resource (known modes, the preferred one
   listed, the same list in the view's capabilities), and view state (a view that saves state is
@@ -77,7 +80,7 @@ writes a step summary. Exit status: 0 nothing failed, 1 a check failed (or warne
 under `--json` still one JSON error object). A composite GitHub Action runs it from this repository, with no npm
 package (`uses: baytechgenai-max/tripcanvas/tools/mcp-app-check@<commit sha>`); the copy-paste
 workflow is in [tools/mcp-app-check](tools/mcp-app-check/README.md#in-github-actions). TripCanvas runs the check on itself (`npm run check:app`:
-20 of 20 pass, about 3 s), and the fork skeleton ships it.
+21 of 21 pass, about 3 s), and the fork skeleton ships it.
 
 **How it compares.** It is not the only checker. [`mcp-app-debug`](https://www.npmjs.com/package/mcp-app-debug)
 renders the view through App Bridge in a browser with 8 PASS/FAIL checks (real CSP header,
@@ -92,8 +95,9 @@ Inspector has an App review recipe (`--app-info` plus a render link you write as
 against). What this check adds: input size limits and an oversized-field refusal test,
 read-only / destructive hints (MCPJam's SDK has an eval assertion for those, outside its
 `apps conformance`), text for the model plus `structuredContent`, whether the view
-shows an error result instead of throwing, a fix sentence per finding, and its findings on the
-official examples. It does not grade hosts, test the 2026-07-28 stateless protocol revision, or
+shows an error result instead of throwing, whether it fits a phone-width frame (not found as a
+check in MCPJam's CLI and SDK, `mcp-app-debug` 0.10.1 or `mcp-app-lint` 0.1.8, their packages read
+on 2026-12-20), a fix sentence per finding, and its findings on the official examples. It does not grade hosts, test the 2026-07-28 stateless protocol revision, or
 emit JUnit / SARIF.
 
 **Limits, plainly:** it checks against the official `AppBridge` in headless Chrome, not inside
