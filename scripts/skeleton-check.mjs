@@ -7,11 +7,11 @@
 // Usage: node scripts/skeleton-check.mjs [--keep]   (--keep leaves the folder and prints its path)
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DOMAIN_ALLOWED, DOMAIN_WORDS, makeSkeleton } from './make-skeleton.mjs';
+import { makeSkeleton, scanSkeleton } from './make-skeleton.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const keep = process.argv.includes('--keep');
@@ -19,31 +19,12 @@ const tmp = mkdtempSync(join(tmpdir(), 'tc-skeleton-'));
 const app = join(tmp, 'hello-app');
 let code = 0;
 
-/** Credits to TripCanvas are allowed (MIT notice, "copied from"); nothing else of the domain is. */
-const CREDITS = [/TripCanvas\s+contributors/g, /Copied\s+from\s+TripCanvas/g, /kept\s+from\s+TripCanvas/g, /TripCanvas\s+reference\s+skeleton/g, /`scripts\/make-skeleton\.mjs`\s+in\s+TripCanvas/g];
-
-function* files(dir) {
-  for (const name of readdirSync(dir)) {
-    if (name === 'node_modules' || name === 'dist') continue;
-    const p = join(dir, name);
-    if (statSync(p).isDirectory()) yield* files(p);
-    else yield p;
-  }
-}
-
 try {
   makeSkeleton(app, { name: 'hello-app', title: 'Hello App' });
   symlinkSync(join(root, 'node_modules'), join(app, 'node_modules'), 'dir');
 
-  const written = [...files(app)].map((p) => relative(app, p)).sort();
-  const leftovers = [];
-  for (const file of written) {
-    let text = readFileSync(join(app, file), 'utf8');
-    for (const credit of [...CREDITS, ...DOMAIN_ALLOWED]) text = text.replace(credit, '');
-    const m = DOMAIN_WORDS.exec(text);
-    if (m) leftovers.push(`${file}: "${text.slice(Math.max(0, m.index - 30), m.index + 30).replace(/\s+/g, ' ')}"`);
-    assert.ok(!/__APP__|__TITLE__|__DEPENDENCIES__/.test(text), `${file} still has a placeholder`);
-  }
+  const { files: written, leftovers, placeholders } = scanSkeleton(app);
+  assert.deepEqual(placeholders, [], `placeholders left in: ${placeholders.join(', ')}`);
   assert.deepEqual(leftovers, [], `travel-domain words reached the skeleton:\n${leftovers.join('\n')}`);
   console.log(`skeleton: ${written.length} files, no travel-domain code (${written.join(', ')})`);
 

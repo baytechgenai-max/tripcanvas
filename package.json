@@ -6,11 +6,16 @@
   "description": "TripCanvas - plan trips on a live globe inside your AI chat. An offline-first travel MCP App with zero API keys.",
   "license": "MIT",
   "bin": {
-    "mcp-app-check": "scripts/app-check.mjs"
+    "mcp-app-check": "scripts/cli.mjs"
   },
   "files": [
+    "scripts/cli.mjs",
     "scripts/app-check.mjs",
-    "scripts/app-check/"
+    "scripts/app-check/",
+    "scripts/create-app.mjs",
+    "scripts/make-skeleton.mjs",
+    "scripts/free-port.mjs",
+    "scripts/skeleton/"
   ],
   "workspaces": [
     "backend",
@@ -51,6 +56,7 @@
     "check:app:package": "node scripts/app-check-package-check.mjs",
     "precheck:app:git": "node scripts/ensure-built.mjs",
     "check:app:git": "node scripts/app-check-git-check.mjs",
+    "check:create": "node scripts/create-git-check.mjs",
     "prepare": "node scripts/app-check-prepare.mjs"
   },
   "dependencies": {

@@ -9,10 +9,20 @@
 // dependencies in its temporary clone) and packs only the `files` of package.json: the check and
 // this host.js. It also runs after `npm install` / `npm ci` here, where the file is unused
 // (scripts/app-check/render.mjs bundles host.ts itself while host.ts is next to it) and ignored by git.
+//
+// It also saves what `create` (scripts/create-app.mjs) takes from the rest of the repository, which
+// the pack leaves out: the dependency versions and the AppBridge host's source, in
+// scripts/skeleton/sources.json (gitignored), so that
+//
+//   npx -y github:baytechgenai-max/tripcanvas#<commit> create my-app
+//
+// writes the same App as `npm run skeleton` in a clone of that commit.
 import { writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { SOURCES_FILE, skeletonSources } from './make-skeleton.mjs';
 
 const root = resolve(import.meta.dirname, '..');
+writeFileSync(SOURCES_FILE, `${JSON.stringify(skeletonSources({ fromRepo: true }), null, 2)}\n`);
 let esbuild;
 try {
   esbuild = await import('esbuild');

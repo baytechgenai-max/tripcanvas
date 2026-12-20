@@ -241,9 +241,12 @@ function onUncaught(e) {
   process.stdout.write('', () => process.exit(EXIT.usage));
 }
 
-// Node resolves the main module through symlinks (on macOS /tmp is /private/tmp); argv[1] does not.
-if (process.argv[1] && realpathSync(resolve(process.argv[1])) === fileURLToPath(import.meta.url)) {
+/** Runs the check on process.argv, as `node scripts/app-check.mjs` does (scripts/cli.mjs calls it too). */
+export async function run() {
   process.on('uncaughtException', onUncaught);
   process.on('unhandledRejection', onUncaught);
   await main();
 }
+
+// Node resolves the main module through symlinks (on macOS /tmp is /private/tmp); argv[1] does not.
+if (process.argv[1] && realpathSync(resolve(process.argv[1])) === fileURLToPath(import.meta.url)) await run();

@@ -9,7 +9,7 @@
 //   (scripts/app-check.mjs, scripts/app-check/) and the dependency versions.
 // What it writes from scripts/skeleton/template/: the server, the view, the tests, the configs.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -25,6 +25,21 @@ export const DOMAIN_ALLOWED = [/if \(has\('city', 'destination', [^\n]*\)\) retu
 
 function readPackage(path) {
   return JSON.parse(readFileSync(join(root, path), 'utf8'));
+}
+
+/**
+ * Where the TripCanvas parts come from. In this repository: its package.json files and
+ * scripts/e2e/host.ts, read as they are now. In an install from git (`npx github:...#<commit> create`,
+ * which packs only the `files` of package.json), those are not there: `prepare`
+ * (scripts/app-check-prepare.mjs) saved them to this file, from the same commit.
+ */
+export const SOURCES_FILE = join(root, 'scripts', 'skeleton', 'sources.json');
+
+/** The dependency versions and the raw AppBridge host, from the repository or from SOURCES_FILE. */
+export function skeletonSources({ fromRepo = existsSync(join(root, 'backend', 'package.json')) } = {}) {
+  if (fromRepo) return { dependencies: dependencies(), host: readFileSync(join(root, 'scripts', 'e2e', 'host.ts'), 'utf8') };
+  if (!existsSync(SOURCES_FILE)) throw new Error(`${SOURCES_FILE} is missing: run \`node scripts/app-check-prepare.mjs\` (npm runs it on install)`);
+  return JSON.parse(readFileSync(SOURCES_FILE, 'utf8'));
 }
 
 /** Versions as TripCanvas pins them, for the packages the skeleton uses. */
@@ -62,8 +77,8 @@ function dependencies() {
 }
 
 /** The AppBridge host from TripCanvas's e2e, with its TripCanvas-specific comments made generic. */
-function host(name) {
-  let src = readFileSync(join(root, 'scripts', 'e2e', 'host.ts'), 'utf8');
+function host(raw, name) {
+  let src = raw;
   src = src.slice(src.indexOf('import '));
   src = src.replace(/\/\*\*\n \* One tool call to the server\.[\s\S]*?\*\/\n/, [
     '/**',
@@ -83,6 +98,36 @@ function host(name) {
   ].join('\n');
 }
 
+/** Credits to TripCanvas are allowed (MIT notice, "copied from"); nothing else of the domain is. */
+export const CREDITS = [/TripCanvas\s+contributors/g, /Copied\s+from\s+TripCanvas/g, /kept\s+from\s+TripCanvas/g, /TripCanvas\s+reference\s+skeleton/g, /`scripts\/make-skeleton\.mjs`\s+in\s+TripCanvas/g];
+
+function* sourceFiles(dir) {
+  for (const entry of readdirSync(dir)) {
+    if (entry === 'node_modules' || entry === 'dist') continue;
+    const p = join(dir, entry);
+    if (statSync(p).isDirectory()) yield* sourceFiles(p);
+    else yield p;
+  }
+}
+
+/**
+ * Scans a written skeleton (node_modules and dist left out): every file relative to `dir`, the
+ * travel-domain words found outside the credits ("file: context"), and files with a placeholder left.
+ */
+export function scanSkeleton(dir) {
+  const files = [...sourceFiles(dir)].map((p) => relative(dir, p).split(sep).join('/')).sort();
+  const leftovers = [];
+  const placeholders = [];
+  for (const file of files) {
+    let text = readFileSync(join(dir, file), 'utf8');
+    if (/__APP__|__TITLE__|__DEPENDENCIES__/.test(text)) placeholders.push(file);
+    for (const credit of [...CREDITS, ...DOMAIN_ALLOWED]) text = text.replace(credit, '');
+    const m = DOMAIN_WORDS.exec(text);
+    if (m) leftovers.push(`${file}: "${text.slice(Math.max(0, m.index - 30), m.index + 30).replace(/\s+/g, ' ')}"`);
+  }
+  return { files, leftovers, placeholders };
+}
+
 export function makeSkeleton(out, { name = 'hello-app', title = 'Hello App' } = {}) {
   if (!/^[a-z][a-z0-9-]*$/.test(name)) throw new Error(`--name must be lower-case letters, digits and dashes, got "${name}"`);
   if (/[`$\\'"<>]/.test(title)) throw new Error('--title cannot contain quotes, backticks, backslashes, $ or angle brackets');
@@ -100,7 +145,8 @@ export function makeSkeleton(out, { name = 'hello-app', title = 'Hello App' } = 
   };
   walk(out);
 
-  const deps = dependencies();
+  const sources = skeletonSources();
+  const deps = sources.dependencies;
   const pkg = JSON.parse(readFileSync(join(out, 'package.json.tmpl'), 'utf8'));
   pkg.dependencies = deps.dependencies;
   pkg.devDependencies = deps.devDependencies;
@@ -110,7 +156,7 @@ export function makeSkeleton(out, { name = 'hello-app', title = 'Hello App' } = 
   renameSync(join(out, 'gitignore'), join(out, '.gitignore'));
 
   mkdirSync(join(out, 'scripts', 'e2e'), { recursive: true });
-  writeFileSync(join(out, 'scripts', 'e2e', 'host.ts'), host(name));
+  writeFileSync(join(out, 'scripts', 'e2e', 'host.ts'), host(sources.host, name));
   cpSync(join(root, 'scripts', 'free-port.mjs'), join(out, 'scripts', 'free-port.mjs'));
   // The MCP App check, as is: `npm run check:app` in the skeleton runs it against the skeleton's server.
   cpSync(join(root, 'scripts', 'app-check.mjs'), join(out, 'scripts', 'app-check.mjs'));

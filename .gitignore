@@ -10,3 +10,4 @@ backend/assets/
 .web-demo/
 tools/mcp-app-check/dist/
 scripts/app-check/host.js
+scripts/skeleton/sources.json
