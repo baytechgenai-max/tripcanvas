@@ -538,8 +538,8 @@ Be aware of what this dataset is:
 - The 20 cities added on 2026-12-21 (the Balkans, the Nordic and Baltic capitals, Berlin, Krakow,
   the Andes, central Vietnam, Casablanca and Rabat) cite a public source for their coordinates,
   climate, daily costs and, where one was found, each sight's price and closing days
-  ([data/sources/](data/sources/2026-12-21-new-cities.json)); a third of their sight prices found
-  no source and are estimates, and durations and descriptions are editorial.
+  ([data/sources/](data/sources/2026-12-21-new-cities.json)); 66 of their 251 sight prices found
+  no source (an official site or a Wikivoyage listing) and are estimates, and durations and descriptions are editorial.
 - Train times come from a small graph of direct services. 53 of its 59 links take the fastest
   regular service's time from a published source (Wikivoyage or Wikipedia, at a recorded page
   revision: [data/sources/](data/sources/2026-12-21-rail.json)); 6 found none and are

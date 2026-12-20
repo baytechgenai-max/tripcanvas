@@ -1,5 +1,5 @@
 {
- "about": "Where each fact in the cities added on 2026-12-21 came from (logs/2026-12-21-r11-new-cities.md). Coordinates: the Wikipedia article primary coordinates (or Wikidata P625); three sights were then moved to the Wikidata point by a reviewed correction (scripts/verify/corrections.json). Climate: Open-Meteo Historical Weather API (ERA5 reanalysis), daily maximum temperature averaged per month over 2015-2024; rainy day = at least 1 mm of precipitation, mean days per month. Daily costs: the tiers of an anchor city already in the dataset, scaled by the World Bank price level of private consumption (PA.NUS.PRVT.PP / PA.NUS.FCRF, 2024) of the two countries; the anchor tiers are themselves planning estimates. Sight costs and closing days: the sight's listing on English Wikivoyage (price and hours, converted to USD at the exchangerate-api.com open rates of 2026-12-20), 0 for public places with no admission, or an editorial estimate where no source was found (marked estimate). Durations, best times, tags, blurbs and tips are editorial. Verification status per sight is in data/verification/.",
+ "about": "Where each fact in the cities added on 2026-12-21 came from (logs/2026-12-21-r11-new-cities.md). Coordinates: the Wikipedia article primary coordinates (or Wikidata P625); three sights were then moved to the Wikidata point by a reviewed correction (scripts/verify/corrections.json). Climate: Open-Meteo Historical Weather API (ERA5 reanalysis), daily maximum temperature averaged per month over 2015-2024; rainy day = at least 1 mm of precipitation, mean days per month. Daily costs: the tiers of an anchor city already in the dataset, scaled by the World Bank price level of private consumption (PA.NUS.PRVT.PP / PA.NUS.FCRF, 2024) of the two countries; the anchor tiers are themselves planning estimates. Sight costs and closing days: the sight's listing on English Wikivoyage (price and hours, converted to USD at the exchangerate-api.com open rates of 2026-12-20), 0 for public places with no admission, or an editorial estimate where no source was found (marked estimate). On 2026-12-21 (branch r13/trip-data) 19 estimates were replaced by the adult admission on the sight's official site (retrieved that day) or a dated Wikivoyage listing on another page (a day-trip destination such as Wieliczka or Da Nang), converted at the same 2026-12-20 rates; those carry previous: estimate. Durations, best times, tags, blurbs and tips are editorial. Verification status per sight is in data/verification/.",
  "sources": {
   "climate": "https://open-meteo.com/en/docs/historical-weather-api",
   "priceLevel": "https://api.worldbank.org/v2/indicator/PA.NUS.PRVT.PP",
@@ -363,7 +363,11 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://mestrovic.hr/en/price-list/",
+      "retrieved": "2026-12-21",
+      "local": "12 EUR",
+      "note": "adults",
+      "previous": "estimate"
      }
     },
     "split-klis-fortress": {
@@ -487,7 +491,11 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://narodnimuzej.me/posjeta-njegosev-mauzolej/",
+      "retrieved": "2026-12-21",
+      "local": "8 EUR",
+      "note": "adults, the mausoleum with Njegoš's birth house; the national park's own entry fee is extra",
+      "previous": "estimate"
      }
     },
     "kotor-budva": {
@@ -901,7 +909,11 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://catedraldelima.org.pe/visitanos/",
+      "retrieved": "2026-12-21",
+      "local": "30 PEN",
+      "note": "foreign visitors (residents 20 soles)",
+      "previous": "estimate"
      },
      "closedDays": {
       "source": "https://en.wikivoyage.org/wiki/Lima",
@@ -933,7 +945,11 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://casadealiaga.com/visitas-turisticas/",
+      "retrieved": "2026-12-21",
+      "local": "35 PEN",
+      "note": "per person, guided visit",
+      "previous": "estimate"
      }
     },
     "lima-larco-museum": {
@@ -1220,7 +1236,11 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://teleferico.com.ec/horarios-y-tarifas/",
+      "retrieved": "2026-12-21",
+      "local": "9 USD",
+      "note": "adults, standard fare (5.25 with an Ecuadorian ID card)",
+      "previous": "estimate"
      }
     },
     "quito-mitad-del-mundo": {
@@ -1426,7 +1446,11 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://www.skycostanera.cl/es",
+      "retrieved": "2026-12-21",
+      "local": "25000 CLP",
+      "note": "adults (13+), daytime; 30,000 CLP at sunset",
+      "previous": "estimate"
      }
     },
     "santiago-museum-of-memory": {
@@ -1518,7 +1542,14 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://en.wikivoyage.org/wiki/Da_Nang",
+      "listing": "Ba Na Hill Station",
+      "listingLastEdit": "2025-02-26",
+      "pageRevision": 5464854,
+      "retrieved": "2026-12-21",
+      "local": "750000 VND",
+      "note": "adults",
+      "previous": "estimate"
      }
     },
     "hoi-an-dragon-bridge": {
@@ -1536,7 +1567,13 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://en.wikivoyage.org/wiki/Da_Nang",
+      "listing": "Museum of Cham Sculpture",
+      "listingLastEdit": "2024-08-29",
+      "pageRevision": 5464854,
+      "retrieved": "2026-12-21",
+      "local": "60000 VND",
+      "previous": "estimate"
      }
     },
     "hoi-an-hai-van-pass": {
@@ -1747,7 +1784,11 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://www.vasamuseet.se/en/visit/hours-and-admission",
+      "retrieved": "2026-12-21",
+      "local": "195 SEK",
+      "note": "adults January-April and October-December; 240 SEK May-September",
+      "previous": "estimate"
      }
     },
     "stockholm-skansen": {
@@ -1766,7 +1807,11 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://www.kungligaslotten.se/english/royal-palaces-and-sites/admission-charges.html",
+      "retrieved": "2026-12-21",
+      "local": "220 SEK",
+      "note": "adults, 2026; 240 SEK May-September",
+      "previous": "estimate"
      }
     },
     "stockholm-storkyrkan": {
@@ -1785,7 +1830,11 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://www.nobelprizemuseum.se/en/visit/",
+      "retrieved": "2026-12-21",
+      "local": "160 SEK",
+      "note": "adults",
+      "previous": "estimate"
      }
     },
     "stockholm-abba-the-museum": {
@@ -1794,7 +1843,11 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://abbathemuseum.com/en/prices-opening-hours",
+      "retrieved": "2026-12-21",
+      "local": "269 SEK",
+      "note": "adults, 2026 prices 269-349 SEK by day; the lowest",
+      "previous": "estimate"
      }
     },
     "stockholm-fotografiska": {
@@ -1824,7 +1877,11 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://www.modernamuseet.se/en/stockholm/",
+      "retrieved": "2026-12-21",
+      "local": "170 SEK",
+      "note": "regular ticket; free for 18 and under",
+      "previous": "estimate"
      },
      "closedDays": {
       "source": "https://en.wikivoyage.org/wiki/Stockholm",
@@ -1864,7 +1921,11 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://www.kungligaslotten.se/english/royal-palaces-and-sites/admission-charges.html",
+      "retrieved": "2026-12-21",
+      "local": "170 SEK",
+      "note": "adults, 2026",
+      "previous": "estimate"
      }
     }
    }
@@ -2422,7 +2483,11 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://tv-turm.de/",
+      "retrieved": "2026-12-21",
+      "local": "20 EUR",
+      "note": "standard ticket bought online, \"from\" price when available",
+      "previous": "estimate"
      }
     },
     "berlin-east-side-gallery": {
@@ -2521,7 +2586,11 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://www.spsg.de/schloesser-gaerten/objekt/schloss-sanssouci/",
+      "retrieved": "2026-12-21",
+      "local": "14 EUR",
+      "note": "Sanssouci Palace with a timed entry; concessions 10 EUR",
+      "previous": "estimate"
      }
     }
    }
@@ -2586,7 +2655,11 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow",
+      "retrieved": "2026-12-21",
+      "local": "45 PLN",
+      "note": "normal ticket, Rynek Underground branch",
+      "previous": "estimate"
      }
     },
     "krakow-wawel-castle": {
@@ -2625,7 +2698,11 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow",
+      "retrieved": "2026-12-21",
+      "local": "60 PLN",
+      "note": "normal ticket, Oskar Schindler's Enamel Factory branch",
+      "previous": "estimate"
      }
     },
     "krakow-collegium-maius": {
@@ -2665,7 +2742,13 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://en.wikivoyage.org/wiki/Wieliczka",
+      "listing": "Wieliczka Salt Mine",
+      "listingLastEdit": "2025-11-22",
+      "pageRevision": 5422550,
+      "retrieved": "2026-12-21",
+      "local": "143 PLN",
+      "previous": "estimate"
      }
     },
     "krakow-auschwitz": {
