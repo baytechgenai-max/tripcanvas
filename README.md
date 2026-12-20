@@ -11,7 +11,7 @@ tools, loads its view in the official `AppBridge` in headless Chrome and tells y
 would trip over, with the fix for each finding. No test to write. [Details](#check-your-mcp-app-in-one-command).
 
 ```bash
-npx -y github:baytechgenai-max/tripcanvas#6e414a8 --render -- node /path/to/your/server.js
+npx -y github:baytechgenai-max/tripcanvas#d7211c6 --render -- node /path/to/your/server.js
 ```
 
 **2. Start a new MCP App.** `create` writes a minimal App that already passes that check: one tool
@@ -19,7 +19,7 @@ with a view, stdio and Streamable HTTP, tests through a real MCP client, an `App
 test in headless Chrome, and the check itself. Nothing of travel in it. [Details](#start-a-new-mcp-app-in-one-command).
 
 ```bash
-npx -y github:baytechgenai-max/tripcanvas#1420ada create my-app
+npx -y github:baytechgenai-max/tripcanvas#d7211c6 create my-app
 cd my-app && npm install && npm run build && npm test && npm run check:app
 ```
 
@@ -35,7 +35,7 @@ installs the check from this repository, pinned to a commit (about 8 to 17 s fro
 details in [tools/mcp-app-check](tools/mcp-app-check/README.md)):
 
 ```bash
-npx -y github:baytechgenai-max/tripcanvas#6e414a8 --render -- node /path/to/your/server.js
+npx -y github:baytechgenai-max/tripcanvas#d7211c6 --render -- node /path/to/your/server.js
 ```
 
 Or from a clone, with no build step:
@@ -148,7 +148,7 @@ repository, as `uses:` gets it). TripCanvas's own CI runs the Action on itself o
 ## Start a new MCP App in one command
 
 ```bash
-npx -y github:baytechgenai-max/tripcanvas#1420ada create my-app
+npx -y github:baytechgenai-max/tripcanvas#d7211c6 create my-app
 cd my-app
 npm install
 npm run build

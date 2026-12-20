@@ -13,7 +13,7 @@ The package is **not on npm yet**. Without it, `npx` runs the same check straigh
 no clone (Node.js 20 or newer, and `git` on the PATH):
 
 ```bash
-npx -y github:baytechgenai-max/tripcanvas#6e414a8 --render -- node path/to/your/server.js
+npx -y github:baytechgenai-max/tripcanvas#d7211c6 --render -- node path/to/your/server.js
 ```
 
 npm fetches that commit, runs `npm install` and `prepare` in a temporary copy (which bundles the

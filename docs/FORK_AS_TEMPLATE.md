@@ -19,7 +19,7 @@ One command, no clone (Node.js 20 or newer; `npx` installs this repository from 
 commit, and runs its `create`):
 
 ```bash
-npx -y github:baytechgenai-max/tripcanvas#1420ada create my-app   # --name my-app --title "My App" are optional
+npx -y github:baytechgenai-max/tripcanvas#d7211c6 create my-app   # --name my-app --title "My App" are optional
 cd my-app
 npm install
 npm run build && npm test && npm run e2e && npm run check:app
