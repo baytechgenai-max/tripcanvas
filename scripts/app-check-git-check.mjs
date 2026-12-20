@@ -43,7 +43,8 @@ try {
     console.error(`npx ${spec} exited ${run.status}${run.error ? ` (${run.error.message})` : ''} after ${seconds} s`);
     process.exit(1);
   }
-  if (!/^\d+ passed, \d+ warning\(s\), 0 failed(?: \(--strict: warnings fail\))?$/m.test(run.stdout)) {
+  // The totals line: counts, the tool coverage after a dash (round 13), the --strict note.
+  if (!/^\d+ passed, \d+ warning\(s\), 0 failed(?:, \d+ skipped)? \u2014 [^\n]*tools? called[^\n]*$/m.test(run.stdout)) {
     console.error('the run did not end with a passing summary line');
     process.exit(1);
   }

@@ -136,9 +136,9 @@ for (const [name, body, contentExtra, expect, opts] of cases) {
 const e2e = [
   ['the CLI on an App with two UI tools, the view drawing only one', wordOnly, 1,
     [/^WARN {2}The view does not draw count_words's result: it looks the same as for a result it cannot read$/m, /^ {6}fix: Handle count_words's result in `app.ontoolresult`/m,
-      /^PASS {2}The view drew show_word's result in \d+ ms$/m, /^\d+ passed, 1 warning\(s\), 0 failed \(--strict: warnings fail\)$/m]],
+      /^PASS {2}The view drew show_word's result in \d+ ms$/m, /^\d+ passed, 1 warning\(s\), 0 failed \u2014 all 2 tools called \(--strict: warnings fail\)$/m]],
   ['the CLI on the same App once the view draws both', both, 0,
-    [/^PASS {2}The view drew show_word's result in \d+ ms$/m, /^PASS {2}The view drew count_words's result in \d+ ms$/m, /^\d+ passed, 0 warning\(s\), 0 failed \(--strict: warnings fail\)$/m]],
+    [/^PASS {2}The view drew show_word's result in \d+ ms$/m, /^PASS {2}The view drew count_words's result in \d+ ms$/m, /^\d+ passed, 0 warning\(s\), 0 failed \u2014 all 2 tools called \(--strict: warnings fail\)$/m]],
 ];
 for (const [name, body, status, expect] of only ? [] : e2e) {
   const dir = mkdtempSync(join(tmpdir(), 'app-check-two-'));

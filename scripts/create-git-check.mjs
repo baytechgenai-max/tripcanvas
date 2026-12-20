@@ -77,7 +77,7 @@ try {
   step('npm install', 'npm', ['install'], app);
   step('npm run build', 'npm', ['run', 'build'], app, /index\.html/);
   step('npm test', 'npm', ['test'], app, /(?:#|ℹ) fail 0/);
-  step('npm run check:app', 'npm', ['run', 'check:app'], app, /^\d+ passed, 0 warning\(s\), 0 failed(?: \(--strict: warnings fail\))?$/m);
+  step('npm run check:app', 'npm', ['run', 'check:app'], app, /^\d+ passed, 0 warning\(s\), 0 failed \u2014 1 of 1 tool called(?: \(--strict: warnings fail\))?$/m);
   const total = times.reduce((s, [, t]) => s + t, 0);
   console.log(`\nCREATE OK: ${times.map(([l, t]) => `${l.startsWith('npx') ? 'create' : l.replace(/^npm (run )?/, '')} ${t.toFixed(1)} s`).join(', ')}; total ${total.toFixed(1)} s`);
 } catch (e) {
