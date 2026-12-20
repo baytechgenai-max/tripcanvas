@@ -94,8 +94,8 @@ renders the view through App Bridge in a browser with 8 PASS/FAIL checks (real C
 MCPJam's `apps conformance` runs 8 server-side checks (UI tools, `_meta.ui`, `ui://` URIs, MIME
 type, CSP and permission shapes) with JSON or JUnit output and exit codes 0/1/2/3, and
 `apps render` renders one tool result headlessly through a local MCPJam Inspector, with a
-screenshot and a verdict. (Read in the released `@mcpjam/cli` 7.4.0 package (7.5.0 has the same checks) and docs.mcpjam.com on
-2026-12-19: a versioned conformance profile appears for its MCP protocol suite, none for Apps.)
+screenshot and a verdict. (Read in the released `@mcpjam/cli` 7.4.0 package and docs.mcpjam.com on 2026-12-19; 7.5.0, read on
+2026-12-20, has the same checks and now reports a versioned Apps conformance profile, `mcp-apps` 2026-12-17.1.)
 The official
 Inspector has an App review recipe (`--app-info` plus a render link you write assertions
 against). What this check adds, as far as we could tell from their published packages and docs: input size limits and an oversized-field refusal test,
