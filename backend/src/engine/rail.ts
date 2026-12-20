@@ -5,7 +5,7 @@
 //
 // The durations are approximate fastest typical timetable times, rounded to the tenth of an hour,
 // not live schedules. Hubs that are not destinations (Brussels, Milan, Verona, Frankfurt, Hamburg,
-// Berlin, Vigo) exist so connections route the way real ones do.
+// Vigo) exist so connections route the way real ones do.
 //
 // UNVERIFIED: every duration in RAIL_LINKS was written from general knowledge of the 2025-26
 // timetables, with no access to a timetable source, and none has been checked against one. Treat
@@ -14,6 +14,9 @@
 // against the operator's published timetable and note the source (see data/SCHEMA.md, "Rail
 // timetable"), then move the graph to data/. Links most likely to be off: Madrid-Lisbon,
 // Madrid-Vigo-Porto, Munich-Prague and Paris-Milan, where service has changed in recent years.
+// The five links added on 2026-12-21 (Stockholm, Oslo, Ljubljana) cite the journey times given on
+// the city's English Wikivoyage page, retrieved that day; Wikivoyage is a travel guide, not an
+// operator timetable, so they stay unverified like the rest.
 // backend/test/rail.test.ts keeps the graph sane (symmetric, positive, plausible speeds, connected
 // within each network) but cannot tell whether a duration is right.
 import type { LatLon } from '../types.js';
@@ -30,7 +33,7 @@ export const RAIL_NETWORK: Readonly<Record<string, string>> = {
   KR: 'korea',
   CN: 'china',
   TW: 'taiwan',
-  ...Object.fromEntries(['FR', 'GB', 'NL', 'BE', 'DE', 'CH', 'ES', 'PT', 'IT', 'CZ', 'AT', 'HU', 'DK', 'SE'].map((c) => [c, 'europe'])),
+  ...Object.fromEntries(['FR', 'GB', 'NL', 'BE', 'DE', 'CH', 'ES', 'PT', 'IT', 'CZ', 'AT', 'HU', 'DK', 'SE', 'NO', 'SI'].map((c) => [c, 'europe'])),
 };
 
 /** Time allowed for each change of train: walking between platforms plus a typical wait. */
@@ -75,13 +78,16 @@ export const RAIL_NODES: Readonly<Record<string, LatLon>> = {
   prague: { lat: 50.0755, lon: 14.4378 },
   budapest: { lat: 47.4979, lon: 19.0402 },
   copenhagen: { lat: 55.6761, lon: 12.5683 },
+  berlin: { lat: 52.5251, lon: 13.3694 },
+  stockholm: { lat: 59.3294, lon: 18.0686 },
+  oslo: { lat: 59.9133, lon: 10.7389 },
+  ljubljana: { lat: 46.0514, lon: 14.5061 },
   // Europe: hubs that are not destinations
   brussels: { lat: 50.8358, lon: 4.336 },
   milan: { lat: 45.4864, lon: 9.2041 },
   verona: { lat: 45.429, lon: 10.982 },
   frankfurt: { lat: 50.1071, lon: 8.6638 },
   hamburg: { lat: 53.553, lon: 10.0067 },
-  berlin: { lat: 52.5251, lon: 13.3694 },
   vigo: { lat: 42.235, lon: -8.713 },
 };
 
@@ -149,6 +155,15 @@ export const RAIL_LINKS: ReadonlyArray<readonly [string, string, number]> = [
   ['vienna', 'venice', 7],
   ['prague', 'budapest', 6.7],
   ['prague', 'berlin', 4.3],
+  // Scandinavia: https://en.wikivoyage.org/wiki/Stockholm ("Copenhagen (5 hr)") and
+  // https://en.wikivoyage.org/wiki/Oslo ("From Stockholm ... taking 5½ hours"), retrieved 2026-12-21
+  ['copenhagen', 'stockholm', 5],
+  ['stockholm', 'oslo', 5.5],
+  // Slovenia: https://en.wikivoyage.org/wiki/Ljubljana, "Get in by train", retrieved 2026-12-21:
+  // Munich 6 hr 15 min, Vienna "6 or 7 hours" (one direct service), Budapest 7 hr 30 min
+  ['ljubljana', 'munich', 6.3],
+  ['ljubljana', 'vienna', 6],
+  ['ljubljana', 'budapest', 7.5],
 ];
 
 export interface RailRoute {

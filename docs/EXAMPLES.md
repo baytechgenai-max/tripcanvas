@@ -1,9 +1,9 @@
 # What the text looks like
 
-These are real outputs from the built server, captured through MCP calls on 2026-12-03. They are
+These are real outputs from the built server, captured through MCP calls on 2026-12-03 (the `explore_destinations` block refreshed on 2026-12-21, when 20 cities were added). They are
 what a host shows when it does no rendering at all; with MCP Apps the same data drives the globe and
 itinerary view. Costs and times are planning estimates, not live prices. Each text result ends with
-a one-line note saying so (826 of 888 sights checked against a source; the rest, and all train
+a one-line note saying so (1073 of 1139 sights checked against a source; the rest, and all train
 times, unverified estimates); the blocks below leave that line out.
 
 ## `plan_trip`: 4 days in Lisbon, 10 May 2027, two travelers, food lovers, $2,000
@@ -23,12 +23,12 @@ its closing day when dates are known, and the evenings go to viewpoints and food
 ## `explore_destinations`: October, food and history, at most $120 per person per day
 
 ```
-Top 5 of 17 matches for October:
+Top 5 of 24 matches for October:
 1. Jaipur, India. Strong for food, history. October is prime season. About $76/day per person, under your $120 cap. Highlights: Amber Fort, Hawa Mahal, City Palace.
 2. Hanoi, Vietnam. Strong for food, history. October is prime season. About $81/day per person, under your $120 cap. Highlights: Old Quarter, Temple of Literature, Ho Chi Minh Mausoleum.
 3. Fez, Morocco. Strong for food, history. October is prime season. About $96/day per person, under your $120 cap. Highlights: Fes el-Bali Medina, Bou Inania Madrasa, Al-Attarine Madrasa.
-4. Marrakech, Morocco. Strong for food, history. October is prime season. About $115/day per person, under your $120 cap. Highlights: Jemaa el-Fnaa, Bahia Palace, Koutoubia Mosque.
-5. Cairo, Egypt. Strong for food, history. October is prime season. About $117/day per person, under your $120 cap. Highlights: Pyramids of Giza and the Sphinx, Grand Egyptian Museum, Khan el-Khalili.
+4. Belgrade, Serbia. Strong for food, history. October is prime season. About $113/day per person, under your $120 cap. Highlights: Zemun, Belgrade Fortress, Skadarlija.
+5. Casablanca, Morocco. Strong for food, history. October is prime season. About $115/day per person, under your $120 cap. Highlights: Mohammed V Square, Casablanca Cathedral, Central Market.
 ```
 
 ## `plan_trip`: Madrid, Paris and Rome by train

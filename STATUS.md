@@ -2,7 +2,7 @@
 
 **One line:** an offline-first travel planner that renders as a live globe plus a day-by-day
 itinerary inside your AI chat, built on the open MCP Apps standard. No API keys, no accounts,
-66 cities and 888 sights shipped as JSON.
+86 cities and 1139 sights shipped as JSON.
 
 **Stage:** feature-complete 0.1.0, unreleased. The repository
 (`baytechgenai-max/tripcanvas`) is public since 2026-12-20, and CI is green on `main` on Linux, macOS and Windows; the owner decided the
@@ -12,7 +12,7 @@ rather than adding new ones.
 
 _Last updated: 2026-12-21 (branch `r11/check-watch`: `--watch` for the check, `npm run check:app:watch` in the skeleton; see the MCP App check row)._
 _Last updated: 2026-12-20 (branch `r9/trip-template`: start a new MCP App with no clone, `npx github:...#<commit> create my-app`, and the README's first screen offers the check, `create`, then TripCanvas; before it, branch `r7c/check`: the check with no clone via `npx github:`, the deprecated-key warning, `--format junit`; before it, branch `r6/trip`: the check from a clone and as a GitHub Action with no npm package; see Recent changes. Before it, 2026-12-19, branch `r4/qa-fix`: the check's QA fixes, see Recent changes; before it, branch `r4/check`: the check's generated arguments, `--json` / `--format github`, a GitHub Action, ext-apps 2.2.0 checks, reruns on the official examples and the portfolio; see Recent changes)._
-_Last updated: 2026-12-20 (branch `r10/trip-live`: optional live weather and exchange rates, off by default, `--live weather,fx`; see Recent changes). Before it, branch `r10/trip-reorder`: reorder days and stops behind a switch that is off by default, `?reorder=on`; see Recent changes). Before it, branch `r10/check`: `--render` draws every UI tool's result and warns when the view shows a successful one as unreadable; `--strict` says on the totals line that warnings fail; see the MCP App check row). Before it, branch `r9/check-action`: the GitHub Action run from another repository, Node.js and Python workflows in its README; before it, branch `r7c/check`: the check with no clone via `npx github:`, the deprecated-key warning, `--format junit`; before it, branch `r6/trip`: the check from a clone and as a GitHub Action with no npm package; see Recent changes. Before it, 2026-12-19, branch `r4/qa-fix`: the check's QA fixes, see Recent changes; before it, branch `r4/check`: the check's generated arguments, `--json` / `--format github`, a GitHub Action, ext-apps 2.2.0 checks, reruns on the official examples and the portfolio; see Recent changes)._
+_Last updated: 2026-12-21 (branch `r11/trip-cities`: 20 more cities for multi-city routes, 1073 of 1139 sights verified; see Recent changes). Before it, 2026-12-20 (branch `r10/trip-live`: optional live weather and exchange rates, off by default, `--live weather,fx`; see Recent changes). Before it, branch `r10/trip-reorder`: reorder days and stops behind a switch that is off by default, `?reorder=on`; see Recent changes). Before it, branch `r10/check`: `--render` draws every UI tool's result and warns when the view shows a successful one as unreadable; `--strict` says on the totals line that warnings fail; see the MCP App check row). Before it, branch `r9/check-action`: the GitHub Action run from another repository, Node.js and Python workflows in its README; before it, branch `r7c/check`: the check with no clone via `npx github:`, the deprecated-key warning, `--format junit`; before it, branch `r6/trip`: the check from a clone and as a GitHub Action with no npm package; see Recent changes. Before it, 2026-12-19, branch `r4/qa-fix`: the check's QA fixes, see Recent changes; before it, branch `r4/check`: the check's generated arguments, `--json` / `--format github`, a GitHub Action, ext-apps 2.2.0 checks, reruns on the official examples and the portfolio; see Recent changes)._
 
 ## Health
 
@@ -30,7 +30,7 @@ _Last updated: 2026-12-20 (branch `r10/trip-live`: optional live weather and exc
 | Layout | green | 128 overflow cases (320/390/768/1100 px, light + dark, three layouts, placeholder, over-budget and rail-with-changes fixtures) + 4 auto-pick cases; 5.5–6 s, contexts side by side (was 13–17 s, 171 s before round 1) |
 | Accessibility | green | axe-core 32/32, no violations (three layouts, placeholder, over-budget and rail fixtures); over-budget badge ~7:1 dark / 5.45:1 light; forced colours 6/6: a chosen switch is filled differently from the rest (was 0/6: identical in every layout); 6–7 s (was 12–14) |
 | Visual regression | green | panel 36/36 identical to `.ui-snapshot/record-2026-12-12-cpu.json` (the script's default; saved from the loop 5 build), 15 of 15 runs. The 1-in-8-runs pixel flake was GPU rasterization (11 of 2880 GPU captures off by 1–2 levels on corner pixels, 0 of 3240 on the CPU); snapshots now rasterize on the CPU, ~8 s (was 15). The 12-11 `record.json` is retired (Chrome 159 draws selects 4 px wider) |
-| Data | amber | 66 cities / 888 sights validate; verified 826/888 (93%, was 485), 20 corrected; checked 2026-12-15 against Wikipedia/Wikidata by `scripts/verify-wikidata.mjs` ([log](logs/2026-12-15-data-verification.md)), independently audited the same night ([review](reviews/2026-12-15-data-verification-audit.md): 12 wrong confirmations downgraded, matcher fixed), then OpenStreetMap as a second source (41 confirmed) and a re-check of the 485 older records (1 downgraded, 1 re-sourced; [log](logs/2026-12-15-osm-recheck.md)); 62 sights and all rail times still ship labelled as estimates |
+| Data | amber | 86 cities / 1139 sights validate; verified 1073/1139 (94%; 826/888 before the 20 cities added 2026-12-21, of whose 251 sights 243 are verified, [log](logs/2026-12-21-r11-new-cities.md)), 23 corrected; checked 2026-12-15 against Wikipedia/Wikidata by `scripts/verify-wikidata.mjs` ([log](logs/2026-12-15-data-verification.md)), independently audited the same night ([review](reviews/2026-12-15-data-verification-audit.md): 12 wrong confirmations downgraded, matcher fixed), then OpenStreetMap as a second source (41 confirmed) and a re-check of the 485 older records (1 downgraded, 1 re-sourced; [log](logs/2026-12-15-osm-recheck.md)); 66 sights and all rail times still ship labelled as estimates |
 | Engine speed | green | plan under a millisecond: 0.15–0.75 ms rerun under load by the 12-15 claims audit; 0.10–0.44 ms in 12-12 round 2 (alternating A/B vs the previous resolver, load ~15): max trip 0.79–0.92 → 0.33–0.44 ms, 8 cities 0.61–0.67 → 0.33–0.39 ms (name lookup cached and bounded); a 90 kB destination 5.6 s → 12 ms over HTTP; round 3 fuzz (6000 engine calls, hostile input): max 86 → 21 ms, no call over 50 ms, responses at most 14 kB (was 1.9 MB) |
 | View speed | green | main thread per second (A/B vs loop 5, 12-12): settled 12-city trip 21.5 → 12.3 ms, settled Explore and reduced motion ~6 → 0.0 ms, waiting spin 121 → 64 ms; 40-day re-render about a fifth faster; first paint flat (FCP 52 → 48 ms, globe first frame 28.5 → 30.5 ms, ranges overlap) |
 | Package | amber | real `npm pack -w backend` (12-12 round 2): 238.2 kB, 15 files, view byte-identical with all three layouts, tarball smoke + examples OK; packed before the server fixes of rounds 2 and 3, so re-pack at release |
@@ -63,10 +63,29 @@ _Last updated: 2026-12-20 (branch `r10/trip-live`: optional live weather and exc
   through `plan_trip`'s `order`.
 - **MCP surface:** `plan_trip`, `explore_destinations`, `get_destination`, `export_trip`, two
   prompts, stdio and stateless HTTP transports. Every result's text ends with the data note
-  ("826 of 888 sights are checked against a source; the rest, and all train times, are unverified
+  ("1073 of 1139 sights are checked against a source; the rest, and all train times, are unverified
   estimates") and its `structuredContent` carries `dataQuality`.
 
 ## Recent changes
+
+- **2026-12-21, 20 more cities for multi-city routes (branch `r11/trip-cities`)** — the README
+  roadmap item. Ljubljana, Zagreb, Split, Kotor, Sarajevo, Belgrade; Stockholm, Oslo, Helsinki,
+  Tallinn; Berlin, Krakow; Lima, La Paz, Quito, Santiago; Hue, Hoi An; Casablanca, Rabat (12-16
+  sights each, 251 in all). Every coordinate from Wikipedia / Wikidata; climate from Open-Meteo's
+  ERA5 archive 2015-2024; daily costs from an anchor city scaled by the World Bank price level;
+  76 sight prices and 20 closing days from Wikivoyage listings (some listings are years old), 90
+  free public places, 85 prices that found no source marked `estimate`; durations, blurbs and tips
+  are editorial. Per-fact sources in `data/sources/2026-12-21-new-cities.json`. Verification: the
+  Wikipedia/Wikidata pass (new `--batch` flag: 50 titles a request; Wikipedia was rate-limiting the
+  REST calls) confirmed 238 and corrected 3 (reviewed corrections to the Wikidata point: My Son,
+  Omis, Kastela), OpenStreetMap 2 more; 8 logged unconfirmed with the reason. 10 reviewed aliases
+  for new sights, 5 for older ones (4 older sights verified: 826 -> 830). Rail: Norway and Slovenia
+  join the European network (Copenhagen-Stockholm 5 h, Stockholm-Oslo 5.5 h, Ljubljana-Munich
+  6.3 h / Vienna 6 h / Budapest 7.5 h, from Wikivoyage, still unverified); Berlin is a destination.
+  No existing plan changed (snapshot diff: the city list in the tool description, the data note
+  and explore rankings only). `npm test` 123 + 114 + 117 + 5, typecheck clean, examples OK
+  (explore block refreshed), validate:data and verification --strict OK; view 368.02 kB (unchanged,
+  budget 370); web demo host.js 329.9 kB gzip (was ~305, budget 360), `web:check` local OK.
 
 - **2026-12-20, live weather and exchange rates, off by default (branch `r10/trip-live`)** — the
   README roadmap item. `--live weather,fx` or `TRIPCANVAS_LIVE` adds to `plan_trip` the Open-Meteo
@@ -376,7 +395,7 @@ _Last updated: 2026-12-20 (branch `r10/trip-live`: optional live weather and exc
 
 ## Known gaps / next
 
-1. **Data verification: 62 sights left (known gap)** — 826/888 (93%) after the 12-15 Wikipedia/Wikidata
+1. **Data verification: 66 sights left (known gap)** — 1073/1139 (94%) on 2026-12-21: 8 of the 20 new cities' sights (coarse 2-decimal source points: Mi Teleferico, Hoi An Ancient Town, Marble Mountains, Tivat, Ada Ciganlija, Grunerlokka; Medvednica, whose Wikidata point is the range's centre 7 km off; Zemun, OSM 1.2 km off) and 58 older ones; four older ones were settled that day by reviewed aliases (Patan Golden Temple, Rio botanical garden, El Totumo, Gibbston). Before that, 826/888 (93%) after the 12-15 Wikipedia/Wikidata
    pass, its audit, the OpenStreetMap pass and the re-check of the older records. The 62: 61 that
    neither Wikipedia nor OSM settles (mostly experiences, small bars, markets and beaches with no
    page or OSM object of a fitting kind; 8 where OSM names the sight but puts it outside the

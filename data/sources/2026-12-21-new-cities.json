@@ -1,0 +1,2959 @@
+{
+ "about": "Where each fact in the cities added on 2026-12-21 came from (logs/2026-12-21-r11-new-cities.md). Coordinates: the Wikipedia article primary coordinates (or Wikidata P625); three sights were then moved to the Wikidata point by a reviewed correction (scripts/verify/corrections.json). Climate: Open-Meteo Historical Weather API (ERA5 reanalysis), daily maximum temperature averaged per month over 2015-2024; rainy day = at least 1 mm of precipitation, mean days per month. Daily costs: the tiers of an anchor city already in the dataset, scaled by the World Bank price level of private consumption (PA.NUS.PRVT.PP / PA.NUS.FCRF, 2024) of the two countries; the anchor tiers are themselves planning estimates. Sight costs and closing days: the sight's listing on English Wikivoyage (price and hours, converted to USD at the exchangerate-api.com open rates of 2026-12-20), 0 for public places with no admission, or an editorial estimate where no source was found (marked estimate). Durations, best times, tags, blurbs and tips are editorial. Verification status per sight is in data/verification/.",
+ "sources": {
+  "climate": "https://open-meteo.com/en/docs/historical-weather-api",
+  "priceLevel": "https://api.worldbank.org/v2/indicator/PA.NUS.PRVT.PP",
+  "exchangeRate": "https://open.er-api.com/v6/latest/USD (exchangerate-api.com, 2026-12-20)"
+ },
+ "cities": {
+  "ljubljana": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Ljubljana",
+    "retrieved": "2026-12-20"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=46.0514&longitude=14.5061&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-20",
+    "gridElevationM": 299
+   },
+   "dailyCost": {
+    "anchor": "prague",
+    "factor": 1.013
+   },
+   "sights": {
+    "ljubljana-ljubljana-castle": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ljubljana_Castle",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Ljubljana",
+      "listing": "Ljubljana Castle",
+      "listingLastEdit": "2023-09-16",
+      "local": "0 EUR"
+     }
+    },
+    "ljubljana-preseren-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Pre%C5%A1eren_Square",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "ljubljana-triple-bridge": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Triple_Bridge",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "ljubljana-central-market": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ljubljana_Central_Market",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "ljubljana-dragon-bridge": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Dragon_Bridge_%28Ljubljana%29",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "ljubljana-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ljubljana_Cathedral",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "ljubljana-tivoli-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tivoli_City_Park",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "ljubljana-metelkova": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Metelkova",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "ljubljana-national-gallery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Gallery_of_Slovenia",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Ljubljana",
+      "listing": "National Gallery",
+      "listingLastEdit": "2023-09-12",
+      "local": "8 EUR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Ljubljana",
+      "listing": "National Gallery",
+      "listingLastEdit": "2023-09-12"
+     }
+    },
+    "ljubljana-neboticnik": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Neboti%C4%8Dnik",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "ljubljana-butchers-bridge": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Butchers%27_Bridge",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "ljubljana-lake-bled": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lake_Bled",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  },
+  "zagreb": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Zagreb",
+    "retrieved": "2026-12-20"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=45.8131&longitude=15.9775&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-20",
+    "gridElevationM": 131
+   },
+   "dailyCost": {
+    "anchor": "prague",
+    "factor": 0.867
+   },
+   "sights": {
+    "zagreb-st-marks-church": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/St._Mark%27s_Church%2C_Zagreb",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "zagreb-cathedral": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q312220",
+      "property": "P625",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Zagreb",
+      "listing": "Zagreb Cathedral",
+      "listingLastEdit": "2021-08-28",
+      "local": "0 EUR"
+     }
+    },
+    "zagreb-ban-jelacic-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ban_Jela%C4%8Di%C4%87_Square",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "zagreb-dolac-market": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Dolac_Market",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "zagreb-museum-of-broken-relationships": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1954595",
+      "property": "P625",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Zagreb",
+      "listing": "Museum of Broken Relationships",
+      "listingLastEdit": "2023-09-08",
+      "local": "7 EUR"
+     }
+    },
+    "zagreb-lotrscak-tower": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lotr%C5%A1%C4%8Dak_Tower",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Zagreb",
+      "listing": "Lotrščak Tower",
+      "listingLastEdit": "2023-09-22",
+      "local": "3 EUR"
+     }
+    },
+    "zagreb-funicular": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Zagreb_Funicular",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "zagreb-tkalciceva-street": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tkal%C4%8Di%C4%87eva_Street",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "zagreb-mirogoj-cemetery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mirogoj_Cemetery",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "zagreb-maksimir-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Maksimir_Park",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "zagreb-naive-art-museum": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q5187140",
+      "property": "P625",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Zagreb",
+      "listing": "Croatian Museum of Naïve Art",
+      "listingLastEdit": "2026-10-15"
+     }
+    },
+    "zagreb-medvednica": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Medvednica",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "split": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Split%2C_Croatia",
+    "retrieved": "2026-12-20"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=43.51&longitude=16.44&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-20",
+    "gridElevationM": 18
+   },
+   "dailyCost": {
+    "anchor": "dubrovnik",
+    "factor": 1.0
+   },
+   "sights": {
+    "split-diocletians-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Diocletian%27s_Palace",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Split",
+      "listing": "Basement halls of Diocletian's Palace",
+      "listingLastEdit": "2026-09-23",
+      "local": "10 EUR"
+     }
+    },
+    "split-cathedral-of-saint-domnius": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cathedral_of_Saint_Domnius",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Split",
+      "listing": "Katedrala sv. Duje",
+      "listingLastEdit": "2019-10-31",
+      "local": "3.4 EUR"
+     }
+    },
+    "split-temple-of-jupiter": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Temple_of_Jupiter%2C_Split",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Split",
+      "listing": "Jupiter temple",
+      "listingLastEdit": null,
+      "local": "0.7 EUR"
+     }
+    },
+    "split-marjan": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Marjan%2C_Split",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "split-archaeological-museum": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q598800",
+      "property": "P625",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Split",
+      "listing": "Archaeological Museum",
+      "listingLastEdit": "2023-09-21",
+      "local": "8 EUR"
+     }
+    },
+    "split-mestrovic-gallery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ivan_Me%C5%A1trovi%C4%87_Gallery",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "split-klis-fortress": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fortress_of_Klis",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "split-salona": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Salona",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "split-trogir": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Trogir",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "split-omis": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q397600",
+      "retrieved": "2026-12-21",
+      "note": "moved by a reviewed correction: lat/lon 43.4333, 16.6833 -> 43.4458, 16.6883. Wikidata Q397600 (P625, for Wikipedia 'Omiš') gives 43.4458, 16.6883; the old point was about 1.5 km away. The file point was Wikipedia's whole-arc-minute"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "split-croatian-national-theatre": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Croatian_National_Theatre%2C_Split",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "split-kastela": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q396579",
+      "retrieved": "2026-12-21",
+      "note": "moved by a reviewed correction: lat/lon 43.55, 16.3833 -> 43.5483, 16.3383. Wikidata Q396579 (P625, for Wikipedia 'Kaštela') gives 43.5483, 16.3383; the old point was about 3.6 km away. The file point was Wikipedia's whole-arc-minut"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "kotor": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Kotor",
+    "retrieved": "2026-12-20"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=42.43&longitude=18.77&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-20",
+    "gridElevationM": 41
+   },
+   "dailyCost": {
+    "anchor": "dubrovnik",
+    "factor": 0.837
+   },
+   "sights": {
+    "kotor-fortifications": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fortifications_of_Kotor",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kotor",
+      "listing": "Climb up inside the Fortress",
+      "listingLastEdit": "2024-09-21",
+      "local": "15 EUR"
+     }
+    },
+    "kotor-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kotor_Cathedral",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kotor",
+      "listing": "St Tryphon's Cathedral",
+      "listingLastEdit": null,
+      "local": "4 EUR"
+     }
+    },
+    "kotor-our-lady-of-the-rocks": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Our_Lady_of_the_Rocks",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "kotor-perast": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Perast",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kotor-njegos-mausoleum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mausoleum_of_Njego%C5%A1",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "kotor-budva": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Budva",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kotor-sveti-stefan": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sveti_Stefan",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kotor-herceg-novi": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Herceg_Novi",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kotor-tivat": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tivat",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kotor-vrmac": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Vrmac",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kotor-risan": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Risan",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kotor-jaz-beach": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Jaz_Beach",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "sarajevo": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Sarajevo",
+    "retrieved": "2026-12-20"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=43.8564&longitude=18.4131&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-20",
+    "gridElevationM": 543
+   },
+   "dailyCost": {
+    "anchor": "prague",
+    "factor": 0.66
+   },
+   "sights": {
+    "sarajevo-bascarsija": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ba%C5%A1%C4%8Dar%C5%A1ija",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "sarajevo-gazi-husrev-beg-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Gazi_Husrev-beg_Mosque",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Sarajevo",
+      "listing": "Gazi Husrev-beg's Mosque",
+      "listingLastEdit": "2019-07-18",
+      "local": "5 BAM"
+     }
+    },
+    "sarajevo-sebilj": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1062192",
+      "property": "P625",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Sarajevo",
+      "listing": "Sebilj",
+      "listingLastEdit": "2017-09-06",
+      "local": "0 BAM"
+     }
+    },
+    "sarajevo-latin-bridge": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1277685",
+      "property": "P625",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Sarajevo",
+      "listing": "Latin Bridge",
+      "listingLastEdit": "2017-07-22",
+      "local": "0 BAM"
+     }
+    },
+    "sarajevo-vijecnica": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Vije%C4%87nica",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Sarajevo",
+      "listing": "City Hall",
+      "listingLastEdit": "2017-09-10",
+      "local": "10 BAM"
+     }
+    },
+    "sarajevo-war-tunnel": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sarajevo_Tunnel",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Sarajevo",
+      "listing": "Tunnel of Hope",
+      "listingLastEdit": "2024-07-15",
+      "local": "15 BAM"
+     }
+    },
+    "sarajevo-war-childhood-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/War_Childhood_Museum",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Sarajevo",
+      "listing": "War Childhood Museum",
+      "listingLastEdit": "2017-09-04",
+      "local": "10 BAM"
+     }
+    },
+    "sarajevo-svrzos-house": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Svrzo%27s_House",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Sarajevo",
+      "listing": "Svrzo's House",
+      "listingLastEdit": "2017-09-10",
+      "local": "3 BAM"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Sarajevo",
+      "listing": "Svrzo's House",
+      "listingLastEdit": "2017-09-10"
+     }
+    },
+    "sarajevo-morica-han": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mori%C4%87a_Han",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Sarajevo",
+      "listing": "Morića Inn",
+      "listingLastEdit": "2017-09-05",
+      "local": "0 BAM"
+     }
+    },
+    "sarajevo-sacred-heart-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sacred_Heart_Cathedral%2C_Sarajevo",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Sarajevo",
+      "listing": "Sacred Heart Cathedral",
+      "listingLastEdit": "2017-09-05",
+      "local": "0 BAM"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Sarajevo",
+      "listing": "Sacred Heart Cathedral",
+      "listingLastEdit": "2017-09-05"
+     }
+    },
+    "sarajevo-eternal-flame": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Eternal_flame_%28Sarajevo%29",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Sarajevo",
+      "listing": "Eternal Flame",
+      "listingLastEdit": "2017-09-10",
+      "local": "0 BAM"
+     }
+    },
+    "sarajevo-trebevic": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Trebevi%C4%87",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  },
+  "belgrade": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Belgrade",
+    "retrieved": "2026-12-20"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=44.8178&longitude=20.4569&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-20",
+    "gridElevationM": 130
+   },
+   "dailyCost": {
+    "anchor": "prague",
+    "factor": 0.757
+   },
+   "sights": {
+    "belgrade-belgrade-fortress": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Belgrade_Fortress",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "belgrade-kalemegdan-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kalemegdan_Park",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "belgrade-knez-mihailova": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1420986",
+      "property": "P625",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "belgrade-church-of-saint-sava": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Church_of_Saint_Sava",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Belgrade",
+      "listing": "Temple of Saint Sava",
+      "listingLastEdit": "2025-11-28",
+      "local": "0 RSD"
+     }
+    },
+    "belgrade-skadarlija": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Skadarlija",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "belgrade-museum-of-yugoslavia": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museum_of_Yugoslavia",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Belgrade",
+      "listing": "Museum of Yugoslavia and Tito's Mausoleum",
+      "listingLastEdit": "2025-11-29",
+      "local": "600 RSD"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Belgrade",
+      "listing": "Museum of Yugoslavia and Tito's Mausoleum",
+      "listingLastEdit": "2025-11-29"
+     }
+    },
+    "belgrade-nikola-tesla-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Nikola_Tesla_Museum",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Belgrade",
+      "listing": "Nikola Tesla Museum",
+      "listingLastEdit": "2025-11-28",
+      "local": "800 RSD"
+     }
+    },
+    "belgrade-zemun": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Zemun",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "belgrade-gardos-tower": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q5522644",
+      "property": "P625",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "belgrade-ada-ciganlija": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ada_Ciganlija",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "belgrade-national-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Museum_of_Serbia",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Belgrade",
+      "listing": "National Museum",
+      "listingLastEdit": "2025-11-28",
+      "local": "300 RSD"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Belgrade",
+      "listing": "National Museum",
+      "listingLastEdit": "2025-11-28"
+     }
+    },
+    "belgrade-republic-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Republic_Square_%28Belgrade%29",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "lima": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Lima",
+    "retrieved": "2026-12-20"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-12.06&longitude=-77.0375&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-20",
+    "gridElevationM": 143
+   },
+   "dailyCost": {
+    "anchor": "cusco",
+    "factor": 1.0
+   },
+   "sights": {
+    "lima-plaza-mayor": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Plaza_Mayor%2C_Lima",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lima-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Metropolitan_Cathedral_of_Lima",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Lima",
+      "listing": "Catedral de Lima",
+      "listingLastEdit": null
+     }
+    },
+    "lima-government-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Government_Palace%2C_Peru",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "lima-san-francisco": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Basilica_and_Convent_of_San_Francisco%2C_Lima",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "lima-casa-de-aliaga": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Casa_de_Aliaga",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "lima-larco-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Larco_Museum",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Lima",
+      "listing": "Museo Larco",
+      "listingLastEdit": "2018-02-23",
+      "local": "30 PEN"
+     }
+    },
+    "lima-huaca-pucllana": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Huaca_Pucllana",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "lima-miraflores-central-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Miraflores_Central_Park",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lima-love-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Love_Park%2C_Lima",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lima-barranco": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Barranco_District",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lima-parque-de-la-reserva": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q5201334",
+      "property": "P625",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Lima",
+      "listing": "Parque de la Reserva",
+      "listingLastEdit": "2025-10-22",
+      "local": "5 PEN"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Lima",
+      "listing": "Parque de la Reserva",
+      "listingLastEdit": "2025-10-22"
+     }
+    },
+    "lima-pachacamac": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Pachacamac",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  },
+  "la-paz": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/La_Paz",
+    "retrieved": "2026-12-20"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-16.4958&longitude=-68.1333&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-20",
+    "gridElevationM": 3646
+   },
+   "dailyCost": {
+    "anchor": "cusco",
+    "factor": 0.647
+   },
+   "sights": {
+    "la-paz-plaza-murillo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Plaza_Murillo",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/La_Paz",
+      "listing": "Plaza Murillo",
+      "listingLastEdit": "2018-08-18",
+      "local": "0 BOB"
+     }
+    },
+    "la-paz-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cathedral_Basilica_of_Our_Lady_of_Peace%2C_La_Paz",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "la-paz-palacio-quemado": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Palacio_Quemado",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/La_Paz",
+      "listing": "Palacio Quemado",
+      "listingLastEdit": "2018-08-18",
+      "local": "0 BOB"
+     }
+    },
+    "la-paz-san-francisco": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Basilica_of_San_Francisco%2C_La_Paz",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "la-paz-mi-teleferico": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "la-paz-valle-de-la-luna": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Valle_de_la_Luna_%28Bolivia%29",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/La_Paz",
+      "listing": "Valle de La Luna",
+      "listingLastEdit": "2025-02-02",
+      "local": "20 BOB"
+     }
+    },
+    "la-paz-el-alto": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/El_Alto",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "la-paz-muela-del-diablo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Muela_del_Diablo",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "la-paz-chacaltaya": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Chacaltaya",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "la-paz-tiwanaku": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tiwanaku",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "la-paz-yungas-road": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Yungas_Road",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "la-paz-huayna-potosi": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Huayna_Potos%C3%AD",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  },
+  "quito": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Quito",
+    "retrieved": "2026-12-20"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-0.22&longitude=-78.5125&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-20",
+    "gridElevationM": 2831
+   },
+   "dailyCost": {
+    "anchor": "cusco",
+    "factor": 0.867
+   },
+   "sights": {
+    "quito-la-compania": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Church_of_La_Compa%C3%B1%C3%ADa%2C_Quito",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Quito",
+      "listing": "Iglesia de la Compañia de Jesus",
+      "listingLastEdit": "2026-10-20",
+      "local": "6 USD"
+     }
+    },
+    "quito-basilica-del-voto-nacional": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bas%C3%ADlica_del_Voto_Nacional",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Quito",
+      "listing": "Basílica del Voto Nacional",
+      "listingLastEdit": "2026-10-20",
+      "local": "4 USD"
+     }
+    },
+    "quito-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Quito_Metropolitan_Cathedral",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "quito-carondelet-palace": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q3288157",
+      "property": "P625",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "quito-el-panecillo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/El_Panecillo",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "quito-teleferiqo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Telef%C3%A9riQo",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "quito-mitad-del-mundo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ciudad_Mitad_del_Mundo",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "quito-pululahua": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Pululahua_Geobotanical_Reserve",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "quito-capilla-del-hombre": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/La_Capilla_del_Hombre",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "quito-la-carolina-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/La_Carolina_Park",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "quito-guapulo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Gu%C3%A1pulo",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "quito-cotopaxi": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cotopaxi",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  },
+  "santiago": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Santiago",
+    "retrieved": "2026-12-20"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-33.4375&longitude=-70.65&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-20",
+    "gridElevationM": 571
+   },
+   "dailyCost": {
+    "anchor": "cusco",
+    "factor": 0.95
+   },
+   "sights": {
+    "santiago-plaza-de-armas": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Plaza_de_Armas_%28Santiago%29",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "santiago-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Santiago_Metropolitan_Cathedral",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "santiago-la-moneda": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/La_Moneda_Palace",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "santiago-precolumbian-art-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museo_Chileno_de_Arte_Precolombino",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Santiago",
+      "listing": "Chilean Museum of Pre-Columbian Art",
+      "listingLastEdit": "2017-07-04",
+      "local": "10000 CLP"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Santiago",
+      "listing": "Chilean Museum of Pre-Columbian Art",
+      "listingLastEdit": "2017-07-04"
+     }
+    },
+    "santiago-mercado-central": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mercado_Central_de_Santiago",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "santiago-santa-lucia-hill": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Santa_Luc%C3%ADa_Hill",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Santiago",
+      "listing": "Cerro Santa Lucia",
+      "listingLastEdit": null,
+      "local": "0 CLP"
+     }
+    },
+    "santiago-san-cristobal-hill": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/San_Crist%C3%B3bal_Hill",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "santiago-la-chascona": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/La_Chascona",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Santiago",
+      "listing": "La Chascona",
+      "listingLastEdit": null,
+      "local": "9500 CLP"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Santiago",
+      "listing": "La Chascona",
+      "listingLastEdit": null
+     }
+    },
+    "santiago-bellavista": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Barrio_Bellavista",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "santiago-barrio-lastarria": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Barrio_Lastarria",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "santiago-fine-arts-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Chilean_National_Museum_of_Fine_Arts",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Santiago",
+      "listing": "Museo Nacional de Bellas Artes",
+      "listingLastEdit": "2017-06-25",
+      "local": "0 CLP"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Santiago",
+      "listing": "Museo Nacional de Bellas Artes",
+      "listingLastEdit": "2017-06-25"
+     }
+    },
+    "santiago-sky-costanera": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Gran_Torre_Costanera",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "santiago-museum-of-memory": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museum_of_Memory_and_Human_Rights",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "santiago-cajon-del-maipo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Caj%C3%B3n_del_Maipo",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  },
+  "hoi-an": {
+   "centre": {
+    "source": "https://www.wikidata.org/wiki/Q5965459",
+    "property": "P625",
+    "retrieved": "2026-12-20"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=15.8771&longitude=108.3286&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-20",
+    "gridElevationM": 8
+   },
+   "dailyCost": {
+    "anchor": "hanoi",
+    "factor": 1.0
+   },
+   "sights": {
+    "hoi-an-ancient-town": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q5965459",
+      "property": "P625",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "hoi-an-japanese-bridge": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Japanese_Bridge",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "hoi-an-my-son": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q391406",
+      "retrieved": "2026-12-21",
+      "note": "moved by a reviewed correction: lat/lon 15.7667, 108.1167 -> 15.7632, 108.1244. Wikidata Q391406 (P625, for Wikipedia 'Mỹ Sơn Sanctuary') gives 15.7632, 108.1244; the old point was about 915 m away. The file point was the Wikipedia "
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "hoi-an-cham-islands": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ch%C3%A0m_Islands",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "hoi-an-marble-mountains": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ng%C5%A9_H%C3%A0nh_S%C6%A1n",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "hoi-an-ba-na-hills": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/B%C3%A0_N%C3%A0_Hills",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "hoi-an-dragon-bridge": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Dragon_Bridge_%28Da_Nang%29",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "hoi-an-cham-sculpture-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museum_of_Cham_Sculpture",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "hoi-an-hai-van-pass": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/H%E1%BA%A3i_V%C3%A2n_Pass",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "hoi-an-trade-ceramics-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museum_of_Trade_Ceramics",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "hoi-an-thanh-ha-pottery-village": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Thanh_H%C3%A0_Pottery_Village",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "hoi-an-bay-mau-coconut-forest": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/B%E1%BA%A3y_M%E1%BA%ABu_Coconut_Forest",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  },
+  "hue": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Hu%E1%BA%BF",
+    "retrieved": "2026-12-20"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=16.4639&longitude=107.5867&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-20",
+    "gridElevationM": 7
+   },
+   "dailyCost": {
+    "anchor": "hanoi",
+    "factor": 1.0
+   },
+   "sights": {
+    "hue-imperial-city": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Imperial_City_of_Hu%E1%BA%BF",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Hue",
+      "listing": "Imperial City of Hue",
+      "listingLastEdit": "2025-01-27",
+      "local": "200000 VND"
+     }
+    },
+    "hue-thien-mu-pagoda": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Thi%C3%AAn_M%E1%BB%A5_Temple",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Hue",
+      "listing": "Thien Mu Pagoda",
+      "listingLastEdit": null,
+      "local": "0 VND"
+     }
+    },
+    "hue-tomb-of-tu-duc": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tomb_of_T%E1%BB%B1_%C4%90%E1%BB%A9c",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Hue",
+      "listing": "Tomb of Tu Duc",
+      "listingLastEdit": "2018-03-27",
+      "local": "150000 VND"
+     }
+    },
+    "hue-tomb-of-khai-dinh": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tomb_of_Kh%E1%BA%A3i_%C4%90%E1%BB%8Bnh",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Hue",
+      "listing": "Tomb of Khai Dinh",
+      "listingLastEdit": null,
+      "local": "150000 VND"
+     }
+    },
+    "hue-tomb-of-gia-long": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tomb_of_Gia_Long",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Hue",
+      "listing": "Tomb of Gia Long",
+      "listingLastEdit": "2016-04-23",
+      "local": "50000 VND"
+     }
+    },
+    "hue-dong-ba-market": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/%C4%90%C3%B4ng_Ba_Market",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "hue-truong-tien-bridge": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Truong_Tien_Bridge",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "hue-royal-fine-arts-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hu%E1%BA%BF_Museum_of_Royal_Fine_Arts",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "hue-tu-dam-pagoda": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/T%E1%BB%AB_%C4%90%C3%A0m_Temple",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "hue-dieu-de-temple": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Di%E1%BB%87u_%C4%90%E1%BA%BF_Temple",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "hue-perfume-river": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Perfume_River",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "hue-bach-ma-national-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/B%E1%BA%A1ch_M%C3%A3_National_Park",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  },
+  "stockholm": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Stockholm",
+    "retrieved": "2026-12-20"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=59.3294&longitude=18.0686&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-20",
+    "gridElevationM": 24
+   },
+   "dailyCost": {
+    "anchor": "copenhagen",
+    "factor": 0.828
+   },
+   "sights": {
+    "stockholm-gamla-stan": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Gamla_Stan",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "stockholm-vasa-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Vasa_Museum",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "stockholm-skansen": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q725108",
+      "property": "P625",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "stockholm-royal-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Stockholm_Palace",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "stockholm-storkyrkan": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1133075",
+      "property": "P625",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "stockholm-nobel-prize-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Nobel_Prize_Museum",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "stockholm-abba-the-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/ABBA_The_Museum",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "stockholm-fotografiska": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fotografiska",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "stockholm-city-hall": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Stockholm_City_Hall",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Stockholm",
+      "listing": "Stockholm City Hall",
+      "listingLastEdit": null,
+      "local": "110 SEK"
+     }
+    },
+    "stockholm-moderna-museet": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Moderna_Museet",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Stockholm",
+      "listing": "Museum of Modern Art",
+      "listingLastEdit": null
+     }
+    },
+    "stockholm-nationalmuseum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Nationalmuseum",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Stockholm",
+      "listing": "National Museum of Fine Arts",
+      "listingLastEdit": "2024-08-16",
+      "local": "160 SEK"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Stockholm",
+      "listing": "National Museum of Fine Arts",
+      "listingLastEdit": "2024-08-16"
+     }
+    },
+    "stockholm-sodermalm": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/S%C3%B6dermalm",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "stockholm-drottningholm-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Drottningholm_Palace",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  },
+  "oslo": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Oslo",
+    "retrieved": "2026-12-20"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=59.9133&longitude=10.7389&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-20",
+    "gridElevationM": 11
+   },
+   "dailyCost": {
+    "anchor": "copenhagen",
+    "factor": 0.905
+   },
+   "sights": {
+    "oslo-opera-house": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Oslo_Opera_House",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "oslo-frogner-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Frogner_Park",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Oslo",
+      "listing": "Frogner and Vigeland park",
+      "listingLastEdit": null,
+      "local": "0 NOK"
+     }
+    },
+    "oslo-akershus-fortress": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Akershus_Fortress",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "oslo-munch-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Munch_Museum",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Oslo",
+      "listing": "Munch Museum",
+      "listingLastEdit": "2021-10-24",
+      "local": "160 NOK"
+     }
+    },
+    "oslo-national-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Museum_of_Norway",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Oslo",
+      "listing": "National Museum",
+      "listingLastEdit": "2022-10-02",
+      "local": "180 NOK"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Oslo",
+      "listing": "National Museum",
+      "listingLastEdit": "2022-10-02"
+     }
+    },
+    "oslo-folk-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Norwegian_Museum_of_Cultural_History",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Oslo",
+      "listing": "The Norwegian Museum of Cultural History",
+      "listingLastEdit": null,
+      "local": "130 NOK"
+     }
+    },
+    "oslo-fram-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fram_Museum",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Oslo",
+      "listing": "Fram-Museum",
+      "listingLastEdit": null,
+      "local": "180 NOK"
+     }
+    },
+    "oslo-kon-tiki-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kon-Tiki_Museum",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Oslo",
+      "listing": "Kon-Tiki Museum",
+      "listingLastEdit": null,
+      "local": "100 NOK"
+     }
+    },
+    "oslo-holmenkollbakken": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Holmenkollbakken",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "oslo-royal-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Royal_Palace%2C_Oslo",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "oslo-city-hall": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Oslo_City_Hall",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Oslo",
+      "listing": "City Hall",
+      "listingLastEdit": "2017-07-24",
+      "local": "0 NOK"
+     }
+    },
+    "oslo-aker-brygge": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Aker_Brygge",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "oslo-grunerlokka": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1552151",
+      "property": "P625",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "helsinki": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Helsinki",
+    "retrieved": "2026-12-20"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=60.1708&longitude=24.9375&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-20",
+    "gridElevationM": 9
+   },
+   "dailyCost": {
+    "anchor": "copenhagen",
+    "factor": 0.87
+   },
+   "sights": {
+    "helsinki-suomenlinna": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Suomenlinna",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "helsinki-helsinki-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Helsinki_Cathedral",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Helsinki",
+      "listing": "Lutheran Cathedral",
+      "listingLastEdit": "2024-08-01",
+      "local": "10 EUR"
+     }
+    },
+    "helsinki-senate-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Senate_Square%2C_Helsinki",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "helsinki-uspenski-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Uspenski_Cathedral",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Helsinki",
+      "listing": "Uspenski Cathedral",
+      "listingLastEdit": null,
+      "local": "5 EUR"
+     }
+    },
+    "helsinki-market-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Market_Square%2C_Helsinki",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "helsinki-old-market-hall": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Old_Market_Hall%2C_Helsinki",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "helsinki-temppeliaukio-church": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Temppeliaukio_Church",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Helsinki",
+      "listing": "The Church in the Rock",
+      "listingLastEdit": null,
+      "local": "8 EUR"
+     }
+    },
+    "helsinki-ateneum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ateneum",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Helsinki",
+      "listing": "Ateneum Art Museum",
+      "listingLastEdit": "2020-01-06",
+      "local": "6 EUR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Helsinki",
+      "listing": "Ateneum Art Museum",
+      "listingLastEdit": "2020-01-06"
+     }
+    },
+    "helsinki-kiasma": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kiasma",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Helsinki",
+      "listing": "Kiasma Museum of Contemporary Art",
+      "listingLastEdit": "2020-01-06",
+      "local": "7 EUR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Helsinki",
+      "listing": "Kiasma Museum of Contemporary Art",
+      "listingLastEdit": "2020-01-06"
+     }
+    },
+    "helsinki-oodi": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Helsinki_Central_Library_Oodi",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "helsinki-sibelius-monument": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sibelius_Monument",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "helsinki-seurasaari": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Seurasaari",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "helsinki-loyly": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/L%C3%B6yly",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  },
+  "tallinn": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Tallinn",
+    "retrieved": "2026-12-20"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=59.4372&longitude=24.7453&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-20",
+    "gridElevationM": 22
+   },
+   "dailyCost": {
+    "anchor": "prague",
+    "factor": 1.133
+   },
+   "sights": {
+    "tallinn-old-town": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tallinn_Old_Town",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tallinn-town-hall-square": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1070298",
+      "property": "P625",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tallinn-town-hall": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tallinn_Town_Hall",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "tallinn-toompea-castle": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Toompea_Castle",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tallinn-alexander-nevsky-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Alexander_Nevsky_Cathedral%2C_Tallinn",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tallinn-st-marys-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/St._Mary%27s_Cathedral%2C_Tallinn",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "tallinn-st-olafs-church": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/St._Olaf%27s_Church%2C_Tallinn",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Tallinn",
+      "listing": "St. Olaf's church",
+      "listingLastEdit": "2017-09-12",
+      "local": "3 EUR"
+     }
+    },
+    "tallinn-kiek-in-de-kok": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kiek_in_de_K%C3%B6k%2C_Tallinn",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "tallinn-seaplane-harbour": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Seaplane_Harbour",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Tallinn",
+      "listing": "Seaplane Harbour",
+      "listingLastEdit": "2025-08-17",
+      "local": "20 EUR"
+     }
+    },
+    "tallinn-kalamaja": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kalamaja",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tallinn-kadriorg-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kadriorg_Palace",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Tallinn",
+      "listing": "Kadriorg Palace",
+      "listingLastEdit": "2025-08-23",
+      "local": "8 EUR"
+     }
+    },
+    "tallinn-kumu": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kumu_%28museum%29",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "tallinn-open-air-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Estonian_Open_Air_Museum",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Tallinn",
+      "listing": "Estonian Open Air Museum",
+      "listingLastEdit": "2022-09-02",
+      "local": "12 EUR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Tallinn",
+      "listing": "Estonian Open Air Museum",
+      "listingLastEdit": "2022-09-02"
+     }
+    }
+   }
+  },
+  "berlin": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Berlin",
+    "retrieved": "2026-12-20"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=52.52&longitude=13.405&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-20",
+    "gridElevationM": 37
+   },
+   "dailyCost": {
+    "anchor": "munich",
+    "factor": 1.0
+   },
+   "sights": {
+    "berlin-brandenburg-gate": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Brandenburg_Gate",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "berlin-reichstag": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Reichstag_building",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "berlin-holocaust-memorial": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Memorial_to_the_Murdered_Jews_of_Europe",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Berlin",
+      "listing": "Memorial to the Murdered Jews of Europe",
+      "listingLastEdit": "2017-05-05",
+      "local": "0 EUR"
+     }
+    },
+    "berlin-museum-island": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museum_Island",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "berlin-neues-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Neues_Museum",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Berlin",
+      "listing": "Neues Museum",
+      "listingLastEdit": null,
+      "local": "12 EUR"
+     }
+    },
+    "berlin-berlin-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Berlin_Cathedral",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "berlin-tv-tower": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fernsehturm_Berlin",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "berlin-east-side-gallery": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q313746",
+      "property": "P625",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Berlin",
+      "listing": "East Side Gallery",
+      "listingLastEdit": "2017-05-04",
+      "local": "0 EUR"
+     }
+    },
+    "berlin-berlin-wall-memorial": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Gedenkst%C3%A4tte_Berliner_Mauer",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "berlin-checkpoint-charlie": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Checkpoint_Charlie",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "berlin-topography-of-terror": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Topography_of_Terror",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Berlin",
+      "listing": "Topography of Terror",
+      "listingLastEdit": "2017-05-04",
+      "local": "0 EUR"
+     }
+    },
+    "berlin-jewish-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Jewish_Museum_Berlin",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Berlin",
+      "listing": "Jewish Museum Berlin",
+      "listingLastEdit": null,
+      "local": "6 EUR"
+     }
+    },
+    "berlin-charlottenburg-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Schloss_Charlottenburg",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Berlin",
+      "listing": "Charlottenburg Palace",
+      "listingLastEdit": "2018-08-25",
+      "local": "10 EUR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Berlin",
+      "listing": "Charlottenburg Palace",
+      "listingLastEdit": "2018-08-25"
+     }
+    },
+    "berlin-tiergarten": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tiergarten_%28park%29",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "berlin-tempelhofer-feld": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tempelhofer_Feld",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "berlin-sanssouci": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sanssouci",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  },
+  "krakow": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Krak%C3%B3w",
+    "retrieved": "2026-12-20"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=50.0614&longitude=19.9372&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-20",
+    "gridElevationM": 214
+   },
+   "dailyCost": {
+    "anchor": "prague",
+    "factor": 0.817
+   },
+   "sights": {
+    "krakow-main-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Main_Square%2C_Krak%C3%B3w",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "krakow-cloth-hall": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1072350",
+      "property": "P625",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kraków",
+      "listing": "Cloth Hall",
+      "listingLastEdit": "2019-11-18",
+      "local": "25 PLN"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Kraków",
+      "listing": "Cloth Hall",
+      "listingLastEdit": "2019-11-18"
+     }
+    },
+    "krakow-st-marys-basilica": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Basilica_of_the_Assumption_of_the_Blessed_Virgin_Mary%2C_Krak%C3%B3w",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kraków",
+      "listing": "St Mary's Basilica",
+      "listingLastEdit": "2019-11-18",
+      "local": "10 PLN"
+     }
+    },
+    "krakow-rynek-underground": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Rynek_Underground",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "krakow-wawel-castle": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Wawel_Castle",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "krakow-wawel-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Wawel_Cathedral",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kraków",
+      "listing": "Wawel Cathedral",
+      "listingLastEdit": "2025-11-20",
+      "local": "25 PLN"
+     }
+    },
+    "krakow-kazimierz": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kazimierz",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "krakow-schindlers-factory": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Oskar_Schindler%27s_Enamel_Factory",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "krakow-collegium-maius": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Collegium_Maius%2C_Krak%C3%B3w",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "krakow-st-florians-gate": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1363724",
+      "property": "P625",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "krakow-kosciuszko-mound": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ko%C5%9Bciuszko%27s_Mound",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kraków",
+      "listing": "Kościuszko Mound",
+      "listingLastEdit": "2022-01-28",
+      "local": "20 PLN"
+     }
+    },
+    "krakow-wieliczka-salt-mine": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Wieliczka_Salt_Mine",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "krakow-auschwitz": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Auschwitz_concentration_camp",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  },
+  "casablanca": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Casablanca",
+    "retrieved": "2026-12-20"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5333&longitude=-7.5833&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-20",
+    "gridElevationM": 147
+   },
+   "dailyCost": {
+    "anchor": "marrakech",
+    "factor": 1.0
+   },
+   "sights": {
+    "casablanca-hassan-ii-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hassan_II_Mosque",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Casablanca",
+      "listing": "King Hassan II Mosque",
+      "listingLastEdit": "2026-12-13",
+      "local": "130 MAD"
+     }
+    },
+    "casablanca-mohammed-v-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mohammed_V_Square",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "casablanca-casablanca-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Casablanca_Cathedral",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "casablanca-arab-league-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Arab_League_Park",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "casablanca-central-market": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Central_Market_%28Casablanca%29",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "casablanca-ricks-cafe": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Rick%27s_Caf%C3%A9_Casablanca",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Casablanca",
+      "listing": "Rick's Cafe",
+      "listingLastEdit": "2026-02-08",
+      "local": "400 MAD"
+     }
+    },
+    "casablanca-jewish-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museum_of_Moroccan_Judaism",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "casablanca-ain-diab": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ain_Diab",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "casablanca-mahkama-du-pacha": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mahkamat_al-Pasha",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Casablanca",
+      "listing": "Mahkama du Pacha",
+      "listingLastEdit": null
+     }
+    },
+    "casablanca-royal-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Royal_Palace_of_Casablanca",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "casablanca-el-hank-lighthouse": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/El_Hank_Lighthouse",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "casablanca-morocco-mall": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Morocco_Mall",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "rabat": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Rabat",
+    "retrieved": "2026-12-20"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=34.0211&longitude=-6.8414&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-20",
+    "gridElevationM": 18
+   },
+   "dailyCost": {
+    "anchor": "marrakech",
+    "factor": 1.0
+   },
+   "sights": {
+    "rabat-hassan-tower": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hassan_Tower",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Rabat",
+      "listing": "Hassan Tower and the Royal Mausoleum",
+      "listingLastEdit": "2019-11-06",
+      "local": "0 MAD"
+     }
+    },
+    "rabat-mausoleum-of-mohammed-v": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mausoleum_of_Mohammed_V",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Rabat",
+      "listing": "Hassan Tower and the Royal Mausoleum",
+      "listingLastEdit": "2019-11-06",
+      "local": "0 MAD"
+     }
+    },
+    "rabat-kasbah-of-the-udayas": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kasbah_of_the_Udayas",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Rabat",
+      "listing": "Kasbah of the Oudaias",
+      "listingLastEdit": "2018-02-21",
+      "local": "0 MAD"
+     }
+    },
+    "rabat-bab-oudaya": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bab_Oudaya",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "rabat-chellah": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Chellah",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Rabat",
+      "listing": "Chellah",
+      "listingLastEdit": "2018-02-21",
+      "local": "70 MAD"
+     }
+    },
+    "rabat-mohammed-vi-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mohammed_VI_Museum_of_Modern_and_Contemporary_Art",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "rabat-bab-er-rouah": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bab_er-Rouah",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Rabat",
+      "listing": "Bab er-Rouah",
+      "listingLastEdit": "2023-06-10",
+      "local": "0 MAD"
+     }
+    },
+    "rabat-royal-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Royal_Palace_of_Rabat",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "rabat-st-peters-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/St._Peter%27s_Cathedral%2C_Rabat",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "rabat-great-mosque-of-sale": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Great_Mosque_of_Sal%C3%A9",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "rabat-royal-theatre": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Royal_Theatre_of_Rabat",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "rabat-mohammed-vi-tower": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mohammed_VI_Tower",
+      "retrieved": "2026-12-20"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  }
+ }
+}

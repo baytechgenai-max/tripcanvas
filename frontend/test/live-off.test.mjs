@@ -1,7 +1,8 @@
 // Live adapters off = the view as it was (round 10). A trip carries `live` only when the server's
 // weather or exchange-rate adapters are switched on; without it every layout must render exactly
 // what it rendered before the live card existed. The snapshot was recorded from main at 58a296d,
-// before the live card landed. Refresh it (only when a layout changes on purpose) with:
+// before the live card landed (refreshed 2026-12-21: the explore result's match count changed with
+// the 20 new cities). Refresh it (only when a layout or the dataset changes on purpose) with:
 //   UPDATE_SNAPSHOTS=1 node --import tsx --test frontend/test/live-off.test.mjs
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';

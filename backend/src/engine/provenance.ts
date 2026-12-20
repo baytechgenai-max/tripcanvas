@@ -4,9 +4,9 @@
 // numbers drift from the dataset and data/verification/, so update them with each verification pass.
 
 /** Sights checked against an outside source (confirmed or corrected), as `npm run verification` counts them. */
-export const VERIFIED_SIGHTS = 826;
+export const VERIFIED_SIGHTS = 1073;
 /** Sights in the shipped dataset. */
-export const TOTAL_SIGHTS = 888;
+export const TOTAL_SIGHTS = 1139;
 
 /** Machine-readable form, added to every tool's `structuredContent` as `dataQuality`. */
 export const DATA_QUALITY = Object.freeze({

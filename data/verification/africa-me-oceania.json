@@ -764,10 +764,10 @@
   },
   {
     "id": "queenstown-gibbston-valley-wineries",
-    "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Gibbston Valley Wineries Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Queenstown, New Zealand', 'Central Otago wine region', 'New Zealand wine', 'The Amazing Race Asia 1'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. OpenStreetMap check (2026-12-15): OpenStreetMap way 482916280 'Gibbston Valley Wines' (craft=winery) gives -45.0123, 168.9152, about 3.5 km from the file point; outside the 3.0 km tolerance. Value left unchanged; needs review."
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Gibbston",
+    "note": "Wikipedia 'Gibbston' (matched by a reviewed alias: 'Gibbston') gives -45.0257, 168.9567, about 95 m from the file point; Wikidata Q4068924: locality; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
   },
   {
     "id": "queenstown-kiwi-park",

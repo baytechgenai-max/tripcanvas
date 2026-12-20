@@ -7,6 +7,9 @@
 //   node scripts/verify-wikidata.mjs --ids a,b       only these sight ids
 //   node scripts/verify-wikidata.mjs --review        print the sights a person must look at (--all: every sight)
 //   node scripts/verify-wikidata.mjs --offline       decide from the cache only, no requests
+//   node scripts/verify-wikidata.mjs --batch         look the titles up 50 to a request on the action API
+//                                                    (as --recheck does) instead of one REST summary each;
+//                                                    use it for a large batch of new sights
 //   node scripts/verify-wikidata.mjs --evidence out.json   save the evidence each decision used
 //   node scripts/verify-wikidata.mjs --recheck --report out.json
 //                                                    re-run the matcher over the sights verified before
@@ -50,6 +53,7 @@ const OFFLINE = process.argv.includes('--offline'); // use only cached responses
 const RECHECK = process.argv.includes('--recheck'); // consistency re-check of the older verified records
 const RECHECK_BEFORE = '2026-12-14'; // records checked before this date predate the Wikipedia/Wikidata pass
 if (RECHECK && WRITE) throw new Error('--recheck is read-only; it cannot --write');
+const BATCH = RECHECK || process.argv.includes('--batch'); // titles 50 to a request (the REST endpoint rate-limits long runs)
 const UA = 'TripCanvas-data-verifier/0.1 (offline travel dataset coordinate check; sequential, cached)';
 const DELAY_MS = 4000;
 let backoffMs = 0; // grows by 1 s after each 429, so a busy limiter sees fewer retries
@@ -243,7 +247,7 @@ function citedTitle(id) {
   return citedTitles.get(id);
 }
 const batched = new Map();
-if (RECHECK) {
+if (BATCH) {
   const want = [...new Set(open.flatMap(({ poi, dest }) => [aliases[poi.id], poi.name, `${poi.name} (${dest.name})`, citedTitle(poi.id)].filter(Boolean)))];
   for (let i = 0; i < want.length; i += 50) {
     const chunk = want.slice(i, i + 50);

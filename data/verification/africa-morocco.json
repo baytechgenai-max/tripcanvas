@@ -1,0 +1,170 @@
+[
+  {
+    "id": "casablanca-hassan-ii-mosque",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hassan_II_Mosque",
+    "note": "Wikipedia 'Hassan II Mosque' gives 33.6085, -7.6327, about 0 m from the file point; Wikidata Q41346: mosque; Wikidata P625 is 130 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "casablanca-mohammed-v-square",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mohammed_V_Square",
+    "note": "Wikipedia 'Mohammed V Square' gives 33.5912, -7.6187, about 0 m from the file point; Wikidata Q59191645: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "casablanca-casablanca-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Casablanca_Cathedral",
+    "note": "Wikipedia 'Casablanca Cathedral' gives 33.5911, -7.6244, about 5 m from the file point; Wikidata Q2415827: Catholic church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "casablanca-arab-league-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Arab_League_Park",
+    "note": "Wikipedia 'Arab League Park' gives 33.5886, -7.6242, about 5 m from the file point; Wikidata Q52166753: park; Wikidata P625 is 105 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "casablanca-central-market",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Central_Market_(Casablanca)",
+    "note": "Wikipedia 'Central Market (Casablanca)' gives 33.5947, -7.612, about 0 m from the file point; Wikidata Q42342878: market; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "casablanca-ricks-cafe",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Rick's_Caf%C3%A9_Casablanca",
+    "note": "Wikipedia 'Rick's Café Casablanca' gives 33.6052, -7.6204, about 5 m from the file point; Wikidata Q5857561: restaurant; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "casablanca-jewish-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museum_of_Moroccan_Judaism",
+    "note": "Wikipedia 'Museum of Moroccan Judaism' gives 33.5557, -7.6424, about 0 m from the file point; Wikidata Q593909: museum, Jewish museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "casablanca-ain-diab",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ain_Diab",
+    "note": "Wikipedia 'Ain Diab' gives 33.5895, -7.6741, about 0 m from the file point; Wikidata Q1070799: neighborhood, human settlement; Wikidata P625 is 1.3 km from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "casablanca-mahkama-du-pacha",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mahkamat_al-Pasha",
+    "note": "Wikipedia 'Mahkamat al-Pasha' (Wikipedia redirects 'Mahkama du Pacha' here) gives 33.5785, -7.6066, about 5 m from the file point; Wikidata Q42342896: courthouse; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "casablanca-royal-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Royal_Palace_of_Casablanca",
+    "note": "Wikipedia 'Royal Palace of Casablanca' gives 33.5804, -7.6055, about 0 m from the file point; Wikidata Q116290635: royal palace; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "casablanca-el-hank-lighthouse",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/El_Hank_Lighthouse",
+    "note": "Wikipedia 'El Hank Lighthouse' gives 33.61, -7.6547, about 0 m from the file point; Wikidata Q28374611: lighthouse; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "casablanca-morocco-mall",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Morocco_Mall",
+    "note": "Wikipedia 'Morocco Mall' gives 33.5757, -7.707, about 5 m from the file point; Wikidata Q1335801: shopping center; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "rabat-hassan-tower",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hassan_Tower",
+    "note": "Wikipedia 'Hassan Tower' gives 34.0242, -6.8228, about 5 m from the file point; Wikidata Q579331: minaret; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "rabat-mausoleum-of-mohammed-v",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mausoleum_of_Mohammed_V",
+    "note": "Wikipedia 'Mausoleum of Mohammed V' gives 34.0226, -6.8219, about 5 m from the file point; Wikidata Q219028: mausoleum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "rabat-kasbah-of-the-udayas",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kasbah_of_the_Udayas",
+    "note": "Wikipedia 'Kasbah of the Udayas' gives 34.0306, -6.8356, about 5 m from the file point; Wikidata Q2569036: heritage, heritage site; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "rabat-bab-oudaya",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bab_Oudaya",
+    "note": "Wikipedia 'Bab Oudaya' gives 34.031, -6.8367, about 5 m from the file point; Wikidata Q58897235: city gate; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "rabat-chellah",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Chellah",
+    "note": "Wikipedia 'Chellah' gives 34.0067, -6.8203, about 5 m from the file point; Wikidata Q2314811: necropolis, archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "rabat-mohammed-vi-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mohammed_VI_Museum_of_Modern_and_Contemporary_Art",
+    "note": "Wikipedia 'Mohammed VI Museum of Modern and Contemporary Art' gives 34.0153, -6.8328, about 0 m from the file point; Wikidata Q20726223: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "rabat-bab-er-rouah",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bab_er-Rouah",
+    "note": "Wikipedia 'Bab er-Rouah' gives 34.0128, -6.8376, about 5 m from the file point; Wikidata Q9163659: city gate; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "rabat-royal-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Royal_Palace_of_Rabat",
+    "note": "Wikipedia 'Royal Palace of Rabat' gives 34.0044, -6.8347, about 5 m from the file point; Wikidata Q728166: royal palace; Wikidata P625 is 170 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "rabat-st-peters-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/St._Peter's_Cathedral,_Rabat",
+    "note": "Wikipedia 'St. Peter's Cathedral, Rabat' gives 34.0178, -6.8314, about 5 m from the file point; Wikidata Q2942435: Catholic cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "rabat-great-mosque-of-sale",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Great_Mosque_of_Sal%C3%A9",
+    "note": "Wikipedia 'Great Mosque of Salé' gives 34.04, -6.8275, about 0 m from the file point; Wikidata Q2415786: mosque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "rabat-royal-theatre",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Royal_Theatre_of_Rabat",
+    "note": "Wikipedia 'Royal Theatre of Rabat' (Wikipedia redirects 'Grand Theatre of Rabat' here) gives 34.0258, -6.8152, about 0 m from the file point; Wikidata Q64809079: theatre building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "rabat-mohammed-vi-tower",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mohammed_VI_Tower",
+    "note": "Wikipedia 'Mohammed VI Tower' gives 34.019, -6.8052, about 5 m from the file point; Wikidata Q25452628: skyscraper; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  }
+]

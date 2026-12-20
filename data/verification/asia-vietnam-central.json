@@ -1,0 +1,170 @@
+[
+  {
+    "id": "hoi-an-ancient-town",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikidata Q5965459 (P625, for Wikipedia 'Hội An Ancient Town') gives 15.8771, 108.3286, about 5 m from the file point; Wikidata Q5965459: old town; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Hoi An Ancient Town, Hoi An\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "hoi-an-japanese-bridge",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Japanese_Bridge",
+    "note": "Wikipedia 'Japanese Bridge' gives 15.8771, 108.326, about 5 m from the file point; Wikidata Q1091054: covered bridge, Buddhist temple in Vietnam; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hoi-an-my-son",
+    "checked": "2026-12-21",
+    "status": "corrected",
+    "source": "https://www.wikidata.org/wiki/Q391406",
+    "note": "lat/lon 15.7667, 108.1167 -> 15.7632, 108.1244. Wikidata Q391406 (P625, for Wikipedia 'Mỹ Sơn Sanctuary') gives 15.7632, 108.1244; the old point was about 915 m away. The file point was the Wikipedia infobox point, published to whole arc-minutes (15.7667, 108.1167); Wikidata gives the temple groups at 15.7632, 108.1244, about 900 m east, where the B, C and D groups stand."
+  },
+  {
+    "id": "hoi-an-cham-islands",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ch%C3%A0m_Islands",
+    "note": "Wikipedia 'Chàm Islands' gives 15.9541, 108.5224, about 0 m from the file point; Wikidata Q386184: human settlement, island; Wikidata P625 is 17.1 km from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "hoi-an-marble-mountains",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Ngũ Hành Sơn' (matched by a reviewed alias: 'Ngũ Hành Sơn') gives 16, 108.26, about 0 m from the file point; Wikidata Q6755207: mountain range; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Marble Mountains, Hoi An\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "hoi-an-ba-na-hills",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/B%C3%A0_N%C3%A0_Hills",
+    "note": "Wikipedia 'Bà Nà Hills' gives 15.9956, 107.9942, about 5 m from the file point; Wikidata Q5004763: hill station, resort; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "hoi-an-dragon-bridge",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dragon_Bridge_(Da_Nang)",
+    "note": "Wikipedia 'Dragon Bridge (Da Nang)' gives 16.0611, 108.2267, about 5 m from the file point; Wikidata Q5305270: bridge; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hoi-an-cham-sculpture-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museum_of_Cham_Sculpture",
+    "note": "Wikipedia 'Museum of Cham Sculpture' gives 16.0599, 108.2226, about 5 m from the file point; Wikidata Q6940790: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hoi-an-hai-van-pass",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1477078",
+    "note": "Wikidata Q1477078 (P625, for Wikipedia 'Hải Vân Pass') gives 16.1875, 108.1308, about 1.4 km from the file point; Wikidata Q1477078: mountain pass; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "hoi-an-trade-ceramics-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museum_of_Trade_Ceramics",
+    "note": "Wikipedia 'Museum of Trade Ceramics' gives 15.8772, 108.3297, about 5 m from the file point; Wikidata Q6941034: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hoi-an-thanh-ha-pottery-village",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Thanh_H%C3%A0_Pottery_Village",
+    "note": "Wikipedia 'Thanh Hà Pottery Village' gives 15.8775, 108.2994, about 5 m from the file point; Wikidata Q139986764: Q10787430; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "hoi-an-bay-mau-coconut-forest",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/B%E1%BA%A3y_M%E1%BA%ABu_Coconut_Forest",
+    "note": "Wikipedia 'Bảy Mẫu Coconut Forest' gives 15.875, 108.3742, about 5 m from the file point; Wikidata Q138660353: forest; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "hue-imperial-city",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Imperial_City_of_Hu%E1%BA%BF",
+    "note": "Wikipedia 'Imperial City of Huế' gives 16.4697, 107.5778, about 5 m from the file point; Wikidata Q10769129: palace, part of UNESCO World Heritage Site, architectural ensemble; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hue-thien-mu-pagoda",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Thi%C3%AAn_M%E1%BB%A5_Temple",
+    "note": "Wikipedia 'Thiên Mụ Temple' gives 16.4536, 107.5448, about 0 m from the file point; Wikidata Q975568: Buddhist temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hue-tomb-of-tu-duc",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tomb_of_T%E1%BB%B1_%C4%90%E1%BB%A9c",
+    "note": "Wikipedia 'Tomb of Tự Đức' gives 16.4325, 107.566, about 0 m from the file point; Wikidata Q7481171: mausoleum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hue-tomb-of-khai-dinh",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tomb_of_Kh%E1%BA%A3i_%C4%90%E1%BB%8Bnh",
+    "note": "Wikipedia 'Tomb of Khải Định' gives 16.3989, 107.5903, about 5 m from the file point; Wikidata Q7818621: mausoleum, monument; Wikidata P625 is 245 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hue-tomb-of-gia-long",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tomb_of_Gia_Long",
+    "note": "Wikipedia 'Tomb of Gia Long' gives 16.375, 107.596, about 0 m from the file point; Wikidata Q7818615: tomb; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hue-dong-ba-market",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/%C4%90%C3%B4ng_Ba_Market",
+    "note": "Wikipedia 'Đông Ba Market' gives 16.4726, 107.5885, about 0 m from the file point; Wikidata Q97273263: marketplace; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "hue-truong-tien-bridge",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Truong_Tien_Bridge",
+    "note": "Wikipedia 'Truong Tien Bridge' gives 16.4689, 107.5886, about 0 m from the file point; Wikidata Q10752407: bridge; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hue-royal-fine-arts-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hu%E1%BA%BF_Museum_of_Royal_Fine_Arts",
+    "note": "Wikipedia 'Huế Museum of Royal Fine Arts' gives 16.4713, 107.5819, about 0 m from the file point; Wikidata Q5929149: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hue-tu-dam-pagoda",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/T%E1%BB%AB_%C4%90%C3%A0m_Temple",
+    "note": "Wikipedia 'Từ Đàm Temple' (Wikipedia redirects 'Tu Dam Pagoda' here) gives 16.4514, 107.5817, about 0 m from the file point; Wikidata Q7850514: Buddhist temple in Vietnam; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hue-dieu-de-temple",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Di%E1%BB%87u_%C4%90%E1%BA%BF_Temple",
+    "note": "Wikipedia 'Diệu Đế Temple' (Wikipedia redirects 'Dieu De Pagoda' here) gives 16.4779, 107.5875, about 0 m from the file point; Wikidata Q5275217: Buddhist temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hue-perfume-river",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Perfume_River",
+    "note": "Wikipedia 'Perfume River' gives 16.5505, 107.6293, about 0 m from the file point; Wikidata Q1515971: river; Wikidata P625 is 430 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "hue-bach-ma-national-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/4171968896",
+    "note": "OpenStreetMap node 4171968896 'Bach Ma National Park' (tourism=attraction) gives 16.2157, 107.8534, about 2.3 km from the file point; within the 3.0 km tolerance for a large area (town, island, park, mountain). Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-21, unconfirmed): Wikipedia 'Bạch Mã National Park' gives 16.2, 107.8667, about 5 m from the file point; Wikidata Q649680: national park; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged."
+  }
+]

@@ -1,0 +1,1073 @@
+[
+  {
+    "id": "ljubljana-ljubljana-castle",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ljubljana_Castle",
+    "note": "Wikipedia 'Ljubljana Castle' gives 46.0489, 14.5083, about 5 m from the file point; Wikidata Q2075156: castle; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "ljubljana-preseren-square",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pre%C5%A1eren_Square",
+    "note": "Wikipedia 'Prešeren Square' gives 46.0514, 14.5058, about 5 m from the file point; Wikidata Q1889515: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "ljubljana-triple-bridge",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Triple_Bridge",
+    "note": "Wikipedia 'Triple Bridge' gives 46.0511, 14.5061, about 0 m from the file point; Wikidata Q676315: arch bridge, stone bridge, road bridge; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "ljubljana-central-market",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ljubljana_Central_Market",
+    "note": "Wikipedia 'Ljubljana Central Market' gives 46.0517, 14.5097, about 5 m from the file point; Wikidata Q12034073: square, market; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "ljubljana-dragon-bridge",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dragon_Bridge_(Ljubljana)",
+    "note": "Wikipedia 'Dragon Bridge (Ljubljana)' gives 46.0519, 14.5102, about 5 m from the file point; Wikidata Q660029: arch bridge; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "ljubljana-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ljubljana_Cathedral",
+    "note": "Wikipedia 'Ljubljana Cathedral' gives 46.0506, 14.5078, about 5 m from the file point; Wikidata Q1236564: cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "ljubljana-tivoli-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tivoli_City_Park",
+    "note": "Wikipedia 'Tivoli City Park' gives 46.0539, 14.4967, about 5 m from the file point; Wikidata Q2428528: urban park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "ljubljana-metelkova",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Metelkova",
+    "note": "Wikipedia 'Metelkova' gives 46.0564, 14.5167, about 0 m from the file point; Wikidata Q1925231: cultural center; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "ljubljana-national-gallery",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Gallery_of_Slovenia",
+    "note": "Wikipedia 'National Gallery of Slovenia' gives 46.0536, 14.5, about 0 m from the file point; Wikidata Q1953536: art museum, national museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "ljubljana-neboticnik",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Neboti%C4%8Dnik",
+    "note": "Wikipedia 'Nebotičnik' gives 46.0532, 14.5036, about 0 m from the file point; Wikidata Q4178650: tower block; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "ljubljana-butchers-bridge",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Butchers'_Bridge",
+    "note": "Wikipedia 'Butchers' Bridge' gives 46.0518, 14.5088, about 5 m from the file point; Wikidata Q5002466: footbridge; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "ljubljana-lake-bled",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lake_Bled",
+    "note": "Wikipedia 'Lake Bled' gives 46.3644, 14.0947, about 5 m from the file point; Wikidata Q648902: lake, archaeological site, glacial lake; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "zagreb-st-marks-church",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/St._Mark's_Square,_Zagreb",
+    "note": "Wikipedia 'St. Mark's Square, Zagreb' gives 45.8164, 15.9739, about 0 m from the file point; Wikidata Q2501733: square; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "zagreb-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q312220",
+    "note": "Wikidata Q312220 (P625, for Wikipedia 'Zagreb Cathedral') gives 45.8144, 15.9797, about 5 m from the file point; Wikidata Q312220: Catholic cathedral, cultural property; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "zagreb-ban-jelacic-square",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ban_Jela%C4%8Di%C4%87_Square",
+    "note": "Wikipedia 'Ban Jelačić Square' gives 45.8131, 15.9772, about 5 m from the file point; Wikidata Q377002: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "zagreb-dolac-market",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dolac_Market",
+    "note": "Wikipedia 'Dolac Market' gives 45.8131, 15.9772, about 5 m from the file point; Wikidata Q3509156: market; Wikidata P625 is 125 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "zagreb-museum-of-broken-relationships",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1954595",
+    "note": "Wikidata Q1954595 (P625, for Wikipedia 'Museum of Broken Relationships') gives 45.8152, 15.9736, about 5 m from the file point; Wikidata Q1954595: museum; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "zagreb-lotrscak-tower",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lotr%C5%A1%C4%8Dak_Tower",
+    "note": "Wikipedia 'Lotrščak Tower' gives 45.8147, 15.9731, about 5 m from the file point; Wikidata Q2986837: fortified tower; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "zagreb-funicular",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Zagreb_Funicular",
+    "note": "Wikipedia 'Zagreb Funicular' gives 45.8142, 15.9733, about 5 m from the file point; Wikidata Q583140: funicular; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "zagreb-tkalciceva-street",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tkal%C4%8Di%C4%87eva_Street",
+    "note": "Wikipedia 'Tkalčićeva Street' gives 45.8172, 15.9772, about 5 m from the file point; Wikidata Q7810662: street; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "zagreb-mirogoj-cemetery",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mirogoj_Cemetery",
+    "note": "Wikipedia 'Mirogoj Cemetery' gives 45.835, 15.986, about 0 m from the file point; Wikidata Q1262136: cemetery, cultural property; Wikidata P625 is 145 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "zagreb-maksimir-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Maksimir_Park",
+    "note": "Wikipedia 'Maksimir Park' gives 45.8297, 16.0206, about 5 m from the file point; Wikidata Q348076: forest park, cultural property; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "zagreb-naive-art-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q5187140",
+    "note": "Wikidata Q5187140 (P625, for Wikipedia 'Croatian Museum of Naïve Art') gives 45.8154, 15.9733, about 5 m from the file point; Wikidata Q5187140: art museum; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "zagreb-medvednica",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikidata Q743452 (P625, for Wikipedia 'Medvednica') gives 45.9319, 16.0572, about 7.2 km from the file point; Wikidata Q743452: mountain range; outside the 3.0 km tolerance. Value left unchanged; needs review. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Medvednica, Zagreb\") found no object that names this sight with a matching kind; turned down: 'Pension Medvednica' (building=yes): not a kind of nature; 'Konoba Medvednica' (amenity=restaurant): not a kind of nature."
+  },
+  {
+    "id": "split-diocletians-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Diocletian's_Palace",
+    "note": "Wikipedia 'Diocletian's Palace' gives 43.5083, 16.44, about 5 m from the file point; Wikidata Q322287: Roman villa, Ancient Roman imperial palace; Wikidata P625 is 140 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "split-cathedral-of-saint-domnius",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cathedral_of_Saint_Domnius",
+    "note": "Wikipedia 'Cathedral of Saint Domnius' gives 43.5081, 16.4403, about 5 m from the file point; Wikidata Q1268475: Catholic cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "split-temple-of-jupiter",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Temple_of_Jupiter,_Split",
+    "note": "Wikipedia 'Temple of Jupiter, Split' gives 43.5083, 16.4396, about 5 m from the file point; Wikidata Q4501094: temple, archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "split-marjan",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Marjan,_Split",
+    "note": "Wikipedia 'Marjan, Split' gives 43.5083, 16.4083, about 5 m from the file point; Wikidata Q1789113: mountain, forest park, cultural property; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "split-archaeological-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q598800",
+    "note": "Wikidata Q598800 (P625, for Wikipedia 'Split Archaeological Museum') gives 43.5156, 16.4344, about 5 m from the file point; Wikidata Q598800: archaeological museum, museum; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "split-mestrovic-gallery",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ivan_Me%C5%A1trovi%C4%87_Gallery",
+    "note": "Wikipedia 'Ivan Meštrović Gallery' gives 43.5043, 16.4179, about 0 m from the file point; Wikidata Q6096967: art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "split-klis-fortress",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fortress_of_Klis",
+    "note": "Wikipedia 'Fortress of Klis' gives 43.56, 16.5239, about 0 m from the file point; Wikidata Q2712312: fortress; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "split-salona",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Salona",
+    "note": "Wikipedia 'Salona' gives 43.5394, 16.4831, about 5 m from the file point; Wikidata Q1258998: archaeological site, ancient city, Roman city; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "split-trogir",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Trogir",
+    "note": "Wikipedia 'Trogir' gives 43.5169, 16.2514, about 5 m from the file point; Wikidata Q189161: town in Croatia; Wikidata P625 is 115 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "split-omis",
+    "checked": "2026-12-21",
+    "status": "corrected",
+    "source": "https://www.wikidata.org/wiki/Q397600",
+    "note": "lat/lon 43.4333, 16.6833 -> 43.4458, 16.6883. Wikidata Q397600 (P625, for Wikipedia 'Omiš') gives 43.4458, 16.6883; the old point was about 1.5 km away. The file point was Wikipedia's whole-arc-minute town point (43.4333, 16.6833), on the hillside; Wikidata's point is the old town at the river mouth, about 1.5 km north, which is what a visitor goes to."
+  },
+  {
+    "id": "split-croatian-national-theatre",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Croatian_National_Theatre,_Split",
+    "note": "Wikipedia 'Croatian National Theatre, Split' gives 43.5108, 16.4381, about 5 m from the file point; Wikidata Q1291166: theatre building, theatre company; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "split-kastela",
+    "checked": "2026-12-21",
+    "status": "corrected",
+    "source": "https://www.wikidata.org/wiki/Q396579",
+    "note": "lat/lon 43.55, 16.3833 -> 43.5483, 16.3383. Wikidata Q396579 (P625, for Wikipedia 'Kaštela') gives 43.5483, 16.3383; the old point was about 3.6 km away. The file point was Wikipedia's whole-arc-minute point (43.55, 16.3833); Wikidata's point lies on the shore among the seven Kastel villages, about 3.6 km west, where the castles are."
+  },
+  {
+    "id": "kotor-fortifications",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fortifications_of_Kotor",
+    "note": "Wikipedia 'Fortifications of Kotor' gives 42.4236, 18.7719, about 5 m from the file point; Wikidata Q12907852: fortification, building, monument; Wikidata P625 is 160 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kotor-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kotor_Cathedral",
+    "note": "Wikipedia 'Kotor Cathedral' gives 42.4241, 18.7719, about 0 m from the file point; Wikidata Q966429: cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kotor-our-lady-of-the-rocks",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Our_Lady_of_the_Rocks",
+    "note": "Wikipedia 'Our Lady of the Rocks' gives 42.4867, 18.6889, about 5 m from the file point; Wikidata Q1538617: island; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "kotor-perast",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Perast",
+    "note": "Wikipedia 'Perast' gives 42.4869, 18.6992, about 5 m from the file point; Wikidata Q998789: human settlement; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "kotor-njegos-mausoleum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mausoleum_of_Njego%C5%A1",
+    "note": "Wikipedia 'Mausoleum of Njegoš' gives 42.3991, 18.8184, about 0 m from the file point; Wikidata Q13424615: mausoleum; Wikidata P625 is 1.6 km from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kotor-budva",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Budva",
+    "note": "Wikipedia 'Budva' gives 42.2881, 18.8425, about 5 m from the file point; Wikidata Q174237: city; Wikidata P625 is 435 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kotor-sveti-stefan",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sveti_Stefan",
+    "note": "Wikipedia 'Sveti Stefan' gives 42.2558, 18.8911, about 5 m from the file point; Wikidata Q844192: island, town; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "kotor-herceg-novi",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Herceg_Novi",
+    "note": "Wikipedia 'Herceg Novi' gives 42.453, 18.5312, about 5 m from the file point; Wikidata Q193103: city, neighborhood; Wikidata P625 is 515 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kotor-tivat",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Tivat' gives 42.43, 18.7, about 0 m from the file point; Wikidata Q223469: town; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Tivat, Kotor\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "kotor-vrmac",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Vrmac",
+    "note": "Wikipedia 'Vrmac' gives 42.4489, 18.728, about 0 m from the file point; Wikidata Q2065005: peninsula; Wikidata P625 is 670 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kotor-risan",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Risan",
+    "note": "Wikipedia 'Risan' gives 42.5147, 18.695, about 0 m from the file point; Wikidata Q994211: buurtschap; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kotor-jaz-beach",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jaz_Beach",
+    "note": "Wikipedia 'Jaz Beach' gives 42.2833, 18.8047, about 5 m from the file point; Wikidata Q3394898: beach; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "sarajevo-bascarsija",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ba%C5%A1%C4%8Dar%C5%A1ija",
+    "note": "Wikipedia 'Baščaršija' gives 43.859, 18.43, about 0 m from the file point; Wikidata Q629641: neighborhood, cultural property, pedestrian zone; Wikidata P625 is 120 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "sarajevo-gazi-husrev-beg-mosque",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Gazi_Husrev-beg_Mosque",
+    "note": "Wikipedia 'Gazi Husrev-beg Mosque' gives 43.8592, 18.429, about 5 m from the file point; Wikidata Q1255835: mosque, külliye; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "sarajevo-sebilj",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1062192",
+    "note": "Wikidata Q1062192 (P625, for Wikipedia 'Sebilj in Sarajevo') gives 43.8597, 18.4313, about 5 m from the file point; Wikidata Q1062192: fountain, kašna; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "sarajevo-latin-bridge",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1277685",
+    "note": "Wikidata Q1277685 (P625, for Wikipedia 'Latin Bridge') gives 43.8577, 18.429, about 5 m from the file point; Wikidata Q1277685: stone arch bridge, stone bridge, heritage site; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "sarajevo-vijecnica",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Vije%C4%87nica",
+    "note": "Wikipedia 'Vijećnica' (Wikipedia redirects 'Sarajevo City Hall' here) gives 43.8592, 18.4333, about 5 m from the file point; Wikidata Q16831150: city hall, library, national monument; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "sarajevo-war-tunnel",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sarajevo_Tunnel",
+    "note": "Wikipedia 'Sarajevo Tunnel' gives 43.8197, 18.3372, about 5 m from the file point; Wikidata Q1400323: museum, smuggling tunnel; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "sarajevo-war-childhood-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/War_Childhood_Museum",
+    "note": "Wikipedia 'War Childhood Museum' gives 43.862, 18.4285, about 0 m from the file point; Wikidata Q28654544: museum, history museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "sarajevo-svrzos-house",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Svrzo's_House",
+    "note": "Wikipedia 'Svrzo's House' gives 43.8624, 18.4293, about 0 m from the file point; Wikidata Q1397958: house, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "sarajevo-morica-han",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mori%C4%87a_Han",
+    "note": "Wikipedia 'Morića Han' gives 43.8597, 18.4301, about 0 m from the file point; Wikidata Q1260699: caravanserai; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "sarajevo-sacred-heart-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sacred_Heart_Cathedral,_Sarajevo",
+    "note": "Wikipedia 'Sacred Heart Cathedral, Sarajevo' gives 43.8594, 18.4254, about 0 m from the file point; Wikidata Q1267112: Catholic cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "sarajevo-eternal-flame",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Eternal_flame_(Sarajevo)",
+    "note": "Wikipedia 'Eternal flame (Sarajevo)' gives 43.8588, 18.4219, about 5 m from the file point; Wikidata Q3490665: memorial, eternal flame; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "sarajevo-trebevic",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Trebevi%C4%87",
+    "note": "Wikipedia 'Trebević' gives 43.8186, 18.46, about 0 m from the file point; Wikidata Q612240: mountain; Wikidata P625 is 1.0 km from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "belgrade-belgrade-fortress",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Belgrade_Fortress",
+    "note": "Wikipedia 'Belgrade Fortress' gives 44.8233, 20.4503, about 5 m from the file point; Wikidata Q1409017: fortress; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "belgrade-kalemegdan-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kalemegdan_Park",
+    "note": "Wikipedia 'Kalemegdan Park' gives 44.8226, 20.4531, about 5 m from the file point; Wikidata Q599868: park; Wikidata P625 is 290 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "belgrade-knez-mihailova",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1420986",
+    "note": "Wikidata Q1420986 (P625, for Wikipedia 'Knez Mihailova Street') gives 44.8178, 20.4569, about 5 m from the file point; Wikidata Q1420986: street; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "belgrade-church-of-saint-sava",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Church_of_Saint_Sava",
+    "note": "Wikipedia 'Church of Saint Sava' gives 44.7981, 20.4685, about 5 m from the file point; Wikidata Q330385: Eastern Orthodox cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "belgrade-skadarlija",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Skadarlija",
+    "note": "Wikipedia 'Skadarlija' gives 44.8178, 20.4643, about 0 m from the file point; Wikidata Q1264635: city block; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "belgrade-museum-of-yugoslavia",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museum_of_Yugoslavia",
+    "note": "Wikipedia 'Museum of Yugoslavia' gives 44.7867, 20.4517, about 5 m from the file point; Wikidata Q2338290: museum, cultural institution; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "belgrade-nikola-tesla-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Nikola_Tesla_Museum",
+    "note": "Wikipedia 'Nikola Tesla Museum' gives 44.8051, 20.4707, about 0 m from the file point; Wikidata Q613201: museum, science museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "belgrade-zemun",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Zemun' gives 44.85, 20.4, about 0 m from the file point; Wikidata Q189419: Serbian city; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap relation 10476357 'Београд (Земун)' (also named 'Zemun') (boundary=administrative) gives 44.8444, 20.4124, about 1.2 km from the file point; OSM wikidata tag Q189419; outside the 1.0 km tolerance. Value left unchanged; needs review."
+  },
+  {
+    "id": "belgrade-gardos-tower",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q5522644",
+    "note": "Wikidata Q5522644 (P625, for Wikipedia 'Gardoš Tower') gives 44.8483, 20.4098, about 5 m from the file point; Wikidata Q5522644: monument, cultural heritage, tower; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "belgrade-ada-ciganlija",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Ada Ciganlija' gives 44.7833, 20.4, about 5 m from the file point; Wikidata Q2321302: peninsula; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Ada Ciganlija, Belgrade\") found no object that names this sight with a matching kind; turned down: 'Ada Ciganlija' (natural=peninsula): not a kind of beach."
+  },
+  {
+    "id": "belgrade-national-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Museum_of_Serbia",
+    "note": "Wikipedia 'National Museum of Serbia' gives 44.8167, 20.4594, about 0 m from the file point; Wikidata Q1277393: national museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "belgrade-republic-square",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Republic_Square_(Belgrade)",
+    "note": "Wikipedia 'Republic Square (Belgrade)' gives 44.8164, 20.4601, about 5 m from the file point; Wikidata Q2633804: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "berlin-brandenburg-gate",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Brandenburg_Gate",
+    "note": "Wikipedia 'Brandenburg Gate' gives 52.5163, 13.3777, about 0 m from the file point; Wikidata Q82425: triumphal arch, architectural landmark, border checkpoint; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "berlin-reichstag",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Reichstag_building",
+    "note": "Wikipedia 'Reichstag building' gives 52.5186, 13.3761, about 0 m from the file point; Wikidata Q151897: government building, parliament building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "berlin-holocaust-memorial",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Memorial_to_the_Murdered_Jews_of_Europe",
+    "note": "Wikipedia 'Memorial to the Murdered Jews of Europe' gives 52.5139, 13.3786, about 0 m from the file point; Wikidata Q160700: Holocaust memorial; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "berlin-museum-island",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museum_Island",
+    "note": "Wikipedia 'Museum Island' gives 52.5214, 13.3956, about 5 m from the file point; Wikidata Q151963: neighborhood; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "berlin-neues-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Neues_Museum",
+    "note": "Wikipedia 'Neues Museum' gives 52.5206, 13.3978, about 5 m from the file point; Wikidata Q157316: museum, museum building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "berlin-berlin-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Berlin_Cathedral",
+    "note": "Wikipedia 'Berlin Cathedral' gives 52.5192, 13.4011, about 5 m from the file point; Wikidata Q154563: Lutheran church, court church, Lutheran cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "berlin-tv-tower",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fernsehturm_Berlin",
+    "note": "Wikipedia 'Fernsehturm Berlin' (Wikipedia redirects 'Berlin TV Tower' here) gives 52.5208, 13.4094, about 5 m from the file point; Wikidata Q151356: television tower, observation tower, historic site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "berlin-east-side-gallery",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q313746",
+    "note": "Wikidata Q313746 (P625, for Wikipedia 'East Side Gallery') gives 52.5031, 13.4447, about 5 m from the file point; Wikidata Q313746: art museum, Hall of Fame; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "berlin-berlin-wall-memorial",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Gedenkst%C3%A4tte_Berliner_Mauer",
+    "note": "Wikipedia 'Gedenkstätte Berliner Mauer' (Wikipedia redirects 'Berlin Wall Memorial' here) gives 52.535, 13.3897, about 0 m from the file point; Wikidata Q95517: memorial, museum; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "berlin-checkpoint-charlie",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Checkpoint_Charlie",
+    "note": "Wikipedia 'Checkpoint Charlie' gives 52.5075, 13.3903, about 0 m from the file point; Wikidata Q68689: Berlin border crossing; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "berlin-topography-of-terror",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Topography_of_Terror",
+    "note": "Wikipedia 'Topography of Terror' gives 52.5069, 13.3828, about 5 m from the file point; Wikidata Q819081: military museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "berlin-jewish-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jewish_Museum_Berlin",
+    "note": "Wikipedia 'Jewish Museum Berlin' gives 52.502, 13.395, about 0 m from the file point; Wikidata Q157003: Jewish museum, architectural ensemble; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "berlin-charlottenburg-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Schloss_Charlottenburg",
+    "note": "Wikipedia 'Schloss Charlottenburg' (Wikipedia redirects 'Charlottenburg Palace' here) gives 52.5209, 13.2957, about 0 m from the file point; Wikidata Q154996: château, summer residence, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "berlin-tiergarten",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tiergarten_(park)",
+    "note": "Wikipedia 'Tiergarten (park)' gives 52.5139, 13.3569, about 5 m from the file point; Wikidata Q694020: park; Wikidata P625 is 725 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "berlin-tempelhofer-feld",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tempelhofer_Feld",
+    "note": "Wikipedia 'Tempelhofer Feld' gives 52.476, 13.395, about 0 m from the file point; Wikidata Q2402748: urban park, geographic location, airport park; Wikidata P625 is 525 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "berlin-sanssouci",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sanssouci",
+    "note": "Wikipedia 'Sanssouci' gives 52.4033, 13.0386, about 5 m from the file point; Wikidata Q151330: palace; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "krakow-main-square",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Main_Square,_Krak%C3%B3w",
+    "note": "Wikipedia 'Main Square, Kraków' gives 50.0617, 19.9372, about 5 m from the file point; Wikidata Q770631: market square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "krakow-cloth-hall",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1072350",
+    "note": "Wikidata Q1072350 (P625, for Wikipedia 'Kraków Cloth Hall') (matched by a reviewed alias: 'Kraków Cloth Hall') gives 50.0617, 19.9374, about 5 m from the file point; Wikidata Q1072350: cloth hall, museum building, architectural heritage monument; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "krakow-st-marys-basilica",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Basilica_of_the_Assumption_of_the_Blessed_Virgin_Mary,_Krak%C3%B3w",
+    "note": "Wikipedia 'Basilica of the Assumption of the Blessed Virgin Mary, Kraków' (matched by a reviewed alias: 'Basilica of the Assumption of the Blessed Virgin Mary, Kraków') gives 50.0617, 19.9392, about 5 m from the file point; Wikidata Q1143171: church building, minor basilica, architectural heritage monument; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "krakow-rynek-underground",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Rynek_Underground",
+    "note": "Wikipedia 'Rynek Underground' gives 50.062, 19.9378, about 5 m from the file point; Wikidata Q5420576: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "krakow-wawel-castle",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Wawel_Castle",
+    "note": "Wikipedia 'Wawel Castle' gives 50.0539, 19.9347, about 0 m from the file point; Wikidata Q18820: castle, history museum, tourist attraction; Wikidata P625 is 145 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "krakow-wawel-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Wawel_Cathedral",
+    "note": "Wikipedia 'Wawel Cathedral' gives 50.0546, 19.9354, about 0 m from the file point; Wikidata Q638519: cathedral, architectural heritage monument; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "krakow-kazimierz",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kazimierz",
+    "note": "Wikipedia 'Kazimierz' gives 50.0517, 19.9447, about 5 m from the file point; Wikidata Q93706: quarter; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "krakow-schindlers-factory",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Oskar_Schindler's_Enamel_Factory",
+    "note": "Wikipedia 'Oskar Schindler's Enamel Factory' (matched by a reviewed alias: 'Oskar Schindler's Enamel Factory') gives 50.0474, 19.9618, about 5 m from the file point; Wikidata Q286522: built structure; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "krakow-collegium-maius",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Collegium_Maius,_Krak%C3%B3w",
+    "note": "Wikipedia 'Collegium Maius, Kraków' gives 50.0617, 19.9339, about 5 m from the file point; Wikidata Q919596: building, architectural heritage monument; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "krakow-st-florians-gate",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1363724",
+    "note": "Wikidata Q1363724 (P625, for Wikipedia 'St. Florian's Gate') gives 50.0647, 19.9414, about 5 m from the file point; Wikidata Q1363724: city gate, architectural heritage monument; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "krakow-kosciuszko-mound",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ko%C5%9Bciuszko's_Mound",
+    "note": "Wikipedia 'Kościuszko's Mound' gives 50.0528, 19.8895, about 5 m from the file point; Wikidata Q641398: mound, monument, architectural heritage monument; Wikidata P625 is 355 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "krakow-wieliczka-salt-mine",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Wieliczka_Salt_Mine",
+    "note": "Wikipedia 'Wieliczka Salt Mine' gives 49.9792, 20.0639, about 5 m from the file point; Wikidata Q454019: architectural heritage monument, mine; Wikidata P625 is 730 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "krakow-auschwitz",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Auschwitz_concentration_camp",
+    "note": "Wikipedia 'Auschwitz concentration camp' (matched by a reviewed alias: 'Auschwitz concentration camp') gives 50.0358, 19.1783, about 5 m from the file point; Wikidata Q7341: Nazi concentration camp, museum, extermination camp; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "stockholm-gamla-stan",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Gamla_Stan",
+    "note": "Wikipedia 'Gamla Stan' gives 59.325, 18.0708, about 0 m from the file point; Wikidata Q579854: quarter; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "stockholm-vasa-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Vasa_Museum",
+    "note": "Wikipedia 'Vasa Museum' gives 59.3279, 18.0914, about 5 m from the file point; Wikidata Q901371: maritime museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "stockholm-skansen",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q725108",
+    "note": "Wikidata Q725108 (P625, for Wikipedia 'Skansen') gives 59.3245, 18.101, about 5 m from the file point; Wikidata Q725108: open-air museum, zoo, working life museum; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "stockholm-royal-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Stockholm_Palace",
+    "note": "Wikipedia 'Stockholm Palace' gives 59.3269, 18.0717, about 5 m from the file point; Wikidata Q750444: royal palace, architectural ensemble, cultural property; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "stockholm-storkyrkan",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1133075",
+    "note": "Wikidata Q1133075 (P625, for Wikipedia 'Storkyrkan') gives 59.3258, 18.0706, about 5 m from the file point; Wikidata Q1133075: Lutheran cathedral, hall church, architectural ensemble; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "stockholm-nobel-prize-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Nobel_Prize_Museum",
+    "note": "Wikipedia 'Nobel Prize Museum' gives 59.3246, 18.0714, about 5 m from the file point; Wikidata Q1968711: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "stockholm-abba-the-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/ABBA_The_Museum",
+    "note": "Wikipedia 'ABBA The Museum' gives 59.325, 18.0964, about 0 m from the file point; Wikidata Q2743819: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "stockholm-fotografiska",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fotografiska",
+    "note": "Wikipedia 'Fotografiska' gives 59.3178, 18.0847, about 0 m from the file point; Wikidata Q1439649: art museum, photography museum; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "stockholm-city-hall",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Stockholm_City_Hall",
+    "note": "Wikipedia 'Stockholm City Hall' gives 59.3275, 18.055, about 0 m from the file point; Wikidata Q648483: city hall; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "stockholm-moderna-museet",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Moderna_Museet",
+    "note": "Wikipedia 'Moderna Museet' gives 59.3264, 18.0836, about 0 m from the file point; Wikidata Q1274511: art museum, Q10444897, museum of modern art; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "stockholm-nationalmuseum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Nationalmuseum",
+    "note": "Wikipedia 'Nationalmuseum' gives 59.3286, 18.0781, about 0 m from the file point; Wikidata Q842858: art museum, national museum, Swedish government agency; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "stockholm-sodermalm",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/S%C3%B6dermalm",
+    "note": "Wikipedia 'Södermalm' gives 59.3131, 18.0681, about 5 m from the file point; Wikidata Q740149: city district, island; Wikidata P625 is 185 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "stockholm-drottningholm-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Drottningholm_Palace",
+    "note": "Wikipedia 'Drottningholm Palace' gives 59.3217, 17.8861, about 5 m from the file point; Wikidata Q208559: royal palace, architectural ensemble, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "oslo-opera-house",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Oslo_Opera_House",
+    "note": "Wikipedia 'Oslo Opera House' gives 59.9069, 10.7536, about 5 m from the file point; Wikidata Q43280: opera house, concert hall; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "oslo-frogner-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Frogner_Park",
+    "note": "Wikipedia 'Frogner Park' (Wikipedia redirects 'Vigeland Park' here) gives 59.9267, 10.7014, about 5 m from the file point; Wikidata Q1126911: park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "oslo-akershus-fortress",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Akershus_Fortress",
+    "note": "Wikipedia 'Akershus Fortress' gives 59.9067, 10.7361, about 5 m from the file point; Wikidata Q644464: castle, fortress, heritage site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "oslo-munch-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Munch_Museum",
+    "note": "Wikipedia 'Munch Museum' gives 59.9058, 10.7553, about 5 m from the file point; Wikidata Q844926: art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "oslo-national-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Museum_of_Norway",
+    "note": "Wikipedia 'National Museum of Norway' (matched by a reviewed alias: 'National Museum of Norway') gives 59.9117, 10.7292, about 0 m from the file point; Wikidata Q1132918: art museum, national museum, nonprofit organization; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "oslo-folk-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Norwegian_Museum_of_Cultural_History",
+    "note": "Wikipedia 'Norwegian Museum of Cultural History' gives 59.9069, 10.686, about 5 m from the file point; Wikidata Q937521: cultural history museum, nonprofit organization; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "oslo-fram-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fram_Museum",
+    "note": "Wikipedia 'Fram Museum' gives 59.9033, 10.6994, about 5 m from the file point; Wikidata Q941250: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "oslo-kon-tiki-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kon-Tiki_Museum",
+    "note": "Wikipedia 'Kon-Tiki Museum' gives 59.9036, 10.6981, about 5 m from the file point; Wikidata Q1415972: museum, nonprofit organization; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "oslo-holmenkollbakken",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Holmenkollbakken",
+    "note": "Wikipedia 'Holmenkollbakken' (matched by a reviewed alias: 'Holmenkollbakken') gives 59.9639, 10.6678, about 0 m from the file point; Wikidata Q33572: ski jumping hill; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "oslo-royal-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Royal_Palace,_Oslo",
+    "note": "Wikipedia 'Royal Palace, Oslo' gives 59.9172, 10.7275, about 0 m from the file point; Wikidata Q863932: cultural property, royal palace; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "oslo-city-hall",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Oslo_City_Hall",
+    "note": "Wikipedia 'Oslo City Hall' gives 59.9118, 10.7336, about 5 m from the file point; Wikidata Q373850: city hall; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "oslo-aker-brygge",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Aker_Brygge",
+    "note": "Wikipedia 'Aker Brygge' gives 59.9097, 10.7267, about 5 m from the file point; Wikidata Q417409: human settlement, neighborhood; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "oslo-grunerlokka",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikidata Q1552151 (P625, for Wikipedia 'Grünerløkka') (Wikipedia redirects 'Grunerlokka' here) gives 59.9231, 10.7562, about 5 m from the file point; Wikidata Q1552151: borough of Oslo; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Grunerlokka, Oslo\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "helsinki-suomenlinna",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Suomenlinna",
+    "note": "Wikipedia 'Suomenlinna' gives 60.1436, 24.9844, about 5 m from the file point; Wikidata Q1292442: fortress, sea fort, fortress island; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "helsinki-helsinki-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Helsinki_Cathedral",
+    "note": "Wikipedia 'Helsinki Cathedral' gives 60.1703, 24.9522, about 5 m from the file point; Wikidata Q738015: Lutheran cathedral, church building, landmark; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "helsinki-senate-square",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Senate_Square,_Helsinki",
+    "note": "Wikipedia 'Senate Square, Helsinki' gives 60.1694, 24.9525, about 5 m from the file point; Wikidata Q1329554: square, open space; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "helsinki-uspenski-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Uspenski_Cathedral",
+    "note": "Wikipedia 'Uspenski Cathedral' gives 60.1683, 24.96, about 5 m from the file point; Wikidata Q1355001: Eastern Orthodox cathedral, city block, Eastern Orthodox church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "helsinki-market-square",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Market_Square,_Helsinki",
+    "note": "Wikipedia 'Market Square, Helsinki' gives 60.167, 24.955, about 0 m from the file point; Wikidata Q541933: market square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "helsinki-old-market-hall",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Old_Market_Hall,_Helsinki",
+    "note": "Wikipedia 'Old Market Hall, Helsinki' gives 60.1661, 24.9528, about 0 m from the file point; Wikidata Q3557940: market hall; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "helsinki-temppeliaukio-church",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Temppeliaukio_Church",
+    "note": "Wikipedia 'Temppeliaukio Church' gives 60.1731, 24.9253, about 5 m from the file point; Wikidata Q1132809: cave church, Lutheran church, church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "helsinki-ateneum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ateneum",
+    "note": "Wikipedia 'Ateneum' gives 60.17, 24.9442, about 0 m from the file point; Wikidata Q754507: art museum, museum building, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "helsinki-kiasma",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kiasma",
+    "note": "Wikipedia 'Kiasma' gives 60.1717, 24.9368, about 0 m from the file point; Wikidata Q1633361: contemporary art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "helsinki-oodi",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Helsinki_Central_Library_Oodi",
+    "note": "Wikipedia 'Helsinki Central Library Oodi' gives 60.1738, 24.9381, about 0 m from the file point; Wikidata Q18659999: library building, public library; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "helsinki-sibelius-monument",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sibelius_Monument",
+    "note": "Wikipedia 'Sibelius Monument' gives 60.1821, 24.9134, about 5 m from the file point; Wikidata Q2584017: sculpture, monument, memorial; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "helsinki-seurasaari",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2165193",
+    "note": "Wikidata Q2165193 (P625, for Wikipedia 'Seurasaari') gives 60.1857, 24.8846, about 280 m from the file point; Wikidata Q2165193: island; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "helsinki-loyly",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/L%C3%B6yly",
+    "note": "Wikipedia 'Löyly' gives 60.1519, 24.9301, about 0 m from the file point; Wikidata Q25461975: bathhouse, sauna; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tallinn-old-town",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tallinn_Old_Town",
+    "note": "Wikipedia 'Tallinn Old Town' gives 59.4372, 24.7453, about 5 m from the file point; Wikidata Q726803: old town, urban area; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "tallinn-town-hall-square",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1070298",
+    "note": "Wikidata Q1070298 (P625, for Wikipedia 'Raekoja plats, Tallinn') (matched by a reviewed alias: 'Raekoja plats, Tallinn') gives 59.4372, 24.7453, about 5 m from the file point; Wikidata Q1070298: square, street; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "tallinn-town-hall",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tallinn_Town_Hall",
+    "note": "Wikipedia 'Tallinn Town Hall' gives 59.4371, 24.7455, about 0 m from the file point; Wikidata Q904057: Rathaus; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tallinn-toompea-castle",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Toompea_Castle",
+    "note": "Wikipedia 'Toompea Castle' gives 59.4356, 24.7372, about 0 m from the file point; Wikidata Q859010: castle; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tallinn-alexander-nevsky-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Alexander_Nevsky_Cathedral,_Tallinn",
+    "note": "Wikipedia 'Alexander Nevsky Cathedral, Tallinn' gives 59.4358, 24.7394, about 5 m from the file point; Wikidata Q568214: Eastern Orthodox cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tallinn-st-marys-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/St._Mary's_Cathedral,_Tallinn",
+    "note": "Wikipedia 'St. Mary's Cathedral, Tallinn' gives 59.4371, 24.739, about 0 m from the file point; Wikidata Q937320: domus, cathedral, church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tallinn-st-olafs-church",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/St._Olaf's_Church,_Tallinn",
+    "note": "Wikipedia 'St. Olaf's Church, Tallinn' gives 59.4414, 24.7478, about 0 m from the file point; Wikidata Q834511: church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tallinn-kiek-in-de-kok",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kiek_in_de_K%C3%B6k,_Tallinn",
+    "note": "Wikipedia 'Kiek in de Kök, Tallinn' gives 59.4348, 24.7413, about 5 m from the file point; Wikidata Q914562: fortified tower; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tallinn-seaplane-harbour",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Seaplane_Harbour",
+    "note": "Wikipedia 'Seaplane Harbour' gives 59.4504, 24.7383, about 5 m from the file point; Wikidata Q646974: port; Wikidata P625 is 530 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "tallinn-kalamaja",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kalamaja",
+    "note": "Wikipedia 'Kalamaja' gives 59.447, 24.731, about 0 m from the file point; Wikidata Q337759: subdistrict; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "tallinn-kadriorg-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kadriorg_Palace",
+    "note": "Wikipedia 'Kadriorg Palace' gives 59.4385, 24.7908, about 5 m from the file point; Wikidata Q7722735: palace; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tallinn-kumu",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kumu_(museum)",
+    "note": "Wikipedia 'Kumu (museum)' (Wikipedia redirects 'Kumu Art Museum' here) gives 59.4364, 24.7964, about 0 m from the file point; Wikidata Q919611: art museum, museum building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tallinn-open-air-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Estonian_Open_Air_Museum",
+    "note": "Wikipedia 'Estonian Open Air Museum' gives 59.4314, 24.6381, about 5 m from the file point; Wikidata Q2038855: museum, open-air museum, nonprofit organization; within the 400 m tolerance for a single site."
+  }
+]

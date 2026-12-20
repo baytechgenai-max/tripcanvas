@@ -96,7 +96,9 @@ URL and the date it was retrieved. Names that do not match their article go in
 `scripts/verify/aliases.json`; pages a person found are not the sight go in
 `scripts/verify/rejections.json`; a sight is moved only when a person lists it in
 `scripts/verify/corrections.json`. An alias must name the sight itself, not the suburb, town or
-island it is in. See `logs/2026-12-15-data-verification.md` and the audit in
+island it is in. For a large batch of new sights add `--batch`: titles are looked up 50 to a request on
+the action API (as `--recheck` does) instead of one REST summary call each, which Wikipedia
+rate-limits on a long run. See `logs/2026-12-15-data-verification.md` and the audit in
 `reviews/2026-12-15-data-verification-audit.md`.
 
 `node scripts/verify-osm.mjs` is the second source for sights Wikipedia does not settle: it searches
@@ -119,6 +121,15 @@ Records whose `source` is an `openstreetmap.org` URL cite OpenStreetMap data, ©
 contributors, available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
 (see <https://www.openstreetmap.org/copyright>). Their notes quote the OSM object's name, tags
 and point as evidence.
+
+## Sources of the newer cities
+
+`data/sources/<date>-<name>.json` lists, for cities added with sourced facts, where each fact came
+from: the centre and every sight's coordinates (Wikipedia or Wikidata URL and retrieval date), the
+climate (the Open-Meteo archive request), the daily-cost anchor and price-level factor, and each
+sight's price and closing days (the Wikivoyage listing and its last edit, `free public place`, or
+`estimate`). The first is `2026-12-21-new-cities.json` (see
+`logs/2026-12-21-r11-new-cities.md`). Validators do not read it; it is the citation record.
 
 ## Rail timetable (in the engine, not in `data/`)
 

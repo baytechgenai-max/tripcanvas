@@ -1,0 +1,352 @@
+[
+  {
+    "id": "lima-plaza-mayor",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Plaza_Mayor,_Lima",
+    "note": "Wikipedia 'Plaza Mayor, Lima' gives -12.0458, -77.0306, about 5 m from the file point; Wikidata Q2536763: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "lima-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Metropolitan_Cathedral_of_Lima",
+    "note": "Wikipedia 'Metropolitan Cathedral of Lima' (Wikipedia redirects 'Lima Cathedral' here) gives -12.0469, -77.0297, about 5 m from the file point; Wikidata Q2446793: cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lima-government-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Government_Palace,_Peru",
+    "note": "Wikipedia 'Government Palace, Peru' gives -12.0448, -77.0298, about 0 m from the file point; Wikidata Q385938: building, palace, cultural property; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lima-san-francisco",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Basilica_and_Convent_of_San_Francisco,_Lima",
+    "note": "Wikipedia 'Basilica and Convent of San Francisco, Lima' gives -12.0455, -77.0274, about 0 m from the file point; Wikidata Q2404214: church building, Franciscan friary; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lima-casa-de-aliaga",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Casa_de_Aliaga",
+    "note": "Wikipedia 'Casa de Aliaga' gives -12.0444, -77.0303, about 0 m from the file point; Wikidata Q42850047: cultural property, historic building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lima-larco-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Larco_Museum",
+    "note": "Wikipedia 'Larco Museum' gives -12.0725, -77.0709, about 5 m from the file point; Wikidata Q1954240: archaeological museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lima-huaca-pucllana",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Huaca_Pucllana",
+    "note": "Wikipedia 'Huaca Pucllana' gives -12.1111, -77.0339, about 0 m from the file point; Wikidata Q677387: archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lima-miraflores-central-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Miraflores_Central_Park",
+    "note": "Wikipedia 'Miraflores Central Park' (Wikipedia redirects 'Parque Kennedy' here) gives -12.1211, -77.0298, about 0 m from the file point; Wikidata Q34562284: park; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "lima-love-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Love_Park,_Lima",
+    "note": "Wikipedia 'Love Park, Lima' gives -12.1268, -77.0365, about 0 m from the file point; Wikidata Q50643122: park; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "lima-barranco",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Barranco_District",
+    "note": "Wikipedia 'Barranco District' (matched by a reviewed alias: 'Barranco District') gives -12.1417, -77.0167, about 5 m from the file point; Wikidata Q808823: district of Peru; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "lima-parque-de-la-reserva",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q5201334",
+    "note": "Wikidata Q5201334 (P625, for Wikipedia 'Parque de la Reserva') gives -12.0708, -77.0333, about 5 m from the file point; Wikidata Q5201334: park; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "lima-pachacamac",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pachacamac",
+    "note": "Wikipedia 'Pachacamac' gives -12.2567, -76.9003, about 5 m from the file point; Wikidata Q430563: archaeological site, road; Wikidata P625 is 835 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "la-paz-plaza-murillo",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Plaza_Murillo",
+    "note": "Wikipedia 'Plaza Murillo' gives -16.4958, -68.1336, about 0 m from the file point; Wikidata Q1538109: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "la-paz-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cathedral_Basilica_of_Our_Lady_of_Peace,_La_Paz",
+    "note": "Wikipedia 'Cathedral Basilica of Our Lady of Peace, La Paz' (Wikipedia redirects 'La Paz Cathedral' here) gives -16.4965, -68.1342, about 0 m from the file point; Wikidata Q8342814: Catholic cathedral, minor basilica, cultural property; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "la-paz-palacio-quemado",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Palacio_Quemado",
+    "note": "Wikipedia 'Palacio Quemado' gives -16.4958, -68.1336, about 5 m from the file point; Wikidata Q1813101: building of public administration, presidential palace; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "la-paz-san-francisco",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Basilica_of_San_Francisco,_La_Paz",
+    "note": "Wikipedia 'Basilica of San Francisco, La Paz' gives -16.4965, -68.1373, about 0 m from the file point; Wikidata Q847635: church building, minor basilica; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "la-paz-mi-teleferico",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Mi Teleférico' gives -16.5, -68.15, about 0 m from the file point; Wikidata Q16472522: urban aerial tramway network; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Mi Teleferico, La Paz\") found no object that names this sight with a matching kind; turned down: 'Boletos Mi Teleférico' (shop=ticket): not a kind of experience; 'Boletos Mi Teleférico' (shop=ticket): not a kind of experience."
+  },
+  {
+    "id": "la-paz-valle-de-la-luna",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Valle_de_la_Luna_(Bolivia)",
+    "note": "Wikipedia 'Valle de la Luna (Bolivia)' gives -16.5672, -68.0944, about 5 m from the file point; Wikidata Q965764: valley; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "la-paz-el-alto",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/El_Alto",
+    "note": "Wikipedia 'El Alto' gives -16.5047, -68.1633, about 5 m from the file point; Wikidata Q30996: city, big city; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "la-paz-muela-del-diablo",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Muela_del_Diablo",
+    "note": "Wikipedia 'Muela del Diablo' gives -16.5626, -68.0572, about 0 m from the file point; Wikidata Q567893: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "la-paz-chacaltaya",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Chacaltaya",
+    "note": "Wikipedia 'Chacaltaya' gives -16.3533, -68.1314, about 5 m from the file point; Wikidata Q774941: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "la-paz-tiwanaku",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tiwanaku",
+    "note": "Wikipedia 'Tiwanaku' gives -16.5547, -68.6733, about 5 m from the file point; Wikidata Q61750: archaeological site, ancient city; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "la-paz-yungas-road",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Yungas_Road",
+    "note": "Wikipedia 'Yungas Road' gives -16.2903, -67.8271, about 5 m from the file point; Wikidata Q385206: road, death road; Wikidata P625 is 23.3 km from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "la-paz-huayna-potosi",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Huayna_Potos%C3%AD",
+    "note": "Wikipedia 'Huayna Potosí' gives -16.2625, -68.1537, about 5 m from the file point; Wikidata Q852849: mountain, climbing area; Wikidata P625 is 525 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "quito-la-compania",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Church_of_La_Compa%C3%B1%C3%ADa,_Quito",
+    "note": "Wikipedia 'Church of La Compañía, Quito' gives -0.2208, -78.5139, about 5 m from the file point; Wikidata Q3075573: Jesuit church; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "quito-basilica-del-voto-nacional",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bas%C3%ADlica_del_Voto_Nacional",
+    "note": "Wikipedia 'Basílica del Voto Nacional' gives -0.215, -78.5074, about 0 m from the file point; Wikidata Q4868435: church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "quito-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Quito_Metropolitan_Cathedral",
+    "note": "Wikipedia 'Quito Metropolitan Cathedral' gives -0.2203, -78.5142, about 0 m from the file point; Wikidata Q5758380: cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "quito-carondelet-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q3288157",
+    "note": "Wikidata Q3288157 (P625, for Wikipedia 'Palacio de Carondelet') (Wikipedia redirects 'Carondelet Palace' here) gives -0.2197, -78.5125, about 0 m from the file point; Wikidata Q3288157: building; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "quito-el-panecillo",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/El_Panecillo",
+    "note": "Wikipedia 'El Panecillo' gives -0.2286, -78.5186, about 0 m from the file point; Wikidata Q1871347: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "quito-teleferiqo",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Telef%C3%A9riQo",
+    "note": "Wikipedia 'TelefériQo' gives -0.1919, -78.5189, about 5 m from the file point; Wikidata Q2401537: aerial lift; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "quito-mitad-del-mundo",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ciudad_Mitad_del_Mundo",
+    "note": "Wikipedia 'Ciudad Mitad del Mundo' gives -0.0022, -78.4558, about 5 m from the file point; Wikidata Q1806478: monument, park; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "quito-pululahua",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pululahua",
+    "note": "Wikipedia 'Pululahua' gives 0.038, -78.463, about 15 m from the file point; Wikidata Q2649143: mountain, caldera; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "quito-capilla-del-hombre",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/La_Capilla_del_Hombre",
+    "note": "Wikipedia 'La Capilla del Hombre' gives -0.1908, -78.4695, about 0 m from the file point; Wikidata Q5640065: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "quito-la-carolina-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/La_Carolina_Park",
+    "note": "Wikipedia 'La Carolina Park' gives -0.1811, -78.4842, about 0 m from the file point; Wikidata Q9055813: park, urban park, tourist destination; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "quito-guapulo",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Gu%C3%A1pulo",
+    "note": "Wikipedia 'Guápulo' gives -0.2027, -78.4782, about 5 m from the file point; Wikidata Q1557674: city district; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "quito-cotopaxi",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cotopaxi",
+    "note": "Wikipedia 'Cotopaxi' gives -0.6806, -78.4378, about 5 m from the file point; Wikidata Q181476: mountain, stratovolcano; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "santiago-plaza-de-armas",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Plaza_de_Armas_(Santiago)",
+    "note": "Wikipedia 'Plaza de Armas (Santiago)' gives -33.4379, -70.6504, about 5 m from the file point; Wikidata Q602232: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "santiago-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Santiago_Metropolitan_Cathedral",
+    "note": "Wikipedia 'Santiago Metropolitan Cathedral' gives -33.4377, -70.6518, about 5 m from the file point; Wikidata Q15042373: Catholic cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "santiago-la-moneda",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/La_Moneda_Palace",
+    "note": "Wikipedia 'La Moneda Palace' gives -33.443, -70.6539, about 5 m from the file point; Wikidata Q1146881: mint, building of public administration; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "santiago-precolumbian-art-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museo_Chileno_de_Arte_Precolombino",
+    "note": "Wikipedia 'Museo Chileno de Arte Precolombino' (Wikipedia redirects 'Chilean Museum of Pre-Columbian Art' here) gives -33.4389, -70.6522, about 5 m from the file point; Wikidata Q517430: private museum, archaeological museum, art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "santiago-mercado-central",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mercado_Central_de_Santiago",
+    "note": "Wikipedia 'Mercado Central de Santiago' gives -33.4337, -70.651, about 5 m from the file point; Wikidata Q9031616: cultural property; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "santiago-santa-lucia-hill",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Santa_Luc%C3%ADa_Hill",
+    "note": "Wikipedia 'Santa Lucía Hill' gives -33.44, -70.644, about 0 m from the file point; Wikidata Q1055993: mountain, urban park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "santiago-san-cristobal-hill",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/San_Crist%C3%B3bal_Hill",
+    "note": "Wikipedia 'San Cristóbal Hill' gives -33.4203, -70.6299, about 5 m from the file point; Wikidata Q181523: mountain; Wikidata P625 is 635 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "santiago-la-chascona",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/La_Chascona",
+    "note": "Wikipedia 'La Chascona' gives -33.4311, -70.6344, about 5 m from the file point; Wikidata Q5962867: cultural property, house; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "santiago-bellavista",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Barrio_Bellavista",
+    "note": "Wikipedia 'Barrio Bellavista' gives -33.4328, -70.6358, about 5 m from the file point; Wikidata Q4863718: neighborhood, district; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "santiago-barrio-lastarria",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Barrio_Lastarria",
+    "note": "Wikipedia 'Barrio Lastarria' gives -33.4383, -70.6403, about 5 m from the file point; Wikidata Q1156435: cultural property, neighborhood; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "santiago-fine-arts-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Chilean_National_Museum_of_Fine_Arts",
+    "note": "Wikipedia 'Chilean National Museum of Fine Arts' gives -33.4353, -70.6436, about 5 m from the file point; Wikidata Q775376: art museum, national museum, public museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "santiago-sky-costanera",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Gran_Torre_Costanera",
+    "note": "Wikipedia 'Gran Torre Costanera' (matched by a reviewed alias: 'Gran Torre Costanera') gives -33.4169, -70.6067, about 5 m from the file point; Wikidata Q1542408: tower block, skyscraper; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "santiago-museum-of-memory",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museum_of_Memory_and_Human_Rights",
+    "note": "Wikipedia 'Museum of Memory and Human Rights' gives -33.4398, -70.6794, about 5 m from the file point; Wikidata Q6940940: history museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "santiago-cajon-del-maipo",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/1521088717",
+    "note": "OpenStreetMap way 1521088717 'Cajón del Maipo' (natural=valley) gives -34.0121, -70.1246, about 545 m from the file point; OSM wikidata tag Q5018033; within the 3.0 km tolerance for a large area (town, island, park, mountain). Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-21, unconfirmed): Wikipedia 'Cajón del Maipo' gives -34.01, -70.13, about 0 m from the file point; Wikidata Q5018033: valley; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged."
+  }
+]

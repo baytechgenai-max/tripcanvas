@@ -1,0 +1,560 @@
+[
+  {
+    "id": "ljubljana",
+    "name": "Ljubljana",
+    "aliases": ["Laibach"],
+    "country": "Slovenia",
+    "countryCode": "SI",
+    "region": "europe",
+    "lat": 46.0514,
+    "lon": 14.5061,
+    "timezone": "Europe/Ljubljana",
+    "currency": "EUR",
+    "languages": ["Slovene"],
+    "airport": "LJU",
+    "tagline": "A green little capital of dragon bridges, river cafes and a castle on the hill.",
+    "tags": ["culture", "history", "architecture", "food", "nature", "city"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [5, 8, 12, 16, 20, 25, 28, 27, 22, 17, 10, 6],
+      "rainyDays": [9, 9, 10, 9, 16, 12, 12, 9, 12, 11, 10, 9]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 50, "food": 20, "transport": 6, "activities": 12 },
+      "mid": { "stay": 120, "food": 50, "transport": 10, "activities": 30 },
+      "luxury": { "stay": 350, "food": 130, "transport": 40, "activities": 70 }
+    },
+    "minDays": 1,
+    "idealDays": 2,
+    "pois": [
+      { "id": "ljubljana-ljubljana-castle", "name": "Ljubljana Castle", "lat": 46.0489, "lon": 14.5083, "category": "landmark", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["history", "photography", "architecture"], "neighborhood": "Castle Hill", "blurb": "Medieval hilltop castle above the old town; walk up in 20 minutes or ride the funicular from Krekov trg." },
+      { "id": "ljubljana-preseren-square", "name": "Preseren Square", "lat": 46.0514, "lon": 14.5058, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "evening", "tags": ["city", "architecture", "photography"], "neighborhood": "Center", "blurb": "The central square by the Triple Bridge, with the poet Preseren's statue and the pink Franciscan church." },
+      { "id": "ljubljana-triple-bridge", "name": "Triple Bridge", "lat": 46.0511, "lon": 14.5061, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "photography"], "neighborhood": "Center", "blurb": "Three side-by-side bridges over the Ljubljanica, the middle one from 1842 and the side ones by Joze Plecnik." },
+      { "id": "ljubljana-central-market", "name": "Ljubljana Central Market", "lat": 46.0517, "lon": 14.5097, "category": "market", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["food", "culture", "budget"], "neighborhood": "Center", "blurb": "Open-air produce market and Plecnik's riverside colonnades; busiest on Saturday mornings." },
+      { "id": "ljubljana-dragon-bridge", "name": "Dragon Bridge", "lat": 46.0519, "lon": 14.5102, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "photography", "history"], "neighborhood": "Center", "blurb": "Art Nouveau bridge of 1901 guarded by four copper dragons, the symbol of the city." },
+      { "id": "ljubljana-cathedral", "name": "Ljubljana Cathedral", "lat": 46.0506, "lon": 14.5078, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "art", "history"], "neighborhood": "Center", "blurb": "Baroque cathedral of St Nicholas by the market, with frescoed ceilings and bronze doors of 1996." },
+      { "id": "ljubljana-tivoli-park", "name": "Tivoli Park", "lat": 46.0539, "lon": 14.4967, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "family", "photography"], "neighborhood": "Tivoli", "blurb": "The city's largest park, a short walk west of the centre, with a photo gallery on the Jakopic promenade." },
+      { "id": "ljubljana-metelkova", "name": "Metelkova", "lat": 46.0564, "lon": 14.5167, "category": "nightlife", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["nightlife", "art", "music"], "neighborhood": "Tabor", "blurb": "Former army barracks turned autonomous art and club zone, covered in murals and sculptures." },
+      { "id": "ljubljana-national-gallery", "name": "National Gallery of Slovenia", "lat": 46.0536, "lon": 14.5, "category": "museum", "durationHours": 1.5, "costUSD": 9, "bestTime": "afternoon", "closedDays": [1], "tags": ["art", "culture", "history"], "neighborhood": "Center", "blurb": "Slovenian art from the Middle Ages to the 20th century, including the Impressionists Grohar and Jakopic." },
+      { "id": "ljubljana-neboticnik", "name": "Neboticnik", "lat": 46.0532, "lon": 14.5036, "category": "viewpoint", "durationHours": 0.75, "costUSD": 5, "bestTime": "evening", "tags": ["photography", "architecture", "city"], "neighborhood": "Center", "blurb": "A 1933 high-rise, once among the tallest in Europe, with a rooftop cafe and terrace over the old town." },
+      { "id": "ljubljana-butchers-bridge", "name": "Butchers' Bridge", "lat": 46.0518, "lon": 14.5088, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "art", "romance"], "neighborhood": "Center", "blurb": "Footbridge of 2010 by the market, hung with love padlocks and lined with bronze sculptures by Jakov Brdar." },
+      { "id": "ljubljana-lake-bled", "name": "Lake Bled", "lat": 46.3644, "lon": 14.0947, "category": "nature", "durationHours": 6, "costUSD": 25, "bestTime": "morning", "tags": ["nature", "photography", "romance", "hiking"], "neighborhood": "Bled", "blurb": "Alpine lake with an island church and a cliff-top castle, about an hour north by bus; walk the 6 km shore path." }
+    ],
+    "tips": [
+      "The old town is mostly car-free; walk, or rent a city BicikeLJ bike from the stands around the centre.",
+      "Lake Bled is about an hour away by bus from the main bus station, next to the railway station."
+    ]
+  },
+  {
+    "id": "zagreb",
+    "name": "Zagreb",
+    "aliases": ["Agram"],
+    "country": "Croatia",
+    "countryCode": "HR",
+    "region": "europe",
+    "lat": 45.8131,
+    "lon": 15.9775,
+    "timezone": "Europe/Zagreb",
+    "currency": "EUR",
+    "languages": ["Croatian"],
+    "airport": "ZAG",
+    "tagline": "Gas-lit Upper Town lanes, cafe terraces and quirky museums in Croatia's capital.",
+    "tags": ["culture", "history", "architecture", "food", "art", "city"],
+    "bestMonths": [4, 5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [6, 9, 13, 17, 21, 27, 29, 28, 23, 17, 11, 7],
+      "rainyDays": [10, 8, 9, 9, 15, 11, 9, 9, 10, 9, 9, 9]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 45, "food": 19, "transport": 5, "activities": 10 },
+      "mid": { "stay": 105, "food": 45, "transport": 9, "activities": 25 },
+      "luxury": { "stay": 300, "food": 115, "transport": 35, "activities": 60 }
+    },
+    "minDays": 1,
+    "idealDays": 2,
+    "pois": [
+      { "id": "zagreb-st-marks-church", "name": "St. Mark's Church", "lat": 45.8164, "lon": 15.9739, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history", "photography"], "neighborhood": "Upper Town", "blurb": "Gothic church whose tiled roof carries the coats of arms of Zagreb and the Kingdom of Croatia-Slavonia-Dalmatia." },
+      { "id": "zagreb-cathedral", "name": "Zagreb Cathedral", "lat": 45.8144, "lon": 15.9797, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Kaptol", "blurb": "Neo-Gothic cathedral with twin spires; closed inside for repairs after the 2020 earthquake, so see it from the square." },
+      { "id": "zagreb-ban-jelacic-square", "name": "Ban Jelacic Square", "lat": 45.8131, "lon": 15.9772, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["city", "architecture"], "neighborhood": "Lower Town", "blurb": "The main square and meeting point under the equestrian statue of Ban Josip Jelacic, steps from Dolac." },
+      { "id": "zagreb-dolac-market", "name": "Dolac Market", "lat": 45.8131, "lon": 15.9772, "category": "market", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["food", "culture", "budget"], "neighborhood": "Kaptol", "blurb": "Farmers' market under red umbrellas on a terrace above the main square; go early, it winds down by early afternoon." },
+      { "id": "zagreb-museum-of-broken-relationships", "name": "Museum of Broken Relationships", "lat": 45.8152, "lon": 15.9736, "category": "museum", "durationHours": 1, "costUSD": 7, "bestTime": "afternoon", "tags": ["culture", "art"], "neighborhood": "Upper Town", "blurb": "Objects left over from ended relationships, each with its donor's story; small, odd and moving." },
+      { "id": "zagreb-lotrscak-tower", "name": "Lotrscak Tower", "lat": 45.8147, "lon": 15.9731, "category": "viewpoint", "durationHours": 0.5, "costUSD": 3, "bestTime": "morning", "tags": ["history", "photography"], "neighborhood": "Upper Town", "blurb": "13th-century tower whose Gric cannon has fired at noon every day since 1877; climb it for the rooftop view." },
+      { "id": "zagreb-funicular", "name": "Zagreb Funicular", "lat": 45.8142, "lon": 15.9733, "category": "experience", "durationHours": 0.5, "costUSD": 1, "bestTime": "any", "tags": ["history", "family"], "neighborhood": "Upper Town", "blurb": "One of the shortest public funiculars anywhere, running 66 m between Tomiceva street and the Upper Town." },
+      { "id": "zagreb-tkalciceva-street", "name": "Tkalciceva Street", "lat": 45.8172, "lon": 15.9772, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["nightlife", "food", "city"], "neighborhood": "Kaptol", "blurb": "Former creek bed lined with cafe terraces and bars, the liveliest street in the centre on summer evenings." },
+      { "id": "zagreb-mirogoj-cemetery", "name": "Mirogoj Cemetery", "lat": 45.835, "lon": 15.986, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history", "photography"], "neighborhood": "Mirogoj", "blurb": "Park cemetery behind long ivy-covered arcades with domes, designed by Hermann Bolle; bus 106 from the cathedral." },
+      { "id": "zagreb-maksimir-park", "name": "Maksimir Park", "lat": 45.8297, "lon": 16.0206, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "family", "wildlife"], "neighborhood": "Maksimir", "blurb": "Landscaped 19th-century park of oak woods and lakes, home to the city zoo; trams 11 and 12 from the centre." },
+      { "id": "zagreb-naive-art-museum", "name": "Croatian Museum of Naive Art", "lat": 45.8154, "lon": 15.9733, "category": "museum", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "closedDays": [0], "tags": ["art", "culture"], "neighborhood": "Upper Town", "blurb": "Paintings by the Hlebine school and other self-taught Croatian artists, in a palace near St. Mark's." },
+      { "id": "zagreb-medvednica", "name": "Medvednica", "lat": 45.9167, "lon": 15.9667, "category": "nature", "durationHours": 5, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "hiking", "photography"], "neighborhood": "Sljeme", "blurb": "Forested mountain on the city's northern edge, with hiking trails up to the Sljeme summit at 1,033 m." }
+    ],
+    "tips": [
+      "The cathedral is closed inside after the 2020 earthquake; see its spires from Kaptol square.",
+      "The Upper Town is a short, steep walk from Ban Jelacic Square, or one stop on the funicular from Tomiceva street."
+    ]
+  },
+  {
+    "id": "split",
+    "name": "Split",
+    "aliases": ["Spalato"],
+    "country": "Croatia",
+    "countryCode": "HR",
+    "region": "europe",
+    "lat": 43.51,
+    "lon": 16.44,
+    "timezone": "Europe/Zagreb",
+    "currency": "EUR",
+    "languages": ["Croatian"],
+    "airport": "SPU",
+    "tagline": "A living Roman palace on the Adriatic and the gateway to Croatia's islands.",
+    "tags": ["history", "beach", "architecture", "food", "nightlife", "photography"],
+    "bestMonths": [5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [11, 13, 15, 18, 22, 28, 31, 31, 26, 21, 16, 13],
+      "rainyDays": [11, 10, 10, 9, 12, 6, 3, 5, 8, 9, 13, 11]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 80, "food": 35, "transport": 5, "activities": 20 },
+      "mid": { "stay": 190, "food": 70, "transport": 10, "activities": 45 },
+      "luxury": { "stay": 500, "food": 160, "transport": 45, "activities": 90 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "split-diocletians-palace", "name": "Diocletian's Palace", "lat": 43.5083, "lon": 16.44, "category": "landmark", "durationHours": 2, "costUSD": 11, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Old Town", "blurb": "The emperor Diocletian's 4th-century retirement palace, now the old town itself, with shops and homes in its walls." },
+      { "id": "split-cathedral-of-saint-domnius", "name": "Cathedral of Saint Domnius", "lat": 43.5081, "lon": 16.4403, "category": "landmark", "durationHours": 1, "costUSD": 4, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Old Town", "blurb": "Diocletian's mausoleum turned cathedral, with a Romanesque bell tower to climb for views over the harbour." },
+      { "id": "split-temple-of-jupiter", "name": "Temple of Jupiter", "lat": 43.5083, "lon": 16.4396, "category": "landmark", "durationHours": 0.5, "costUSD": 1, "bestTime": "any", "tags": ["history", "architecture"], "neighborhood": "Old Town", "blurb": "Roman temple in the palace, later a baptistery, with a coffered stone vault and a headless sphinx outside." },
+      { "id": "split-marjan", "name": "Marjan", "lat": 43.5083, "lon": 16.4083, "category": "nature", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "hiking", "beach", "photography"], "neighborhood": "Marjan", "blurb": "Pine-covered hill and park on the peninsula west of town, with viewpoints, chapels and swimming coves." },
+      { "id": "split-archaeological-museum", "name": "Split Archaeological Museum", "lat": 43.5156, "lon": 16.4344, "category": "museum", "durationHours": 1.5, "costUSD": 9, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Lovret", "blurb": "Croatia's oldest museum, founded 1820, with finds from Roman Salona and a garden of stone monuments." },
+      { "id": "split-mestrovic-gallery", "name": "Ivan Mestrovic Gallery", "lat": 43.5043, "lon": 16.4179, "category": "museum", "durationHours": 1.5, "costUSD": 10, "bestTime": "afternoon", "tags": ["art", "architecture"], "neighborhood": "Meje", "blurb": "The sculptor Ivan Mestrovic's seaside villa and studio, holding many of his works in marble, bronze and wood." },
+      { "id": "split-klis-fortress", "name": "Klis Fortress", "lat": 43.56, "lon": 16.5239, "category": "landmark", "durationHours": 2, "costUSD": 10, "bestTime": "afternoon", "tags": ["history", "photography", "adventure"], "neighborhood": "Klis", "blurb": "Hilltop fortress over the pass behind Split, long a frontier against the Ottomans; buses take about 30 minutes." },
+      { "id": "split-salona", "name": "Salona", "lat": 43.5394, "lon": 16.4831, "category": "landmark", "durationHours": 2, "costUSD": 7, "bestTime": "morning", "tags": ["history", "photography"], "neighborhood": "Solin", "blurb": "Ruins of the Roman provincial capital of Dalmatia, with an amphitheatre and early Christian basilicas." },
+      { "id": "split-trogir", "name": "Trogir", "lat": 43.5169, "lon": 16.2514, "category": "neighborhood", "durationHours": 4, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Trogir", "blurb": "UNESCO-listed medieval town on an islet 25 km west, reached by city bus 37 or by boat in summer." },
+      { "id": "split-omis", "name": "Omis", "lat": 43.4458, "lon": 16.6883, "category": "nature", "durationHours": 5, "costUSD": 0, "bestTime": "morning", "tags": ["adventure", "nature", "hiking"], "neighborhood": "Omis", "blurb": "Town at the mouth of the Cetina river gorge, 25 km south, known for rafting, zip lines and a hilltop fort." },
+      { "id": "split-croatian-national-theatre", "name": "Croatian National Theatre", "lat": 43.5108, "lon": 16.4381, "category": "experience", "durationHours": 2.5, "costUSD": 20, "bestTime": "evening", "tags": ["culture", "music", "architecture"], "neighborhood": "Center", "blurb": "The city's opera, ballet and drama theatre of 1893, on the square that bears the theatre's name." },
+      { "id": "split-kastela", "name": "Kastela", "lat": 43.5483, "lon": 16.3383, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "beach", "architecture"], "neighborhood": "Kastela", "blurb": "Seven seaside villages that grew around Renaissance castles on the bay between Split and Trogir." }
+    ],
+    "tips": [
+      "Diocletian's Palace is the old town itself: walk in through any of its four gates; only the basement halls charge.",
+      "Ferries and catamarans to Hvar, Brac and Vis leave from the harbour by the bus and train stations."
+    ]
+  },
+  {
+    "id": "kotor",
+    "name": "Kotor",
+    "aliases": ["Cattaro", "Bay of Kotor", "Boka Kotorska"],
+    "country": "Montenegro",
+    "countryCode": "ME",
+    "region": "europe",
+    "lat": 42.43,
+    "lon": 18.77,
+    "timezone": "Europe/Podgorica",
+    "currency": "EUR",
+    "languages": ["Montenegrin"],
+    "airport": "TIV",
+    "tagline": "A walled Venetian town at the head of a fjord-like bay, with fortress steps above.",
+    "tags": ["history", "nature", "photography", "hiking", "beach", "architecture"],
+    "bestMonths": [5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [11, 13, 14, 18, 22, 26, 30, 30, 25, 21, 17, 13],
+      "rainyDays": [13, 11, 13, 12, 14, 9, 5, 7, 9, 11, 13, 12]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 65, "food": 30, "transport": 4, "activities": 17 },
+      "mid": { "stay": 160, "food": 60, "transport": 8, "activities": 40 },
+      "luxury": { "stay": 420, "food": 135, "transport": 40, "activities": 75 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "kotor-fortifications", "name": "Fortifications of Kotor", "lat": 42.4236, "lon": 18.7719, "category": "viewpoint", "durationHours": 2.5, "costUSD": 16, "bestTime": "morning", "tags": ["hiking", "history", "photography"], "neighborhood": "Old Town", "blurb": "About 1,350 steps up the town walls to the Fortress of San Giovanni; start early to beat the heat and cruise crowds." },
+      { "id": "kotor-cathedral", "name": "Kotor Cathedral", "lat": 42.4241, "lon": 18.7719, "category": "landmark", "durationHours": 0.5, "costUSD": 4, "bestTime": "morning", "tags": ["history", "architecture", "art"], "neighborhood": "Old Town", "blurb": "Romanesque cathedral of Saint Tryphon, consecrated in 1166, with frescoes and a treasury upstairs." },
+      { "id": "kotor-our-lady-of-the-rocks", "name": "Our Lady of the Rocks", "lat": 42.4867, "lon": 18.6889, "category": "landmark", "durationHours": 1.5, "costUSD": 8, "bestTime": "morning", "tags": ["history", "photography", "culture"], "neighborhood": "Perast", "blurb": "Man-made islet off Perast with a 17th-century church, reached by a short boat ride from the Perast waterfront." },
+      { "id": "kotor-perast", "name": "Perast", "lat": 42.4869, "lon": 18.6992, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture", "photography"], "neighborhood": "Perast", "blurb": "Baroque captains' town of palaces and churches along the bay, 12 km north-west of Kotor." },
+      { "id": "kotor-njegos-mausoleum", "name": "Njegos Mausoleum", "lat": 42.3991, "lon": 18.8184, "category": "viewpoint", "durationHours": 4, "costUSD": 10, "bestTime": "morning", "tags": ["nature", "history", "photography"], "neighborhood": "Lovcen", "blurb": "Mausoleum of the poet-prince Njegos on a Lovcen summit, 461 steps up, looking over much of Montenegro." },
+      { "id": "kotor-budva", "name": "Budva", "lat": 42.2881, "lon": 18.8425, "category": "beach", "durationHours": 4, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "nightlife", "history"], "neighborhood": "Budva", "blurb": "Walled old town and long beaches 23 km south, the busiest resort on the coast." },
+      { "id": "kotor-sveti-stefan", "name": "Sveti Stefan", "lat": 42.2558, "lon": 18.8911, "category": "viewpoint", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["photography", "beach", "luxury"], "neighborhood": "Sveti Stefan", "blurb": "Fortified islet village joined to the shore by a causeway; see it from the road above or the beaches beside it." },
+      { "id": "kotor-herceg-novi", "name": "Herceg Novi", "lat": 42.453, "lon": 18.5312, "category": "neighborhood", "durationHours": 4, "costUSD": 0, "bestTime": "morning", "tags": ["history", "nature", "beach"], "neighborhood": "Herceg Novi", "blurb": "Stepped old town and fortresses at the mouth of the bay, about an hour by road from Kotor." },
+      { "id": "kotor-tivat", "name": "Tivat", "lat": 42.43, "lon": 18.7, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["luxury", "food", "beach"], "neighborhood": "Tivat", "blurb": "Bay town with the Porto Montenegro yacht marina and waterfront restaurants, 10 km from Kotor." },
+      { "id": "kotor-vrmac", "name": "Vrmac", "lat": 42.4489, "lon": 18.728, "category": "nature", "durationHours": 4, "costUSD": 0, "bestTime": "morning", "tags": ["hiking", "nature", "photography"], "neighborhood": "Vrmac", "blurb": "Wooded ridge between Kotor and Tivat with Austro-Hungarian forts and trails looking down on both bays." },
+      { "id": "kotor-risan", "name": "Risan", "lat": 42.5147, "lon": 18.695, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "art"], "neighborhood": "Risan", "blurb": "The oldest settlement on the bay, 15 km north-west, known for Roman floor mosaics of the 2nd century." },
+      { "id": "kotor-jaz-beach", "name": "Jaz Beach", "lat": 42.2833, "lon": 18.8047, "category": "beach", "durationHours": 4, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "music", "nature"], "neighborhood": "Budva", "blurb": "Long beach west of Budva, about 20 km from Kotor, and a regular summer festival venue." }
+    ],
+    "tips": [
+      "Climb the fortress walls early in the morning: the steps are steep and unshaded and cruise crowds arrive mid-morning.",
+      "Perast and Our Lady of the Rocks are a short bus or taxi ride along the bay; boats to the islet leave from Perast."
+    ]
+  },
+  {
+    "id": "sarajevo",
+    "name": "Sarajevo",
+    "country": "Bosnia and Herzegovina",
+    "countryCode": "BA",
+    "region": "europe",
+    "lat": 43.8564,
+    "lon": 18.4131,
+    "timezone": "Europe/Sarajevo",
+    "currency": "BAM",
+    "languages": ["Bosnian", "Croatian", "Serbian"],
+    "airport": "SJJ",
+    "tagline": "Ottoman bazaar, Habsburg avenues and a recent history told with unusual candour.",
+    "tags": ["history", "culture", "food", "architecture", "budget", "city"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [5, 9, 11, 16, 20, 24, 27, 27, 22, 18, 12, 8],
+      "rainyDays": [15, 11, 13, 12, 16, 14, 12, 10, 10, 8, 11, 11]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 35, "food": 15, "transport": 4, "activities": 8 },
+      "mid": { "stay": 80, "food": 35, "transport": 7, "activities": 18 },
+      "luxury": { "stay": 230, "food": 85, "transport": 25, "activities": 45 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "sarajevo-bascarsija", "name": "Bascarsija", "lat": 43.859, "lon": 18.43, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "food", "history", "shopping"], "neighborhood": "Old Town", "blurb": "The 15th-century bazaar quarter of coppersmiths' lanes, mosques and cevapi grills around the Sebilj fountain." },
+      { "id": "sarajevo-gazi-husrev-beg-mosque", "name": "Gazi Husrev-beg Mosque", "lat": 43.8592, "lon": 18.429, "category": "temple", "durationHours": 0.75, "costUSD": 3, "bestTime": "morning", "tags": ["history", "architecture", "culture"], "neighborhood": "Old Town", "blurb": "The largest historic mosque in the Balkans, built in 1530; visitors are let in outside prayer times." },
+      { "id": "sarajevo-sebilj", "name": "Sebilj", "lat": 43.8597, "lon": 18.4313, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "photography"], "neighborhood": "Old Town", "blurb": "Wooden Ottoman-style fountain kiosk in Bascarsija square, rebuilt in 1891 and the old town's meeting point." },
+      { "id": "sarajevo-latin-bridge", "name": "Latin Bridge", "lat": 43.8577, "lon": 18.429, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "photography"], "neighborhood": "Old Town", "blurb": "Ottoman stone bridge over the Miljacka by which Archduke Franz Ferdinand was shot in 1914." },
+      { "id": "sarajevo-vijecnica", "name": "Sarajevo City Hall", "lat": 43.8592, "lon": 18.4333, "category": "landmark", "durationHours": 1, "costUSD": 5, "bestTime": "afternoon", "tags": ["architecture", "history"], "neighborhood": "Old Town", "blurb": "Neo-Moorish city hall of 1896, burned with the national library in 1992 and reopened restored in 2014." },
+      { "id": "sarajevo-war-tunnel", "name": "Sarajevo Tunnel", "lat": 43.8197, "lon": 18.3372, "category": "museum", "durationHours": 2, "costUSD": 8, "bestTime": "morning", "tags": ["history"], "neighborhood": "Butmir", "blurb": "Museum at the house where the 1993 tunnel under the airport, the city's lifeline in the siege, began." },
+      { "id": "sarajevo-war-childhood-museum", "name": "War Childhood Museum", "lat": 43.862, "lon": 18.4285, "category": "museum", "durationHours": 1.5, "costUSD": 5, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Old Town", "blurb": "Toys, letters and stories from people who were children during the 1992-1995 war." },
+      { "id": "sarajevo-svrzos-house", "name": "Svrzo's House", "lat": 43.8624, "lon": 18.4293, "category": "museum", "durationHours": 0.75, "costUSD": 2, "bestTime": "afternoon", "closedDays": [0], "tags": ["history", "architecture", "culture"], "neighborhood": "Old Town", "blurb": "An 18th-century Ottoman family house with its courtyards and rooms furnished as they were." },
+      { "id": "sarajevo-morica-han", "name": "Morica Han", "lat": 43.8597, "lon": 18.4301, "category": "food", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["food", "history"], "neighborhood": "Old Town", "blurb": "The last surviving Ottoman caravanserai in Sarajevo, its courtyard now a cafe and restaurant." },
+      { "id": "sarajevo-sacred-heart-cathedral", "name": "Sacred Heart Cathedral", "lat": 43.8594, "lon": 18.4254, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "closedDays": [1], "tags": ["architecture", "history"], "neighborhood": "Center", "blurb": "Neo-Gothic cathedral of 1889 on Ferhadija street, the largest in the country." },
+      { "id": "sarajevo-eternal-flame", "name": "Eternal Flame", "lat": 43.8588, "lon": 18.4219, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "evening", "tags": ["history"], "neighborhood": "Center", "blurb": "Memorial to the victims of the Second World War, lit since 1946, where Ferhadija meets Marsala Tita." },
+      { "id": "sarajevo-trebevic", "name": "Trebevic", "lat": 43.8186, "lon": 18.46, "category": "nature", "durationHours": 3, "costUSD": 12, "bestTime": "afternoon", "tags": ["nature", "hiking", "history", "photography"], "neighborhood": "Trebevic", "blurb": "Mountain above the city, reached by cable car, with the graffiti-covered 1984 Olympic bobsleigh track." }
+    ],
+    "tips": [
+      "Bosnia uses the convertible mark (BAM), fixed to the euro at 1.95583; many places in the old town take cash only.",
+      "The Sarajevo Tunnel museum is by the airport in Butmir; combine it with the trip in or out."
+    ]
+  },
+  {
+    "id": "belgrade",
+    "name": "Belgrade",
+    "aliases": ["Beograd"],
+    "country": "Serbia",
+    "countryCode": "RS",
+    "region": "europe",
+    "lat": 44.8178,
+    "lon": 20.4569,
+    "timezone": "Europe/Belgrade",
+    "currency": "RSD",
+    "languages": ["Serbian"],
+    "airport": "BEG",
+    "tagline": "A fortress over two rivers, bohemian taverns and some of Europe's liveliest nights.",
+    "tags": ["nightlife", "history", "food", "culture", "budget", "city"],
+    "bestMonths": [4, 5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [5, 10, 13, 18, 22, 27, 29, 29, 24, 19, 12, 7],
+      "rainyDays": [12, 10, 10, 9, 13, 12, 9, 7, 8, 7, 10, 10]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 40, "food": 17, "transport": 5, "activities": 9 },
+      "mid": { "stay": 90, "food": 40, "transport": 8, "activities": 20 },
+      "luxury": { "stay": 260, "food": 100, "transport": 30, "activities": 55 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "belgrade-belgrade-fortress", "name": "Belgrade Fortress", "lat": 44.8233, "lon": 20.4503, "category": "landmark", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "photography"], "neighborhood": "Kalemegdan", "blurb": "Fortress over the meeting of the Sava and the Danube, with walls, gates and the Victor monument." },
+      { "id": "belgrade-kalemegdan-park", "name": "Kalemegdan Park", "lat": 44.8226, "lon": 20.4531, "category": "viewpoint", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["nature", "photography", "family"], "neighborhood": "Kalemegdan", "blurb": "Park around the fortress; the river terraces are the city's favourite sunset spot." },
+      { "id": "belgrade-knez-mihailova", "name": "Knez Mihailova Street", "lat": 44.8178, "lon": 20.4569, "category": "neighborhood", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["shopping", "city", "architecture"], "neighborhood": "Stari Grad", "blurb": "Pedestrian street of 19th-century buildings from Republic Square to the fortress." },
+      { "id": "belgrade-church-of-saint-sava", "name": "Church of Saint Sava", "lat": 44.7981, "lon": 20.4685, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "art", "culture"], "neighborhood": "Vracar", "blurb": "One of the largest Orthodox churches in the world, with a gold mosaic dome finished in the 2010s." },
+      { "id": "belgrade-skadarlija", "name": "Skadarlija", "lat": 44.8178, "lon": 20.4643, "category": "food", "durationHours": 2, "costUSD": 20, "bestTime": "evening", "tags": ["food", "music", "nightlife"], "neighborhood": "Stari Grad", "blurb": "Cobbled bohemian street of old taverns (kafanas) where bands play at the tables." },
+      { "id": "belgrade-museum-of-yugoslavia", "name": "Museum of Yugoslavia", "lat": 44.7867, "lon": 20.4517, "category": "museum", "durationHours": 2, "costUSD": 5, "bestTime": "morning", "closedDays": [1], "tags": ["history", "culture"], "neighborhood": "Dedinje", "blurb": "Museum of the Yugoslav state, including the House of Flowers where Tito is buried." },
+      { "id": "belgrade-nikola-tesla-museum", "name": "Nikola Tesla Museum", "lat": 44.8051, "lon": 20.4707, "category": "museum", "durationHours": 1, "costUSD": 7, "bestTime": "afternoon", "tags": ["history", "family"], "neighborhood": "Vracar", "blurb": "Small museum of Tesla's papers, inventions and urn; entry is by guided tour, which runs often." },
+      { "id": "belgrade-zemun", "name": "Zemun", "lat": 44.85, "lon": 20.4, "category": "neighborhood", "durationHours": 2.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["food", "history", "photography"], "neighborhood": "Zemun", "blurb": "Former Habsburg town on the Danube with fish restaurants along the quay." },
+      { "id": "belgrade-gardos-tower", "name": "Gardos Tower", "lat": 44.8483, "lon": 20.4098, "category": "viewpoint", "durationHours": 0.75, "costUSD": 3, "bestTime": "evening", "tags": ["photography", "history"], "neighborhood": "Zemun", "blurb": "Millennium tower of 1896 on the hill above Zemun, with views over the Danube." },
+      { "id": "belgrade-ada-ciganlija", "name": "Ada Ciganlija", "lat": 44.7833, "lon": 20.4, "category": "beach", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "nature", "family"], "neighborhood": "Cukarica", "blurb": "River island turned lake with long gravel beaches, sports and cafes; packed on summer weekends." },
+      { "id": "belgrade-national-museum", "name": "National Museum of Serbia", "lat": 44.8167, "lon": 20.4594, "category": "museum", "durationHours": 2, "costUSD": 3, "bestTime": "morning", "closedDays": [1], "tags": ["art", "history", "culture"], "neighborhood": "Stari Grad", "blurb": "The country's largest museum, from prehistory to modern art, reopened in 2018 after a long renovation." },
+      { "id": "belgrade-republic-square", "name": "Republic Square", "lat": 44.8164, "lon": 20.4601, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["city", "architecture"], "neighborhood": "Stari Grad", "blurb": "The central square with the statue of Prince Mihailo and the National Theatre." }
+    ],
+    "tips": [
+      "Serbia uses the dinar (RSD); some museums, like the Tesla Museum, take cash only.",
+      "Watch the sunset from the Kalemegdan fortress walls over the meeting of the Sava and the Danube."
+    ]
+  },
+  {
+    "id": "berlin",
+    "name": "Berlin",
+    "country": "Germany",
+    "countryCode": "DE",
+    "region": "europe",
+    "lat": 52.52,
+    "lon": 13.405,
+    "timezone": "Europe/Berlin",
+    "currency": "EUR",
+    "languages": ["German"],
+    "airport": "BER",
+    "tagline": "A capital of world-class museums, Cold War history, big parks and long nights.",
+    "tags": ["history", "art", "culture", "nightlife", "food", "city"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [4, 6, 10, 14, 19, 24, 25, 26, 21, 15, 9, 6],
+      "rainyDays": [13, 11, 11, 8, 9, 10, 11, 8, 7, 11, 11, 13]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 60, "food": 30, "transport": 8, "activities": 12 },
+      "mid": { "stay": 180, "food": 65, "transport": 12, "activities": 30 },
+      "luxury": { "stay": 480, "food": 160, "transport": 40, "activities": 80 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "berlin-brandenburg-gate", "name": "Brandenburg Gate", "lat": 52.5163, "lon": 13.3777, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "architecture", "photography"], "neighborhood": "Mitte", "blurb": "Neoclassical gate of 1791, which stood in the no-man's-land of the Wall until 1989." },
+      { "id": "berlin-reichstag", "name": "Reichstag Building", "lat": 52.5186, "lon": 13.3761, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["history", "architecture"], "neighborhood": "Mitte", "blurb": "The parliament with a glass dome open to visitors free of charge; register online in advance." },
+      { "id": "berlin-holocaust-memorial", "name": "Memorial to the Murdered Jews of Europe", "lat": 52.5139, "lon": 13.3786, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["history"], "neighborhood": "Mitte", "blurb": "Field of 2,711 concrete slabs by Peter Eisenman, with an information centre underneath." },
+      { "id": "berlin-museum-island", "name": "Museum Island", "lat": 52.5214, "lon": 13.3956, "category": "museum", "durationHours": 4, "costUSD": 0, "bestTime": "morning", "tags": ["art", "history", "culture"], "neighborhood": "Mitte", "blurb": "Five museums on an island in the Spree; the Pergamon is closed for renovation until 2027." },
+      { "id": "berlin-neues-museum", "name": "Neues Museum", "lat": 52.5206, "lon": 13.3978, "category": "museum", "durationHours": 2, "costUSD": 13, "bestTime": "morning", "tags": ["history", "art"], "neighborhood": "Mitte", "blurb": "Egyptian and prehistoric collections, home of the bust of Nefertiti, in a building restored by David Chipperfield." },
+      { "id": "berlin-berlin-cathedral", "name": "Berlin Cathedral", "lat": 52.5192, "lon": 13.4011, "category": "landmark", "durationHours": 1, "costUSD": 10, "bestTime": "afternoon", "tags": ["architecture", "history"], "neighborhood": "Mitte", "blurb": "Domed Protestant cathedral of 1905 on Museum Island; climb to the dome walkway." },
+      { "id": "berlin-tv-tower", "name": "Berlin TV Tower", "lat": 52.5208, "lon": 13.4094, "category": "viewpoint", "durationHours": 1, "costUSD": 25, "bestTime": "evening", "tags": ["photography", "city", "architecture"], "neighborhood": "Mitte", "blurb": "TV tower of 1969 at Alexanderplatz with a viewing floor at 203 m; timed tickets cut the queue." },
+      { "id": "berlin-east-side-gallery", "name": "East Side Gallery", "lat": 52.5031, "lon": 13.4447, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["art", "history", "photography"], "neighborhood": "Friedrichshain", "blurb": "The longest surviving stretch of the Wall, 1.3 km of murals painted in 1990 along the Spree." },
+      { "id": "berlin-berlin-wall-memorial", "name": "Berlin Wall Memorial", "lat": 52.535, "lon": 13.3897, "category": "museum", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["history"], "neighborhood": "Mitte", "blurb": "The Bernauer Strasse memorial, with a preserved death strip, a watchtower and a free visitor centre." },
+      { "id": "berlin-checkpoint-charlie", "name": "Checkpoint Charlie", "lat": 52.5075, "lon": 13.3903, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history"], "neighborhood": "Kreuzberg", "blurb": "The best-known Cold War crossing point between East and West Berlin, with a replica guard hut." },
+      { "id": "berlin-topography-of-terror", "name": "Topography of Terror", "lat": 52.5069, "lon": 13.3828, "category": "museum", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history"], "neighborhood": "Kreuzberg", "blurb": "Free documentation centre on the site of the Gestapo and SS headquarters." },
+      { "id": "berlin-jewish-museum", "name": "Jewish Museum Berlin", "lat": 52.502, "lon": 13.395, "category": "museum", "durationHours": 2.5, "costUSD": 6, "bestTime": "afternoon", "tags": ["history", "architecture", "culture"], "neighborhood": "Kreuzberg", "blurb": "Two thousand years of Jewish life in Germany, in a zigzag building by Daniel Libeskind." },
+      { "id": "berlin-charlottenburg-palace", "name": "Charlottenburg Palace", "lat": 52.5209, "lon": 13.2957, "category": "landmark", "durationHours": 2.5, "costUSD": 11, "bestTime": "morning", "closedDays": [1], "tags": ["history", "architecture", "nature"], "neighborhood": "Charlottenburg", "blurb": "The largest palace in Berlin, a baroque royal residence with formal gardens by the Spree." },
+      { "id": "berlin-tiergarten", "name": "Tiergarten", "lat": 52.5139, "lon": 13.3569, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "family"], "neighborhood": "Tiergarten", "blurb": "Large central park from the Brandenburg Gate to the zoo, with the Victory Column in the middle." },
+      { "id": "berlin-tempelhofer-feld", "name": "Tempelhofer Feld", "lat": 52.476, "lon": 13.395, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "family", "adventure"], "neighborhood": "Tempelhof", "blurb": "The former Tempelhof airport, kept as a park; cycle or skate down the old runways." },
+      { "id": "berlin-sanssouci", "name": "Sanssouci", "lat": 52.4033, "lon": 13.0386, "category": "landmark", "durationHours": 5, "costUSD": 20, "bestTime": "morning", "tags": ["history", "architecture", "nature"], "neighborhood": "Potsdam", "blurb": "Frederick the Great's summer palace and vineyard terraces in Potsdam, about 40 minutes by S-Bahn." }
+    ],
+    "tips": [
+      "Book a free time slot online to visit the Reichstag dome; bring ID.",
+      "Many museums close on Monday; the Neues Museum and the Jewish Museum list daily opening, but check before you go."
+    ]
+  },
+  {
+    "id": "krakow",
+    "name": "Krakow",
+    "aliases": ["Kraków", "Cracow", "Krakau"],
+    "country": "Poland",
+    "countryCode": "PL",
+    "region": "europe",
+    "lat": 50.0614,
+    "lon": 19.9372,
+    "timezone": "Europe/Warsaw",
+    "currency": "PLN",
+    "languages": ["Polish"],
+    "airport": "KRK",
+    "tagline": "Poland's royal city, with a vast medieval square, Wawel Hill and the Kazimierz quarter.",
+    "tags": ["history", "architecture", "culture", "food", "budget", "nightlife"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [3, 6, 10, 14, 19, 24, 25, 25, 20, 15, 8, 4],
+      "rainyDays": [12, 13, 12, 12, 14, 11, 14, 12, 12, 10, 10, 13]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 40, "food": 18, "transport": 5, "activities": 10 },
+      "mid": { "stay": 100, "food": 40, "transport": 8, "activities": 25 },
+      "luxury": { "stay": 290, "food": 105, "transport": 35, "activities": 55 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "krakow-main-square", "name": "Main Square", "lat": 50.0617, "lon": 19.9372, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["history", "architecture", "city"], "neighborhood": "Old Town", "blurb": "One of the largest medieval town squares in Europe, laid out in 1257, ringed with cafes." },
+      { "id": "krakow-cloth-hall", "name": "Cloth Hall", "lat": 50.0617, "lon": 19.9374, "category": "market", "durationHours": 1, "costUSD": 6, "bestTime": "afternoon", "closedDays": [1], "tags": ["shopping", "history", "art"], "neighborhood": "Old Town", "blurb": "Renaissance market hall in the middle of the square, with craft stalls below and a gallery of Polish painting above." },
+      { "id": "krakow-st-marys-basilica", "name": "St. Mary's Basilica", "lat": 50.0617, "lon": 19.9392, "category": "landmark", "durationHours": 1, "costUSD": 2, "bestTime": "morning", "tags": ["art", "history", "architecture"], "neighborhood": "Old Town", "blurb": "Gothic church with Veit Stoss's carved altarpiece; a bugle call is played from the tower every hour." },
+      { "id": "krakow-rynek-underground", "name": "Rynek Underground", "lat": 50.062, "lon": 19.9378, "category": "museum", "durationHours": 1.5, "costUSD": 6, "bestTime": "afternoon", "tags": ["history", "family"], "neighborhood": "Old Town", "blurb": "Museum in the excavated medieval layers under the Main Square; book a timed entry." },
+      { "id": "krakow-wawel-castle", "name": "Wawel Castle", "lat": 50.0539, "lon": 19.9347, "category": "landmark", "durationHours": 3, "costUSD": 15, "bestTime": "morning", "tags": ["history", "architecture", "art"], "neighborhood": "Wawel", "blurb": "Royal castle on Wawel Hill, with state rooms, the crown treasury and Renaissance courtyards." },
+      { "id": "krakow-wawel-cathedral", "name": "Wawel Cathedral", "lat": 50.0546, "lon": 19.9354, "category": "landmark", "durationHours": 1, "costUSD": 6, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Wawel", "blurb": "Coronation and burial church of Polish kings; climb up to the Sigismund Bell." },
+      { "id": "krakow-kazimierz", "name": "Kazimierz", "lat": 50.0517, "lon": 19.9447, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "evening", "tags": ["history", "food", "nightlife", "culture"], "neighborhood": "Kazimierz", "blurb": "The historic Jewish quarter, with old synagogues, cafes and bars around Plac Nowy." },
+      { "id": "krakow-schindlers-factory", "name": "Schindler's Factory", "lat": 50.0474, "lon": 19.9618, "category": "museum", "durationHours": 2, "costUSD": 9, "bestTime": "afternoon", "tags": ["history"], "neighborhood": "Podgorze", "blurb": "Museum of Krakow under Nazi occupation in Oskar Schindler's factory; tickets sell out, book ahead." },
+      { "id": "krakow-collegium-maius", "name": "Collegium Maius", "lat": 50.0617, "lon": 19.9339, "category": "museum", "durationHours": 1, "costUSD": 6, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Old Town", "blurb": "The oldest building of the Jagiellonian University, from the 15th century, now its museum." },
+      { "id": "krakow-st-florians-gate", "name": "St. Florian's Gate", "lat": 50.0647, "lon": 19.9414, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "architecture"], "neighborhood": "Old Town", "blurb": "Gothic gate tower of the medieval walls at the head of Florianska street." },
+      { "id": "krakow-kosciuszko-mound", "name": "Kosciuszko Mound", "lat": 50.0528, "lon": 19.8895, "category": "viewpoint", "durationHours": 1.5, "costUSD": 5, "bestTime": "afternoon", "tags": ["history", "photography", "nature"], "neighborhood": "Zwierzyniec", "blurb": "Artificial hill of 1823 in honour of Tadeusz Kosciuszko, with a view over the city." },
+      { "id": "krakow-wieliczka-salt-mine", "name": "Wieliczka Salt Mine", "lat": 49.9792, "lon": 20.0639, "category": "experience", "durationHours": 3.5, "costUSD": 35, "bestTime": "morning", "tags": ["history", "family", "art"], "neighborhood": "Wieliczka", "blurb": "Salt mine worked for 700 years, with chapels carved in salt 100 m down; visits are guided." },
+      { "id": "krakow-auschwitz", "name": "Auschwitz-Birkenau Memorial", "lat": 50.0358, "lon": 19.1783, "category": "museum", "durationHours": 7, "costUSD": 0, "bestTime": "morning", "tags": ["history"], "neighborhood": "Oswiecim", "blurb": "The former Nazi death camp, now a memorial and museum, about 70 km west; reserve an entry time." }
+    ],
+    "tips": [
+      "Book Schindler's Factory, Rynek Underground and Auschwitz-Birkenau ahead; they sell out in season.",
+      "Poland uses the zloty (PLN); Wieliczka and Auschwitz are both reachable by public transport."
+    ]
+  },
+  {
+    "id": "stockholm",
+    "name": "Stockholm",
+    "country": "Sweden",
+    "countryCode": "SE",
+    "region": "europe",
+    "lat": 59.3294,
+    "lon": 18.0686,
+    "timezone": "Europe/Stockholm",
+    "currency": "SEK",
+    "languages": ["Swedish"],
+    "airport": "ARN",
+    "tagline": "A capital spread over fourteen islands, with a medieval core and world-class museums.",
+    "tags": ["culture", "history", "architecture", "art", "nature", "city"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [1, 2, 5, 10, 16, 21, 22, 21, 17, 11, 5, 2],
+      "rainyDays": [11, 9, 9, 8, 9, 10, 12, 11, 9, 10, 10, 11]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 90, "food": 35, "transport": 10, "activities": 12 },
+      "mid": { "stay": 180, "food": 75, "transport": 15, "activities": 35 },
+      "luxury": { "stay": 460, "food": 180, "transport": 40, "activities": 70 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "stockholm-gamla-stan", "name": "Gamla Stan", "lat": 59.325, "lon": 18.0708, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Gamla Stan", "blurb": "The medieval old town of narrow lanes and coloured merchant houses around Stortorget square." },
+      { "id": "stockholm-vasa-museum", "name": "Vasa Museum", "lat": 59.3279, "lon": 18.0914, "category": "museum", "durationHours": 2, "costUSD": 20, "bestTime": "morning", "tags": ["history", "family"], "neighborhood": "Djurgarden", "blurb": "The warship Vasa, which sank on her maiden voyage in 1628 and was raised almost intact in 1961." },
+      { "id": "stockholm-skansen", "name": "Skansen", "lat": 59.3245, "lon": 18.101, "category": "museum", "durationHours": 3, "costUSD": 22, "bestTime": "afternoon", "tags": ["history", "family", "wildlife", "culture"], "neighborhood": "Djurgarden", "blurb": "The first open-air museum, opened in 1891, with old Swedish buildings and Nordic animals." },
+      { "id": "stockholm-royal-palace", "name": "Stockholm Palace", "lat": 59.3269, "lon": 18.0717, "category": "landmark", "durationHours": 1.5, "costUSD": 19, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Gamla Stan", "blurb": "The king's official residence, with state rooms, the treasury and the changing of the guard." },
+      { "id": "stockholm-storkyrkan", "name": "Storkyrkan", "lat": 59.3258, "lon": 18.0706, "category": "landmark", "durationHours": 0.5, "costUSD": 8, "bestTime": "morning", "tags": ["history", "art", "architecture"], "neighborhood": "Gamla Stan", "blurb": "Stockholm's cathedral beside the palace, with the wooden St George and the Dragon of 1489." },
+      { "id": "stockholm-nobel-prize-museum", "name": "Nobel Prize Museum", "lat": 59.3246, "lon": 18.0714, "category": "museum", "durationHours": 1, "costUSD": 12, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Gamla Stan", "blurb": "Museum of the Nobel Prize and its laureates in the old stock exchange on Stortorget." },
+      { "id": "stockholm-abba-the-museum", "name": "ABBA The Museum", "lat": 59.325, "lon": 18.0964, "category": "museum", "durationHours": 1.5, "costUSD": 26, "bestTime": "afternoon", "tags": ["music", "family"], "neighborhood": "Djurgarden", "blurb": "Interactive museum of the band, with costumes and a stage to sing on; tickets are cheaper online." },
+      { "id": "stockholm-fotografiska", "name": "Fotografiska", "lat": 59.3178, "lon": 18.0847, "category": "museum", "durationHours": 1.5, "costUSD": 20, "bestTime": "evening", "tags": ["art", "photography"], "neighborhood": "Sodermalm", "blurb": "Photography museum in an Art Nouveau customs house on the water, open late with a top-floor cafe." },
+      { "id": "stockholm-city-hall", "name": "Stockholm City Hall", "lat": 59.3275, "lon": 18.055, "category": "landmark", "durationHours": 1, "costUSD": 10, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Kungsholmen", "blurb": "Red-brick city hall of 1923 where the Nobel banquet is held; guided tours and a tower in summer." },
+      { "id": "stockholm-moderna-museet", "name": "Moderna Museet", "lat": 59.3264, "lon": 18.0836, "category": "museum", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "closedDays": [1], "tags": ["art", "culture"], "neighborhood": "Skeppsholmen", "blurb": "Modern and contemporary art from Picasso to Warhol on the island of Skeppsholmen." },
+      { "id": "stockholm-nationalmuseum", "name": "Nationalmuseum", "lat": 59.3286, "lon": 18.0781, "category": "museum", "durationHours": 2, "costUSD": 15, "bestTime": "afternoon", "closedDays": [1], "tags": ["art", "history"], "neighborhood": "Blasieholmen", "blurb": "Sweden's museum of art and design, reopened in 2018 after a five-year renovation." },
+      { "id": "stockholm-sodermalm", "name": "Sodermalm", "lat": 59.3131, "lon": 18.0681, "category": "neighborhood", "durationHours": 2.5, "costUSD": 0, "bestTime": "evening", "tags": ["food", "nightlife", "shopping", "photography"], "neighborhood": "Sodermalm", "blurb": "Hilly southern island of vintage shops, bars and cafes, with views back over Gamla Stan." },
+      { "id": "stockholm-drottningholm-palace", "name": "Drottningholm Palace", "lat": 59.3217, "lon": 17.8861, "category": "landmark", "durationHours": 3, "costUSD": 15, "bestTime": "morning", "tags": ["history", "architecture", "nature"], "neighborhood": "Ekero", "blurb": "The royal family's home on an island west of the city, with baroque gardens and a 1766 court theatre." }
+    ],
+    "tips": [
+      "Sweden is nearly cashless; cards and phones are taken almost everywhere, including on public transport.",
+      "Djurgarden's museums are a walk, tram 7 or a short ferry ride from the centre."
+    ]
+  },
+  {
+    "id": "oslo",
+    "name": "Oslo",
+    "aliases": ["Christiania", "Kristiania"],
+    "country": "Norway",
+    "countryCode": "NO",
+    "region": "europe",
+    "lat": 59.9133,
+    "lon": 10.7389,
+    "timezone": "Europe/Oslo",
+    "currency": "NOK",
+    "languages": ["Norwegian"],
+    "airport": "OSL",
+    "tagline": "A fjord-side capital of bold new architecture, ship museums and forest at the city edge.",
+    "tags": ["culture", "art", "history", "architecture", "nature", "city"],
+    "bestMonths": [5, 6, 7, 8],
+    "climate": {
+      "avgHighC": [0, 2, 5, 11, 17, 21, 22, 20, 17, 10, 5, 1],
+      "rainyDays": [12, 11, 9, 8, 12, 12, 13, 13, 11, 12, 12, 13]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 100, "food": 40, "transport": 11, "activities": 14 },
+      "mid": { "stay": 200, "food": 80, "transport": 16, "activities": 35 },
+      "luxury": { "stay": 500, "food": 200, "transport": 45, "activities": 75 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "oslo-opera-house", "name": "Oslo Opera House", "lat": 59.9069, "lon": 10.7536, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "music", "photography"], "neighborhood": "Bjorvika", "blurb": "Marble opera house sloping into the fjord; walk up the roof for free at any hour." },
+      { "id": "oslo-frogner-park", "name": "Vigeland Park", "lat": 59.9267, "lon": 10.7014, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["art", "nature", "photography"], "neighborhood": "Frogner", "blurb": "Over 200 sculptures by Gustav Vigeland in Frogner Park, free and always open." },
+      { "id": "oslo-akershus-fortress", "name": "Akershus Fortress", "lat": 59.9067, "lon": 10.7361, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "photography"], "neighborhood": "Sentrum", "blurb": "Medieval castle and fortress on the harbour, with the Resistance Museum in its grounds." },
+      { "id": "oslo-munch-museum", "name": "Munch Museum", "lat": 59.9058, "lon": 10.7553, "category": "museum", "durationHours": 2, "costUSD": 16, "bestTime": "afternoon", "tags": ["art", "culture"], "neighborhood": "Bjorvika", "blurb": "Edvard Munch's work in a 13-storey museum by the fjord, opened in 2021." },
+      { "id": "oslo-national-museum", "name": "National Museum", "lat": 59.9117, "lon": 10.7292, "category": "museum", "durationHours": 2.5, "costUSD": 18, "bestTime": "morning", "closedDays": [1], "tags": ["art", "history", "culture"], "neighborhood": "Sentrum", "blurb": "The largest art museum in the Nordic countries, opened in 2022, including Munch's The Scream." },
+      { "id": "oslo-folk-museum", "name": "Norwegian Museum of Cultural History", "lat": 59.9069, "lon": 10.686, "category": "museum", "durationHours": 3, "costUSD": 13, "bestTime": "morning", "tags": ["history", "culture", "family"], "neighborhood": "Bygdoy", "blurb": "Open-air museum on Bygdoy with over 150 old buildings, including a stave church of about 1200." },
+      { "id": "oslo-fram-museum", "name": "Fram Museum", "lat": 59.9033, "lon": 10.6994, "category": "museum", "durationHours": 1.5, "costUSD": 18, "bestTime": "afternoon", "tags": ["history", "adventure", "family"], "neighborhood": "Bygdoy", "blurb": "The polar ship Fram, which carried Nansen and Amundsen, which you can board inside the museum." },
+      { "id": "oslo-kon-tiki-museum", "name": "Kon-Tiki Museum", "lat": 59.9036, "lon": 10.6981, "category": "museum", "durationHours": 1, "costUSD": 10, "bestTime": "afternoon", "tags": ["history", "adventure"], "neighborhood": "Bygdoy", "blurb": "Thor Heyerdahl's balsa raft Kon-Tiki and reed boat Ra II, beside the Fram Museum." },
+      { "id": "oslo-holmenkollbakken", "name": "Holmenkollen Ski Jump", "lat": 59.9639, "lon": 10.6678, "category": "viewpoint", "durationHours": 2, "costUSD": 20, "bestTime": "morning", "tags": ["adventure", "photography", "nature"], "neighborhood": "Holmenkollen", "blurb": "Ski jump above the city with a ski museum and a view from the top; metro line 1 goes up." },
+      { "id": "oslo-royal-palace", "name": "Royal Palace", "lat": 59.9172, "lon": 10.7275, "category": "landmark", "durationHours": 0.75, "costUSD": 0, "bestTime": "any", "tags": ["history", "architecture"], "neighborhood": "Sentrum", "blurb": "The king's residence at the top of Karl Johans gate; the park is open, the rooms only on summer tours." },
+      { "id": "oslo-city-hall", "name": "Oslo City Hall", "lat": 59.9118, "lon": 10.7336, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "art", "history"], "neighborhood": "Sentrum", "blurb": "Brick city hall with huge murals, where the Nobel Peace Prize is awarded each December; free to enter." },
+      { "id": "oslo-aker-brygge", "name": "Aker Brygge", "lat": 59.9097, "lon": 10.7267, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["food", "shopping", "nightlife"], "neighborhood": "Aker Brygge", "blurb": "Former shipyard turned waterfront of restaurants and bars, where ferries leave for Bygdoy." },
+      { "id": "oslo-grunerlokka", "name": "Grunerlokka", "lat": 59.9231, "lon": 10.7562, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["food", "nightlife", "shopping"], "neighborhood": "Grunerlokka", "blurb": "Former working-class district by the Akerselva river, now cafes, bars and vintage shops." }
+    ],
+    "tips": [
+      "The Bygdoy museums are reached by bus 30 or, in summer, by ferry from the pier by the City Hall.",
+      "Norway is expensive; supermarkets and food halls are the way to eat on a budget."
+    ]
+  },
+  {
+    "id": "helsinki",
+    "name": "Helsinki",
+    "aliases": ["Helsingfors"],
+    "country": "Finland",
+    "countryCode": "FI",
+    "region": "europe",
+    "lat": 60.1708,
+    "lon": 24.9375,
+    "timezone": "Europe/Helsinki",
+    "currency": "EUR",
+    "languages": ["Finnish", "Swedish"],
+    "airport": "HEL",
+    "tagline": "Seaside design capital of island fortresses, saunas and white neoclassical squares.",
+    "tags": ["architecture", "culture", "art", "nature", "wellness", "city"],
+    "bestMonths": [5, 6, 7, 8],
+    "climate": {
+      "avgHighC": [-1, 0, 2, 7, 14, 19, 21, 20, 15, 9, 5, 1],
+      "rainyDays": [14, 12, 11, 10, 9, 10, 13, 13, 11, 13, 15, 14]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 95, "food": 40, "transport": 10, "activities": 13 },
+      "mid": { "stay": 190, "food": 80, "transport": 16, "activities": 35 },
+      "luxury": { "stay": 480, "food": 190, "transport": 45, "activities": 75 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "helsinki-suomenlinna", "name": "Suomenlinna", "lat": 60.1436, "lon": 24.9844, "category": "landmark", "durationHours": 3, "costUSD": 6, "bestTime": "morning", "tags": ["history", "nature", "photography"], "neighborhood": "Suomenlinna", "blurb": "UNESCO-listed sea fortress on islands 15 minutes by public ferry from Market Square." },
+      { "id": "helsinki-helsinki-cathedral", "name": "Helsinki Cathedral", "lat": 60.1703, "lon": 24.9522, "category": "landmark", "durationHours": 0.5, "costUSD": 11, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Kruununhaka", "blurb": "White Lutheran cathedral with green domes above the steps of Senate Square." },
+      { "id": "helsinki-senate-square", "name": "Senate Square", "lat": 60.1694, "lon": 24.9525, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "history", "photography"], "neighborhood": "Kruununhaka", "blurb": "Neoclassical square by Carl Ludvig Engel, with the cathedral, the government palace and the university." },
+      { "id": "helsinki-uspenski-cathedral", "name": "Uspenski Cathedral", "lat": 60.1683, "lon": 24.96, "category": "landmark", "durationHours": 0.5, "costUSD": 5, "bestTime": "afternoon", "tags": ["architecture", "history"], "neighborhood": "Katajanokka", "blurb": "Red-brick Orthodox cathedral of 1868 on a rock above the harbour." },
+      { "id": "helsinki-market-square", "name": "Market Square", "lat": 60.167, "lon": 24.955, "category": "market", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["food", "shopping"], "neighborhood": "Kaartinkaupunki", "blurb": "Harbourside market of food stalls and souvenirs where ferries leave for Suomenlinna." },
+      { "id": "helsinki-old-market-hall", "name": "Old Market Hall", "lat": 60.1661, "lon": 24.9528, "category": "market", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["food", "culture"], "neighborhood": "Kaartinkaupunki", "blurb": "Brick market hall of 1889 on the harbour with fish, cheese and soup counters." },
+      { "id": "helsinki-temppeliaukio-church", "name": "Temppeliaukio Church", "lat": 60.1731, "lon": 24.9253, "category": "landmark", "durationHours": 0.5, "costUSD": 9, "bestTime": "afternoon", "tags": ["architecture", "music"], "neighborhood": "Toolo", "blurb": "Church dug into solid rock under a copper dome, known for its acoustics and concerts." },
+      { "id": "helsinki-ateneum", "name": "Ateneum", "lat": 60.17, "lon": 24.9442, "category": "museum", "durationHours": 2, "costUSD": 6, "bestTime": "afternoon", "closedDays": [1], "tags": ["art", "history"], "neighborhood": "Kluuvi", "blurb": "National gallery of Finnish art from the 18th century to the 1950s, opposite the railway station." },
+      { "id": "helsinki-kiasma", "name": "Kiasma", "lat": 60.1717, "lon": 24.9368, "category": "museum", "durationHours": 1.5, "costUSD": 7, "bestTime": "afternoon", "closedDays": [1], "tags": ["art", "culture"], "neighborhood": "Kluuvi", "blurb": "Museum of contemporary art in a curving building by Steven Holl." },
+      { "id": "helsinki-oodi", "name": "Oodi Central Library", "lat": 60.1738, "lon": 24.9381, "category": "experience", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "culture", "family"], "neighborhood": "Kluuvi", "blurb": "Free public library of 2018 with a wooden facade, maker spaces and a top-floor reading terrace." },
+      { "id": "helsinki-sibelius-monument", "name": "Sibelius Monument", "lat": 60.1821, "lon": 24.9134, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["art", "music", "photography"], "neighborhood": "Toolo", "blurb": "Sculpture of 600 steel pipes by Eila Hiltunen in honour of the composer Jean Sibelius." },
+      { "id": "helsinki-seurasaari", "name": "Seurasaari", "lat": 60.1833, "lon": 24.8833, "category": "museum", "durationHours": 2.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "nature", "family"], "neighborhood": "Seurasaari", "blurb": "Island of old Finnish wooden buildings, reached by footbridge; the houses open in summer." },
+      { "id": "helsinki-loyly", "name": "Loyly", "lat": 60.1519, "lon": 24.9301, "category": "experience", "durationHours": 2, "costUSD": 25, "bestTime": "evening", "tags": ["wellness", "architecture", "food"], "neighborhood": "Hernesaari", "blurb": "Public saunas and restaurant in a wooden seaside building, with steps into the sea; book a slot." }
+    ],
+    "tips": [
+      "The public ferry to Suomenlinna uses an ordinary HSL ticket for the zone and runs all year.",
+      "Helsinki to Tallinn is about two hours by ferry, with many sailings a day."
+    ]
+  },
+  {
+    "id": "tallinn",
+    "name": "Tallinn",
+    "aliases": ["Reval"],
+    "country": "Estonia",
+    "countryCode": "EE",
+    "region": "europe",
+    "lat": 59.4372,
+    "lon": 24.7453,
+    "timezone": "Europe/Tallinn",
+    "currency": "EUR",
+    "languages": ["Estonian"],
+    "airport": "TLL",
+    "tagline": "A walled Hanseatic old town of spires and towers, two hours by ferry from Helsinki.",
+    "tags": ["history", "architecture", "culture", "food", "photography", "city"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [-1, 0, 4, 9, 15, 20, 21, 21, 16, 10, 5, 1],
+      "rainyDays": [15, 12, 11, 10, 8, 11, 15, 15, 12, 14, 15, 14]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 55, "food": 25, "transport": 7, "activities": 14 },
+      "mid": { "stay": 135, "food": 55, "transport": 11, "activities": 30 },
+      "luxury": { "stay": 400, "food": 145, "transport": 45, "activities": 80 }
+    },
+    "minDays": 1,
+    "idealDays": 2,
+    "pois": [
+      { "id": "tallinn-old-town", "name": "Tallinn Old Town", "lat": 59.4372, "lon": 24.7453, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Old Town", "blurb": "UNESCO-listed medieval town of cobbled lanes, walls and towers, among the best preserved in northern Europe." },
+      { "id": "tallinn-town-hall-square", "name": "Town Hall Square", "lat": 59.4372, "lon": 24.7453, "category": "landmark", "durationHours": 0.75, "costUSD": 0, "bestTime": "evening", "tags": ["history", "food", "city"], "neighborhood": "Old Town", "blurb": "The old market square, with a Christmas market in winter and cafe terraces in summer." },
+      { "id": "tallinn-town-hall", "name": "Tallinn Town Hall", "lat": 59.4371, "lon": 24.7455, "category": "landmark", "durationHours": 1, "costUSD": 5, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Old Town", "blurb": "Gothic town hall from the 1400s; the tower is open to climb in summer." },
+      { "id": "tallinn-toompea-castle", "name": "Toompea Castle", "lat": 59.4356, "lon": 24.7372, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Toompea", "blurb": "Castle on Toompea hill, now Estonia's parliament, with the Tall Hermann tower." },
+      { "id": "tallinn-alexander-nevsky-cathedral", "name": "Alexander Nevsky Cathedral", "lat": 59.4358, "lon": 24.7394, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Toompea", "blurb": "Onion-domed Orthodox cathedral of 1900 opposite the parliament on Toompea." },
+      { "id": "tallinn-st-marys-cathedral", "name": "St. Mary's Cathedral", "lat": 59.4371, "lon": 24.739, "category": "landmark", "durationHours": 0.5, "costUSD": 5, "bestTime": "morning", "tags": ["history", "art"], "neighborhood": "Toompea", "blurb": "The Dome Church on Toompea, hung with the coats of arms of Baltic German nobles." },
+      { "id": "tallinn-st-olafs-church", "name": "St. Olaf's Church", "lat": 59.4414, "lon": 24.7478, "category": "viewpoint", "durationHours": 1, "costUSD": 3, "bestTime": "afternoon", "tags": ["history", "photography"], "neighborhood": "Old Town", "blurb": "Church with a tall spire; climb the tower in summer for the classic view over the old town." },
+      { "id": "tallinn-kiek-in-de-kok", "name": "Kiek in de Kok", "lat": 59.4348, "lon": 24.7413, "category": "museum", "durationHours": 1.5, "costUSD": 12, "bestTime": "afternoon", "tags": ["history", "family"], "neighborhood": "Toompea", "blurb": "Cannon tower of the 1470s, now a museum with access to the Bastion tunnels below." },
+      { "id": "tallinn-seaplane-harbour", "name": "Seaplane Harbour", "lat": 59.4504, "lon": 24.7383, "category": "museum", "durationHours": 2, "costUSD": 21, "bestTime": "afternoon", "tags": ["history", "family"], "neighborhood": "Kalamaja", "blurb": "Maritime museum in concrete-domed seaplane hangars of 1916, with a submarine to board." },
+      { "id": "tallinn-kalamaja", "name": "Kalamaja", "lat": 59.447, "lon": 24.731, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["food", "architecture", "art"], "neighborhood": "Kalamaja", "blurb": "Wooden-house district beside the old town, with Telliskivi Creative City and the Balti Jaam market." },
+      { "id": "tallinn-kadriorg-palace", "name": "Kadriorg Palace", "lat": 59.4385, "lon": 24.7908, "category": "museum", "durationHours": 1.5, "costUSD": 9, "bestTime": "afternoon", "tags": ["art", "history", "architecture"], "neighborhood": "Kadriorg", "blurb": "Baroque palace built for Peter the Great in 1718, now a museum of foreign art in a large park." },
+      { "id": "tallinn-kumu", "name": "Kumu Art Museum", "lat": 59.4364, "lon": 24.7964, "category": "museum", "durationHours": 2, "costUSD": 12, "bestTime": "afternoon", "tags": ["art", "architecture"], "neighborhood": "Kadriorg", "blurb": "The main building of the Art Museum of Estonia, a modern home for Estonian art in Kadriorg park." },
+      { "id": "tallinn-open-air-museum", "name": "Estonian Open Air Museum", "lat": 59.4314, "lon": 24.6381, "category": "museum", "durationHours": 3, "costUSD": 13, "bestTime": "morning", "closedDays": [1], "tags": ["history", "nature", "family"], "neighborhood": "Rocca al Mare", "blurb": "Farmhouses, windmills and a chapel brought from across Estonia to a seaside forest west of the city." }
+    ],
+    "tips": [
+      "Ferries from Helsinki dock a short walk from the old town walls.",
+      "Toompea gives the best views from its viewing platforms over the lower town's roofs."
+    ]
+  }
+]

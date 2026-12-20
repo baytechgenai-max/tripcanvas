@@ -142,7 +142,7 @@ test('a train-mode arrival day is timed by the train, not by the flight it repla
 // timetable"); this test only keeps the graph's shape sane, whatever the figures turn out to be.
 test('the rail graph is sane: links positive, listed once, symmetric, inside one network, each network connected', () => {
   // Hubs are not destinations, so their country is given here; destination nodes use the dataset's.
-  const HUB_COUNTRY: Record<string, string> = { brussels: 'BE', milan: 'IT', verona: 'IT', frankfurt: 'DE', hamburg: 'DE', berlin: 'DE', vigo: 'ES' };
+  const HUB_COUNTRY: Record<string, string> = { brussels: 'BE', milan: 'IT', verona: 'IT', frankfurt: 'DE', hamburg: 'DE', vigo: 'ES' };
   const country = new Map(allDestinations().map((d) => [d.id, d.countryCode]));
   const networkOf = (id: string): string => {
     const cc = country.get(id) ?? HUB_COUNTRY[id];

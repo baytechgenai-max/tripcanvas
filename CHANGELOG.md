@@ -92,7 +92,7 @@ First version.
   Train fares and CO2 follow the route's length.
   The durations are approximate and not yet checked against published timetables
   (see `data/SCHEMA.md`, "Rail timetable"); 0.1.0 ships them labelled as estimates.
-- Every tool result labels what is unverified: its text ends with "826 of 888 sights are checked
+- Every tool result labels what is unverified: its text ends with "1073 of 1139 sights are checked
   against a source; the rest, and all train times, are unverified estimates", the Markdown export
   ends with the same note, and `structuredContent.dataQuality` carries `estimates`,
   `verifiedSights`, `totalSights` and `railTimesVerified: false`. A test keeps the numbers in step
@@ -193,7 +193,21 @@ First version.
 
 ### Data
 
-- 66 cities and 888 points of interest, with closing days where well known.
+- 86 cities and 1139 points of interest, with closing days where well known (66 and 888 until
+  2026-12-21).
+- 20 cities added on 2026-12-21 so common multi-city routes can be planned: Ljubljana, Zagreb,
+  Split, Kotor, Sarajevo, Belgrade (the Balkans, with Dubrovnik); Stockholm, Oslo, Helsinki,
+  Tallinn (with Copenhagen); Berlin and Krakow; Lima, La Paz, Quito, Santiago (with Cusco); Hue and
+  Hoi An (Hanoi to Ho Chi Minh City); Casablanca and Rabat (with Marrakech and Fez). Coordinates
+  from Wikipedia / Wikidata, climate from Open-Meteo's ERA5 archive (2015-2024), daily costs from
+  an anchor city scaled by the World Bank price level, sight prices and closing days from
+  Wikivoyage listings where found (otherwise marked estimates); every source is listed per city
+  and per sight in `data/sources/2026-12-21-new-cities.json`. 243 of their 251 sights are verified
+  by the Wikipedia/Wikidata and OpenStreetMap passes (3 moved by reviewed corrections); the other 8
+  are logged unconfirmed with the reason. Norway and Slovenia join the European rail network
+  (Copenhagen-Stockholm-Oslo, Ljubljana-Munich / Vienna / Budapest, times from Wikivoyage, still
+  unverified estimates), and Berlin is now a destination. Four older sights were verified through
+  reviewed aliases on the same day (1073 of 1139 verified, 94%).
 - Verification logs in `data/verification/`; run `npm run verification` for current coverage.
   As of 2026-12-15, 826 of 888 sights (93%) are checked against an outside source and 20 were
   corrected, including a GCJ-02 datum fix across Shanghai and Beijing (points roughly 500 m east

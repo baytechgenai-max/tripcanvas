@@ -1,0 +1,187 @@
+[
+  {
+    "id": "lima",
+    "name": "Lima",
+    "country": "Peru",
+    "countryCode": "PE",
+    "region": "americas",
+    "lat": -12.06,
+    "lon": -77.0375,
+    "timezone": "America/Lima",
+    "currency": "PEN",
+    "languages": ["Spanish"],
+    "airport": "LIM",
+    "tagline": "South America's food capital, with colonial plazas and clifftop Pacific views.",
+    "tags": ["food", "culture", "history", "art", "nightlife", "city"],
+    "bestMonths": [1, 2, 3, 4, 12],
+    "climate": {
+      "avgHighC": [24, 25, 25, 23, 21, 20, 19, 18, 19, 19, 21, 22],
+      "rainyDays": [4, 4, 6, 2, 0, 0, 0, 0, 0, 1, 0, 2]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 30, "food": 15, "transport": 4, "activities": 20 },
+      "mid": { "stay": 90, "food": 35, "transport": 10, "activities": 50 },
+      "luxury": { "stay": 380, "food": 100, "transport": 40, "activities": 150 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "lima-plaza-mayor", "name": "Plaza Mayor", "lat": -12.0458, "lon": -77.0306, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Centro", "blurb": "The colonial main square, framed by the cathedral, the archbishop's palace and the Government Palace." },
+      { "id": "lima-cathedral", "name": "Lima Cathedral", "lat": -12.0469, "lon": -77.0297, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "closedDays": [0], "tags": ["history", "architecture", "art"], "neighborhood": "Centro", "blurb": "Cathedral on the Plaza Mayor holding the tomb of Francisco Pizarro and a museum of religious art." },
+      { "id": "lima-government-palace", "name": "Government Palace", "lat": -12.0448, "lon": -77.0298, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Centro", "blurb": "The president's palace on the Plaza Mayor; the changing of the guard takes place around midday." },
+      { "id": "lima-san-francisco", "name": "Basilica and Convent of San Francisco", "lat": -12.0455, "lon": -77.0274, "category": "landmark", "durationHours": 1.5, "costUSD": 4, "bestTime": "morning", "tags": ["history", "architecture", "art"], "neighborhood": "Centro", "blurb": "Baroque monastery with a famous library and catacombs lined with bones, seen on a guided tour." },
+      { "id": "lima-casa-de-aliaga", "name": "Casa de Aliaga", "lat": -12.0444, "lon": -77.0303, "category": "museum", "durationHours": 1, "costUSD": 15, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Centro", "blurb": "Colonial mansion on land granted in 1535, still owned by the same family; visits are by arrangement." },
+      { "id": "lima-larco-museum", "name": "Larco Museum", "lat": -12.0725, "lon": -77.0709, "category": "museum", "durationHours": 2, "costUSD": 9, "bestTime": "afternoon", "tags": ["history", "art", "culture"], "neighborhood": "Pueblo Libre", "blurb": "Pre-Columbian ceramics, gold and textiles in an 18th-century mansion with a garden restaurant." },
+      { "id": "lima-huaca-pucllana", "name": "Huaca Pucllana", "lat": -12.1111, "lon": -77.0339, "category": "landmark", "durationHours": 1.5, "costUSD": 5, "bestTime": "afternoon", "tags": ["history", "food"], "neighborhood": "Miraflores", "blurb": "Adobe pyramid of the Lima culture in the middle of Miraflores, shown on guided tours." },
+      { "id": "lima-miraflores-central-park", "name": "Parque Kennedy", "lat": -12.1211, "lon": -77.0298, "category": "neighborhood", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["city", "food", "shopping"], "neighborhood": "Miraflores", "blurb": "Miraflores' central park, known for its many resident cats, surrounded by cafes and restaurants." },
+      { "id": "lima-love-park", "name": "Love Park", "lat": -12.1268, "lon": -77.0365, "category": "viewpoint", "durationHours": 0.75, "costUSD": 0, "bestTime": "evening", "tags": ["romance", "photography"], "neighborhood": "Miraflores", "blurb": "Clifftop park with mosaic benches and the giant kissing-couple statue, over the Pacific at sunset." },
+      { "id": "lima-barranco", "name": "Barranco", "lat": -12.1417, "lon": -77.0167, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "evening", "tags": ["art", "nightlife", "food", "music"], "neighborhood": "Barranco", "blurb": "Bohemian seaside district of old mansions, galleries, street art and bars." },
+      { "id": "lima-parque-de-la-reserva", "name": "Parque de la Reserva", "lat": -12.0708, "lon": -77.0333, "category": "experience", "durationHours": 1.5, "costUSD": 1, "bestTime": "evening", "closedDays": [1, 2], "tags": ["family", "photography"], "neighborhood": "Centro", "blurb": "Park holding the Magic Water Circuit of illuminated fountains, with an evening light and water show." },
+      { "id": "lima-pachacamac", "name": "Pachacamac", "lat": -12.2567, "lon": -76.9003, "category": "landmark", "durationHours": 4, "costUSD": 4, "bestTime": "morning", "tags": ["history", "photography"], "neighborhood": "Lurin", "blurb": "Vast pre-Inca and Inca sanctuary of adobe temples in the desert, about 30 km south of the centre." }
+    ],
+    "tips": [
+      "Most visitors stay in Miraflores or Barranco; the historic centre is about 30 minutes north by the Metropolitano bus.",
+      "Lima is grey and drizzly from about June to October; the sunny season is December to April."
+    ]
+  },
+  {
+    "id": "la-paz",
+    "name": "La Paz",
+    "aliases": ["Nuestra Señora de La Paz", "Chuqiyapu"],
+    "country": "Bolivia",
+    "countryCode": "BO",
+    "region": "americas",
+    "lat": -16.4958,
+    "lon": -68.1333,
+    "timezone": "America/La_Paz",
+    "currency": "BOB",
+    "languages": ["Spanish", "Aymara", "Quechua"],
+    "airport": "LPB",
+    "tagline": "A city in an Andean canyon at 3,600 m, crossed by the world's highest cable-car network.",
+    "tags": ["culture", "adventure", "history", "nature", "budget", "photography"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [16, 15, 15, 16, 16, 15, 16, 16, 17, 18, 18, 17],
+      "rainyDays": [22, 20, 21, 12, 6, 3, 2, 4, 9, 13, 13, 19]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 19, "food": 10, "transport": 3, "activities": 13 },
+      "mid": { "stay": 60, "food": 25, "transport": 6, "activities": 30 },
+      "luxury": { "stay": 250, "food": 65, "transport": 25, "activities": 95 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "la-paz-plaza-murillo", "name": "Plaza Murillo", "lat": -16.4958, "lon": -68.1336, "category": "landmark", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["history", "city", "architecture"], "neighborhood": "Centro", "blurb": "The central square, with the cathedral, the Congress and the old presidential palace around it." },
+      { "id": "la-paz-cathedral", "name": "La Paz Cathedral", "lat": -16.4965, "lon": -68.1342, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Centro", "blurb": "Neoclassical cathedral on Plaza Murillo, finished in the 20th century after more than a hundred years of work." },
+      { "id": "la-paz-palacio-quemado", "name": "Palacio Quemado", "lat": -16.4958, "lon": -68.1336, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Centro", "blurb": "The old presidential palace, nicknamed the Burnt Palace after a fire in 1875; seen from Plaza Murillo." },
+      { "id": "la-paz-san-francisco", "name": "Basilica of San Francisco", "lat": -16.4965, "lon": -68.1373, "category": "landmark", "durationHours": 1, "costUSD": 3, "bestTime": "afternoon", "tags": ["history", "architecture", "art"], "neighborhood": "Centro", "blurb": "Mestizo-baroque church with carved stone facade; tours of the convent go up to the rooftop." },
+      { "id": "la-paz-mi-teleferico", "name": "Mi Teleferico", "lat": -16.5, "lon": -68.15, "category": "experience", "durationHours": 2, "costUSD": 1, "bestTime": "afternoon", "tags": ["adventure", "photography", "city"], "neighborhood": "Centro", "blurb": "Urban cable-car network linking La Paz and El Alto; ride a few lines for views over the whole bowl." },
+      { "id": "la-paz-valle-de-la-luna", "name": "Valle de la Luna", "lat": -16.5672, "lon": -68.0944, "category": "nature", "durationHours": 1.5, "costUSD": 2, "bestTime": "morning", "tags": ["nature", "photography", "hiking"], "neighborhood": "Mallasa", "blurb": "Eroded clay spires and gullies south of the city, crossed by short walking trails." },
+      { "id": "la-paz-el-alto", "name": "El Alto", "lat": -16.5047, "lon": -68.1633, "category": "market", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "shopping", "photography"], "neighborhood": "El Alto", "blurb": "The city on the plateau above La Paz, with its vast Thursday and Sunday 16 de Julio market." },
+      { "id": "la-paz-muela-del-diablo", "name": "Muela del Diablo", "lat": -16.5626, "lon": -68.0572, "category": "nature", "durationHours": 4, "costUSD": 0, "bestTime": "morning", "tags": ["hiking", "nature", "photography"], "neighborhood": "Mallasa", "blurb": "Tooth-shaped volcanic plug above the southern suburbs, a half-day hike with wide views." },
+      { "id": "la-paz-chacaltaya", "name": "Chacaltaya", "lat": -16.3533, "lon": -68.1314, "category": "nature", "durationHours": 6, "costUSD": 20, "bestTime": "morning", "tags": ["adventure", "nature", "hiking"], "neighborhood": "Chacaltaya", "blurb": "Peak of about 5,400 m with a former ski lodge, reached by road on day tours; acclimatise first." },
+      { "id": "la-paz-tiwanaku", "name": "Tiwanaku", "lat": -16.5547, "lon": -68.6733, "category": "landmark", "durationHours": 8, "costUSD": 15, "bestTime": "morning", "tags": ["history", "culture", "photography"], "neighborhood": "Tiwanaku", "blurb": "Ruins of a pre-Inca capital near Lake Titicaca, with the Gate of the Sun; a full day trip by road." },
+      { "id": "la-paz-yungas-road", "name": "Yungas Road", "lat": -16.2903, "lon": -67.8271, "category": "experience", "durationHours": 8, "costUSD": 90, "bestTime": "morning", "tags": ["adventure", "nature"], "neighborhood": "Yungas", "blurb": "The so-called Death Road down from the Andes to the Yungas, ridden on organised mountain-bike day trips." },
+      { "id": "la-paz-huayna-potosi", "name": "Huayna Potosi", "lat": -16.2625, "lon": -68.1537, "category": "nature", "durationHours": 8, "costUSD": 60, "bestTime": "morning", "tags": ["adventure", "hiking", "nature"], "neighborhood": "Cordillera Real", "blurb": "Glaciated peak of about 6,000 m north of the city, climbed with guides; day trips go to the base and glacier." }
+    ],
+    "tips": [
+      "At about 3,600 m, take your first day slowly: altitude sickness is common, and El Alto is higher still.",
+      "Mi Teleferico cable-car lines are cheap, quick and give the best views of the city."
+    ]
+  },
+  {
+    "id": "quito",
+    "name": "Quito",
+    "aliases": ["San Francisco de Quito"],
+    "country": "Ecuador",
+    "countryCode": "EC",
+    "region": "americas",
+    "lat": -0.22,
+    "lon": -78.5125,
+    "timezone": "America/Guayaquil",
+    "currency": "USD",
+    "languages": ["Spanish", "Kichwa"],
+    "airport": "UIO",
+    "tagline": "A gilded colonial centre at 2,850 m, ringed by volcanoes and straddling the equator.",
+    "tags": ["history", "culture", "architecture", "nature", "adventure", "photography"],
+    "bestMonths": [6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [17, 18, 17, 17, 17, 18, 18, 20, 21, 19, 18, 18],
+      "rainyDays": [23, 23, 26, 24, 20, 14, 10, 11, 12, 23, 26, 24]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 25, "food": 13, "transport": 3, "activities": 17 },
+      "mid": { "stay": 80, "food": 30, "transport": 9, "activities": 45 },
+      "luxury": { "stay": 330, "food": 85, "transport": 35, "activities": 130 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "quito-la-compania", "name": "Church of La Compania", "lat": -0.2208, "lon": -78.5139, "category": "landmark", "durationHours": 1, "costUSD": 6, "bestTime": "morning", "tags": ["art", "architecture", "history"], "neighborhood": "Centro Historico", "blurb": "Jesuit church whose nave, altars and vaults are covered in gold leaf; finished in 1765." },
+      { "id": "quito-basilica-del-voto-nacional", "name": "Basilica del Voto Nacional", "lat": -0.215, "lon": -78.5074, "category": "viewpoint", "durationHours": 1.5, "costUSD": 4, "bestTime": "morning", "tags": ["architecture", "photography", "adventure"], "neighborhood": "Centro Historico", "blurb": "Neo-Gothic basilica with gargoyles of Andean animals; climb the towers by open ladders for the view." },
+      { "id": "quito-cathedral", "name": "Quito Metropolitan Cathedral", "lat": -0.2203, "lon": -78.5142, "category": "landmark", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["history", "art", "architecture"], "neighborhood": "Centro Historico", "blurb": "Cathedral on the Plaza Grande with works of the Quito school of colonial art." },
+      { "id": "quito-carondelet-palace", "name": "Carondelet Palace", "lat": -0.2197, "lon": -78.5125, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Centro Historico", "blurb": "The seat of government on the Plaza Grande; free guided tours when it is open to visitors." },
+      { "id": "quito-el-panecillo", "name": "El Panecillo", "lat": -0.2286, "lon": -78.5186, "category": "viewpoint", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["photography", "history"], "neighborhood": "Panecillo", "blurb": "Hill topped by a 41 m aluminium statue of the Virgin; take a taxi up rather than walking." },
+      { "id": "quito-teleferiqo", "name": "TelefériQo", "lat": -0.1919, "lon": -78.5189, "category": "viewpoint", "durationHours": 2.5, "costUSD": 10, "bestTime": "morning", "tags": ["adventure", "nature", "hiking", "photography"], "neighborhood": "Rucu Pichincha", "blurb": "Gondola up the side of Pichincha to about 3,950 m; go early, before clouds close in." },
+      { "id": "quito-mitad-del-mundo", "name": "Ciudad Mitad del Mundo", "lat": -0.0022, "lon": -78.4558, "category": "landmark", "durationHours": 3, "costUSD": 5, "bestTime": "morning", "tags": ["family", "history", "photography"], "neighborhood": "San Antonio", "blurb": "Equator monument park about 25 km north of the centre, with museums and a planetarium." },
+      { "id": "quito-pululahua", "name": "Pululahua Crater", "lat": 0.0381, "lon": -78.4631, "category": "nature", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "hiking", "photography"], "neighborhood": "San Antonio", "blurb": "Inhabited volcanic crater with farms on its floor, near Mitad del Mundo; view it from the rim or hike in." },
+      { "id": "quito-capilla-del-hombre", "name": "La Capilla del Hombre", "lat": -0.1908, "lon": -78.4695, "category": "museum", "durationHours": 1.5, "costUSD": 8, "bestTime": "afternoon", "tags": ["art", "culture"], "neighborhood": "Bellavista", "blurb": "Museum built to the painter Oswaldo Guayasamin's design, with his large works on Latin American suffering." },
+      { "id": "quito-la-carolina-park", "name": "La Carolina Park", "lat": -0.1811, "lon": -78.4842, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "family"], "neighborhood": "La Carolina", "blurb": "Large park in the modern north of the city, with a botanical garden and boating lake." },
+      { "id": "quito-guapulo", "name": "Guapulo", "lat": -0.2027, "lon": -78.4782, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["culture", "photography"], "neighborhood": "Guapulo", "blurb": "Village-like neighbourhood down a steep valley slope, around a 17th-century sanctuary church." },
+      { "id": "quito-cotopaxi", "name": "Cotopaxi", "lat": -0.6806, "lon": -78.4378, "category": "nature", "durationHours": 8, "costUSD": 50, "bestTime": "morning", "tags": ["nature", "hiking", "adventure", "photography"], "neighborhood": "Cotopaxi National Park", "blurb": "Snow-capped active volcano of 5,897 m about 50 km south; day tours walk up towards the refuge." }
+    ],
+    "tips": [
+      "At about 2,850 m, take it easy on the first day before the TelefériQo or a volcano trip.",
+      "Ecuador uses the US dollar; carry small notes, as large ones are often refused."
+    ]
+  },
+  {
+    "id": "santiago",
+    "name": "Santiago",
+    "aliases": ["Santiago de Chile"],
+    "country": "Chile",
+    "countryCode": "CL",
+    "region": "americas",
+    "lat": -33.4375,
+    "lon": -70.65,
+    "timezone": "America/Santiago",
+    "currency": "CLP",
+    "languages": ["Spanish"],
+    "airport": "SCL",
+    "tagline": "A modern capital under the snowy Andes, with hilltop parks and wine country nearby.",
+    "tags": ["food", "culture", "history", "nature", "nightlife", "city"],
+    "bestMonths": [3, 4, 10, 11],
+    "climate": {
+      "avgHighC": [29, 29, 28, 23, 19, 15, 15, 16, 19, 21, 26, 28],
+      "rainyDays": [0, 1, 1, 2, 5, 6, 5, 6, 6, 5, 2, 1]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 30, "food": 14, "transport": 4, "activities": 19 },
+      "mid": { "stay": 85, "food": 35, "transport": 9, "activities": 45 },
+      "luxury": { "stay": 360, "food": 95, "transport": 40, "activities": 140 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "santiago-plaza-de-armas", "name": "Plaza de Armas", "lat": -33.4379, "lon": -70.6504, "category": "landmark", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["history", "city", "architecture"], "neighborhood": "Centro", "blurb": "The founding square of 1541, with the cathedral, the central post office and the national history museum." },
+      { "id": "santiago-cathedral", "name": "Santiago Metropolitan Cathedral", "lat": -33.4377, "lon": -70.6518, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history", "art"], "neighborhood": "Centro", "blurb": "Neoclassical cathedral on the Plaza de Armas, the seat of the archdiocese." },
+      { "id": "santiago-la-moneda", "name": "La Moneda Palace", "lat": -33.443, "lon": -70.6539, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Centro", "blurb": "Presidential palace, bombed in the 1973 coup; a cultural centre lies under the square in front." },
+      { "id": "santiago-precolumbian-art-museum", "name": "Chilean Museum of Pre-Columbian Art", "lat": -33.4389, "lon": -70.6522, "category": "museum", "durationHours": 2, "costUSD": 10, "bestTime": "afternoon", "closedDays": [1], "tags": ["art", "history", "culture"], "neighborhood": "Centro", "blurb": "Ten thousand years of art from across the Americas, from textiles to Andean ceramics." },
+      { "id": "santiago-mercado-central", "name": "Mercado Central", "lat": -33.4337, "lon": -70.651, "category": "market", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["food", "culture"], "neighborhood": "Centro", "blurb": "Fish market under an 1872 iron roof, with seafood restaurants in the hall for lunch." },
+      { "id": "santiago-santa-lucia-hill", "name": "Santa Lucia Hill", "lat": -33.44, "lon": -70.644, "category": "viewpoint", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "photography", "nature"], "neighborhood": "Centro", "blurb": "Small hill where the city was founded, terraced with fountains and stairs up to a fort." },
+      { "id": "santiago-san-cristobal-hill", "name": "San Cristobal Hill", "lat": -33.4203, "lon": -70.6299, "category": "viewpoint", "durationHours": 3, "costUSD": 6, "bestTime": "morning", "tags": ["nature", "photography", "hiking"], "neighborhood": "Bellavista", "blurb": "Hill park with a funicular, a cable car and a statue of the Virgin; best views on clear mornings." },
+      { "id": "santiago-la-chascona", "name": "La Chascona", "lat": -33.4311, "lon": -70.6344, "category": "museum", "durationHours": 1, "costUSD": 9, "bestTime": "afternoon", "closedDays": [1], "tags": ["culture", "art", "architecture"], "neighborhood": "Bellavista", "blurb": "Pablo Neruda's house, built like a ship on the hillside; visits by audio guide." },
+      { "id": "santiago-bellavista", "name": "Barrio Bellavista", "lat": -33.4328, "lon": -70.6358, "category": "neighborhood", "durationHours": 2.5, "costUSD": 0, "bestTime": "evening", "tags": ["nightlife", "food", "art"], "neighborhood": "Bellavista", "blurb": "Colourful district under San Cristobal hill, full of bars, restaurants and street art." },
+      { "id": "santiago-barrio-lastarria", "name": "Barrio Lastarria", "lat": -33.4383, "lon": -70.6403, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["food", "culture", "art"], "neighborhood": "Lastarria", "blurb": "Cobbled cultural quarter of cafes, bookshops and small museums beside Santa Lucia hill." },
+      { "id": "santiago-fine-arts-museum", "name": "National Museum of Fine Arts", "lat": -33.4353, "lon": -70.6436, "category": "museum", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "closedDays": [1], "tags": ["art", "architecture"], "neighborhood": "Parque Forestal", "blurb": "Chile's main art museum in a Beaux-Arts palace of 1910 in Parque Forestal." },
+      { "id": "santiago-sky-costanera", "name": "Sky Costanera", "lat": -33.4169, "lon": -70.6067, "category": "viewpoint", "durationHours": 1, "costUSD": 15, "bestTime": "evening", "tags": ["photography", "city"], "neighborhood": "Providencia", "blurb": "Observation deck at the top of South America's tallest building, 300 m up." },
+      { "id": "santiago-museum-of-memory", "name": "Museum of Memory and Human Rights", "lat": -33.4398, "lon": -70.6794, "category": "museum", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Quinta Normal", "blurb": "Museum of the human-rights abuses of the 1973-1990 dictatorship." },
+      { "id": "santiago-cajon-del-maipo", "name": "Cajon del Maipo", "lat": -34.01, "lon": -70.13, "category": "nature", "durationHours": 8, "costUSD": 40, "bestTime": "morning", "tags": ["nature", "hiking", "adventure"], "neighborhood": "Cajon del Maipo", "blurb": "Andean river canyon south-east of the city, for hiking, rafting and hot springs on a full day out." }
+    ],
+    "tips": [
+      "The Metro is the fastest way around; buy a Bip! card for metro and buses.",
+      "Smog collects in the valley in winter (June to August); spring and autumn give clearer Andes views."
+    ]
+  }
+]

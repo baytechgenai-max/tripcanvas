@@ -225,7 +225,7 @@ been recorded in a real host yet. [MP4](docs/screenshots/demo-clip.mp4); remake 
 `scripts/record-clip.mjs` and `scripts/cut-clip.sh`._
 
 
-The travel side is honest about its size: 66 cities and 888 sights, of which 826 are checked
+The travel side is honest about its size: 86 cities and 1139 sights, of which 1073 are checked
 against a source; the other sights and all train times are estimates (see [About the data](#about-the-data)).
 
 ### Why plan a trip with it
@@ -235,7 +235,7 @@ against a source; the other sights and all train times are estimates (see [About
   standard, made for hosts that support MCP Apps. So far the view has been tested in the official
   `AppBridge` in headless Chrome (see [the check](#check-your-mcp-app-in-one-command)) and run by a robot in MCP
   Inspector and Open WebUI; not yet in Claude, ChatGPT or VS Code.
-- **Zero setup.** 66 cities and 888 points of interest ship in the repo as plain JSON. Nothing to
+- **Zero setup.** 86 cities and 1139 points of interest ship in the repo as plain JSON. Nothing to
   sign up for, nothing to rate-limit.
 - **The UI talks back.** Switch budget tier, pace or how you travel between cities (train or the
   quickest way), add or drop a day in a city, remove a stop, or filter destinations, and the view
@@ -496,9 +496,14 @@ Be aware of what this dataset is:
   bookable inventory.
 - The first version of the dataset was drafted with AI assistance. It passes automated checks and
   every coordinate sits on land, but it is **not yet verified line by line by people who know each
-  city**. Coordinates and closing days are being checked against outside sources: **826 of 888
-  sights (93%)** are checked so far, `npm run verification` prints the current coverage, and
+  city**. Coordinates and closing days are being checked against outside sources: **1073 of 1139
+  sights (94%)** are checked so far, `npm run verification` prints the current coverage, and
   `data/verification/` holds a source per checked sight. The other sights ship as **estimates**.
+- The 20 cities added on 2026-12-21 (the Balkans, the Nordic and Baltic capitals, Berlin, Krakow,
+  the Andes, central Vietnam, Casablanca and Rabat) cite a public source for their coordinates,
+  climate, daily costs and, where one was found, each sight's price and closing days
+  ([data/sources/](data/sources/2026-12-21-new-cities.json)); a third of their sight prices found
+  no source and are estimates, and durations and descriptions are editorial.
 - Train times come from a small graph of direct services whose durations are **estimates**, not yet
   checked against operators' timetables. They are good enough to choose between a train and a
   flight, not to catch a train.
@@ -559,7 +564,8 @@ the traveller is sent.
 
 ## Roadmap
 
-- More cities, reviewed by locals
+- More cities, reviewed by locals (20 added on 2026-12-21 for multi-city routes: the Balkans, the
+  Nordic and Baltic capitals, Berlin and Krakow, the Andes, central Vietnam, Morocco's coast)
 - Finish verifying the dataset against outside sources
 - Try the live adapters (weather, exchange rates; built, off by default, see
   [Live weather and exchange rates](#live-weather-and-exchange-rates-optional-off-by-default)) in

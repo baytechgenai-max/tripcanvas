@@ -1,0 +1,93 @@
+[
+  {
+    "id": "casablanca",
+    "name": "Casablanca",
+    "aliases": ["Casa", "Dar al-Bayda"],
+    "country": "Morocco",
+    "countryCode": "MA",
+    "region": "africa",
+    "lat": 33.5333,
+    "lon": -7.5833,
+    "timezone": "Africa/Casablanca",
+    "currency": "MAD",
+    "languages": ["Arabic", "French", "Tamazight"],
+    "airport": "CMN",
+    "tagline": "Morocco's Atlantic business capital, with Art Deco streets and a mosque over the sea.",
+    "tags": ["architecture", "culture", "food", "beach", "city", "history"],
+    "bestMonths": [4, 5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [17, 17, 19, 21, 23, 25, 27, 27, 26, 25, 21, 19],
+      "rainyDays": [6, 7, 9, 6, 4, 2, 0, 0, 2, 6, 6, 6]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 30, "food": 15, "transport": 4, "activities": 10 },
+      "mid": { "stay": 90, "food": 35, "transport": 10, "activities": 25 },
+      "luxury": { "stay": 380, "food": 100, "transport": 40, "activities": 80 }
+    },
+    "minDays": 1,
+    "idealDays": 2,
+    "pois": [
+      { "id": "casablanca-hassan-ii-mosque", "name": "Hassan II Mosque", "lat": 33.6085, "lon": -7.6327, "category": "temple", "durationHours": 1.5, "costUSD": 13, "bestTime": "morning", "tags": ["architecture", "culture", "photography"], "neighborhood": "Bourgogne", "blurb": "Huge mosque on the ocean with a 210 m minaret; one of the few in Morocco open to non-Muslims on guided tours." },
+      { "id": "casablanca-mohammed-v-square", "name": "Mohammed V Square", "lat": 33.5912, "lon": -7.6187, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "city", "history"], "neighborhood": "Centre", "blurb": "The administrative square of the French protectorate, ringed by its courthouse, post office and prefecture." },
+      { "id": "casablanca-casablanca-cathedral", "name": "Casablanca Cathedral", "lat": 33.5911, "lon": -7.6244, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "history"], "neighborhood": "Centre", "blurb": "Former Sacre-Coeur cathedral of 1930 in white Art Deco, now a cultural venue." },
+      { "id": "casablanca-arab-league-park", "name": "Arab League Park", "lat": 33.5886, "lon": -7.6242, "category": "nature", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "family"], "neighborhood": "Centre", "blurb": "The city's largest park, with palm-lined walks between the cathedral and the centre." },
+      { "id": "casablanca-central-market", "name": "Central Market", "lat": 33.5947, "lon": -7.612, "category": "market", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["food", "culture"], "neighborhood": "Centre", "blurb": "Covered market of 1917 for fish, olives and flowers, with small grills serving fresh seafood." },
+      { "id": "casablanca-ricks-cafe", "name": "Rick's Cafe", "lat": 33.6052, "lon": -7.6204, "category": "food", "durationHours": 2, "costUSD": 39, "bestTime": "evening", "tags": ["food", "music", "romance"], "neighborhood": "Old Medina", "blurb": "Restaurant and piano bar opened in 2004 to recreate the cafe from the film Casablanca; book dinner." },
+      { "id": "casablanca-jewish-museum", "name": "Museum of Moroccan Judaism", "lat": 33.5557, "lon": -7.6424, "category": "museum", "durationHours": 1, "costUSD": 4, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Oasis", "blurb": "The only Jewish museum in the Arab world, on the history of Morocco's Jewish communities." },
+      { "id": "casablanca-ain-diab", "name": "Ain Diab", "lat": 33.5895, "lon": -7.6741, "category": "beach", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["beach", "food", "nightlife"], "neighborhood": "Ain Diab", "blurb": "Seafront district of beach clubs, cafes and a long promenade along the Atlantic." },
+      { "id": "casablanca-mahkama-du-pacha", "name": "Mahkama du Pacha", "lat": 33.5785, "lon": -7.6066, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "closedDays": [0], "tags": ["architecture", "shopping", "culture"], "neighborhood": "Habous", "blurb": "Carved and tiled 1940s courthouse in the Habous new medina, whose arcaded souks and pastry shops surround it." },
+      { "id": "casablanca-royal-palace", "name": "Royal Palace of Casablanca", "lat": 33.5804, "lon": -7.6055, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "photography"], "neighborhood": "Habous", "blurb": "The king's palace beside the Habous quarter; seen from outside its brass gates only." },
+      { "id": "casablanca-el-hank-lighthouse", "name": "El Hank Lighthouse", "lat": 33.61, "lon": -7.6547, "category": "viewpoint", "durationHours": 0.75, "costUSD": 0, "bestTime": "evening", "tags": ["photography", "architecture"], "neighborhood": "El Hank", "blurb": "Lighthouse of 1919 on the point west of the Hassan II Mosque, by the start of the corniche." },
+      { "id": "casablanca-morocco-mall", "name": "Morocco Mall", "lat": 33.5757, "lon": -7.707, "category": "market", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["shopping", "family"], "neighborhood": "Ain Diab", "blurb": "One of the largest shopping malls in Africa, on the coast road beyond Ain Diab, with an aquarium." }
+    ],
+    "tips": [
+      "The Hassan II Mosque is visited on guided tours at set times; check the schedule and dress modestly.",
+      "Al Boraq high-speed trains run north to Rabat and Tangier from Casa-Voyageurs station."
+    ]
+  },
+  {
+    "id": "rabat",
+    "name": "Rabat",
+    "country": "Morocco",
+    "countryCode": "MA",
+    "region": "africa",
+    "lat": 34.0211,
+    "lon": -6.8414,
+    "timezone": "Africa/Casablanca",
+    "currency": "MAD",
+    "languages": ["Arabic", "French", "Tamazight"],
+    "airport": "RBA",
+    "tagline": "Morocco's calm, green capital of an unfinished minaret, a blue kasbah and Roman ruins.",
+    "tags": ["history", "architecture", "culture", "art", "beach", "city"],
+    "bestMonths": [4, 5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [17, 18, 19, 21, 23, 25, 27, 28, 26, 25, 21, 19],
+      "rainyDays": [6, 7, 10, 6, 4, 3, 1, 0, 2, 6, 7, 7]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 30, "food": 15, "transport": 4, "activities": 10 },
+      "mid": { "stay": 90, "food": 35, "transport": 10, "activities": 25 },
+      "luxury": { "stay": 380, "food": 100, "transport": 40, "activities": 80 }
+    },
+    "minDays": 1,
+    "idealDays": 2,
+    "pois": [
+      { "id": "rabat-hassan-tower", "name": "Hassan Tower", "lat": 34.0242, "lon": -6.8228, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Hassan", "blurb": "Minaret of a mosque begun in 1195 and never finished, standing among the stumps of its columns." },
+      { "id": "rabat-mausoleum-of-mohammed-v", "name": "Mausoleum of Mohammed V", "lat": 34.0226, "lon": -6.8219, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Hassan", "blurb": "White-marble royal tomb facing the Hassan Tower, guarded by mounted soldiers; free to visit." },
+      { "id": "rabat-kasbah-of-the-udayas", "name": "Kasbah of the Udayas", "lat": 34.0306, "lon": -6.8356, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "photography", "architecture"], "neighborhood": "Oudayas", "blurb": "Walled kasbah of blue and white lanes over the river mouth, with Andalusian gardens inside." },
+      { "id": "rabat-bab-oudaya", "name": "Bab Oudaya", "lat": 34.031, "lon": -6.8367, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "architecture"], "neighborhood": "Oudayas", "blurb": "The carved 12th-century Almohad gate of the kasbah." },
+      { "id": "rabat-chellah", "name": "Chellah", "lat": 34.0067, "lon": -6.8203, "category": "landmark", "durationHours": 1.5, "costUSD": 7, "bestTime": "afternoon", "tags": ["history", "nature", "photography"], "neighborhood": "Chellah", "blurb": "Roman and medieval ruins in a walled garden, with storks nesting on the minaret." },
+      { "id": "rabat-mohammed-vi-museum", "name": "Mohammed VI Museum of Modern and Contemporary Art", "lat": 34.0153, "lon": -6.8328, "category": "museum", "durationHours": 1.5, "costUSD": 2, "bestTime": "afternoon", "tags": ["art", "culture"], "neighborhood": "Centre", "blurb": "Morocco's museum of modern art, opened in 2014, with Moroccan painters and visiting shows." },
+      { "id": "rabat-bab-er-rouah", "name": "Bab er-Rouah", "lat": 34.0128, "lon": -6.8376, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "architecture", "art"], "neighborhood": "Centre", "blurb": "Monumental Almohad city gate of the 1100s in the old walls, now used as an art gallery." },
+      { "id": "rabat-royal-palace", "name": "Royal Palace of Rabat", "lat": 34.0044, "lon": -6.8347, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Touarga", "blurb": "The king's principal palace in its walled grounds; visitors see the facade and the parade ground." },
+      { "id": "rabat-st-peters-cathedral", "name": "St. Peter's Cathedral", "lat": 34.0178, "lon": -6.8314, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "history"], "neighborhood": "Centre", "blurb": "Art Deco Catholic cathedral of 1921 with twin white towers on Place du Golan." },
+      { "id": "rabat-great-mosque-of-sale", "name": "Great Mosque of Sale", "lat": 34.04, "lon": -6.8275, "category": "landmark", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["history", "culture", "architecture"], "neighborhood": "Sale", "blurb": "The heart of Sale's old medina across the river, with the Merinid madrasa beside the mosque." },
+      { "id": "rabat-royal-theatre", "name": "Grand Theatre of Rabat", "lat": 34.0258, "lon": -6.8152, "category": "landmark", "durationHours": 0.75, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "music", "culture"], "neighborhood": "Bouregreg", "blurb": "Performing arts centre on the Bouregreg river designed by Zaha Hadid Architects." },
+      { "id": "rabat-mohammed-vi-tower", "name": "Mohammed VI Tower", "lat": 34.019, "lon": -6.8052, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "photography"], "neighborhood": "Sale", "blurb": "Rocket-shaped skyscraper of about 250 m beside the river in Sale, among the tallest in Africa." }
+    ],
+    "tips": [
+      "Rabat is about an hour from Casablanca by train; the tram links the centre with Sale across the river.",
+      "The Hassan Tower and the Mausoleum of Mohammed V are free and side by side."
+    ]
+  }
+]

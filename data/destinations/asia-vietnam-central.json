@@ -1,0 +1,94 @@
+[
+  {
+    "id": "hoi-an",
+    "name": "Hoi An",
+    "aliases": ["Hội An", "Hoian", "Faifo"],
+    "country": "Vietnam",
+    "countryCode": "VN",
+    "region": "asia",
+    "lat": 15.8771,
+    "lon": 108.3286,
+    "timezone": "Asia/Ho_Chi_Minh",
+    "currency": "VND",
+    "languages": ["Vietnamese"],
+    "airport": "DAD",
+    "tagline": "A lantern-lit old trading port of yellow houses, tailors and riverside food stalls.",
+    "tags": ["history", "food", "culture", "beach", "photography", "budget"],
+    "bestMonths": [2, 3, 4, 5],
+    "climate": {
+      "avgHighC": [24, 25, 28, 30, 33, 34, 33, 34, 31, 28, 27, 24],
+      "rainyDays": [20, 13, 8, 8, 13, 12, 16, 18, 23, 26, 24, 26]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 18, "food": 10, "transport": 4, "activities": 6 },
+      "mid": { "stay": 60, "food": 25, "transport": 8, "activities": 18 },
+      "luxury": { "stay": 220, "food": 70, "transport": 25, "activities": 50 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "hoi-an-ancient-town", "name": "Hoi An Ancient Town", "lat": 15.8771, "lon": 108.3286, "category": "neighborhood", "durationHours": 3, "costUSD": 5, "bestTime": "evening", "tags": ["history", "photography", "food", "culture"], "neighborhood": "Ancient Town", "blurb": "UNESCO-listed trading port of shophouses and assembly halls; a ticket covers entry to several old buildings." },
+      { "id": "hoi-an-japanese-bridge", "name": "Japanese Covered Bridge", "lat": 15.8771, "lon": 108.326, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Ancient Town", "blurb": "Covered bridge from the early 1600s with a small temple inside, the symbol of the town." },
+      { "id": "hoi-an-my-son", "name": "My Son Sanctuary", "lat": 15.7632, "lon": 108.1244, "category": "landmark", "durationHours": 5, "costUSD": 6, "bestTime": "morning", "tags": ["history", "culture", "photography"], "neighborhood": "Duy Xuyen", "blurb": "Jungle valley of ruined Cham Hindu temples, about 40 km west; go at opening to avoid heat and crowds." },
+      { "id": "hoi-an-cham-islands", "name": "Cham Islands", "lat": 15.9541, "lon": 108.5224, "category": "beach", "durationHours": 7, "costUSD": 30, "bestTime": "morning", "tags": ["beach", "nature", "adventure"], "neighborhood": "Cu Lao Cham", "blurb": "Marine park islands about 20 km offshore, reached by speedboat for snorkelling; boats stop in rough seas." },
+      { "id": "hoi-an-marble-mountains", "name": "Marble Mountains", "lat": 16, "lon": 108.26, "category": "nature", "durationHours": 2.5, "costUSD": 2, "bestTime": "morning", "tags": ["nature", "adventure", "culture"], "neighborhood": "Ngu Hanh Son", "blurb": "Five marble and limestone hills with caves and pagodas between Hoi An and Da Nang." },
+      { "id": "hoi-an-ba-na-hills", "name": "Ba Na Hills", "lat": 15.9956, "lon": 107.9942, "category": "experience", "durationHours": 6, "costUSD": 40, "bestTime": "morning", "tags": ["family", "adventure", "photography"], "neighborhood": "Ba Na", "blurb": "Hill resort reached by long cable cars, with the Golden Bridge held up by giant stone hands." },
+      { "id": "hoi-an-dragon-bridge", "name": "Dragon Bridge", "lat": 16.0611, "lon": 108.2267, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "photography", "family"], "neighborhood": "Da Nang", "blurb": "Steel dragon bridge over the Han river in Da Nang that breathes fire and water on weekend nights." },
+      { "id": "hoi-an-cham-sculpture-museum", "name": "Museum of Cham Sculpture", "lat": 16.0599, "lon": 108.2226, "category": "museum", "durationHours": 1.5, "costUSD": 3, "bestTime": "afternoon", "tags": ["history", "art", "culture"], "neighborhood": "Da Nang", "blurb": "The largest collection of Cham stone sculpture, in a French colonial building of 1915 in Da Nang." },
+      { "id": "hoi-an-hai-van-pass", "name": "Hai Van Pass", "lat": 16.2, "lon": 108.1333, "category": "viewpoint", "durationHours": 4, "costUSD": 0, "bestTime": "morning", "tags": ["adventure", "nature", "photography"], "neighborhood": "Hai Van", "blurb": "Coastal mountain pass north of Da Nang with old forts at the top, a classic motorbike ride to Hue." },
+      { "id": "hoi-an-trade-ceramics-museum", "name": "Museum of Trade Ceramics", "lat": 15.8772, "lon": 108.3297, "category": "museum", "durationHours": 0.75, "costUSD": 2, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Ancient Town", "blurb": "Old merchant house in the Ancient Town showing ceramics traded through the port from the 9th century on." },
+      { "id": "hoi-an-thanh-ha-pottery-village", "name": "Thanh Ha Pottery Village", "lat": 15.8775, "lon": 108.2994, "category": "experience", "durationHours": 1.5, "costUSD": 2, "bestTime": "afternoon", "tags": ["culture", "art", "family"], "neighborhood": "Thanh Ha", "blurb": "Riverside pottery village 3 km west of the old town, where families still throw and fire pots." },
+      { "id": "hoi-an-bay-mau-coconut-forest", "name": "Bay Mau Coconut Forest", "lat": 15.875, "lon": 108.3742, "category": "experience", "durationHours": 2, "costUSD": 6, "bestTime": "morning", "tags": ["nature", "family", "adventure"], "neighborhood": "Cam Thanh", "blurb": "Water-coconut palm waterways east of town, toured in round bamboo basket boats." }
+    ],
+    "tips": [
+      "Some old houses and assembly halls in the Ancient Town need a ticket; one ticket covers entry to several sites.",
+      "The nearest airport and railway station are in Da Nang, about 30 km north."
+    ]
+  },
+  {
+    "id": "hue",
+    "name": "Hue",
+    "aliases": ["Huế", "Phu Xuan"],
+    "country": "Vietnam",
+    "countryCode": "VN",
+    "region": "asia",
+    "lat": 16.4639,
+    "lon": 107.5867,
+    "timezone": "Asia/Ho_Chi_Minh",
+    "currency": "VND",
+    "languages": ["Vietnamese"],
+    "airport": "HUI",
+    "tagline": "The Nguyen emperors' walled citadel and royal tombs along the Perfume River.",
+    "tags": ["history", "culture", "architecture", "food", "budget", "photography"],
+    "bestMonths": [2, 3, 4, 5],
+    "climate": {
+      "avgHighC": [24, 25, 28, 31, 33, 35, 33, 34, 31, 28, 27, 24],
+      "rainyDays": [17, 12, 9, 9, 18, 15, 18, 18, 23, 25, 24, 24]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 18, "food": 10, "transport": 4, "activities": 6 },
+      "mid": { "stay": 60, "food": 25, "transport": 8, "activities": 18 },
+      "luxury": { "stay": 220, "food": 70, "transport": 25, "activities": 50 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "hue-imperial-city", "name": "Imperial City", "lat": 16.4697, "lon": 107.5778, "category": "landmark", "durationHours": 3, "costUSD": 8, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Citadel", "blurb": "The walled palace complex of the Nguyen dynasty, inside the Hue citadel, partly restored after war damage." },
+      { "id": "hue-thien-mu-pagoda", "name": "Thien Mu Pagoda", "lat": 16.4536, "lon": 107.5448, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "history", "photography"], "neighborhood": "Kim Long", "blurb": "Seven-storey pagoda on a bluff over the Perfume River, about 4 km upstream from the citadel." },
+      { "id": "hue-tomb-of-tu-duc", "name": "Tomb of Tu Duc", "lat": 16.4325, "lon": 107.566, "category": "landmark", "durationHours": 1.5, "costUSD": 6, "bestTime": "morning", "tags": ["history", "architecture", "nature"], "neighborhood": "Thuy Xuan", "blurb": "Emperor Tu Duc's tomb among pine woods and lotus lakes, built in the 1860s." },
+      { "id": "hue-tomb-of-khai-dinh", "name": "Tomb of Khai Dinh", "lat": 16.3989, "lon": 107.5903, "category": "landmark", "durationHours": 1, "costUSD": 6, "bestTime": "morning", "tags": ["history", "architecture", "art"], "neighborhood": "Thuy Bang", "blurb": "Hillside tomb of 1931 mixing European and Vietnamese styles, with glass and porcelain mosaics inside." },
+      { "id": "hue-tomb-of-gia-long", "name": "Tomb of Gia Long", "lat": 16.375, "lon": 107.596, "category": "landmark", "durationHours": 1.5, "costUSD": 2, "bestTime": "afternoon", "tags": ["history", "nature"], "neighborhood": "Huong Tho", "blurb": "The founding emperor's tomb in quiet countryside south of town, best reached by boat or motorbike." },
+      { "id": "hue-dong-ba-market", "name": "Dong Ba Market", "lat": 16.4726, "lon": 107.5885, "category": "market", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["food", "shopping", "culture", "budget"], "neighborhood": "Dong Ba", "blurb": "The city's largest market on the river by the citadel, good for local dishes like bun bo Hue." },
+      { "id": "hue-truong-tien-bridge", "name": "Truong Tien Bridge", "lat": 16.4689, "lon": 107.5886, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "photography"], "neighborhood": "Riverside", "blurb": "Steel bridge across the Perfume River from the 1890s, lit in changing colours at night." },
+      { "id": "hue-royal-fine-arts-museum", "name": "Hue Museum of Royal Fine Arts", "lat": 16.4713, "lon": 107.5819, "category": "museum", "durationHours": 1, "costUSD": 4, "bestTime": "afternoon", "tags": ["art", "history", "culture"], "neighborhood": "Citadel", "blurb": "Royal objects of the Nguyen court in the Long An palace, a wooden hall of 1845." },
+      { "id": "hue-tu-dam-pagoda", "name": "Tu Dam Pagoda", "lat": 16.4514, "lon": 107.5817, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["culture", "history"], "neighborhood": "Truong An", "blurb": "Historic Buddhist pagoda south of the river, a centre of Vietnamese Buddhism in the 20th century." },
+      { "id": "hue-dieu-de-temple", "name": "Dieu De Pagoda", "lat": 16.4779, "lon": 107.5875, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "history", "architecture"], "neighborhood": "Gia Hoi", "blurb": "Royal-era Buddhist pagoda beside a canal in the old Gia Hoi quarter, east of the citadel." },
+      { "id": "hue-perfume-river", "name": "Perfume River", "lat": 16.5505, "lon": 107.6293, "category": "experience", "durationHours": 2, "costUSD": 8, "bestTime": "afternoon", "tags": ["nature", "photography", "romance"], "neighborhood": "Riverside", "blurb": "River through the city; dragon boats run upstream to Thien Mu pagoda and the royal tombs." },
+      { "id": "hue-bach-ma-national-park", "name": "Bach Ma National Park", "lat": 16.2, "lon": 107.8667, "category": "nature", "durationHours": 7, "costUSD": 4, "bestTime": "morning", "tags": ["nature", "hiking", "wildlife"], "neighborhood": "Bach Ma", "blurb": "Mountain rainforest park about 40 km south-east, with waterfalls and a 1930s French hill station." }
+    ],
+    "tips": [
+      "The citadel, tombs and pagodas are spread out; hire a bike, a motorbike or a dragon boat for the river sites.",
+      "Central Vietnam's rainy season runs from about September to December, with typhoons and floods some years."
+    ]
+  }
+]
