@@ -87,3 +87,29 @@ export function rememberTheme(id: string): void {
     // A theme choice is a convenience; it does not need to survive a blocked storage.
   }
 }
+
+/**
+ * The reorder switch: Earlier / Later buttons and drag grips on days and stops (ui/reorder.ts).
+ * Off by default, because it changes what every visitor sees. Turn it on, in decreasing priority:
+ *   1. `?reorder=on` in the view's URL (`off` turns it off; the web demo passes its own `?reorder=`
+ *      through to the view)
+ *   2. `<meta name="tripcanvas-ui-reorder" content="on">` in the host page
+ *   3. `window.TRIPCANVAS_UI_REORDER = true` (or `"on"`) set before the view loads
+ * Accepted on-values: on, true, 1, yes; off-values: off, false, 0, no. Anything else is ignored.
+ */
+export function reorderEnabled(): boolean {
+  const read = (v: unknown): boolean | undefined => {
+    if (v === true || v === false) return v;
+    if (typeof v !== 'string') return undefined;
+    const s = v.trim().toLowerCase();
+    if (/^(on|true|1|yes)$/.test(s)) return true;
+    if (/^(off|false|0|no)$/.test(s)) return false;
+    return undefined;
+  };
+  return (
+    read(new URLSearchParams(window.location.search).get('reorder')) ??
+    read(meta('tripcanvas-ui-reorder')) ??
+    read((window as unknown as { TRIPCANVAS_UI_REORDER?: unknown }).TRIPCANVAS_UI_REORDER) ??
+    false
+  );
+}

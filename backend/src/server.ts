@@ -4,7 +4,7 @@ import { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { allDestinations, viewHtmlPath } from './data.js';
 import { exportTrip } from './engine/export.js';
-import { MAX_CITIES, MAX_DAYS, PlanError, planTrip } from './engine/planner.js';
+import { MAX_CITIES, MAX_DAYS, MAX_ORDER_DAY_STOPS, MAX_ORDER_STOPS, PlanError, planTrip } from './engine/planner.js';
 import { clip } from './engine/echo.js';
 import { DATA_QUALITY, DISCLAIMER } from './engine/provenance.js';
 import { dailyPerPerson, exploreDestinations, monthName, resolveDestination } from './engine/search.js';
@@ -45,6 +45,9 @@ export const INPUT_LIMITS = {
   interests: 40,
   /** Items in `excludePois` (12 cities × 14 sights = 168 at most). */
   excludePois: 200,
+  /** Sight ids in one day of `order`, and in the whole `order` (12 cities × 14 sights = 168 at most). */
+  orderDay: MAX_ORDER_DAY_STOPS,
+  order: MAX_ORDER_STOPS,
 } as const;
 
 const L = INPUT_LIMITS;
@@ -96,6 +99,20 @@ const planInput = z.object({
       'How to travel between cities. "train" takes the train wherever one exists (most of Europe, Japan, Korea, China), even when a flight would be quicker; the flight stays on each leg as the alternative. Default auto.',
     ),
   excludePois: list(short(), L.excludePois).optional().describe('Point-of-interest ids to leave out.'),
+  order: list(
+    z.object({
+      city: short().describe('Destination id, as in the trip\'s cities.'),
+      days: list(list(short(), L.orderDay), MAX_DAYS).describe('The city\'s days in order; each lists sight ids in visiting order.'),
+    }),
+    L.cities,
+  )
+    .refine((o) => o.reduce((n, c) => n + c.days.reduce((m, d) => m + d.length, 0), 0) <= L.order, {
+      error: `at most ${L.order} sight ids in all`,
+    })
+    .optional()
+    .describe(
+      "Your own order of days and stops per city, as the TripCanvas view sends it when the user moves a day or a stop. Leave it out to let the planner order them; keep it from the trip's echoed request to keep the user's order. Times, travel and the budget are re-planned for the new order.",
+    ),
 });
 
 const exploreInput = z.object({

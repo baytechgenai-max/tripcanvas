@@ -1,10 +1,11 @@
 import { DISCLAIMER, fmtDate, h, MAX_DAYS, money, monthName, price, segmented, showOnGlobe, themePicker } from '../ui/dom';
 import type { Child } from '../ui/dom';
+import { dayDrag, dayMover, stopDrag, stopMover } from '../ui/reorder';
 import type { Theme, ThemeActions, ViewModel } from '../ui/types';
 import './timeline.css';
 
 // The trip and explore shapes come from the view model itself, so this theme depends on no
-// module beyond ../ui/dom, ../ui/types and its own stylesheet.
+// module beyond ../ui/dom, ../ui/types, ../ui/reorder and its own stylesheet.
 type Trip = Extract<ViewModel, { kind: 'trip' }>['trip'];
 type ExploreResult = Extract<ViewModel, { kind: 'explore' }>['explore'];
 type ExploreItem = ExploreResult['results'][number];
@@ -81,16 +82,17 @@ function stopList(t: Trip, d: DayPlan, actions: ThemeActions): HTMLElement {
   return h(
     'ul',
     { class: 'stops' },
-    ...d.stops.map((s) =>
+    ...d.stops.map((s, i) =>
       h(
         'li',
-        { class: 'stop' },
+        { class: 'stop', ...stopDrag(actions, d.day) },
         h('span', { class: 'time' }, s.start),
         h(
           'div',
           { class: 'body' },
           h('div', { class: 'name' }, s.name, h('span', { class: 'chip' }, s.costUSD > 0 ? price(s.costUSD) : 'Free')),
           h('div', { class: 'blurb' }, s.blurb),
+          stopMover(actions, d, i),
         ),
         h(
           'button',
@@ -115,7 +117,7 @@ function daySection(t: Trip, d: DayPlan, first: boolean, actions: ThemeActions):
   ].filter(Boolean);
   return h(
     'section',
-    { class: first ? 'day tl-day start' : 'day tl-day', id: first ? `city-${d.destinationId}` : undefined },
+    { class: first ? 'day tl-day start' : 'day tl-day', id: first ? `city-${d.destinationId}` : undefined, ...dayDrag(actions, d) },
     dayMarker(d, first),
     h(
       'div',
@@ -124,6 +126,7 @@ function daySection(t: Trip, d: DayPlan, first: boolean, actions: ThemeActions):
       // exactly "Day N · City · Title".
       h('h2', { class: 'cardtitle' }, h('span', { class: 'tl-daynum' }, `Day ${d.day}`), ` · ${d.city} · ${d.title}`),
       d.date ? h('small', { class: 'tl-date' }, fmtDate(d.date)) : null,
+      dayMover(actions, t, d),
       first ? cityLine(t, d.destinationId, actions) : null,
       travelLine(d, actions),
       d.note ? h('p', { class: 'blurb' }, d.note) : null,

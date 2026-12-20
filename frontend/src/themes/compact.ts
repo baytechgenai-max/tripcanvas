@@ -1,12 +1,13 @@
 import { DISCLAIMER, fmtDate, h, MAX_DAYS, money, monthName, price, segmented, showOnGlobe, themePicker } from '../ui/dom';
 import type { Child } from '../ui/dom';
+import { dayDrag, dayMover, stopDrag, stopMover } from '../ui/reorder';
 import type { Theme, ThemeActions, ViewModel } from '../ui/types';
 import './compact.css';
 
 // Compact: a one-screen summary for small inline frames. The trip reads as a list of one-line
 // days whose details open on demand, the controls sit on one scrolling row, and explore cards
 // are short enough to show several at once. Like Timeline, it depends only on ../ui/dom,
-// ../ui/types and its own stylesheet, which carries the whole look (nothing is inherited).
+// ../ui/types, ../ui/reorder and its own stylesheet, which carries the whole look (nothing is inherited).
 type Trip = Extract<ViewModel, { kind: 'trip' }>['trip'];
 type ExploreResult = Extract<ViewModel, { kind: 'explore' }>['explore'];
 type DayPlan = Trip['days'][number];
@@ -72,16 +73,17 @@ function stopList(t: Trip, d: DayPlan, actions: ThemeActions): HTMLElement {
   return h(
     'ul',
     { class: 'stops' },
-    ...d.stops.map((s) =>
+    ...d.stops.map((s, i) =>
       h(
         'li',
-        { class: 'stop' },
+        { class: 'stop', ...stopDrag(actions, d.day) },
         h('span', { class: 'time' }, s.start),
         h(
           'div',
           { class: 'body' },
           h('div', { class: 'name' }, s.name, h('span', { class: 'chip' }, s.costUSD > 0 ? price(s.costUSD) : 'Free')),
           h('div', { class: 'blurb' }, s.blurb),
+          stopMover(actions, d, i),
         ),
         h(
           'button',
@@ -118,12 +120,14 @@ function daySection(t: Trip, d: DayPlan, first: boolean, open: boolean, actions:
   ].filter(Boolean);
   return h(
     'section',
-    { class: first ? 'day start' : 'day', id: first ? `city-${d.destinationId}` : undefined },
+    { class: first ? 'day start' : 'day', id: first ? `city-${d.destinationId}` : undefined, ...dayDrag(actions, d) },
     h('h2', { class: 'cardtitle' }, `Day ${d.day} · ${d.city} · ${d.title}`),
     h(
       'details',
       { 'data-day': d.day, open },
       h('summary', {}, digest),
+      // Folded with the rest of the day, so the one-line days stay one line.
+      dayMover(actions, t, d),
       first ? cityLine(t, d.destinationId, actions) : null,
       travelLine(d, actions),
       d.note ? h('p', { class: 'blurb' }, d.note) : null,

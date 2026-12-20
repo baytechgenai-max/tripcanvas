@@ -22,6 +22,14 @@ const cases = pages.flatMap((page) =>
     return { page, theme: theme.id, file, url: pathToFileURL(file).href + theme.query };
   }),
 );
+// The reorder switch on (`&reorder=on`): its buttons, grips and drag groups in every layout, with
+// every day opened so Compact's folded movers are scanned too.
+for (const page of ['trip', 'over']) {
+  for (const theme of themes) {
+    const file = join(root, '.preview', `${page}${theme.suffix}.html`);
+    cases.push({ page: `${page}+mv`, theme: theme.id, file, url: `${pathToFileURL(file).href}${theme.query}&reorder=on`, reorder: true });
+  }
+}
 // The placeholder shown before the first tool result, which belongs to no layout.
 const emptyFile = join(root, '.preview', 'empty.html');
 cases.push({ page: 'empty', theme: 'shell', file: emptyFile, url: pathToFileURL(emptyFile).href, placeholder: true });
@@ -56,6 +64,13 @@ async function axeScheme(scheme) {
     }
     // The scan reads the DOM, not the globe, so it need not wait for the globe to settle: fonts in
     // and one rendered frame are enough (nothing in a preview page transitions or animates).
+    if (c.reorder) {
+      const n = await page.evaluate(() => {
+        for (const d of document.querySelectorAll('.panel details')) d.open = true;
+        return document.querySelectorAll('.panel .mv').length;
+      });
+      if (!n) throw new Error(`No reorder controls with the switch on: ${c.url}`);
+    }
     await page.evaluate(() => document.fonts.ready.then(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))));
     await page.addScriptTag({ path: axePath });
     const result = await page.evaluate(async () =>

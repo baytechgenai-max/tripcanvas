@@ -228,6 +228,38 @@ try {
   await phone.close();
   console.log('phone (390 px): every control at least 44 px, globe canvas named with a role, labels in names');
 
+  // Reordering days and stops is off on the demo as published, and `?reorder=on` turns it on: the
+  // page passes it to the view, a move re-plans through the in-page server, the view says where the
+  // stop landed and tells the model, and the new controls are 44 px touch targets too.
+  assert.equal(await view.locator('.mv, .grip, [data-drag-group]').count(), 0, 'no reorder controls without ?reorder=on');
+  const rp = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  rp.setDefaultTimeout(20_000);
+  rp.on('pageerror', (e) => problems.push(`page error (reorder): ${e}`));
+  await rp.goto(`${base}/?reorder=on`);
+  await rp.waitForFunction(() => window.host && window.HOST_SERVER);
+  let rv;
+  for (let i = 0; i < 100 && !rv; i++) {
+    rv = rp.frames().find((f) => f.parentFrame() === rp.mainFrame() && /\/view(\.html)?$/.test(new URL(f.url()).pathname));
+    if (!rv) await rp.waitForTimeout(100);
+  }
+  assert.ok(rv, 'the reorder view iframe');
+  await rv.waitForFunction(() => /^8 days: Tokyo/.test(document.querySelector('h1')?.textContent ?? ''));
+  await rv.waitForFunction(() => !document.getElementById('app').classList.contains('busy'));
+  assert.ok((await rv.locator('.mv button').count()) > 0, '?reorder=on should show the reorder controls');
+  assert.deepEqual(await rv.evaluate(smallTargets), [], 'reorder controls under 44 px at 390 px');
+  const down = rv.locator('.mv button[data-move-stop][data-dir=down]:not([disabled])').first();
+  const stopLabel = await down.getAttribute('aria-label');
+  const callsBefore = await rp.evaluate(() => window.host.calls.length);
+  await down.click();
+  await rp.waitForFunction((n) => window.host.calls.length > n, callsBefore);
+  await rv.waitForFunction(() => /^Moved /.test(document.querySelector('#move-status')?.textContent ?? ''));
+  const order = await rp.evaluate(() => window.host.calls.at(-1).arguments.order);
+  assert.ok(Array.isArray(order) && order.length === 1, `the move should send an order, got ${JSON.stringify(order)}`);
+  await rp.waitForFunction(() => /request\.order/.test(document.getElementById('context-text').textContent));
+  const said = await rv.evaluate(() => document.querySelector('#move-status').textContent);
+  await rp.close();
+  console.log(`reorder: off by default; ?reorder=on: "${stopLabel}" -> "${said}", model told, controls 44 px`);
+
   if (shot) {
     await page.fill('#dest', 'Tokyo, Kyoto, Osaka');
     await page.fill('#int', 'food');

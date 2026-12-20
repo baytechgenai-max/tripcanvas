@@ -1,6 +1,7 @@
 import { allDestinations } from '../data.js';
 import type {
   BudgetTier,
+  DayOrder,
   DayPlan,
   Destination,
   Leg,
@@ -44,6 +45,11 @@ export interface PlanInput {
   excludePois?: string[];
   /** 'train' takes the train wherever a rail option exists; legs then carry the flight as an alternative. */
   travelMode?: 'auto' | 'train';
+  /**
+   * The traveller's own order of days and stops in some cities (the view's reorder controls): for
+   * each city, its days in order, each listing sight ids in visiting order. See `arrangeDays`.
+   */
+  order?: DayOrder[];
 }
 
 const PACE: Record<Pace, { maxStops: number; hours: number }> = {
@@ -54,6 +60,10 @@ const PACE: Record<Pace, { maxStops: number; hours: number }> = {
 const TIERS: BudgetTier[] = ['budget', 'mid', 'luxury'];
 export const MAX_DAYS = 60;
 export const MAX_CITIES = 12;
+/** Sight ids one day of a custom order may list (a packed day plans at most 6, plus an evening). */
+export const MAX_ORDER_DAY_STOPS = 24;
+/** Sight ids a whole custom order may list: 12 cities of at most 14 sights is 168. */
+export const MAX_ORDER_STOPS = 200;
 
 const clampInt = (n: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, Math.round(n)));
 /** NaN reads as "not given", so a bad number never turns into NaN days or prices. */
@@ -120,7 +130,33 @@ function normalize(input: PlanInput): PlanRequest {
     optimizeRoute: input.optimizeRoute ?? true,
     excludePois: [...new Set(input.excludePois ?? [])],
     ...(input.travelMode === 'train' ? { travelMode: 'train' as const } : {}),
+    ...readOrder(input.order),
   };
+}
+
+/**
+ * The custom order, bounded and stripped of anything that is not a city id with a list of days of
+ * sight ids. Ids are checked against the plan later (`arrangeDays`); here only the shape counts.
+ */
+function readOrder(raw: unknown): { order?: DayOrder[] } {
+  if (!Array.isArray(raw)) return {};
+  const out: DayOrder[] = [];
+  const cities = new Set<string>();
+  let budget = MAX_ORDER_STOPS;
+  for (const e of raw.slice(0, MAX_CITIES)) {
+    if (typeof e !== 'object' || e === null) continue;
+    const { city, days } = e as { city?: unknown; days?: unknown };
+    if (typeof city !== 'string' || !Array.isArray(days) || cities.has(city)) continue;
+    cities.add(city);
+    const list = days.slice(0, MAX_DAYS).map((d) => {
+      const ids = Array.isArray(d) ? d.filter((x): x is string => typeof x === 'string').slice(0, MAX_ORDER_DAY_STOPS) : [];
+      const kept = ids.slice(0, Math.max(0, budget));
+      budget -= kept.length;
+      return kept;
+    });
+    out.push({ city, days: list });
+  }
+  return out.length ? { order: out } : {};
 }
 
 // ---------- route ----------
@@ -467,6 +503,45 @@ function avoidClosedDays(groups: Poi[][], firstWeekday: number, keepFirst: boole
   return out;
 }
 
+/**
+ * A city's days in the traveller's order. The plan decides which sights the city gets (`auto`, its
+ * usual grouping); the order decides on which of the city's days, and in what sequence, each one
+ * is visited. A sight the order lists that the plan no longer has (a removed stop, a slower pace)
+ * is left out; a planned sight the order does not list (a faster pace) joins the end of the day
+ * the plan put it on. Each id is used once.
+ */
+export function arrangeDays(days: string[][], auto: Poi[][]): Poi[][] {
+  const planned = new Map<string, Poi>();
+  for (const p of auto.flat()) planned.set(p.id, p);
+  const used = new Set<string>();
+  const out = days.map((ids) =>
+    ids.flatMap((id) => {
+      const p = planned.get(id);
+      if (!p || used.has(id)) return [];
+      used.add(id);
+      return [p];
+    }),
+  );
+  auto.forEach((g, gi) =>
+    g.forEach((p) => {
+      if (used.has(p.id)) return;
+      used.add(p.id);
+      out[Math.min(gi, out.length - 1)].push(p);
+    }),
+  );
+  return out;
+}
+
+/** The closing-day conflicts of days kept in the traveller's order: they are said, not fixed. */
+function closedWarnings(groups: Poi[][], firstWeekday: number, warnings: string[]): void {
+  groups.forEach((g, pos) => {
+    const weekday = (firstWeekday + pos) % 7;
+    for (const p of g.filter((x) => x.closedDays?.includes(weekday))) {
+      warnings.push(`${p.name} is usually closed on ${WEEKDAYS[weekday]}, the day it is planned: swap it or check ahead.`);
+    }
+  });
+}
+
 const TIME_RANK = { morning: 0, any: 1, afternoon: 2, evening: 3 } as const;
 
 /** Morning sights first, evening last, nearest-neighbour inside each band. */
@@ -733,6 +808,9 @@ export function planTrip(input: PlanInput, dests: Destination[] = allDestination
   });
   const exclude = new Set(req.excludePois);
   const start = parseDate(req.startDate);
+  const ordered = new Map((req.order ?? []).map((o) => [o.city, o.days]));
+  /** The custom order actually applied, per city, echoed so a re-plan keeps it. */
+  const applied: DayOrder[] = [];
   const days: DayPlan[] = [];
   const activityPerPerson: number[] = [];
   let dayNo = 0;
@@ -742,19 +820,34 @@ export function planTrip(input: PlanInput, dests: Destination[] = allDestination
     // leaves in the morning and its arrival time is real.
     const arrival = !leg ? 0 : leg.mode === 'train' ? leg.hours : Math.min(leg.hours, 8);
     const grouped = groupDays(rankPois(c.dest, req.interests, exclude), c.days, req.pace, arrival, c.dest);
-    // With real dates, keep sights off the weekdays they are closed.
-    const groups = start ? avoidClosedDays(grouped, addDays(start, dayNo).getUTCDay(), leg !== undefined, warnings) : grouped;
+    const own = ordered.get(c.dest.id);
+    const custom = own !== undefined && own.length === c.days;
+    if (own && !custom) {
+      warnings.push(
+        `Your own order of days and stops in ${c.dest.name} was reset: the city has ${c.days} day${c.days === 1 ? '' : 's'} now, not ${own.length}.`,
+      );
+    }
+    let groups: Poi[][];
+    if (custom) {
+      // The traveller's order is kept as given; closing days are only pointed out.
+      groups = arrangeDays(own, grouped);
+      if (start) closedWarnings(groups, addDays(start, dayNo).getUTCDay(), warnings);
+      applied.push({ city: c.dest.id, days: groups.map((g) => g.map((p) => p.id)) });
+    } else {
+      // With real dates, keep sights off the weekdays they are closed.
+      groups = start ? avoidClosedDays(grouped, addDays(start, dayNo).getUTCDay(), leg !== undefined, warnings) : grouped;
+    }
     let spent = 0;
     groups.forEach((group, di) => {
       dayNo++;
       const arriving = di === 0 && leg !== undefined;
       // The journey leaves at 08:00 and the day resumes an hour after arrival.
       const startHour = arriving ? Math.min(leg!.mode === 'train' ? 21 : 16, Math.max(9, 8 + leg!.hours + 1)) : 9;
-      const ordered = orderDay(group);
-      const outKm = ordered.length ? haversineKm(c.dest, ordered[0]) : 0;
+      const sequence = custom ? group : orderDay(group);
+      const outKm = sequence.length ? haversineKm(c.dest, sequence[0]) : 0;
       // A day trip starts when you get there, not when you leave the hotel.
       const excursion = outKm > 15;
-      const { stops: planned, walkKm, dropped } = timeDay(ordered, startHour + (excursion ? outKm / 50 : 0));
+      const { stops: planned, walkKm, dropped } = timeDay(sequence, startHour + (excursion ? outKm / 50 : 0));
       for (const p of dropped) {
         warnings.push(
           `${p.name} did not fit on day ${dayNo} in ${c.dest.name}: it would run past midnight after the day's other stops, so it was left out. A slower pace or an extra day makes room.`,
@@ -874,9 +967,12 @@ export function planTrip(input: PlanInput, dests: Destination[] = allDestination
     c.dest.tips.slice(0, perCity).map((tip) => (cities.length === 1 ? tip : `${c.dest.name}: ${tip}`)),
   );
 
+  // The order as given is replaced by the order applied (or none) in the echo.
+  const { order: _given, ...kept } = req;
+  const echoed: PlanRequest = { ...kept, ...(applied.length ? { order: applied } : {}) };
   return {
     kind: 'trip',
-    id: hashId(JSON.stringify(req)),
+    id: hashId(JSON.stringify(echoed)),
     title: tripTitle(tripCities, totalDays),
     totalDays,
     travelers: req.travelers,
@@ -897,7 +993,7 @@ export function planTrip(input: PlanInput, dests: Destination[] = allDestination
     warnings,
     // Echo the resolved route so a re-plan from the UI keeps the same order and days.
     request: {
-      ...req,
+      ...echoed,
       destinations: cities.map((c) => ({ query: c.dest.id, days: c.days })),
       days: undefined,
       optimizeRoute: false,

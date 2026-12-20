@@ -20,6 +20,14 @@ export interface LegText {
   via?: string;
 }
 
+/**
+ * Move a stop within its day (`from` and `to` are indexes in `day.stops`), or a day among its
+ * city's days (`to` is the day number it should become). Only offered while `can('reorder')`.
+ */
+export type MoveRequest =
+  | { kind: 'stop'; day: number; from: number; to: number }
+  | { kind: 'day'; day: number; to: number };
+
 export interface ThemeInfo {
   id: string;
   name: string;
@@ -52,8 +60,17 @@ export interface ThemeActions {
    * rather than building their own from the leg's fields.
    */
   describeLeg(leg: Leg): LegText;
-  /** What the host allows, so a theme can hide controls that would only toast. */
-  can(feature: 'fullscreen' | 'download'): boolean;
+  /**
+   * Re-plan with a stop or a day in a new place (the reorder controls in ui/reorder.ts). The
+   * server re-times the trip; the app announces the move and tells the model.
+   */
+  move(m: MoveRequest): void;
+  /**
+   * What the host allows, so a theme can hide controls that would only toast. `reorder` is the
+   * reorder switch (`reorderEnabled()` in ui/config.ts), off by default: with it off a theme
+   * renders exactly what it did before the feature existed.
+   */
+  can(feature: 'fullscreen' | 'download' | 'reorder'): boolean;
   themes: ThemeInfo[];
   currentTheme: string;
 }
@@ -68,6 +85,8 @@ export interface ThemeActions {
  * - Controls keep these accessible names: "Budget tier", "Pace", "Between cities", "UI theme";
  *   explore filters keep "Month", "Region" and "Travel style". Actions are `button.ghost`.
  * - Removing a stop is `button.x` with an aria-label starting "Remove ".
+ * - With `can('reorder')`, each stop's `li` carries `stopDrag()` and `stopMover()`, and each day's
+ *   `section.day` carries `dayDrag()` and `dayMover()` (ui/reorder.ts); with it off, nothing.
  * - An arrival day shows `div.travel` with `span.chip` = `describeLeg(leg).chip` and, when there
  *   is one, `span.chip.alt` = `.alt`, so train changes ("via London") read the same everywhere.
  */

@@ -1,6 +1,7 @@
 import type { BudgetTier, ExploreResult, Pace, Trip } from '../../../backend/src/types';
 import { DISCLAIMER, fmtDate, h, MAX_DAYS, money, monthName, price, segmented, showOnGlobe, themePicker } from '../ui/dom';
 import type { Child } from '../ui/dom';
+import { dayDrag, dayMover, stopDrag, stopMover } from '../ui/reorder';
 import type { Theme, ThemeActions } from '../ui/types';
 import './classic.css';
 
@@ -188,16 +189,17 @@ function renderTrip(container: HTMLElement, t: Trip, actions: ThemeActions): voi
     const stops = h(
       'ul',
       { class: 'stops' },
-      ...d.stops.map((s) =>
+      ...d.stops.map((s, i) =>
         h(
           'li',
-          { class: 'stop' },
+          { class: 'stop', ...stopDrag(actions, d.day) },
           h('span', { class: 'time' }, s.start),
           h(
             'div',
             { class: 'body' },
             h('div', { class: 'name' }, s.name, h('span', { class: 'chip' }, s.costUSD > 0 ? price(s.costUSD) : 'Free')),
             h('div', { class: 'blurb' }, s.blurb),
+            stopMover(actions, d, i),
           ),
           h(
             'button',
@@ -216,13 +218,14 @@ function renderTrip(container: HTMLElement, t: Trip, actions: ThemeActions): voi
     nodes.push(
       h(
         'section',
-        { class: 'day', id: first ? `city-${d.destinationId}` : undefined },
+        { class: 'day', id: first ? `city-${d.destinationId}` : undefined, ...dayDrag(actions, d) },
         h(
           'div',
           { class: 'dayhead' },
           h('h2', { class: 'cardtitle' }, `Day ${d.day} · ${d.city} · ${d.title}`),
           h('small', {}, d.date ? fmtDate(d.date) : ''),
         ),
+        dayMover(actions, t, d),
         cityInfo,
         travel,
         d.note ? h('p', { class: 'blurb' }, d.note) : null,

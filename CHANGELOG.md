@@ -50,6 +50,13 @@ First version.
 
 ### Planning
 
+- Reorder days and stops: `plan_trip` (and `export_trip`) take `order`, the traveller's own
+  sequence of days and stops per city (`[{ city, days: [[sight ids]] }]`, at most 24 ids a day and
+  200 in all). The engine keeps it, re-times every day, keeps the journey on the city's first day,
+  warns about closing days instead of swapping, drops listed sights the plan no longer has, adds
+  planned ones the order does not list to their day, resets a city whose number of days changed
+  (with a warning), and echoes the order it applied in `request.order` so later re-plans keep it.
+
 - A city can take the whole trip (up to 60 days). A city's own days were capped at 30, so a trip
   with a longer stay (60 days in Tokyo, 31 in Rome) planned fine but could not be re-planned or
   exported from the view: the request it echoed was refused (`destinations.0.days: Too big`).
@@ -94,6 +101,14 @@ First version.
   given, instead of producing `NaN` totals and a "$NaN" budget.
 
 ### View
+
+- Reorder days and stops, behind a switch that is off by default (`?reorder=on`, the
+  `tripcanvas-ui-reorder` meta tag or `window.TRIPCANVAS_UI_REORDER`; the test host, `npm run demo`
+  and the web demo pass their page's `?reorder=` to the view). In every layout: Earlier / Later
+  buttons (44 px; Enter, Space, Alt+Up / Alt+Down) and a drag grip for mouse, pen and touch on each
+  stop and day; each move re-plans through `plan_trip` with `order`, a live region says where the
+  item landed and at what time, focus follows it, and `ui/update-model-context` tells the model what
+  moved. With the switch off nothing is drawn.
 
 - The day steppers move one day on any stay; on a city over 30 days "One day fewer" asked for 30.
 - The globe follows the system light / dark setting when the host gives no theme (it kept the old

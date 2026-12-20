@@ -124,7 +124,10 @@ const ready = new Promise<void>((resolve) => {
 // Listen before the view loads, so its ui/initialize request is not missed.
 await bridge.connect(new PostMessageTransport(iframe.contentWindow!, iframe.contentWindow!));
 // Relative, so a static copy of the demo works from any folder (scripts/build-web-demo.mjs).
-iframe.src = 'view.html';
+// The page's own `?reorder=` reaches the view, so `?reorder=on` on the web demo turns on reordering
+// days and stops (off by default, see frontend/src/ui/config.ts); nothing else is passed through.
+const reorderParam = new URLSearchParams(window.location.search).get('reorder');
+iframe.src = reorderParam ? `view.html?reorder=${encodeURIComponent(reorderParam)}` : 'view.html';
 
 (window as any).host = {
   ready,

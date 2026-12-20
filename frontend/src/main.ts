@@ -4,14 +4,16 @@ import './style.css';
 import { App, applyDocumentTheme, applyHostFonts, applyHostStyleVariables } from '@modelcontextprotocol/ext-apps';
 import type { McpUiHostContext } from '@modelcontextprotocol/ext-apps';
 import { Globe } from './globe';
-import { isAutomatic, rememberTheme, resolveTheme } from './ui/config';
+import { isAutomatic, rememberTheme, reorderEnabled, resolveTheme } from './ui/config';
 import { h, money } from './ui/dom';
 import { kindOf, markOf, pickFocus } from './ui/focus';
 import { describeLeg } from './ui/legs';
 import type { FocusItem, FocusMark } from './ui/focus';
 import { readModel } from './ui/model';
+import { planMove } from './ui/reorder';
+import type { PlannedMove } from './ui/reorder';
 import { DEFAULT_THEME_ID, themeById, themeInfos } from './ui/registry';
-import type { ThemeActions, ViewModel } from './ui/types';
+import type { MoveRequest, ThemeActions, ViewModel } from './ui/types';
 
 // ---------- layout ----------
 // The globe, the panel and the toast are shared by every theme: themes only own the panel's
@@ -29,7 +31,11 @@ const panel = h('div', { class: 'panel' });
 const toastEl = h('div', { class: 'toast', role: 'status' });
 // Names the city the N / P keys landed on, for screen readers (the ring on the globe shows it).
 const globeStatus = h('p', { class: 'sr-only', role: 'status' });
-root.append(canvas, panel, toastEl, globeStatus);
+// Says where a moved stop or day landed, once the re-planned trip is on screen (reorder switch).
+const moveStatus = h('p', { class: 'sr-only', role: 'status', id: 'move-status' });
+root.append(canvas, panel, toastEl, globeStatus, moveStatus);
+/** The reorder switch, read once: off by default (ui/config.ts). */
+const reorder = reorderEnabled();
 
 const globe = new Globe(canvas);
 const app = new App({ name: 'TripCanvas', version: '0.1.0' });
@@ -174,7 +180,7 @@ function restoreFocus(mark: FocusMark | undefined): void {
   heading.focus();
 }
 
-const callPlan = (args: Record<string, unknown>): Promise<void> => callTool('plan_trip', args);
+const callPlan = (args: Record<string, unknown>, done?: PlannedMove): Promise<void> => callTool('plan_trip', args, done);
 
 /**
  * Redraw the last good result after a call that did not land, so a switch that already showed the
@@ -186,9 +192,16 @@ function resync(): void {
   restoreFocus(focused);
 }
 
-async function callTool(name: string, args: Record<string, unknown>): Promise<void> {
+/** Put focus on a moved day's button in the same direction, or the other one at an end of the list. */
+function focusMovedDay(day: number, dir: string | undefined): void {
+  const pick = (d: string | undefined) =>
+    panel.querySelector<HTMLButtonElement>(`button[data-move-day="${day}"]${d ? `[data-dir="${d}"]` : ''}:not([disabled])`);
+  (pick(dir) ?? pick(undefined))?.focus();
+}
+
+async function callTool(name: string, args: Record<string, unknown>, done?: PlannedMove): Promise<void> {
   if (busy) {
-    queued = () => void callTool(name, args);
+    queued = () => void callTool(name, args, done);
     return;
   }
   if (!embedded) {
@@ -208,15 +221,22 @@ async function callTool(name: string, args: Record<string, unknown>): Promise<vo
     // Read focus now rather than when the call started: the keyboard may have moved on meanwhile
     // (a second arrow press in the same switch), and the old panel is still in place until render.
     const focused = focusMark();
+    const dir = document.activeElement instanceof HTMLElement ? document.activeElement.dataset.dir : undefined;
     if (!render(res.structuredContent)) {
       resync();
       return;
     }
     restoreFocus(focused);
     const t = current && current.kind === 'trip' ? current.trip : undefined;
+    // A moved day changes number, so its buttons are found by the day it landed on, not by name.
+    if (done?.focusDay !== undefined && focused) focusMovedDay(done.focusDay, dir);
+    if (t && done) moveStatus.textContent = done.announce(t);
     if (t) {
       // Keep the model in sync with what the user changed in the UI.
-      const text = `The user adjusted the plan in the TripCanvas view. Current plan: ${t.title}, ${t.budget.tier} budget, ${t.pace} pace${t.request.travelMode === 'train' ? ', by train between cities' : ''}, estimated total ${money(t.budget.total)}.`;
+      const moved = done
+        ? `${done.note} Their order of days and stops is in the trip's request.order: pass it back to plan_trip to keep it. `
+        : '';
+      const text = `${moved}The user adjusted the plan in the TripCanvas view. Current plan: ${t.title}, ${t.budget.tier} budget, ${t.pace} pace${t.request.travelMode === 'train' ? ', by train between cities' : ''}, estimated total ${money(t.budget.total)}.`;
       app.updateModelContext({ content: [{ type: 'text', text }] }).catch(() => undefined);
     }
   } catch (e) {
@@ -239,6 +259,17 @@ function replan(patch: Record<string, unknown>): void {
     return;
   }
   if (current?.kind === 'trip') void callPlan({ ...current.trip.request, ...patch });
+}
+
+/** Re-plan with a stop or a day moved (the reorder switch); waits like a re-plan when busy. */
+function move(m: MoveRequest): void {
+  if (busy) {
+    queued = () => move(m);
+    return;
+  }
+  if (current?.kind !== 'trip') return;
+  const planned = planMove(current.trip, m);
+  if (planned) void callPlan({ ...current.trip.request, order: planned.order }, planned);
 }
 
 async function exportTrip(format: 'ics' | 'markdown'): Promise<void> {
@@ -299,6 +330,7 @@ function buildActions(): ThemeActions {
     plan: (args) => void callPlan(args),
     explore: (args) => void callTool('explore_destinations', args),
     replan,
+    move,
     exportTrip: (format) => void exportTrip(format),
     requestFullscreen: () => void toggleFullscreen(),
     setTheme: (id) => {
@@ -317,6 +349,7 @@ function buildActions(): ThemeActions {
     scrollTo: (id) => scrollTo(id, true),
     describeLeg,
     can: (feature) => {
+      if (feature === 'reorder') return reorder;
       if (feature === 'fullscreen') return Boolean(embedded && app.getHostContext()?.availableDisplayModes?.includes('fullscreen'));
       return Boolean(embedded && app.getHostCapabilities()?.downloadFile);
     },

@@ -85,8 +85,10 @@ A theme owns nothing else in the document.
   the layout folds it (a `<details>` that is a direct child of the card, as in Compact), and moves
   keyboard focus to the card's first `h2`, like an in-page link. Globe picks scroll and open the
   same cards but leave focus on the globe.
-- `can('fullscreen' | 'download')` — whether the host supports a control; hide controls that would
-  only toast.
+- `move({ kind: 'stop', day, from, to })` / `move({ kind: 'day', day, to })` — re-plan with a stop
+  moved inside its day or a day moved among its city's days (see "Reordering days and stops").
+- `can('fullscreen' | 'download' | 'reorder')` — whether the host supports a control; hide controls
+  that would only toast. `reorder` is the reorder switch, off by default.
 - `describeLeg(leg)` — the text for a journey between cities (`LegText`: `chip`, `alt`, `short`,
   `via`), including where a train changes: `Train from Edinburgh via London · 9.7 h · $110 per
   person`, `or Train via London · 9.7 h · $110`. Layouts show this text rather than building their
@@ -133,6 +135,54 @@ The narrow rule is configurable with `<meta name="tripcanvas-ui-narrow" content=
 
 Anything unreadable keeps the default rule. An unknown theme id falls back to Classic through
 `themeById()` in `frontend/src/ui/registry.ts`.
+
+## Reordering days and stops (`frontend/src/ui/reorder.ts`, behind a switch)
+
+Off by default: the switch changes what every visitor sees, so it stays off until a host or
+embedder turns it on. `reorderEnabled()` in `frontend/src/ui/config.ts` reads, in order:
+
+1. `?reorder=on` in the view's URL (`off` turns it off again). The test host and the web demo
+   pass their own page's `?reorder=` to the view, so the web demo at `/?reorder=on` (live at
+   <https://tripcanvas-30u.pages.dev/?reorder=on> after its next deploy) and `npm run demo` at
+   `http://127.0.0.1:4173/?reorder=on` show it; without the parameter both look as before;
+2. `<meta name="tripcanvas-ui-reorder" content="on">` in the host page;
+3. `window.TRIPCANVAS_UI_REORDER = true` (or `"on"`) set before the view loads.
+
+On-values are `on`, `true`, `1`, `yes`; off-values `off`, `false`, `0`, `no`; anything else is
+skipped. With the switch off no layout draws a single extra element (the view tests compare the
+trees; the e2e, layout and web-demo checks assert there are none).
+
+With it on, every stop of a day with two or more stops, and every day of a city with two or more
+days, gets a `.mv` group: a drag grip (`.grip`) and two buttons, `↑` "Move <name> earlier" and `↓`
+"Move <name> later" (days: "Move day N earlier / later", in a group named "Day N order"). Each
+target is 44 by 44 px on every screen. The keyboard uses the buttons (Enter or Space, and Alt+Up /
+Alt+Down on either button); the grip is hidden from screen readers and drags with a mouse, a pen
+or a finger (`touch-action: none`; Escape cancels). Stops move within their day; days move among
+their own city's days (the city's journey stays on its first day, whichever day sits there).
+
+Every move is a re-plan: `main.ts` turns it into the `order` argument of `plan_trip` with
+`planMove()` (pure, tested in `frontend/test/reorder.test.mjs`) and sends the trip's request with
+it. The engine keeps the traveller's sequence and re-times every day, so times, the arrival day,
+closing-day warnings, the budget and the text summary for hosts without MCP Apps all come from the
+server. It echoes the order it applied in `trip.request.order`, so every later switch, removal or
+export keeps it. When the plan lands, `#move-status` (a live region) says where the item went
+("Moved Gion to stop 1 of 3 on day 2, now at 09:00."), and `ui/update-model-context` tells the model
+what moved and that `request.order` carries the order. Focus stays on the moved stop's button (by
+name; at an end of the list it moves to the other button); a moved day changes number, so focus
+follows it to `data-move-day="<new day>"`. A refused call redraws the plan as it was.
+
+A theme opts in with four helpers and no CSS of its own (`.mv` and `.grip` are shared components in
+`style.css`): `stopDrag(actions, day)` and `stopMover(actions, day, index)` on each stop's `li`
+(the mover inside the stop's body), `dayDrag(actions, day)` and `dayMover(actions, trip, day)` on
+each `section.day`. All return nothing while the switch is off. Compact puts the day mover inside
+the day's fold, so a closed day stays one line.
+
+How `order` is applied (`arrangeDays()` in `backend/src/engine/planner.ts`): the plan still decides
+which sights a city gets; the order decides on which of the city's days and in what sequence. A
+listed sight the plan no longer has (removed, or a slower pace) is dropped; a planned sight the
+order does not list joins the end of the day the plan gave it; a city whose number of days changed
+gets the planner's order back, with a warning saying so. A day overfilled by moves keeps what fits
+before midnight and names the rest in the warnings.
 
 ## Keyboard focus across re-renders (`frontend/src/ui/focus.ts`)
 
@@ -266,6 +316,10 @@ they are in the DOM and day headings stay outside `<summary>`, where they keep t
   `span.chip.alt` = `.alt`. A one-line day digest (Compact's `summary`) uses `.short`.
 - Removing a stop: `button.x` with `aria-label="Remove <name>"` calling
   `actions.replan({ excludePois: [...current, poiId] })`.
+- Reorder switch on only: each stop `li` carries `data-drag-group="stops-<day>"` and a `.mv` with
+  `Move <name> earlier` / `later` buttons (`data-move-stop`, `data-dir`); each `section.day` of a
+  city with two or more days carries `data-drag-group="days-<cityId>"` and a `.mv.mv-day` with
+  `Move day N earlier` / `later` (`data-move-day`). See "Reordering days and stops".
 - More than one city: `nav.citystrip` with `button.ghost.mini.nav`, text `1. Tokyo · 3d`, calling
   `actions.scrollTo('city-<id>')`.
 - Tips: a `section.day` with `strong` `Good to know` and a `ul`. Footer: `p.foot` with

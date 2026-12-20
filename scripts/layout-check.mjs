@@ -27,6 +27,15 @@ const cases = pages.flatMap((page) =>
     return { page, theme: theme.id, file, url: pathToFileURL(file).href + theme.query };
   }),
 );
+// The reorder switch on (`&reorder=on`): Earlier / Later buttons and grips on every stop and day,
+// every day opened, in every layout. Every other case runs with the switch off (its default) and
+// must show none of them.
+for (const page of ['trip', 'over', 'rail']) {
+  for (const theme of themes) {
+    const file = join(root, '.preview', `${page}${theme.suffix}.html`);
+    cases.push({ page: `${page}+mv`, theme: theme.id, file, url: `${pathToFileURL(file).href}${theme.query}&reorder=on`, reorder: true });
+  }
+}
 // The placeholder shown before the first tool result belongs to no layout.
 const emptyFile = join(root, '.preview', 'empty.html');
 cases.push({ page: 'empty', theme: 'shell', file: emptyFile, url: pathToFileURL(emptyFile).href, placeholder: true });
@@ -63,6 +72,16 @@ async function checkCombo(scheme, width) {
           throw new Error(`Expected data-theme-id="${c.theme}" on .panel, but the page never applied it: ${c.url}`);
         });
     }
+    const movers = await page.evaluate((open) => {
+      // Compact folds days: open them all, so every mover is laid out and measured.
+      if (open) for (const d of document.querySelectorAll('.panel details')) d.open = true;
+      return document.querySelectorAll('.panel .mv').length;
+    }, Boolean(c.reorder));
+    if (c.reorder ? movers === 0 : movers > 0) {
+      out.push(`BAD ${c.page.padEnd(7)} ${c.theme.padEnd(8)} ${scheme.padEnd(5)} ${String(width).padStart(4)}px  ${movers} reorder controls with the switch ${c.reorder ? 'on' : 'off'}`);
+      bad.push(`${c.page} ${c.theme} ${scheme} ${width}px: reorder controls ${c.reorder ? 'missing' : 'shown with the switch off'}`);
+      continue;
+    }
     // Overflow is a property of the panel's layout, which is final once fonts are in and a
     // frame has run; only a screenshot needs the globe to have eased onto the trip.
     if (shots) await page.waitForTimeout(1200);
@@ -84,7 +103,12 @@ async function checkCombo(scheme, width) {
           wide.push(`${el.tagName.toLowerCase()}.${el.className || '-'} [${Math.round(r.left)}..${Math.round(r.right)}]`);
         }
       }
-      return { vw, scrollWidth: document.documentElement.scrollWidth, wide: wide.slice(0, 6) };
+      // Reorder controls are touch targets: at least 44 by 44 px wherever they are shown.
+      const small = [...document.querySelectorAll('.panel .mv button, .panel .grip')]
+        .map((el) => el.getBoundingClientRect())
+        .filter((r) => r.width > 0 && (r.width < 43.5 || r.height < 43.5))
+        .map((r) => `target ${Math.round(r.width)}x${Math.round(r.height)}`);
+      return { vw, scrollWidth: document.documentElement.scrollWidth, wide: [...wide.slice(0, 6), ...small.slice(0, 3)] };
     });
     const ok = report.scrollWidth <= report.vw && report.wide.length === 0;
     out.push(
@@ -155,4 +179,4 @@ if (problems.length) {
   console.error(`\nLAYOUT FAILED in ${problems.length} case(s):\n  ${problems.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`\nLAYOUT OK: ${cases.length * widths.length * 2} overflow cases, ${widths.length} auto-pick cases`);
+console.log(`\nLAYOUT OK: ${cases.length * widths.length * 2} overflow cases (${cases.filter((c) => c.reorder).length * widths.length * 2} with the reorder switch on, 44 px targets), ${widths.length} auto-pick cases`);

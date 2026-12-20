@@ -62,7 +62,7 @@ const web = createServer(async (req, res) => {
       for await (const chunk of req) body += chunk;
       const result = await mcpCall(JSON.parse(body));
       res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(result));
-    } else if (req.url === '/') {
+    } else if (req.url.split('?')[0] === '/') {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(hostHtml);
     } else if (req.url === '/host.js') {
       res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' }).end(hostJs);
@@ -378,6 +378,8 @@ try {
   assert.equal(await view.locator('.panel').getAttribute('aria-busy'), null, 'the panel should no longer be busy');
   // 800 px is wider than the narrow-host limit, so nothing configured means the default layout.
   assert.equal(await view.locator('.panel').getAttribute('data-theme-source'), 'default');
+  // The reorder switch is off unless the page asks for it (section 9 turns it on).
+  assert.equal(await view.locator('.mv, .grip, [data-drag-group]').count(), 0, 'no reorder controls with the switch off');
   console.log(`plan_trip rendered: "${title}", ${dayCards} cards, host theme applied: ${theme}`);
 
   // 2. Switching tier in the UI re-plans through the host and updates the model context.
@@ -931,6 +933,158 @@ try {
     console.log(`narrow host (400 px): ${auto} -> picked classic -> reload ${chosen}`);
   } finally {
     await narrowCtx.close();
+  }
+
+  // 9. Reordering days and stops, with the switch on (`/?reorder=on`, which the host passes to the
+  //    view), in every layout: a stop moved by keyboard (Enter, then Alt+Down), a day moved by
+  //    keyboard with focus following it to its new number, a stop dragged with the mouse (Classic)
+  //    and a day dragged by touch (Timeline). Each move re-plans through the server with `order`,
+  //    keeps the budget, announces where the item landed and tells the model; a failed move leaves
+  //    the plan as it was.
+  const reorderCtx = await browser.newContext({ viewport: { width: 800, height: 1400 }, hasTouch: true });
+  try {
+    const rp = await reorderCtx.newPage();
+    rp.setDefaultTimeout(10_000);
+    rp.on('pageerror', (e) => pageErrors.push(`reorder: ${e}`));
+    await rp.goto(`${base}/?reorder=on`);
+    await rp.waitForFunction(() => Boolean(window.host));
+    await rp.evaluate(() => window.host.ready);
+    const rv = rp.frames().find((f) => new URL(f.url()).pathname === '/view.html');
+    assert.ok(rv, 'reorder view iframe not found');
+    assert.equal(new URL(rv.url()).searchParams.get('reorder'), 'on', 'the host should pass ?reorder= to the view');
+    const idle = () => rv.waitForFunction(() => !document.getElementById('app').classList.contains('busy'));
+    await rp.evaluate(() => window.host.show('plan_trip', { destinations: ['Tokyo', 'Kyoto'], days: 6, startDate: '2027-04-12' }));
+    await rv.waitForSelector('h1');
+    /** The stops of day `n`, by name, as the view shows them. */
+    const stopsOf = (n) =>
+      rv.evaluate((day) => {
+        const h2 = [...document.querySelectorAll('section.day h2.cardtitle')].find((x) => x.textContent.startsWith(`Day ${day} ·`));
+        return [...(h2?.closest('section.day')?.querySelectorAll('li.stop .name') ?? [])].map((x) => x.firstChild.textContent);
+      }, n);
+    const lastCall = () => rp.evaluate(() => window.host.calls.at(-1));
+    const said = () => rv.evaluate(() => document.getElementById('move-status').textContent);
+    const callCount = () => rp.evaluate(() => window.host.calls.length);
+    /** Wait for the move's re-plan to land and the announcement to name it. */
+    const landed = async (n0, re) => {
+      await rp.waitForFunction((n) => window.host.calls.length > n, n0);
+      await idle();
+      await rv.waitForFunction((src) => new RegExp(src).test(document.getElementById('move-status').textContent), re.source);
+    };
+    const lines = [];
+    for (const id of ['classic', 'timeline', 'compact']) {
+      await rv.locator('select[aria-label="UI theme"]').selectOption(id);
+      await rv.waitForFunction((t) => document.querySelector('.panel')?.dataset.themeId === t, id);
+      // Compact folds days: open them all for this section.
+      await rv.evaluate(() => document.querySelectorAll('.panel details').forEach((d) => (d.open = true)));
+      const budget = await rv.evaluate(() => document.querySelector('.budget .total, .tl-total, .cp-total')?.textContent ?? '');
+      // a) Day 2's second stop, one earlier, by keyboard.
+      const before = await stopsOf(2);
+      assert.ok(before.length >= 2, `${id}: day 2 needs two stops, got ${before.join(', ')}`);
+      let n0 = await callCount();
+      await rv.locator(`button[aria-label="Move ${before[1]} earlier"]`).focus();
+      await rp.keyboard.press('Enter');
+      await landed(n0, new RegExp(`^Moved ${before[1]} to stop 1 of`));
+      const call = await lastCall();
+      assert.equal(call.name, 'plan_trip');
+      assert.equal(call.arguments.order?.length, 1, `${id}: the move sends an order`);
+      assert.deepEqual((await stopsOf(2)).slice(0, 2), [before[1], before[0]], `${id}: day 2 after the move`);
+      // Focus stays on the moved stop; at the top, its "earlier" button is off and "later" has it.
+      assert.equal(await rv.evaluate(() => document.activeElement?.getAttribute('aria-label')), `Move ${before[1]} later`);
+      const ctx = await rp.evaluate(() => window.host.contexts.at(-1).content[0].text);
+      assert.match(ctx, new RegExp(`moved ${before[1]} from the 2nd to the 1st stop of day 2`));
+      assert.match(ctx, /request\.order/);
+      // b) Alt+Down on the focused button moves it back.
+      n0 = await callCount();
+      await rp.keyboard.press('Alt+ArrowDown');
+      await landed(n0, new RegExp(`^Moved ${before[1]} to stop 2 of`));
+      assert.deepEqual((await stopsOf(2)).slice(0, 2), before.slice(0, 2), `${id}: Alt+Down moved it back`);
+      // c) Day 2 one later by keyboard: focus follows it to day 3.
+      const day2 = await stopsOf(2);
+      const day3 = await stopsOf(3);
+      n0 = await callCount();
+      await rv.locator('button[aria-label="Move day 2 later"]').focus();
+      await rp.keyboard.press('Space');
+      await landed(n0, /^Moved day 2 to day 3 of Tokyo/);
+      assert.deepEqual([...(await stopsOf(3))].sort(), [...day2].sort(), `${id}: day 2's stops are now on day 3`);
+      assert.deepEqual([...(await stopsOf(2))].sort(), [...day3].sort(), `${id}: day 3's stops are now on day 2`);
+      const focusedDay = await rv.evaluate(() => document.activeElement?.dataset.moveDay);
+      assert.equal(focusedDay, '3', `${id}: focus should follow the moved day to day 3`);
+      // The budget does not change when days and stops only change order inside a city.
+      assert.equal(await rv.evaluate(() => document.querySelector('.budget .total, .tl-total, .cp-total')?.textContent ?? ''), budget, `${id}: budget`);
+      lines.push(`${id}: keyboard stop move, Alt+Down, day move (focus on day 3), budget ${budget || 'unchanged'}`);
+    }
+    // d) A mouse drag in Classic: day 4's (Kyoto) first stop dragged below its second.
+    await rv.locator('select[aria-label="UI theme"]').selectOption('classic');
+    await rv.waitForFunction(() => document.querySelector('.panel')?.dataset.themeId === 'classic');
+    const kyotoDay = await rv.evaluate(() => {
+      const secs = [...document.querySelectorAll('section.day[data-drag-group^="days-kyoto"]')];
+      const s = secs.find((x) => x.querySelectorAll('li.stop').length >= 2);
+      return s ? Number(/^Day (\d+)/.exec(s.querySelector('h2').textContent)[1]) : 0;
+    });
+    assert.ok(kyotoDay > 0, 'a Kyoto day with two stops');
+    const k0 = await stopsOf(kyotoDay);
+    const gripBox = async (selector, index) => {
+      const box = await rv.locator(selector).nth(index).boundingBox();
+      assert.ok(box, selector);
+      return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    };
+    const stopSel = `li.stop[data-drag-group="stops-${kyotoDay}"]`;
+    await rv.locator(stopSel).first().evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    const from = await gripBox(`${stopSel} .grip`, 0);
+    const target = await rv.locator(stopSel).nth(1).boundingBox();
+    let n0 = await callCount();
+    await rp.mouse.move(from.x, from.y);
+    await rp.mouse.down();
+    await rp.mouse.move(from.x, from.y + 10, { steps: 2 });
+    await rp.mouse.move(from.x, target.y + target.height * 0.8, { steps: 6 });
+    assert.equal(await rv.locator('[data-drop="after"]').count(), 1, 'the drop target is marked while dragging');
+    await rp.mouse.up();
+    await landed(n0, new RegExp(`^Moved ${k0[0]} to stop 2 of`));
+    assert.deepEqual((await stopsOf(kyotoDay)).slice(0, 2), [k0[1], k0[0]], 'mouse drag moved the stop');
+    lines.push(`classic: mouse drag moved ${k0[0]} below ${k0[1]} on day ${kyotoDay}`);
+    // e) A touch drag in Timeline: Kyoto's last day dragged to the top of Kyoto's days.
+    await rv.locator('select[aria-label="UI theme"]').selectOption('timeline');
+    await rv.waitForFunction(() => document.querySelector('.panel')?.dataset.themeId === 'timeline');
+    const kyotoDays = await rv.evaluate(() =>
+      [...document.querySelectorAll('section.day[data-drag-group^="days-kyoto"] h2')].map((h) => Number(/^Day (\d+)/.exec(h.textContent)[1])),
+    );
+    assert.ok(kyotoDays.length >= 2, 'Kyoto has two days');
+    const daySel = 'section.day[data-drag-group^="days-kyoto"]';
+    const lastStops = await stopsOf(kyotoDays.at(-1));
+    // Kyoto's first day at the top of the frame, so its last day's grip and the drop point are both on screen.
+    await rv.locator(daySel).first().evaluate((el) => el.scrollIntoView({ block: 'start' }));
+    const tStart = await gripBox(`${daySel} .mv-day .grip`, kyotoDays.length - 1);
+    const firstBox = await rv.locator(daySel).first().boundingBox();
+    assert.ok(firstBox.y > 0, 'the first Kyoto day is on screen for the touch drag');
+    const cdp = await reorderCtx.newCDPSession(rp);
+    const touch = (type, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: tStart.x, y }] });
+    n0 = await callCount();
+    await touch('touchStart', tStart.y);
+    for (let i = 1; i <= 8; i++) await touch('touchMove', tStart.y + ((firstBox.y + 5 - tStart.y) * i) / 8);
+    await touch('touchEnd');
+    await landed(n0, new RegExp(`^Moved day ${kyotoDays.at(-1)} to day ${kyotoDays[0]} of Kyoto`));
+    assert.deepEqual([...(await stopsOf(kyotoDays[0]))].sort(), [...lastStops].sort(), 'touch drag moved the day');
+    // The journey to Kyoto stays on Kyoto's first day, whichever day sits there now.
+    const travelDay = await rv.evaluate(() => {
+      const t = document.querySelector('section.day .travel');
+      return t ? /^Day (\d+)/.exec(t.closest('section.day').querySelector('h2').textContent)[1] : '';
+    });
+    assert.equal(Number(travelDay), kyotoDays[0], 'travel stays on the first Kyoto day');
+    lines.push(`timeline: touch drag moved day ${kyotoDays.at(-1)} to day ${kyotoDays[0]}; travel stays on day ${travelDay}`);
+    // f) A move the host refuses leaves the plan as it was.
+    await rp.evaluate(() => (window.HOST_FAIL_CALLS = true));
+    const kept = await stopsOf(kyotoDays[0]);
+    n0 = await callCount();
+    const up = rv.locator('.mv button[data-move-stop][data-dir=up]:not([disabled])').first();
+    await up.click();
+    await rp.waitForFunction((n) => window.host.calls.length > n, n0);
+    await idle();
+    assert.deepEqual(await stopsOf(kyotoDays[0]), kept, 'a refused move changes nothing');
+    await rp.evaluate(() => (window.HOST_FAIL_CALLS = false));
+    lines.push('refused move: plan unchanged');
+    console.log(`reorder (switch on):\n  ${lines.join('\n  ')}`);
+  } finally {
+    await reorderCtx.close();
   }
 
   console.log(await globeSection);

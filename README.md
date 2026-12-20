@@ -244,6 +244,12 @@ against a source; the other sights and all train times are estimates (see [About
   or less open in Timeline unless someone chose. `?theme=` overrides a remembered choice, while a
   host meta tag or window hook sets the default for visitors who have not picked yet. Adding another
   layout is a module behind the [theme contract](docs/UI.md).
+- **Reorder days and stops (preview, off by default).** With the reorder switch on, every stop and
+  day gets Earlier / Later buttons (44 px, Enter or Alt+Up / Alt+Down) and a drag grip for mouse and
+  touch; each move re-plans through the server, so times, the arrival day and the budget stay right,
+  screen readers hear where the item landed, and the model is told. Turn it on with `?reorder=on`
+  on the view or the demo page, `<meta name="tripcanvas-ui-reorder" content="on">` in the host page,
+  or `window.TRIPCANVAS_UI_REORDER = true` ([docs/UI.md](docs/UI.md#reordering-days-and-stops-frontendsrcuireorderts-behind-a-switch)).
 - **Works from the keyboard.** Switches are radio groups (arrows, Home, End), focus survives every
   re-plan, and the globe turns with the arrow keys, zooms with plus and minus, and steps through the
   cities with N and P. Reduced motion stops the spin and the animations.
@@ -510,7 +516,8 @@ The plan stays on the machine running the server, and the view only talks to its
 - More cities, reviewed by locals
 - Finish verifying the dataset against outside sources
 - Optional live adapters (weather, exchange rates) that stay off by default
-- Drag to reorder days and stops
+- Turn on reordering days and stops by default once it has been tried in real hosts (built behind
+  the `reorder` switch, see [docs/UI.md](docs/UI.md#reordering-days-and-stops-frontendsrcuireorderts-behind-a-switch))
 
 ## Changelog
 

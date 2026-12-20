@@ -3,12 +3,12 @@
 // which lets these run in Node with a small stub.
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
-import { DEFAULT_NARROW_RULE, isAutomatic, narrowRule, rememberTheme, resolveTheme, resolveThemeId } from '../src/ui/config.ts';
+import { DEFAULT_NARROW_RULE, isAutomatic, narrowRule, rememberTheme, reorderEnabled, resolveTheme, resolveThemeId } from '../src/ui/config.ts';
 
 const KEY = 'tripcanvas.ui.theme';
 let store;
 
-function install({ search = '', saved, meta, injected, width, narrowMeta, narrowInjected, throwOnGet = false, throwOnSet = false } = {}) {
+function install({ search = '', saved, meta, injected, width, narrowMeta, narrowInjected, reorderMeta, reorderInjected, throwOnGet = false, throwOnSet = false } = {}) {
   store = new Map();
   if (saved !== undefined) store.set(KEY, saved);
   globalThis.window = {
@@ -27,10 +27,12 @@ function install({ search = '', saved, meta, injected, width, narrowMeta, narrow
   };
   if (injected !== undefined) globalThis.window.TRIPCANVAS_UI_THEME = injected;
   if (narrowInjected !== undefined) globalThis.window.TRIPCANVAS_UI_NARROW = narrowInjected;
+  if (reorderInjected !== undefined) globalThis.window.TRIPCANVAS_UI_REORDER = reorderInjected;
   globalThis.document = {
     querySelector: (selector) => {
       if (meta !== undefined && selector.includes('tripcanvas-ui-theme')) return { content: meta };
       if (narrowMeta !== undefined && selector.includes('tripcanvas-ui-narrow')) return { content: narrowMeta };
+      if (reorderMeta !== undefined && selector.includes('tripcanvas-ui-reorder')) return { content: reorderMeta };
       return null;
     },
   };
@@ -177,4 +179,34 @@ test('only the narrow pick and the default are automatic', () => {
     ['url', 'saved', 'meta', 'window', 'narrow', 'default'].map(isAutomatic),
     [false, false, false, false, true, true],
   );
+});
+
+// The reorder switch (round 10): off unless the URL, the host page or the embedder turns it on.
+test('the reorder switch is off by default', () => {
+  install();
+  assert.equal(reorderEnabled(), false);
+  install({ search: '?theme=classic', meta: 'compact', narrowMeta: 'off' });
+  assert.equal(reorderEnabled(), false);
+});
+
+test('the reorder switch: URL, then meta tag, then window hook', () => {
+  for (const on of ['on', 'true', '1', 'yes', 'ON']) {
+    install({ search: `?reorder=${on}` });
+    assert.equal(reorderEnabled(), true, on);
+  }
+  install({ reorderMeta: 'on' });
+  assert.equal(reorderEnabled(), true);
+  install({ reorderInjected: true });
+  assert.equal(reorderEnabled(), true);
+  install({ reorderInjected: 'on' });
+  assert.equal(reorderEnabled(), true);
+  // A higher source turns it off again; an unreadable value is skipped.
+  install({ search: '?reorder=off', reorderMeta: 'on', reorderInjected: true });
+  assert.equal(reorderEnabled(), false);
+  install({ reorderMeta: 'off', reorderInjected: true });
+  assert.equal(reorderEnabled(), false);
+  install({ search: '?reorder=maybe', reorderMeta: 'nonsense', reorderInjected: 1 });
+  assert.equal(reorderEnabled(), false);
+  install({ search: '?reorder=maybe', reorderInjected: 'yes' });
+  assert.equal(reorderEnabled(), true);
 });

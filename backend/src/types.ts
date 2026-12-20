@@ -72,6 +72,18 @@ export interface PlanRequest {
   excludePois: string[];
   /** 'auto' picks the usual mode; 'train' takes the train wherever the dataset finds both a train and a flight. */
   travelMode?: 'auto' | 'train';
+  /**
+   * The traveller's own order of days and stops, per city (the view's reorder controls). Echoed
+   * only for the cities it was applied to, with every planned sight id, so a re-plan keeps it.
+   */
+  order?: DayOrder[];
+}
+
+/** One city's days in the traveller's order: each day lists its sight ids in visiting order. */
+export interface DayOrder {
+  /** The destination id, as in `TripCity.id`. */
+  city: string;
+  days: string[][];
 }
 
 export interface PlannedStop extends LatLon {

@@ -124,6 +124,8 @@ const trip = obj({
     month: opt(num),
     excludePois: arr(str, 1000),
     travelMode: opt(oneOf('auto', 'train')),
+    // The traveller's order of days and stops (ui/reorder.ts reads it to build the next move).
+    order: opt(arr(obj({ city: str, days: arr(arr(str, 24), 60) }), 12)),
   }),
 });
 
