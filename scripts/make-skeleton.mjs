@@ -114,7 +114,11 @@ export function makeSkeleton(out, { name = 'hello-app', title = 'Hello App' } = 
   cpSync(join(root, 'scripts', 'free-port.mjs'), join(out, 'scripts', 'free-port.mjs'));
   // The MCP App check, as is: `npm run check:app` in the skeleton runs it against the skeleton's server.
   cpSync(join(root, 'scripts', 'app-check.mjs'), join(out, 'scripts', 'app-check.mjs'));
-  cpSync(join(root, 'scripts', 'app-check'), join(out, 'scripts', 'app-check'), { recursive: true });
+  // host.js is a build output (gitignored; `prepare` builds it after npm ci): the skeleton builds its own.
+  cpSync(join(root, 'scripts', 'app-check'), join(out, 'scripts', 'app-check'), {
+    recursive: true,
+    filter: (src) => !/[\\/]app-check[\\/]host\.js$/.test(src),
+  });
   cpSync(join(root, 'LICENSE'), join(out, 'LICENSE'));
   // The licence names "TripCanvas contributors": the skeleton is a copy of their work, so it keeps
   // that notice (MIT) and the new project adds its own line above it.
