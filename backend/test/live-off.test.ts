@@ -1,0 +1,75 @@
+// Live adapters off = TripCanvas as it was (round 10). The weather and exchange-rate adapters
+// (backend/src/live/) are off unless switched on, and with them off every tool, prompt and resource
+// answers byte for byte what it did before they existed. The snapshot was recorded from main at
+// 58a296d, before the adapters landed; it changes only when the dataset or the tools change on
+// purpose. Refresh it then with:
+//   UPDATE_SNAPSHOTS=1 node --import tsx --test backend/test/live-off.test.ts
+// and check in the diff that nothing live leaked in.
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { Client } from '@modelcontextprotocol/client';
+import { InMemoryTransport } from '@modelcontextprotocol/server';
+import { createServer } from '../src/server.js';
+
+const SNAPSHOT = join(dirname(fileURLToPath(import.meta.url)), 'snapshots', 'live-off.json');
+
+/** The calls recorded: every tool, with and without dates, money limits, trains, an export, an error. */
+export const CALLS: Array<[string, Record<string, unknown>]> = [
+  ['plan_trip', { destinations: ['Tokyo', 'Kyoto'], days: 6, startDate: '2027-04-12', interests: ['food'] }],
+  ['plan_trip', { destinations: 'Lisbon and Porto', month: 5, travelers: 3, budgetUSD: 2500 }],
+  ['plan_trip', { destinations: ['Paris', 'London', 'Edinburgh'], days: 9, travelMode: 'train', startDate: '2027-06-01', style: 'luxury' }],
+  ['plan_trip', { destinations: ['Hanoi'], pace: 'packed' }],
+  ['plan_trip', { destinations: ['Atlantis'] }],
+  ['explore_destinations', { month: 10, interests: ['food', 'history'], limit: 5 }],
+  ['explore_destinations', { region: 'europe', maxDailyUSD: 150 }],
+  ['get_destination', { name: 'Lisbon' }],
+  ['export_trip', { destinations: ['Rome'], days: 3, startDate: '2027-05-03', format: 'markdown' }],
+  ['export_trip', { destinations: ['Rome'], days: 3, startDate: '2027-05-03', format: 'ics' }],
+];
+
+/** Everything a client sees, except the built view's HTML (which changes with every view edit). */
+export async function record(server = createServer()): Promise<Record<string, unknown>> {
+  const [a, b] = InMemoryTransport.createLinkedPair();
+  const client = new Client({ name: 'live-off-test', version: '0' });
+  await Promise.all([server.connect(a), client.connect(b)]);
+  try {
+    const out: Record<string, unknown> = {};
+    out.tools = await client.listTools();
+    out.prompts = await client.listPrompts();
+    out.resources = await client.listResources();
+    const read = await client.readResource({ uri: 'ui://tripcanvas/view.html' });
+    out.resourceMeta = read.contents.map(({ text: _text, ...rest }) => rest);
+    out.calls = [];
+    for (const [name, args] of CALLS) {
+      (out.calls as unknown[]).push({ name, args, result: await client.callTool({ name, arguments: args }) });
+    }
+    return out;
+  } finally {
+    await client.close();
+  }
+}
+
+test('with the live adapters off, every answer is byte-identical to the snapshot from before they existed', async () => {
+  const now = JSON.stringify(await record(), null, 1);
+  if (process.env.UPDATE_SNAPSHOTS === '1' || !existsSync(SNAPSHOT)) {
+    writeFileSync(SNAPSHOT, `${now}\n`);
+    return;
+  }
+  const was = readFileSync(SNAPSHOT, 'utf8').replace(/\r\n/g, '\n').trimEnd();
+  if (now !== was) {
+    // Point at the first difference rather than printing two large documents.
+    let i = 0;
+    while (i < now.length && now[i] === was[i]) i++;
+    assert.fail(`output changed at character ${i}:\n  was: ${JSON.stringify(was.slice(Math.max(0, i - 80), i + 80))}\n  now: ${JSON.stringify(now.slice(Math.max(0, i - 80), i + 80))}`);
+  }
+});
+
+test('the view resource declares no outside origin, so the host keeps connect-src \'none\'', async () => {
+  const r = await record();
+  for (const c of r.resourceMeta as Array<{ _meta?: { ui?: { csp?: unknown } } }>) {
+    assert.equal(c._meta?.ui?.csp, undefined, 'the view must not ask the host for any network origin');
+  }
+});

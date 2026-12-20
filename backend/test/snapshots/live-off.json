@@ -1,0 +1,3699 @@
+{
+ "tools": {
+  "tools": [
+   {
+    "name": "plan_trip",
+    "title": "Plan a trip",
+    "description": "Build a day-by-day itinerary with route, timings and a budget for one or more cities, shown on an interactive globe. Works offline from a curated dataset. Covered cities: Amsterdam, Athens, Auckland, Bali, Bangkok, Barcelona, Beijing, Budapest, Buenos Aires, Busan, Cairo, Cape Town, Cartagena, Chiang Mai, Chicago, Copenhagen, Cusco, Dubai, Dubrovnik, Edinburgh, Fez, Florence, Hanoi, Havana, Ho Chi Minh City, Hong Kong, Istanbul, Jaipur, Jerusalem, Kathmandu, Kuala Lumpur, Kyoto, Lisbon, London, Los Angeles, Madrid, Marrakech, Melbourne, Mexico City, Miami, Mumbai, Munich, New York, Osaka, Paris, Petra, Porto, Prague, Queenstown, Reykjavik, Rio de Janeiro, Rome, San Francisco, Santorini, Seoul, Seville, Shanghai, Siem Reap, Singapore, Sydney, Taipei, Tokyo, Vancouver, Venice, Vienna, Zanzibar.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "destinations": {
+       "anyOf": [
+        {
+         "minItems": 1,
+         "maxItems": 12,
+         "type": "array",
+         "items": {
+          "anyOf": [
+           {
+            "type": "string",
+            "maxLength": 200
+           },
+           {
+            "type": "object",
+            "properties": {
+             "query": {
+              "type": "string",
+              "maxLength": 200
+             },
+             "days": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+             }
+            },
+            "required": [
+             "query"
+            ]
+           }
+          ]
+         }
+        },
+        {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 2000
+        }
+       ],
+       "description": "Cities to visit: names such as Tokyo, objects with a fixed number of days, or text like \"Tokyo, Kyoto and Osaka\". A country (\"Italy\", \"USA\") also works: alone with enough days it becomes a tour of its covered cities, otherwise its best-covered city is used and the result says which."
+      },
+      "days": {
+       "description": "Total trip length. Omit to use the ideal stay per city.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 60
+      },
+      "travelers": {
+       "description": "Number of people. Default 2.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 12
+      },
+      "style": {
+       "description": "Budget tier. Omit to let budgetUSD pick it, or default to mid.",
+       "type": "string",
+       "enum": [
+        "budget",
+        "mid",
+        "luxury"
+       ]
+      },
+      "budgetUSD": {
+       "description": "Total budget for the whole group in US dollars.",
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pace": {
+       "type": "string",
+       "enum": [
+        "relaxed",
+        "balanced",
+        "packed"
+       ]
+      },
+      "interests": {
+       "description": "For example food, history, nature, art, nightlife, as a list or as text. Everyday words such as temples, museums, beaches or kids are understood; anything that matches no sight is reported in the warnings.",
+       "anyOf": [
+        {
+         "maxItems": 40,
+         "type": "array",
+         "items": {
+          "type": "string",
+          "maxLength": 200
+         }
+        },
+        {
+         "type": "string",
+         "minLength": 0,
+         "maxLength": 2000
+        }
+       ]
+      },
+      "startDate": {
+       "description": "First day as YYYY-MM-DD.",
+       "type": "string",
+       "maxLength": 200
+      },
+      "month": {
+       "description": "Travel month 1-12 when no start date is known.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 12
+      },
+      "optimizeRoute": {
+       "description": "Reorder stops to cut backtracking. Default true; the first stop stays first.",
+       "type": "boolean"
+      },
+      "travelMode": {
+       "description": "How to travel between cities. \"train\" takes the train wherever one exists (most of Europe, Japan, Korea, China), even when a flight would be quicker; the flight stays on each leg as the alternative. Default auto.",
+       "type": "string",
+       "enum": [
+        "auto",
+        "train"
+       ]
+      },
+      "excludePois": {
+       "description": "Point-of-interest ids to leave out.",
+       "maxItems": 200,
+       "type": "array",
+       "items": {
+        "type": "string",
+        "maxLength": 200
+       }
+      },
+      "order": {
+       "description": "Your own order of days and stops per city, as the TripCanvas view sends it when the user moves a day or a stop. Leave it out to let the planner order them; keep it from the trip's echoed request to keep the user's order. Times, travel and the budget are re-planned for the new order.",
+       "maxItems": 12,
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Destination id, as in the trip's cities."
+         },
+         "days": {
+          "maxItems": 60,
+          "type": "array",
+          "items": {
+           "maxItems": 24,
+           "type": "array",
+           "items": {
+            "type": "string",
+            "maxLength": 200
+           }
+          },
+          "description": "The city's days in order; each lists sight ids in visiting order."
+         }
+        },
+        "required": [
+         "city",
+         "days"
+        ]
+       }
+      }
+     },
+     "required": [
+      "destinations"
+     ],
+     "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "annotations": {
+     "readOnlyHint": true,
+     "openWorldHint": false
+    },
+    "_meta": {
+     "ui": {
+      "resourceUri": "ui://tripcanvas/view.html"
+     },
+     "ui/resourceUri": "ui://tripcanvas/view.html"
+    }
+   },
+   {
+    "name": "explore_destinations",
+    "title": "Explore destinations",
+    "description": "Suggest where to go, ranked by travel month, interests and daily budget, shown as pins on an interactive globe.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "month": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 12
+      },
+      "interests": {
+       "anyOf": [
+        {
+         "maxItems": 40,
+         "type": "array",
+         "items": {
+          "type": "string",
+          "maxLength": 200
+         }
+        },
+        {
+         "type": "string",
+         "minLength": 0,
+         "maxLength": 2000
+        }
+       ]
+      },
+      "maxDailyUSD": {
+       "description": "Cap on cost per person per day.",
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "region": {
+       "type": "string",
+       "enum": [
+        "asia",
+        "europe",
+        "americas",
+        "africa",
+        "middle-east",
+        "oceania"
+       ]
+      },
+      "style": {
+       "type": "string",
+       "enum": [
+        "budget",
+        "mid",
+        "luxury"
+       ]
+      },
+      "limit": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 24
+      }
+     },
+     "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "annotations": {
+     "readOnlyHint": true,
+     "openWorldHint": false
+    },
+    "_meta": {
+     "ui": {
+      "resourceUri": "ui://tripcanvas/view.html"
+     },
+     "ui/resourceUri": "ui://tripcanvas/view.html"
+    }
+   },
+   {
+    "name": "get_destination",
+    "title": "Destination details",
+    "description": "Full details for one city: climate by month, daily costs, points of interest and tips.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string",
+       "maxLength": 200,
+       "description": "City name or id, for example Lisbon."
+      }
+     },
+     "required": [
+      "name"
+     ],
+     "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "annotations": {
+     "readOnlyHint": true,
+     "openWorldHint": false
+    }
+   },
+   {
+    "name": "export_trip",
+    "title": "Export a trip",
+    "description": "Export an itinerary as Markdown or as an iCalendar (.ics) file. Takes the same arguments as plan_trip plus a format. The calendar needs a startDate.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "destinations": {
+       "anyOf": [
+        {
+         "minItems": 1,
+         "maxItems": 12,
+         "type": "array",
+         "items": {
+          "anyOf": [
+           {
+            "type": "string",
+            "maxLength": 200
+           },
+           {
+            "type": "object",
+            "properties": {
+             "query": {
+              "type": "string",
+              "maxLength": 200
+             },
+             "days": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+             }
+            },
+            "required": [
+             "query"
+            ]
+           }
+          ]
+         }
+        },
+        {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 2000
+        }
+       ],
+       "description": "Cities to visit: names such as Tokyo, objects with a fixed number of days, or text like \"Tokyo, Kyoto and Osaka\". A country (\"Italy\", \"USA\") also works: alone with enough days it becomes a tour of its covered cities, otherwise its best-covered city is used and the result says which."
+      },
+      "days": {
+       "description": "Total trip length. Omit to use the ideal stay per city.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 60
+      },
+      "travelers": {
+       "description": "Number of people. Default 2.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 12
+      },
+      "style": {
+       "description": "Budget tier. Omit to let budgetUSD pick it, or default to mid.",
+       "type": "string",
+       "enum": [
+        "budget",
+        "mid",
+        "luxury"
+       ]
+      },
+      "budgetUSD": {
+       "description": "Total budget for the whole group in US dollars.",
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pace": {
+       "type": "string",
+       "enum": [
+        "relaxed",
+        "balanced",
+        "packed"
+       ]
+      },
+      "interests": {
+       "description": "For example food, history, nature, art, nightlife, as a list or as text. Everyday words such as temples, museums, beaches or kids are understood; anything that matches no sight is reported in the warnings.",
+       "anyOf": [
+        {
+         "maxItems": 40,
+         "type": "array",
+         "items": {
+          "type": "string",
+          "maxLength": 200
+         }
+        },
+        {
+         "type": "string",
+         "minLength": 0,
+         "maxLength": 2000
+        }
+       ]
+      },
+      "startDate": {
+       "description": "First day as YYYY-MM-DD.",
+       "type": "string",
+       "maxLength": 200
+      },
+      "month": {
+       "description": "Travel month 1-12 when no start date is known.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 12
+      },
+      "optimizeRoute": {
+       "description": "Reorder stops to cut backtracking. Default true; the first stop stays first.",
+       "type": "boolean"
+      },
+      "travelMode": {
+       "description": "How to travel between cities. \"train\" takes the train wherever one exists (most of Europe, Japan, Korea, China), even when a flight would be quicker; the flight stays on each leg as the alternative. Default auto.",
+       "type": "string",
+       "enum": [
+        "auto",
+        "train"
+       ]
+      },
+      "excludePois": {
+       "description": "Point-of-interest ids to leave out.",
+       "maxItems": 200,
+       "type": "array",
+       "items": {
+        "type": "string",
+        "maxLength": 200
+       }
+      },
+      "order": {
+       "description": "Your own order of days and stops per city, as the TripCanvas view sends it when the user moves a day or a stop. Leave it out to let the planner order them; keep it from the trip's echoed request to keep the user's order. Times, travel and the budget are re-planned for the new order.",
+       "maxItems": 12,
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Destination id, as in the trip's cities."
+         },
+         "days": {
+          "maxItems": 60,
+          "type": "array",
+          "items": {
+           "maxItems": 24,
+           "type": "array",
+           "items": {
+            "type": "string",
+            "maxLength": 200
+           }
+          },
+          "description": "The city's days in order; each lists sight ids in visiting order."
+         }
+        },
+        "required": [
+         "city",
+         "days"
+        ]
+       }
+      },
+      "format": {
+       "type": "string",
+       "enum": [
+        "markdown",
+        "ics"
+       ],
+       "description": "markdown for a readable document, ics for a calendar file."
+      }
+     },
+     "required": [
+      "destinations",
+      "format"
+     ],
+     "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "annotations": {
+     "readOnlyHint": true,
+     "openWorldHint": false
+    }
+   }
+  ]
+ },
+ "prompts": {
+  "prompts": [
+   {
+    "name": "plan-a-trip",
+    "title": "Plan a trip",
+    "description": "A day-by-day itinerary with route and budget, planned from the offline dataset.",
+    "arguments": [
+     {
+      "name": "destinations",
+      "description": "Cities, for example Tokyo, Kyoto and Osaka",
+      "required": true
+     },
+     {
+      "name": "days",
+      "description": "Trip length in days",
+      "required": false
+     },
+     {
+      "name": "details",
+      "description": "Travelers, budget, dates and interests",
+      "required": false
+     }
+    ]
+   },
+   {
+    "name": "where-to-go",
+    "title": "Where should I go?",
+    "description": "Rank destinations by travel month, interests and daily budget.",
+    "arguments": [
+     {
+      "name": "month",
+      "description": "Travel month, for example October",
+      "required": false
+     },
+     {
+      "name": "interests",
+      "description": "For example food, history, nature",
+      "required": false
+     },
+     {
+      "name": "budget",
+      "description": "Daily budget per person in US dollars",
+      "required": false
+     }
+    ]
+   }
+  ]
+ },
+ "resources": {
+  "resources": [
+   {
+    "name": "TripCanvas View",
+    "uri": "ui://tripcanvas/view.html",
+    "description": "Interactive globe, itinerary and budget view for TripCanvas.",
+    "mimeType": "text/html;profile=mcp-app"
+   }
+  ]
+ },
+ "resourceMeta": [
+  {
+   "uri": "ui://tripcanvas/view.html",
+   "mimeType": "text/html;profile=mcp-app"
+  }
+ ],
+ "calls": [
+  {
+   "name": "plan_trip",
+   "args": {
+    "destinations": [
+     "Tokyo",
+     "Kyoto"
+    ],
+    "days": 6,
+    "startDate": "2027-04-12",
+    "interests": [
+     "food"
+    ]
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "6 days in Tokyo & Kyoto for 2 (balanced pace, mid budget).\nEstimated total: $2,057, about $171 per person per day.\nDay 1 - Tokyo: Tsukiji, Ueno & more. 09:00 Tsukiji Outer Market; 10:55 Ameyoko Market; 20:00 Shinjuku Golden Gai\nDay 2 - Tokyo: Asakusa, Marunouchi & more. 09:00 Senso-ji Temple; 10:55 Imperial Palace East Gardens; 13:50 Tokyo National Museum; 16:35 Yanaka Old Town and Yanaka Ginza\nDay 3 - Tokyo: Harajuku, Shinjuku & more. 09:00 Meiji Shrine; 10:45 Shinjuku Gyoen National Garden; 13:30 Harajuku and Omotesando; 18:00 Shibuya Crossing\nDay 4 - Kyoto: Nakagyo & Pontocho [train from Tokyo, about 2.7 h]. 11:45 Nijo Castle; 13:35 Nishiki Market; 18:00 Pontocho Alley\nDay 5 - Kyoto: Fushimi, Sakyo & more. 09:00 Fushimi Inari Taisha; 12:00 Philosopher's Path; 14:20 Kiyomizu-dera; 18:00 Gion District\nDay 6 - Kyoto: Kita, Arashiyama & more. 09:00 Kinkaku-ji (Golden Pavilion); 10:30 Tenryu-ji; 11:35 Arashiyama Bamboo Grove; 15:20 Ginkaku-ji (Silver Pavilion)\nCosts and times are planning estimates from an offline dataset, not live prices. 826 of 888 sights are checked against a source; the rest, and all train times, are unverified estimates."
+     }
+    ],
+    "structuredContent": {
+     "kind": "trip",
+     "id": "185qc8w",
+     "title": "6 days in Tokyo & Kyoto",
+     "totalDays": 6,
+     "travelers": 2,
+     "pace": "balanced",
+     "startDate": "2027-04-12",
+     "endDate": "2027-04-17",
+     "cities": [
+      {
+       "id": "tokyo",
+       "name": "Tokyo",
+       "country": "Japan",
+       "countryCode": "JP",
+       "lat": 35.6812,
+       "lon": 139.7671,
+       "days": 3,
+       "tagline": "Neon crossings, quiet shrines and a bottomless food scene in one vast, orderly city.",
+       "bestMonths": [
+        3,
+        4,
+        5,
+        10,
+        11
+       ],
+       "inSeason": true,
+       "weather": {
+        "month": 4,
+        "avgHighC": 19,
+        "rainyDays": 10
+       }
+      },
+      {
+       "id": "kyoto",
+       "name": "Kyoto",
+       "country": "Japan",
+       "countryCode": "JP",
+       "lat": 35.0116,
+       "lon": 135.7681,
+       "days": 3,
+       "tagline": "A thousand years of temples, gardens and geisha lanes in Japan's old imperial capital.",
+       "bestMonths": [
+        3,
+        4,
+        5,
+        10,
+        11
+       ],
+       "inSeason": true,
+       "weather": {
+        "month": 4,
+        "avgHighC": 20,
+        "rainyDays": 10
+       }
+      }
+     ],
+     "legs": [
+      {
+       "fromId": "tokyo",
+       "toId": "kyoto",
+       "from": "Tokyo",
+       "to": "Kyoto",
+       "distanceKm": 370,
+       "mode": "train",
+       "hours": 2.7,
+       "costUSD": 53,
+       "co2Kg": 13,
+       "alternatives": [
+        {
+         "mode": "flight",
+         "hours": 3,
+         "costUSD": 80,
+         "co2Kg": 67
+        }
+       ]
+      }
+     ],
+     "days": [
+      {
+       "day": 1,
+       "date": "2027-04-12",
+       "destinationId": "tokyo",
+       "city": "Tokyo",
+       "title": "Tsukiji, Ueno & more",
+       "stops": [
+        {
+         "poiId": "tokyo-tsukiji-outer-market",
+         "name": "Tsukiji Outer Market",
+         "category": "market",
+         "lat": 35.6655,
+         "lon": 139.7707,
+         "slot": "morning",
+         "start": "09:00",
+         "end": "10:30",
+         "durationHours": 1.5,
+         "costUSD": 20,
+         "neighborhood": "Tsukiji",
+         "blurb": "Lanes of seafood, tamagoyaki and knife stalls left after the wholesale move; most shops close by early afternoon."
+        },
+        {
+         "poiId": "tokyo-ameyoko",
+         "name": "Ameyoko Market",
+         "category": "market",
+         "lat": 35.7105,
+         "lon": 139.7745,
+         "slot": "morning",
+         "start": "10:55",
+         "end": "11:55",
+         "durationHours": 1,
+         "costUSD": 10,
+         "neighborhood": "Ueno",
+         "blurb": "Open-air market along the rail viaduct from Ueno to Okachimachi: snacks, seafood and bargain clothes; liveliest late afternoon."
+        },
+        {
+         "poiId": "tokyo-golden-gai",
+         "name": "Shinjuku Golden Gai",
+         "category": "nightlife",
+         "lat": 35.694,
+         "lon": 139.7047,
+         "slot": "evening",
+         "start": "20:00",
+         "end": "22:00",
+         "durationHours": 2,
+         "costUSD": 25,
+         "neighborhood": "Shinjuku",
+         "blurb": "Six alleys of tiny bars seating under ten people each; many charge a cover, so check the sign at the door."
+        }
+       ],
+       "walkKm": 0,
+       "costUSD": 55
+      },
+      {
+       "day": 2,
+       "date": "2027-04-13",
+       "destinationId": "tokyo",
+       "city": "Tokyo",
+       "title": "Asakusa, Marunouchi & more",
+       "stops": [
+        {
+         "poiId": "tokyo-sensoji",
+         "name": "Senso-ji Temple",
+         "category": "temple",
+         "lat": 35.7148,
+         "lon": 139.7967,
+         "slot": "morning",
+         "start": "09:00",
+         "end": "10:30",
+         "durationHours": 1.5,
+         "costUSD": 0,
+         "neighborhood": "Asakusa",
+         "blurb": "Tokyo's oldest temple, reached via the Nakamise stall street; arrive before 9am or after dark for thinner crowds."
+        },
+        {
+         "poiId": "tokyo-imperial-palace-east-gardens",
+         "name": "Imperial Palace East Gardens",
+         "category": "nature",
+         "lat": 35.6857,
+         "lon": 139.757,
+         "slot": "morning",
+         "start": "10:55",
+         "end": "12:25",
+         "durationHours": 1.5,
+         "costUSD": 0,
+         "neighborhood": "Marunouchi",
+         "blurb": "Free gardens on the old Edo Castle grounds with moats and keep foundations; closed Mondays and Fridays, enter via Otemon Gate."
+        },
+        {
+         "poiId": "tokyo-national-museum",
+         "name": "Tokyo National Museum",
+         "category": "museum",
+         "lat": 35.7188,
+         "lon": 139.7765,
+         "slot": "afternoon",
+         "start": "13:50",
+         "end": "16:20",
+         "durationHours": 2.5,
+         "costUSD": 7,
+         "neighborhood": "Ueno",
+         "blurb": "Japan's largest collection of samurai armour, ukiyo-e and Buddhist art in Ueno Park; closed most Mondays."
+        },
+        {
+         "poiId": "tokyo-yanaka",
+         "name": "Yanaka Old Town and Yanaka Ginza",
+         "category": "neighborhood",
+         "lat": 35.7277,
+         "lon": 139.7658,
+         "slot": "afternoon",
+         "start": "16:35",
+         "end": "18:35",
+         "durationHours": 2,
+         "costUSD": 0,
+         "neighborhood": "Yanaka",
+         "blurb": "Low-rise old-town quarter of temples, a large cemetery and the Yanaka Ginza shopping lane; a 20-minute walk north of Ueno Park."
+        }
+       ],
+       "walkKm": 1.4,
+       "costUSD": 7
+      },
+      {
+       "day": 3,
+       "date": "2027-04-14",
+       "destinationId": "tokyo",
+       "city": "Tokyo",
+       "title": "Harajuku, Shinjuku & more",
+       "stops": [
+        {
+         "poiId": "tokyo-meiji-shrine",
+         "name": "Meiji Shrine",
+         "category": "temple",
+         "lat": 35.6764,
+         "lon": 139.6993,
+         "slot": "morning",
+         "start": "09:00",
+         "end": "10:30",
+         "durationHours": 1.5,
+         "costUSD": 0,
+         "neighborhood": "Harajuku",
+         "blurb": "Shinto shrine in a 70-hectare planted forest beside Harajuku; the gravel walk from the torii takes 10 minutes."
+        },
+        {
+         "poiId": "tokyo-shinjuku-gyoen",
+         "name": "Shinjuku Gyoen National Garden",
+         "category": "nature",
+         "lat": 35.6852,
+         "lon": 139.71,
+         "slot": "morning",
+         "start": "10:45",
+         "end": "12:15",
+         "durationHours": 1.5,
+         "costUSD": 3.5,
+         "neighborhood": "Shinjuku",
+         "blurb": "Large landscaped garden with Japanese, French and English sections; closed Mondays, no alcohol allowed inside."
+        },
+        {
+         "poiId": "tokyo-harajuku-omotesando",
+         "name": "Harajuku and Omotesando",
+         "category": "neighborhood",
+         "lat": 35.6712,
+         "lon": 139.7046,
+         "slot": "afternoon",
+         "start": "13:30",
+         "end": "15:30",
+         "durationHours": 2,
+         "costUSD": 0,
+         "neighborhood": "Harajuku",
+         "blurb": "Teen-fashion Takeshita Street and the tree-lined Omotesando avenue of flagship stores; begins opposite Harajuku Station."
+        },
+        {
+         "poiId": "tokyo-shibuya-crossing",
+         "name": "Shibuya Crossing",
+         "category": "landmark",
+         "lat": 35.6595,
+         "lon": 139.7005,
+         "slot": "evening",
+         "start": "18:00",
+         "end": "19:00",
+         "durationHours": 1,
+         "costUSD": 0,
+         "neighborhood": "Shibuya",
+         "blurb": "The famous scramble intersection; watch it from the station walkways, then cross it yourself after dusk."
+        }
+       ],
+       "walkKm": 4.4,
+       "costUSD": 4
+      },
+      {
+       "day": 4,
+       "date": "2027-04-15",
+       "destinationId": "kyoto",
+       "city": "Kyoto",
+       "title": "Nakagyo & Pontocho",
+       "stops": [
+        {
+         "poiId": "kyoto-nijo-castle",
+         "name": "Nijo Castle",
+         "category": "landmark",
+         "lat": 35.0142,
+         "lon": 135.7481,
+         "slot": "morning",
+         "start": "11:45",
+         "end": "13:15",
+         "durationHours": 1.5,
+         "costUSD": 9,
+         "neighborhood": "Nakagyo",
+         "blurb": "Shogun's 1603 castle with painted screens and squeaking nightingale floors; allow time for the palace gardens."
+        },
+        {
+         "poiId": "kyoto-nishiki-market",
+         "name": "Nishiki Market",
+         "category": "market",
+         "lat": 35.005,
+         "lon": 135.7649,
+         "slot": "afternoon",
+         "start": "13:35",
+         "end": "15:05",
+         "durationHours": 1.5,
+         "costUSD": 15,
+         "neighborhood": "Nakagyo",
+         "blurb": "Covered five-block market of pickles, tofu, sweets and skewers; eat at the stall, not while walking."
+        },
+        {
+         "poiId": "kyoto-pontocho",
+         "name": "Pontocho Alley",
+         "category": "food",
+         "lat": 35.0056,
+         "lon": 135.771,
+         "slot": "evening",
+         "start": "18:00",
+         "end": "20:00",
+         "durationHours": 2,
+         "costUSD": 40,
+         "neighborhood": "Pontocho",
+         "blurb": "Narrow lantern-lit alley of restaurants by the Kamo River; in summer many open riverside kawayuka decks."
+        }
+       ],
+       "walkKm": 2.4,
+       "costUSD": 64,
+       "travel": {
+        "fromId": "tokyo",
+        "toId": "kyoto",
+        "from": "Tokyo",
+        "to": "Kyoto",
+        "distanceKm": 370,
+        "mode": "train",
+        "hours": 2.7,
+        "costUSD": 53,
+        "co2Kg": 13,
+        "alternatives": [
+         {
+          "mode": "flight",
+          "hours": 3,
+          "costUSD": 80,
+          "co2Kg": 67
+         }
+        ]
+       }
+      },
+      {
+       "day": 5,
+       "date": "2027-04-16",
+       "destinationId": "kyoto",
+       "city": "Kyoto",
+       "title": "Fushimi, Sakyo & more",
+       "stops": [
+        {
+         "poiId": "kyoto-fushimi-inari",
+         "name": "Fushimi Inari Taisha",
+         "category": "temple",
+         "lat": 34.9671,
+         "lon": 135.7727,
+         "slot": "morning",
+         "start": "09:00",
+         "end": "11:30",
+         "durationHours": 2.5,
+         "costUSD": 0,
+         "neighborhood": "Fushimi",
+         "blurb": "Thousands of vermilion torii gates climbing Mt Inari; start before 8am, the full loop takes about two hours."
+        },
+        {
+         "poiId": "kyoto-philosophers-path",
+         "name": "Philosopher's Path",
+         "category": "nature",
+         "lat": 35.021,
+         "lon": 135.7945,
+         "slot": "afternoon",
+         "start": "12:00",
+         "end": "13:00",
+         "durationHours": 1,
+         "costUSD": 0,
+         "neighborhood": "Sakyo",
+         "blurb": "2 km canal-side path under cherry trees linking Ginkaku-ji and Nanzen-ji; allow 40 minutes one way, more with temple stops."
+        },
+        {
+         "poiId": "kyoto-kiyomizudera",
+         "name": "Kiyomizu-dera",
+         "category": "temple",
+         "lat": 34.9949,
+         "lon": 135.785,
+         "slot": "afternoon",
+         "start": "14:20",
+         "end": "15:50",
+         "durationHours": 1.5,
+         "costUSD": 3.5,
+         "neighborhood": "Higashiyama",
+         "blurb": "Hillside temple with a wooden stage built without nails; approach through the Sannenzaka lanes, opens at 6am."
+        },
+        {
+         "poiId": "kyoto-gion",
+         "name": "Gion District",
+         "category": "neighborhood",
+         "lat": 35.0037,
+         "lon": 135.7751,
+         "slot": "evening",
+         "start": "18:00",
+         "end": "19:30",
+         "durationHours": 1.5,
+         "costUSD": 0,
+         "neighborhood": "Gion",
+         "blurb": "Geisha district of wooden teahouses around Hanamikoji; stay on public streets, private alleys ban photography."
+        }
+       ],
+       "walkKm": 1.3,
+       "costUSD": 4
+      },
+      {
+       "day": 6,
+       "date": "2027-04-17",
+       "destinationId": "kyoto",
+       "city": "Kyoto",
+       "title": "Kita, Arashiyama & more",
+       "stops": [
+        {
+         "poiId": "kyoto-kinkakuji",
+         "name": "Kinkaku-ji (Golden Pavilion)",
+         "category": "temple",
+         "lat": 35.0394,
+         "lon": 135.7292,
+         "slot": "morning",
+         "start": "09:00",
+         "end": "10:00",
+         "durationHours": 1,
+         "costUSD": 3.5,
+         "neighborhood": "Kita",
+         "blurb": "Zen temple whose top two floors are covered in gold leaf, reflected in a pond; a one-way path, about 45 minutes."
+        },
+        {
+         "poiId": "kyoto-tenryuji",
+         "name": "Tenryu-ji",
+         "category": "temple",
+         "lat": 35.0157,
+         "lon": 135.6738,
+         "slot": "morning",
+         "start": "10:30",
+         "end": "11:30",
+         "durationHours": 1,
+         "costUSD": 3.5,
+         "neighborhood": "Arashiyama",
+         "blurb": "Zen temple with a 14th-century pond garden; its north gate opens straight into the Arashiyama bamboo grove."
+        },
+        {
+         "poiId": "kyoto-arashiyama-bamboo-grove",
+         "name": "Arashiyama Bamboo Grove",
+         "category": "nature",
+         "lat": 35.017,
+         "lon": 135.6713,
+         "slot": "morning",
+         "start": "11:35",
+         "end": "13:35",
+         "durationHours": 2,
+         "costUSD": 0,
+         "neighborhood": "Arashiyama",
+         "blurb": "Short path through towering bamboo behind Tenryu-ji; come at sunrise, by 10am it is shoulder to shoulder."
+        },
+        {
+         "poiId": "kyoto-ginkakuji",
+         "name": "Ginkaku-ji (Silver Pavilion)",
+         "category": "temple",
+         "lat": 35.027,
+         "lon": 135.7982,
+         "slot": "afternoon",
+         "start": "15:20",
+         "end": "16:20",
+         "durationHours": 1,
+         "costUSD": 3.5,
+         "neighborhood": "Sakyo",
+         "blurb": "Zen temple with a moss garden and raked sand cone at the north end of the Philosopher's Path; quietest right at opening."
+        }
+       ],
+       "walkKm": 0.3,
+       "costUSD": 11
+      }
+     ],
+     "budget": {
+      "tier": "mid",
+      "currency": "USD",
+      "travelers": 2,
+      "total": 2057,
+      "perPerson": 1029,
+      "perPersonPerDay": 171,
+      "breakdown": {
+       "stay": 830,
+       "food": 690,
+       "localTransport": 144,
+       "activities": 287,
+       "intercity": 106
+      },
+      "byCity": [
+       {
+        "id": "tokyo",
+        "name": "Tokyo",
+        "total": 1073
+       },
+       {
+        "id": "kyoto",
+        "name": "Kyoto",
+        "total": 984
+       }
+      ],
+      "alternatives": {
+       "budget": 1033,
+       "mid": 2057,
+       "luxury": 6067
+      }
+     },
+     "totals": {
+      "distanceKm": 370,
+      "co2Kg": 13,
+      "stops": 22,
+      "walkKm": 9.8
+     },
+     "tips": [
+      "Tokyo: Load a Suica or Pasmo card (or add one to your phone) for all trains, subways, buses and convenience stores.",
+      "Tokyo: Trains stop around midnight and restart near 5am; taxis are costly, so check your last train time.",
+      "Kyoto: Buses are slow and crowded; use the subway, JR and Keihan lines where you can and walk between nearby temples.",
+      "Kyoto: Visit big-name temples at opening time or in the last hour; midday crowds are heavy in April and November."
+     ],
+     "warnings": [],
+     "request": {
+      "destinations": [
+       {
+        "query": "tokyo",
+        "days": 3
+       },
+       {
+        "query": "kyoto",
+        "days": 3
+       }
+      ],
+      "travelers": 2,
+      "pace": "balanced",
+      "interests": [
+       "food"
+      ],
+      "startDate": "2027-04-12",
+      "month": 4,
+      "optimizeRoute": false,
+      "excludePois": []
+     },
+     "dataQuality": {
+      "estimates": true,
+      "verifiedSights": 826,
+      "totalSights": 888,
+      "railTimesVerified": false
+     }
+    }
+   }
+  },
+  {
+   "name": "plan_trip",
+   "args": {
+    "destinations": "Lisbon and Porto",
+    "month": 5,
+    "travelers": 3,
+    "budgetUSD": 2500
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "7 days in Lisbon & Porto for 3 (balanced pace, budget budget).\nEstimated total: $1,830, about $87 per person per day.\nDay 1 - Lisbon: Belem & Bairro Alto. 09:00 Belem Tower; 10:15 Jeronimos Monastery; 11:50 Pasteis de Belem; 20:00 Bairro Alto\nDay 2 - Lisbon: Martim Moniz, Alfama & more. 09:00 Tram 28; 10:10 Alfama; 13:20 Sao Jorge Castle; 18:00 Miradouro da Senhora do Monte\nDay 3 - Lisbon: Sintra. 09:30 Sintra and Pena Palace. Day trip: leave Lisbon by about 08:45 (about 0.5 h each way).\nDay 4 - Lisbon: Baixa, Estrela & more. 09:00 Praca do Comercio and Baixa; 10:50 Estrela Basilica and Garden; 13:15 Carmo Convent; 14:35 National Tile Museum (Museu Nacional do Azulejo); 18:00 Time Out Market\nDay 5 - Porto: Ribeira [train from Lisbon, about 3.4 h]. 13:25 Dom Luis I Bridge\nDay 6 - Porto: Cedofeita, Se & more. 09:00 Livraria Lello; 10:10 Sao Bento Station; 10:45 Clerigos Tower; 18:00 Foz do Douro\nDay 7 - Porto: Se, Baixa & more. 09:00 Porto Cathedral; 10:15 Mercado do Bolhao; 11:35 Palacio da Bolsa; 12:45 Port Wine Cellars of Gaia; 18:00 Ribeira\nCosts and times are planning estimates from an offline dataset, not live prices. 826 of 888 sights are checked against a source; the rest, and all train times, are unverified estimates."
+     }
+    ],
+    "structuredContent": {
+     "kind": "trip",
+     "id": "1oaz75y",
+     "title": "7 days in Lisbon & Porto",
+     "totalDays": 7,
+     "travelers": 3,
+     "pace": "balanced",
+     "cities": [
+      {
+       "id": "lisbon",
+       "name": "Lisbon",
+       "country": "Portugal",
+       "countryCode": "PT",
+       "lat": 38.7223,
+       "lon": -9.1393,
+       "days": 4,
+       "tagline": "Sun-washed hills, tiled facades and custard tarts by the Tagus.",
+       "bestMonths": [
+        4,
+        5,
+        6,
+        9,
+        10
+       ],
+       "inSeason": true,
+       "weather": {
+        "month": 5,
+        "avgHighC": 22,
+        "rainyDays": 6
+       }
+      },
+      {
+       "id": "porto",
+       "name": "Porto",
+       "country": "Portugal",
+       "countryCode": "PT",
+       "lat": 41.1579,
+       "lon": -8.6291,
+       "days": 3,
+       "tagline": "Port wine cellars, tiled churches and a riverfront that glows at sunset.",
+       "bestMonths": [
+        4,
+        5,
+        6,
+        9,
+        10
+       ],
+       "inSeason": true,
+       "weather": {
+        "month": 5,
+        "avgHighC": 20,
+        "rainyDays": 9
+       }
+      }
+     ],
+     "legs": [
+      {
+       "fromId": "lisbon",
+       "toId": "porto",
+       "from": "Lisbon",
+       "to": "Porto",
+       "distanceKm": 274,
+       "mode": "train",
+       "hours": 3.4,
+       "costUSD": 34,
+       "co2Kg": 10,
+       "alternatives": [
+        {
+         "mode": "flight",
+         "hours": 2.8,
+         "costUSD": 58,
+         "co2Kg": 49
+        }
+       ]
+      }
+     ],
+     "days": [
+      {
+       "day": 1,
+       "destinationId": "lisbon",
+       "city": "Lisbon",
+       "title": "Belem & Bairro Alto",
+       "stops": [
+        {
+         "poiId": "lisbon-belem-tower",
+         "name": "Belem Tower",
+         "category": "landmark",
+         "lat": 38.6916,
+         "lon": -9.216,
+         "slot": "morning",
+         "start": "09:00",
+         "end": "10:00",
+         "durationHours": 1,
+         "costUSD": 9,
+         "neighborhood": "Belem",
+         "blurb": "16th-century river fortress that watched the caravels leave; go early to beat the queue."
+        },
+        {
+         "poiId": "lisbon-jeronimos-monastery",
+         "name": "Jeronimos Monastery",
+         "category": "landmark",
+         "lat": 38.6979,
+         "lon": -9.2068,
+         "slot": "morning",
+         "start": "10:15",
+         "end": "11:45",
+         "durationHours": 1.5,
+         "costUSD": 19,
+         "neighborhood": "Belem",
+         "blurb": "Manueline monastery with a lace-like stone cloister and Vasco da Gama's tomb; the church is free, the cloister is ticketed."
+        },
+        {
+         "poiId": "lisbon-pasteis-de-belem",
+         "name": "Pasteis de Belem",
+         "category": "food",
+         "lat": 38.6975,
+         "lon": -9.2032,
+         "slot": "morning",
+         "start": "11:50",
+         "end": "12:20",
+         "durationHours": 0.5,
+         "costUSD": 6,
+         "neighborhood": "Belem",
+         "blurb": "Bakery selling the original custard tarts since 1837; skip the takeaway queue and sit in the large dining rooms inside."
+        },
+        {
+         "poiId": "lisbon-bairro-alto",
+         "name": "Bairro Alto",
+         "category": "nightlife",
+         "lat": 38.7128,
+         "lon": -9.1455,
+         "slot": "evening",
+         "start": "20:00",
+         "end": "22:30",
+         "durationHours": 2.5,
+         "costUSD": 20,
+         "neighborhood": "Bairro Alto",
+         "blurb": "Grid of hilltop lanes that fills with bar-hoppers after 22:00; start with the view from Sao Pedro de Alcantara garden at dusk."
+        }
+       ],
+       "walkKm": 1.4,
+       "costUSD": 54
+      },
+      {
+       "day": 2,
+       "destinationId": "lisbon",
+       "city": "Lisbon",
+       "title": "Martim Moniz, Alfama & more",
+       "stops": [
+        {
+         "poiId": "lisbon-tram-28",
+         "name": "Tram 28",
+         "category": "experience",
+         "lat": 38.7156,
+         "lon": -9.1361,
+         "slot": "morning",
+         "start": "09:00",
+         "end": "10:00",
+         "durationHours": 1,
+         "costUSD": 4,
+         "neighborhood": "Martim Moniz",
+         "blurb": "Vintage yellow tram that grinds through Graca, Alfama and Baixa; board at Martim Moniz before 9:00 to get a seat."
+        },
+        {
+         "poiId": "lisbon-alfama",
+         "name": "Alfama",
+         "category": "neighborhood",
+         "lat": 38.7118,
+         "lon": -9.13,
+         "slot": "morning",
+         "start": "10:10",
+         "end": "12:10",
+         "durationHours": 2,
+         "costUSD": 0,
+         "neighborhood": "Alfama",
+         "blurb": "Oldest quarter, a maze of stairways, tiled houses and fado bars; get lost downhill from the castle towards the river."
+        },
+        {
+         "poiId": "lisbon-sao-jorge-castle",
+         "name": "Sao Jorge Castle",
+         "category": "landmark",
+         "lat": 38.7139,
+         "lon": -9.1335,
+         "slot": "afternoon",
+         "start": "13:20",
+         "end": "15:20",
+         "durationHours": 2,
+         "costUSD": 16,
+         "neighborhood": "Alfama",
+         "blurb": "Moorish hilltop castle with ramparts over the rooftops and river; walk up through Alfama or take bus 737 to the gate."
+        },
+        {
+         "poiId": "lisbon-miradouro-senhora-do-monte",
+         "name": "Miradouro da Senhora do Monte",
+         "category": "viewpoint",
+         "lat": 38.719,
+         "lon": -9.1325,
+         "slot": "evening",
+         "start": "18:00",
+         "end": "19:00",
+         "durationHours": 1,
+         "costUSD": 0,
+         "neighborhood": "Graca",
+         "blurb": "Highest viewpoint in the old city, facing the castle and the bridge; arrive 30 minutes before sunset for a spot on the wall."
+        }
+       ],
+       "walkKm": 1.6,
+       "costUSD": 20
+      },
+      {
+       "day": 3,
+       "destinationId": "lisbon",
+       "city": "Lisbon",
+       "title": "Sintra",
+       "stops": [
+        {
+         "poiId": "lisbon-sintra-pena-palace",
+         "name": "Sintra and Pena Palace",
+         "category": "landmark",
+         "lat": 38.7876,
+         "lon": -9.3906,
+         "slot": "morning",
+         "start": "09:30",
+         "end": "15:30",
+         "durationHours": 6,
+         "costUSD": 22,
+         "neighborhood": "Sintra",
+         "blurb": "Hill town of palaces 40 minutes by train from Rossio; Pena Palace needs a timed ticket, take bus 434 up from the station."
+        }
+       ],
+       "walkKm": 0,
+       "costUSD": 22,
+       "note": "Day trip: leave Lisbon by about 08:45 (about 0.5 h each way)."
+      },
+      {
+       "day": 4,
+       "destinationId": "lisbon",
+       "city": "Lisbon",
+       "title": "Baixa, Estrela & more",
+       "stops": [
+        {
+         "poiId": "lisbon-praca-do-comercio-baixa",
+         "name": "Praca do Comercio and Baixa",
+         "category": "neighborhood",
+         "lat": 38.7075,
+         "lon": -9.1364,
+         "slot": "morning",
+         "start": "09:00",
+         "end": "10:30",
+         "durationHours": 1.5,
+         "costUSD": 0,
+         "neighborhood": "Baixa",
+         "blurb": "Riverside arcaded square and the grid of streets rebuilt after the 1755 earthquake; walk Rua Augusta up to Rossio."
+        },
+        {
+         "poiId": "lisbon-estrela-basilica-garden",
+         "name": "Estrela Basilica and Garden",
+         "category": "landmark",
+         "lat": 38.7134,
+         "lon": -9.1606,
+         "slot": "morning",
+         "start": "10:50",
+         "end": "11:50",
+         "durationHours": 1,
+         "costUSD": 0,
+         "neighborhood": "Estrela",
+         "blurb": "Late-Baroque domed basilica facing a shady park with a cafe kiosk and playground; tram 28 stops right outside."
+        },
+        {
+         "poiId": "lisbon-carmo-convent",
+         "name": "Carmo Convent",
+         "category": "landmark",
+         "lat": 38.712,
+         "lon": -9.1406,
+         "slot": "afternoon",
+         "start": "13:15",
+         "end": "14:15",
+         "durationHours": 1,
+         "costUSD": 8,
+         "neighborhood": "Chiado",
+         "blurb": "Roofless Gothic church left as a ruin after the 1755 earthquake, with a small archaeology museum; closed Sundays."
+        },
+        {
+         "poiId": "lisbon-national-tile-museum",
+         "name": "National Tile Museum (Museu Nacional do Azulejo)",
+         "category": "museum",
+         "lat": 38.725,
+         "lon": -9.1136,
+         "slot": "afternoon",
+         "start": "14:35",
+         "end": "16:05",
+         "durationHours": 1.5,
+         "costUSD": 9,
+         "neighborhood": "Xabregas",
+         "blurb": "Five centuries of azulejo tiles in a former convent, including a 23-metre panorama of pre-earthquake Lisbon; closed Mondays."
+        },
+        {
+         "poiId": "lisbon-time-out-market",
+         "name": "Time Out Market",
+         "category": "market",
+         "lat": 38.7067,
+         "lon": -9.1459,
+         "slot": "evening",
+         "start": "18:00",
+         "end": "19:30",
+         "durationHours": 1.5,
+         "costUSD": 20,
+         "neighborhood": "Cais do Sodre",
+         "blurb": "Food hall where the city's best chefs run stalls; share plates at the long communal tables."
+        }
+       ],
+       "walkKm": 3.9,
+       "costUSD": 37
+      },
+      {
+       "day": 5,
+       "destinationId": "porto",
+       "city": "Porto",
+       "title": "Ribeira",
+       "stops": [
+        {
+         "poiId": "porto-dom-luis-bridge",
+         "name": "Dom Luis I Bridge",
+         "category": "landmark",
+         "lat": 41.1395,
+         "lon": -8.609,
+         "slot": "afternoon",
+         "start": "13:25",
+         "end": "14:10",
+         "durationHours": 0.75,
+         "costUSD": 0,
+         "neighborhood": "Ribeira",
+         "blurb": "Two-deck iron bridge of 1886; walk the top deck to Gaia for the classic look back at the riverfront."
+        }
+       ],
+       "walkKm": 0,
+       "costUSD": 0,
+       "travel": {
+        "fromId": "lisbon",
+        "toId": "porto",
+        "from": "Lisbon",
+        "to": "Porto",
+        "distanceKm": 274,
+        "mode": "train",
+        "hours": 3.4,
+        "costUSD": 34,
+        "co2Kg": 10,
+        "alternatives": [
+         {
+          "mode": "flight",
+          "hours": 2.8,
+          "costUSD": 58,
+          "co2Kg": 49
+         }
+        ]
+       }
+      },
+      {
+       "day": 6,
+       "destinationId": "porto",
+       "city": "Porto",
+       "title": "Cedofeita, Se & more",
+       "stops": [
+        {
+         "poiId": "porto-livraria-lello",
+         "name": "Livraria Lello",
+         "category": "experience",
+         "lat": 41.1469,
+         "lon": -8.6148,
+         "slot": "morning",
+         "start": "09:00",
+         "end": "10:00",
+         "durationHours": 1,
+         "costUSD": 8,
+         "neighborhood": "Cedofeita",
+         "blurb": "Ornate 1906 bookshop with a red staircase; timed tickets sell out, so book online and arrive at opening."
+        },
+        {
+         "poiId": "porto-sao-bento-station",
+         "name": "Sao Bento Station",
+         "category": "landmark",
+         "lat": 41.1456,
+         "lon": -8.6106,
+         "slot": "morning",
+         "start": "10:10",
+         "end": "10:40",
+         "durationHours": 0.5,
+         "costUSD": 0,
+         "neighborhood": "Se",
+         "blurb": "Working station whose tiled hall shows Portuguese history in 20,000 azulejos; quietest before 9:00."
+        },
+        {
+         "poiId": "porto-clerigos-tower",
+         "name": "Clerigos Tower",
+         "category": "viewpoint",
+         "lat": 41.1457,
+         "lon": -8.6145,
+         "slot": "morning",
+         "start": "10:45",
+         "end": "11:45",
+         "durationHours": 1,
+         "costUSD": 9,
+         "neighborhood": "Cedofeita",
+         "blurb": "Baroque tower with 240 steps to the best rooftop view of the old town; climb late afternoon for softer light."
+        },
+        {
+         "poiId": "porto-foz-do-douro",
+         "name": "Foz do Douro",
+         "category": "nature",
+         "lat": 41.1489,
+         "lon": -8.6772,
+         "slot": "evening",
+         "start": "18:00",
+         "end": "20:00",
+         "durationHours": 2,
+         "costUSD": 0,
+         "neighborhood": "Foz do Douro",
+         "blurb": "Where the Douro meets the Atlantic: a seafront promenade, lighthouse and sunset bars; tram 1 comes here."
+        }
+       ],
+       "walkKm": 0.7,
+       "costUSD": 17
+      },
+      {
+       "day": 7,
+       "destinationId": "porto",
+       "city": "Porto",
+       "title": "Se, Baixa & more",
+       "stops": [
+        {
+         "poiId": "porto-cathedral",
+         "name": "Porto Cathedral",
+         "category": "landmark",
+         "lat": 41.1427,
+         "lon": -8.6111,
+         "slot": "morning",
+         "start": "09:00",
+         "end": "10:00",
+         "durationHours": 1,
+         "costUSD": 3,
+         "neighborhood": "Se",
+         "blurb": "Romanesque fortress cathedral above the river; the tiled cloister and terrace view are worth the small fee."
+        },
+        {
+         "poiId": "porto-bolhao-market",
+         "name": "Mercado do Bolhao",
+         "category": "market",
+         "lat": 41.1492,
+         "lon": -8.6065,
+         "slot": "morning",
+         "start": "10:15",
+         "end": "11:15",
+         "durationHours": 1,
+         "costUSD": 5,
+         "neighborhood": "Baixa",
+         "blurb": "Restored 19th-century market with produce, bacalhau and cheap tascas; closed Sundays, liveliest before noon."
+        },
+        {
+         "poiId": "porto-bolsa-palace",
+         "name": "Palacio da Bolsa",
+         "category": "landmark",
+         "lat": 41.1414,
+         "lon": -8.6151,
+         "slot": "morning",
+         "start": "11:35",
+         "end": "12:35",
+         "durationHours": 1,
+         "costUSD": 13,
+         "neighborhood": "Ribeira",
+         "blurb": "Neoclassical stock exchange with a gilded Moorish hall; visits are by guided tour, roughly every half hour."
+        },
+        {
+         "poiId": "porto-gaia-cellars",
+         "name": "Port Wine Cellars of Gaia",
+         "category": "food",
+         "lat": 41.1377,
+         "lon": -8.6139,
+         "slot": "afternoon",
+         "start": "12:45",
+         "end": "14:45",
+         "durationHours": 2,
+         "costUSD": 20,
+         "neighborhood": "Vila Nova de Gaia",
+         "blurb": "Port lodges across the river run cellar tours and tastings; book one tasting rather than three to pace yourself."
+        },
+        {
+         "poiId": "porto-ribeira",
+         "name": "Ribeira",
+         "category": "neighborhood",
+         "lat": 41.1408,
+         "lon": -8.6131,
+         "slot": "evening",
+         "start": "18:00",
+         "end": "19:30",
+         "durationHours": 1.5,
+         "costUSD": 0,
+         "neighborhood": "Ribeira",
+         "blurb": "The old riverside quarter of arcaded houses and cafe terraces; eat early or late to dodge the tour groups."
+        }
+       ],
+       "walkKm": 2.7,
+       "costUSD": 41
+      }
+     ],
+     "budget": {
+      "tier": "budget",
+      "currency": "USD",
+      "travelers": 3,
+      "total": 1830,
+      "perPerson": 610,
+      "perPersonPerDay": 87,
+      "breakdown": {
+       "stay": 540,
+       "food": 498,
+       "localTransport": 117,
+       "activities": 573,
+       "intercity": 102
+      },
+      "byCity": [
+       {
+        "id": "lisbon",
+        "name": "Lisbon",
+        "total": 1131
+       },
+       {
+        "id": "porto",
+        "name": "Porto",
+        "total": 699
+       }
+      ],
+      "alternatives": {
+       "budget": 1830,
+       "mid": 3523,
+       "luxury": 8533
+      },
+      "limit": 2500,
+      "delta": 670,
+      "fits": true
+     },
+     "totals": {
+      "distanceKm": 274,
+      "co2Kg": 10,
+      "stops": 24,
+      "walkKm": 10.3
+     },
+     "tips": [
+      "Lisbon: Buy a rechargeable Navegante card (formerly Viva Viagem): metro, trams and ferries all take it.",
+      "Lisbon: The hills are steep and the cobbles slippery; bring shoes with grip.",
+      "Porto: The vintage tram 1 runs along the river to Foz for about 3 euros; it beats the bus for the views.",
+      "Porto: Port cellars are in Gaia, not Porto: cross the upper deck of the Luis I bridge and walk down."
+     ],
+     "warnings": [],
+     "request": {
+      "destinations": [
+       {
+        "query": "lisbon",
+        "days": 4
+       },
+       {
+        "query": "porto",
+        "days": 3
+       }
+      ],
+      "travelers": 3,
+      "budgetUSD": 2500,
+      "pace": "balanced",
+      "interests": [],
+      "month": 5,
+      "optimizeRoute": false,
+      "excludePois": []
+     },
+     "dataQuality": {
+      "estimates": true,
+      "verifiedSights": 826,
+      "totalSights": 888,
+      "railTimesVerified": false
+     }
+    }
+   }
+  },
+  {
+   "name": "plan_trip",
+   "args": {
+    "destinations": [
+     "Paris",
+     "London",
+     "Edinburgh"
+    ],
+    "days": 9,
+    "travelMode": "train",
+    "startDate": "2027-06-01",
+    "style": "luxury"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "9 days: Paris → London → Edinburgh for 2 (balanced pace, luxury budget).\nEstimated total: $11,626, about $646 per person per day.\nDay 1 - Paris: Champs-Elysees, Montmartre & more. 09:00 Arc de Triomphe; 10:25 Sacre-Coeur and Montmartre; 14:20 Le Marais and Place des Vosges\nDay 2 - Paris: Tuileries, 6th arrondissement & more. 09:00 Musee de l'Orangerie; 10:50 Luxembourg Gardens; 13:35 Musee d'Orsay; 16:25 Marche des Enfants Rouges; 18:00 Eiffel Tower\nDay 3 - Paris: 1st arrondissement & Ile de la Cite. 09:00 Louvre Museum; 13:45 Sainte-Chapelle; 14:55 Notre-Dame Cathedral\nDay 4 - London: Tower Hill & St James's [train from Paris, about 2.8 h]. 11:50 Tower of London; 16:15 Buckingham Palace\nDay 5 - London: Bloomsbury, Trafalgar Square & more. 09:00 British Museum; 13:20 National Gallery and Trafalgar Square; 15:35 Westminster Abbey; 20:00 Soho and the West End\nDay 6 - London: London Bridge, City of London & more. 09:00 Borough Market; 10:45 St Paul's Cathedral; 13:40 Hyde Park and Kensington Gardens; 15:35 Tate Modern\nDay 7 - Edinburgh: Old Town [train from London, about 4.9 h]. 13:55 Edinburgh Castle; 18:00 Grassmarket\nDay 8 - Edinburgh: Old Town & Duddingston. 09:00 Royal Mile; 10:35 National Museum of Scotland; 13:40 Greyfriars Kirkyard; 18:00 The Sheep Heid Inn\nDay 9 - Edinburgh: Holyrood Park, Old Town & more. 09:00 Arthur's Seat; 11:45 Palace of Holyroodhouse; 14:30 Victoria Street; 18:00 Calton Hill\nNotes: St Paul's Cathedral is usually closed on Sundays, the day it is planned: swap it or check ahead.\nCosts and times are planning estimates from an offline dataset, not live prices. 826 of 888 sights are checked against a source; the rest, and all train times, are unverified estimates."
+     }
+    ],
+    "structuredContent": {
+     "kind": "trip",
+     "id": "1gvglr5",
+     "title": "9 days: Paris → London → Edinburgh",
+     "totalDays": 9,
+     "travelers": 2,
+     "pace": "balanced",
+     "startDate": "2027-06-01",
+     "endDate": "2027-06-09",
+     "cities": [
+      {
+       "id": "paris",
+       "name": "Paris",
+       "country": "France",
+       "countryCode": "FR",
+       "lat": 48.8566,
+       "lon": 2.3522,
+       "days": 3,
+       "tagline": "Grand boulevards, world-class museums and cafe terraces along the Seine.",
+       "bestMonths": [
+        4,
+        5,
+        6,
+        9,
+        10
+       ],
+       "inSeason": true,
+       "weather": {
+        "month": 6,
+        "avgHighC": 23,
+        "rainyDays": 8
+       }
+      },
+      {
+       "id": "london",
+       "name": "London",
+       "country": "United Kingdom",
+       "countryCode": "GB",
+       "lat": 51.5074,
+       "lon": -0.1278,
+       "days": 3,
+       "tagline": "Royal landmarks, free museums and centuries of history along the Thames.",
+       "bestMonths": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "inSeason": true,
+       "weather": {
+        "month": 6,
+        "avgHighC": 21,
+        "rainyDays": 8
+       }
+      },
+      {
+       "id": "edinburgh",
+       "name": "Edinburgh",
+       "country": "United Kingdom",
+       "countryCode": "GB",
+       "lat": 55.9533,
+       "lon": -3.1883,
+       "days": 3,
+       "tagline": "Castle on a crag, medieval closes and hills that end in the sea.",
+       "bestMonths": [
+        5,
+        6,
+        7,
+        8
+       ],
+       "inSeason": true,
+       "weather": {
+        "month": 6,
+        "avgHighC": 18,
+        "rainyDays": 9
+       }
+      }
+     ],
+     "legs": [
+      {
+       "fromId": "paris",
+       "toId": "london",
+       "from": "Paris",
+       "to": "London",
+       "distanceKm": 344,
+       "mode": "train",
+       "hours": 2.8,
+       "costUSD": 95,
+       "co2Kg": 12,
+       "alternatives": [
+        {
+         "mode": "flight",
+         "hours": 2.9,
+         "costUSD": 217,
+         "co2Kg": 62
+        }
+       ]
+      },
+      {
+       "fromId": "london",
+       "toId": "edinburgh",
+       "from": "London",
+       "to": "Edinburgh",
+       "distanceKm": 534,
+       "mode": "train",
+       "hours": 4.9,
+       "costUSD": 134,
+       "co2Kg": 19,
+       "alternatives": [
+        {
+         "mode": "flight",
+         "hours": 3.2,
+         "costUSD": 260,
+         "co2Kg": 96
+        }
+       ]
+      }
+     ],
+     "days": [
+      {
+       "day": 1,
+       "date": "2027-06-01",
+       "destinationId": "paris",
+       "city": "Paris",
+       "title": "Champs-Elysees, Montmartre & more",
+       "stops": [
+        {
+         "poiId": "paris-arc-de-triomphe",
+         "name": "Arc de Triomphe",
+         "category": "viewpoint",
+         "lat": 48.8738,
+         "lon": 2.295,
+         "slot": "morning",
+         "start": "09:00",
+         "end": "10:00",
+         "durationHours": 1,
+         "costUSD": 17,
+         "neighborhood": "Champs-Elysees",
+         "blurb": "Napoleon's arch with a rooftop over twelve avenues; reach it by the underpass, never across the roundabout, then climb the stairs."
+        },
+        {
+         "poiId": "paris-sacre-coeur-montmartre",
+         "name": "Sacre-Coeur and Montmartre",
+         "category": "neighborhood",
+         "lat": 48.8867,
+         "lon": 2.3431,
+         "slot": "morning",
+         "start": "10:25",
+         "end": "12:55",
+         "durationHours": 2.5,
+         "costUSD": 0,
+         "neighborhood": "Montmartre",
+         "blurb": "Hilltop village streets under the white basilica; the church is free, walk up via Rue Lepic and skip the bracelet sellers."
+        },
+        {
+         "poiId": "paris-le-marais-place-des-vosges",
+         "name": "Le Marais and Place des Vosges",
+         "category": "neighborhood",
+         "lat": 48.8556,
+         "lon": 2.3655,
+         "slot": "afternoon",
+         "start": "14:20",
+         "end": "16:50",
+         "durationHours": 2.5,
+         "costUSD": 0,
+         "neighborhood": "Le Marais",
+         "blurb": "Old mansions, falafel on Rue des Rosiers and the arcaded Place des Vosges; lively on Sundays when most of Paris is shut."
+        }
+       ],
+       "walkKm": 0,
+       "costUSD": 17
+      },
+      {
+       "day": 2,
+       "date": "2027-06-02",
+       "destinationId": "paris",
+       "city": "Paris",
+       "title": "Tuileries, 6th arrondissement & more",
+       "stops": [
+        {
+         "poiId": "paris-musee-de-lorangerie",
+         "name": "Musee de l'Orangerie",
+         "category": "museum",
+         "lat": 48.8638,
+         "lon": 2.3226,
+         "slot": "morning",
+         "start": "09:00",
+         "end": "10:30",
+         "durationHours": 1.5,
+         "costUSD": 14,
+         "neighborhood": "Tuileries",
+         "blurb": "Monet's Water Lilies in two oval rooms at the edge of the Tuileries garden; closed Tuesdays, book a timed slot."
+        },
+        {
+         "poiId": "paris-luxembourg-gardens",
+         "name": "Luxembourg Gardens",
+         "category": "nature",
+         "lat": 48.8462,
+         "lon": 2.3372,
+         "slot": "morning",
+         "start": "10:50",
+         "end": "12:20",
+         "durationHours": 1.5,
+         "costUSD": 0,
+         "neighborhood": "6th arrondissement",
+         "blurb": "Formal 17th-century park around the Senate palace, with free green chairs by the pond; closes at dusk, hours vary by season."
+        },
+        {
+         "poiId": "paris-musee-dorsay",
+         "name": "Musee d'Orsay",
+         "category": "museum",
+         "lat": 48.86,
+         "lon": 2.3266,
+         "slot": "afternoon",
+         "start": "13:35",
+         "end": "16:05",
+         "durationHours": 2.5,
+         "costUSD": 17,
+         "neighborhood": "7th arrondissement",
+         "blurb": "Monet, Van Gogh and Degas in a converted 1900 railway station; closed Mondays, open late on Thursdays."
+        },
+        {
+         "poiId": "paris-marche-des-enfants-rouges",
+         "name": "Marche des Enfants Rouges",
+         "category": "market",
+         "lat": 48.8629,
+         "lon": 2.3622,
+         "slot": "afternoon",
+         "start": "16:25",
+         "end": "17:25",
+         "durationHours": 1,
+         "costUSD": 18,
+         "neighborhood": "Le Marais",
+         "blurb": "Paris's oldest covered market, from 1615, now mostly lunch stalls; closed Mondays, come before 12:30 for a table."
+        },
+        {
+         "poiId": "paris-eiffel-tower",
+         "name": "Eiffel Tower",
+         "category": "landmark",
+         "lat": 48.8584,
+         "lon": 2.2945,
+         "slot": "evening",
+         "start": "18:00",
+         "end": "20:30",
+         "durationHours": 2.5,
+         "costUSD": 38,
+         "neighborhood": "7th arrondissement",
+         "blurb": "1889 iron tower with three viewing levels; book a timed lift slot weeks ahead, or take the stairs to floor two for less."
+        }
+       ],
+       "walkKm": 3.9,
+       "costUSD": 87
+      },
+      {
+       "day": 3,
+       "date": "2027-06-03",
+       "destinationId": "paris",
+       "city": "Paris",
+       "title": "1st arrondissement & Ile de la Cite",
+       "stops": [
+        {
+         "poiId": "paris-louvre",
+         "name": "Louvre Museum",
+         "category": "museum",
+         "lat": 48.8606,
+         "lon": 2.3376,
+         "slot": "morning",
+         "start": "09:00",
+         "end": "12:30",
+         "durationHours": 3.5,
+         "costUSD": 30,
+         "neighborhood": "1st arrondissement",
+         "blurb": "Former royal palace with the Mona Lisa and Venus de Milo; closed Tuesdays, timed tickets sell out, enter via the Carrousel."
+        },
+        {
+         "poiId": "paris-sainte-chapelle",
+         "name": "Sainte-Chapelle",
+         "category": "landmark",
+         "lat": 48.8554,
+         "lon": 2.345,
+         "slot": "afternoon",
+         "start": "13:45",
+         "end": "14:45",
+         "durationHours": 1,
+         "costUSD": 14,
+         "neighborhood": "Ile de la Cite",
+         "blurb": "13th-century royal chapel walled in stained glass; go on a bright morning and allow time for the courthouse security check."
+        },
+        {
+         "poiId": "paris-notre-dame",
+         "name": "Notre-Dame Cathedral",
+         "category": "landmark",
+         "lat": 48.853,
+         "lon": 2.3499,
+         "slot": "afternoon",
+         "start": "14:55",
+         "end": "15:55",
+         "durationHours": 1,
+         "costUSD": 0,
+         "neighborhood": "Ile de la Cite",
+         "blurb": "Gothic cathedral reopened in December 2024 after the fire; entry is free, reserve a free time slot online to shorten the wait."
+        }
+       ],
+       "walkKm": 1.2,
+       "costUSD": 44
+      },
+      {
+       "day": 4,
+       "date": "2027-06-04",
+       "destinationId": "london",
+       "city": "London",
+       "title": "Tower Hill & St James's",
+       "stops": [
+        {
+         "poiId": "london-tower-of-london",
+         "name": "Tower of London",
+         "category": "landmark",
+         "lat": 51.5081,
+         "lon": -0.0759,
+         "slot": "morning",
+         "start": "11:50",
+         "end": "14:50",
+         "durationHours": 3,
+         "costUSD": 45,
+         "neighborhood": "Tower Hill",
+         "blurb": "Norman fortress with the Crown Jewels and Yeoman Warder tours; arrive at opening and see the jewels before the queue builds."
+        },
+        {
+         "poiId": "london-buckingham-palace",
+         "name": "Buckingham Palace",
+         "category": "landmark",
+         "lat": 51.5014,
+         "lon": -0.1419,
+         "slot": "afternoon",
+         "start": "16:15",
+         "end": "17:15",
+         "durationHours": 1,
+         "costUSD": 0,
+         "neighborhood": "St James's",
+         "blurb": "The King's London residence; the free Changing of the Guard is around 11:00 on set days, so check the schedule first."
+        }
+       ],
+       "walkKm": 0,
+       "costUSD": 45,
+       "travel": {
+        "fromId": "paris",
+        "toId": "london",
+        "from": "Paris",
+        "to": "London",
+        "distanceKm": 344,
+        "mode": "train",
+        "hours": 2.8,
+        "costUSD": 95,
+        "co2Kg": 12,
+        "alternatives": [
+         {
+          "mode": "flight",
+          "hours": 2.9,
+          "costUSD": 217,
+          "co2Kg": 62
+         }
+        ]
+       }
+      },
+      {
+       "day": 5,
+       "date": "2027-06-05",
+       "destinationId": "london",
+       "city": "London",
+       "title": "Bloomsbury, Trafalgar Square & more",
+       "stops": [
+        {
+         "poiId": "london-british-museum",
+         "name": "British Museum",
+         "category": "museum",
+         "lat": 51.5194,
+         "lon": -0.127,
+         "slot": "morning",
+         "start": "09:00",
+         "end": "12:00",
+         "durationHours": 3,
+         "costUSD": 0,
+         "neighborhood": "Bloomsbury",
+         "blurb": "Rosetta Stone, Parthenon sculptures and Egyptian mummies, free entry; book a free timed slot, open late on Fridays."
+        },
+        {
+         "poiId": "london-national-gallery",
+         "name": "National Gallery and Trafalgar Square",
+         "category": "museum",
+         "lat": 51.5089,
+         "lon": -0.1283,
+         "slot": "afternoon",
+         "start": "13:20",
+         "end": "15:20",
+         "durationHours": 2,
+         "costUSD": 0,
+         "neighborhood": "Trafalgar Square",
+         "blurb": "Van Gogh, Turner and Leonardo on Trafalgar Square, free entry; open late on Fridays, expect a bag-check queue at midday."
+        },
+        {
+         "poiId": "london-westminster-abbey",
+         "name": "Westminster Abbey",
+         "category": "landmark",
+         "lat": 51.4994,
+         "lon": -0.1273,
+         "slot": "afternoon",
+         "start": "15:35",
+         "end": "17:05",
+         "durationHours": 1.5,
+         "costUSD": 38,
+         "neighborhood": "Westminster",
+         "blurb": "Coronation church with royal tombs and Poets' Corner, next to Big Ben; closed to visitors on Sundays, book online."
+        },
+        {
+         "poiId": "london-soho-west-end",
+         "name": "Soho and the West End",
+         "category": "nightlife",
+         "lat": 51.5136,
+         "lon": -0.134,
+         "slot": "evening",
+         "start": "20:00",
+         "end": "23:30",
+         "durationHours": 3.5,
+         "costUSD": 60,
+         "neighborhood": "Soho",
+         "blurb": "Theatreland and its pubs and restaurants; the TKTS booth in Leicester Square sells discounted same-day show tickets."
+        }
+       ],
+       "walkKm": 3.9,
+       "costUSD": 98
+      },
+      {
+       "day": 6,
+       "date": "2027-06-06",
+       "destinationId": "london",
+       "city": "London",
+       "title": "London Bridge, City of London & more",
+       "stops": [
+        {
+         "poiId": "london-borough-market",
+         "name": "Borough Market",
+         "category": "market",
+         "lat": 51.5055,
+         "lon": -0.091,
+         "slot": "morning",
+         "start": "09:00",
+         "end": "10:30",
+         "durationHours": 1.5,
+         "costUSD": 20,
+         "neighborhood": "London Bridge",
+         "blurb": "Food market under railway arches by London Bridge; closed Mondays, calmest on weekday mornings before the lunch rush."
+        },
+        {
+         "poiId": "london-st-pauls-cathedral",
+         "name": "St Paul's Cathedral",
+         "category": "landmark",
+         "lat": 51.5138,
+         "lon": -0.0984,
+         "slot": "morning",
+         "start": "10:45",
+         "end": "12:15",
+         "durationHours": 1.5,
+         "costUSD": 34,
+         "neighborhood": "City of London",
+         "blurb": "Wren's domed cathedral; the ticket includes the climb to the Whispering and Golden galleries, no sightseeing on Sundays."
+        },
+        {
+         "poiId": "london-hyde-park",
+         "name": "Hyde Park and Kensington Gardens",
+         "category": "nature",
+         "lat": 51.5073,
+         "lon": -0.1657,
+         "slot": "afternoon",
+         "start": "13:40",
+         "end": "15:10",
+         "durationHours": 1.5,
+         "costUSD": 0,
+         "neighborhood": "Hyde Park",
+         "blurb": "Central royal park with the Serpentine lake and Kensington Palace at its west end; a 15-minute walk north of the V&A."
+        },
+        {
+         "poiId": "london-tate-modern",
+         "name": "Tate Modern",
+         "category": "museum",
+         "lat": 51.5076,
+         "lon": -0.0994,
+         "slot": "afternoon",
+         "start": "15:35",
+         "end": "17:35",
+         "durationHours": 2,
+         "costUSD": 0,
+         "neighborhood": "Bankside",
+         "blurb": "Modern art in a former power station, free collection displays; cross the Millennium Bridge to St Paul's afterwards."
+        }
+       ],
+       "walkKm": 1.1,
+       "costUSD": 54
+      },
+      {
+       "day": 7,
+       "date": "2027-06-07",
+       "destinationId": "edinburgh",
+       "city": "Edinburgh",
+       "title": "Old Town",
+       "stops": [
+        {
+         "poiId": "edinburgh-castle",
+         "name": "Edinburgh Castle",
+         "category": "landmark",
+         "lat": 55.9486,
+         "lon": -3.1999,
+         "slot": "afternoon",
+         "start": "13:55",
+         "end": "15:55",
+         "durationHours": 2,
+         "costUSD": 27,
+         "neighborhood": "Old Town",
+         "blurb": "Castle on a volcanic crag holding the crown jewels and Mons Meg; book online and arrive at opening."
+        },
+        {
+         "poiId": "edinburgh-grassmarket",
+         "name": "Grassmarket",
+         "category": "neighborhood",
+         "lat": 55.9475,
+         "lon": -3.1965,
+         "slot": "evening",
+         "start": "18:00",
+         "end": "19:30",
+         "durationHours": 1.5,
+         "costUSD": 0,
+         "neighborhood": "Old Town",
+         "blurb": "Old market square below the castle with pub tables facing the crag; good for a pint after the castle."
+        }
+       ],
+       "walkKm": 0.2,
+       "costUSD": 27,
+       "travel": {
+        "fromId": "london",
+        "toId": "edinburgh",
+        "from": "London",
+        "to": "Edinburgh",
+        "distanceKm": 534,
+        "mode": "train",
+        "hours": 4.9,
+        "costUSD": 134,
+        "co2Kg": 19,
+        "alternatives": [
+         {
+          "mode": "flight",
+          "hours": 3.2,
+          "costUSD": 260,
+          "co2Kg": 96
+         }
+        ]
+       }
+      },
+      {
+       "day": 8,
+       "date": "2027-06-08",
+       "destinationId": "edinburgh",
+       "city": "Edinburgh",
+       "title": "Old Town & Duddingston",
+       "stops": [
+        {
+         "poiId": "edinburgh-royal-mile",
+         "name": "Royal Mile",
+         "category": "neighborhood",
+         "lat": 55.95,
+         "lon": -3.188,
+         "slot": "morning",
+         "start": "09:00",
+         "end": "10:30",
+         "durationHours": 1.5,
+         "costUSD": 0,
+         "neighborhood": "Old Town",
+         "blurb": "Paved spine of the Old Town from castle to palace, lined with closes and pipers; explore the side alleys."
+        },
+        {
+         "poiId": "edinburgh-national-museum",
+         "name": "National Museum of Scotland",
+         "category": "museum",
+         "lat": 55.9469,
+         "lon": -3.1897,
+         "slot": "morning",
+         "start": "10:35",
+         "end": "12:35",
+         "durationHours": 2,
+         "costUSD": 0,
+         "neighborhood": "Old Town",
+         "blurb": "Scottish history from standing stones to Dolly the sheep, plus a rooftop terrace; free and open daily."
+        },
+        {
+         "poiId": "edinburgh-greyfriars",
+         "name": "Greyfriars Kirkyard",
+         "category": "landmark",
+         "lat": 55.9467,
+         "lon": -3.1925,
+         "slot": "afternoon",
+         "start": "13:40",
+         "end": "14:40",
+         "durationHours": 1,
+         "costUSD": 0,
+         "neighborhood": "Old Town",
+         "blurb": "16th-century churchyard with the Greyfriars Bobby grave and covenanting history; entry is free."
+        },
+        {
+         "poiId": "edinburgh-sheep-heid-inn",
+         "name": "The Sheep Heid Inn",
+         "category": "food",
+         "lat": 55.9414,
+         "lon": -3.1482,
+         "slot": "evening",
+         "start": "18:00",
+         "end": "20:00",
+         "durationHours": 2,
+         "costUSD": 28,
+         "neighborhood": "Duddingston",
+         "blurb": "Scotland's oldest pub, licensed since 1360, beside Duddingston Loch; book a table, Sunday roasts go fast."
+        }
+       ],
+       "walkKm": 0.5,
+       "costUSD": 28
+      },
+      {
+       "day": 9,
+       "date": "2027-06-09",
+       "destinationId": "edinburgh",
+       "city": "Edinburgh",
+       "title": "Holyrood Park, Old Town & more",
+       "stops": [
+        {
+         "poiId": "edinburgh-arthurs-seat",
+         "name": "Arthur's Seat",
+         "category": "nature",
+         "lat": 55.9445,
+         "lon": -3.1618,
+         "slot": "morning",
+         "start": "09:00",
+         "end": "11:30",
+         "durationHours": 2.5,
+         "costUSD": 0,
+         "neighborhood": "Holyrood Park",
+         "blurb": "Extinct volcano of 251 m with a loch and city views; the main path from Holyrood takes about an hour up."
+        },
+        {
+         "poiId": "edinburgh-holyroodhouse",
+         "name": "Palace of Holyroodhouse",
+         "category": "landmark",
+         "lat": 55.9527,
+         "lon": -3.1722,
+         "slot": "morning",
+         "start": "11:45",
+         "end": "13:15",
+         "durationHours": 1.5,
+         "costUSD": 24,
+         "neighborhood": "Old Town",
+         "blurb": "The monarch's Scottish residence, with Mary Queen of Scots' rooms and abbey ruins; shut when royals stay."
+        },
+        {
+         "poiId": "edinburgh-victoria-street",
+         "name": "Victoria Street",
+         "category": "neighborhood",
+         "lat": 55.9483,
+         "lon": -3.1947,
+         "slot": "afternoon",
+         "start": "14:30",
+         "end": "15:15",
+         "durationHours": 0.75,
+         "costUSD": 0,
+         "neighborhood": "Old Town",
+         "blurb": "Curving cobbled lane of colourful shopfronts above Grassmarket; the terrace at the top is the photo."
+        },
+        {
+         "poiId": "edinburgh-calton-hill",
+         "name": "Calton Hill",
+         "category": "viewpoint",
+         "lat": 55.9553,
+         "lon": -3.1825,
+         "slot": "evening",
+         "start": "18:00",
+         "end": "19:30",
+         "durationHours": 1.5,
+         "costUSD": 0,
+         "neighborhood": "New Town",
+         "blurb": "Hill of monuments ten minutes from Princes Street; climb for sunset over the castle and Arthur's Seat."
+        }
+       ],
+       "walkKm": 3.7,
+       "costUSD": 24
+      }
+     ],
+     "budget": {
+      "tier": "luxury",
+      "currency": "USD",
+      "travelers": 2,
+      "total": 11626,
+      "perPerson": 5813,
+      "perPersonPerDay": 646,
+      "breakdown": {
+       "stay": 5850,
+       "food": 3540,
+       "localTransport": 930,
+       "activities": 848,
+       "intercity": 458
+      },
+      "byCity": [
+       {
+        "id": "paris",
+        "name": "Paris",
+        "total": 4376
+       },
+       {
+        "id": "london",
+        "name": "London",
+        "total": 4814
+       },
+       {
+        "id": "edinburgh",
+        "name": "Edinburgh",
+        "total": 2436
+       }
+      ],
+      "alternatives": {
+       "budget": 2502,
+       "mid": 4520,
+       "luxury": 11626
+      }
+     },
+     "totals": {
+      "distanceKm": 878,
+      "co2Kg": 31,
+      "stops": 31,
+      "walkKm": 14.5
+     },
+     "tips": [
+      "Paris: Major museums close one day a week: the Louvre on Tuesdays, Orsay on Mondays. Check before fixing your days.",
+      "Paris: Load metro tickets on a Navigo Easy card and keep it until you exit; inspectors fine on the spot.",
+      "London: Tap the same contactless card or phone in and out on Tube and buses; fares are capped daily, so no pass is needed.",
+      "London: Most major museums are free; spend the savings on one paid sight like the Tower rather than a pricey city pass.",
+      "Edinburgh: Weather changes by the hour; carry a waterproof shell even in July.",
+      "Edinburgh: The Royal Mile's bagpipe shops and tartan mills are tourist traps; walk one street over."
+     ],
+     "warnings": [
+      "St Paul's Cathedral is usually closed on Sundays, the day it is planned: swap it or check ahead."
+     ],
+     "request": {
+      "destinations": [
+       {
+        "query": "paris",
+        "days": 3
+       },
+       {
+        "query": "london",
+        "days": 3
+       },
+       {
+        "query": "edinburgh",
+        "days": 3
+       }
+      ],
+      "travelers": 2,
+      "style": "luxury",
+      "pace": "balanced",
+      "interests": [],
+      "startDate": "2027-06-01",
+      "month": 6,
+      "optimizeRoute": false,
+      "excludePois": [],
+      "travelMode": "train"
+     },
+     "dataQuality": {
+      "estimates": true,
+      "verifiedSights": 826,
+      "totalSights": 888,
+      "railTimesVerified": false
+     }
+    }
+   }
+  },
+  {
+   "name": "plan_trip",
+   "args": {
+    "destinations": [
+     "Hanoi"
+    ],
+    "pace": "packed"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "3 days in Hanoi for 2 (packed pace, mid budget).\nEstimated total: $372, about $62 per person per day.\nDay 1 - Hanoi: Hoan Kiem & Old Quarter. 09:00 Hoan Kiem Lake and Ngoc Son Temple; 10:05 St Joseph's Cathedral; 10:45 Vietnamese Women's Museum; 13:25 Hoa Lo Prison; 15:10 Old Quarter; 18:20 Thang Long Water Puppet Theatre\nDay 2 - Hanoi: Dong Da, Ba Dinh & more. 09:00 Temple of Literature; 10:15 Ho Chi Minh Mausoleum; 11:55 Imperial Citadel of Thang Long; 13:40 Dong Xuan Market; 14:55 Vietnam Fine Arts Museum\nDay 3 - Hanoi: Cau Giay & West Lake. 09:00 Vietnam Museum of Ethnology; 11:25 Tran Quoc Pagoda\nCosts and times are planning estimates from an offline dataset, not live prices. 826 of 888 sights are checked against a source; the rest, and all train times, are unverified estimates."
+     }
+    ],
+    "structuredContent": {
+     "kind": "trip",
+     "id": "101x5ry",
+     "title": "3 days in Hanoi",
+     "totalDays": 3,
+     "travelers": 2,
+     "pace": "packed",
+     "cities": [
+      {
+       "id": "hanoi",
+       "name": "Hanoi",
+       "country": "Vietnam",
+       "countryCode": "VN",
+       "lat": 21.0285,
+       "lon": 105.8542,
+       "days": 3,
+       "tagline": "A thousand-year-old capital of lakes, tube houses and pho at dawn.",
+       "bestMonths": [
+        3,
+        4,
+        10,
+        11
+       ]
+      }
+     ],
+     "legs": [],
+     "days": [
+      {
+       "day": 1,
+       "destinationId": "hanoi",
+       "city": "Hanoi",
+       "title": "Hoan Kiem & Old Quarter",
+       "stops": [
+        {
+         "poiId": "hanoi-hoan-kiem-lake",
+         "name": "Hoan Kiem Lake and Ngoc Son Temple",
+         "category": "landmark",
+         "lat": 21.0288,
+         "lon": 105.8525,
+         "slot": "morning",
+         "start": "09:00",
+         "end": "10:00",
+         "durationHours": 1,
+         "costUSD": 2,
+         "neighborhood": "Hoan Kiem",
+         "blurb": "Lake at the city's heart with a red bridge to a small island temple; streets around it go car-free on weekends."
+        },
+        {
+         "poiId": "hanoi-st-josephs-cathedral",
+         "name": "St Joseph's Cathedral",
+         "category": "landmark",
+         "lat": 21.0288,
+         "lon": 105.849,
+         "slot": "morning",
+         "start": "10:05",
+         "end": "10:35",
+         "durationHours": 0.5,
+         "costUSD": 0,
+         "neighborhood": "Hoan Kiem",
+         "blurb": "Neo-Gothic cathedral of 1886 west of Hoan Kiem Lake; interior opens around Mass times, and the square is lined with cafes."
+        },
+        {
+         "poiId": "hanoi-womens-museum",
+         "name": "Vietnamese Women's Museum",
+         "category": "museum",
+         "lat": 21.0236,
+         "lon": 105.8519,
+         "slot": "morning",
+         "start": "10:45",
+         "end": "12:15",
+         "durationHours": 1.5,
+         "costUSD": 1.5,
+         "neighborhood": "Hoan Kiem",
+         "blurb": "Well-labelled museum on women's roles in family life, war and fashion; a 10-minute walk south of Hoan Kiem Lake."
+        },
+        {
+         "poiId": "hanoi-hoa-lo-prison",
+         "name": "Hoa Lo Prison",
+         "category": "museum",
+         "lat": 21.0253,
+         "lon": 105.8466,
+         "slot": "afternoon",
+         "start": "13:25",
+         "end": "14:55",
+         "durationHours": 1.5,
+         "costUSD": 2,
+         "neighborhood": "Hoan Kiem",
+         "blurb": "Remains of the French colonial prison later nicknamed the Hanoi Hilton; the audio guide is worth the extra fee."
+        },
+        {
+         "poiId": "hanoi-old-quarter",
+         "name": "Old Quarter",
+         "category": "neighborhood",
+         "lat": 21.034,
+         "lon": 105.85,
+         "slot": "afternoon",
+         "start": "15:10",
+         "end": "18:10",
+         "durationHours": 3,
+         "costUSD": 0,
+         "neighborhood": "Old Quarter",
+         "blurb": "Maze of 36 trade streets with tube houses, street food and scooters; explore on foot and cross roads steadily."
+        },
+        {
+         "poiId": "hanoi-water-puppet-theatre",
+         "name": "Thang Long Water Puppet Theatre",
+         "category": "experience",
+         "lat": 21.0317,
+         "lon": 105.8534,
+         "slot": "evening",
+         "start": "18:20",
+         "end": "19:20",
+         "durationHours": 1,
+         "costUSD": 6,
+         "neighborhood": "Hoan Kiem",
+         "blurb": "50-minute show of lacquered puppets on water with live folk music; book same-day seats at the lakeside box office."
+        }
+       ],
+       "walkKm": 3.1,
+       "costUSD": 12
+      },
+      {
+       "day": 2,
+       "destinationId": "hanoi",
+       "city": "Hanoi",
+       "title": "Dong Da, Ba Dinh & more",
+       "stops": [
+        {
+         "poiId": "hanoi-temple-of-literature",
+         "name": "Temple of Literature",
+         "category": "temple",
+         "lat": 21.0281,
+         "lon": 105.8357,
+         "slot": "morning",
+         "start": "09:00",
+         "end": "10:00",
+         "durationHours": 1,
+         "costUSD": 3,
+         "neighborhood": "Dong Da",
+         "blurb": "Confucian temple founded in 1070, later Vietnam's first university; five calm courtyards, quietest at opening."
+        },
+        {
+         "poiId": "hanoi-ho-chi-minh-mausoleum",
+         "name": "Ho Chi Minh Mausoleum",
+         "category": "landmark",
+         "lat": 21.0368,
+         "lon": 105.8346,
+         "slot": "morning",
+         "start": "10:15",
+         "end": "11:45",
+         "durationHours": 1.5,
+         "costUSD": 0,
+         "neighborhood": "Ba Dinh",
+         "blurb": "Granite tomb of Ho Chi Minh on Ba Dinh Square; open mornings only, closed Monday and Friday, dress modestly."
+        },
+        {
+         "poiId": "hanoi-imperial-citadel",
+         "name": "Imperial Citadel of Thang Long",
+         "category": "landmark",
+         "lat": 21.0352,
+         "lon": 105.8403,
+         "slot": "morning",
+         "start": "11:55",
+         "end": "13:25",
+         "durationHours": 1.5,
+         "costUSD": 4,
+         "neighborhood": "Ba Dinh",
+         "blurb": "UNESCO-listed seat of Vietnamese dynasties with the Doan Mon gate and a wartime command bunker; 10 minutes' walk from the mausoleum."
+        },
+        {
+         "poiId": "hanoi-dong-xuan-market",
+         "name": "Dong Xuan Market",
+         "category": "market",
+         "lat": 21.0382,
+         "lon": 105.8496,
+         "slot": "afternoon",
+         "start": "13:40",
+         "end": "14:40",
+         "durationHours": 1,
+         "costUSD": 5,
+         "neighborhood": "Old Quarter",
+         "blurb": "Hanoi's largest covered market, mostly wholesale; the alley beside it has cheap bun cha and noodle stalls."
+        },
+        {
+         "poiId": "hanoi-fine-arts-museum",
+         "name": "Vietnam Fine Arts Museum",
+         "category": "museum",
+         "lat": 21.0306,
+         "lon": 105.837,
+         "slot": "afternoon",
+         "start": "14:55",
+         "end": "16:25",
+         "durationHours": 1.5,
+         "costUSD": 1.5,
+         "neighborhood": "Ba Dinh",
+         "blurb": "Lacquer and silk paintings and Cham sculpture in a colonial-era building; directly north of the Temple of Literature."
+        }
+       ],
+       "walkKm": 4.2,
+       "costUSD": 14
+      },
+      {
+       "day": 3,
+       "destinationId": "hanoi",
+       "city": "Hanoi",
+       "title": "Cau Giay & West Lake",
+       "stops": [
+        {
+         "poiId": "hanoi-museum-of-ethnology",
+         "name": "Vietnam Museum of Ethnology",
+         "category": "museum",
+         "lat": 21.0406,
+         "lon": 105.7987,
+         "slot": "morning",
+         "start": "09:00",
+         "end": "11:00",
+         "durationHours": 2,
+         "costUSD": 2,
+         "neighborhood": "Cau Giay",
+         "blurb": "Indoor galleries plus full-size houses of Vietnam's 54 ethnic groups in the garden; closed Mondays, 20 min by taxi."
+        },
+        {
+         "poiId": "hanoi-tran-quoc-pagoda",
+         "name": "Tran Quoc Pagoda",
+         "category": "temple",
+         "lat": 21.0479,
+         "lon": 105.8367,
+         "slot": "morning",
+         "start": "11:25",
+         "end": "12:25",
+         "durationHours": 1,
+         "costUSD": 0,
+         "neighborhood": "West Lake",
+         "blurb": "Hanoi's oldest pagoda, with an 11-tier red brick tower on a West Lake islet; free entry, best in late-afternoon light."
+        }
+       ],
+       "walkKm": 0,
+       "costUSD": 2
+      }
+     ],
+     "budget": {
+      "tier": "mid",
+      "currency": "USD",
+      "travelers": 2,
+      "total": 372,
+      "perPerson": 186,
+      "perPersonPerDay": 62,
+      "breakdown": {
+       "stay": 120,
+       "food": 150,
+       "localTransport": 48,
+       "activities": 54,
+       "intercity": 0
+      },
+      "byCity": [
+       {
+        "id": "hanoi",
+        "name": "Hanoi",
+        "total": 372
+       }
+      ],
+      "alternatives": {
+       "budget": 174,
+       "mid": 372,
+       "luxury": 1064
+      }
+     },
+     "totals": {
+      "distanceKm": 0,
+      "co2Kg": 0,
+      "stops": 13,
+      "walkKm": 7.3
+     },
+     "tips": [
+      "Cross streets at a slow, steady pace without stopping or darting; the scooters flow around you.",
+      "Use Grab for fixed-price car and motorbike rides; some street taxis have rigged meters.",
+      "December to February is cool, grey and drizzly; pack a light jacket."
+     ],
+     "warnings": [],
+     "request": {
+      "destinations": [
+       {
+        "query": "hanoi",
+        "days": 3
+       }
+      ],
+      "travelers": 2,
+      "pace": "packed",
+      "interests": [],
+      "optimizeRoute": false,
+      "excludePois": []
+     },
+     "dataQuality": {
+      "estimates": true,
+      "verifiedSights": 826,
+      "totalSights": 888,
+      "railTimesVerified": false
+     }
+    }
+   }
+  },
+  {
+   "name": "plan_trip",
+   "args": {
+    "destinations": [
+     "Atlantis"
+    ]
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Not in the TripCanvas dataset yet: Atlantis. Did you mean: Athens? Use explore_destinations to see what is covered."
+     }
+    ],
+    "isError": true
+   }
+  },
+  {
+   "name": "explore_destinations",
+   "args": {
+    "month": 10,
+    "interests": [
+     "food",
+     "history"
+    ],
+    "limit": 5
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Top 5 of 66 matches for October:\n1. Jaipur, India. Strong for food, history. October is prime season. About $76/day per person (mid). Highlights: Amber Fort, Hawa Mahal, City Palace.\n2. Hanoi, Vietnam. Strong for food, history. October is prime season. About $81/day per person (mid). Highlights: Old Quarter, Temple of Literature, Ho Chi Minh Mausoleum.\n3. Fez, Morocco. Strong for food, history. October is prime season. About $96/day per person (mid). Highlights: Fes el-Bali Medina, Bou Inania Madrasa, Al-Attarine Madrasa.\n4. Marrakech, Morocco. Strong for food, history. October is prime season. About $115/day per person (mid). Highlights: Jemaa el-Fnaa, Bahia Palace, Koutoubia Mosque.\n5. Cairo, Egypt. Strong for food, history. October is prime season. About $117/day per person (mid). Highlights: Pyramids of Giza and the Sphinx, Grand Egyptian Museum, Khan el-Khalili.\nCosts and times are planning estimates from an offline dataset, not live prices. 826 of 888 sights are checked against a source; the rest, and all train times, are unverified estimates."
+     }
+    ],
+    "structuredContent": {
+     "kind": "explore",
+     "query": {
+      "month": 10,
+      "interests": [
+       "food",
+       "history"
+      ],
+      "style": "mid",
+      "limit": 5
+     },
+     "total": 66,
+     "results": [
+      {
+       "id": "jaipur",
+       "name": "Jaipur",
+       "country": "India",
+       "countryCode": "IN",
+       "region": "asia",
+       "lat": 26.9124,
+       "lon": 75.7873,
+       "tagline": "Rajasthan's pink-walled capital of hill forts, palaces and gem bazaars.",
+       "tags": [
+        "history",
+        "architecture",
+        "culture",
+        "shopping",
+        "photography",
+        "food"
+       ],
+       "bestMonths": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3
+       ],
+       "inSeason": true,
+       "weather": {
+        "month": 10,
+        "avgHighC": 34,
+        "rainyDays": 1
+       },
+       "dailyUSD": 76,
+       "idealDays": 3,
+       "score": 8.5,
+       "reasons": [
+        "Strong for food, history",
+        "October is prime season",
+        "About $76/day per person (mid)"
+       ],
+       "highlights": [
+        "Amber Fort",
+        "Hawa Mahal",
+        "City Palace"
+       ]
+      },
+      {
+       "id": "hanoi",
+       "name": "Hanoi",
+       "country": "Vietnam",
+       "countryCode": "VN",
+       "region": "asia",
+       "lat": 21.0285,
+       "lon": 105.8542,
+       "tagline": "A thousand-year-old capital of lakes, tube houses and pho at dawn.",
+       "tags": [
+        "food",
+        "culture",
+        "history",
+        "city",
+        "budget",
+        "architecture"
+       ],
+       "bestMonths": [
+        3,
+        4,
+        10,
+        11
+       ],
+       "inSeason": true,
+       "weather": {
+        "month": 10,
+        "avgHighC": 29,
+        "rainyDays": 9
+       },
+       "dailyUSD": 81,
+       "idealDays": 3,
+       "score": 8.5,
+       "reasons": [
+        "Strong for food, history",
+        "October is prime season",
+        "About $81/day per person (mid)"
+       ],
+       "highlights": [
+        "Old Quarter",
+        "Temple of Literature",
+        "Ho Chi Minh Mausoleum"
+       ]
+      },
+      {
+       "id": "fez",
+       "name": "Fez",
+       "country": "Morocco",
+       "countryCode": "MA",
+       "region": "africa",
+       "lat": 34.0331,
+       "lon": -5.0003,
+       "tagline": "A medieval medina of tanneries, souks and tilework, still lived in and still humming.",
+       "tags": [
+        "history",
+        "culture",
+        "architecture",
+        "food",
+        "shopping",
+        "photography",
+        "budget"
+       ],
+       "bestMonths": [
+        3,
+        4,
+        5,
+        9,
+        10,
+        11
+       ],
+       "inSeason": true,
+       "weather": {
+        "month": 10,
+        "avgHighC": 25,
+        "rainyDays": 6
+       },
+       "dailyUSD": 96,
+       "idealDays": 3,
+       "score": 8.5,
+       "reasons": [
+        "Strong for food, history",
+        "October is prime season",
+        "About $96/day per person (mid)"
+       ],
+       "highlights": [
+        "Fes el-Bali Medina",
+        "Bou Inania Madrasa",
+        "Al-Attarine Madrasa"
+       ]
+      },
+      {
+       "id": "marrakech",
+       "name": "Marrakech",
+       "country": "Morocco",
+       "countryCode": "MA",
+       "region": "africa",
+       "lat": 31.6295,
+       "lon": -7.9811,
+       "tagline": "A red-walled medina of souks, riads and palaces under the High Atlas.",
+       "tags": [
+        "culture",
+        "history",
+        "shopping",
+        "food",
+        "architecture",
+        "photography",
+        "budget",
+        "music"
+       ],
+       "bestMonths": [
+        3,
+        4,
+        5,
+        10,
+        11
+       ],
+       "inSeason": true,
+       "weather": {
+        "month": 10,
+        "avgHighC": 28,
+        "rainyDays": 5
+       },
+       "dailyUSD": 115,
+       "idealDays": 3,
+       "score": 8.5,
+       "reasons": [
+        "Strong for food, history",
+        "October is prime season",
+        "About $115/day per person (mid)"
+       ],
+       "highlights": [
+        "Jemaa el-Fnaa",
+        "Bahia Palace",
+        "Koutoubia Mosque"
+       ]
+      },
+      {
+       "id": "cairo",
+       "name": "Cairo",
+       "country": "Egypt",
+       "countryCode": "EG",
+       "region": "africa",
+       "lat": 30.0444,
+       "lon": 31.2357,
+       "tagline": "The last ancient wonder on the edge of a loud, layered city on the Nile.",
+       "tags": [
+        "history",
+        "culture",
+        "architecture",
+        "city",
+        "budget",
+        "photography",
+        "food"
+       ],
+       "bestMonths": [
+        1,
+        2,
+        3,
+        10,
+        11,
+        12
+       ],
+       "inSeason": true,
+       "weather": {
+        "month": 10,
+        "avgHighC": 30,
+        "rainyDays": 0
+       },
+       "dailyUSD": 117,
+       "idealDays": 4,
+       "score": 8.5,
+       "reasons": [
+        "Strong for food, history",
+        "October is prime season",
+        "About $117/day per person (mid)"
+       ],
+       "highlights": [
+        "Pyramids of Giza and the Sphinx",
+        "Grand Egyptian Museum",
+        "Khan el-Khalili"
+       ]
+      }
+     ],
+     "dataQuality": {
+      "estimates": true,
+      "verifiedSights": 826,
+      "totalSights": 888,
+      "railTimesVerified": false
+     }
+    }
+   }
+  },
+  {
+   "name": "explore_destinations",
+   "args": {
+    "region": "europe",
+    "maxDailyUSD": 150
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Top 4 of 4 matches:\n1. Porto, Portugal. About $135/day per person, under your $150 cap. Highlights: Ribeira, Dom Luis I Bridge, Livraria Lello.\n2. Budapest, Hungary. About $140/day per person, under your $150 cap. Highlights: Hungarian Parliament Building, Fisherman's Bastion, Szechenyi Thermal Bath.\n3. Seville, Spain. About $145/day per person, under your $150 cap. Highlights: Real Alcazar, Seville Cathedral and Giralda, Plaza de Espana.\n4. Prague, Czechia. About $148/day per person, under your $150 cap. Highlights: Charles Bridge, Prague Castle, Old Town Square and Astronomical Clock.\nCosts and times are planning estimates from an offline dataset, not live prices. 826 of 888 sights are checked against a source; the rest, and all train times, are unverified estimates."
+     }
+    ],
+    "structuredContent": {
+     "kind": "explore",
+     "query": {
+      "interests": [],
+      "maxDailyUSD": 150,
+      "region": "europe",
+      "style": "mid",
+      "limit": 8
+     },
+     "total": 4,
+     "results": [
+      {
+       "id": "porto",
+       "name": "Porto",
+       "country": "Portugal",
+       "countryCode": "PT",
+       "region": "europe",
+       "lat": 41.1579,
+       "lon": -8.6291,
+       "tagline": "Port wine cellars, tiled churches and a riverfront that glows at sunset.",
+       "tags": [
+        "food",
+        "culture",
+        "history",
+        "architecture",
+        "city",
+        "photography",
+        "budget"
+       ],
+       "bestMonths": [
+        4,
+        5,
+        6,
+        9,
+        10
+       ],
+       "dailyUSD": 135,
+       "idealDays": 3,
+       "score": 0.2,
+       "reasons": [
+        "About $135/day per person, under your $150 cap"
+       ],
+       "highlights": [
+        "Ribeira",
+        "Dom Luis I Bridge",
+        "Livraria Lello"
+       ]
+      },
+      {
+       "id": "budapest",
+       "name": "Budapest",
+       "country": "Hungary",
+       "countryCode": "HU",
+       "region": "europe",
+       "lat": 47.4979,
+       "lon": 19.0402,
+       "tagline": "Thermal baths, ruin bars and grand riverside architecture split by the Danube.",
+       "tags": [
+        "history",
+        "architecture",
+        "wellness",
+        "nightlife",
+        "city",
+        "budget",
+        "food"
+       ],
+       "bestMonths": [
+        4,
+        5,
+        6,
+        9,
+        10
+       ],
+       "dailyUSD": 140,
+       "idealDays": 3,
+       "score": 0.13,
+       "reasons": [
+        "About $140/day per person, under your $150 cap"
+       ],
+       "highlights": [
+        "Hungarian Parliament Building",
+        "Fisherman's Bastion",
+        "Szechenyi Thermal Bath"
+       ]
+      },
+      {
+       "id": "seville",
+       "name": "Seville",
+       "country": "Spain",
+       "countryCode": "ES",
+       "region": "europe",
+       "lat": 37.3891,
+       "lon": -5.9845,
+       "tagline": "Orange-blossom squares, Moorish palaces and flamenco after dark.",
+       "tags": [
+        "history",
+        "architecture",
+        "food",
+        "culture",
+        "romance",
+        "photography",
+        "city"
+       ],
+       "bestMonths": [
+        3,
+        4,
+        5,
+        10,
+        11
+       ],
+       "dailyUSD": 145,
+       "idealDays": 3,
+       "score": 0.07,
+       "reasons": [
+        "About $145/day per person, under your $150 cap"
+       ],
+       "highlights": [
+        "Real Alcazar",
+        "Seville Cathedral and Giralda",
+        "Plaza de Espana"
+       ]
+      },
+      {
+       "id": "prague",
+       "name": "Prague",
+       "country": "Czechia",
+       "countryCode": "CZ",
+       "region": "europe",
+       "lat": 50.0755,
+       "lon": 14.4378,
+       "tagline": "Gothic spires, cobbled lanes and cheap, excellent beer on the Vltava.",
+       "tags": [
+        "history",
+        "architecture",
+        "culture",
+        "nightlife",
+        "city",
+        "budget",
+        "photography"
+       ],
+       "bestMonths": [
+        5,
+        6,
+        9,
+        10
+       ],
+       "dailyUSD": 148,
+       "idealDays": 3,
+       "score": 0.03,
+       "reasons": [
+        "About $148/day per person, under your $150 cap"
+       ],
+       "highlights": [
+        "Charles Bridge",
+        "Prague Castle",
+        "Old Town Square and Astronomical Clock"
+       ]
+      }
+     ],
+     "dataQuality": {
+      "estimates": true,
+      "verifiedSights": 826,
+      "totalSights": 888,
+      "railTimesVerified": false
+     }
+    }
+   }
+  },
+  {
+   "name": "get_destination",
+   "args": {
+    "name": "Lisbon"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Lisbon, Portugal: Sun-washed hills, tiled facades and custard tarts by the Tagus.\nBest months: April, May, June, September, October. Recommended stay: 2 to 4 days.\nPer person per day (room shared by two): budget $64, mid $157, luxury $445.\nAverage highs by month (C): 15, 16, 19, 20, 22, 26, 28, 29, 27, 23, 18, 15. Rainy days: 10, 9, 7, 8, 6, 2, 1, 1, 4, 8, 10, 11.\nCurrency EUR; languages: Portuguese; time zone Europe/Lisbon; airport LIS.\n\nSights:\n- Belem Tower (landmark, 1 h, $9, best in the morning): 16th-century river fortress that watched the caravels leave; go early to beat the queue.\n- Jeronimos Monastery (landmark, 1.5 h, $19, best in the morning): Manueline monastery with a lace-like stone cloister and Vasco da Gama's tomb; the church is free, the cloister is ticketed.\n- Sao Jorge Castle (landmark, 2 h, $16, best in the afternoon): Moorish hilltop castle with ramparts over the rooftops and river; walk up through Alfama or take bus 737 to the gate.\n- Tram 28 (experience, 1 h, $4, best in the morning): Vintage yellow tram that grinds through Graca, Alfama and Baixa; board at Martim Moniz before 9:00 to get a seat.\n- Alfama (neighborhood, 2 h, free, best in the day): Oldest quarter, a maze of stairways, tiled houses and fado bars; get lost downhill from the castle towards the river.\n- Time Out Market (market, 1.5 h, $20, best in the evening): Food hall where the city's best chefs run stalls; share plates at the long communal tables.\n- Pasteis de Belem (food, 0.5 h, $6, best in the afternoon): Bakery selling the original custard tarts since 1837; skip the takeaway queue and sit in the large dining rooms inside.\n- Miradouro da Senhora do Monte (viewpoint, 1 h, free, best in the evening): Highest viewpoint in the old city, facing the castle and the bridge; arrive 30 minutes before sunset for a spot on the wall.\n- Sintra and Pena Palace (landmark, 6 h, $22, best in the morning): Hill town of palaces 40 minutes by train from Rossio; Pena Palace needs a timed ticket, take bus 434 up from the station.\n- Praca do Comercio and Baixa (neighborhood, 1.5 h, free, best in the day): Riverside arcaded square and the grid of streets rebuilt after the 1755 earthquake; walk Rua Augusta up to Rossio.\n- Carmo Convent (landmark, 1 h, $8, best in the afternoon, closed Sun): Roofless Gothic church left as a ruin after the 1755 earthquake, with a small archaeology museum; closed Sundays.\n- National Tile Museum (Museu Nacional do Azulejo) (museum, 1.5 h, $9, best in the afternoon, closed Mon): Five centuries of azulejo tiles in a former convent, including a 23-metre panorama of pre-earthquake Lisbon; closed Mondays.\n- Bairro Alto (nightlife, 2.5 h, $20, best in the evening): Grid of hilltop lanes that fills with bar-hoppers after 22:00; start with the view from Sao Pedro de Alcantara garden at dusk.\n- Estrela Basilica and Garden (landmark, 1 h, free, best in the day): Late-Baroque domed basilica facing a shady park with a cafe kiosk and playground; tram 28 stops right outside.\n\nTips:\n- Buy a rechargeable Navegante card (formerly Viva Viagem): metro, trams and ferries all take it.\n- The hills are steep and the cobbles slippery; bring shoes with grip.\n- Tram 28 is a known pickpocket spot; ride early and keep bags zipped and in front of you.\nCosts and times are planning estimates from an offline dataset, not live prices. 826 of 888 sights are checked against a source; the rest, and all train times, are unverified estimates."
+     }
+    ],
+    "structuredContent": {
+     "kind": "destination",
+     "destination": {
+      "id": "lisbon",
+      "name": "Lisbon",
+      "aliases": [
+       "Lisboa"
+      ],
+      "country": "Portugal",
+      "countryCode": "PT",
+      "region": "europe",
+      "lat": 38.7223,
+      "lon": -9.1393,
+      "timezone": "Europe/Lisbon",
+      "currency": "EUR",
+      "languages": [
+       "Portuguese"
+      ],
+      "airport": "LIS",
+      "tagline": "Sun-washed hills, tiled facades and custard tarts by the Tagus.",
+      "tags": [
+       "food",
+       "culture",
+       "history",
+       "city",
+       "budget",
+       "photography"
+      ],
+      "bestMonths": [
+       4,
+       5,
+       6,
+       9,
+       10
+      ],
+      "climate": {
+       "avgHighC": [
+        15,
+        16,
+        19,
+        20,
+        22,
+        26,
+        28,
+        29,
+        27,
+        23,
+        18,
+        15
+       ],
+       "rainyDays": [
+        10,
+        9,
+        7,
+        8,
+        6,
+        2,
+        1,
+        1,
+        4,
+        8,
+        10,
+        11
+       ]
+      },
+      "dailyCostUSD": {
+       "budget": {
+        "stay": 45,
+        "food": 25,
+        "transport": 6,
+        "activities": 10
+       },
+       "mid": {
+        "stay": 130,
+        "food": 55,
+        "transport": 12,
+        "activities": 25
+       },
+       "luxury": {
+        "stay": 380,
+        "food": 140,
+        "transport": 45,
+        "activities": 70
+       }
+      },
+      "minDays": 2,
+      "idealDays": 4,
+      "pois": [
+       {
+        "id": "lisbon-belem-tower",
+        "name": "Belem Tower",
+        "lat": 38.6916,
+        "lon": -9.216,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 9,
+        "bestTime": "morning",
+        "tags": [
+         "history",
+         "architecture",
+         "photography"
+        ],
+        "neighborhood": "Belem",
+        "blurb": "16th-century river fortress that watched the caravels leave; go early to beat the queue."
+       },
+       {
+        "id": "lisbon-jeronimos-monastery",
+        "name": "Jeronimos Monastery",
+        "lat": 38.6979,
+        "lon": -9.2068,
+        "category": "landmark",
+        "durationHours": 1.5,
+        "costUSD": 19,
+        "bestTime": "morning",
+        "tags": [
+         "history",
+         "architecture"
+        ],
+        "neighborhood": "Belem",
+        "blurb": "Manueline monastery with a lace-like stone cloister and Vasco da Gama's tomb; the church is free, the cloister is ticketed."
+       },
+       {
+        "id": "lisbon-sao-jorge-castle",
+        "name": "Sao Jorge Castle",
+        "lat": 38.7139,
+        "lon": -9.1335,
+        "category": "landmark",
+        "durationHours": 2,
+        "costUSD": 16,
+        "bestTime": "afternoon",
+        "tags": [
+         "history",
+         "photography"
+        ],
+        "neighborhood": "Alfama",
+        "blurb": "Moorish hilltop castle with ramparts over the rooftops and river; walk up through Alfama or take bus 737 to the gate."
+       },
+       {
+        "id": "lisbon-tram-28",
+        "name": "Tram 28",
+        "lat": 38.7156,
+        "lon": -9.1361,
+        "category": "experience",
+        "durationHours": 1,
+        "costUSD": 4,
+        "bestTime": "morning",
+        "tags": [
+         "city",
+         "photography",
+         "budget"
+        ],
+        "neighborhood": "Martim Moniz",
+        "blurb": "Vintage yellow tram that grinds through Graca, Alfama and Baixa; board at Martim Moniz before 9:00 to get a seat."
+       },
+       {
+        "id": "lisbon-alfama",
+        "name": "Alfama",
+        "lat": 38.7118,
+        "lon": -9.13,
+        "category": "neighborhood",
+        "durationHours": 2,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+         "history",
+         "music",
+         "photography"
+        ],
+        "neighborhood": "Alfama",
+        "blurb": "Oldest quarter, a maze of stairways, tiled houses and fado bars; get lost downhill from the castle towards the river."
+       },
+       {
+        "id": "lisbon-time-out-market",
+        "name": "Time Out Market",
+        "lat": 38.7067,
+        "lon": -9.1459,
+        "category": "market",
+        "durationHours": 1.5,
+        "costUSD": 20,
+        "bestTime": "evening",
+        "tags": [
+         "food",
+         "nightlife"
+        ],
+        "neighborhood": "Cais do Sodre",
+        "blurb": "Food hall where the city's best chefs run stalls; share plates at the long communal tables."
+       },
+       {
+        "id": "lisbon-pasteis-de-belem",
+        "name": "Pasteis de Belem",
+        "lat": 38.6975,
+        "lon": -9.2032,
+        "category": "food",
+        "durationHours": 0.5,
+        "costUSD": 6,
+        "bestTime": "afternoon",
+        "tags": [
+         "food",
+         "history"
+        ],
+        "neighborhood": "Belem",
+        "blurb": "Bakery selling the original custard tarts since 1837; skip the takeaway queue and sit in the large dining rooms inside."
+       },
+       {
+        "id": "lisbon-miradouro-senhora-do-monte",
+        "name": "Miradouro da Senhora do Monte",
+        "lat": 38.719,
+        "lon": -9.1325,
+        "category": "viewpoint",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+         "photography",
+         "romance",
+         "budget"
+        ],
+        "neighborhood": "Graca",
+        "blurb": "Highest viewpoint in the old city, facing the castle and the bridge; arrive 30 minutes before sunset for a spot on the wall."
+       },
+       {
+        "id": "lisbon-sintra-pena-palace",
+        "name": "Sintra and Pena Palace",
+        "lat": 38.7876,
+        "lon": -9.3906,
+        "category": "landmark",
+        "durationHours": 6,
+        "costUSD": 22,
+        "bestTime": "morning",
+        "tags": [
+         "history",
+         "architecture",
+         "nature",
+         "photography"
+        ],
+        "neighborhood": "Sintra",
+        "blurb": "Hill town of palaces 40 minutes by train from Rossio; Pena Palace needs a timed ticket, take bus 434 up from the station."
+       },
+       {
+        "id": "lisbon-praca-do-comercio-baixa",
+        "name": "Praca do Comercio and Baixa",
+        "lat": 38.7075,
+        "lon": -9.1364,
+        "category": "neighborhood",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+         "history",
+         "architecture",
+         "city"
+        ],
+        "neighborhood": "Baixa",
+        "blurb": "Riverside arcaded square and the grid of streets rebuilt after the 1755 earthquake; walk Rua Augusta up to Rossio."
+       },
+       {
+        "id": "lisbon-carmo-convent",
+        "name": "Carmo Convent",
+        "lat": 38.712,
+        "lon": -9.1406,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 8,
+        "bestTime": "afternoon",
+        "closedDays": [
+         0
+        ],
+        "tags": [
+         "history",
+         "architecture",
+         "photography"
+        ],
+        "neighborhood": "Chiado",
+        "blurb": "Roofless Gothic church left as a ruin after the 1755 earthquake, with a small archaeology museum; closed Sundays."
+       },
+       {
+        "id": "lisbon-national-tile-museum",
+        "name": "National Tile Museum (Museu Nacional do Azulejo)",
+        "lat": 38.725,
+        "lon": -9.1136,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 9,
+        "bestTime": "afternoon",
+        "closedDays": [
+         1
+        ],
+        "tags": [
+         "art",
+         "history",
+         "culture"
+        ],
+        "neighborhood": "Xabregas",
+        "blurb": "Five centuries of azulejo tiles in a former convent, including a 23-metre panorama of pre-earthquake Lisbon; closed Mondays."
+       },
+       {
+        "id": "lisbon-bairro-alto",
+        "name": "Bairro Alto",
+        "lat": 38.7128,
+        "lon": -9.1455,
+        "category": "nightlife",
+        "durationHours": 2.5,
+        "costUSD": 20,
+        "bestTime": "evening",
+        "tags": [
+         "nightlife",
+         "food",
+         "music"
+        ],
+        "neighborhood": "Bairro Alto",
+        "blurb": "Grid of hilltop lanes that fills with bar-hoppers after 22:00; start with the view from Sao Pedro de Alcantara garden at dusk."
+       },
+       {
+        "id": "lisbon-estrela-basilica-garden",
+        "name": "Estrela Basilica and Garden",
+        "lat": 38.7134,
+        "lon": -9.1606,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+         "architecture",
+         "nature",
+         "family"
+        ],
+        "neighborhood": "Estrela",
+        "blurb": "Late-Baroque domed basilica facing a shady park with a cafe kiosk and playground; tram 28 stops right outside."
+       }
+      ],
+      "tips": [
+       "Buy a rechargeable Navegante card (formerly Viva Viagem): metro, trams and ferries all take it.",
+       "The hills are steep and the cobbles slippery; bring shoes with grip.",
+       "Tram 28 is a known pickpocket spot; ride early and keep bags zipped and in front of you."
+      ]
+     },
+     "perPersonPerDayUSD": {
+      "budget": 63.5,
+      "mid": 157,
+      "luxury": 445
+     },
+     "dataQuality": {
+      "estimates": true,
+      "verifiedSights": 826,
+      "totalSights": 888,
+      "railTimesVerified": false
+     }
+    }
+   }
+  },
+  {
+   "name": "export_trip",
+   "args": {
+    "destinations": [
+     "Rome"
+    ],
+    "days": 3,
+    "startDate": "2027-05-03",
+    "format": "markdown"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "# 3 days in Rome\n\n2027-05-03 to 2027-05-05 · 2 travelers · balanced pace · mid budget\n\n## Budget\n\n**$1,044** total, $522 per person, $174 per person per day.\n\n| Item | Estimate |\n|---|---:|\n| Stay | $400 |\n| Food | $390 |\n| Local transport | $60 |\n| Activities | $194 |\n\n## Itinerary\n\n### Day 1 - Rome: Monti, Centro Storico & more (2027-05-03)\n\n- **09:00-12:30** Colosseum and Roman Forum ($20): Roman amphitheatre of 80 AD; the ticket also covers the Forum and Palatine Hill, book on the official site a month ahead.\n- **13:45-14:15** Pantheon ($6): Roman temple of 126 AD with an open oculus in its dome; a small entry fee applies, weekends need advance booking.\n- **14:30-17:00** Capitoline Museums ($18): Ancient bronzes including the She-Wolf and Marcus Aurelius on Michelangelo's square; the Tabularium gallery overlooks the Forum.\n- **18:00-20:30** Trastevere (free): Cobbled quarter across the Tiber, packed with trattorias and bars; eat on the side streets away from Piazza Santa Maria.\n\n### Day 2 - Rome: Vatican, Centro Storico & more (2027-05-04)\n\n- **09:00-12:30** Vatican Museums and Sistine Chapel ($27): Papal collections ending in the Sistine Chapel; closed most Sundays, book the earliest slot and cover shoulders and knees.\n- **13:40-15:10** St Peter's Basilica (free): The world's largest church, free to enter; security queues are shortest before 8:00, and the dome climb costs extra.\n- **15:25-16:25** Piazza Navona (free): Baroque square on the outline of a Roman stadium, with Bernini's Four Rivers fountain; cafes here are pricey, sit a street back.\n- **18:00-19:00** Spanish Steps and Pincio Terrace (free): 135 steps up to Trinita dei Monti; sitting on them is fined, so continue 10 minutes north to the Pincio terrace for sunset.\n\n### Day 3 - Rome: Centro Storico, Villa Borghese & more (2027-05-05)\n\n- **09:00-10:00** Campo de' Fiori Market ($8): Morning produce and flower market on a square in the old centre, Monday to Saturday; stalls pack up by about 14:00.\n- **10:20-12:20** Borghese Gallery ($18): Bernini sculptures and Caravaggios in a villa in the park; entry only by reserved two-hour slot, closed Mondays.\n- **18:00-18:30** Trevi Fountain (free): Baroque fountain fed by an ancient aqueduct; come after 22:00 or before 8:00, the midday crowd is shoulder to shoulder.\n\n## Good to know\n\n- Refill your bottle at the free street fountains (nasoni); the water is cold and safe to drink.\n- Churches including St Peter's refuse entry with bare shoulders or knees; carry a light scarf in summer.\n- Buy Colosseum and Vatican tickets only from the official sites; resellers add heavy markups.\n- Tap a contactless card on bus and metro readers instead of hunting for paper tickets.\n\n_Costs and times are planning estimates from an offline dataset, not live prices. 826 of 888 sights are checked against a source; the rest, and all train times, are unverified estimates._\n"
+     }
+    ],
+    "structuredContent": {
+     "kind": "export",
+     "format": "markdown",
+     "filename": "3-days-in-rome.md",
+     "mimeType": "text/markdown",
+     "text": "# 3 days in Rome\n\n2027-05-03 to 2027-05-05 · 2 travelers · balanced pace · mid budget\n\n## Budget\n\n**$1,044** total, $522 per person, $174 per person per day.\n\n| Item | Estimate |\n|---|---:|\n| Stay | $400 |\n| Food | $390 |\n| Local transport | $60 |\n| Activities | $194 |\n\n## Itinerary\n\n### Day 1 - Rome: Monti, Centro Storico & more (2027-05-03)\n\n- **09:00-12:30** Colosseum and Roman Forum ($20): Roman amphitheatre of 80 AD; the ticket also covers the Forum and Palatine Hill, book on the official site a month ahead.\n- **13:45-14:15** Pantheon ($6): Roman temple of 126 AD with an open oculus in its dome; a small entry fee applies, weekends need advance booking.\n- **14:30-17:00** Capitoline Museums ($18): Ancient bronzes including the She-Wolf and Marcus Aurelius on Michelangelo's square; the Tabularium gallery overlooks the Forum.\n- **18:00-20:30** Trastevere (free): Cobbled quarter across the Tiber, packed with trattorias and bars; eat on the side streets away from Piazza Santa Maria.\n\n### Day 2 - Rome: Vatican, Centro Storico & more (2027-05-04)\n\n- **09:00-12:30** Vatican Museums and Sistine Chapel ($27): Papal collections ending in the Sistine Chapel; closed most Sundays, book the earliest slot and cover shoulders and knees.\n- **13:40-15:10** St Peter's Basilica (free): The world's largest church, free to enter; security queues are shortest before 8:00, and the dome climb costs extra.\n- **15:25-16:25** Piazza Navona (free): Baroque square on the outline of a Roman stadium, with Bernini's Four Rivers fountain; cafes here are pricey, sit a street back.\n- **18:00-19:00** Spanish Steps and Pincio Terrace (free): 135 steps up to Trinita dei Monti; sitting on them is fined, so continue 10 minutes north to the Pincio terrace for sunset.\n\n### Day 3 - Rome: Centro Storico, Villa Borghese & more (2027-05-05)\n\n- **09:00-10:00** Campo de' Fiori Market ($8): Morning produce and flower market on a square in the old centre, Monday to Saturday; stalls pack up by about 14:00.\n- **10:20-12:20** Borghese Gallery ($18): Bernini sculptures and Caravaggios in a villa in the park; entry only by reserved two-hour slot, closed Mondays.\n- **18:00-18:30** Trevi Fountain (free): Baroque fountain fed by an ancient aqueduct; come after 22:00 or before 8:00, the midday crowd is shoulder to shoulder.\n\n## Good to know\n\n- Refill your bottle at the free street fountains (nasoni); the water is cold and safe to drink.\n- Churches including St Peter's refuse entry with bare shoulders or knees; carry a light scarf in summer.\n- Buy Colosseum and Vatican tickets only from the official sites; resellers add heavy markups.\n- Tap a contactless card on bus and metro readers instead of hunting for paper tickets.\n\n_Costs and times are planning estimates from an offline dataset, not live prices. 826 of 888 sights are checked against a source; the rest, and all train times, are unverified estimates._\n",
+     "dataQuality": {
+      "estimates": true,
+      "verifiedSights": 826,
+      "totalSights": 888,
+      "railTimesVerified": false
+     }
+    }
+   }
+  },
+  {
+   "name": "export_trip",
+   "args": {
+    "destinations": [
+     "Rome"
+    ],
+    "days": 3,
+    "startDate": "2027-05-03",
+    "format": "ics"
+   },
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//TripCanvas//Trip export//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:3 days in Rome\r\nBEGIN:VEVENT\r\nUID:1nn5rq6-rome-colosseum@tripcanvas\r\nDTSTAMP:20270503T000000Z\r\nDTSTART:20270503T090000\r\nDTEND:20270503T123000\r\nSUMMARY:Colosseum and Roman Forum\r\nLOCATION:Colosseum and Roman Forum\\, Monti\\, Rome\r\nGEO:41.8902;12.4922\r\nDESCRIPTION:Roman amphitheatre of 80 AD\\; the ticket also covers the Forum \r\n and Palatine Hill\\, book on the official site a month ahead. About $20 per\r\n  person.\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:1nn5rq6-rome-pantheon@tripcanvas\r\nDTSTAMP:20270503T000000Z\r\nDTSTART:20270503T134500\r\nDTEND:20270503T141500\r\nSUMMARY:Pantheon\r\nLOCATION:Pantheon\\, Centro Storico\\, Rome\r\nGEO:41.8986;12.4769\r\nDESCRIPTION:Roman temple of 126 AD with an open oculus in its dome\\; a smal\r\n l entry fee applies\\, weekends need advance booking. About $6 per person.\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:1nn5rq6-rome-capitoline-museums@tripcanvas\r\nDTSTAMP:20270503T000000Z\r\nDTSTART:20270503T143000\r\nDTEND:20270503T170000\r\nSUMMARY:Capitoline Museums\r\nLOCATION:Capitoline Museums\\, Campidoglio\\, Rome\r\nGEO:41.8929;12.4826\r\nDESCRIPTION:Ancient bronzes including the She-Wolf and Marcus Aurelius on M\r\n ichelangelo's square\\; the Tabularium gallery overlooks the Forum. About $\r\n 18 per person.\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:1nn5rq6-rome-trastevere@tripcanvas\r\nDTSTAMP:20270503T000000Z\r\nDTSTART:20270503T180000\r\nDTEND:20270503T203000\r\nSUMMARY:Trastevere\r\nLOCATION:Trastevere\\, Trastevere\\, Rome\r\nGEO:41.8897;12.47\r\nDESCRIPTION:Cobbled quarter across the Tiber\\, packed with trattorias and b\r\n ars\\; eat on the side streets away from Piazza Santa Maria. Free.\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:1nn5rq6-rome-vatican-museums@tripcanvas\r\nDTSTAMP:20270503T000000Z\r\nDTSTART:20270504T090000\r\nDTEND:20270504T123000\r\nSUMMARY:Vatican Museums and Sistine Chapel\r\nLOCATION:Vatican Museums and Sistine Chapel\\, Vatican\\, Rome\r\nGEO:41.9065;12.4536\r\nDESCRIPTION:Papal collections ending in the Sistine Chapel\\; closed most Su\r\n ndays\\, book the earliest slot and cover shoulders and knees. About $27 pe\r\n r person.\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:1nn5rq6-rome-st-peters-basilica@tripcanvas\r\nDTSTAMP:20270503T000000Z\r\nDTSTART:20270504T134000\r\nDTEND:20270504T151000\r\nSUMMARY:St Peter's Basilica\r\nLOCATION:St Peter's Basilica\\, Vatican\\, Rome\r\nGEO:41.9022;12.4539\r\nDESCRIPTION:The world's largest church\\, free to enter\\; security queues ar\r\n e shortest before 8:00\\, and the dome climb costs extra. Free.\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:1nn5rq6-rome-piazza-navona@tripcanvas\r\nDTSTAMP:20270503T000000Z\r\nDTSTART:20270504T152500\r\nDTEND:20270504T162500\r\nSUMMARY:Piazza Navona\r\nLOCATION:Piazza Navona\\, Centro Storico\\, Rome\r\nGEO:41.8992;12.4731\r\nDESCRIPTION:Baroque square on the outline of a Roman stadium\\, with Bernini\r\n 's Four Rivers fountain\\; cafes here are pricey\\, sit a street back. Free.\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:1nn5rq6-rome-spanish-steps-pincio@tripcanvas\r\nDTSTAMP:20270503T000000Z\r\nDTSTART:20270504T180000\r\nDTEND:20270504T190000\r\nSUMMARY:Spanish Steps and Pincio Terrace\r\nLOCATION:Spanish Steps and Pincio Terrace\\, Piazza di Spagna\\, Rome\r\nGEO:41.906;12.4828\r\nDESCRIPTION:135 steps up to Trinita dei Monti\\; sitting on them is fined\\, \r\n so continue 10 minutes north to the Pincio terrace for sunset. Free.\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:1nn5rq6-rome-campo-de-fiori@tripcanvas\r\nDTSTAMP:20270503T000000Z\r\nDTSTART:20270505T090000\r\nDTEND:20270505T100000\r\nSUMMARY:Campo de' Fiori Market\r\nLOCATION:Campo de' Fiori Market\\, Centro Storico\\, Rome\r\nGEO:41.8956;12.4722\r\nDESCRIPTION:Morning produce and flower market on a square in the old centre\r\n \\, Monday to Saturday\\; stalls pack up by about 14:00. About $8 per person\r\n .\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:1nn5rq6-rome-borghese-gallery@tripcanvas\r\nDTSTAMP:20270503T000000Z\r\nDTSTART:20270505T102000\r\nDTEND:20270505T122000\r\nSUMMARY:Borghese Gallery\r\nLOCATION:Borghese Gallery\\, Villa Borghese\\, Rome\r\nGEO:41.9142;12.4921\r\nDESCRIPTION:Bernini sculptures and Caravaggios in a villa in the park\\; ent\r\n ry only by reserved two-hour slot\\, closed Mondays. About $18 per person.\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:1nn5rq6-rome-trevi-fountain@tripcanvas\r\nDTSTAMP:20270503T000000Z\r\nDTSTART:20270505T180000\r\nDTEND:20270505T183000\r\nSUMMARY:Trevi Fountain\r\nLOCATION:Trevi Fountain\\, Trevi\\, Rome\r\nGEO:41.9009;12.4833\r\nDESCRIPTION:Baroque fountain fed by an ancient aqueduct\\; come after 22:00 \r\n or before 8:00\\, the midday crowd is shoulder to shoulder. Free.\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+     }
+    ],
+    "structuredContent": {
+     "kind": "export",
+     "format": "ics",
+     "filename": "3-days-in-rome.ics",
+     "mimeType": "text/calendar",
+     "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//TripCanvas//Trip export//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:3 days in Rome\r\nBEGIN:VEVENT\r\nUID:1nn5rq6-rome-colosseum@tripcanvas\r\nDTSTAMP:20270503T000000Z\r\nDTSTART:20270503T090000\r\nDTEND:20270503T123000\r\nSUMMARY:Colosseum and Roman Forum\r\nLOCATION:Colosseum and Roman Forum\\, Monti\\, Rome\r\nGEO:41.8902;12.4922\r\nDESCRIPTION:Roman amphitheatre of 80 AD\\; the ticket also covers the Forum \r\n and Palatine Hill\\, book on the official site a month ahead. About $20 per\r\n  person.\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:1nn5rq6-rome-pantheon@tripcanvas\r\nDTSTAMP:20270503T000000Z\r\nDTSTART:20270503T134500\r\nDTEND:20270503T141500\r\nSUMMARY:Pantheon\r\nLOCATION:Pantheon\\, Centro Storico\\, Rome\r\nGEO:41.8986;12.4769\r\nDESCRIPTION:Roman temple of 126 AD with an open oculus in its dome\\; a smal\r\n l entry fee applies\\, weekends need advance booking. About $6 per person.\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:1nn5rq6-rome-capitoline-museums@tripcanvas\r\nDTSTAMP:20270503T000000Z\r\nDTSTART:20270503T143000\r\nDTEND:20270503T170000\r\nSUMMARY:Capitoline Museums\r\nLOCATION:Capitoline Museums\\, Campidoglio\\, Rome\r\nGEO:41.8929;12.4826\r\nDESCRIPTION:Ancient bronzes including the She-Wolf and Marcus Aurelius on M\r\n ichelangelo's square\\; the Tabularium gallery overlooks the Forum. About $\r\n 18 per person.\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:1nn5rq6-rome-trastevere@tripcanvas\r\nDTSTAMP:20270503T000000Z\r\nDTSTART:20270503T180000\r\nDTEND:20270503T203000\r\nSUMMARY:Trastevere\r\nLOCATION:Trastevere\\, Trastevere\\, Rome\r\nGEO:41.8897;12.47\r\nDESCRIPTION:Cobbled quarter across the Tiber\\, packed with trattorias and b\r\n ars\\; eat on the side streets away from Piazza Santa Maria. Free.\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:1nn5rq6-rome-vatican-museums@tripcanvas\r\nDTSTAMP:20270503T000000Z\r\nDTSTART:20270504T090000\r\nDTEND:20270504T123000\r\nSUMMARY:Vatican Museums and Sistine Chapel\r\nLOCATION:Vatican Museums and Sistine Chapel\\, Vatican\\, Rome\r\nGEO:41.9065;12.4536\r\nDESCRIPTION:Papal collections ending in the Sistine Chapel\\; closed most Su\r\n ndays\\, book the earliest slot and cover shoulders and knees. About $27 pe\r\n r person.\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:1nn5rq6-rome-st-peters-basilica@tripcanvas\r\nDTSTAMP:20270503T000000Z\r\nDTSTART:20270504T134000\r\nDTEND:20270504T151000\r\nSUMMARY:St Peter's Basilica\r\nLOCATION:St Peter's Basilica\\, Vatican\\, Rome\r\nGEO:41.9022;12.4539\r\nDESCRIPTION:The world's largest church\\, free to enter\\; security queues ar\r\n e shortest before 8:00\\, and the dome climb costs extra. Free.\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:1nn5rq6-rome-piazza-navona@tripcanvas\r\nDTSTAMP:20270503T000000Z\r\nDTSTART:20270504T152500\r\nDTEND:20270504T162500\r\nSUMMARY:Piazza Navona\r\nLOCATION:Piazza Navona\\, Centro Storico\\, Rome\r\nGEO:41.8992;12.4731\r\nDESCRIPTION:Baroque square on the outline of a Roman stadium\\, with Bernini\r\n 's Four Rivers fountain\\; cafes here are pricey\\, sit a street back. Free.\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:1nn5rq6-rome-spanish-steps-pincio@tripcanvas\r\nDTSTAMP:20270503T000000Z\r\nDTSTART:20270504T180000\r\nDTEND:20270504T190000\r\nSUMMARY:Spanish Steps and Pincio Terrace\r\nLOCATION:Spanish Steps and Pincio Terrace\\, Piazza di Spagna\\, Rome\r\nGEO:41.906;12.4828\r\nDESCRIPTION:135 steps up to Trinita dei Monti\\; sitting on them is fined\\, \r\n so continue 10 minutes north to the Pincio terrace for sunset. Free.\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:1nn5rq6-rome-campo-de-fiori@tripcanvas\r\nDTSTAMP:20270503T000000Z\r\nDTSTART:20270505T090000\r\nDTEND:20270505T100000\r\nSUMMARY:Campo de' Fiori Market\r\nLOCATION:Campo de' Fiori Market\\, Centro Storico\\, Rome\r\nGEO:41.8956;12.4722\r\nDESCRIPTION:Morning produce and flower market on a square in the old centre\r\n \\, Monday to Saturday\\; stalls pack up by about 14:00. About $8 per person\r\n .\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:1nn5rq6-rome-borghese-gallery@tripcanvas\r\nDTSTAMP:20270503T000000Z\r\nDTSTART:20270505T102000\r\nDTEND:20270505T122000\r\nSUMMARY:Borghese Gallery\r\nLOCATION:Borghese Gallery\\, Villa Borghese\\, Rome\r\nGEO:41.9142;12.4921\r\nDESCRIPTION:Bernini sculptures and Caravaggios in a villa in the park\\; ent\r\n ry only by reserved two-hour slot\\, closed Mondays. About $18 per person.\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:1nn5rq6-rome-trevi-fountain@tripcanvas\r\nDTSTAMP:20270503T000000Z\r\nDTSTART:20270505T180000\r\nDTEND:20270505T183000\r\nSUMMARY:Trevi Fountain\r\nLOCATION:Trevi Fountain\\, Trevi\\, Rome\r\nGEO:41.9009;12.4833\r\nDESCRIPTION:Baroque fountain fed by an ancient aqueduct\\; come after 22:00 \r\n or before 8:00\\, the midday crowd is shoulder to shoulder. Free.\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+     "dataQuality": {
+      "estimates": true,
+      "verifiedSights": 826,
+      "totalSights": 888,
+      "railTimesVerified": false
+     }
+    }
+   }
+  }
+ ]
+}
