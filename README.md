@@ -1,5 +1,7 @@
 # TripCanvas
 
+[![CI: Linux, macOS, Windows](https://github.com/baytechgenai-max/tripcanvas/actions/workflows/ci.yml/badge.svg)](https://github.com/baytechgenai-max/tripcanvas/actions/workflows/ci.yml)
+
 **Is your MCP App right? Find out in one command.** This repository holds two things:
 
 - **`mcp-app-check`**, a check for any [MCP App](https://github.com/modelcontextprotocol/ext-apps)
