@@ -33,7 +33,7 @@ empty npm cache: the clone 1.4 s, `npm ci` 3.3 s, and the `--render` run on `sce
 below 4.6 s.
 
 On the official `scenario-modeler` example (`@modelcontextprotocol/server-scenario-modeler` 2.2.0,
-rerun 2026-12-19) it reports, among 14 passes:
+rerun 2026-12-19) it reports, among 15 passes:
 
 ```
 FAIL  The view threw on an error result
