@@ -5,6 +5,57 @@ robot** (a script with headless Chrome): they show that an independent host list
 the view, and passes the view's clicks back to the server. They say nothing yet about Claude, ChatGPT
 or VS Code, where TripCanvas has not been run.
 
+## 2026-12-21: DeepSeek Harness (dsh)
+
+- **App:** branch `r13/dsh` from `main` at `19e4fc1`, `npm run build`, the stdio server `node backend/dist/index.js`.
+- **Host:** DeepSeek Harness `@deepseek-ai/dsh` (`dsh web`) with the community host plugin
+  `dsh-mcp-apps` 0.3.1. Core dsh has no MCP Apps view of its own; this plugin draws the view in
+  the tool card.
+- **Machine:** macOS, Node 24.22.0, pnpm 11.19.0, Chrome headless with a throwaway profile
+  (playwright-core 1.65.2). No account, API key or model: a scripted stand-in on 127.0.0.1 plays
+  the model (calls `plan_trip` with Lisbon and Porto, 5 days, May, then `explore_destinations` for
+  October and food, from `scripts/app-check.calls.json`, then answers one fixed sentence).
+- **How:** `npm run check:dsh` ([`scripts/dsh-check.mjs`](../scripts/dsh-check.mjs)) installs both
+  dsh versions and the plugin into its own cache folder with a throwaway `HOME`, runs `dsh web`
+  once per `allowAppToolCalls` mode, and clicks the "Budget" tier in the trip view (the view
+  re-plans through `plan_trip`). 22 of 22 checks passed on each run.
+
+| `allowAppToolCalls` | dsh 0.2.3-alpha.4 | dsh 0.3.0-rc.4 |
+|---|---|---|
+| install | `dsh plugin add dsh-mcp-apps@0.3.1` | refused (the plugin asks for dsh `^0.2.1-rc.5`) until `dsh plugin allow-version dsh-mcp-apps@0.3.1 --dsh-version 0.3.0-rc.4 --accept-risk` |
+| `allow` | both tool cards draw the view (trip with map, tiers and days; explore list); the "Budget" click re-plans and the view shows Budget | same |
+| `deny` (the default) | both views draw; the click is refused and the view says `Tool "plan_trip" is not permitted for this session` | same |
+| `approve` | both views draw; a click while the model's turn runs asks "Allow once" and re-plans; a click after the turn ends is refused: `Cannot request approval while agent "…" is idle` | same |
+| what the model reads | the text summaries only: 977 bytes (trip) and 1501 bytes (explore), the same in every mode | same |
+
+Notes:
+
+- The model is offered the four tools (`plan_trip`, `explore_destinations`, `get_destination`,
+  `export_trip`); none is view-only, so nothing extra is sent to it.
+- dsh-mcp-apps 0.3.1 offers the view `serverTools`, `serverResources` and `message` only. It has
+  no handler for `ui/update-model-context`: after a re-plan in the view the model is not told (a
+  second message in the `allow` run carried no trace of the change), so it still has the first
+  plan's text. It offers no `downloadFile` either, so the view's export buttons will say the host
+  cannot save files (read in the code, not clicked in this run; asking the model to export works).
+- A long turn ends folded ("Completed in 40s", then "Called tools"); the views are inside.
+- So in dsh, set `allowAppToolCalls: allow` for TripCanvas: every tool is read-only and
+  closed-world (no network, no writes), and `allow` is the only mode where the view's buttons keep
+  working after the model's turn. With the default `deny` the itinerary, map and budget are all
+  there; only the view's own re-plan buttons are refused.
+- Not covered: a real model, dsh's `tui` and desktop profiles, Windows and Linux.
+
+```yaml
+# $HOME/.dsh/profiles/web/cordis.patch.yml, after `dsh plugin --profile web add dsh-mcp-apps@0.3.1`
+- id: mcp-apps
+  config:
+    servers:
+      tripcanvas:
+        transport: stdio
+        command: node
+        args: ["/path/to/tripcanvas/backend/dist/index.js"]
+        allowAppToolCalls: allow
+```
+
 ## 2026-12-20
 
 - **App:** `main` at `a7486e8`, built from a copy of the checkout (`npm run build`), MCP server over Streamable HTTP on 127.0.0.1.

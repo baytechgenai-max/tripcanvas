@@ -292,6 +292,8 @@ every project) and `gemini`; there the tools answer in text. It shows the change
 asks first. It keeps a backup beside the file and changes only the `tripcanvas` entry. Without a
 terminal it writes nothing unless you add `--yes`. `--remove` instead of `--write` takes it out.
 
+DeepSeek Harness (`dsh web`) draws the view with the community `dsh-mcp-apps` 0.3.1 plugin (run by a robot with a stand-in model on dsh 0.2.3-alpha.4 and 0.3.0-rc.4); set `allowAppToolCalls: allow` there or the view's buttons are refused ([config and results](docs/HOST_RUNS.md#2026-12-21-deepseek-harness-dsh)).
+
 The line it writes starts TripCanvas through npx, pinned to the commit you ran. The first start
 fetches and builds it (about 10 s), so run the `serve --help` line it prints once first. From a
 clone, after `npm run build`, use `node backend/dist/index.js setup` instead: the line then points
