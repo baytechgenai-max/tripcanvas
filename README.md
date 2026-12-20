@@ -17,11 +17,11 @@
 ## Check your MCP App in one command
 
 Needs Node.js 20 or newer, and Google Chrome for `--render`. No npm package, no clone: `npx`
-installs the check from this repository, pinned to a commit (about 8 s from an empty npm cache;
+installs the check from this repository, pinned to a commit (about 8 to 17 s from an empty npm cache; a short commit hash, because npm 10 cannot fetch a full 40-character one;
 details in [tools/mcp-app-check](tools/mcp-app-check/README.md)):
 
 ```bash
-npx -y github:baytechgenai-max/tripcanvas#6e414a80acab6fa48e99e8afbff8effe5783148b --render -- node /path/to/your/server.js
+npx -y github:baytechgenai-max/tripcanvas#6e414a8 --render -- node /path/to/your/server.js
 ```
 
 Or from a clone, with no build step:
