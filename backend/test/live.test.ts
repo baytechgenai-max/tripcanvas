@@ -131,7 +131,7 @@ test('weather within the horizon is the forecast, per city and day, marked live 
   assert.equal(first[1]!.precipChance, 80);
   assert.equal(net.log.length, 2, 'one request per city');
   assert.ok(net.log.every((u) => u.startsWith('https://api.open-meteo.com/v1/forecast?')));
-  assert.match(text, /\nLive weather \(forecast; Open-Meteo, CC BY 4\.0 .*https:\/\/open-meteo\.com\/; fetched 2026-12-20 12:00 UTC\):\n- Tokyo, 2026-12-22 to /);
+  assert.match(text, /\nLive weather \(forecast; Weather data by Open-Meteo\.com, CC BY 4\.0 .*https:\/\/open-meteo\.com\/; fetched 2026-12-20 12:00 UTC\):\n- Tokyo, 2026-12-22 to /);
   assert.match(text, /rain likely on 1 day/);
   assert.match(text, /Live values come from outside services and change; the plan itself is offline\.$/);
   // The offline summary is untouched and comes first.
@@ -151,7 +151,8 @@ test('weather beyond the horizon averages the same dates over the last three yea
   const u = new URL(net.log[0]!);
   assert.equal(u.host, 'archive-api.open-meteo.com');
   assert.deepEqual([u.searchParams.get('start_date'), u.searchParams.get('end_date')], ['2024-05-03', '2026-05-05']);
-  assert.match(text, /- Rome, 2027-05-03 to 2027-05-05: on these dates in 2024-2026 \(average\) highs 21°C, lows 11°C/);
+  assert.match(text, /contains modified Copernicus Climate Change Service information/);
+  assert.match(text, /- Rome, 2027-05-03 to 2027-05-05: on these dates in 2024-2026 \(average\) highs 21°C, lows 11°C; mostly dry in those years\./);
   await close();
 });
 
@@ -189,7 +190,7 @@ test('exchange rates: every city\'s currency and the one asked for, ECB gaps sai
   assert.equal(trip.live!.weather, undefined);
   assert.equal(net.log.length, 1);
   assert.equal(net.log[0], 'https://api.frankfurter.dev/v1/latest?base=USD');
-  assert.match(text, /\nLive exchange rates \(Frankfurter \(European Central Bank reference rates\), https:\/\/frankfurter\.dev\/; rates of 2026-12-18; fetched 2026-12-20 12:00 UTC\):/);
+  assert.match(text, /\nLive exchange rates \(European Central Bank reference rates, via Frankfurter, https:\/\/frankfurter\.dev\/; rates of 2026-12-18; fetched 2026-12-20 12:00 UTC\):/);
   assert.match(text, /- Total \$[\d,]+ is about [\d,.]+ JPY \(1 USD = 150 JPY\)/);
   assert.match(text, /- VND: unavailable \(not among the ECB reference rates\)\./);
   // `currency` is the live adapter's, not the planner's: the echoed request does not carry it.
@@ -239,9 +240,9 @@ test('offline or slow services: the plan still comes back and says what is unava
   assert.equal(trip.live!.weather!.status, 'unavailable');
   assert.ok(trip.live!.weather!.cities.every((c) => c.status === 'unavailable' && /did not answer/.test(c.note!)));
   assert.equal(trip.live!.fx!.status, 'unavailable');
-  assert.match(text, /Live weather \(unavailable; Open-Meteo/);
+  assert.match(text, /Live weather \(unavailable; Weather data by Open-Meteo\.com, CC BY 4\.0 \(free for non-commercial use\), https:\/\/open-meteo\.com\/\):/);
   assert.match(text, /- Tokyo: unavailable \(api\.open-meteo\.com did not answer/);
-  assert.match(text, /Live exchange rates \(unavailable; /);
+  assert.match(text, /Live exchange rates \(unavailable; European Central Bank reference rates, via Frankfurter, https:\/\/frankfurter\.dev\/\):\n- api\.frankfurter\.dev did not answer/);
   // Within the minute after a failure the service is not asked again: the answer is immediate.
   const again = Date.now();
   const second = await plan({ destinations: ['Kyoto'], days: 2, startDate: '2026-12-28' });

@@ -9,7 +9,7 @@
 // Usage: npm run web:build && npm run web:check [-- <dir>] [--url <deployed site>] [--shot <file.png>]
 //   --url runs step 2 against a deployed copy instead of a local server (step 1 still scans <dir>).
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve, sep, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -65,6 +65,12 @@ let base = remote?.replace(/\/$/, '');
 if (!base) {
   const headers = pagesHeaders();
   assert.match(headers['Content-Security-Policy'] ?? '', /connect-src 'none'/, '_headers should forbid every fetch');
+  // The server's optional live adapters (backend/src/live/) are wired in by the Node entry point
+  // only; the in-page server must not even carry them.
+  for (const f of readdirSync(dir).filter((x) => /\.(js|html)$/.test(x))) {
+    const text = readFileSync(join(dir, f), 'utf8');
+    for (const host of ['open-meteo.com', 'frankfurter.dev']) assert.ok(!text.includes(host), `${f} carries the live adapter for ${host}`);
+  }
   web = createServer((req, res) => {
     const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     const file = normalize(join(dir, path === '/' ? 'index.html' : path));

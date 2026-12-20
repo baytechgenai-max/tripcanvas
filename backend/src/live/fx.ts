@@ -28,6 +28,7 @@ export async function liveFx(http: LiveHttp, input: LiveTripInput, o: { now: num
     source: FRANKFURTER.source,
     sourceUrl: FRANKFURTER.sourceUrl,
     licence: FRANKFURTER.licence,
+    credit: 'European Central Bank reference rates, via Frankfurter',
     base: 'USD' as const,
     ...(input.currency ? { requested: input.currency.toUpperCase() } : {}),
   };

@@ -37,13 +37,46 @@ const hostHtml =
 
 // The built server, reading the data snapshot that was bundled with it, on a port the OS picks
 // (fixed ports collided when two runs overlapped).
+// TRIPCANVAS_LIVE is cleared: this server is the default, offline one (section 10 starts a live one).
 const { child: mcp, url: MCP_URL } = await startServer(join(root, 'backend', 'dist', 'index.js'), {
-  env: { ...process.env, TRIPCANVAS_DATA_DIR: join(root, 'backend', 'assets', 'data', 'destinations') },
+  env: { ...process.env, TRIPCANVAS_LIVE: '', TRIPCANVAS_DATA_DIR: join(root, 'backend', 'assets', 'data', 'destinations') },
+});
+
+// Section 10: a stand-in for Open-Meteo and Frankfurter on this machine, and a second built server
+// with its live adapters switched on and pointed at it. Nothing in the e2e reaches the internet.
+const upstreamLog = [];
+const upstream = createServer((req, res) => {
+  const u = new URL(req.url, 'http://upstream');
+  upstreamLog.push(u.pathname);
+  const range = () => {
+    const out = [];
+    for (let t = Date.parse(`${u.searchParams.get('start_date')}T00:00:00Z`); t <= Date.parse(`${u.searchParams.get('end_date')}T00:00:00Z`); t += 86_400_000) out.push(new Date(t).toISOString().slice(0, 10));
+    return out;
+  };
+  const send = (body) => res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(body));
+  if (u.pathname === '/forecast' || u.pathname === '/archive') {
+    const time = range();
+    send({ daily: { time, temperature_2m_max: time.map(() => 18), temperature_2m_min: time.map(() => 9), precipitation_sum: time.map(() => 0), precipitation_probability_max: time.map(() => 10) } });
+  } else if (u.pathname === '/fx') {
+    send({ amount: 1, base: 'USD', date: '2026-12-18', rates: { EUR: 0.93, JPY: 150, GBP: 0.79 } });
+  } else res.writeHead(404).end();
+});
+await new Promise((r) => upstream.listen(0, '127.0.0.1', r));
+const UP = `http://127.0.0.1:${upstream.address().port}`;
+const { child: liveMcp, url: LIVE_URL } = await startServer(join(root, 'backend', 'dist', 'index.js'), {
+  env: {
+    ...process.env,
+    TRIPCANVAS_DATA_DIR: join(root, 'backend', 'assets', 'data', 'destinations'),
+    TRIPCANVAS_LIVE: 'weather,fx',
+    TRIPCANVAS_OPEN_METEO_FORECAST_URL: `${UP}/forecast`,
+    TRIPCANVAS_OPEN_METEO_ARCHIVE_URL: `${UP}/archive`,
+    TRIPCANVAS_FRANKFURTER_URL: `${UP}/fx`,
+  },
 });
 
 let rpcId = 0;
-async function mcpCall(params) {
-  const res = await fetch(`${MCP_URL}/mcp`, {
+async function mcpCall(params, server = MCP_URL) {
+  const res = await fetch(`${server}/mcp`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
     body: JSON.stringify({ jsonrpc: '2.0', id: ++rpcId, method: 'tools/call', params }),
@@ -60,7 +93,9 @@ const web = createServer(async (req, res) => {
     if (req.method === 'POST' && req.url === '/call') {
       let body = '';
       for await (const chunk of req) body += chunk;
-      const result = await mcpCall(JSON.parse(body));
+      // A host page opened with ?live=on talks to the live server (section 10).
+      const live = new URL(req.headers.referer ?? base, base).searchParams.get('live') === 'on';
+      const result = await mcpCall(JSON.parse(body), live ? LIVE_URL : MCP_URL);
       res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(result));
     } else if (req.url.split('?')[0] === '/') {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(hostHtml);
@@ -380,6 +415,8 @@ try {
   assert.equal(await view.locator('.panel').getAttribute('data-theme-source'), 'default');
   // The reorder switch is off unless the page asks for it (section 9 turns it on).
   assert.equal(await view.locator('.mv, .grip, [data-drag-group]').count(), 0, 'no reorder controls with the switch off');
+  // The live adapters are off by default: no live card, and the offline server reached nothing.
+  assert.equal(await view.locator('.livecard').count(), 0, 'no live card from the default server');
   console.log(`plan_trip rendered: "${title}", ${dayCards} cards, host theme applied: ${theme}`);
 
   // 2. Switching tier in the UI re-plans through the host and updates the model context.
@@ -1089,6 +1126,60 @@ try {
     await reorderCtx.close();
   }
 
+  // 10. Live adapters (off by default), switched on in a second built server that talks to a local
+  //     stand-in for Open-Meteo and Frankfurter. The live values reach the view only through the
+  //     tool result: the page itself requests nothing outside this test server, every layout shows
+  //     the Live card, and a re-plan from the view keeps the currency the model asked for.
+  const liveCtx = await browser.newContext({ viewport: { width: 800, height: 1400 } });
+  try {
+    const lp = await liveCtx.newPage();
+    lp.setDefaultTimeout(10_000);
+    lp.on('pageerror', (e) => pageErrors.push(`live: ${e}`));
+    const outside = [];
+    lp.on('request', (r) => {
+      if (!r.url().startsWith(base) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) outside.push(r.url());
+    });
+    await lp.goto(`${base}/?live=on`);
+    await lp.waitForFunction(() => Boolean(window.host));
+    await lp.evaluate(() => window.host.ready);
+    const lv = lp.frames().find((f) => new URL(f.url()).pathname === '/view.html');
+    assert.ok(lv, 'live view iframe not found');
+    const startDate = new Date(Date.now() + 3 * 86_400_000).toISOString().slice(0, 10);
+    const before = upstreamLog.length;
+    await lp.evaluate((d) => window.host.show('plan_trip', { destinations: ['Tokyo', 'Kyoto'], days: 4, startDate: d, currency: 'GBP' }), startDate);
+    await lv.waitForSelector('.livecard');
+    assert.deepEqual(upstreamLog.slice(before).sort(), ['/forecast', '/forecast', '/fx'], 'the server fetched the forecast per city and the rates once');
+    const lines = [];
+    for (const id of ['classic', 'timeline', 'compact']) {
+      await lv.locator('select[aria-label="UI theme"]').selectOption(id);
+      await lv.waitForFunction((t) => document.querySelector('.panel')?.dataset.themeId === t, id);
+      const card = await lv.locator('.livecard').textContent();
+      assert.match(card, /^Live /, `${id}: the card is marked Live`);
+      assert.match(card, /Tokyo · forecast · highs 18°C, lows 9°C/, `${id}: ${card}`);
+      assert.match(card, /≈ [\d,.]+ GBP in all · 1 USD = 0\.79 GBP/, `${id}: ${card}`);
+      assert.match(card, /≈ [\d,.]+ JPY in all/, `${id}: ${card}`);
+      assert.match(card, /Weather data by Open-Meteo\.com \(CC BY 4\.0.*fetched \d{4}-\d\d-\d\d \d\d:\d\d UTC\./, `${id}: ${card}`);
+      assert.equal(await lv.locator('.livecard').count(), 1);
+      lines.push(`${id}: live card shown`);
+    }
+    // A re-plan from the view keeps the currency, and is answered from the server's cache.
+    const n0 = await lp.evaluate(() => window.host.calls.length);
+    const up0 = upstreamLog.length;
+    await lv.locator('.seg button', { hasText: 'Luxury' }).first().click();
+    await lp.waitForFunction((n) => window.host.calls.length > n, n0);
+    await lv.waitForFunction(() => !document.getElementById('app').classList.contains('busy'));
+    const call = await lp.evaluate(() => window.host.calls.at(-1));
+    assert.equal(call.arguments.currency, 'GBP', 're-plan keeps the currency');
+    assert.equal(call.arguments.style, 'luxury');
+    await lv.waitForSelector('.livecard');
+    assert.equal(upstreamLog.length, up0, 'the re-plan was served from the server\'s cache');
+    assert.deepEqual(outside, [], `the view made outside requests: ${outside.join(', ')}`);
+    lines.push('re-plan keeps GBP, served from cache; no request left the test server');
+    console.log(`live adapters (switched on):\n  ${lines.join('\n  ')}`);
+  } finally {
+    await liveCtx.close();
+  }
+
   console.log(await globeSection);
 
   console.log('\nE2E OK');
@@ -1100,6 +1191,8 @@ try {
 } finally {
   await browser?.close().catch(() => undefined);
   web.close();
+  upstream.close();
   mcp.kill();
+  liveMcp.kill();
 }
 process.exit(code);

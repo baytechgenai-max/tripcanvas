@@ -22,20 +22,24 @@ function cityWeather(c: LiveWeatherCity): string {
   }
   const years = c.years?.length ? `${c.years[0]}-${c.years[c.years.length - 1]}` : 'recent years';
   const wet = d.filter((x) => (x.wetYears ?? 0) * 2 > (c.years?.length ?? 3)).length;
-  return `- ${c.name}, ${span}: on these dates in ${years} (average) ${temps}; wet in most years on ${wet} of ${d.length} day${d.length === 1 ? '' : 's'}.`;
+  const rain = wet ? `rain (1 mm or more) in most of those years on ${wet} of ${d.length} day${d.length === 1 ? '' : 's'}` : 'mostly dry in those years';
+  return `- ${c.name}, ${span}: on these dates in ${years} (average) ${temps}; ${rain}.`;
 }
 
 function weatherText(w: LiveWeather): string[] {
   const kinds = new Set(w.cities.map((c) => c.kind).filter(Boolean));
   const what = kinds.size === 1 && kinds.has('forecast') ? 'forecast' : kinds.has('forecast') ? 'forecast and recent years' : 'recent years';
-  const head = `Live weather (${w.status === 'unavailable' ? 'unavailable' : what}; ${w.source}, ${w.licence}, ${w.sourceUrl}; fetched ${fmtTime(w.fetchedAt)}):`;
+  // Nothing fetched, nothing to date: an unavailable block names the source but no fetch time.
+  const at = w.status === 'unavailable' ? '' : `; fetched ${fmtTime(w.fetchedAt)}`;
+  const head = `Live weather (${w.status === 'unavailable' ? 'unavailable' : what}; ${w.credit}, ${w.licence}, ${w.sourceUrl}${at}):`;
   if (w.note) return [head, `- ${w.note}`];
   return [head, ...w.cities.map(cityWeather)];
 }
 
 function fxText(f: LiveFx, total: number): string[] {
-  const when = `${f.rateDate ? `rates of ${f.rateDate}; ` : ''}fetched ${fmtTime(f.fetchedAt)}`;
-  const head = `Live exchange rates (${f.status === 'unavailable' ? 'unavailable; ' : ''}${f.source}, ${f.sourceUrl}; ${when}):`;
+  // A rate date means the rate table was fetched; without one there is no fetch time to give.
+  const when = f.rateDate ? `; rates of ${f.rateDate}; fetched ${fmtTime(f.fetchedAt)}` : '';
+  const head = `Live exchange rates (${f.status === 'unavailable' ? 'unavailable; ' : ''}${f.credit}, ${f.sourceUrl}${when}):`;
   if (f.note && !f.rates.some((r) => r.status === 'ok')) return [head, `- ${f.note}`];
   const lines = f.rates.map((r) =>
     r.status === 'ok'

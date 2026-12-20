@@ -184,6 +184,18 @@ order does not list joins the end of the day the plan gave it; a city whose numb
 gets the planner's order back, with a warning saying so. A day overfilled by moves keeps what fits
 before midnight and names the rest in the warnings.
 
+## Live values (`frontend/src/ui/live.ts`, only when the server sends them)
+
+When the server runs with its optional live adapters (`--live weather,fx`, off by default; see the
+README), a trip carries `live.weather` and / or `live.fx`. Every layout puts `liveCard(t)` right
+after its budget: a `section.livecard` (`aria-label="Live values"`) with a "Live" badge, one line
+per city's weather and per currency, and the sources' credit and fetch time. `liveCard` returns
+`null` without a `live` block (or with one not marked `live: true`), so a layout renders exactly
+what it did before (`frontend/test/live-off.test.mjs` compares every layout's DOM with a snapshot
+taken before the card existed). The card reads the block defensively (any field may be missing or
+of the wrong type) and caps its lines. The view never fetches anything: the values arrive in the
+tool result, and a re-plan keeps the currency the model asked for (`liveArgs`).
+
 ## Keyboard focus across re-renders (`frontend/src/ui/focus.ts`)
 
 Every re-plan, layout switch and full-screen toggle replaces the panel, so the focused control is

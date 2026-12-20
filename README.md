@@ -506,16 +506,63 @@ Be aware of what this dataset is:
 - Always confirm prices, opening days and entry rules before you travel. Corrections are very
   welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Live weather and exchange rates (optional, off by default)
+
+TripCanvas plans offline, and by default it stays that way: no keys, no network calls. A server
+operator can switch on two live adapters, both keyless and with no sign-up:
+
+```bash
+node backend/dist/index.js --live weather,fx            # or: TRIPCANVAS_LIVE=weather,fx
+node backend/dist/index.js --http --live weather        # weather only; "fx" for rates only, "all" for both
+```
+
+- **Weather** (Open-Meteo): for a trip with a `startDate`, each city's days get the daily forecast
+  (highs, lows, rain, chance of rain) when they fall within the next 16 days; further out, the same
+  calendar dates averaged over the last three years of observations. Without dates it says so.
+- **Exchange rates** (the European Central Bank's reference rates, via Frankfurter): the budget in
+  every city's local currency, plus `plan_trip`'s `currency` argument (`"GBP"`), which exists only
+  while rates are on. A currency the ECB does not publish (VND, AED, ...) is reported unavailable.
+- **Marked as live.** The text gets lines starting `Live weather` / `Live exchange rates` with the
+  source, licence and fetch time; `structuredContent.live.weather` / `.fx` carry `live: true`,
+  `source`, `sourceUrl`, `licence`, `credit`, `fetchedAt` (and `rateDate`). The view adds a "Live" card only
+  when they are there. `plan_trip`'s `openWorldHint` turns `true`, because it now reaches outside.
+- **Server-side only.** The server makes the calls; the view never does, and its CSP stays
+  `connect-src 'none'`. Each request times out after 4 s (`TRIPCANVAS_LIVE_TIMEOUT_MS`), answers
+  are cached in the process (forecast 1 h, past years 24 h, rates 6 h), and a service that failed
+  is left alone for a minute. If anything fails the plan still comes back whole and says which
+  value is unavailable and why.
+- **Self-hosted services.** Both are open source: point `TRIPCANVAS_OPEN_METEO_FORECAST_URL`,
+  `TRIPCANVAS_OPEN_METEO_ARCHIVE_URL` and `TRIPCANVAS_FRANKFURTER_URL` (the `/v1/latest` endpoint)
+  at your own instances (https, or http on localhost).
+- **Proof that off means off.** `backend/test/live-off.test.ts` compares every tool answer, the tool
+  list and the view resource's metadata with a snapshot recorded before the adapters existed, byte
+  for byte, with any `fetch` failing the test; `frontend/test/live-off.test.mjs` does the same for
+  every layout's DOM. All tests run on a fake network. `npm run live:probe -- --yes` is the one
+  script that calls the real services; it never runs in CI.
+
+| Source | What | Licence and terms | Attribution |
+| --- | --- | --- | --- |
+| [Open-Meteo](https://open-meteo.com/) (`api.open-meteo.com`, `archive-api.open-meteo.com`) | Forecast; past observations (ERA5 reanalysis from the Copernicus Climate Change Service) | Data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The free API is for non-commercial use, without a key; commercial use needs an [Open-Meteo subscription](https://open-meteo.com/en/pricing) or a self-hosted instance. The API is open source (AGPL-3.0). | "Weather data by Open-Meteo.com" with the licence and link, in the text, in `structuredContent` (`credit`) and on the view's Live card; past observations add "contains modified Copernicus Climate Change Service information". |
+| [Frankfurter](https://frankfurter.dev/) (`api.frankfurter.dev`) | Euro foreign exchange reference rates, re-based to the US dollar | Frankfurter is open source (MIT), free, without a key. The rates are the [ECB's](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html), which may be reused with the source acknowledged; they are published for information only, not for transactions. | "European Central Bank reference rates, via Frankfurter", with the rates' date, in the same three places. |
+
+Turning an adapter on is the operator's choice, and so is staying within these terms (a commercial
+deployment should use an Open-Meteo plan or its own instance).
+
 ## Privacy
 
 TripCanvas makes no outbound network requests: no analytics, no CDN, no map tiles, no geocoding.
-The plan stays on the machine running the server, and the view only talks to its host.
+The plan stays on the machine running the server, and the view only talks to its host. The one
+exception is opt-in: with the live adapters on, the server (never the view) asks Open-Meteo for
+the weather at each city's coordinates and dates and Frankfurter for the day's rates; nothing about
+the traveller is sent.
 
 ## Roadmap
 
 - More cities, reviewed by locals
 - Finish verifying the dataset against outside sources
-- Optional live adapters (weather, exchange rates) that stay off by default
+- Try the live adapters (weather, exchange rates; built, off by default, see
+  [Live weather and exchange rates](#live-weather-and-exchange-rates-optional-off-by-default)) in
+  real hosts, and decide whether the demo should offer them
 - Turn on reordering days and stops by default once it has been tried in real hosts (built behind
   the `reorder` switch, see [docs/UI.md](docs/UI.md#reordering-days-and-stops-frontendsrcuireorderts-behind-a-switch))
 

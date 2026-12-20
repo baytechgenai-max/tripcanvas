@@ -59,8 +59,9 @@ export function liveCard(t: Trip): HTMLElement | null {
     lines.push(...(rates.length ? rates : str(f.note) ? [f.note!] : []));
   }
   const sources = [
-    w ? `Weather: ${str(w.source)} (${str(w.licence)})${when(w.fetchedAt) ? `, fetched ${when(w.fetchedAt)}` : ''}.` : '',
-    f ? `Rates: ${str(f.source)}${str(f.rateDate) ? ` of ${f.rateDate}` : ''}${when(f.fetchedAt) ? `, fetched ${when(f.fetchedAt)}` : ''}.` : '',
+    // A fetch time only for values that were fetched (as in the server's text).
+    w ? `${str(w.credit) || str(w.source)} (${str(w.licence)})${w.status !== 'unavailable' && when(w.fetchedAt) ? `, fetched ${when(w.fetchedAt)}` : ''}.` : '',
+    f ? `${str(f.credit) || str(f.source)}${str(f.rateDate) ? ` of ${f.rateDate}${when(f.fetchedAt) ? `, fetched ${when(f.fetchedAt)}` : ''}` : ''}.` : '',
   ].filter(Boolean);
   return h(
     'section',

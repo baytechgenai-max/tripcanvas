@@ -47,6 +47,7 @@
     "test:worker": "node --import tsx --test infra/cloudflare/test/*.test.mjs",
     "web:build": "node --import tsx scripts/build-web-demo.mjs",
     "web:check": "node scripts/web-demo-check.mjs",
+    "live:probe": "node --import tsx scripts/live-probe.mjs",
     "skeleton": "node scripts/make-skeleton.mjs",
     "skeleton:check": "node scripts/skeleton-check.mjs",
     "precheck:app": "node scripts/ensure-built.mjs",

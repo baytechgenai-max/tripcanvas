@@ -156,6 +156,10 @@ export async function liveWeather(
     source: OPEN_METEO.source,
     sourceUrl: OPEN_METEO.sourceUrl,
     licence: OPEN_METEO.licence,
+    // Open-Meteo asks for its name; past observations are ERA5, which asks for Copernicus's.
+    credit: ok.some((c) => c.kind === 'recent-years')
+      ? 'Weather data by Open-Meteo.com; contains modified Copernicus Climate Change Service information'
+      : 'Weather data by Open-Meteo.com',
     fetchedAt: times[0] ?? new Date(o.now).toISOString(),
     ...(input.cities.every((c) => !c.dates.length)
       ? { note: 'Live weather needs a start date (startDate); the monthly averages in the plan come from the offline dataset.' }

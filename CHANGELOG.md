@@ -6,6 +6,16 @@ First version.
 
 ### Server
 
+- Optional live adapters, off by default: `--live weather,fx` (or `TRIPCANVAS_LIVE`) adds live
+  weather (Open-Meteo: the forecast within 16 days, otherwise the same dates averaged over the last
+  three years of records) and exchange rates (ECB reference rates via Frankfurter: every city's
+  currency, plus a `currency` argument that exists only while rates are on) to `plan_trip`. Both
+  are keyless. Values are marked live with source, licence, credit and fetch time in the text and
+  in `structuredContent.live`; `plan_trip` is then open-world. Server-side only, 4 s timeout per
+  request, cached in the process, a failing service left alone for a minute; any failure leaves the
+  plan whole and says what is unavailable. With the adapters off every answer is byte-identical to
+  before (snapshot tests) and no fetch happens. `npm run live:probe -- --yes` is the only real call,
+  never in CI.
 - Tools: `plan_trip`, `explore_destinations`, `get_destination`, `export_trip` (Markdown and iCalendar).
 - Prompts: `plan-a-trip`, `where-to-go`.
 - Transports: stdio and stateless Streamable HTTP with a Host header allow-list. `GET` and `DELETE`
@@ -102,6 +112,9 @@ First version.
 
 ### View
 
+- A "Live" card in every layout, only when a trip carries live values from the server: the weather
+  per city and the budget in other currencies, with the credit and fetch time. Without them every
+  layout's DOM is byte-identical to before (snapshot test). The view still requests nothing.
 - Reorder days and stops, behind a switch that is off by default (`?reorder=on`, the
   `tripcanvas-ui-reorder` meta tag or `window.TRIPCANVAS_UI_REORDER`; the test host, `npm run demo`
   and the web demo pass their page's `?reorder=` to the view). In every layout: Earlier / Later

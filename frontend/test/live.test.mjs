@@ -18,6 +18,7 @@ const live = {
     source: 'Open-Meteo',
     sourceUrl: 'https://open-meteo.com/',
     licence: 'CC BY 4.0 (free for non-commercial use)',
+    credit: 'Weather data by Open-Meteo.com',
     fetchedAt: '2026-12-20T12:00:00.000Z',
     cities: [
       { id: 'tokyo', name: 'Tokyo', status: 'ok', kind: 'forecast', days: [{ date: '2026-12-22', highC: 11.6, lowC: 3.2, precipMm: 0, precipChance: 70 }, { date: '2026-12-23', highC: 9, lowC: 2, precipMm: 0 }] },
@@ -30,6 +31,7 @@ const live = {
     source: 'Frankfurter (European Central Bank reference rates)',
     sourceUrl: 'https://frankfurter.dev/',
     licence: 'ECB',
+    credit: 'European Central Bank reference rates, via Frankfurter',
     fetchedAt: '2026-12-20T12:00:00.000Z',
     rateDate: '2026-12-18',
     base: 'USD',
@@ -64,8 +66,8 @@ test('every layout shows the live card once, marked Live, with its values, sourc
     assert.match(text, /Kyoto: weather unavailable \(api\.open-meteo\.com did not answer within 4000 ms\)/);
     assert.match(text, /≈ 1,234.5 GBP in all · 1 USD = 0\.7891 GBP/);
     assert.match(text, /≈ 234,000 JPY in all/);
-    assert.match(text, /Weather: Open-Meteo \(CC BY 4\.0 \(free for non-commercial use\)\), fetched 2026-12-20 12:00 UTC\./);
-    assert.match(text, /Rates: Frankfurter \(European Central Bank reference rates\) of 2026-12-18, fetched 2026-12-20 12:00 UTC\./);
+    assert.match(text, /Weather data by Open-Meteo\.com \(CC BY 4\.0 \(free for non-commercial use\)\), fetched 2026-12-20 12:00 UTC\./);
+    assert.match(text, /European Central Bank reference rates, via Frankfurter of 2026-12-18, fetched 2026-12-20 12:00 UTC\./);
   }
 });
 

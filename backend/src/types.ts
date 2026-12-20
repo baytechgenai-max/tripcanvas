@@ -221,7 +221,9 @@ export interface LiveSource {
   source: string;
   sourceUrl: string;
   licence: string;
-  /** The oldest fetch time behind the values shown (ISO time). */
+  /** The attribution the source asks for, as shown with the values. */
+  credit: string;
+  /** The oldest fetch time behind the values shown (ISO time); when nothing could be fetched, the time it was tried. */
   fetchedAt: string;
   note?: string;
 }
