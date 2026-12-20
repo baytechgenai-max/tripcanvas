@@ -232,10 +232,10 @@
   },
   {
     "id": "miami-beach-boardwalk",
-    "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Miami Beach Boardwalk Miami\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Delray Beach, Florida', 'Miami-Dade County, Florida', 'Citi Bike Miami', 'Transportation in South Florida'. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap way 267785183 'Miami Beach Boardwalk' (highway=pedestrian) gives 25.7957, -80.1268, about 1.6 km from the file point; outside the 1.0 km tolerance. Value left unchanged; needs review."
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/186979832",
+    "note": "OpenStreetMap way 186979832 \"Mid Beach Boardwalk\" (highway=pedestrian) at 25.8124, -80.1219, about 385 m from the file point; also OpenStreetMap way 267785183 \"Miami Beach Boardwalk\" (highway=pedestrian) at 25.7957, -80.1268, about 1.6 km from the file point; within the 1.0 km tolerance for an area. The boardwalk is a long path; the file point is on the Mid Beach section, and the ways named Miami Beach Boardwalk continue it north and south. Found by a bounded Nominatim search with the local name, reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Miami Beach Boardwalk Miami\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Delray Beach, Florida', 'Miami-Dade County, Florida', 'Citi Bike Miami', 'Transportation in South Florida'. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap way 267785183 'Miami Beach Boardwalk' (highway=pedestrian) gives 25.7957, -80.1268, about 1.6 km from the file point; outside the 1.0 km tolerance. Value left unchanged; needs review."
   },
   {
     "id": "miami-frost-science",
@@ -260,10 +260,10 @@
   },
   {
     "id": "miami-coconut-grove",
-    "checked": "2026-12-15",
+    "checked": "2026-12-21",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Coconut Grove' gives 25.7167, -80.25, about 1.6 km from the file point; Wikidata Q1018680: neighborhood; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap node 154217332 'Coconut Grove' (place=neighbourhood) gives 25.7126, -80.257, about 2.3 km from the file point; OSM wikidata tag Q1018680; outside the 1.0 km tolerance. Value left unchanged; needs review."
+    "note": "Wikipedia 'Coconut Grove' gives 25.7167, -80.25, about 1.6 km from the file point; Wikidata Q1018680: neighborhood; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap node 154217332 'Coconut Grove' (place=neighbourhood) gives 25.7126, -80.257, about 2.3 km from the file point; OSM wikidata tag Q1018680; outside the 1.0 km tolerance. Value left unchanged; needs review. OpenStreetMap review (2026-12-21): OpenStreetMap's neighbourhood node (154217332) is 2.3 km away and its Metrorail station 1.3 km, outside the 1 km tolerance."
   },
   {
     "id": "miami-bill-baggs-cape-florida",

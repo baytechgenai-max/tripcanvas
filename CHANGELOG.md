@@ -96,7 +96,7 @@ First version.
   now changes at Verona; 6 found no source and stay estimates). The record, with each URL, page
   revision and quote, is `data/sources/2026-12-21-rail.json`, and a test holds the graph to it
   (see `data/SCHEMA.md`, "Rail timetable").
-- Every tool result labels what is unverified: its text ends with "1073 of 1139 sights and 53 of
+- Every tool result labels what is unverified: its text ends with "1118 of 1139 sights and 53 of
   59 train connections are checked against a published source; the rest are unverified
   estimates", the Markdown export ends with the same note, and `structuredContent.dataQuality`
   carries `estimates`, `verifiedSights`, `totalSights`, `railLinksVerified`, `railLinksTotal` and
@@ -215,7 +215,10 @@ First version.
   are logged unconfirmed with the reason. Norway and Slovenia join the European rail network
   (Copenhagen-Stockholm-Oslo, Ljubljana-Munich / Vienna / Budapest, times from Wikivoyage, still
   unverified estimates), and Berlin is now a destination. Four older sights were verified through
-  reviewed aliases on the same day (1073 of 1139 verified, 94%).
+  reviewed aliases on the same day (1073 of 1139 verified, 94%). Later that day a reviewed
+  OpenStreetMap pass with local names (Nominatim, bounded to the city) settled 45 of the 66 left:
+  42 confirmed and 3 moved (Nanjing Road, which carried the GCJ-02 shift; Groot Constantia, to the
+  manor house and cellar; Onsen Hot Pools, to the operator's address): 1118 of 1139 (98%).
 - Verification logs in `data/verification/`; run `npm run verification` for current coverage.
   As of 2026-12-15, 826 of 888 sights (93%) are checked against an outside source and 20 were
   corrected, including a GCJ-02 datum fix across Shanghai and Beijing (points roughly 500 m east

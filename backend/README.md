@@ -48,7 +48,7 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`. Environment: `PORT`
 | `get_destination` | Details for one city: climate, costs, sights, tips |
 | `export_trip` | Markdown or iCalendar output |
 
-Costs and times are planning estimates from an offline dataset, not live prices. 1073 of 1139 sights
+Costs and times are planning estimates from an offline dataset, not live prices. 1118 of 1139 sights
 and 53 of 59 train connections are checked against a published source; the rest are unverified
 estimates. Every result says so in its text and in `structuredContent.dataQuality`; a planned trip
 also says which of its own train times are sourced (`trainTimes`, `railTimesVerified`).

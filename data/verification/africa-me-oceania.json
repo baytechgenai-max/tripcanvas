@@ -85,10 +85,10 @@
   },
   {
     "id": "cape-town-groot-constantia",
-    "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Re-check 2026-12-15 (logs/2026-12-15-osm-recheck.md): downgraded. Wikipedia 'Groot Constantia' gives -34.0311, 18.4189 (Wikidata Q2487774), about 670 m from the file point, and OpenStreetMap node 12537802201 'Groot Constantia' (craft=winery) and node 6566067676 (place=farm) give -34.0304, 18.4176 and -34.0309, 18.4184, about 690-715 m away; the sources agree with each other, and all are outside the 400 m tolerance for a single site. In OpenStreetMap the file point is a car park beside a Groot Constantia Road service way among vineyards, so it may be at the edge of the estate, but the winery and homestead both sources give are about 700 m away. The cited source was a trail-run event page, which does not place the estate. Value left unchanged; needs a person to choose the visitor point. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-03, confirmed, source https://www.entryninja.com/events/77171-3-of-4-summer-trail-run-series): File point matches the on-estate restaurant listing (-34.0267, 18.4247); Wikipedia's estate point (-34.0311, 18.4189) is about 670 m away, still inside the estate. Unchanged."
+    "checked": "2026-12-21",
+    "status": "corrected",
+    "source": "https://en.wikipedia.org/wiki/Groot_Constantia",
+    "note": "lat/lon -34.0271, 18.4243 -> -34.0311, 18.4189. Wikipedia (Wikidata Q2487774) gives -34.0311, 18.4189 for the estate; OpenStreetMap node 12537802201 \"Groot Constantia\" (craft=winery) and node 6566067676 (place=farm) are 120 m and 50 m from it. The 2026-12-15 re-check left the choice of visitor point to a person: the sight's blurb is the manor house and the cellar tastings, which is where Wikipedia and both OSM objects are, about 690 m south-west of the old point (a car park at the edge of the estate). Moved to the Wikipedia point. Earlier record (2026-12-15, unconfirmed): Re-check 2026-12-15 (logs/2026-12-15-osm-recheck.md): downgraded. Wikipedia 'Groot Constantia' gives -34.0311, 18.4189 (Wikidata Q2487774), about 670 m from the file point, and OpenStreetMap node 12537802201 'Groot Constantia' (craft=winery) and node 6566067676 (place=farm) give -34.0304, 18.4176 and -34.0309, 18.4184, about 690-715 m away; the sources agree with each other, and all are outside the 400 m tolerance for a single site. In OpenStreetMap the file point is a car park beside a Groot Constantia Road service way among vineyards, so it may be at the edge of the estate, but the winery and homestead both sources give are about 700 m away. The cited source was a trail-run event page, which does not place the estate. Value left unchanged; needs a person to choose the visitor point. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-03, confirmed, source https://www.entryninja.com/events/77171-3-of-4-summer-trail-run-series): File point matches the on-estate restaurant listing (-34.0267, 18.4247); Wikipedia's estate point (-34.0311, 18.4189) is about 670 m away, still inside the estate. Unchanged."
   },
   {
     "id": "cape-town-companys-garden",
@@ -463,10 +463,10 @@
   },
   {
     "id": "dubai-the-view-at-the-palm",
-    "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Palm Jumeirah and The View at The Palm Dubai\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Palm Islands', 'Palm Jumeirah', 'Atlantis, The Palm', 'Palm Monorail'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run confirmed it against 'Palm Jumeirah' (the whole artificial archipelago, 750 m away, with a 3 km tolerance) through an alias. The pin marks The View at The Palm, one building, so the alias was withdrawn. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Palm Jumeirah and The View at The Palm, Dubai\") found no object that names this sight with a matching kind."
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/8886830675",
+    "note": "OpenStreetMap node 8886830675 \"ذا فيو ات ذا بالم\" / \"The View at The Palm\" (tourism=viewpoint) at 25.1140, 55.1398, about 100 m from the file point; also OpenStreetMap way 872032783 \"The Palm Tower\" (building=yes, Wikidata Q30753538) at 25.1139, 55.1400, about 110 m from the file point; within the 400 m tolerance for a single site. The file point is the observation deck in The Palm Tower. Found by a bounded Nominatim search with the local name, reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Palm Jumeirah and The View at The Palm Dubai\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Palm Islands', 'Palm Jumeirah', 'Atlantis, The Palm', 'Palm Monorail'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run confirmed it against 'Palm Jumeirah' (the whole artificial archipelago, 750 m away, with a 3 km tolerance) through an alias. The pin marks The View at The Palm, one building, so the alias was withdrawn. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Palm Jumeirah and The View at The Palm, Dubai\") found no object that names this sight with a matching kind."
   },
   {
     "id": "dubai-kite-beach",
@@ -533,24 +533,24 @@
   },
   {
     "id": "petra-by-night",
-    "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Petra by Night Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Petra', 'The Bitter Tears of Petra von Kant', 'Petra (band)', 'Petra Haden'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked. Running evenings and the 20:30 startTime were not verified. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Petra by Night, Petra\") found no object that names this sight with a matching kind; turned down: 'Petra By Night' (building=yes): not a kind of experience."
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/488848937",
+    "note": "OpenStreetMap way 488848937 \"Al-Khazneh\" / \"The Treasury (Al-Khazneh)\" (tourism=attraction, Wikidata Q1259626) at 30.3221, 35.4515, about 20 m from the file point; within the 400 m tolerance for a single site. The candlelit walk ends in front of the Treasury, where the show is held (the sight's own blurb), so the point is the Treasury. Found by a bounded Nominatim search with the local name, reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Petra by Night Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Petra', 'The Bitter Tears of Petra von Kant', 'Petra (band)', 'Petra Haden'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked. Running evenings and the 20:30 startTime were not verified. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Petra by Night, Petra\") found no object that names this sight with a matching kind; turned down: 'Petra By Night' (building=yes): not a kind of experience."
   },
   {
     "id": "petra-wadi-musa-restaurants",
-    "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Wadi Musa Town Centre Restaurants Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Beit Sahour', 'Tourism in Israel', 'Tourism in Jordan', 'Wadi Musa'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run confirmed it against the town article 'Wadi Musa' through an alias; a town's point (latitude to 2 decimals) does not place a group of restaurants, so the alias was withdrawn. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Wadi Musa Town Centre Restaurants, Petra\") found no object that names this sight with a matching kind."
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/411050499",
+    "note": "OpenStreetMap node 411050499 \"وادي موسى\" / \"Wadi Musa\" (place=town, Wikidata Q2739446) at 30.3217, 35.4801, about 145 m from the file point; within the 400 m tolerance for a single site. The restaurants are around the town's central roundabout; the OSM town node is the town's mapped centre. Found by a bounded Nominatim search with the local name, reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Wadi Musa Town Centre Restaurants Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Beit Sahour', 'Tourism in Israel', 'Tourism in Jordan', 'Wadi Musa'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run confirmed it against the town article 'Wadi Musa' through an alias; a town's point (latitude to 2 decimals) does not place a group of restaurants, so the alias was withdrawn. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Wadi Musa Town Centre Restaurants, Petra\") found no object that names this sight with a matching kind."
   },
   {
     "id": "petra-al-khubtha-trail",
-    "checked": "2026-12-15",
+    "checked": "2026-12-21",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Al-Khubtha Trail (Treasury Viewpoint) Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Mount Hor', 'Al-Khazneh', 'Jebel al-Madhbah', 'Siq'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Al-Khubtha Trail (Treasury Viewpoint), Petra\", \"Al-Khubtha Trail, Petra\", \"Treasury Viewpoint, Petra\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Al-Khubtha Trail (Treasury Viewpoint) Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Mount Hor', 'Al-Khazneh', 'Jebel al-Madhbah', 'Siq'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Al-Khubtha Trail (Treasury Viewpoint), Petra\", \"Al-Khubtha Trail, Petra\", \"Treasury Viewpoint, Petra\") found no object that names this sight with a matching kind. OpenStreetMap review (2026-12-21): OpenStreetMap has Jebel Khubtha (node 3841557746) 725 m away and an unnamed \"Treasury from above\" viewpoint near the file point, but nothing that names the trail or its viewpoint."
   },
   {
     "id": "petra-colonnaded-street",
@@ -561,10 +561,10 @@
   },
   {
     "id": "petra-theatre",
-    "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Street of Facades and Theatre Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'A Little Night Music', 'Petra', 'Kosančićev Venac', 'Nabataean architecture'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Street of Facades and Theatre, Petra\") found no object that names this sight with a matching kind."
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/41022807",
+    "note": "OpenStreetMap way 41022807 \"The Theater\" (amenity=theatre, Wikidata Q55629697) at 30.3248, 35.4469, about 40 m from the file point; also OpenStreetMap way 115515973 \"Street of Facades (Necropolis)\" (tourism=attraction) at 30.3240, 35.4477, about 105 m from the file point; within the 400 m tolerance for a single site. Found by a bounded Nominatim search with the local name, reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Street of Facades and Theatre Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'A Little Night Music', 'Petra', 'Kosančićev Venac', 'Nabataean architecture'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Street of Facades and Theatre, Petra\") found no object that names this sight with a matching kind."
   },
   {
     "id": "petra-byzantine-church",
@@ -701,17 +701,17 @@
   },
   {
     "id": "queenstown-tss-earnslaw",
-    "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"TSS Earnslaw Steamship Cruise Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'TSS Earnslaw', 'Queenstown, New Zealand', 'Steamboat', 'Les Hutchins'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"TSS Earnslaw Steamship Cruise, Queenstown\") found no object that names this sight with a matching kind."
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/496797308",
+    "note": "OpenStreetMap node 496797308 \"TSS Earnslaw\" (amenity=ferry_terminal) at -45.0337, 168.6576, about 70 m from the file point; also OpenStreetMap way 1289605199 \"Steamer Wharf\" (building=retail) at -45.0333, 168.6578, about 60 m from the file point; within the 400 m tolerance for a single site. The cruise boards at Steamer Wharf. Found by a bounded Nominatim search with the local name, reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"TSS Earnslaw Steamship Cruise Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'TSS Earnslaw', 'Queenstown, New Zealand', 'Steamboat', 'Les Hutchins'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"TSS Earnslaw Steamship Cruise, Queenstown\") found no object that names this sight with a matching kind."
   },
   {
     "id": "queenstown-shotover-jet",
-    "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Shotover Jet Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Queenstown, New Zealand', 'Shotover River', 'Skippers Canyon', 'Edith Cavell Bridge'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Shotover Jet, Queenstown\") found no object that names this sight with a matching kind; turned down: 'Shotover Jet' (shop=travel_agency): not a kind of experience."
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/95842445",
+    "note": "OpenStreetMap way 95842445 \"Shotover Jet\" (shop=travel_agency) at -44.9871, 168.6713, about 240 m from the file point; within the 400 m tolerance for a single site. The OSM object is the operator's base on the Shotover River at Arthurs Point. Found by a bounded Nominatim search with the local name, reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Shotover Jet Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Queenstown, New Zealand', 'Shotover River', 'Skippers Canyon', 'Edith Cavell Bridge'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Shotover Jet, Queenstown\") found no object that names this sight with a matching kind; turned down: 'Shotover Jet' (shop=travel_agency): not a kind of experience."
   },
   {
     "id": "queenstown-fergburger",
@@ -743,10 +743,10 @@
   },
   {
     "id": "queenstown-hill-time-walk",
-    "checked": "2026-12-15",
+    "checked": "2026-12-21",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Queenstown Hill' (matched by a reviewed alias: 'Queenstown Hill') gives -45.0083, 168.6928, about 1.2 km from the file point; Wikidata Q7271102: mountain; Wikidata P625 agrees; outside the 1.0 km tolerance. Value left unchanged; needs review. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run gave the walk the 3 km tolerance of the mountain article; it now keeps the 1 km tolerance of a hill trail, and the file point (the trailhead) is 1.2 km from the summit point. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Queenstown Hill Time Walk, Queenstown\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia 'Queenstown Hill' (matched by a reviewed alias: 'Queenstown Hill') gives -45.0083, 168.6928, about 1.2 km from the file point; Wikidata Q7271102: mountain; Wikidata P625 agrees; outside the 1.0 km tolerance. Value left unchanged; needs review. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run gave the walk the 3 km tolerance of the mountain article; it now keeps the 1 km tolerance of a hill trail, and the file point (the trailhead) is 1.2 km from the summit point. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Queenstown Hill Time Walk, Queenstown\") found no object that names this sight with a matching kind. OpenStreetMap review (2026-12-21): OpenStreetMap's Queenstown Hill summit (node 3235799661) is 1.2 km away, as Wikipedia's is; no object names the Time Walk."
   },
   {
     "id": "queenstown-wanaka",
@@ -778,9 +778,9 @@
   },
   {
     "id": "queenstown-onsen-hot-pools",
-    "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Onsen Hot Pools Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Naturism', 'Nude recreation', 'Edith Cavell Bridge', 'Queenstown Hill'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. OpenStreetMap check (2026-12-15): OpenStreetMap node 4529883996 'Onsen Hot Pools' (tourism=attraction) gives -44.981, 168.6854, about 615 m from the file point; outside the 400 m tolerance. Value left unchanged; needs review."
+    "checked": "2026-12-21",
+    "status": "corrected",
+    "source": "https://www.openstreetmap.org/node/4529883996",
+    "note": "lat/lon -44.985, 168.68 -> -44.981, 168.6854. OpenStreetMap node 4529883996 \"Onsen Hot Pools\" (tourism=attraction) is at -44.9810, 168.6854, and the operator's site (https://www.onsen.co.nz/, read 2026-12-21) gives the address 160 Arthurs Point Road, which OpenStreetMap places at -44.9805, 168.6861 (node 5615906812), 75 m from it. The old point was about 615 m south-west of it. Moved to the OSM node. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Onsen Hot Pools Queenstown\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Naturism', 'Nude recreation', 'Edith Cavell Bridge', 'Queenstown Hill'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. OpenStreetMap check (2026-12-15): OpenStreetMap node 4529883996 'Onsen Hot Pools' (tourism=attraction) gives -44.981, 168.6854, about 615 m from the file point; outside the 400 m tolerance. Value left unchanged; needs review."
   }
 ]

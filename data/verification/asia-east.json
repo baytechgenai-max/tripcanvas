@@ -372,10 +372,10 @@
   },
   {
     "id": "seoul-suwon-hwaseong-fortress",
-    "checked": "2026-12-15",
+    "checked": "2026-12-21",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Hwaseong Fortress' gives 37.2722, 127.0083, about 1.2 km from the file point; Wikidata Q482423: palace, fortress, historic site; Wikidata P625 is 960 m from the Wikipedia point; outside the 400 m tolerance. Value left unchanged; needs review. Earlier note (2026-12-05): Sources disagree: Wikipedia and the UNESCO listing give 37.27222, 127.00833 (about 1.2 km southwest of the file point), Wikidata gives 37.28073, 127.01020 (328 m west). No single coordinate is stated for the file point, so the value is left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Suwon Hwaseong Fortress, Seoul\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia 'Hwaseong Fortress' gives 37.2722, 127.0083, about 1.2 km from the file point; Wikidata Q482423: palace, fortress, historic site; Wikidata P625 is 960 m from the Wikipedia point; outside the 400 m tolerance. Value left unchanged; needs review. Earlier note (2026-12-05): Sources disagree: Wikipedia and the UNESCO listing give 37.27222, 127.00833 (about 1.2 km southwest of the file point), Wikidata gives 37.28073, 127.01020 (328 m west). No single coordinate is stated for the file point, so the value is left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Suwon Hwaseong Fortress, Seoul\") found no object that names this sight with a matching kind. OpenStreetMap review (2026-12-21): The file point is 12 m from Hwaseong Haenggung (node 569081436), the palace inside the fortress walls; OpenStreetMap search found no object for the fortress as a whole."
   },
   {
     "id": "seoul-war-memorial-of-korea",
@@ -540,10 +540,10 @@
   },
   {
     "id": "hong-kong-dragons-back",
-    "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Dragon's Back' (matched by a reviewed alias: 'Dragon's Back') gives 22.2357, 114.2437, about 1.1 km from the file point; Wikidata Q3244601: geographical feature; Wikidata P625 agrees; outside the 1.0 km tolerance. Value left unchanged; needs review. Earlier note (2026-12-05): No source states coordinates for the trail itself; Wikipedia gives 22.235714, 114.243703 for Shek O Peak on the ridge, about 1.1 km north. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap way 97700161 '龍脊越野單車徑 (藍色級) Dragon's Back Mountain Bike Trail' (highway=path) gives 22.2352, 114.2411, about 1.0 km from the file point; outside the 1.0 km tolerance. Value left unchanged; needs review."
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/528267522",
+    "note": "OpenStreetMap way 528267522 \"龍脊 Dragon's Back\" / \"Dragon's Back\" (highway=footway) at 22.2291, 114.2410, about 360 m from the file point; also OpenStreetMap way 888752502 \"龍脊 Dragon's Back\" / \"Dragon's Back\" (natural=ridge, Wikidata Q3244601) at 22.2393, 114.2420, about 1.5 km from the file point; within the 1.0 km tolerance for an area. The trail runs along the ridge; the file point is on the named footway. Found by a bounded Nominatim search with the local name, reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia 'Dragon's Back' (matched by a reviewed alias: 'Dragon's Back') gives 22.2357, 114.2437, about 1.1 km from the file point; Wikidata Q3244601: geographical feature; Wikidata P625 agrees; outside the 1.0 km tolerance. Value left unchanged; needs review. Earlier note (2026-12-05): No source states coordinates for the trail itself; Wikipedia gives 22.235714, 114.243703 for Shek O Peak on the ridge, about 1.1 km north. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap way 97700161 '龍脊越野單車徑 (藍色級) Dragon's Back Mountain Bike Trail' (highway=path) gives 22.2352, 114.2411, about 1.0 km from the file point; outside the 1.0 km tolerance. Value left unchanged; needs review."
   },
   {
     "id": "hong-kong-mid-levels-escalator-soho",
@@ -575,10 +575,10 @@
   },
   {
     "id": "hong-kong-lamma-island",
-    "checked": "2026-12-15",
+    "checked": "2026-12-21",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikidata Q931179 (P625, for Wikipedia 'Lamma Island') gives 22.2, 114.1167, about 3.0 km from the file point; Wikidata Q931179: island, car-free place; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Earlier note (2026-12-03): Wikipedia gives only an arcminute-rounded island centre, 22.200, 114.117, about 3 km south of the file point, outside the 1 km tolerance for an island. The file point is in the north of the island; no source seen pins a village or pier there. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap relation 12926172 '南丫島 Lamma Island' (place=island) gives 22.2095, 114.1497, about 4.4 km from the file point; OSM wikidata tag Q931179; outside the 3.0 km tolerance. Value left unchanged; needs review."
+    "note": "Wikidata Q931179 (P625, for Wikipedia 'Lamma Island') gives 22.2, 114.1167, about 3.0 km from the file point; Wikidata Q931179: island, car-free place; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Earlier note (2026-12-03): Wikipedia gives only an arcminute-rounded island centre, 22.200, 114.117, about 3 km south of the file point, outside the 1 km tolerance for an island. The file point is in the north of the island; no source seen pins a village or pier there. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap relation 12926172 '南丫島 Lamma Island' (place=island) gives 22.2095, 114.1497, about 4.4 km from the file point; OSM wikidata tag Q931179; outside the 3.0 km tolerance. Value left unchanged; needs review. OpenStreetMap review (2026-12-21): OpenStreetMap's island (relation 12926172) has its centre 4.4 km away, outside the 3 km tolerance; the file point is near Yung Shue Wan."
   },
   {
     "id": "hong-kong-park",
@@ -610,10 +610,10 @@
   },
   {
     "id": "shanghai-french-concession",
-    "checked": "2026-12-15",
+    "checked": "2026-12-21",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikidata Q2571993 (P625, for Wikipedia 'French concession of Shanghai') gives 31.223, 121.469, about 3.5 km from the file point; Wikidata Q2571993: Shanghai concession; outside the 1.0 km tolerance. Value left unchanged; needs review. Earlier note (2026-12-03): Sources disagree on a point for this large district: a Sygic-style listing gives about 31.2183, 121.4438 (about 1.6 km north of the file point), Atlas Obscura 31.209588, 121.469253 (about 3 km east) and a gazetteer 31.2331, 121.4862 (about 5.5 km away). The file point is in the Wukang Road area named in the blurb, but no source seen pins that. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Former French Concession, Shanghai\") found no object that names this sight with a matching kind."
+    "note": "Wikidata Q2571993 (P625, for Wikipedia 'French concession of Shanghai') gives 31.223, 121.469, about 3.5 km from the file point; Wikidata Q2571993: Shanghai concession; outside the 1.0 km tolerance. Value left unchanged; needs review. Earlier note (2026-12-03): Sources disagree on a point for this large district: a Sygic-style listing gives about 31.2183, 121.4438 (about 1.6 km north of the file point), Atlas Obscura 31.209588, 121.469253 (about 3 km east) and a gazetteer 31.2331, 121.4862 (about 5.5 km away). The file point is in the Wukang Road area named in the blurb, but no source seen pins that. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Former French Concession, Shanghai\") found no object that names this sight with a matching kind. OpenStreetMap review (2026-12-21): no OpenStreetMap object for the former concession as an area."
   },
   {
     "id": "shanghai-nanxiang-steamed-bun",
@@ -624,10 +624,10 @@
   },
   {
     "id": "shanghai-nanjing-road",
-    "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Nanjing Road' gives 31.2347, 121.4744, about 590 m from the file point; Wikidata Q579977: road, shopping street; Wikidata P625 agrees; the file point sits east of the source by an offset that matches the GCJ-02 shift. Value left unchanged; needs review. Earlier note (2026-12-03): The search summary gave 31.2347, 121.4744, about 600 m west of the file point and inside the 1 km tolerance for a street, but did not attribute the figure to any of the listed pages (Wikipedia: Nanjing Road, AroundUs, Sygic), so it is not logged as confirmed. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap way 27041875 '南京路步行街' (also named 'Nanjing Road Pedestrian Street') (highway=pedestrian) gives 31.2377, 121.4753, about 495 m from the file point; the file point sits east of the OSM point by an offset that matches the GCJ-02 shift. Value left unchanged; needs review."
+    "checked": "2026-12-21",
+    "status": "corrected",
+    "source": "https://www.openstreetmap.org/way/27041875",
+    "note": "lat/lon 31.2365, 121.4803 -> 31.2377, 121.4753. OpenStreetMap way 27041875 \"南京路步行街\" / \"Nanjing Road Pedestrian Street\" has its centre at 31.2377, 121.4753, 495 m from the old point. That WGS-84 point converted to GCJ-02 lands 95 m from the old point, so the old point carried the GCJ-02 shift (as the Wikipedia pass suspected). Moved to the OSM centre. Earlier record (2026-12-15, unconfirmed): Wikipedia 'Nanjing Road' gives 31.2347, 121.4744, about 590 m from the file point; Wikidata Q579977: road, shopping street; Wikidata P625 agrees; the file point sits east of the source by an offset that matches the GCJ-02 shift. Value left unchanged; needs review. Earlier note (2026-12-03): The search summary gave 31.2347, 121.4744, about 600 m west of the file point and inside the 1 km tolerance for a street, but did not attribute the figure to any of the listed pages (Wikipedia: Nanjing Road, AroundUs, Sygic), so it is not logged as confirmed. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap way 27041875 '南京路步行街' (also named 'Nanjing Road Pedestrian Street') (highway=pedestrian) gives 31.2377, 121.4753, about 495 m from the file point; the file point sits east of the OSM point by an offset that matches the GCJ-02 shift. Value left unchanged; needs review."
   },
   {
     "id": "shanghai-jade-buddha-temple",

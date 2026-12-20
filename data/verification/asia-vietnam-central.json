@@ -2,9 +2,9 @@
   {
     "id": "hoi-an-ancient-town",
     "checked": "2026-12-21",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikidata Q5965459 (P625, for Wikipedia 'Hội An Ancient Town') gives 15.8771, 108.3286, about 5 m from the file point; Wikidata Q5965459: old town; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Hoi An Ancient Town, Hoi An\") found no object that names this sight with a matching kind."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/7062070",
+    "note": "OpenStreetMap relation 7062070 \"Hoi An Old Town\" (boundary=protected_area) at 15.8778, 108.3289, about 85 m from the file point; also OpenStreetMap node 4601279489 \"Phố cổ Hội An\" / \"Hoi An Old Town\" (place=quarter, Wikidata Q5965459) at 15.8771, 108.3287, about 5 m from the file point; within the 1.0 km tolerance for an area. The protected-area outline is independent of the Wikidata point the file was copied from. Found by a bounded Nominatim search with the local name, reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-21, unconfirmed): Wikidata Q5965459 (P625, for Wikipedia 'Hội An Ancient Town') gives 15.8771, 108.3286, about 5 m from the file point; Wikidata Q5965459: old town; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Hoi An Ancient Town, Hoi An\") found no object that names this sight with a matching kind."
   },
   {
     "id": "hoi-an-japanese-bridge",
@@ -30,9 +30,9 @@
   {
     "id": "hoi-an-marble-mountains",
     "checked": "2026-12-21",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Ngũ Hành Sơn' (matched by a reviewed alias: 'Ngũ Hành Sơn') gives 16, 108.26, about 0 m from the file point; Wikidata Q6755207: mountain range; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Marble Mountains, Hoi An\") found no object that names this sight with a matching kind."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/8552348",
+    "note": "OpenStreetMap relation 8552348 \"Ngũ Hành Sơn\" / \"Marble Mountains\" (natural=wood, Wikidata Q6755207) at 16.0040, 108.2628, about 535 m from the file point; within the 3.0 km tolerance for a large area (town, island, park, mountain). Found by a bounded Nominatim search with the local name, reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-21, unconfirmed): Wikipedia 'Ngũ Hành Sơn' (matched by a reviewed alias: 'Ngũ Hành Sơn') gives 16, 108.26, about 0 m from the file point; Wikidata Q6755207: mountain range; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Marble Mountains, Hoi An\") found no object that names this sight with a matching kind."
   },
   {
     "id": "hoi-an-ba-na-hills",

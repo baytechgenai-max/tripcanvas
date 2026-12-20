@@ -3,7 +3,7 @@
 These are real outputs from the built server, captured through MCP calls on 2026-12-03 (the `explore_destinations` block refreshed on 2026-12-21, when 20 cities were added, and the train block's last lines on 2026-12-21, when the train times were sourced). They are
 what a host shows when it does no rendering at all; with MCP Apps the same data drives the globe and
 itinerary view. Costs and times are planning estimates, not live prices. Each text result ends with
-a one-line note saying so (1073 of 1139 sights and 53 of 59 train connections checked against a
+a one-line note saying so (1118 of 1139 sights and 53 of 59 train connections checked against a
 published source; the rest unverified estimates); the blocks below leave that line out.
 
 ## `plan_trip`: 4 days in Lisbon, 10 May 2027, two travelers, food lovers, $2,000

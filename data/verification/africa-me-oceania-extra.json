@@ -99,10 +99,10 @@
   },
   {
     "id": "auckland-waiheke-island",
-    "checked": "2026-12-15",
+    "checked": "2026-12-21",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikidata Q909136 (P625, for Wikipedia 'Waiheke Island') gives -36.8, 175.1, about 7.5 km from the file point; Wikidata Q909136: island; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap relation 2567806 'Waiheke Island' (place=island) gives -36.7931, 175.0884, about 6.4 km from the file point; OSM wikidata tag Q909136; outside the 3.0 km tolerance. Value left unchanged; needs review."
+    "note": "Wikidata Q909136 (P625, for Wikipedia 'Waiheke Island') gives -36.8, 175.1, about 7.5 km from the file point; Wikidata Q909136: island; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap relation 2567806 'Waiheke Island' (place=island) gives -36.7931, 175.0884, about 6.4 km from the file point; OSM wikidata tag Q909136; outside the 3.0 km tolerance. Value left unchanged; needs review. OpenStreetMap review (2026-12-21): OpenStreetMap's island (relation 2567806) has its centre 6.4 km east of the file point, outside the 3 km tolerance; the file point is near Oneroa and the ferry, not the island's middle."
   },
   {
     "id": "auckland-devonport",
@@ -113,10 +113,10 @@
   },
   {
     "id": "auckland-viaduct-harbour",
-    "checked": "2026-12-15",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikidata Q16903758 (P625, for Wikipedia 'Wynyard Quarter') gives -36.8412, 174.756, about 185 m from the file point; Wikidata Q16903758: suburb; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run confirmed it against Wikidata's point for Wynyard Quarter, whose stated precision is 0.011 deg (about 1.2 km): too coarse to confirm. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Viaduct Harbour and Wynyard Quarter, Auckland\") found no object that names this sight with a matching kind."
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/440089487",
+    "note": "OpenStreetMap node 440089487 \"Wynyard Quarter\" (place=quarter, Wikidata Q16903758) at -36.8417, 174.7556, about 145 m from the file point; also OpenStreetMap node 4092147644 \"Viaduct Harbour\" (place=neighbourhood, Wikidata Q16902640) at -36.8432, 174.7607, about 375 m from the file point; within the 1.0 km tolerance for an area. The sight is the two waterfront quarters; both are OSM places. Found by a bounded Nominatim search with the local name, reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikidata Q16903758 (P625, for Wikipedia 'Wynyard Quarter') gives -36.8412, 174.756, about 185 m from the file point; Wikidata Q16903758: suburb; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run confirmed it against Wikidata's point for Wynyard Quarter, whose stated precision is 0.011 deg (about 1.2 km): too coarse to confirm. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Viaduct Harbour and Wynyard Quarter, Auckland\") found no object that names this sight with a matching kind."
   },
   {
     "id": "auckland-fish-market",
@@ -204,10 +204,10 @@
   },
   {
     "id": "fez-souk-el-attarine",
-    "checked": "2026-12-15",
+    "checked": "2026-12-21",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Souk el-Attarine Fez\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Tunis', 'Fes el Bali', 'Landmarks of Marrakesh', 'Al-Attarine Madrasa'. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Souk el-Attarine, Fez\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Souk el-Attarine Fez\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Tunis', 'Fes el Bali', 'Landmarks of Marrakesh', 'Al-Attarine Madrasa'. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Souk el-Attarine, Fez\") found no object that names this sight with a matching kind. OpenStreetMap review (2026-12-21): OpenStreetMap has the Attarine Madrasa (node 3217569206) 95 m away, which is named after the souk and stands on it, but no object for the souk itself."
   },
   {
     "id": "fez-jnan-sbil",
@@ -239,10 +239,10 @@
   },
   {
     "id": "fez-cooking-class",
-    "checked": "2026-12-15",
+    "checked": "2026-12-21",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Medina Cooking Class Fez\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Camel', 'Casablanca', 'Culture of Morocco', 'Moroccans'. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Medina Cooking Class, Fez\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Medina Cooking Class Fez\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Camel', 'Casablanca', 'Culture of Morocco', 'Moroccans'. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Medina Cooking Class, Fez\") found no object that names this sight with a matching kind. OpenStreetMap review (2026-12-21): a class, not a place: no OpenStreetMap object to compare with."
   },
   {
     "id": "fez-volubilis",

@@ -116,7 +116,7 @@
     "checked": "2026-12-21",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Mi Teleférico' gives -16.5, -68.15, about 0 m from the file point; Wikidata Q16472522: urban aerial tramway network; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Mi Teleferico, La Paz\") found no object that names this sight with a matching kind; turned down: 'Boletos Mi Teleférico' (shop=ticket): not a kind of experience; 'Boletos Mi Teleférico' (shop=ticket): not a kind of experience."
+    "note": "Wikipedia 'Mi Teleférico' gives -16.5, -68.15, about 0 m from the file point; Wikidata Q16472522: urban aerial tramway network; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Mi Teleferico, La Paz\") found no object that names this sight with a matching kind; turned down: 'Boletos Mi Teleférico' (shop=ticket): not a kind of experience; 'Boletos Mi Teleférico' (shop=ticket): not a kind of experience. OpenStreetMap review (2026-12-21): a network of ten lines: the nearest line (Linea Roja, way 303448772) is 425 m away, but no single point stands for the whole sight."
   },
   {
     "id": "la-paz-valle-de-la-luna",

@@ -309,8 +309,8 @@
       {
         "id": "cape-town-groot-constantia",
         "name": "Groot Constantia",
-        "lat": -34.0271,
-        "lon": 18.4243,
+        "lat": -34.0311,
+        "lon": 18.4189,
         "category": "food",
         "durationHours": 2,
         "costUSD": 8,
@@ -2661,8 +2661,8 @@
       {
         "id": "queenstown-onsen-hot-pools",
         "name": "Onsen Hot Pools",
-        "lat": -44.985,
-        "lon": 168.68,
+        "lat": -44.981,
+        "lon": 168.6854,
         "category": "experience",
         "durationHours": 1.5,
         "costUSD": 60,
