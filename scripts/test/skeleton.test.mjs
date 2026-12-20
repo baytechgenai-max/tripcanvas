@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import { DOMAIN_ALLOWED, DOMAIN_WORDS, makeSkeleton } from '../make-skeleton.mjs';
 
 const list = (dir) =>
-  readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? list(join(dir, n)).map((f) => join(n, f)) : [n])).sort();
+  readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? list(join(dir, n)).map((f) => `${n}/${f}`) : [n])).sort();
 
 test('the skeleton has the harness, its own name and nothing of the travel domain', () => {
   const tmp = mkdtempSync(join(tmpdir(), 'tc-skel-'));
