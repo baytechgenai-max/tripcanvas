@@ -24,7 +24,9 @@ node scripts/app-check.mjs --render --url http://127.0.0.1:3001/mcp     # a Stre
 
 The command after `--` is any command that starts your server over stdio, in any language
 (`-- python server.py`, `-- npx -y your-app --stdio`); relative paths in it are relative to where
-you run the check. Without Chrome, run `npx playwright-core install chromium` once and set
+you run the check. When the server does not start, the check says why and exits 2: the command
+was not found, or it started and exited (with its exit code or signal and the last 20 lines of
+its stderr); for a URL, connection refused, a timeout, or the HTTP status. Without Chrome, run `npx playwright-core install chromium` once and set
 `APP_CHECK_CHANNEL=chromium`, or leave out `--render` for the protocol checks only.
 `node scripts/app-check.mjs --help` lists the options. Measured on 2026-12-20 on a macOS dev machine with an
 empty npm cache: the clone 1.4 s, `npm ci` 3.3 s, and the `--render` run on `scenario-modeler`
@@ -79,8 +81,10 @@ writes a step summary. Exit status: 0 nothing failed, 1 a check failed (or warne
 `--strict`), 2 the check could not run (bad usage, no connection, no browser for `--render`;
 under `--json` still one JSON error object). A composite GitHub Action runs it from this repository, with no npm
 package (`uses: baytechgenai-max/tripcanvas/tools/mcp-app-check@<commit sha>`); the copy-paste
-workflow is in [tools/mcp-app-check](tools/mcp-app-check/README.md#in-github-actions). TripCanvas runs the check on itself (`npm run check:app`:
-21 of 21 pass, about 3 s), and the fork skeleton ships it.
+workflow is in [tools/mcp-app-check](tools/mcp-app-check/README.md#in-github-actions). TripCanvas runs the check on itself (`npm run check:app`,
+which builds the server first when `backend/dist` is missing or older than its sources: 21 of 21
+pass in about 2 s, or about 6 s with that build on the first run after `npm ci`; measured
+2026-12-20), and the fork skeleton ships it.
 
 **How it compares.** It is not the only checker. [`mcp-app-debug`](https://www.npmjs.com/package/mcp-app-debug)
 renders the view through App Bridge in a browser with 8 PASS/FAIL checks (real CSP header,

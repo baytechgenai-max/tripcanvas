@@ -190,6 +190,13 @@ First version.
 
 ### Tooling
 
+- The MCP App check says why a server could not be checked (2026-12-20): the command was not found
+  (`ENOENT`), or it started and exited before it answered (exit code or signal, the last 20 lines
+  of its stderr, the command to run on its own); for `--url`, connection refused, a timeout or the
+  HTTP status. It printed only "Could not connect: Connection closed". Still exit 2.
+- `npm run check:app` and `check:app:package` build the server first when `backend/dist` is
+  missing or older than its sources (`scripts/ensure-built.mjs`), so the README's run works right
+  after `npm ci`; CI builds first, so nothing builds twice.
 - Engine tests including a 500-case seeded fuzz test and an independent iCalendar parse.
 - Smoke test over real MCP (stdio and HTTP), in-host end-to-end test in headless Chrome, browser demo,
   layout and accessibility checks, a check that the documented examples still match the server,

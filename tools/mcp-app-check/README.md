@@ -158,6 +158,11 @@ summary page.
 | 1 | A check failed, or with `--strict` a check warned |
 | 2 | The check could not run: bad usage, the server could not be started or reached, no browser for `--render`, or an internal error |
 
+When the server could not be started or reached, the message (and `error.message` under `--json`) says
+why: the command was not found (`ENOENT`), or it started and exited before it answered, with its
+exit code or signal, the last 20 lines of its stderr (100 with `--verbose`) and the command to run
+on its own; for `--url`, connection refused, a timeout, or the HTTP status it answered.
+
 ## In GitHub Actions
 
 The action ([`action.yml`](action.yml), composite) runs from the TripCanvas repository, with no
