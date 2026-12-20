@@ -166,3 +166,27 @@ test('the Action with no package runs the check from its own repository, with no
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+// The README's copy-paste workflows (tools/mcp-app-check/README.md, "In GitHub Actions"): a
+// stranger pastes them as they are, so each `uses:` of the action is pinned to a full 40-character
+// SHA (GitHub Actions takes no short hash, and no branch for a pinned workflow), and every input
+// under `with:`, set or commented out, is one action.yml declares.
+test('the README workflows pin the action to a full SHA and use only declared inputs', async () => {
+  const { parseAction } = await import('../../tools/mcp-app-check/build.mjs');
+  const { inputs } = parseAction(actionText());
+  const readme = readFileSync(fileURLToPath(new URL('../../tools/mcp-app-check/README.md', import.meta.url)), 'utf8').replace(/\r\n/g, '\n');
+  const section = readme.slice(readme.indexOf('## In GitHub Actions'), readme.indexOf('\n## ', readme.indexOf('## In GitHub Actions') + 1));
+  const blocks = [...section.matchAll(/```yaml\n([\s\S]*?)```/g)].map((m) => m[1]);
+  assert.ok(blocks.length >= 2, 'a Node.js and a Python workflow');
+  assert.ok(blocks.some((b) => /setup-python/.test(b) && /command: python /.test(b)), 'the Python workflow');
+  for (const block of blocks) {
+    const uses = [...block.matchAll(/uses: (\S*mcp-app-check)@(\S+)/g)];
+    assert.equal(uses.length, 1, block);
+    assert.equal(uses[0][1], 'baytechgenai-max/tripcanvas/tools/mcp-app-check');
+    assert.match(uses[0][2], /^[0-9a-f]{40}$/, 'pinned to a full commit SHA');
+    const withBlock = block.slice(block.indexOf('with:', uses[0].index));
+    const keys = [...withBlock.matchAll(/^ {10}#? ?([a-z][\w-]*):/gm)].map((m) => m[1]);
+    assert.ok(keys.includes('command') && keys.includes('strict'), keys.join());
+    for (const k of keys) assert.ok(k in inputs, `with: ${k} is an input of action.yml`);
+  }
+});

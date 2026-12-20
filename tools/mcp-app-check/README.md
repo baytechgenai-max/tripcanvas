@@ -200,9 +200,18 @@ run that downloads the package before it starts.
 The action ([`action.yml`](action.yml), composite) runs from the TripCanvas repository, with no
 npm package: GitHub downloads the repository at the commit you name, the action runs
 `npm ci --ignore-scripts` in that copy (the versions in its `package-lock.json`, no install
-scripts), then `node scripts/app-check.mjs --format github` against your server's command or
-URL. Pin it to a full commit SHA, not `@main`, so the code that runs in your CI only changes when
-you change the SHA. The latest one: `git ls-remote https://github.com/baytechgenai-max/tripcanvas main`.
+scripts; about 140 packages, 5 to 20 s), then `node scripts/app-check.mjs --format github`
+against your server's command or URL. Your server can be in any language: the action only needs
+`node` and `npm` on the runner (GitHub's `ubuntu-latest` has Node.js 20 or newer without
+`setup-node`) and, for `--render`, Google Chrome (`ubuntu-latest` has it too).
+
+Pin it to a **full 40-character commit SHA**, not `@main` or a short hash: GitHub Actions only
+accepts the full SHA as a commit reference, and a pinned SHA means the code that runs in your CI
+only changes when you change it. The workflows below pin
+`1a253a6d5568bc412a19c4fee950de9bbd676bc9`, the commit they were run against; a later one:
+`git ls-remote https://github.com/baytechgenai-max/tripcanvas main`.
+
+A Node.js server (copy to `.github/workflows/mcp-app-check.yml`):
 
 ```yaml
 # .github/workflows/mcp-app-check.yml
@@ -210,23 +219,108 @@ name: MCP App check
 on: [push, pull_request]
 jobs:
   check:
-    runs-on: ubuntu-latest        # has Google Chrome for --render
+    runs-on: ubuntu-latest        # has Google Chrome, which render: 'true' uses
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: npm ci && npm run build
-      - uses: baytechgenai-max/tripcanvas/tools/mcp-app-check@<full commit sha>
+      - run: npm ci && npm run build   # whatever builds your server and its view
+      - uses: baytechgenai-max/tripcanvas/tools/mcp-app-check@1a253a6d5568bc412a19c4fee950de9bbd676bc9
         with:
-          command: node dist/server.js           # or url: http://127.0.0.1:3001/mcp
-          strict: 'true'                         # warnings fail the job too
-          # calls: test/app-check.calls.json     # real arguments for tools that need them
+          # The shell line that starts your server over stdio, run in working-directory.
+          # (For a Streamable HTTP server, start it in an earlier step and give url instead,
+          # e.g. url: http://127.0.0.1:3001/mcp. Exactly one of command / url.)
+          command: node dist/server.js
+          # 'true': warnings fail the job too (default 'false': only failures do).
+          strict: 'true'
+          # Load the view in the official AppBridge in headless Chrome (default 'true').
+          # render: 'false'
+          # A JSON file { "<tool>": { ...arguments } } for tools that need real input,
+          # relative to working-directory.
+          # calls: test/app-check.calls.json
+          # More command-line options, space-separated (see Options above).
+          # args: --verbose --connect-timeout 60
+          # Where the command runs, for a server in a subfolder (default '.').
+          # working-directory: packages/server
+          # 'chromium' downloads Playwright's Chromium, for runners without Google Chrome.
+          # browser: chromium
 ```
 
-Inputs: `command` or `url` (exactly one), `render` (default `true`), `strict` (default
-`false`), `calls`, `args` (more options, e.g. `--verbose`, `--allow-destructive`),
-`working-directory`, `browser` (`chrome`, the runner's Google Chrome, or `chromium` to download
-Playwright's), and `package`. Inputs reach the shell only as environment variables.
+A Python server: `setup-python`, your dependencies, and the command that starts it. No
+`setup-node` is needed (the runner's Node.js runs the check):
+
+```yaml
+# .github/workflows/mcp-app-check.yml
+name: MCP App check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest        # has Node.js for the check and Google Chrome for render
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r requirements.txt   # e.g. mcp==2.4.0
+      - uses: baytechgenai-max/tripcanvas/tools/mcp-app-check@1a253a6d5568bc412a19c4fee950de9bbd676bc9
+        with:
+          # Runs with setup-python's python first on the PATH. The view must already be one
+          # built HTML file (commit it, or build it in an earlier step).
+          command: python server.py
+          strict: 'true'           # warnings fail the job too
+          # calls: app-check.calls.json   # real arguments for tools that need them
+          # args: --verbose               # more options; see Options above
+```
+
+Both were run from another repository on 2026-12-20, exactly as written above, with
+[act](https://github.com/nektos/act) 0.2.99, which fetches `baytechgenai-max/tripcanvas` from
+GitHub at that SHA as a runner does (by `git clone`; GitHub downloads an archive of the same
+commit): a throwaway Node.js App (`@modelcontextprotocol/server` 2.4 with ext-apps 2.2.0, Node 22
+and Node 20: 21 passed) and a throwaway Python App (the `mcp` 2.4.0 Python SDK's `Apps` extension,
+Python 3.12: 19 passed), with `render` and `strict` on. act ran the job in a linux/arm64 container
+with Chrome for Testing at Google Chrome's path, not on a GitHub-hosted runner.
+
+### What a pull request shows
+
+Each failure is an `::error` annotation and each warning a `::warning` (with `strict: 'true'`,
+an `::error`, and the job fails). The annotations name no file or line (a finding is about the
+running server, not a line of your code), so GitHub lists them in the **Annotations** box of the
+workflow run's summary page and under the pull request's **Checks** tab, titled
+"MCP App check: <finding>" with the detail and the fix; the full report is in the step's log
+(a folded group), and a table of the warnings and failures is added to the run's summary page.
+The same Python App with its tool's `readOnlyHint` and its input's `max_length` removed, under
+`strict: 'true'` (act, 2026-12-20; the job failed with exit code 1):
+
+```
+::error title=MCP App check%3A 1 of 1 tool(s) say neither readOnlyHint nor destructiveHint::show_word%0AFix: Declare `annotations: { readOnlyHint: true }` ...
+::error title=MCP App check%3A 1 input field(s) have no size limit::show_word.word: string without maxLength%0AFix: Bound every string and list in the input schema ...
+```
+
+and on the run's summary page:
+
+> ### MCP App check: word-card 1.0.0 failed
+>
+> 16 passed, 2 warning(s), 0 failed, 1 skipped in 2.2 s (--strict: warnings fail).
+>
+> | Level | Finding | Detail | Fix |
+> |---|---|---|---|
+> | WARN | 1 of 1 tool(s) say neither readOnlyHint nor destructiveHint | show_word | Declare `annotations: { readOnlyHint: true }` ... |
+> | WARN | 1 input field(s) have no size limit | show_word.word: string without maxLength | Bound every string and list in the input schema ... |
+
+### Inputs
+
+| Input | Default | What it does |
+|---|---|---|
+| `command` | | The shell line that starts your server over stdio (run with `bash -c "exec <command>"` in `working-directory`). Give this or `url`. |
+| `url` | | A Streamable HTTP endpoint of a server you started in an earlier step. Give this or `command`. |
+| `render` | `'true'` | Also load the view in the official `AppBridge` in headless Chrome (`--render`). |
+| `strict` | `'false'` | Warnings fail the job too (`--strict`). |
+| `calls` | | A JSON file of arguments per tool (`--calls`), relative to `working-directory`. |
+| `args` | | More options, space-separated (`--verbose`, `--allow-destructive`, `--connect-timeout 60`, ...). |
+| `working-directory` | `'.'` | Where `command` runs. |
+| `browser` | `'chrome'` | `chrome` (the runner's Google Chrome) or `chromium` (downloads Playwright's Chromium first). |
+| `package` | | Empty: the check from the action's own repository, as above. Or an npm install spec (see below). |
+
+Inputs reach the shell only as environment variables, never pasted into a script.
 
 `package` is optional and empty by default, which means the check from the action's own
 repository as above. Set it to an npm install spec to use a packed package instead: a tarball you
@@ -238,11 +332,10 @@ exact version (`mcp-app-check@0.2.0`). The action never installs `mcp-app-check`
 In this repository, `npm run check:app:package` runs both steps of the action with bash, the way
 a runner would, on TripCanvas with `--render --strict`: once with `package` set to the packed
 tarball, and once with no package, from a copy of only the repository files that path needs
-(`npm ci` for real). Its unit test also runs the no-package install step with a stub npm. The
+(`npm ci` for real). Its unit test also runs the no-package install step with a stub npm.
 TripCanvas's CI runs the action on TripCanvas on every push, as a local path
 (`uses: ./tools/mcp-app-check`, no package, `--render --strict`; first run 2026-12-20, CI run
-50559378892: `npm ci` 1 s, 20 of 20 passed in 0.9 s). The `<owner>/<repo>/<path>@<sha>` form
-runs the same steps from the copy GitHub downloads; it has not been run from another repository yet.
+50559378892: `npm ci` 1 s, 20 of 20 passed in 0.9 s).
 
 Built from [TripCanvas](https://github.com/baytechgenai-max/tripcanvas), the reference MCP App
 (`node tools/mcp-app-check/build.mjs`). MIT.
