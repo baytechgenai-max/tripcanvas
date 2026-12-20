@@ -190,6 +190,18 @@ First version.
 
 ### Tooling
 
+- The MCP App check runs with no clone and no npm package (round 7c, 2026-12-20):
+  `npx -y github:baytechgenai-max/tripcanvas#<commit> --render -- <server command>`. The root
+  package.json gains `bin` (`mcp-app-check`), `files` (only the check), `dependencies`
+  (`@modelcontextprotocol/client`; `playwright-core` moved up from devDependencies) and `prepare`
+  (bundles the AppBridge host into the gitignored `scripts/app-check/host.js`, which npm runs in
+  its temporary clone). About 8 s from an empty npm cache, 36 MB installed. CI runs it from the
+  checked-out commit (`npm run check:app:git`, a `git+file://` URL) on Linux with `--render`, and
+  on macOS and Windows. [Log](logs/2026-12-20-r7c-check-npx.md).
+- The check warns (`ui-legacy-key`) when a tool names its view only under the deprecated
+  `_meta["ui/resourceUri"]` (ext-apps 2.2.0: "deprecated, for backward compatibility"), or under
+  both keys with different values; both keys with one value, as `registerAppTool` writes them,
+  get no line. `--format junit` (JUnit XML, as in the standalone 0.3.0).
 - The MCP App check says why a server could not be checked (2026-12-20): the command was not found
   (`ENOENT`), or it started and exited before it answered (exit code or signal, the last 20 lines
   of its stderr, the command to run on its own); for `--url`, connection refused, a timeout or the

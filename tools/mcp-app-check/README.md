@@ -8,9 +8,27 @@ mcp-app-check --render -- node path/to/your/server.js      # a stdio server
 mcp-app-check --render --url http://127.0.0.1:3001/mcp     # a Streamable HTTP server
 ```
 
-The package is **not on npm yet**. Without it, run the same check from a clone of
-[TripCanvas](https://github.com/baytechgenai-max/tripcanvas) (Node.js 20 or newer):
-`git clone --depth 1 https://github.com/baytechgenai-max/tripcanvas && cd tripcanvas && npm ci`,
+The package is **not on npm yet**. Without it, `npx` runs the same check straight from
+[TripCanvas](https://github.com/baytechgenai-max/tripcanvas) on GitHub, pinned to a commit, with
+no clone (Node.js 20 or newer, and `git` on the PATH):
+
+```bash
+npx -y github:baytechgenai-max/tripcanvas#6e414a80acab6fa48e99e8afbff8effe5783148b --render -- node path/to/your/server.js
+```
+
+npm fetches that commit, runs `npm install` and `prepare` in a temporary copy (which bundles the
+check's AppBridge host), and installs only the check (`scripts/app-check.mjs`,
+`scripts/app-check/`, 0.8 MB) with its two dependencies, `@modelcontextprotocol/client` and
+`playwright-core`: 36 MB in 15 packages. Measured on 2026-12-20 on a macOS dev machine, from an
+empty npm cache and a local copy of the commit: about 8 s to install with npm 10.8.2 (Node 20),
+71 MB into the npm cache; the same with npm 11.19.1 (Node 24). From GitHub, add the download of
+the repository (about 8 MB compressed). Later runs reuse npx's cache. CI runs this path on every
+commit (`npm run check:app:git`: the checkout's own commit through a `git+file://` URL, on Linux
+with `--render`, and on macOS and Windows). Any later commit works the same way; `#main` works
+too but is not pinned. npm 11 also reads a subfolder spec (`#<commit>::path:<folder>`), but npm 10
+ignores the folder, so the check installs from the repository root, which works on both.
+
+Or run it from a clone: `git clone --depth 1 https://github.com/baytechgenai-max/tripcanvas && cd tripcanvas && npm ci`,
 then `node scripts/app-check.mjs` in place of `mcp-app-check` above; or use the GitHub Action
 from that repository ([In GitHub Actions](#in-github-actions)).
 
@@ -22,7 +40,13 @@ check did not apply):
 - **Protocol:** a tool declares a UI; the view is served as `text/html;profile=mcp-app`, listed,
   self-contained (or declares its outside origins in `_meta.ui.csp`) and not huge; tools have
   descriptions and read-only / destructive hints; inputs have size limits; results carry text for
-  the model and `structuredContent` for the view; an oversized field is refused fast.
+  the model and `structuredContent` for the view; an oversized field is refused fast. A tool that
+  names its view only under the deprecated flat key `_meta["ui/resourceUri"]` (or under both keys
+  with different values) gets a warning: ext-apps 2.2.0 keeps that key "for backward
+  compatibility" and calls `_meta.ui.resourceUri` the preferred one (`McpUiAppToolConfig` in its
+  `server/index.d.ts`, `RESOURCE_URI_META_KEY` in `constants.d.ts`), and a host that reads only
+  the new key shows no view. Both keys with the same value, as `registerAppTool` writes them for
+  older hosts, get no line (on the 20 official ext-apps 2.2.0 examples that run over stdio: none).
 - **View (`--render`):** it completes `ui/initialize`, draws the result, shows an error result
   instead of throwing, makes no request a host would block, and logs no console errors. Then it
   is loaded again in a phone-width frame (360 px) with the host context a phone host sends
@@ -52,7 +76,7 @@ Playwright's Chromium instead).
 | `--call <tool>=<json>` | Arguments for one tool (repeatable); also how to test a destructive tool |
 | `--calls <file.json>` | Arguments for several tools: `{ "<tool>": { ... } }` |
 | `--allow-destructive` | Also call tools that declare `destructiveHint: true` with generated arguments (and probe them with oversized input) |
-| `--format text\|json\|github` | Output: plain text (default), JSON, or GitHub workflow annotations |
+| `--format text\|json\|github\|junit` | Output: plain text (default), JSON, GitHub workflow annotations, or JUnit XML (one `<testcase>` per finding: a failure is a `<failure>`, a skip `<skipped/>`, a warning passes with its text in `<system-out>` unless `--strict`) |
 | `--json` | Same as `--format json` |
 | `--strict` | Warnings fail the run too |
 | `--verbose` | Details for passing checks as well |
