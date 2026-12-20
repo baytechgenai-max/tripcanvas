@@ -105,7 +105,8 @@ hides its handler exceptions. It also builds as a standalone package, `mcp-app-c
 this repository with no build tool, but it is **not on npm yet**. `npm run check:app:package`
 packs it, installs it in an empty folder, runs it on TripCanvas, then runs the GitHub Action's
 two steps with bash twice: with that tarball, and with no package (the check from a copy of this
-repository, as `uses:` gets it). The Action has not run on GitHub yet.
+repository, as `uses:` gets it). TripCanvas's own CI runs the Action on itself on every push
+(`uses: ./tools/mcp-app-check`, no package: `npm ci` 1 s, 20 of 20 pass, first run 2026-12-20).
 
 ## TripCanvas, the reference MCP App
 

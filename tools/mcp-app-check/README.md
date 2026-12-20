@@ -199,7 +199,10 @@ In this repository, `npm run check:app:package` runs both steps of the action wi
 a runner would, on TripCanvas with `--render --strict`: once with `package` set to the packed
 tarball, and once with no package, from a copy of only the repository files that path needs
 (`npm ci` for real). Its unit test also runs the no-package install step with a stub npm. The
-action has not run on GitHub yet.
+TripCanvas's CI runs the action on TripCanvas on every push, as a local path
+(`uses: ./tools/mcp-app-check`, no package, `--render --strict`; first run 2026-12-20, CI run
+50559378892: `npm ci` 1 s, 20 of 20 passed in 0.9 s). The `<owner>/<repo>/<path>@<sha>` form
+runs the same steps from the copy GitHub downloads; it has not been run from another repository yet.
 
 Built from [TripCanvas](https://github.com/baytechgenai-max/tripcanvas), the reference MCP App
 (`node tools/mcp-app-check/build.mjs`). MIT.
