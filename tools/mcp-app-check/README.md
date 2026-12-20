@@ -56,6 +56,7 @@ Playwright's Chromium instead).
 | `--json` | Same as `--format json` |
 | `--strict` | Warnings fail the run too |
 | `--verbose` | Details for passing checks as well |
+| `--connect-timeout <seconds>` | How long to wait for the server to answer `initialize` (default 30; after 5 s a line on stderr says it is still waiting) |
 
 ## Destructive tools are not called by default
 
@@ -162,6 +163,13 @@ When the server could not be started or reached, the message (and `error.message
 why: the command was not found (`ENOENT`), or it started and exited before it answered, with its
 exit code or signal, the last 20 lines of its stderr (100 with `--verbose`) and the command to run
 on its own; for `--url`, connection refused, a timeout, or the HTTP status it answered.
+
+A server that starts but never answers `initialize` gets a line on stderr after 5 s ("Still
+waiting for the server to answer initialize (gives up after 30 s; ...)", never on stdout, so
+`--json` stays one object) and the error at 30 s, which names the lines it wrote to stdout that
+are not JSON-RPC (the commonest cause: logging to stdout; the MCP SDK skips such lines without a
+word). `--connect-timeout <seconds>` changes the 30 s, for example for a first `npx -y` or `uvx`
+run that downloads the package before it starts.
 
 ## In GitHub Actions
 

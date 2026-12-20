@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { commandLine, explainHttp, explainStdio, lastLines } from '../app-check/connect.mjs';
+import { CONNECT_TIMEOUT_S, commandLine, explainHttp, explainStdio, lastLines, readStdout, stdoutProblem, waitingLine } from '../app-check/connect.mjs';
 
 const CLI = fileURLToPath(new URL('../app-check.mjs', import.meta.url));
 const dir = mkdtempSync(join(tmpdir(), 'app-check-connect-'));
@@ -149,4 +149,101 @@ test('explainStdio: cmd.exe\'s "not recognized" (exit code 1) on Windows is repo
   assert.match(text, /^the command could not start: "no-such-server" was not found \(ENOENT\)/);
   const other = await explainStdio(new Error('Connection closed'), { child, tail: 'boom\n', stderrDone: Promise.resolve() }, { command: 'srv' });
   assert.match(other, /exited before it answered initialize \(exit code 1\)/);
+});
+
+// A server that starts but never answers initialize used to mean about 63 s of silence (the SDK's
+// 60 s request timeout, then waits for an exit that never came) before the error. Now: a line on
+// stderr after 5 s (half the timeout when that is shorter), the stdout lines that are not
+// JSON-RPC named (logging to stdout is the commonest cause), and --connect-timeout.
+test('a server that prints "hello world" to stdout and stays up: a waiting line on stderr, then the stdout line named', async () => {
+  const hello = server('hello.mjs', "console.log('hello world'); setInterval(() => {}, 1000);");
+  const t0 = Date.now();
+  const r = await check(['--connect-timeout', '2', '--', process.execPath, hello]);
+  const ms = Date.now() - t0;
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /^Still waiting for the server to answer initialize \(gives up after 2 s; --connect-timeout <seconds> to change\)\. It wrote 1 line to stdout that is not JSON-RPC \("hello world"\)\. A stdio MCP server writes only JSON-RPC to stdout; send logs to stderr\.\n/);
+  assert.equal(r.stderr.match(/Still waiting/g).length, 1, 'the waiting line is printed once');
+  assert.match(r.stderr, /\nCould not connect: the server started, but did not answer initialize within 2 s\.\n {2}It wrote 1 line to stdout that is not JSON-RPC \("hello world"\)/);
+  assert.match(r.stderr, /Run the command on its own/);
+  assert.ok(ms < 6000, `gave up in ${ms} ms, not after the timeout and the settle waits`);
+});
+
+test('--json: the waiting line goes to stderr, stdout is the one error object', async () => {
+  const pino = server('pino.mjs', 'for (let i = 0; i < 5; i++) console.log(JSON.stringify({ level: 30, msg: `log ${i}` })); process.stdout.write("partial"); setInterval(() => {}, 1000);');
+  const r = await check(['--json', '--connect-timeout', '1', '--', process.execPath, pino]);
+  assert.equal(r.status, 2);
+  assert.doesNotMatch(r.stdout, /Still waiting/);
+  const out = JSON.parse(r.stdout);
+  assert.equal(out.error.code, 'connect');
+  // JSON log lines are not JSON-RPC either; an unended line counts too.
+  assert.match(out.error.message, /did not answer initialize within 1 s\.\n {2}It wrote 6 lines to stdout that are not JSON-RPC \(the first: "\{\\"level\\":30,\\"msg\\":\\"log 0\\"\}", /);
+  assert.match(r.stderr, /^Still waiting for the server to answer initialize \(gives up after 1 s; .*It wrote 6 lines to stdout/);
+});
+
+test('a silent server that never answers: the generic waiting line and a hint for slow starts', async () => {
+  const silent = server('silent.mjs', 'setInterval(() => {}, 1000);');
+  const r = await check(['--connect-timeout', '1', '--', process.execPath, silent]);
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /^Still waiting for the server to answer initialize \(gives up after 1 s; --connect-timeout <seconds> to change\)\. A stdio MCP server writes only JSON-RPC to stdout\.\n/);
+  assert.match(r.stderr, /did not answer initialize within 1 s\.\n {2}A stdio MCP server writes only JSON-RPC to stdout; logs go to stderr\./);
+  assert.match(r.stderr, /give it longer: --connect-timeout 120/);
+});
+
+test('--url that accepts the request and never answers: the waiting line names the host, then the timeout', async () => {
+  const sockets = new Set();
+  const http = createServer(() => {}); // never responds
+  http.on('connection', (s) => sockets.add(s));
+  await new Promise((r) => http.listen(0, '127.0.0.1', r));
+  try {
+    const host = `127.0.0.1:${http.address().port}`;
+    const r = await check(['--connect-timeout', '1', '--url', `http://${host}/mcp`]);
+    assert.equal(r.status, 2);
+    assert.match(r.stderr, new RegExp(`^Still waiting for ${host.replace(/\./g, '\\.')} to answer initialize \\(gives up after 1 s`));
+    assert.match(r.stderr, new RegExp(`Could not connect: ${host.replace(/\./g, '\\.')} did not answer initialize within 1 s`));
+  } finally {
+    for (const s of sockets) s.destroy();
+    http.close();
+  }
+});
+
+test('a server that logs to stdout and then exits: the stdout lines are part of the explanation', async () => {
+  const noisy = server('noisy.mjs', "console.log('Starting server on stdio...'); process.stderr.write('Error: missing config\\n'); process.exit(1);");
+  const r = await check(['--', process.execPath, noisy]);
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /exited before it answered initialize \(exit code 1\)\.\n {2}It wrote 1 line to stdout that is not JSON-RPC \("Starting server on stdio\.\.\."\)/);
+});
+
+test('readStdout, stdoutProblem and waitingLine', () => {
+  const out = { count: 0, examples: [], partial: '' };
+  readStdout(out, '{"jsonrpc":"2.0","id":1,"result":{}}\nhel');
+  readStdout(out, 'lo\r\n\n\u001b[32mgreen\u001b[0m\n');
+  assert.equal(out.count, 2);
+  assert.deepEqual(out.examples, ['hello', '[32mgreen [0m']);
+  assert.match(stdoutProblem(out), /^It wrote 2 lines to stdout that are not JSON-RPC \("hello", "\[32mgreen \[0m"\)\./);
+  assert.equal(stdoutProblem({ count: 0, examples: [], partial: '' }), '');
+  assert.match(stdoutProblem({ count: 0, examples: [], partial: '{"jsonrpc":"2.0","id":0,"result":{}}' }), /without the newline that ends each message/);
+  assert.match(waitingLine({ timeoutMs: 30_000 }), /gives up after 30 s;/);
+  assert.match(waitingLine({ timeoutMs: 30_000, url: 'http://h:1/mcp' }), /^Still waiting for h:1 to answer initialize/);
+  assert.equal(CONNECT_TIMEOUT_S, 30);
+});
+
+test('--connect-timeout is parsed and checked; the default is CONNECT_TIMEOUT_S', async () => {
+  const { parseArgs } = await import('../app-check.mjs');
+  assert.equal(parseArgs(['--', 'node']).connectTimeoutMs, CONNECT_TIMEOUT_S * 1000);
+  assert.equal(parseArgs(['--connect-timeout', '0.5', '--', 'node']).connectTimeoutMs, 500);
+  for (const bad of ['0', '-1', 'soon', '99999']) assert.throws(() => parseArgs(['--connect-timeout', bad, '--', 'node']), /--connect-timeout wants seconds/);
+  assert.throws(() => parseArgs(['--connect-timeout']), /--connect-timeout wants seconds/);
+  const help = await check(['--help']);
+  assert.match(help.stdout, /--connect-timeout <seconds>/);
+});
+
+test('explainStdio on a timeout: no waiting for an exit or the end of stderr, and no "started" without a child', async () => {
+  const e = Object.assign(new Error('no answer to initialize within 2 s'), { code: 'connect-timeout', timeoutMs: 2000 });
+  const t0 = Date.now();
+  const alive = { exitCode: null, signalCode: null, once() {} };
+  const text = await explainStdio(e, { child: alive, tail: '', stderrDone: new Promise(() => {}), stdout: { count: 0, examples: [], partial: '' } }, { command: 'srv' });
+  assert.ok(Date.now() - t0 < 500, 'returned without the 2 s settle waits');
+  assert.match(text, /^the server started, but did not answer initialize within 2 s\.\n {2}A stdio MCP server writes only JSON-RPC to stdout/);
+  const none = await explainStdio(e, { tail: '', stderrDone: Promise.resolve() }, { command: 'srv' });
+  assert.match(none, /^the server did not answer initialize within 2 s\./);
 });

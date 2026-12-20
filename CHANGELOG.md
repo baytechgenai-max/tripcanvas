@@ -194,6 +194,11 @@ First version.
   (`ENOENT`), or it started and exited before it answered (exit code or signal, the last 20 lines
   of its stderr, the command to run on its own); for `--url`, connection refused, a timeout or the
   HTTP status. It printed only "Could not connect: Connection closed". Still exit 2.
+- A server that starts but never answers `initialize` (round 6e, 2026-12-20): after 5 s a line on
+  stderr says the check is still waiting and when it gives up; the error comes at 30 s (was about
+  63 s of silence: the SDK's 60 s request timeout, then waits for an exit that never came) and
+  names the lines the server wrote to stdout that are not JSON-RPC, which the SDK skips without a
+  word. `--connect-timeout <seconds>` changes the 30 s.
 - `npm run check:app` and `check:app:package` build the server first when `backend/dist` is
   missing or older than its sources (`scripts/ensure-built.mjs`), so the README's run works right
   after `npm ci`; CI builds first, so nothing builds twice.

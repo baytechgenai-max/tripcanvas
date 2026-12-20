@@ -15,6 +15,8 @@
 //   --json                the same as --format json: one JSON object, shape in tools/mcp-app-check/README.md
 //   --verbose             print details for passing checks too
 //   --strict              exit 1 on warnings as well as failures
+//   --connect-timeout <s> how long to wait for the server to answer initialize (default 30 s);
+//                         after 5 s a line on stderr says it is still waiting
 //   --help, --version     print the usage or the version and exit 0
 //
 // What it checks: the protocol half (scripts/app-check/checks.mjs: a UI tool, the view's MIME
@@ -28,7 +30,7 @@ import { appendFileSync, readFileSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { protocolChecks } from './app-check/checks.mjs';
-import { explainHttp, explainStdio, watchServer } from './app-check/connect.mjs';
+import { CONNECT_TIMEOUT_S, connectWithin, explainHttp, explainStdio, watchServer } from './app-check/connect.mjs';
 import { EXIT, escapeData, escapeProperty, exitCodeFor, githubReport, jsonError, jsonReport, neutralizeCommands, report, stepSummary } from './app-check/output.mjs';
 import { CHECKER, summarize, uiUriOf } from './app-check/rules.mjs';
 
@@ -54,7 +56,7 @@ function giveUp(format, code, msg) {
   process.exitCode = EXIT.usage;
 }
 
-const USAGE = 'Usage: node scripts/app-check.mjs [--render] [--call tool=json] [--format text|json|github] [--strict] -- <command> [args...]\n' +
+const USAGE = 'Usage: node scripts/app-check.mjs [--render] [--call tool=json] [--format text|json|github] [--strict] [--connect-timeout s] -- <command> [args...]\n' +
   '       node scripts/app-check.mjs [options] --url http://127.0.0.1:3001/mcp\n' +
   '       node scripts/app-check.mjs --help | --version';
 
@@ -75,7 +77,7 @@ function formatOf(argv) {
 }
 
 export function parseArgs(argv) {
-  const opts = { render: false, format: 'text', verbose: false, strict: false, allowDestructive: false, calls: {}, url: undefined, command: undefined, args: [] };
+  const opts = { render: false, format: 'text', verbose: false, strict: false, allowDestructive: false, connectTimeoutMs: CONNECT_TIMEOUT_S * 1000, calls: {}, url: undefined, command: undefined, args: [] };
   const dash = argv.indexOf('--');
   const own = dash >= 0 ? argv.slice(0, dash) : argv;
   if (dash >= 0) [opts.command, ...opts.args] = argv.slice(dash + 1);
@@ -92,6 +94,12 @@ export function parseArgs(argv) {
     else if (a === '--strict') opts.strict = true;
     else if (a === '--allow-destructive') opts.allowDestructive = true;
     else if (a === '--url') opts.url = own[++i];
+    else if (a === '--connect-timeout') {
+      const v = own[++i];
+      const n = Number(v);
+      if (!v || !Number.isFinite(n) || n <= 0 || n > 3600) throw new Error(`--connect-timeout wants seconds (more than 0, up to 3600), got "${v ?? ''}"`);
+      opts.connectTimeoutMs = n * 1000;
+    }
     else if (a === '--calls') {
       const file = own[++i];
       let parsed;
@@ -121,9 +129,11 @@ export function parseArgs(argv) {
 async function connect(opts) {
   const { Client, StreamableHTTPClientTransport } = await import('@modelcontextprotocol/client');
   const client = new Client({ name: CHECKER.name, version: CHECKER.version });
+  // Still waiting after 5 s: one line on stderr (never stdout, which --json keeps for the one object).
+  const waiting = { timeoutMs: opts.connectTimeoutMs, notify: (line) => console.error(line) };
   if (opts.url) {
     try {
-      await client.connect(new StreamableHTTPClientTransport(new URL(opts.url)));
+      await connectWithin(client, new StreamableHTTPClientTransport(new URL(opts.url)), { ...waiting, url: opts.url });
     } catch (e) {
       await client.close().catch(() => {});
       throw Object.assign(new Error(explainHttp(e, opts.url)), { cause: e });
@@ -135,9 +145,11 @@ async function connect(opts) {
   // Keep the end of the server's stderr and how it exited: when it dies before answering, that is the reason.
   const watch = watchServer(transport);
   try {
-    await client.connect(transport);
+    await connectWithin(client, transport, { ...waiting, watch });
   } catch (e) {
-    const explained = await explainStdio(e, watch, { command: opts.command, args: opts.args, verbose: opts.verbose });
+    const explained = await explainStdio(e, watch, { command: opts.command, args: opts.args, verbose: opts.verbose, timeoutMs: opts.connectTimeoutMs });
+    // A server that never answered would not leave on a closed stdin either: the SDK's close waits 2 s, then signals.
+    if (e?.code === 'connect-timeout') watch.child?.kill();
     await client.close().catch(() => {});
     await transport.close().catch(() => {});
     throw Object.assign(new Error(explained), { cause: e });
@@ -149,7 +161,7 @@ async function main() {
   const argv = process.argv.slice(2);
   const info = infoRequest(argv);
   if (info === 'help') {
-    console.log(`${USAGE}\n\nChecks an MCP App server (a tool with an in-chat UI): the protocol, and with --render the view in the\nofficial AppBridge in headless Chrome. Options: --render, --call tool=json, --calls file.json,\n--allow-destructive, --format text|json|github (--json), --strict (warnings fail too), --verbose.\nExit: 0 nothing failed, 1 a check failed, 2 the check could not run.`);
+    console.log(`${USAGE}\n\nChecks an MCP App server (a tool with an in-chat UI): the protocol, and with --render the view in the\nofficial AppBridge in headless Chrome. Options: --render, --call tool=json, --calls file.json,\n--allow-destructive, --format text|json|github (--json), --strict (warnings fail too), --verbose,\n--connect-timeout <seconds> (how long to wait for the answer to initialize; default ${CONNECT_TIMEOUT_S}).\nExit: 0 nothing failed, 1 a check failed, 2 the check could not run.`);
     return;
   }
   if (info === 'version') {
