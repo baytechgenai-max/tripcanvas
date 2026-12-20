@@ -45,6 +45,12 @@ jobs:
       - run: npm run a11y
       - run: npm run check:app
       - run: npm run check:app:selftest
+      # The GitHub Action itself, run from this repository (no npm package), on the built server.
+      - uses: ./tools/mcp-app-check
+        with:
+          command: node backend/dist/index.js
+          calls: scripts/app-check.calls.json
+          strict: 'true'
       - run: npm run skeleton:check
 
   quickstart:
