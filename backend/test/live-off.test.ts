@@ -41,7 +41,7 @@ export async function record(server = createServer()): Promise<Record<string, un
     out.prompts = await client.listPrompts();
     out.resources = await client.listResources();
     const read = await client.readResource({ uri: 'ui://tripcanvas/view.html' });
-    out.resourceMeta = read.contents.map(({ text: _text, ...rest }) => rest);
+    out.resourceMeta = read.contents.map((c) => Object.fromEntries(Object.entries(c).filter(([k]) => k !== 'text')));
     out.calls = [];
     for (const [name, args] of CALLS) {
       (out.calls as unknown[]).push({ name, args, result: await client.callTool({ name, arguments: args }) });
@@ -53,7 +53,20 @@ export async function record(server = createServer()): Promise<Record<string, un
 }
 
 test('with the live adapters off, every answer is byte-identical to the snapshot from before they existed', async () => {
-  const now = JSON.stringify(await record(), null, 1);
+  // And no call reaches the network: any fetch would fail the test.
+  const real = globalThis.fetch;
+  let fetched = 0;
+  globalThis.fetch = (async () => {
+    fetched++;
+    throw new Error('the offline server tried to reach the network');
+  }) as typeof fetch;
+  let now: string;
+  try {
+    now = JSON.stringify(await record(), null, 1);
+  } finally {
+    globalThis.fetch = real;
+  }
+  assert.equal(fetched, 0, 'no network call with the adapters off');
   if (process.env.UPDATE_SNAPSHOTS === '1' || !existsSync(SNAPSHOT)) {
     writeFileSync(SNAPSHOT, `${now}\n`);
     return;

@@ -3,10 +3,12 @@ import { NodeStreamableHTTPServerTransport } from '@modelcontextprotocol/node';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import { createServer, VERSION } from './server.js';
 import { createRateLimiter, rateLimitFromEnv } from './rate-limit.js';
+import { LiveConfigError, liveFromEnv } from './live/index.js';
+import type { LiveAdapters } from './types.js';
 
 // Usage: tripcanvas-mcp            (stdio, for desktop clients)
 //        tripcanvas-mcp --http     (Streamable HTTP on 127.0.0.1:3001/mcp)
-// Flags: --port, --host, --allow-origin. Env: PORT, HOST, TRIPCANVAS_ALLOWED_HOSTS (comma-separated
+// Flags: --port, --host, --allow-origin, --live. Env: TRIPCANVAS_LIVE, PORT, HOST, TRIPCANVAS_ALLOWED_HOSTS (comma-separated
 // hostnames), TRIPCANVAS_ALLOWED_ORIGINS (comma-separated browser origins).
 const args = process.argv.slice(2);
 const BODY_LIMIT_KB = 100;
@@ -30,13 +32,32 @@ Flags:
   --allow-origin <origin>
                      also accept requests from this browser origin, e.g. https://claude.ai
                      (repeatable; default: only localhost origins and clients that send none)
+  --live <list>      optional live adapters, off by default: weather, fx, or both
+                     ("weather,fx"). Weather comes from Open-Meteo, exchange rates from the ECB
+                     via Frankfurter; no keys. Without it the server makes no network call.
 
 Environment:
   PORT, HOST, TRIPCANVAS_ALLOWED_HOSTS (comma-separated Host header allow-list),
   TRIPCANVAS_ALLOWED_ORIGINS (comma-separated, same as --allow-origin),
   TRIPCANVAS_DATA_DIR, TRIPCANVAS_VIEW_HTML,
-  TRIPCANVAS_RATE_LIMIT=on (abuse limits for a public endpoint; see infra/remote/README.md)`);
+  TRIPCANVAS_RATE_LIMIT=on (abuse limits for a public endpoint; see infra/remote/README.md),
+  TRIPCANVAS_LIVE (same as --live), TRIPCANVAS_LIVE_TIMEOUT_MS (per request, default 4000),
+  TRIPCANVAS_OPEN_METEO_FORECAST_URL, TRIPCANVAS_OPEN_METEO_ARCHIVE_URL, TRIPCANVAS_FRANKFURTER_URL
+  (self-hosted endpoints)`);
   process.exit(0);
+}
+
+// Live adapters: off unless asked for. A typo in the list is an error, not a silent "off".
+let live: LiveAdapters | undefined;
+try {
+  live = liveFromEnv(args.includes('--live') ? (flag('--live') ?? '') : undefined, process.env);
+} catch (e) {
+  if (!(e instanceof LiveConfigError)) throw e;
+  console.error(`TripCanvas MCP: ${e.message}`);
+  process.exit(2);
+}
+if (live) {
+  console.error(`TripCanvas MCP: live adapters on: ${[live.weather ? 'weather (Open-Meteo)' : '', live.fx ? 'fx (ECB rates via Frankfurter)' : ''].filter(Boolean).join(', ')}`);
 }
 
 if (args.includes('--http')) {
@@ -82,7 +103,7 @@ if (args.includes('--http')) {
 
   // Stateless: one server and transport per request.
   app.post('/mcp', async (req, res) => {
-    const server = createServer();
+    const server = createServer({ live });
     const transport = new NodeStreamableHTTPServerTransport({ sessionIdGenerator: undefined });
     res.on('close', () => {
       void transport.close();
@@ -136,5 +157,5 @@ if (args.includes('--http')) {
     listener.requestTimeout = 15_000;
   }
 } else {
-  serveStdio(() => createServer());
+  serveStdio(() => createServer({ live }));
 }

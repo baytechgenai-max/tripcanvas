@@ -177,6 +177,99 @@ export interface Trip {
   tips: string[];
   warnings: string[];
   request: PlanRequest;
+  /**
+   * Values fetched from outside services, present only when the server runs with live adapters on
+   * (`TRIPCANVAS_LIVE`, backend/src/live/). Absent by default: the offline plan never has it.
+   */
+  live?: TripLive;
+}
+
+// ---------- live adapters (off by default) ----------
+
+/** One day of live weather for a city, in the city's local date. */
+export interface LiveWeatherDay {
+  date: string;
+  highC: number;
+  lowC: number;
+  /** Rain (and melted snow) in mm: forecast for the day, or the day's average over the years. */
+  precipMm: number;
+  /** Forecast only: highest chance of rain in the day, in per cent. */
+  precipChance?: number;
+  /** Recent years only: in how many of the years this date had 1 mm or more. */
+  wetYears?: number;
+}
+
+export interface LiveWeatherCity {
+  id: string;
+  name: string;
+  status: 'ok' | 'unavailable';
+  /** `forecast` within the forecast horizon; otherwise `recent-years`, the same dates in past years. */
+  kind?: 'forecast' | 'recent-years';
+  /** For `recent-years`: the years averaged. */
+  years?: number[];
+  days?: LiveWeatherDay[];
+  /** When the value was fetched (ISO time); a cached value keeps the time it was fetched. */
+  fetchedAt?: string;
+  /** Why the value is missing, when it is. */
+  note?: string;
+}
+
+export interface LiveSource {
+  /** Marks every value in the block as fetched live rather than taken from the offline dataset. */
+  live: true;
+  status: 'ok' | 'partial' | 'unavailable';
+  source: string;
+  sourceUrl: string;
+  licence: string;
+  /** The oldest fetch time behind the values shown (ISO time). */
+  fetchedAt: string;
+  note?: string;
+}
+
+export interface LiveWeather extends LiveSource {
+  cities: LiveWeatherCity[];
+}
+
+export interface LiveFxRate {
+  currency: string;
+  status: 'ok' | 'unavailable';
+  /** Units of `currency` for 1 US dollar. */
+  rate?: number;
+  total?: number;
+  perPerson?: number;
+  perPersonPerDay?: number;
+  note?: string;
+}
+
+export interface LiveFx extends LiveSource {
+  base: 'USD';
+  /** The publication date of the reference rates. */
+  rateDate?: string;
+  /** The currency the caller asked for with `currency`, when it did. */
+  requested?: string;
+  rates: LiveFxRate[];
+}
+
+export interface TripLive {
+  weather?: LiveWeather;
+  fx?: LiveFx;
+}
+
+/** What the server hands the live adapters for one trip (built in server.ts from the plan). */
+export interface LiveTripInput {
+  cities: Array<LatLon & { id: string; name: string; currency: string; dates: string[] }>;
+  budget: Pick<TripBudget, 'total' | 'perPerson' | 'perPersonPerDay'>;
+  /** An extra currency the caller asked for (ISO 4217). */
+  currency?: string;
+}
+
+/** The live adapters a server was started with (backend/src/live/index.ts makes them). */
+export interface LiveAdapters {
+  weather: boolean;
+  fx: boolean;
+  forTrip(input: LiveTripInput): Promise<TripLive>;
+  /** The text lines for `live`, appended after the offline summary. */
+  describe(live: TripLive, totalUSD: number): string;
 }
 
 // ---------- explore_destinations ----------

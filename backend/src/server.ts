@@ -8,7 +8,7 @@ import { MAX_CITIES, MAX_DAYS, MAX_ORDER_DAY_STOPS, MAX_ORDER_STOPS, PlanError, 
 import { clip } from './engine/echo.js';
 import { DATA_QUALITY, DISCLAIMER } from './engine/provenance.js';
 import { dailyPerPerson, exploreDestinations, monthName, resolveDestination } from './engine/search.js';
-import type { Destination, ExploreResult, Trip } from './types.js';
+import type { Destination, ExploreResult, LiveAdapters, LiveTripInput, Trip } from './types.js';
 
 export const VERSION = '0.1.0';
 export const VIEW_URI = 'ui://tripcanvas/view.html';
@@ -196,8 +196,49 @@ function guarded<A, R>(handler: (args: A) => R | Promise<R>) {
   };
 }
 
-export function createServer(): McpServer {
+/** The live adapters' view of a planned trip: each city with its currency and its dated days. */
+function liveInput(t: Trip, currency: string | undefined): LiveTripInput {
+  const byId = new Map(allDestinations().map((d) => [d.id, d]));
+  return {
+    cities: t.cities.map((c) => ({
+      id: c.id,
+      name: c.name,
+      lat: c.lat,
+      lon: c.lon,
+      currency: byId.get(c.id)?.currency ?? 'USD',
+      dates: t.days.filter((d) => d.destinationId === c.id && d.date).map((d) => d.date!),
+    })),
+    budget: { total: t.budget.total, perPerson: t.budget.perPerson, perPersonPerDay: t.budget.perPersonPerDay },
+    ...(currency ? { currency: currency.toUpperCase() } : {}),
+  };
+}
+
+export interface ServerOptions {
+  /**
+   * Live weather and exchange-rate adapters (backend/src/live/), off unless the entry point is
+   * started with `--live` or TRIPCANVAS_LIVE. Without them the server makes no network call and
+   * answers exactly as it always has.
+   */
+  live?: LiveAdapters;
+}
+
+export function createServer(options: ServerOptions = {}): McpServer {
   const server = new McpServer({ name: 'tripcanvas', version: VERSION });
+  const live = options.live;
+  // The `currency` argument exists only while live exchange rates are on, so the schema a client
+  // sees with the adapters off is unchanged.
+  const planSchema = live?.fx
+    ? planInput.extend({
+        currency: z
+          .string()
+          .regex(/^[A-Za-z]{3}$/, { error: 'a three-letter ISO 4217 code such as EUR' })
+          .optional()
+          .describe(
+            'Also show the budget in this currency (ISO 4217, for example EUR or JPY) at the latest European Central Bank reference rate. The local currency of every city is shown anyway.',
+          ),
+      })
+    : planInput;
+  const liveNames = [live?.weather ? 'the weather forecast (Open-Meteo)' : null, live?.fx ? 'exchange rates (ECB, via Frankfurter)' : null].filter(Boolean);
 
   registerAppTool(
     server,
@@ -205,14 +246,23 @@ export function createServer(): McpServer {
     {
       title: 'Plan a trip',
       description:
-        `Build a day-by-day itinerary with route, timings and a budget for one or more cities, shown on an interactive globe. Works offline from a curated dataset. Covered cities: ${allDestinations().map((d) => d.name).join(', ')}.`,
-      inputSchema: planInput,
-      annotations: { readOnlyHint: true, openWorldHint: false },
+        `Build a day-by-day itinerary with route, timings and a budget for one or more cities, shown on an interactive globe. Works offline from a curated dataset. Covered cities: ${allDestinations().map((d) => d.name).join(', ')}.` +
+        (live ? ` This server also adds live values, marked as live with their source and time: ${liveNames.join(' and ')}.` : ''),
+      inputSchema: planSchema,
+      // Live adapters reach outside services, so the tool is no longer closed-world.
+      annotations: { readOnlyHint: true, openWorldHint: Boolean(live) },
       _meta: { ui: { resourceUri: VIEW_URI } },
     },
-    guarded((args) => {
-      const trip = planTrip(args);
-      return { content: [{ type: 'text' as const, text: tripSummary(trip) }], structuredContent: asStructured(trip) };
+    guarded(async (args: z.infer<typeof planInput> & { currency?: string }) => {
+      const { currency, ...planArgs } = args;
+      const trip = planTrip(planArgs);
+      if (!live) return { content: [{ type: 'text' as const, text: tripSummary(trip) }], structuredContent: asStructured(trip) };
+      const values = await live.forTrip(liveInput(trip, currency));
+      const extra = live.describe(values, trip.budget.total);
+      return {
+        content: [{ type: 'text' as const, text: extra ? `${tripSummary(trip)}\n${extra}` : tripSummary(trip) }],
+        structuredContent: asStructured({ ...trip, live: values }),
+      };
     }),
   );
 
@@ -262,12 +312,12 @@ export function createServer(): McpServer {
       title: 'Export a trip',
       description:
         'Export an itinerary as Markdown or as an iCalendar (.ics) file. Takes the same arguments as plan_trip plus a format. The calendar needs a startDate.',
-      inputSchema: planInput.extend({
+      inputSchema: planSchema.extend({
         format: z.enum(['markdown', 'ics']).describe('markdown for a readable document, ics for a calendar file.'),
       }),
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
-    guarded(({ format, ...args }) => {
+    guarded(({ format, currency: _currency, ...args }: z.infer<typeof planInput> & { format: 'markdown' | 'ics'; currency?: string }) => {
       const file = exportTrip(planTrip(args), format);
       return {
         content: [{ type: 'text' as const, text: file.text }],
