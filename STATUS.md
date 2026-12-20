@@ -333,8 +333,10 @@ _Last updated: 2026-12-20 (branch `r7c/check`: the check with no clone via `npx 
    - `mcp-app-check` (the check's package) is also unregistered on npm: reserve it. The Action no
      longer needs it (2026-12-20: with no `package` it runs the check from its own repository) and
      never installs it by default (`key_decisions/2026-12-19-app-check-qa-fixes.md`);
-   - then tag v0.1.0 (the first published version; no bump), publish (`npm publish -w backend`,
-     `--provenance` from CI).
+   - then tag v0.1.0 (the first published version; no bump): `.github/workflows/release.yml`
+     (round 8, 2026-12-20; runs only on a pushed version tag, checks it against
+     `backend/package.json`, runs CI's test job on Node 24 and publishes `backend` with
+     `--provenance`; npm-side setup in its header).
    - **owner-gated (O3):** the public copy of the check here is 0.2.0; the standalone
      `mcp_app_check` repository (not public) is 0.3.0. Either port 0.3.0 into TripCanvas, or point
      TripCanvas's README and Action to the standalone repository once it exists. Kept at 0.2.0 here
