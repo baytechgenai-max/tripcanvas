@@ -21,7 +21,7 @@ import {
   type Host,
   type SetupInput,
 } from '../src/setup.js';
-import { blankJsonComments, planJson, removeJson, runSetupWrite, scanToml, type ClaudeCli } from '../src/setup-write.js';
+import { blankJsonComments, blankTrailingCommas, openCodeServersEntry, planJson, removeJson, runSetupWrite, scanToml, type ClaudeCli } from '../src/setup-write.js';
 import { setupMain } from '../src/setup-main.js';
 
 interface Sandbox {
@@ -98,8 +98,8 @@ function servers(host: Host, text: string): Record<string, unknown> {
     for (const st of scanToml(text)) if (st.kind === 'kv' && st.path[0] === 'mcp_servers') (out[st.path[1]!] ??= {})[st.path[2]!] = st.value!;
     return out;
   }
-  const parsed = JSON.parse(blankJsonComments(text)) as Record<string, Record<string, unknown>>;
-  return parsed[host === 'vscode' ? 'servers' : 'mcpServers'] ?? {};
+  const parsed = JSON.parse(blankTrailingCommas(blankJsonComments(text))) as Record<string, Record<string, unknown>>;
+  return parsed[host === 'vscode' ? 'servers' : host === 'opencode' ? 'mcp' : 'mcpServers'] ?? {};
 }
 
 /** A file with another server, comments where the host allows them, odd indentation, and optionally a stale tripcanvas entry. */
@@ -110,6 +110,12 @@ function fixture(host: Host, stale: boolean): { text: string; keep: string[] } {
       return {
         text: `model = "gpt-5"\n\n# my servers\n[mcp_servers.other]\ncommand = "other-server"\nargs = ["--flag"]\n${stale ? `\n[mcp_servers.tripcanvas]\ncommand = "node"\nargs = [${old}]\n` : ''}`,
         keep: ['model = "gpt-5"', '# my servers', '[mcp_servers.other]\ncommand = "other-server"\nargs = ["--flag"]'],
+      };
+    case 'opencode':
+      // JSONC as OpenCode's docs write it: comments and trailing commas.
+      return {
+        text: `{\n  "$schema": "https://opencode.ai/config.json",\n  // kept: a comment at the top\n  "mcp": {\n    "other": {\n      "type": "local",\n      "command": ["other-server", "--flag"],\n      "environment": { "TOKEN": "{env:TOKEN}" },\n    }, // kept: after the other server\n${stale ? `    "tripcanvas": { "type": "local", "command": ["node", ${old}], "enabled": true },\n` : ''}  },\n  "model": "anthropic/claude-sonnet-5-5",\n}\n`,
+        keep: ['  // kept: a comment at the top', '    }, // kept: after the other server\n', '      "environment": { "TOKEN": "{env:TOKEN}" },', '  "model": "anthropic/claude-sonnet-5-5",\n}\n'],
       };
     case 'vscode':
     case 'cursor':
@@ -134,8 +140,9 @@ function assertEntry(s: Sandbox, host: Host, text: string): void {
   const got = servers(host, text).tripcanvas as Record<string, unknown> | undefined;
   assert.ok(got, `${host}: the tripcanvas entry is there`);
   if (host === 'codex') {
-    assert.equal(got.command, JSON.stringify(entry.command));
-    assert.equal(got.args, `[${entry.args.map((a) => JSON.stringify(a)).join(', ')}]`);
+    const codex = entryFor('codex', s.input);
+    assert.equal(got.command, JSON.stringify(codex.command));
+    assert.equal(got.args, `[${codex.args.map((a) => JSON.stringify(a)).join(', ')}]`);
   } else assert.deepEqual(got, entry);
 }
 
@@ -279,10 +286,97 @@ test('the files are where each host reads them, inside the temporary HOME, APPDA
     assert.equal(configFile('cursor', mac, opts), '/p/.cursor/mcp.json');
     assert.equal(configFile('cursor', mac, { ...opts, global: true }), '/h/.cursor/mcp.json');
     assert.equal(configFile('gemini', mac, opts), '/h/.gemini/settings.json');
+    assert.equal(configFile('opencode', mac, opts), '/p/opencode.json');
+    assert.equal(configFile('opencode', mac, { ...opts, global: true }), '/h/.xdg/opencode/opencode.json');
     for (const host of HOSTS) {
-      const file = fileOf(s, host, host === 'cursor');
+      const file = fileOf(s, host, host === 'cursor' || host === 'opencode');
       assert.ok(file.startsWith(s.root), `${host}: ${file} is in the sandbox`);
     }
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
+});
+
+test('opencode: the file opencode mcp add would pick; the global folder follows OPENCODE_CONFIG_DIR and XDG_CONFIG_HOME, on every platform', () => {
+  const has = (...files: string[]) => ({ home: '/h', env: {}, exists: (file: string) => files.includes(file) });
+  const mac = { platform: 'darwin' as const, project: '/p' };
+  const win = { platform: 'win32' as const, project: 'C:\\p' };
+  assert.equal(configFile('opencode', mac, has()), '/p/opencode.json');
+  assert.equal(configFile('opencode', mac, has('/p/opencode.jsonc')), '/p/opencode.jsonc');
+  assert.equal(configFile('opencode', mac, has('/p/opencode.jsonc', '/p/opencode.json')), '/p/opencode.json');
+  assert.equal(configFile('opencode', mac, has('/p/.opencode/opencode.jsonc')), '/p/.opencode/opencode.jsonc');
+  assert.equal(configFile('opencode', mac, { ...has(), global: true }), '/h/.config/opencode/opencode.json');
+  assert.equal(configFile('opencode', mac, { ...has('/h/.config/opencode/opencode.jsonc'), global: true }), '/h/.config/opencode/opencode.jsonc');
+  assert.equal(configFile('opencode', mac, { home: '/h', env: { XDG_CONFIG_HOME: '/x', OPENCODE_CONFIG_DIR: '/oc' }, global: true }), '/oc/opencode.json');
+  assert.equal(configFile('opencode', mac, { home: '/h', env: { OPENCODE_CONFIG_DIR: '/oc' } }), '/p/opencode.json', 'the project file does not move');
+  // Windows: built with the Windows path module, as the code builds it; OpenCode keeps the XDG layout there too.
+  assert.equal(configFile('opencode', win, has()), 'C:\\p\\opencode.json');
+  assert.equal(configFile('opencode', win, { ...has(), home: 'C:\\Users\\u', global: true }), 'C:\\Users\\u\\.config\\opencode\\opencode.json');
+  // The entry: Cursor's, as one command array, switched on.
+  const clone: SetupInput = { script: '/c/backend/dist/index.js', node: 'node', nodeAbsolute: '/n/bin/node', project: '/p', platform: 'darwin' };
+  assert.deepEqual(entryFor('opencode', clone), { type: 'local', command: ['/n/bin/node', '/c/backend/dist/index.js'], enabled: true });
+});
+
+test('opencode: JSONC with trailing commas, a stale or switched-off entry replaced, OpenCode 2\'s own mcp.servers pointed out, not edited', async () => {
+  const oc = { comments: true, trailingCommas: true, key: 'mcp' };
+  const entry = { type: 'local' as const, command: ['/n/bin/node', '/c/backend/dist/index.js'], enabled: true as const };
+  const texts = [
+    '{\n  "mcp": {\n    "a": { "type": "remote", "url": "https://x" },\n  },\n}\n',
+    '{\r\n  "model": "x", // the default\r\n}\r\n',
+    '{"mcp": {"a": {"type": "local", "command": ["a"]},},}',
+    '{\n  // nothing yet\n  "mcp": {},\n}\n',
+  ];
+  for (const text of texts) {
+    const added = planJson(text, entry, oc);
+    assert.equal(added.status, 'add');
+    assert.deepEqual((JSON.parse(blankTrailingCommas(blankJsonComments(added.text))) as { mcp: Record<string, unknown> }).mcp.tripcanvas, entry);
+    if (text.includes('\r\n')) assert.ok(!/[^\r]\n/.test(added.text), 'CRLF stays CRLF');
+    assert.equal(planJson(added.text, entry, oc).status, 'same');
+    const removed = removeJson(added.text, oc);
+    if (text.includes('"mcp"')) assert.equal(removed.text, text, `round trip of ${JSON.stringify(text)}`);
+    else assert.equal(removed.text, '{\r\n  "model": "x", // the default\r\n  "mcp": {},\r\n}\r\n');
+  }
+  // Written without "enabled", or with an empty environment: the same server. Switched off: stale.
+  assert.equal(planJson(`{"mcp": {"tripcanvas": {"type": "local", "command": ${JSON.stringify(entry.command)}, "environment": {}}}}`, entry, oc).status, 'same');
+  assert.equal(planJson(`{"mcp": {"tripcanvas": ${JSON.stringify({ ...entry, enabled: false })}}}`, entry, oc).status, 'update');
+  assert.equal(planJson(`{"mcp": {"tripcanvas": {"type": "remote", "url": "https://x"}}}`, entry, oc).status, 'update');
+  // Trailing commas only where OpenCode allows them; `{,}` is still broken; a comma in a string is not one.
+  assert.throws(() => planJson('{"mcpServers": {"a": {},},}', { command: 'x', args: [] }), /not valid JSON/);
+  assert.throws(() => planJson('{"mcp": {,}}', entry, oc), /comments and trailing commas allowed/);
+  assert.equal(blankTrailingCommas('{"a": ",}", "b": [1,],}'), '{"a": ",}", "b": [1 ] }');
+  // OpenCode 2's own form of the same name: noticed.
+  const native = '{"mcp": {"servers": {"tripcanvas": {"type": "local", "command": ["old"]}}}}';
+  assert.equal(openCodeServersEntry(native), true);
+  const s = sandbox();
+  try {
+    const file = fileOf(s, 'opencode');
+    put(file, native);
+    const { code, out } = await run(s, 'opencode', 'write');
+    assert.equal(code, 0, out);
+    assert.match(out, /"mcp" > "servers" > "tripcanvas" \(OpenCode 2's own form\)/);
+    assert.match(out, /does not draw MCP Apps views/);
+    assert.match(out, /the tools still answer in text/);
+    const parsed = JSON.parse(readFileSync(file, 'utf8')) as { mcp: { servers: unknown; tripcanvas: unknown } };
+    assert.deepEqual(parsed.mcp.servers, { tripcanvas: { type: 'local', command: ['old'] } });
+    assert.deepEqual(parsed.mcp.tripcanvas, entryFor('opencode', s.input));
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
+});
+
+test('opencode: an opencode.jsonc already in the project is the file used; --global writes $XDG_CONFIG_HOME/opencode in the temporary HOME', async () => {
+  const s = sandbox();
+  try {
+    const jsonc = join(s.project, 'opencode.jsonc');
+    put(jsonc, '{\n  "model": "x", // the default\n}\n');
+    assert.equal((await run(s, 'opencode', 'write')).code, 0);
+    assert.ok(!existsSync(join(s.project, 'opencode.json')));
+    assertEntry(s, 'opencode', readFileSync(jsonc, 'utf8'));
+    assert.ok(readFileSync(jsonc, 'utf8').startsWith('{\n  "model": "x", // the default\n  "mcp": {\n'));
+    const global = await run(s, 'opencode', 'write', { global: true });
+    assert.equal(global.code, 0, global.out);
+    assertEntry(s, 'opencode', readFileSync(join(s.env.XDG_CONFIG_HOME, 'opencode', 'opencode.json'), 'utf8'));
+    assert.match(global.out, /Start opencode in any folder/);
   } finally {
     rmSync(s.root, { recursive: true, force: true });
   }
@@ -374,7 +468,10 @@ test('the printed setup names every host, says where the globe draws, and writes
   try {
     const text = setupText(s.input, { home: s.home, env: s.env });
     assert.match(text, /Claude Desktop and VS Code are MCP Apps hosts: the globe and\nthe itinerary draw there/);
-    for (const name of ['Claude Desktop', 'VS Code', 'Claude Code', 'Codex', 'Cursor', 'Gemini CLI']) assert.ok(text.includes(name), name);
+    for (const name of ['Claude Desktop', 'VS Code', 'Claude Code', 'Codex', 'Cursor', 'Gemini CLI', 'OpenCode']) assert.ok(text.includes(name), name);
+    assert.ok(text.includes(`merge this into ${join(s.project, 'opencode.json')}`), 'the OpenCode project file');
+    assert.match(text, /OpenCode's terminal does not draw the globe or the itinerary: the tools answer in text there/);
+    assert.ok(text.includes(`"mcp": {\n        "tripcanvas": { "type": "local", "command": [${JSON.stringify(s.input.nodeAbsolute)}, ${JSON.stringify(s.input.script)}], "enabled": true }`));
     // A temp path on Windows (RUNNER~1) is quoted, as the printed line must be.
     const script = shellQuote(s.input.script, s.input.platform);
     assert.ok(text.includes(`claude mcp add --scope user tripcanvas -- node ${script}`));
@@ -391,6 +488,8 @@ test('setup arguments: hosts, flags and mistakes', () => {
   assert.deepEqual(parseSetupArgs([]), { action: 'print', yes: false, global: false });
   assert.deepEqual(parseSetupArgs(['--write', 'vscode', 'proj', '--yes']), { action: 'write', host: 'vscode', folder: 'proj', yes: true, global: false });
   assert.deepEqual(parseSetupArgs(['--remove', 'cursor', '--global', '-y']), { action: 'remove', host: 'cursor', yes: true, global: true });
+  assert.deepEqual(parseSetupArgs(['--write', 'opencode', '--global']), { action: 'write', host: 'opencode', yes: false, global: true });
+  assert.throws(() => parseSetupArgs(['--write', 'gemini', '--global']), /--global is for --write \/ --remove cursor or opencode only/);
   assert.equal(parseSetupArgs(['--help']).action, 'help');
   assert.throws(() => parseSetupArgs(['--write']), /needs a host/);
   assert.throws(() => parseSetupArgs(['--write', 'notepad']), /unknown host "notepad"/);
@@ -436,6 +535,17 @@ test('the entry point: `setup` prints and writes (never serves); stdin not a ter
     assert.equal(yes.status, 0, yes.stdout + yes.stderr);
     const entryWritten = (JSON.parse(readFileSync(file, 'utf8')) as { mcpServers: Record<string, { args: string[] }> }).mcpServers.tripcanvas!;
     assert.equal(entryWritten.args.at(-1), entry, 'the entry starts the script that ran setup');
+    // OpenCode: the project's opencode.json (the folder given), written, run again, taken out.
+    const oc = join(s.project, 'opencode.json');
+    const ocYes = cli('--write', 'opencode', s.project, '--yes');
+    assert.equal(ocYes.status, 0, ocYes.stdout + ocYes.stderr);
+    const ocEntry = (JSON.parse(readFileSync(oc, 'utf8')) as { mcp: Record<string, { type: string; command: string[]; enabled: boolean }> }).mcp.tripcanvas!;
+    assert.equal(ocEntry.type, 'local');
+    assert.equal(ocEntry.enabled, true);
+    assert.equal(ocEntry.command.at(-1), entry);
+    assert.match(cli('--write', 'opencode', s.project, '--yes').stdout, /nothing to change/);
+    assert.equal(cli('--remove', 'opencode', s.project, '--yes').status, 0);
+    assert.deepEqual(JSON.parse(readFileSync(oc, 'utf8')), { mcp: {} });
   } finally {
     rmSync(s.root, { recursive: true, force: true });
   }

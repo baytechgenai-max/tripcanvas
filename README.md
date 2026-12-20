@@ -288,7 +288,9 @@ npx -y github:baytechgenai-max/tripcanvas#main setup --write claude-desktop
 Claude Desktop and VS Code are MCP Apps hosts: the globe draws there (in VS Code
 with the `chat.mcp.apps.enabled` setting on; neither app has run it yet). The other hosts are
 `vscode` (this folder's `.vscode/mcp.json`), `claude-code`, `codex`, `cursor` (`--global` for
-every project) and `gemini`; there the tools answer in text. It shows the change as a diff and
+every project), `gemini` and `opencode` (like `cursor`: this folder's `opencode.json`, or the
+`opencode.jsonc` it has; `--global` for `~/.config/opencode/opencode.json`); there the tools
+answer in text (OpenCode's terminal draws no MCP Apps view). It shows the change as a diff and
 asks first. It keeps a backup beside the file and changes only the `tripcanvas` entry. Without a
 terminal it writes nothing unless you add `--yes`. `--remove` instead of `--write` takes it out.
 
