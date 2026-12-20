@@ -209,7 +209,9 @@ Pin it to a **full 40-character commit SHA**, not `@main` or a short hash: GitHu
 accepts the full SHA as a commit reference, and a pinned SHA means the code that runs in your CI
 only changes when you change it. The workflows below pin
 `1a253a6d5568bc412a19c4fee950de9bbd676bc9`, the commit they were run against; a later one:
-`git ls-remote https://github.com/baytechgenai-max/tripcanvas main`.
+`git ls-remote https://github.com/baytechgenai-max/tripcanvas main`. The official `actions/checkout`, `actions/setup-node` and
+`actions/setup-python` steps are left on the major tags these workflows were run with; move them to newer majors
+(or pin them to SHAs too) the way you do for the rest of your CI.
 
 A Node.js server (copy to `.github/workflows/mcp-app-check.yml`):
 
