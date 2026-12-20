@@ -11,7 +11,7 @@ organization's name and publishing (Known gaps 2). Not yet run in a real chat ho
 rather than adding new ones.
 
 _Last updated: 2026-12-20 (branch `r9/trip-template`: start a new MCP App with no clone, `npx github:...#<commit> create my-app`, and the README's first screen offers the check, `create`, then TripCanvas; before it, branch `r7c/check`: the check with no clone via `npx github:`, the deprecated-key warning, `--format junit`; before it, branch `r6/trip`: the check from a clone and as a GitHub Action with no npm package; see Recent changes. Before it, 2026-12-19, branch `r4/qa-fix`: the check's QA fixes, see Recent changes; before it, branch `r4/check`: the check's generated arguments, `--json` / `--format github`, a GitHub Action, ext-apps 2.2.0 checks, reruns on the official examples and the portfolio; see Recent changes)._
-_Last updated: 2026-12-20 (branch `r10/check`: `--render` draws every UI tool's result and warns when the view shows a successful one as unreadable; `--strict` says on the totals line that warnings fail; see the MCP App check row). Before it, branch `r9/check-action`: the GitHub Action run from another repository, Node.js and Python workflows in its README; before it, branch `r7c/check`: the check with no clone via `npx github:`, the deprecated-key warning, `--format junit`; before it, branch `r6/trip`: the check from a clone and as a GitHub Action with no npm package; see Recent changes. Before it, 2026-12-19, branch `r4/qa-fix`: the check's QA fixes, see Recent changes; before it, branch `r4/check`: the check's generated arguments, `--json` / `--format github`, a GitHub Action, ext-apps 2.2.0 checks, reruns on the official examples and the portfolio; see Recent changes)._
+_Last updated: 2026-12-20 (branch `r10/trip-reorder`: reorder days and stops behind a switch that is off by default, `?reorder=on`; see Recent changes). Before it, branch `r10/check`: `--render` draws every UI tool's result and warns when the view shows a successful one as unreadable; `--strict` says on the totals line that warnings fail; see the MCP App check row). Before it, branch `r9/check-action`: the GitHub Action run from another repository, Node.js and Python workflows in its README; before it, branch `r7c/check`: the check with no clone via `npx github:`, the deprecated-key warning, `--format junit`; before it, branch `r6/trip`: the check from a clone and as a GitHub Action with no npm package; see Recent changes. Before it, 2026-12-19, branch `r4/qa-fix`: the check's QA fixes, see Recent changes; before it, branch `r4/check`: the check's generated arguments, `--json` / `--format github`, a GitHub Action, ext-apps 2.2.0 checks, reruns on the official examples and the portfolio; see Recent changes)._
 
 ## Health
 
@@ -56,13 +56,30 @@ _Last updated: 2026-12-20 (branch `r10/check`: `--render` draws every UI tool's 
   Markdown); full screen. Globe: arrows rotate, +/- zoom, N/P step through the cities (announced),
   click a pin to jump to its card (opens Compact's folded day), explore cards turn it on hover and
   keyboard focus, reduced motion respected; it draws only when something changes. Under forced
-  colours (Windows High Contrast) the chosen switches use the system highlight.
+  colours (Windows High Contrast) the chosen switches use the system highlight. Behind a switch,
+  off by default (`?reorder=on`, meta `tripcanvas-ui-reorder`, `window.TRIPCANVAS_UI_REORDER`):
+  reorder stops within a day and days within a city by buttons, keys, mouse or touch, re-planned
+  through `plan_trip`'s `order`.
 - **MCP surface:** `plan_trip`, `explore_destinations`, `get_destination`, `export_trip`, two
   prompts, stdio and stateless HTTP transports. Every result's text ends with the data note
   ("826 of 888 sights are checked against a source; the rest, and all train times, are unverified
   estimates") and its `structuredContent` carries `dataQuality`.
 
 ## Recent changes
+
+- **2026-12-20, reorder days and stops behind a switch (branch `r10/trip-reorder`)** — the README
+  roadmap item. Off by default; `?reorder=on` (the test host, `npm run demo` and the web demo pass
+  their page's parameter to the view), `<meta name="tripcanvas-ui-reorder" content="on">` or
+  `window.TRIPCANVAS_UI_REORDER = true` turn it on. Every stop and day in all three layouts gets
+  Earlier / Later buttons (44 px; Enter, Space, Alt+Up / Alt+Down) and a drag grip (mouse, pen,
+  touch); each move re-plans through `plan_trip` with the new `order` argument, so times, the
+  arrival day, closing-day warnings, the budget and the text summary come from the engine; a live
+  region says where the item landed, focus follows it, and the model is told. `order` is echoed
+  in `request.order` and survives later re-plans and exports. Gates: `npm test` 108 + 109 + 117 + 5,
+  typecheck, e2e (new section: keyboard in 3 layouts, mouse and touch drags, refused move), layout
+  200 cases (72 with the switch on), a11y (6 more pages), `check:app` 22/22, web:check (new step);
+  with the switch off the view renders identically to `main` (ui-snapshot 36/36). View 358.8 →
+  365.0 kB. [Log](logs/2026-12-20-r10-trip-reorder.md). The live demo is not redeployed.
 
 - **2026-12-20, start a new MCP App in one command (branch `r9/trip-template`)** — after the auditor's
   suggestion to position the repo as a template: `npx -y github:baytechgenai-max/tripcanvas#<short-hash> create my-app`

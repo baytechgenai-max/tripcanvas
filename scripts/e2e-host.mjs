@@ -971,6 +971,7 @@ try {
       await rv.waitForFunction((src) => new RegExp(src).test(document.getElementById('move-status').textContent), re.source);
     };
     const lines = [];
+    const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     for (const id of ['classic', 'timeline', 'compact']) {
       await rv.locator('select[aria-label="UI theme"]').selectOption(id);
       await rv.waitForFunction((t) => document.querySelector('.panel')?.dataset.themeId === t, id);
@@ -983,7 +984,7 @@ try {
       let n0 = await callCount();
       await rv.locator(`button[aria-label="Move ${before[1]} earlier"]`).focus();
       await rp.keyboard.press('Enter');
-      await landed(n0, new RegExp(`^Moved ${before[1]} to stop 1 of`));
+      await landed(n0, new RegExp(`^Moved ${esc(before[1])} to stop 1 of`));
       const call = await lastCall();
       assert.equal(call.name, 'plan_trip');
       assert.equal(call.arguments.order?.length, 1, `${id}: the move sends an order`);
@@ -991,12 +992,12 @@ try {
       // Focus stays on the moved stop; at the top, its "earlier" button is off and "later" has it.
       assert.equal(await rv.evaluate(() => document.activeElement?.getAttribute('aria-label')), `Move ${before[1]} later`);
       const ctx = await rp.evaluate(() => window.host.contexts.at(-1).content[0].text);
-      assert.match(ctx, new RegExp(`moved ${before[1]} from the 2nd to the 1st stop of day 2`));
+      assert.match(ctx, new RegExp(`moved ${esc(before[1])} from the 2nd to the 1st stop of day 2`));
       assert.match(ctx, /request\.order/);
       // b) Alt+Down on the focused button moves it back.
       n0 = await callCount();
       await rp.keyboard.press('Alt+ArrowDown');
-      await landed(n0, new RegExp(`^Moved ${before[1]} to stop 2 of`));
+      await landed(n0, new RegExp(`^Moved ${esc(before[1])} to stop 2 of`));
       assert.deepEqual((await stopsOf(2)).slice(0, 2), before.slice(0, 2), `${id}: Alt+Down moved it back`);
       // c) Day 2 one later by keyboard: focus follows it to day 3.
       const day2 = await stopsOf(2);
@@ -1039,10 +1040,10 @@ try {
     await rp.mouse.move(from.x, target.y + target.height * 0.8, { steps: 6 });
     assert.equal(await rv.locator('[data-drop="after"]').count(), 1, 'the drop target is marked while dragging');
     await rp.mouse.up();
-    await landed(n0, new RegExp(`^Moved ${k0[0]} to stop 2 of`));
+    await landed(n0, new RegExp(`^Moved ${esc(k0[0])} to stop 2 of`));
     assert.deepEqual((await stopsOf(kyotoDay)).slice(0, 2), [k0[1], k0[0]], 'mouse drag moved the stop');
     lines.push(`classic: mouse drag moved ${k0[0]} below ${k0[1]} on day ${kyotoDay}`);
-    // e) A touch drag in Timeline: Kyoto's last day dragged to the top of Kyoto's days.
+    // e) A touch drag in Timeline: Kyoto's last day dragged above the day before it.
     await rv.locator('select[aria-label="UI theme"]').selectOption('timeline');
     await rv.waitForFunction(() => document.querySelector('.panel')?.dataset.themeId === 'timeline');
     const kyotoDays = await rv.evaluate(() =>
@@ -1051,35 +1052,36 @@ try {
     assert.ok(kyotoDays.length >= 2, 'Kyoto has two days');
     const daySel = 'section.day[data-drag-group^="days-kyoto"]';
     const lastStops = await stopsOf(kyotoDays.at(-1));
-    // Kyoto's first day at the top of the frame, so its last day's grip and the drop point are both on screen.
-    await rv.locator(daySel).first().evaluate((el) => el.scrollIntoView({ block: 'start' }));
+    // The day before it at the top of the frame, so the grip and the drop point are both on screen.
+    const prev = kyotoDays.length - 2;
+    await rv.locator(daySel).nth(prev).evaluate((el) => el.scrollIntoView({ block: 'start' }));
     const tStart = await gripBox(`${daySel} .mv-day .grip`, kyotoDays.length - 1);
-    const firstBox = await rv.locator(daySel).first().boundingBox();
-    assert.ok(firstBox.y > 0, 'the first Kyoto day is on screen for the touch drag');
+    const firstBox = await rv.locator(daySel).nth(prev).boundingBox();
+    assert.ok(firstBox.y >= 0 && tStart.y < 1400, `the drag runs on screen (from ${tStart.y} to ${firstBox.y})`);
     const cdp = await reorderCtx.newCDPSession(rp);
     const touch = (type, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: tStart.x, y }] });
     n0 = await callCount();
     await touch('touchStart', tStart.y);
     for (let i = 1; i <= 8; i++) await touch('touchMove', tStart.y + ((firstBox.y + 5 - tStart.y) * i) / 8);
     await touch('touchEnd');
-    await landed(n0, new RegExp(`^Moved day ${kyotoDays.at(-1)} to day ${kyotoDays[0]} of Kyoto`));
-    assert.deepEqual([...(await stopsOf(kyotoDays[0]))].sort(), [...lastStops].sort(), 'touch drag moved the day');
+    await landed(n0, new RegExp(`^Moved day ${kyotoDays.at(-1)} to day ${kyotoDays[prev]} of Kyoto`));
+    assert.deepEqual([...(await stopsOf(kyotoDays[prev]))].sort(), [...lastStops].sort(), 'touch drag moved the day');
     // The journey to Kyoto stays on Kyoto's first day, whichever day sits there now.
     const travelDay = await rv.evaluate(() => {
       const t = document.querySelector('section.day .travel');
       return t ? /^Day (\d+)/.exec(t.closest('section.day').querySelector('h2').textContent)[1] : '';
     });
     assert.equal(Number(travelDay), kyotoDays[0], 'travel stays on the first Kyoto day');
-    lines.push(`timeline: touch drag moved day ${kyotoDays.at(-1)} to day ${kyotoDays[0]}; travel stays on day ${travelDay}`);
+    lines.push(`timeline: touch drag moved day ${kyotoDays.at(-1)} to day ${kyotoDays[prev]}; travel stays on day ${travelDay}`);
     // f) A move the host refuses leaves the plan as it was.
     await rp.evaluate(() => (window.HOST_FAIL_CALLS = true));
-    const kept = await stopsOf(kyotoDays[0]);
+    const kept = await stopsOf(kyotoDays[prev]);
     n0 = await callCount();
     const up = rv.locator('.mv button[data-move-stop][data-dir=up]:not([disabled])').first();
     await up.click();
     await rp.waitForFunction((n) => window.host.calls.length > n, n0);
     await idle();
-    assert.deepEqual(await stopsOf(kyotoDays[0]), kept, 'a refused move changes nothing');
+    assert.deepEqual(await stopsOf(kyotoDays[prev]), kept, 'a refused move changes nothing');
     await rp.evaluate(() => (window.HOST_FAIL_CALLS = false));
     lines.push('refused move: plan unchanged');
     console.log(`reorder (switch on):\n  ${lines.join('\n  ')}`);
