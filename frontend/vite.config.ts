@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, parseSync, Visitor, type Plugin } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import { packArcs } from './src/topo-pack.ts';
 
@@ -67,9 +67,43 @@ function trimClientSdk(): Plugin {
   };
 }
 
+/**
+ * ext-apps documents its protocol schemas with zod's `.describe("...")`: 117 sentences, about
+ * 11 kB of the view. A description is metadata for JSON Schema output, which the view never
+ * produces (it registers no app tools, the only path that converts a schema); parsing never
+ * reads it. So `.describe(<plain string>)` is cut from the SDK modules the view bundles: each
+ * schema validates exactly as before, and start-up skips 117 schema clones. Only calls whose one
+ * argument is a plain string are touched, found with a parser rather than a pattern.
+ */
+function dropSchemaDescriptions(): Plugin {
+  return {
+    name: 'tripcanvas-drop-schema-descriptions',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!/node_modules\/@modelcontextprotocol\/(ext-apps|core|client)\/dist\/.*\.m?js$/.test(id) || !code.includes('.describe(')) return;
+      const { program, errors } = parseSync(id, code);
+      if (errors.length) throw new Error(`dropSchemaDescriptions: cannot parse ${id}: ${errors[0].message}`);
+      const cuts: [number, number][] = [];
+      new Visitor({
+        CallExpression(node) {
+          const { callee, arguments: args } = node;
+          if (callee.type !== 'MemberExpression' || callee.computed || callee.property.type !== 'Identifier' || callee.property.name !== 'describe') return;
+          const [arg] = args;
+          const plain = args.length === 1 && ((arg.type === 'Literal' && typeof arg.value === 'string') || (arg.type === 'TemplateLiteral' && arg.expressions.length === 0));
+          if (plain) cuts.push([callee.object.end, node.end]);
+        },
+      }).visit(program);
+      if (!cuts.length) return;
+      cuts.sort((a, b) => b[0] - a[0]);
+      for (const [from, to] of cuts) code = code.slice(0, from) + code.slice(to);
+      return { code, map: null };
+    },
+  };
+}
+
 // MCP Apps are served as one HTML resource, so everything is inlined into dist/index.html.
 export default defineConfig({
-  plugins: [packLand(), trimClientSdk(), viteSingleFile()],
+  plugins: [packLand(), trimClientSdk(), dropSchemaDescriptions(), viteSingleFile()],
   build: {
     target: 'es2022',
     assetsInlineLimit: 100_000_000,
