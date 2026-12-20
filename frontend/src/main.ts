@@ -11,6 +11,7 @@ import { describeLeg } from './ui/legs';
 import { liveArgs } from './ui/live';
 import type { FocusItem, FocusMark } from './ui/focus';
 import { readModel } from './ui/model';
+import { exploreAsk, isRefusedCall, moveAsk, refusedText, replanAsk } from './ui/refused';
 import { holdMove, mergeHeld, planMove, resolveHeld } from './ui/reorder';
 import type { HeldMove, PlannedMove } from './ui/reorder';
 import { DEFAULT_THEME_ID, themeById, themeInfos } from './ui/registry';
@@ -113,7 +114,8 @@ function toast(message: string): void {
   toastEl.textContent = message;
   toastEl.classList.add('show');
   window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => toastEl.classList.remove('show'), 3500);
+  // Long enough to read: 3.5 s for a short line, up to 20 s for a refusal and what to do about it.
+  toastTimer = window.setTimeout(() => toastEl.classList.remove('show'), Math.min(20_000, Math.max(3500, message.length * 55)));
 }
 
 /**
@@ -186,7 +188,7 @@ function restoreFocus(mark: FocusMark | undefined): void {
   heading.focus();
 }
 
-const callPlan = (args: Record<string, unknown>, done?: PlannedMove): Promise<void> => callTool('plan_trip', args, done);
+const callPlan = (args: Record<string, unknown>, done?: PlannedMove, ask?: string): Promise<void> => callTool('plan_trip', args, done, ask);
 
 /**
  * Redraw the last good result after a call that did not land, so a switch that already showed the
@@ -205,9 +207,13 @@ function focusMovedDay(day: number, dir: string | undefined): void {
   (pick(dir) ?? pick(undefined))?.focus();
 }
 
-async function callTool(name: string, args: Record<string, unknown>, done?: PlannedMove): Promise<void> {
+/**
+ * Call a server tool from the view. `ask` is what the traveller can type in the chat instead, said
+ * when the chat app refuses the call (ui/refused.ts).
+ */
+async function callTool(name: string, args: Record<string, unknown>, done?: PlannedMove, ask?: string): Promise<void> {
   if (busy) {
-    queued = () => void callTool(name, args, done);
+    queued = () => void callTool(name, args, done, ask);
     return;
   }
   if (!embedded) {
@@ -219,6 +225,7 @@ async function callTool(name: string, args: Record<string, unknown>, done?: Plan
   root.classList.add('busy');
   // Says "wait" to assistive tech too: the panel is dimmed and takes no clicks until this lands.
   panel.setAttribute('aria-busy', 'true');
+  let refused = false;
   try {
     const res = await app.callServerTool({ name, arguments: args });
     if (res.isError) {
@@ -248,13 +255,20 @@ async function callTool(name: string, args: Record<string, unknown>, done?: Plan
       app.updateModelContext({ content: [{ type: 'text', text }] }).catch(() => undefined);
     }
   } catch (e) {
-    toast(e instanceof Error ? e.message : String(e));
+    // The chat app refused the call (by policy, or it does not pass the view's calls on): say so
+    // and what to do instead, rather than its raw words.
+    refused = isRefusedCall(e);
+    toast(refused ? refusedText(e, ask ?? 're-plan the trip') : e instanceof Error ? e.message : String(e));
+    // "Moving Gion once the current change lands." no longer holds: the toast says what happened.
+    if (refused) moveStatus.textContent = '';
     resync();
   } finally {
     busy = false;
     root.classList.remove('busy');
     panel.removeAttribute('aria-busy');
-    const next = queued;
+    // After a refusal a waiting request (a second arrow press, a held move) would be refused too:
+    // drop it, so nothing half-happens and the message is not replaced by a second one.
+    const next = refused ? undefined : queued;
     queued = undefined;
     // A held move that a newer request replaced is dropped with it.
     if (next !== moveHeld) held = undefined;
@@ -269,7 +283,7 @@ function replan(patch: Record<string, unknown>): void {
     queued = () => replan(patch);
     return;
   }
-  if (current?.kind === 'trip') void callPlan({ ...current.trip.request, ...liveArgs(current.trip), ...patch });
+  if (current?.kind === 'trip') void callPlan({ ...current.trip.request, ...liveArgs(current.trip), ...patch }, undefined, replanAsk(patch, current.trip));
 }
 
 /** Re-plan with a stop or a day moved (the reorder switch); waits like a re-plan when busy. */
@@ -286,7 +300,7 @@ function move(m: MoveRequest): void {
   }
   held = undefined;
   const planned = planMove(current.trip, m);
-  if (planned) void callPlan({ ...current.trip.request, ...liveArgs(current.trip), order: planned.order }, planned);
+  if (planned) void callPlan({ ...current.trip.request, ...liveArgs(current.trip), order: planned.order }, planned, moveAsk(m, current.trip));
 }
 
 /** Run the held move on the plan now on screen, or say why it no longer applies. */
@@ -310,8 +324,9 @@ async function exportTrip(format: 'ics' | 'markdown'): Promise<void> {
     toast('Tell the assistant your start date to export a calendar.');
     return;
   }
+  const ask = `export the trip as ${format === 'ics' ? 'a calendar file' : 'Markdown'}`;
   if (!app.getHostCapabilities()?.downloadFile) {
-    toast('This host cannot save files. Ask the assistant to export the trip instead.');
+    toast(`The chat app cannot save files from this view, so nothing was saved. Ask in the chat instead, for example "${ask}".`);
     return;
   }
   try {
@@ -330,7 +345,7 @@ async function exportTrip(format: 'ics' | 'markdown'): Promise<void> {
     });
     toast(saved.isError ? 'Download cancelled.' : `Saved ${file.filename}`);
   } catch (e) {
-    toast(e instanceof Error ? e.message : String(e));
+    toast(isRefusedCall(e) ? refusedText(e, ask) : e instanceof Error ? e.message : String(e));
   }
 }
 
@@ -352,10 +367,16 @@ async function toggleFullscreen(): Promise<void> {
 
 // ---------- themes ----------
 
+/** The name of the explore card a plan button belongs to, for the words of a refusal. */
+function cityOf(args: Record<string, unknown>): string | undefined {
+  const id = Array.isArray(args.destinations) ? args.destinations[0] : undefined;
+  return current?.kind === 'explore' ? current.explore.results.find((x) => x.id === id)?.name : undefined;
+}
+
 function buildActions(): ThemeActions {
   return {
-    plan: (args) => void callPlan(args),
-    explore: (args) => void callTool('explore_destinations', args),
+    plan: (args) => void callPlan(args, undefined, exploreAsk('plan_trip', args, cityOf(args))),
+    explore: (args) => void callTool('explore_destinations', args, undefined, exploreAsk('explore_destinations', args)),
     replan,
     move,
     exportTrip: (format) => void exportTrip(format),

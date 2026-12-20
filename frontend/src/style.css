@@ -80,7 +80,9 @@ body { margin: 0; background: var(--bg); color: var(--fg); font-size: 14px; line
 #app.fs .globe { height: var(--globe-height, 440px); }
 .globe:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-.toast { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 8px 14px; border-radius: 999px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.2s; max-width: 90%; }
+/* A long message (a refusal and what to do about it) wraps to 90% of the frame, not to the half
+   right of `left: 50%`, in a rounded box; one line still reads as a pill. */
+.toast { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 8px 14px; border-radius: 18px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.2s; width: max-content; max-width: 90%; }
 .toast.show { opacity: 1; }
 
 button:focus-visible,

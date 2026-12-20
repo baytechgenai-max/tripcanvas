@@ -222,6 +222,39 @@ Themes get this for free as long as controls keep
 stable names and classes (the DOM contract below). `frontend/test/focus.test.mjs` covers the choice;
 the e2e's "keyboard flow" step drives every case with Enter or Space in all three layouts.
 
+## When the chat app refuses the view's calls (`frontend/src/ui/refused.ts`)
+
+Every control that reaches the server (a tier, pace or travel-mode switch, `+ day` / `− day`,
+removing a stop and `Undo`, a move, an explore filter or plan button, an export) goes through the
+host, and a host may refuse it: DeepSeek Harness with `dsh-mcp-apps` does by default
+(`allowAppToolCalls: deny`), and under `approve` once the model's turn is over. `isRefusedCall()`
+reads the thrown error: dsh-mcp-apps's wordings (`not permitted for this session`, `Cannot request
+approval while agent … is idle`, rejected or cancelled approvals), JSON-RPC -32601 (a host that does
+not pass `tools/call` on), and the usual "permission denied" / "denied by the user" / "tool calls
+are disabled" wordings. The server's own failures never match: they come back as `isError` results,
+or as -32602 (bad arguments), -32603 or -32001 (timeout) with other words.
+
+A refusal is said in the toast (the shared live region, `role="status"`), in every layout the same:
+
+> The chat app did not let this view call TripCanvas, so nothing changed (Tool "plan_trip" is not
+> permitted for this session). Ask in the chat instead, for example "re-plan with the Budget tier",
+> or allow this app's tool calls in the chat app's settings (DeepSeek Harness: allowAppToolCalls:
+> allow).
+
+The example names what was pressed (`replanAsk()`, `moveAsk()`, `exploreAsk()`: "re-plan at a
+Relaxed pace", "re-plan without Gion", "add a day in Osaka", "move Gion to stop 1 on day 2", "plan 4
+days in Kyoto", "show where to go in Europe in October", "export the trip as Markdown"). The panel
+is redrawn from the plan on screen, so a switch goes back to the tier that is really planned, and a
+request that was waiting for the refused one (a second arrow press, a held move) is dropped rather
+than sent; `#move-status` is cleared, so it no longer says "Moving … once the current change
+lands." The toast stays up longer for a long message (55 ms a character, 3.5 to 20 s) and wraps to
+90% of the frame. A host with no `downloadFile` gets the same shape for the export buttons: "The chat
+app cannot save files from this view, so nothing was saved. Ask in the chat instead, for example
+"export the trip as Markdown"." FounderKit and Baton use the same wording and the same dsh pattern.
+`frontend/test/refused.test.mjs` covers the reading; the e2e's "refused by the chat app" step
+(`HOST_REFUSE_CALLS` in `scripts/e2e/host.ts`) drives it in all three layouts, and its reorder step
+refuses a move with a second one held.
+
 ## Switch groups: the radio-group pattern (`segmented()` in `frontend/src/ui/dom.ts`)
 
 The tier, pace and travel-mode switches (and Explore's travel style) follow the WAI-ARIA radio

@@ -440,7 +440,8 @@ renders MCP App views. From reading its code (not run with TripCanvas): it drops
 but keeps `structuredContent`, which is what this view draws from, so the first itinerary should
 show. Every change you make in the view (tier, pace, days, export) is a call from the view to the
 server, and the plugin denies those by default; set `allowAppToolCalls` to `'allow'` or
-`'approve'` for this server to use them.
+`'approve'` for this server to use them. When the chat app refuses one, the view says so, that
+nothing changed, and what to ask the assistant instead ("re-plan with the Budget tier").
 
 ## Tools
 

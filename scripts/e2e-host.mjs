@@ -753,6 +753,115 @@ try {
     console.log(`train changes:\n  ${seen.join('\n  ')}`);
   }
 
+  // 3i. A chat app that refuses the view's calls (DeepSeek Harness with dsh-mcp-apps does by
+  //     default). In every layout a tier switch says the chat app refused, that nothing changed and
+  //     what to ask for instead, in the toast (a live region); the switch goes back to the tier
+  //     that is really planned; a second press made while the first call was held is dropped with
+  //     it, not sent. Then a host that does not pass calls on (-32601), an export, an explore
+  //     filter and an explore card's plan button.
+  {
+    const refusedLog = [];
+    const tierOn = () => view.evaluate(() => document.querySelector('.seg[aria-label="Budget tier"] button[aria-checked="true"]')?.textContent?.split(' ')[0]);
+    const callsNow = () => page.evaluate(() => window.host.calls.length);
+    const clearToast = () => view.evaluate(() => (document.querySelector('.toast').textContent = ''));
+    const toastSays = async (re) => {
+      await view.waitForFunction((src) => new RegExp(src).test(document.querySelector('.toast.show')?.textContent ?? ''), re.source, { timeout: 5000 });
+      const role = await view.evaluate(() => document.querySelector('.toast').getAttribute('role'));
+      assert.equal(role, 'status', 'the toast is a live region');
+      return view.evaluate(() => document.querySelector('.toast').textContent);
+    };
+    const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const head = 'The chat app did not let this view call TripCanvas, so nothing changed';
+    const tail = ", or allow this app's tool calls in the chat app's settings (DeepSeek Harness: allowAppToolCalls: allow).";
+    await page.evaluate(() => {
+      window.HOST_REFUSE_CALLS = 'Tool "{name}" is not permitted for this session';
+      window.HOST_DELAY_MS = 300;
+    });
+    try {
+      for (const id of ['classic', 'timeline', 'compact']) {
+        await view.locator('select[aria-label="UI theme"]').selectOption(id);
+        await view.waitForFunction((t) => document.querySelector('.panel')?.getAttribute('data-theme-id') === t, id);
+        const was = await tierOn();
+        const title = await view.textContent('h1');
+        const days = await view.locator('section.day h2.cardtitle').allTextContents();
+        await clearToast();
+        const n0 = await callsNow();
+        const target = view.locator('.seg[aria-label="Budget tier"] button[aria-checked="false"]').first();
+        const label = (await target.textContent()).trim().split(' ')[0];
+        await target.click();
+        await page.waitForFunction((n) => window.host.calls.length > n, n0);
+        // A second choice while the first is held: it waits, and must be dropped with the refusal.
+        assert.ok(await view.evaluate(() => Boolean(document.activeElement?.closest('.seg[aria-label="Budget tier"]'))), `${id}: focus stays in the tier group`);
+        await view.evaluate(() => document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })));
+        const text = await toastSays(new RegExp(`^${esc(head)} \\(Tool "plan_trip" is not permitted for this session\\)\\. Ask in the chat instead, for example "re-plan with the ${label} tier"${esc(tail)}$`));
+        await notBusy();
+        await view.waitForTimeout(600);
+        assert.equal(await callsNow(), n0 + 1, `${id}: the press made while the refused call was held is dropped, not sent`);
+        assert.equal(await tierOn(), was, `${id}: the tier goes back to ${was}`);
+        assert.equal(await view.textContent('h1'), title, `${id}: the trip is unchanged`);
+        assert.deepEqual(await view.locator('section.day h2.cardtitle').allTextContents(), days, `${id}: the days are unchanged`);
+        assert.equal(await view.locator('.panel').getAttribute('aria-busy'), null, `${id}: not busy after the refusal`);
+        refusedLog.push(`${id}: ${label} refused, tier back to ${was}, held press dropped`);
+        if (id === 'classic') refusedLog.push(`message: ${text}`);
+      }
+      // The rest in Classic, the layout the steps after this one start from.
+      await view.locator('select[aria-label="UI theme"]').selectOption('classic');
+      await view.waitForFunction(() => document.querySelector('.panel')?.getAttribute('data-theme-id') === 'classic');
+      // A host that does not pass the view's calls on at all: JSON-RPC -32601.
+      await page.evaluate(() => {
+        window.HOST_REFUSE_CALLS = 'Method not found';
+        window.HOST_REFUSE_CODE = -32601;
+        window.HOST_DELAY_MS = 0;
+      });
+      const paceWas = await view.evaluate(() => document.querySelector('.seg[aria-label="Pace"] button[aria-checked="true"]')?.textContent);
+      await clearToast();
+      const pace = view.locator('.seg[aria-label="Pace"] button[aria-checked="false"]').first();
+      const paceLabel = (await pace.textContent()).trim();
+      await pace.click();
+      await toastSays(new RegExp(`^${esc(head)} \\(Method not found\\)\\. Ask in the chat instead, for example "re-plan at a ${paceLabel} pace"`));
+      await notBusy();
+      assert.equal(await view.evaluate(() => document.querySelector('.seg[aria-label="Pace"] button[aria-checked="true"]')?.textContent), paceWas, 'the pace goes back');
+      refusedLog.push(`-32601: ${paceLabel} pace refused, pace back to ${paceWas}`);
+      // An export the chat app refuses.
+      await page.evaluate(() => {
+        window.HOST_REFUSE_CALLS = 'Tool "{name}" is not permitted for this session';
+        window.HOST_REFUSE_CODE = undefined;
+      });
+      const downloads0 = await page.evaluate(() => window.host.downloads.length);
+      await clearToast();
+      await view.locator('button.ghost', { hasText: 'Markdown' }).click();
+      await toastSays(new RegExp(`^${esc(head)} \\(Tool "export_trip" is not permitted for this session\\)\\. Ask in the chat instead, for example "export the trip as Markdown"${esc(tail)}$`));
+      assert.equal(await page.evaluate(() => window.host.downloads.length), downloads0, 'nothing is saved');
+      refusedLog.push('export: refused, nothing saved');
+      // Explore: a filter and a card's plan button.
+      await page.evaluate(() => window.host.show('explore_destinations', { month: 10, interests: ['food'], limit: 5 }));
+      await view.waitForFunction(() => document.querySelector('h1')?.textContent === 'Where to go');
+      await notBusy();
+      const region = view.locator('select[aria-label="Region"]');
+      const regionWas = await region.inputValue();
+      await clearToast();
+      await region.selectOption('europe');
+      await toastSays(new RegExp(`Ask in the chat instead, for example "show where to go in Europe in \\S+"`));
+      await notBusy();
+      assert.equal(await region.inputValue(), regionWas, 'the region filter goes back');
+      const cta = view.locator('button.cta').first();
+      const ctaLabel = await cta.getAttribute('aria-label');
+      await clearToast();
+      await cta.click();
+      await toastSays(new RegExp(`Ask in the chat instead, for example "${esc(ctaLabel.replace(/^Plan/, 'plan'))}"`));
+      await notBusy();
+      assert.equal(await view.textContent('h1'), 'Where to go', 'the explore list stays');
+      refusedLog.push(`explore: Europe filter refused (back to "${regionWas}"), "${ctaLabel}" refused, list stays`);
+    } finally {
+      await page.evaluate(() => {
+        window.HOST_REFUSE_CALLS = undefined;
+        window.HOST_REFUSE_CODE = undefined;
+        window.HOST_DELAY_MS = 0;
+      });
+    }
+    console.log(`refused by the chat app:\n  ${refusedLog.join('\n  ')}`);
+  }
+
   // 4. Explore, then plan straight from a card.
   await page.evaluate(() => window.host.show('explore_destinations', { month: 10, interests: ['food'], limit: 5 }));
   await view.waitForFunction(() => document.querySelector('h1')?.textContent === 'Where to go');
@@ -1153,6 +1262,43 @@ try {
     assert.deepEqual(await stopsOf(kyotoDays[prev]), kept, 'a refused move changes nothing');
     await rp.evaluate(() => (window.HOST_FAIL_CALLS = false));
     lines.push('refused move: plan unchanged');
+    // g) The chat app refuses a move while a second one is held (two quick Alt+Down presses): the
+    //    held move is dropped, not sent; the status line no longer promises it; the toast says what
+    //    to ask for; and the next move afterwards moves one place, not two.
+    {
+      const day = await rv.evaluate(() => {
+        const s = [...document.querySelectorAll('section.day')].find((x) => x.querySelectorAll('li.stop[data-drag-group]').length >= 2);
+        return s ? Number(/^Day (\d+)/.exec(s.querySelector('h2').textContent)[1]) : 0;
+      });
+      assert.ok(day > 0, 'a day with two stops');
+      const s0 = await stopsOf(day);
+      n0 = await callCount();
+      await rp.evaluate(() => {
+        window.HOST_REFUSE_CALLS = 'Tool "{name}" is not permitted for this session';
+        window.HOST_DELAY_MS = 500;
+      });
+      await rv.locator(`button[aria-label="Move ${s0[0]} later"]`).focus();
+      await rp.keyboard.press('Alt+ArrowDown');
+      await rp.keyboard.press('Alt+ArrowDown');
+      assert.equal(await said(), `Moving ${s0[0]} once the current change lands.`);
+      await rv.waitForFunction((src) => new RegExp(src).test(document.querySelector('.toast.show')?.textContent ?? ''), `Ask in the chat instead, for example "move ${esc(s0[0])} to stop 2 on day ${day}"`);
+      await idle();
+      await rv.waitForTimeout(800);
+      assert.equal(await callCount(), n0 + 1, 'the held move is dropped with the refused one');
+      assert.deepEqual(await stopsOf(day), s0, 'a refused move changes nothing');
+      assert.equal(await said(), '', 'the status line no longer says the held move is coming');
+      await rp.evaluate(() => {
+        window.HOST_REFUSE_CALLS = undefined;
+        window.HOST_DELAY_MS = 0;
+      });
+      n0 = await callCount();
+      await rv.locator(`button[aria-label="Move ${s0[0]} later"]`).focus();
+      await rp.keyboard.press('Enter');
+      await landed(n0, new RegExp(`^Moved ${esc(s0[0])} to stop 2 of`));
+      await rv.waitForTimeout(400);
+      assert.equal(await callCount(), n0 + 1, 'no stale held move runs after the refusal');
+      lines.push(`refused move with one held: held dropped, toast says "move ${s0[0]} to stop 2 on day ${day}", next move moves one place`);
+    }
     console.log(`reorder (switch on):\n  ${lines.join('\n  ')}`);
   } finally {
     await reorderCtx.close();

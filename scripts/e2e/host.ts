@@ -76,6 +76,14 @@ bridge.oncalltool = async (params) => {
   // Tests set this to hold a call in flight, so a second request arrives while the first is pending.
   const delay = Number((window as any).HOST_DELAY_MS) || 0;
   if (delay) await new Promise((r) => setTimeout(r, delay));
+  // Tests set this to refuse the view's calls the way a chat app does by policy: a JSON-RPC error
+  // with this message ("{name}" becomes the tool's name) and HOST_REFUSE_CODE (default -32603, as
+  // dsh-mcp-apps answers; -32601 for a host that does not pass the call on). The server is not called.
+  const refuse = (window as any).HOST_REFUSE_CALLS;
+  if (refuse) {
+    const code = Number((window as any).HOST_REFUSE_CODE) || -32603;
+    throw Object.assign(new Error(String(refuse).replace('{name}', String((params as Json).name))), { code });
+  }
   return call(params as Json);
 };
 bridge.onupdatemodelcontext = async (params) => {

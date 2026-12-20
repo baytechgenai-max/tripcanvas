@@ -38,6 +38,13 @@ Notes:
   plan's text. It offers no `downloadFile` either, so the view's export buttons will say the host
   cannot save files (read in the code, not clicked in this run; asking the model to export works).
 - A long turn ends folded ("Completed in 40s", then "Called tools"); the views are inside.
+- Since branch `r13/trip-refused` (same day) the view no longer shows the host's raw words for a
+  refused call: under `deny` it says "The chat app did not let this view call TripCanvas, so
+  nothing changed (Tool "plan_trip" is not permitted for this session). Ask in the chat instead,
+  for example "re-plan with the Budget tier", or allow this app's tool calls in the chat app's
+  settings (DeepSeek Harness: allowAppToolCalls: allow)." and the tier stays on Mid. Rerun with
+  `npm run check:dsh -- --only deny`: 6 of 6 on both dsh versions, the check now also asserts this
+  message. The same wording as FounderKit and Baton.
 - So in dsh, set `allowAppToolCalls: allow` for TripCanvas: every tool is read-only and
   closed-world (no network, no writes), and `allow` is the only mode where the view's buttons keep
   working after the model's turn. With the default `deny` the itinerary, map and budget are all

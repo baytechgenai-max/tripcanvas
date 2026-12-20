@@ -67,6 +67,8 @@ const APP = {
   rendered: (text) => /Day 1/.test(text) || /\$[\d,]+/.test(text),
   /** Where the view says what happened to a call (its toast). */
   messageSelector: '.toast, [role=status], [role=alert]',
+  /** What the view says when the host refuses its call (frontend/src/ui/refused.ts). */
+  refusalText: /The chat app did not let this view call TripCanvas, so nothing changed/,
   /** The text the view reports to the host after a change (ui/update-model-context). */
   contextMatch: /adjusted the plan in the TripCanvas view/,
   /** Click a control that makes the view call a server tool; returns what was clicked. */
@@ -407,7 +409,7 @@ async function run(install, scenario, scratch, calls, chromium) {
       const after = (await readViews()).find((v) => v.frame === target.frame);
       const changed = after ? await APP.changed(target.frame, clicked).catch(() => false) : false;
       const shown = after ? await target.frame.evaluate((sel) => [...document.querySelectorAll(sel)].map((e) => e.textContent?.trim()).filter(Boolean).join(' / '), APP.messageSelector).catch(() => '') : '';
-      out.interactions.push({ when, clicked, call, changed, viewSays: shown?.slice(0, 200) });
+      out.interactions.push({ when, clicked, call, changed, viewSays: shown?.slice(0, 600) });
     };
     if (scenario.policy === 'approve') await interact(model.state.firstTurnAnsweredAt ? 'after the turn (the stand-in answered too early)' : 'during the turn');
     // Wait for the first turn's final answer, then use the view as a person would afterwards.
@@ -519,7 +521,7 @@ for (const install of installs) {
       const what = `${scenario.name}, ${i.when}: clicked ${i.clicked ?? '(nothing to click)'}`;
       const expectOk = scenario.policy === 'allow' || (scenario.policy === 'approve' && i.when === 'during the turn');
       if (expectOk) check(`${what} → the view's call ran and the view changed`, Boolean(i.call?.ok && i.changed), { call: i.call, changed: i.changed });
-      else check(`${what} → the host refused the view's call`, Boolean(i.call && !i.call.ok), { call: i.call, changed: i.changed, viewSays: i.viewSays, views: i.views, frames: i.frames, error: i.error });
+      else check(`${what} → the host refused the view's call${APP.refusalText ? ' and the view says so' : ''}`, Boolean(i.call && !i.call.ok) && (!APP.refusalText || APP.refusalText.test(i.viewSays ?? '')), { call: i.call, changed: i.changed, viewSays: i.viewSays, views: i.views, frames: i.frames, error: i.error });
     }
     if (scenario.policy === 'approve') check('approve: the user was asked ("Allow once") before the view\'s call ran', r.prompts >= 1, { prompts: r.prompts });
     if (r.secondTurn) note('allow: view context (ui/update-model-context) seen by the model in the next turn', r.secondTurn.context.length ? r.secondTurn.context : 'none');
