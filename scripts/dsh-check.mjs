@@ -355,9 +355,12 @@ async function run(install, scenario, scratch, calls, chromium) {
       let clicked;
       let found = [];
       let lastError;
+      let before = out.calls.length;
       for (const limit = Date.now() + 20_000; !clicked && Date.now() < limit; ) {
         found = await readViews();
         for (const v of found.filter((x) => APP.rendered(x.text))) {
+          // Counted before the click: a refusal can come back before the click returns.
+          before = out.calls.length;
           try {
             clicked = await APP.interact(v.frame);
           } catch (error) {
@@ -387,7 +390,6 @@ async function run(install, scenario, scratch, calls, chromium) {
         fs.writeFileSync(path.join(process.env.DSH_CHECK_SHOTS, `${scenario.name}-frames.json`), JSON.stringify(await Promise.all(page.frames().map(async (f) => ({ url: f.url().slice(0, 80), box: await (await f.frameElement().catch(() => null))?.boundingBox().catch(() => null) })))));
       }
       if (!clicked) return out.interactions.push({ when, clicked: undefined, views: found.map((v) => v.text.slice(0, 100)), frames: page.frames().length - 1, error: lastError });
-      const before = out.calls.length;
       const limit = Date.now() + 30_000;
       while (out.calls.length === before && Date.now() < limit) {
         await sleep(1000);
