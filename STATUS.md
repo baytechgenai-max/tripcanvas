@@ -4,8 +4,8 @@
 itinerary inside your AI chat, built on the open MCP Apps standard. No API keys, no accounts,
 66 cities and 888 sights shipped as JSON.
 
-**Stage:** feature-complete 0.1.0, unreleased. The private repository
-(`baytechgenai-max/tripcanvas`) and CI exist, and CI is green on `main`; the owner decided the
+**Stage:** feature-complete 0.1.0, unreleased. The repository
+(`baytechgenai-max/tripcanvas`) is public since 2026-12-20, and CI is green on `main` on Linux, macOS and Windows; the owner decided the
 open questions on 2026-12-11 (below). Release is blocked on the npm name, the GitHub
 organization's name and publishing (Known gaps 2). Not yet run in a real chat host. This file is the single status/progress record — update it in place
 rather than adding new ones.
