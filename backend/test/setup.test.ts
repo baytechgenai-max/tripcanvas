@@ -17,6 +17,7 @@ import {
   parseSetupArgs,
   serverWords,
   setupText,
+  shellQuote,
   type Host,
   type SetupInput,
 } from '../src/setup.js';
@@ -342,7 +343,8 @@ test('the server line: node and the built bundle from a clone; a pinned npx line
   assert.deepEqual(parseResolved(resolved), { source: 'github:baytechgenai-max/tripcanvas', commit: '5acad2e0123456789abcdef0123456789abcdef0' });
   assert.equal(parseResolved('https://user:token@github.com/o/r.git#' + 'a'.repeat(40))!.source, 'github:o/r');
   const script = '/u/.npm/_npx/abc/node_modules/tripcanvas/backend/dist/index.js';
-  const files: Record<string, string> = { '/u/.npm/_npx/abc/node_modules/tripcanvas/backend/dist/install.json': JSON.stringify({ resolved }) };
+  // Keyed the way npxSpec builds the path, so the test holds on Windows too.
+  const files: Record<string, string> = { [join(dirname(script), 'install.json')]: JSON.stringify({ resolved }) };
   const read = (f: string) => {
     if (!(f in files)) throw new Error('ENOENT');
     return files[f]!;
@@ -373,8 +375,10 @@ test('the printed setup names every host, says where the globe draws, and writes
     const text = setupText(s.input, { home: s.home, env: s.env });
     assert.match(text, /Claude Desktop and VS Code are MCP Apps hosts: the globe and\nthe itinerary draw there/);
     for (const name of ['Claude Desktop', 'VS Code', 'Claude Code', 'Codex', 'Cursor', 'Gemini CLI']) assert.ok(text.includes(name), name);
-    assert.ok(text.includes(`claude mcp add --scope user tripcanvas -- node ${s.input.script}`));
-    assert.ok(text.includes(`codex mcp add tripcanvas -- node ${s.input.script}`));
+    // A temp path on Windows (RUNNER~1) is quoted, as the printed line must be.
+    const script = shellQuote(s.input.script, s.input.platform);
+    assert.ok(text.includes(`claude mcp add --scope user tripcanvas -- node ${script}`));
+    assert.ok(text.includes(`codex mcp add tripcanvas -- node ${script}`));
     assert.ok(text.includes(JSON.stringify(s.input.nodeAbsolute)), 'desktop apps get an absolute node');
     assert.deepEqual(readdirSync(s.home), []);
     assert.deepEqual(readdirSync(s.project), []);
