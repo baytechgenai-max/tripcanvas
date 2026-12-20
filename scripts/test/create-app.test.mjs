@@ -91,3 +91,15 @@ test('the package carries what create needs, and one bin', () => {
   // scripts/e2e/host.ts must stay out: render.mjs would then try to bundle it with esbuild, which a git install lacks.
   assert.ok(!pkg.files.some((f) => f.startsWith('scripts/e2e')));
 });
+
+test('the bin --help names every command (create, setup, serve), then the check options', () => {
+  for (const flag of ['--help', '-h']) {
+    const r = spawnSync(process.execPath, [cli, flag], { encoding: 'utf8', timeout: 20_000 });
+    assert.equal(r.status, 0, r.stderr);
+    for (const command of ['create <folder>', 'setup [--write <host>] [folder]', 'serve [--http]']) assert.ok(r.stdout.includes(`\n  ${command}`), command);
+    assert.match(r.stdout, /\nUsage: node scripts\/app-check\.mjs/);
+  }
+  // After `--` the flag belongs to the server's command: no command list.
+  const usage = spawnSync(process.execPath, [cli, '--bogus', '--', 'node', '--help'], { encoding: 'utf8', timeout: 20_000 });
+  assert.ok(!usage.stdout.includes('Commands'));
+});

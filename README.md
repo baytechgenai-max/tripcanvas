@@ -26,7 +26,12 @@ cd my-app && npm install && npm run build && npm test && npm run check:app
 **3. TripCanvas, the reference MCP App** both were built from: a travel planner that draws a
 day-by-day trip on a live globe, with no API keys and no network calls. Read it, fork it, or plan
 a trip with it. **Live demo, no install:** <https://tripcanvas-30u.pages.dev> (the real view and
-server, running in your browser). [Details](#tripcanvas-the-reference-mcp-app).
+server, running in your browser). [Details](#tripcanvas-the-reference-mcp-app). To plan trips with it in
+your chat app, one more line, no clone ([Connect it in one line](#connect-it-in-one-line)):
+
+```bash
+npx -y github:baytechgenai-max/tripcanvas#main setup --write claude-desktop
+```
 
 ## Check your MCP App in one command
 
@@ -279,7 +284,8 @@ To have it write the config for you, name the app:
 npx -y github:baytechgenai-max/tripcanvas#main setup --write claude-desktop
 ```
 
-Claude Desktop and VS Code are MCP Apps hosts: the globe draws there. The other hosts are
+Claude Desktop and VS Code are MCP Apps hosts: the globe draws there (in VS Code
+with the `chat.mcp.apps.enabled` setting on; neither app has run it yet). The other hosts are
 `vscode` (this folder's `.vscode/mcp.json`), `claude-code`, `codex`, `cursor` (`--global` for
 every project) and `gemini`; there the tools answer in text. It shows the change as a diff and
 asks first. It keeps a backup beside the file and changes only the `tripcanvas` entry. Without a
@@ -294,6 +300,7 @@ at your clone.
 
 <!-- quickstart -->
 ```bash
+git clone https://github.com/baytechgenai-max/tripcanvas && cd tripcanvas
 npm install
 npm run build
 ```

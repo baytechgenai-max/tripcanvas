@@ -27,6 +27,17 @@ if (command === 'create') {
     await import(pathToFileURL(server).href);
   }
 } else {
+  if (command === '--help' || command === '-h') {
+    // The first thing a new user types: name every command before the check's own options.
+    console.log([
+      'Commands (run each through npx -y github:baytechgenai-max/tripcanvas#<commit>, or node scripts/cli.mjs in a clone):',
+      '  create <folder>                  start a new MCP App (create --help)',
+      '  setup [--write <host>] [folder]  connect TripCanvas to a chat app (setup --help)',
+      '  serve [--http]                   the TripCanvas MCP server (serve --help)',
+      '  [options] -- <command> [args]    check an MCP App (below)',
+      '',
+    ].join('\n'));
+  }
   const { run } = await import('./app-check.mjs');
   await run();
 }

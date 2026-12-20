@@ -408,7 +408,7 @@ test('setupMain: a usage mistake exits 2; --write in a temporary project; no ter
     assert.ok(!existsSync(join(s.project, '.vscode')));
     assert.equal(await setupMain(['--write', 'vscode', '--yes'], s.input.script, io), 0);
     assertEntry(s, 'vscode', readFileSync(join(s.project, '.vscode', 'mcp.json'), 'utf8'));
-    assert.match(out, /draws the globe and the itinerary/);
+    assert.match(out, /the globe and the itinerary should draw in the chat when the setting chat\.mcp\.apps\.enabled is on/);
   } finally {
     rmSync(s.root, { recursive: true, force: true });
   }
