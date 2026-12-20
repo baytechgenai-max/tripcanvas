@@ -10,6 +10,8 @@ open questions on 2026-12-11 (below). Release is blocked on the npm name, the Gi
 organization's name and publishing (Known gaps 2). Not yet run in a real chat host. This file is the single status/progress record — update it in place
 rather than adding new ones.
 
+_Last updated: 2026-12-21 (branch `r13/trip-size`: the view is 333,202 bytes (99,767 gzip), down from 369,454 (109,047 gzip), so 36,798 bytes of room under the 370,000 budget, which stays; three build-time cuts of SDK code the view never runs (spec-schema registries, ext-apps schema descriptions, unused core modules), no change in pixels or computed styles in any layout, with or without the reorder switch, or on the globe; [log](logs/2026-12-21-r13-view-size.md))._
+
 _Last updated: 2026-12-21 (branch `r13/trip-reorder-race`: the reorder flake in `web:check` (6 of 10 runs before, 20 of 20 after) was the check clicking in the same instant as the scroll that brought the button into the cross-origin view, so Chrome gave the click to the host page; the check now waits for the scrolled frame. Next to it a real bug is fixed: a move pressed while the last one re-plans is kept by stop and distance, not index, so two quick Alt+Down presses move the stop two places (they used to undo each other); the busy panel is `aria-busy`. View 369.45 kB; [log](logs/2026-12-21-r13-reorder-race.md))._
 
 _Last updated: 2026-12-21 (branch `r13/trip-data`: train times sourced, 55 of 59 rail links match or were corrected to a published journey time, 4 have none; trip results say whether their own train times are sourced; sights verified 1073 -> 1118 of 1139 by a reviewed OpenStreetMap pass; 25 of the 85 estimated prices replaced by official or Wikivoyage prices; [log](logs/2026-12-21-r13-trip-data.md))._
