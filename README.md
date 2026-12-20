@@ -231,7 +231,8 @@ been recorded in a real host yet. [MP4](docs/screenshots/demo-clip.mp4); remake 
 
 
 The travel side is honest about its size: 86 cities and 1139 sights, of which 1073 are checked
-against a source; the other sights and all train times are estimates (see [About the data](#about-the-data)).
+against a source, and 53 of its 59 train connections timed from a published journey time; the rest
+are estimates (see [About the data](#about-the-data)).
 
 ### Why plan a trip with it
 
@@ -539,11 +540,15 @@ Be aware of what this dataset is:
   climate, daily costs and, where one was found, each sight's price and closing days
   ([data/sources/](data/sources/2026-12-21-new-cities.json)); a third of their sight prices found
   no source and are estimates, and durations and descriptions are editorial.
-- Train times come from a small graph of direct services whose durations are **estimates**, not yet
-  checked against operators' timetables. They are good enough to choose between a train and a
-  flight, not to catch a train.
+- Train times come from a small graph of direct services. 53 of its 59 links take the fastest
+  regular service's time from a published source (Wikivoyage or Wikipedia, at a recorded page
+  revision: [data/sources/](data/sources/2026-12-21-rail.json)); 6 found none and are
+  **estimates**. A guide or an encyclopedia is not an operator's timetable: the times are good
+  enough to choose between a train and a flight, not to catch a train.
 - Every tool result says this too: its text ends with a one-line note, and its `structuredContent`
-  carries `dataQuality` (`verifiedSights`, `totalSights`, `railTimesVerified: false`).
+  carries `dataQuality` (`verifiedSights`, `totalSights`, `railLinksVerified`, `railLinksTotal`,
+  `railTimesVerified`). A planned trip also says which of its own train times are sourced (a text
+  line, `trainTimes: { total, verified }`, and `railTimesVerified: true` only when all of them are).
 - Always confirm prices, opening days and entry rules before you travel. Corrections are very
   welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 

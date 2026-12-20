@@ -1,6 +1,6 @@
 import type { Trip } from '../types.js';
 import { PlanError } from './planner.js';
-import { DISCLAIMER } from './provenance.js';
+import { DISCLAIMER, trainTimesNote } from './provenance.js';
 
 export type ExportFormat = 'markdown' | 'ics';
 
@@ -86,6 +86,8 @@ export function tripToMarkdown(t: Trip): string {
     for (const tip of t.tips) out.push(`- ${tip}`);
     out.push('');
   }
+  const trains = trainTimesNote(t.legs);
+  if (trains) out.push(`_${trains}_`, '');
   out.push(`_${DISCLAIMER}_`, '');
   return out.join('\n');
 }

@@ -86,8 +86,12 @@ try {
   assert.equal(trip.days.length, 6);
   // Unverified figures ship labelled as estimates, in the data and in the text.
   assert.equal(trip.dataQuality?.estimates, true, 'plan_trip carries dataQuality');
-  assert.equal(trip.dataQuality.railTimesVerified, false);
-  assert.match(plan.content[0].text, /sights are checked against a source; the rest, and all train times, are unverified estimates\.$/);
+  // Tokyo-Kyoto is a sourced link (data/sources/2026-12-21-rail.json), so this trip's one train time is verified.
+  assert.equal(trip.dataQuality.railTimesVerified, true);
+  assert.deepEqual(trip.dataQuality.trainTimes, { total: 1, verified: 1 });
+  assert.equal(typeof trip.dataQuality.railLinksVerified, 'number');
+  assert.match(plan.content[0].text, /\nThe train time is taken from a published journey time\.\n/);
+  assert.match(plan.content[0].text, /train connections are checked against a published source; the rest are unverified estimates\.$/);
   console.log(`plan_trip: ${trip.title}, ${trip.totals.stops} stops, $${trip.budget.total} (${trip.budget.tier})`);
   console.log(plan.content[0].text.split('\n').slice(0, 5).join('\n'));
 

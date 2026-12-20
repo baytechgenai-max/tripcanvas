@@ -7,16 +7,15 @@
 // not live schedules. Hubs that are not destinations (Brussels, Milan, Verona, Frankfurt, Hamburg,
 // Vigo) exist so connections route the way real ones do.
 //
-// UNVERIFIED: every duration in RAIL_LINKS was written from general knowledge of the 2025-26
-// timetables, with no access to a timetable source, and none has been checked against one. Treat
-// them as planning estimates, like the dataset's costs: 0.1 ships them labelled that way (owner
-// decision, key_decisions/2026-12-11-owner-decisions.md; see provenance.ts). Later, check each link
-// against the operator's published timetable and note the source (see data/SCHEMA.md, "Rail
-// timetable"), then move the graph to data/. Links most likely to be off: Madrid-Lisbon,
-// Madrid-Vigo-Porto, Munich-Prague and Paris-Milan, where service has changed in recent years.
-// The five links added on 2026-12-21 (Stockholm, Oslo, Ljubljana) cite the journey times given on
-// the city's English Wikivoyage page, retrieved that day; Wikivoyage is a travel guide, not an
-// operator timetable, so they stay unverified like the rest.
+// SOURCES: on 2026-12-21 every link was compared with a published journey time for its fastest
+// regular direct service (English Wikivoyage and Wikipedia, read at a stated page revision); the
+// record, link by link, is data/sources/2026-12-21-rail.json. 50 matched within 15 minutes or 10%,
+// 3 were corrected to the source (Seoul-Busan 2.7 -> 2.3, Madrid-Seville 2.6 -> 2.3, Munich-Venice
+// 6.7 -> 9), and the 6 in UNVERIFIED_RAIL_LINKS have no published time found. A travel guide or an
+// encyclopedia is not an operator timetable and some statements are years old, so read a sourced
+// time as "agrees with a citable statement", not as today's timetable. Change a link only with a
+// source, and update the record (backend/test/rail.test.ts holds the two in step; see
+// data/SCHEMA.md, "Rail timetable").
 // backend/test/rail.test.ts keeps the graph sane (symmetric, positive, plausible speeds, connected
 // within each network) but cannot tell whether a duration is right.
 import type { LatLon } from '../types.js';
@@ -91,14 +90,17 @@ export const RAIL_NODES: Readonly<Record<string, LatLon>> = {
   vigo: { lat: 42.235, lon: -8.713 },
 };
 
-/** Direct services: [from, to, approximate hours]. Each runs both ways. */
+/**
+ * Direct services: [from, to, hours of the fastest regular service]. Each runs both ways. The source
+ * of every duration is in data/sources/2026-12-21-rail.json.
+ */
 export const RAIL_LINKS: ReadonlyArray<readonly [string, string, number]> = [
   // Japan: Tokaido Shinkansen (Nozomi)
   ['tokyo', 'kyoto', 2.2],
   ['tokyo', 'osaka', 2.5],
   ['kyoto', 'osaka', 0.5],
   // Korea: KTX
-  ['seoul', 'busan', 2.7],
+  ['seoul', 'busan', 2.3],
   // China: Beijing-Shanghai high-speed line
   ['beijing', 'shanghai', 4.5],
   // Britain and the Channel Tunnel
@@ -126,7 +128,7 @@ export const RAIL_LINKS: ReadonlyArray<readonly [string, string, number]> = [
   // Iberia: no through train Madrid-Lisbon (about 10 h with changes via Badajoz); Porto via Vigo
   ['paris', 'barcelona', 6.6],
   ['barcelona', 'madrid', 2.7],
-  ['madrid', 'seville', 2.6],
+  ['madrid', 'seville', 2.3],
   ['barcelona', 'seville', 5.5],
   ['madrid', 'lisbon', 10],
   ['madrid', 'vigo', 4.3],
@@ -145,7 +147,7 @@ export const RAIL_LINKS: ReadonlyArray<readonly [string, string, number]> = [
   ['verona', 'florence', 1.5],
   ['verona', 'rome', 3],
   ['rome', 'venice', 3.8],
-  ['munich', 'venice', 6.7],
+  ['munich', 'venice', 9],
   // Central Europe
   ['munich', 'vienna', 4],
   ['munich', 'prague', 5.8],
@@ -155,16 +157,36 @@ export const RAIL_LINKS: ReadonlyArray<readonly [string, string, number]> = [
   ['vienna', 'venice', 7],
   ['prague', 'budapest', 6.7],
   ['prague', 'berlin', 4.3],
-  // Scandinavia: https://en.wikivoyage.org/wiki/Stockholm ("Copenhagen (5 hr)") and
-  // https://en.wikivoyage.org/wiki/Oslo ("From Stockholm ... taking 5½ hours"), retrieved 2026-12-21
+  // Scandinavia
   ['copenhagen', 'stockholm', 5],
   ['stockholm', 'oslo', 5.5],
-  // Slovenia: https://en.wikivoyage.org/wiki/Ljubljana, "Get in by train", retrieved 2026-12-21:
-  // Munich 6 hr 15 min, Vienna "6 or 7 hours" (one direct service), Budapest 7 hr 30 min
+  // Slovenia
   ['ljubljana', 'munich', 6.3],
   ['ljubljana', 'vienna', 6],
   ['ljubljana', 'budapest', 7.5],
 ];
+
+/**
+ * Links whose duration no published source was found for (reasons in data/sources/2026-12-21-rail.json).
+ * A route over any of them is not `verified`. Madrid-Lisbon has no through train at all: its link
+ * stands for a trip with changes via Badajoz.
+ */
+export const UNVERIFIED_RAIL_LINKS: ReadonlyArray<readonly [string, string]> = [
+  ['hamburg', 'amsterdam'],
+  ['barcelona', 'seville'],
+  ['madrid', 'lisbon'],
+  ['paris', 'milan'],
+  ['verona', 'florence'],
+  ['verona', 'rome'],
+];
+
+/** Order-free key of a link. */
+export const railLinkKey = (a: string, b: string): string => (a < b ? `${a}|${b}` : `${b}|${a}`);
+const unverifiedLinks = new Set(UNVERIFIED_RAIL_LINKS.map(([a, b]) => railLinkKey(a, b)));
+
+/** How many links have a duration checked against a published source, of how many. */
+export const RAIL_LINKS_VERIFIED = RAIL_LINKS.filter(([a, b]) => !unverifiedLinks.has(railLinkKey(a, b))).length;
+export const RAIL_LINKS_TOTAL = RAIL_LINKS.length;
 
 export interface RailRoute {
   /** Time on the rails: services plus CHANGE_HOURS per change (no station access). */
@@ -173,6 +195,8 @@ export interface RailRoute {
   km: number;
   /** Where the trip changes trains, as display names (empty for a direct service). */
   via: string[];
+  /** Every service on the route has a duration checked against a published source. */
+  verified: boolean;
 }
 
 // Costs are summed in whole minutes, not fractional hours: floating-point sums depend on the order
@@ -228,7 +252,14 @@ function dijkstra(from: string, to: string): RailRoute | null {
   let km = 0;
   for (let i = 1; i < path.length; i++) km += haversineKm(RAIL_NODES[path[i - 1]], RAIL_NODES[path[i]]);
   // Minutes to tenths of an hour, rounding halves up in both directions alike.
-  return { hours: Math.round(best.get(to)! / 6) / 10, km: Math.max(km, haversineKm(RAIL_NODES[from], RAIL_NODES[to])), via: path.slice(1, -1).map(nodeName) };
+  let verified = true;
+  for (let i = 1; i < path.length; i++) if (unverifiedLinks.has(railLinkKey(path[i - 1], path[i]))) verified = false;
+  return {
+    hours: Math.round(best.get(to)! / 6) / 10,
+    km: Math.max(km, haversineKm(RAIL_NODES[from], RAIL_NODES[to])),
+    via: path.slice(1, -1).map(nodeName),
+    verified,
+  };
 }
 
 /** "brussels" -> "Brussels": node ids are city slugs. */
@@ -248,10 +279,10 @@ export function trainTrip(
   a: { id: string; countryCode: string },
   b: { id: string; countryCode: string },
   straightKm: number,
-): { hours: number; km: number; via: string[]; timetabled: boolean } | undefined {
+): { hours: number; km: number; via: string[]; timetabled: boolean; verified: boolean } | undefined {
   if (!sameRailNetwork(a, b)) return undefined;
   const route = railRoute(a.id, b.id);
   if (route) return { ...route, hours: Math.round((route.hours + STATION_HOURS) * 10) / 10, timetabled: true };
   const km = straightKm * FALLBACK_DETOUR;
-  return { hours: Math.round((km / FALLBACK_KMH + STATION_HOURS) * 10) / 10, km, via: [], timetabled: false };
+  return { hours: Math.round((km / FALLBACK_KMH + STATION_HOURS) * 10) / 10, km, via: [], timetabled: false, verified: false };
 }

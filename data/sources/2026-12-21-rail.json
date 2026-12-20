@@ -1,0 +1,1148 @@
+{
+  "description": "Where each train time in backend/src/engine/rail.ts (RAIL_LINKS) was checked: for each direct service, the published journey time it was compared with. Not read by the validators; it is the citation record.",
+  "retrieved": "2026-12-21",
+  "method": [
+    "Sources: the English Wikivoyage pages of both cities (their \"Get in / By train\" sections) and of the country rail-travel guides, and English Wikipedia articles on the lines and services, read as wikitext through the MediaWiki API, one request at a time. revision is the page revision read; quote is the statement as it appears there, with link and flag markup removed.",
+    "The figure compared (source) is the most specific published statement of the fastest regular direct service: a stated minimum or fastest time first, then a single figure, then the fast end of a range. Other statements found are listed under otherStatements, including those that disagree (disagrees: true), which are usually slower stopping services or older timetables.",
+    "A link matches when its hours are within 15 minutes or 10% of the source figure, whichever is larger. Otherwise the source wins: the link is set to the source figure, rounded to the tenth of an hour, and the old value is kept as previousHours.",
+    "Wikivoyage is a travel guide and Wikipedia an encyclopedia, not operator timetables, and some statements are years old (see revisionTime, and dated where the text gives a year). A match means the time agrees with a published, citable statement, not that it is today's timetable.",
+    "A link with no published time found is unverified, with the reason. Results that use one say so: structuredContent.dataQuality.railTimesVerified is false for them (see data/SCHEMA.md, \"Rail timetable\")."
+  ],
+  "summary": {
+    "links": 59,
+    "matches": 50,
+    "corrected": 3,
+    "unverified": 6
+  },
+  "links": [
+    {
+      "from": "tokyo",
+      "to": "kyoto",
+      "hours": 2.2,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Kyoto",
+        "revision": 5463478,
+        "revisionTime": "2026-12-18T12:17:31Z",
+        "retrieved": "2026-12-21",
+        "quote": "Nozomi trains take approximately 2 hr 15 min to Kyoto",
+        "hours": 2.25
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Kyoto",
+          "revision": 5463478,
+          "revisionTime": "2026-12-18T12:17:31Z",
+          "retrieved": "2026-12-21",
+          "quote": "the more popular Tokaido Shinkansen (2 hr 10 min)",
+          "hours": 2.17
+        }
+      ]
+    },
+    {
+      "from": "tokyo",
+      "to": "osaka",
+      "hours": 2.5,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Osaka",
+        "revision": 5437423,
+        "revisionTime": "2026-11-22T10:43:43Z",
+        "retrieved": "2026-12-21",
+        "quote": "From Tokyo, Nozomi (のぞみ) trains cover the one way ride in about 2 hr 15 min",
+        "hours": 2.25
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Osaka",
+          "revision": 5437423,
+          "revisionTime": "2026-11-22T10:43:43Z",
+          "retrieved": "2026-12-21",
+          "quote": "compared to the more popular Tokaido Shinkansen (2 hr 30 min)",
+          "hours": 2.5
+        },
+        {
+          "url": "https://en.wikivoyage.org/wiki/Tokyo",
+          "revision": 5450104,
+          "revisionTime": "2026-12-06T16:29:58Z",
+          "retrieved": "2026-12-21",
+          "quote": "2½ hours from Osaka",
+          "hours": 2.5
+        }
+      ]
+    },
+    {
+      "from": "kyoto",
+      "to": "osaka",
+      "hours": 0.5,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Osaka",
+        "revision": 5437423,
+        "revisionTime": "2026-11-22T10:43:43Z",
+        "retrieved": "2026-12-21",
+        "quote": "Kyoto (30 minutes)",
+        "hours": 0.5
+      }
+    },
+    {
+      "from": "seoul",
+      "to": "busan",
+      "hours": 2.3,
+      "status": "corrected",
+      "previousHours": 2.7,
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/KTX",
+        "revision": 1392239986,
+        "revisionTime": "2026-12-18T14:54:03Z",
+        "retrieved": "2026-12-21",
+        "quote": "the minimum Seoul–Busan travel time reduced to 2 hours 18 minutes",
+        "hours": 2.3,
+        "dated": "from 1 November 2010"
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Busan",
+          "revision": 5450839,
+          "revisionTime": "2026-12-07T13:34:28Z",
+          "retrieved": "2026-12-21",
+          "quote": "The journey takes 120–150 min",
+          "hours": 2,
+          "range": [
+            2,
+            2.5
+          ]
+        }
+      ]
+    },
+    {
+      "from": "beijing",
+      "to": "shanghai",
+      "hours": 4.5,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Beijing%E2%80%93Shanghai_high-speed_railway",
+        "revision": 1389836336,
+        "revisionTime": "2026-12-06T00:20:04Z",
+        "retrieved": "2026-12-21",
+        "quote": "about 4 hours 28 minutes on the fastest scheduled trains",
+        "hours": 4.47
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Beijing",
+          "revision": 5433792,
+          "revisionTime": "2026-11-18T11:24:36Z",
+          "retrieved": "2026-12-21",
+          "quote": "by high-speed train in approximately 4.5 hours",
+          "hours": 4.5
+        }
+      ]
+    },
+    {
+      "from": "edinburgh",
+      "to": "london",
+      "hours": 4.4,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Edinburgh",
+        "revision": 5462525,
+        "revisionTime": "2026-12-17T12:32:30Z",
+        "retrieved": "2026-12-21",
+        "quote": "the fastest taking 4 hr 20 min",
+        "hours": 4.33
+      }
+    },
+    {
+      "from": "london",
+      "to": "paris",
+      "hours": 2.3,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Eurostar",
+        "revision": 1386173053,
+        "revisionTime": "2026-11-17T02:49:18Z",
+        "retrieved": "2026-12-21",
+        "quote": "the journey to Paris Nord reached its current travel time of 2 hours and 15 minutes",
+        "hours": 2.25
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/London",
+          "revision": 5451756,
+          "revisionTime": "2026-12-08T16:05:03Z",
+          "retrieved": "2026-12-21",
+          "quote": "Paris Nord (around 2 hr 15 min)",
+          "hours": 2.25
+        }
+      ]
+    },
+    {
+      "from": "london",
+      "to": "brussels",
+      "hours": 2,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Brussels",
+        "revision": 5396029,
+        "revisionTime": "2026-10-19T22:33:38Z",
+        "retrieved": "2026-12-21",
+        "quote": "London St. Pancras (1 hr 51 min)",
+        "hours": 1.85
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/London",
+          "revision": 5451756,
+          "revisionTime": "2026-12-08T16:05:03Z",
+          "retrieved": "2026-12-21",
+          "quote": "(around 1 hr 55 min)",
+          "hours": 1.92
+        }
+      ]
+    },
+    {
+      "from": "london",
+      "to": "amsterdam",
+      "hours": 4,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Eurostar",
+        "revision": 1386173053,
+        "revisionTime": "2026-11-17T02:49:18Z",
+        "retrieved": "2026-12-21",
+        "quote": "direct services from London to Amsterdam (3h41)",
+        "hours": 3.68
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/London",
+          "revision": 5451756,
+          "revisionTime": "2026-12-08T16:05:03Z",
+          "retrieved": "2026-12-21",
+          "quote": "Amsterdam – 3 hr 40 min",
+          "hours": 3.67
+        },
+        {
+          "url": "https://en.wikivoyage.org/wiki/London",
+          "revision": 5451756,
+          "revisionTime": "2026-12-08T16:05:03Z",
+          "retrieved": "2026-12-21",
+          "quote": "Amsterdam Centraal (around 4 hr)",
+          "hours": 4
+        }
+      ]
+    },
+    {
+      "from": "paris",
+      "to": "brussels",
+      "hours": 1.4,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Thalys",
+        "revision": 1361756507,
+        "revisionTime": "2026-06-29T22:09:28Z",
+        "retrieved": "2026-12-21",
+        "quote": "were normally 1 hour and 22 minutes",
+        "hours": 1.37
+      }
+    },
+    {
+      "from": "paris",
+      "to": "amsterdam",
+      "hours": 3.3,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Rail_travel_in_France",
+        "revision": 5437608,
+        "revisionTime": "2026-11-22T14:16:39Z",
+        "retrieved": "2026-12-21",
+        "quote": "Amsterdam Centraal (3.5 hours",
+        "hours": 3.5
+      }
+    },
+    {
+      "from": "brussels",
+      "to": "amsterdam",
+      "hours": 1.9,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Brussels",
+        "revision": 5396029,
+        "revisionTime": "2026-10-19T22:33:38Z",
+        "retrieved": "2026-12-21",
+        "quote": "Amsterdam Centraal (2 hr)",
+        "hours": 2
+      }
+    },
+    {
+      "from": "brussels",
+      "to": "frankfurt",
+      "hours": 3,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Brussels",
+        "revision": 5396029,
+        "revisionTime": "2026-10-19T22:33:38Z",
+        "retrieved": "2026-12-21",
+        "quote": "German ICE trains connect Brussels seven times a day to Cologne (2 hr) and Frankfurt (3 hr)",
+        "hours": 3
+      }
+    },
+    {
+      "from": "paris",
+      "to": "frankfurt",
+      "hours": 3.8,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/LGV_Est",
+        "revision": 1386068222,
+        "revisionTime": "2026-11-16T19:06:32Z",
+        "retrieved": "2026-12-21",
+        "quote": "| Paris || Frankfurt || 6h 15 || 3h 50 || 3h 40",
+        "hours": 3.67,
+        "note": "journey-time table, second phase"
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Rail_travel_in_Germany",
+          "revision": 5458459,
+          "revisionTime": "2026-12-13T14:28:42Z",
+          "retrieved": "2026-12-21",
+          "quote": "The train journey from Frankfurt to Paris (320 km/h) using the ICE will take about four hours",
+          "hours": 4
+        }
+      ]
+    },
+    {
+      "from": "paris",
+      "to": "munich",
+      "hours": 5.7,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Munich",
+        "revision": 5443379,
+        "revisionTime": "2026-11-28T19:02:37Z",
+        "retrieved": "2026-12-21",
+        "quote": "Paris (6 hr) daily via Strasbourg, Karlsruhe, Stuttgart and Ulm",
+        "hours": 6
+      }
+    },
+    {
+      "from": "frankfurt",
+      "to": "amsterdam",
+      "hours": 4,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Amsterdam",
+        "revision": 5456129,
+        "revisionTime": "2026-12-12T09:25:01Z",
+        "retrieved": "2026-12-21",
+        "quote": "Frankfurt (3 hr 46 min)",
+        "hours": 3.77
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Rail_travel_in_Germany",
+          "revision": 5458459,
+          "revisionTime": "2026-12-13T14:28:42Z",
+          "retrieved": "2026-12-21",
+          "quote": "The ICE brings you at 300 km/h top speed from Frankfurt (3.25 hr)",
+          "hours": 3.25,
+          "disagrees": true
+        }
+      ]
+    },
+    {
+      "from": "frankfurt",
+      "to": "munich",
+      "hours": 3.2,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Munich",
+        "revision": 5443379,
+        "revisionTime": "2026-11-28T19:02:37Z",
+        "retrieved": "2026-12-21",
+        "quote": "From Frankfurt city (3 hr 30 min) they run hourly",
+        "hours": 3.5
+      }
+    },
+    {
+      "from": "frankfurt",
+      "to": "hamburg",
+      "hours": 3.7,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Hamburg",
+        "revision": 5410580,
+        "revisionTime": "2026-10-30T14:27:02Z",
+        "retrieved": "2026-12-21",
+        "quote": "Frankfurt (4 hr by train)",
+        "hours": 4
+      }
+    },
+    {
+      "from": "frankfurt",
+      "to": "berlin",
+      "hours": 4.1,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Intercity_Express",
+        "revision": 1386108598,
+        "revisionTime": "2026-11-17T00:06:40Z",
+        "retrieved": "2026-12-21",
+        "quote": "3:56<br />3:53",
+        "hours": 3.88,
+        "note": "ICE Sprinter table, Frankfurt (Main) Hbf to Berlin Hbf via Erfurt and Halle; the return runs are 3:52 and 3:54"
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Hanover%E2%80%93Berlin_high-speed_railway",
+          "revision": 1360922029,
+          "revisionTime": "2026-06-24T13:56:14Z",
+          "retrieved": "2026-12-21",
+          "quote": "the Berlin-Frankfurt time was reduced to an even four hours",
+          "hours": 4,
+          "dated": "1998"
+        }
+      ]
+    },
+    {
+      "from": "hamburg",
+      "to": "berlin",
+      "hours": 1.8,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Berlin",
+        "revision": 5461771,
+        "revisionTime": "2026-12-16T15:55:23Z",
+        "retrieved": "2026-12-21",
+        "quote": "is less than 2 hours away by ICE",
+        "hours": 2,
+        "upperBound": true
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Hamburg",
+          "revision": 5410580,
+          "revisionTime": "2026-10-30T14:27:02Z",
+          "retrieved": "2026-12-21",
+          "quote": "Berlin (3 hr 30 min by train)",
+          "hours": 3.5,
+          "disagrees": true
+        }
+      ]
+    },
+    {
+      "from": "hamburg",
+      "to": "amsterdam",
+      "hours": 5.3,
+      "status": "unverified",
+      "reason": "No source states a journey time for a direct Hamburg-Amsterdam train. The Wikivoyage pages for Amsterdam and Hamburg give none, and \"Rail travel in the Netherlands\" lists only GoVolta's daily open-access service, without a duration. The usual trip changes at Osnabrueck or Bremen."
+    },
+    {
+      "from": "berlin",
+      "to": "amsterdam",
+      "hours": 6.2,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Amsterdam",
+        "revision": 5456129,
+        "revisionTime": "2026-12-12T09:25:01Z",
+        "retrieved": "2026-12-21",
+        "quote": "Berlin (5 hr 51 min)",
+        "hours": 5.85
+      }
+    },
+    {
+      "from": "hamburg",
+      "to": "copenhagen",
+      "hours": 4.8,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Fehmarnbelt_tunnel",
+        "revision": 1392364345,
+        "revisionTime": "2026-12-19T09:09:23Z",
+        "retrieved": "2026-12-21",
+        "quote": "will shorten the rail journey from Hamburg to Copenhagen from four hours and 40 minutes",
+        "hours": 4.67
+      }
+    },
+    {
+      "from": "munich",
+      "to": "berlin",
+      "hours": 4,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Berlin%E2%80%93Munich_high-speed_railway",
+        "revision": 1386101787,
+        "revisionTime": "2026-11-16T23:15:16Z",
+        "retrieved": "2026-12-21",
+        "quote": "currently 3 hours and 45 minutes",
+        "hours": 3.75
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Rail_travel_in_Germany",
+          "revision": 5458459,
+          "revisionTime": "2026-12-13T14:28:42Z",
+          "retrieved": "2026-12-21",
+          "quote": "an ICE Sprinter trip between Berlin and Munich takes just about 4 hours",
+          "hours": 4
+        },
+        {
+          "url": "https://en.wikivoyage.org/wiki/Munich",
+          "revision": 5443379,
+          "revisionTime": "2026-11-28T19:02:37Z",
+          "retrieved": "2026-12-21",
+          "quote": "Trains from Berlin (4 hr 30 min) run hourly",
+          "hours": 4.5
+        }
+      ]
+    },
+    {
+      "from": "munich",
+      "to": "hamburg",
+      "hours": 5.6,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Hanover%E2%80%93W%C3%BCrzburg_high-speed_railway",
+        "revision": 1384856030,
+        "revisionTime": "2026-11-10T11:51:03Z",
+        "retrieved": "2026-12-21",
+        "quote": "the travel time was just over 5:30 hours",
+        "hours": 5.5,
+        "note": "Hamburg–Munich, after the Nuremberg–Ingolstadt line opened"
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Rail_travel_in_Germany",
+          "revision": 5458459,
+          "revisionTime": "2026-12-13T14:28:42Z",
+          "retrieved": "2026-12-21",
+          "quote": "A train journey from Hamburg in the north to Munich in the south usually takes less than six hours",
+          "hours": 6,
+          "upperBound": true
+        },
+        {
+          "url": "https://en.wikivoyage.org/wiki/Munich",
+          "revision": 5443379,
+          "revisionTime": "2026-11-28T19:02:37Z",
+          "retrieved": "2026-12-21",
+          "quote": "From Hamburg (6 hr 30 min) they run hourly",
+          "hours": 6.5,
+          "disagrees": true
+        }
+      ]
+    },
+    {
+      "from": "paris",
+      "to": "barcelona",
+      "hours": 6.6,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Perpignan%E2%80%93Barcelona_high-speed_rail_line",
+        "revision": 1342423876,
+        "revisionTime": "2026-03-08T22:02:22Z",
+        "retrieved": "2026-12-21",
+        "quote": "Since December 2013, the journey time for the TGV Paris–Barcelona service has been 6 hours 25 minutes",
+        "hours": 6.42
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Barcelona",
+          "revision": 5459571,
+          "revisionTime": "2026-12-14T12:45:08Z",
+          "retrieved": "2026-12-21",
+          "quote": "two daily TGV services from Paris (travel time ~7 hr to Barcelona)",
+          "hours": 7
+        }
+      ]
+    },
+    {
+      "from": "barcelona",
+      "to": "madrid",
+      "hours": 2.7,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Madrid%E2%80%93Barcelona_high-speed_rail_line",
+        "revision": 1368780546,
+        "revisionTime": "2026-08-11T02:05:57Z",
+        "retrieved": "2026-12-21",
+        "quote": "it connects the cities of Madrid and Barcelona in 2 hours 30 minutes",
+        "hours": 2.5
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Madrid",
+          "revision": 5463840,
+          "revisionTime": "2026-12-18T19:39:15Z",
+          "retrieved": "2026-12-21",
+          "quote": "Barcelona (2 hr 40 min)",
+          "hours": 2.67
+        }
+      ]
+    },
+    {
+      "from": "madrid",
+      "to": "seville",
+      "hours": 2.3,
+      "status": "corrected",
+      "previousHours": 2.6,
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Madrid",
+        "revision": 5463840,
+        "revisionTime": "2026-12-18T19:39:15Z",
+        "retrieved": "2026-12-21",
+        "quote": "Seville (2 hr 20 min)",
+        "hours": 2.33
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Seville",
+          "revision": 5446561,
+          "revisionTime": "2026-12-02T11:46:57Z",
+          "retrieved": "2026-12-21",
+          "quote": "taking 2 hr 40 min to Seville via Ciudad Real, Puertollano and Córdoba",
+          "hours": 2.67
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Madrid%E2%80%93Seville_high-speed_rail_line",
+          "revision": 1391734015,
+          "revisionTime": "2026-12-15T19:53:24Z",
+          "retrieved": "2026-12-21",
+          "quote": "travel time between Madrid and Seville was reduced down to 2 hours and 20 minutes",
+          "hours": 2.33,
+          "dated": "1994"
+        }
+      ]
+    },
+    {
+      "from": "barcelona",
+      "to": "seville",
+      "hours": 5.5,
+      "status": "unverified",
+      "reason": "Wikivoyage (Barcelona, Seville, Rail travel in Spain) says high-speed trains run from Barcelona Sants to Seville but gives no time; no Wikipedia article read states one."
+    },
+    {
+      "from": "madrid",
+      "to": "lisbon",
+      "hours": 10,
+      "status": "unverified",
+      "reason": "There is no through train (the Lusitania night train stopped in 2020; Wikivoyage, Lisbon and Madrid). This link stands for a trip with changes. Wikivoyage's Badajoz page gives the legs, Madrid-Badajoz about 5 hours and Lisbon-Badajoz \"just over 4 hours\" with a change at Entroncamento, but no figure for the whole trip, so the 10 h is not checked."
+    },
+    {
+      "from": "madrid",
+      "to": "vigo",
+      "hours": 4.3,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Madrid%E2%80%93Galicia_high-speed_rail_line",
+        "revision": 1359824645,
+        "revisionTime": "2026-06-17T12:50:36Z",
+        "retrieved": "2026-12-21",
+        "quote": "journey times between Madrid and Vigo below 4 hours at 3h 57min",
+        "hours": 3.95,
+        "dated": "since 5 November 2024"
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Vigo",
+          "revision": 5434750,
+          "revisionTime": "2026-11-19T09:26:26Z",
+          "retrieved": "2026-12-21",
+          "quote": "Four trains a day are direct from Madrid Chamartin, taking 4 hours",
+          "hours": 4
+        }
+      ]
+    },
+    {
+      "from": "vigo",
+      "to": "porto",
+      "hours": 2.4,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Porto",
+        "revision": 5459377,
+        "revisionTime": "2026-12-14T09:41:45Z",
+        "retrieved": "2026-12-21",
+        "quote": "There are two daily trains that take about 2 hr 15 min",
+        "hours": 2.25
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Vigo",
+          "revision": 5434750,
+          "revisionTime": "2026-11-19T09:26:26Z",
+          "retrieved": "2026-12-21",
+          "quote": "These run twice a day, taking 2 hours 20 min",
+          "hours": 2.33
+        }
+      ]
+    },
+    {
+      "from": "lisbon",
+      "to": "porto",
+      "hours": 2.9,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Porto",
+        "revision": 5459377,
+        "revisionTime": "2026-12-14T09:41:45Z",
+        "retrieved": "2026-12-21",
+        "quote": "Lisbon to Porto - 2 hr 46 min (AP)",
+        "hours": 2.77
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Lisbon",
+          "revision": 5463699,
+          "revisionTime": "2026-12-18T16:18:04Z",
+          "retrieved": "2026-12-21",
+          "quote": "2 hr 45 min to Porto",
+          "hours": 2.75
+        }
+      ]
+    },
+    {
+      "from": "paris",
+      "to": "milan",
+      "hours": 7.2,
+      "status": "unverified",
+      "reason": "Wikivoyage (Paris, Milan, Turin) names the direct TGV and Frecciarossa service via Lyon and Turin but gives no time; no Wikipedia article read states one."
+    },
+    {
+      "from": "milan",
+      "to": "florence",
+      "hours": 1.9,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Florence",
+        "revision": 5447890,
+        "revisionTime": "2026-12-04T08:08:26Z",
+        "retrieved": "2026-12-21",
+        "quote": "Milan (1 hr 40 min)",
+        "hours": 1.67
+      }
+    },
+    {
+      "from": "milan",
+      "to": "venice",
+      "hours": 2.4,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Venice",
+        "revision": 5421501,
+        "revisionTime": "2026-11-06T10:56:47Z",
+        "retrieved": "2026-12-21",
+        "quote": "Freccia Bianca (White Arrow) trains to Milan leave Santa Lucia station frequently, duration of the trip is about 2 hr 35 min",
+        "hours": 2.58
+      }
+    },
+    {
+      "from": "milan",
+      "to": "rome",
+      "hours": 3.2,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Rail_transport_in_Italy",
+        "revision": 1384023334,
+        "revisionTime": "2026-11-06T05:24:05Z",
+        "retrieved": "2026-12-21",
+        "quote": "(2h 55' without intermediate stops)",
+        "hours": 2.92
+      }
+    },
+    {
+      "from": "milan",
+      "to": "verona",
+      "hours": 1.2,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Verona",
+        "revision": 5421317,
+        "revisionTime": "2026-11-06T08:04:00Z",
+        "retrieved": "2026-12-21",
+        "quote": "The journey from Milan takes approx. 1:15 / 1:50",
+        "hours": 1.25
+      }
+    },
+    {
+      "from": "florence",
+      "to": "rome",
+      "hours": 1.5,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Florence",
+        "revision": 5447890,
+        "revisionTime": "2026-12-04T08:08:26Z",
+        "retrieved": "2026-12-21",
+        "quote": "Rome (90 min)",
+        "hours": 1.5
+      }
+    },
+    {
+      "from": "florence",
+      "to": "venice",
+      "hours": 2.1,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Florence",
+        "revision": 5447890,
+        "revisionTime": "2026-12-04T08:08:26Z",
+        "retrieved": "2026-12-21",
+        "quote": "Venice (2 hr)",
+        "hours": 2
+      }
+    },
+    {
+      "from": "verona",
+      "to": "venice",
+      "hours": 1.2,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Verona",
+        "revision": 5421317,
+        "revisionTime": "2026-11-06T08:04:00Z",
+        "retrieved": "2026-12-21",
+        "quote": "from Venice its 1:10 / 1:20",
+        "hours": 1.17
+      }
+    },
+    {
+      "from": "verona",
+      "to": "munich",
+      "hours": 5.4,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Verona",
+        "revision": 5421317,
+        "revisionTime": "2026-11-06T08:04:00Z",
+        "retrieved": "2026-12-21",
+        "quote": "The frequent international connection from Munich (every two hours) takes 5:30",
+        "hours": 5.5
+      }
+    },
+    {
+      "from": "verona",
+      "to": "florence",
+      "hours": 1.5,
+      "status": "unverified",
+      "reason": "Wikivoyage (Verona, Florence, Bologna) gives no Verona-Florence time; no Wikipedia article read states one."
+    },
+    {
+      "from": "verona",
+      "to": "rome",
+      "hours": 3,
+      "status": "unverified",
+      "reason": "Wikivoyage (Verona, Rome) gives no Verona-Rome time; no Wikipedia article read states one."
+    },
+    {
+      "from": "rome",
+      "to": "venice",
+      "hours": 3.8,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Venice",
+        "revision": 5421501,
+        "revisionTime": "2026-11-06T10:56:47Z",
+        "retrieved": "2026-12-21",
+        "quote": "arriving in Rome 3 hr 50 min later",
+        "hours": 3.83
+      }
+    },
+    {
+      "from": "munich",
+      "to": "venice",
+      "hours": 9,
+      "status": "corrected",
+      "previousHours": 6.7,
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Munich",
+        "revision": 5443379,
+        "revisionTime": "2026-11-28T19:02:37Z",
+        "retrieved": "2026-12-21",
+        "quote": "Venice (9 hr) daily via Treviso, Udine, Villach and Salzburg",
+        "hours": 9,
+        "note": "listed under \"International direct trains run to Munich from\""
+      }
+    },
+    {
+      "from": "munich",
+      "to": "vienna",
+      "hours": 4,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Munich",
+        "revision": 5443379,
+        "revisionTime": "2026-11-28T19:02:37Z",
+        "retrieved": "2026-12-21",
+        "quote": "via Vienna (4 hr)",
+        "hours": 4
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Vienna",
+          "revision": 5450282,
+          "revisionTime": "2026-12-06T22:33:00Z",
+          "retrieved": "2026-12-21",
+          "quote": "Munich (4.5 hr) - every two hours",
+          "hours": 4.5
+        }
+      ]
+    },
+    {
+      "from": "munich",
+      "to": "prague",
+      "hours": 5.8,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Munich",
+        "revision": 5443379,
+        "revisionTime": "2026-11-28T19:02:37Z",
+        "retrieved": "2026-12-21",
+        "quote": "Prague (5 hr 30 min) every two hours via Plzen and Regensburg",
+        "hours": 5.5
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Prague",
+          "revision": 5464645,
+          "revisionTime": "2026-12-19T17:24:29Z",
+          "retrieved": "2026-12-21",
+          "quote": "Munich – 6 hr, 3 EC a day from each city",
+          "hours": 6
+        }
+      ]
+    },
+    {
+      "from": "munich",
+      "to": "budapest",
+      "hours": 7,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Budapest",
+        "revision": 5443464,
+        "revisionTime": "2026-11-28T21:58:36Z",
+        "retrieved": "2026-12-21",
+        "quote": "Munich: five direct trains (7 hr) from Budapest Keleti",
+        "hours": 7
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Munich",
+          "revision": 5443379,
+          "revisionTime": "2026-11-28T19:02:37Z",
+          "retrieved": "2026-12-21",
+          "quote": "Budapest (7 hr) every two hours",
+          "hours": 7
+        }
+      ]
+    },
+    {
+      "from": "vienna",
+      "to": "prague",
+      "hours": 4,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Prague",
+        "revision": 5464645,
+        "revisionTime": "2026-12-19T17:24:29Z",
+        "retrieved": "2026-12-21",
+        "quote": "Vienna – 4 hr, Railjet train every 2 hours",
+        "hours": 4
+      }
+    },
+    {
+      "from": "vienna",
+      "to": "budapest",
+      "hours": 2.7,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Budapest",
+        "revision": 5443464,
+        "revisionTime": "2026-11-28T21:58:36Z",
+        "retrieved": "2026-12-21",
+        "quote": "Vienna: direct trains every 1-2 hours (2:37 hr)",
+        "hours": 2.62
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Vienna",
+          "revision": 5450282,
+          "revisionTime": "2026-12-06T22:33:00Z",
+          "retrieved": "2026-12-21",
+          "quote": "Budapest (around 2 hr 40",
+          "hours": 2.67
+        }
+      ]
+    },
+    {
+      "from": "vienna",
+      "to": "venice",
+      "hours": 7,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Vienna",
+        "revision": 5450282,
+        "revisionTime": "2026-12-06T22:33:00Z",
+        "retrieved": "2026-12-21",
+        "quote": "(Railjet day train, twice daily, 7 hr 10 min)",
+        "hours": 7.17
+      }
+    },
+    {
+      "from": "prague",
+      "to": "budapest",
+      "hours": 6.7,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Budapest",
+        "revision": 5443464,
+        "revisionTime": "2026-11-28T21:58:36Z",
+        "retrieved": "2026-12-21",
+        "quote": "Prague: five direct daytime trains (6½ hr)",
+        "hours": 6.5
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Prague",
+          "revision": 5464645,
+          "revisionTime": "2026-12-19T17:24:29Z",
+          "retrieved": "2026-12-21",
+          "quote": "Budapest – 7 hr, 5 EC trains a day",
+          "hours": 7
+        }
+      ]
+    },
+    {
+      "from": "prague",
+      "to": "berlin",
+      "hours": 4.3,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Prague",
+        "revision": 5464645,
+        "revisionTime": "2026-12-19T17:24:29Z",
+        "retrieved": "2026-12-21",
+        "quote": "Berlin – 4½ hr, EC trains every 2 hours",
+        "hours": 4.5
+      }
+    },
+    {
+      "from": "copenhagen",
+      "to": "stockholm",
+      "hours": 5,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Stockholm",
+        "revision": 5466158,
+        "revisionTime": "2026-12-20T10:38:04Z",
+        "retrieved": "2026-12-21",
+        "quote": "Copenhagen (Denmark) (5 hr)",
+        "hours": 5
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Copenhagen",
+          "revision": 5462198,
+          "revisionTime": "2026-12-17T06:03:31Z",
+          "retrieved": "2026-12-21",
+          "quote": "operates up to seven X2000 express trains from Stockholm every day (five and a half hours)",
+          "hours": 5.5
+        }
+      ]
+    },
+    {
+      "from": "stockholm",
+      "to": "oslo",
+      "hours": 5.5,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Oslo",
+        "revision": 5462757,
+        "revisionTime": "2026-12-17T17:56:42Z",
+        "retrieved": "2026-12-21",
+        "quote": "From Stockholm there are up to five daily services, taking 5½ hours",
+        "hours": 5.5
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Stockholm",
+          "revision": 5466158,
+          "revisionTime": "2026-12-20T10:38:04Z",
+          "retrieved": "2026-12-21",
+          "quote": "Oslo (Norway) (4½-5 hr)",
+          "hours": 4.5,
+          "range": [
+            4.5,
+            5
+          ],
+          "disagrees": true
+        }
+      ]
+    },
+    {
+      "from": "ljubljana",
+      "to": "munich",
+      "hours": 6.3,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Ljubljana",
+        "revision": 5452821,
+        "revisionTime": "2026-12-09T20:02:06Z",
+        "retrieved": "2026-12-21",
+        "quote": "Trains from Munich take 6 hr 15 min",
+        "hours": 6.25
+      }
+    },
+    {
+      "from": "ljubljana",
+      "to": "vienna",
+      "hours": 6,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Vienna",
+        "revision": 5450282,
+        "revisionTime": "2026-12-06T22:33:00Z",
+        "retrieved": "2026-12-21",
+        "quote": "(EuroCity day train, once daily, 6 hr)",
+        "hours": 6
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Ljubljana",
+          "revision": 5452821,
+          "revisionTime": "2026-12-09T20:02:06Z",
+          "retrieved": "2026-12-21",
+          "quote": "Trains from Vienna take 6 or 7 hours",
+          "hours": 6
+        }
+      ]
+    },
+    {
+      "from": "ljubljana",
+      "to": "budapest",
+      "hours": 7.5,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Ljubljana",
+        "revision": 5452821,
+        "revisionTime": "2026-12-09T20:02:06Z",
+        "retrieved": "2026-12-21",
+        "quote": "Trains from Budapest run daily, taking 7 hr 30 min via Zidani Most",
+        "hours": 7.5
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Budapest",
+          "revision": 5443464,
+          "revisionTime": "2026-11-28T21:58:36Z",
+          "retrieved": "2026-12-21",
+          "quote": "Ljubljana: one direct train (8 hr) from Budapest Déli",
+          "hours": 8
+        }
+      ]
+    }
+  ]
+}

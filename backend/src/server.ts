@@ -6,7 +6,7 @@ import { allDestinations, viewHtmlPath } from './data.js';
 import { exportTrip } from './engine/export.js';
 import { MAX_CITIES, MAX_DAYS, MAX_ORDER_DAY_STOPS, MAX_ORDER_STOPS, PlanError, planTrip } from './engine/planner.js';
 import { clip } from './engine/echo.js';
-import { DATA_QUALITY, DISCLAIMER } from './engine/provenance.js';
+import { DATA_QUALITY, DISCLAIMER, trainTimesNote, tripDataQuality } from './engine/provenance.js';
 import { dailyPerPerson, exploreDestinations, monthName, resolveDestination } from './engine/search.js';
 import type { Destination, ExploreResult, LiveAdapters, LiveTripInput, Trip } from './types.js';
 
@@ -139,6 +139,8 @@ function tripSummary(t: Trip): string {
     lines.push(`Day ${d.day} - ${d.city}: ${d.title}${travel}. ${detail}`);
   }
   if (t.warnings.length) lines.push(`Notes: ${t.warnings.join(' ')}`);
+  const trains = trainTimesNote(t.legs);
+  if (trains) lines.push(trains);
   lines.push(DISCLAIMER);
   return lines.join('\n');
 }
@@ -177,6 +179,8 @@ function destinationSummary(d: Destination, perDay: Record<'budget' | 'mid' | 'l
 
 /** Every result says how far its figures are verified (`dataQuality`), next to the same note in the text. */
 const asStructured = (v: object): Record<string, unknown> => ({ ...v, dataQuality: DATA_QUALITY });
+/** The same for a result carrying a trip, whose `dataQuality` also says whether its own train times are sourced. */
+const tripStructured = (v: object, trip: Trip): Record<string, unknown> => ({ ...v, dataQuality: tripDataQuality(trip.legs) });
 const errorResult = (text: string) => ({ isError: true as const, content: [{ type: 'text' as const, text }] });
 
 /**
@@ -256,12 +260,12 @@ export function createServer(options: ServerOptions = {}): McpServer {
     guarded(async (args: z.infer<typeof planInput> & { currency?: string }) => {
       const { currency, ...planArgs } = args;
       const trip = planTrip(planArgs);
-      if (!live) return { content: [{ type: 'text' as const, text: tripSummary(trip) }], structuredContent: asStructured(trip) };
+      if (!live) return { content: [{ type: 'text' as const, text: tripSummary(trip) }], structuredContent: tripStructured(trip, trip) };
       const values = await live.forTrip(liveInput(trip, currency));
       const extra = live.describe(values, trip.budget.total);
       return {
         content: [{ type: 'text' as const, text: extra ? `${tripSummary(trip)}\n${extra}` : tripSummary(trip) }],
-        structuredContent: asStructured({ ...trip, live: values }),
+        structuredContent: tripStructured({ ...trip, live: values }, trip),
       };
     }),
   );
@@ -318,10 +322,11 @@ export function createServer(options: ServerOptions = {}): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     guarded(({ format, currency: _currency, ...args }: z.infer<typeof planInput> & { format: 'markdown' | 'ics'; currency?: string }) => {
-      const file = exportTrip(planTrip(args), format);
+      const trip = planTrip(args);
+      const file = exportTrip(trip, format);
       return {
         content: [{ type: 'text' as const, text: file.text }],
-        structuredContent: asStructured({ kind: 'export', format, ...file }),
+        structuredContent: tripStructured({ kind: 'export', format, ...file }, trip),
       };
     }),
   );

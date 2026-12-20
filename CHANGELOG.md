@@ -90,13 +90,21 @@ First version.
   Edinburgh to Amsterdam was a 4.4 h train; it is now about 9.7 h via London and flies by default.
   A train leads when it takes 7 h or less door to door and is offered as the alternative up to 12 h.
   Train fares and CO2 follow the route's length.
-  The durations are approximate and not yet checked against published timetables
-  (see `data/SCHEMA.md`, "Rail timetable"); 0.1.0 ships them labelled as estimates.
-- Every tool result labels what is unverified: its text ends with "1073 of 1139 sights are checked
-  against a source; the rest, and all train times, are unverified estimates", the Markdown export
-  ends with the same note, and `structuredContent.dataQuality` carries `estimates`,
-  `verifiedSights`, `totalSights` and `railTimesVerified: false`. A test keeps the numbers in step
-  with `data/verification/`.
+  Each duration is the fastest regular direct service as a published source states it: on
+  2026-12-21 all 59 links were compared with Wikivoyage and Wikipedia (50 matched within 15 minutes
+  or 10%, 3 corrected: Seoul-Busan 2.3 h, Madrid-Seville 2.3 h, Munich-Venice 9 h so that trip
+  now changes at Verona; 6 found no source and stay estimates). The record, with each URL, page
+  revision and quote, is `data/sources/2026-12-21-rail.json`, and a test holds the graph to it
+  (see `data/SCHEMA.md`, "Rail timetable").
+- Every tool result labels what is unverified: its text ends with "1073 of 1139 sights and 53 of
+  59 train connections are checked against a published source; the rest are unverified
+  estimates", the Markdown export ends with the same note, and `structuredContent.dataQuality`
+  carries `estimates`, `verifiedSights`, `totalSights`, `railLinksVerified`, `railLinksTotal` and
+  `railTimesVerified`. A trip result (`plan_trip`, `export_trip`) also carries `trainTimes:
+  { total, verified }` and sets `railTimesVerified` to true only when it quotes train times and
+  every one comes from sourced links (false otherwise, as it always was before); its text and the
+  Markdown export add a line naming the legs whose train time is an estimate. Tests keep the
+  numbers in step with `data/verification/` and the rail record.
 - A train route reads the same both ways: the same time, length and changes (reversed). Times were
   summed in fractional hours, so half-tenths could round down, in one direction (Edinburgh to Rome
   19.3 h, back 19.4 h) or both (London to Barcelona); and Berlin to Budapest, which ties via Munich

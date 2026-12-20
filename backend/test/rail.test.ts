@@ -1,13 +1,19 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { allDestinations } from '../src/data.js';
 import { haversineKm } from '../src/engine/geo.js';
 import { planTrip, TRAIN_DEFAULT_MAX_HOURS, TRAIN_MAX_HOURS } from '../src/engine/planner.js';
-import { FALLBACK_DETOUR, RAIL_LINKS, RAIL_NETWORK, RAIL_NODES, railRoute, STATION_HOURS, trainTrip } from '../src/engine/rail.js';
+import { FALLBACK_DETOUR, RAIL_LINKS, RAIL_LINKS_VERIFIED, RAIL_NETWORK, RAIL_NODES, railLinkKey, railRoute, STATION_HOURS, trainTrip, UNVERIFIED_RAIL_LINKS } from '../src/engine/rail.js';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
 // Rail times used to be the straight line at 170 km/h, so a train that detours through a hub looked
 // as fast as a direct one: Edinburgh to Amsterdam showed a 4.4 h train. These tests pin the graph
-// model that replaced it. Reference durations are approximate fastest typical timetable times.
+// model that replaced it. Reference durations are approximate fastest typical timetable times; the
+// direct ones follow the sourced links (data/sources/2026-12-21-rail.json).
 
 test('Edinburgh to Amsterdam goes through London and takes about 9-10 hours, so it flies by default', () => {
   const t = planTrip({ destinations: ['Edinburgh', 'Amsterdam'], days: 6 });
@@ -30,8 +36,8 @@ test('Edinburgh to Amsterdam goes through London and takes about 9-10 hours, so 
 test('time on the rails matches approximate timetables for direct and connecting trips', () => {
   // [from, to, approximate fastest timetable hours including changes, where it changes]
   const reference: Array<[string, string, number, string[]]> = [
-    ['tokyo', 'kyoto', 2.2, []], // Nozomi 2h15
-    ['seoul', 'busan', 2.7, []], // KTX about 2h40
+    ['tokyo', 'kyoto', 2.2, []], // Nozomi 2h15 (Wikivoyage, Kyoto)
+    ['seoul', 'busan', 2.3, []], // KTX 2h18 (Wikipedia, KTX)
     ['beijing', 'shanghai', 4.5, []], // G trains 4h20-4h50
     ['london', 'paris', 2.3, []], // Eurostar 2h16
     ['edinburgh', 'london', 4.4, []], // LNER about 4h20
@@ -60,9 +66,11 @@ test('detours that used to look like short trains are now long, or not offered a
   assert.equal(seville.legs[0].mode, 'flight');
   assert.equal(seville.legs[0].alternatives, undefined, 'a 14 h rail trip is not a day trip option');
   assert.ok(seville.warnings.some((w) => w.startsWith('No practical train for Lisbon to Seville')));
+  // The direct Munich-Venice train takes 9 h (Wikivoyage, Munich), so the route changes at Verona.
   const venice = planTrip({ destinations: ['Munich', 'Venice'], days: 6, travelMode: 'train' }).legs[0];
   assert.equal(venice.mode, 'train');
-  assert.ok(venice.hours >= 6.5 && venice.hours <= 7.5, `Munich-Venice ${venice.hours} h (direct EC about 6h40)`);
+  assert.deepEqual(venice.via, ['Verona']);
+  assert.ok(venice.hours >= 7.5 && venice.hours <= 8.5, `Munich-Venice ${venice.hours} h (via Verona, about 7.4 h on the rails)`);
 });
 
 test('the default mode follows door-to-door train time and the train is an option only within a day', () => {
@@ -202,4 +210,39 @@ test('the rail graph is sane: links positive, listed once, symmetric, inside one
   const expected = [...byNetwork.values()].reduce((n, nodes) => n + (nodes.length * (nodes.length - 1)) / 2, 0);
   assert.equal(pairs, expected, 'every pair of nodes on a network should have been checked');
   assert.ok(pairs >= 250, `the graph should hold a few hundred pairs, got ${pairs}`);
+});
+
+test('every link has its source in the rail record, and the record matches the graph', () => {
+  const record = JSON.parse(readFileSync(join(root, 'data', 'sources', '2026-12-21-rail.json'), 'utf8')) as {
+    summary: { links: number; matches: number; corrected: number; unverified: number };
+    links: Array<{ from: string; to: string; hours: number; status: string; source?: { url: string; quote: string; hours: number } }>;
+  };
+  const byKey = new Map(record.links.map((l) => [railLinkKey(l.from, l.to), l]));
+  assert.equal(record.links.length, RAIL_LINKS.length, 'one record per link');
+  const unverified = new Set(UNVERIFIED_RAIL_LINKS.map(([a, b]) => railLinkKey(a, b)));
+  for (const [a, b, hours] of RAIL_LINKS) {
+    const rec = byKey.get(railLinkKey(a, b));
+    assert.ok(rec, `${a}-${b} has no record in data/sources/2026-12-21-rail.json`);
+    assert.equal(rec.hours, hours, `${a}-${b}: the graph says ${hours} h, the record ${rec.hours} h`);
+    if (rec.status === 'unverified') assert.ok(unverified.has(railLinkKey(a, b)), `${a}-${b} is unverified in the record but not in UNVERIFIED_RAIL_LINKS`);
+    else {
+      assert.ok(!unverified.has(railLinkKey(a, b)), `${a}-${b} has a source but is listed as unverified`);
+      const src = rec.source;
+      assert.ok(src && src.url.startsWith('https://') && src.quote, `${a}-${b}: no source`);
+      // Matches are within 15 minutes or 10% of the source; corrections take the source's figure.
+      assert.ok(Math.abs(hours - src.hours) <= Math.max(0.25, 0.1 * src.hours) + 1e-9, `${a}-${b}: ${hours} h is off the source's ${src.hours} h`);
+    }
+  }
+  assert.equal(RAIL_LINKS_VERIFIED, record.summary.matches + record.summary.corrected);
+  assert.equal(UNVERIFIED_RAIL_LINKS.length, record.summary.unverified);
+});
+
+test('a route is verified only when every service on it has a source', () => {
+  assert.equal(railRoute('london', 'paris')!.verified, true);
+  assert.equal(railRoute('paris', 'milan')!.verified, false, 'Paris-Milan has no published time');
+  // Edinburgh-Amsterdam changes at London over two sourced links.
+  assert.equal(railRoute('edinburgh', 'amsterdam')!.verified, true);
+  assert.equal(railRoute('amsterdam', 'edinburgh')!.verified, true);
+  // A city on a network but off the graph is timed on the straight line, which is never verified.
+  assert.equal(trainTrip({ id: 'test-a', countryCode: 'FR' }, { id: 'test-b', countryCode: 'DE' }, 340)!.verified, false);
 });

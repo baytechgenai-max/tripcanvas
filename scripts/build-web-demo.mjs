@@ -13,6 +13,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { TOTAL_SIGHTS, VERIFIED_SIGHTS } from '../backend/src/engine/provenance.ts';
+import { RAIL_LINKS_TOTAL, RAIL_LINKS_VERIFIED } from '../backend/src/engine/rail.ts';
 import { scanForLeaks } from './web-demo/leaks.mjs';
 import { demoPage } from './web-demo/page.mjs';
 
@@ -74,7 +75,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'host.js'), bundle.outputFiles[0].text);
 cpSync(viewPath, join(out, 'view.html'));
-writeFileSync(join(out, 'index.html'), demoPage({ inBrowser: true, cities, sights: { verified: VERIFIED_SIGHTS, total: TOTAL_SIGHTS } }));
+writeFileSync(join(out, 'index.html'), demoPage({ inBrowser: true, cities, sights: { verified: VERIFIED_SIGHTS, total: TOTAL_SIGHTS }, rail: { verified: RAIL_LINKS_VERIFIED, total: RAIL_LINKS_TOTAL } }));
 // Cloudflare Pages reads _headers. connect-src 'none' is the offline promise made checkable: the
 // page, the server in it and the view cannot fetch anything. Inline scripts and styles are needed
 // because the view is a single self-contained HTML file (that is what an MCP Apps resource is).

@@ -5,13 +5,13 @@
 // and scripts/web-demo-check.mjs: keep #dest, #days, #japan, #october, #rail, #explore, #status, #view.
 
 /**
- * @param {{ inBrowser?: boolean, sights?: { verified: number, total: number }, cities?: number }} [options]
+ * @param {{ inBrowser?: boolean, sights?: { verified: number, total: number }, rail?: { verified: number, total: number }, cities?: number }} [options]
  *   inBrowser: the static build, whose server runs in the page; it says so and loads host.js relatively.
  */
-export function demoPage({ inBrowser = false, sights, cities } = {}) {
+export function demoPage({ inBrowser = false, sights, rail, cities } = {}) {
   const facts =
     sights && cities
-      ? `${cities} cities and ${sights.total} sights; ${sights.verified} of the sights are checked against a source, the rest and all train times are estimates`
+      ? `${cities} cities and ${sights.total} sights; ${sights.verified} of the sights${rail ? ` and ${rail.verified} of ${rail.total} train connections` : ''} are checked against a published source, the rest are estimates`
       : 'planning estimates, not live prices';
   const intro = inBrowser
     ? `<p>The form stands in for the AI model. Below it is the real TripCanvas MCP App, and the real MCP server
