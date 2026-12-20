@@ -114,7 +114,9 @@ export default defineConfig({
       // module and the OAuth and JSON-schema-validator modules behind it have no import-time
       // effects the view needs (checked: no top-level calls; error brands are stamped in
       // constructors), so they may be dropped when nothing from them is used: about 7 kB.
-      treeshake: { moduleSideEffects: (id) => !/node_modules\/(@modelcontextprotocol\/client|pkce-challenge)\//.test(id) },
+      // The same holds for the core package, whose index only re-exports and whose OAuth module
+      // only declares zod schemas (no registry, no globals) that the view never uses: about 5 kB.
+      treeshake: { moduleSideEffects: (id) => !/node_modules\/(@modelcontextprotocol\/(client|core)|pkce-challenge)\//.test(id) },
     },
   },
 });
