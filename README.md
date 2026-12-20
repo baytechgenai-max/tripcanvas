@@ -265,6 +265,33 @@ against a source; the other sights and all train times are estimates (see [About
 
 Requires Node.js 20 or newer and Chrome only for the browser-based tests.
 
+### Connect it in one line
+
+No clone needed. This prints the config for each chat app, with your paths filled in:
+
+```bash
+npx -y github:baytechgenai-max/tripcanvas#main setup
+```
+
+To have it write the config for you, name the app:
+
+```bash
+npx -y github:baytechgenai-max/tripcanvas#main setup --write claude-desktop
+```
+
+Claude Desktop and VS Code are MCP Apps hosts: the globe draws there. The other hosts are
+`vscode` (this folder's `.vscode/mcp.json`), `claude-code`, `codex`, `cursor` (`--global` for
+every project) and `gemini`; there the tools answer in text. It shows the change as a diff and
+asks first. It keeps a backup beside the file and changes only the `tripcanvas` entry. Without a
+terminal it writes nothing unless you add `--yes`. `--remove` instead of `--write` takes it out.
+
+The line it writes starts TripCanvas through npx, pinned to the commit you ran. The first start
+fetches and builds it (about 10 s), so run the `serve --help` line it prints once first. From a
+clone, after `npm run build`, use `node backend/dist/index.js setup` instead: the line then points
+at your clone.
+
+### From a clone
+
 <!-- quickstart -->
 ```bash
 npm install
@@ -273,7 +300,8 @@ npm run build
 
 ### Desktop clients (stdio)
 
-Add this to your client's MCP configuration, with the absolute path to this folder:
+`node backend/dist/index.js setup` prints this with your paths filled in (and `--write <host>` adds it
+for you). By hand, add this to your client's MCP configuration, with the absolute path to this folder:
 
 ```json
 {

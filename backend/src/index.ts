@@ -1,6 +1,7 @@
 import { createMcpExpressApp } from '@modelcontextprotocol/express';
 import { NodeStreamableHTTPServerTransport } from '@modelcontextprotocol/node';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
+import { fileURLToPath } from 'node:url';
 import { createServer, VERSION } from './server.js';
 import { createRateLimiter, rateLimitFromEnv } from './rate-limit.js';
 import { LiveConfigError, liveFromEnv } from './live/index.js';
@@ -8,9 +9,19 @@ import type { LiveAdapters } from './types.js';
 
 // Usage: tripcanvas-mcp            (stdio, for desktop clients)
 //        tripcanvas-mcp --http     (Streamable HTTP on 127.0.0.1:3001/mcp)
+//        tripcanvas-mcp setup      (connect it to a chat app: setup.ts; never serves)
 // Flags: --port, --host, --allow-origin, --live. Env: TRIPCANVAS_LIVE, PORT, HOST, TRIPCANVAS_ALLOWED_HOSTS (comma-separated
 // hostnames), TRIPCANVAS_ALLOWED_ORIGINS (comma-separated browser origins).
 const args = process.argv.slice(2);
+
+// `setup` prints or writes a chat app's config and exits; with anything else the server runs as before.
+if (args[0] === 'setup') {
+  const { setupMain } = await import('./setup-main.js');
+  const code = await setupMain(args.slice(1), fileURLToPath(import.meta.url));
+  // Let a piped stdout drain before exiting.
+  await new Promise<void>((done) => process.stdout.write('', () => done()));
+  process.exit(code);
+}
 const BODY_LIMIT_KB = 100;
 const flag = (name: string): string | undefined => {
   const i = args.indexOf(name);
@@ -24,6 +35,7 @@ if (args.includes('--help') || args.includes('-h')) {
 Usage:
   tripcanvas-mcp                 serve over stdio (desktop clients)
   tripcanvas-mcp --http          serve Streamable HTTP on 127.0.0.1:3001/mcp
+  tripcanvas-mcp setup           connect it to Claude Desktop, VS Code and other apps (setup --help)
 
 Flags:
   --http             Streamable HTTP instead of stdio

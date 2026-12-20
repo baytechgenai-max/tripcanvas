@@ -68,6 +68,28 @@ _Last updated: 2026-12-21 (branch `r11/trip-cities`: 20 more cities for multi-ci
 
 ## Recent changes
 
+- **2026-12-21, connect it in one line: `setup` (branch `r13/trip-setup`)** — no more hand-edited
+  JSON. `npx -y github:baytechgenai-max/tripcanvas#main setup` (or `node backend/dist/index.js
+  setup` in a clone) prints the config for Claude Desktop, VS Code, Claude Code, Codex, Cursor and
+  Gemini CLI with this machine's paths, and says that Claude Desktop and VS Code are the MCP Apps
+  hosts where the globe draws. `setup --write <host>` / `--remove <host>` edit that host's file:
+  diff shown and a question asked (nothing written without a terminal unless `--yes`), backup to
+  `<file>.tripcanvas-<time>.bak`, only the `tripcanvas` entry touched (other servers, comments,
+  indentation and line ends kept; add then remove gives the file back byte for byte), re-run is a
+  no-op, a stale entry is replaced, a file that does not parse is refused and left alone. Claude
+  Code goes through `claude mcp add-json --scope user` when `claude` is on PATH. Each host's docs
+  URL is cited in `backend/src/setup-write.ts`. The line is `node <clone>/backend/dist/index.js`,
+  or from npx's cache `npx -y github:baytechgenai-max/tripcanvas#<7-char commit> serve`: the root
+  bin gained `setup` and `serve`, and a git install now builds the server in `prepare` (view plus a
+  self-contained 2.8 MB bundle, `scripts/build-backend.mjs --self-contained`; `install.json`
+  records the commit). Without `setup` the server is unchanged (stdio default, `--http`); its
+  bundle grew from 100 to 148 kB. Measured: `npx -y git+file://<this checkout>#<commit> setup` from
+  an empty npm cache in 9 s (install 40 MB, was 36), and the pinned line it printed answered
+  `tools/list` with Claude Desktop's minimal `PATH` (6 s; 7 s cold on Node 20.19 / npm 10.8). Hand
+  run in a throwaway HOME for claude-desktop and vscode, server started from the written entry.
+  New `backend/test/setup.test.ts` (39 tests, temporary HOME / APPDATA / XDG and project, fake
+  `claude`). `npm test` 162 + 114 + 121 + 5 pass, typecheck clean, smoke and examples OK. Not yet
+  run inside a real host app; `#main setup` works once this is on GitHub's `main`.
 - **2026-12-21, 20 more cities for multi-city routes (branch `r11/trip-cities`)** — the README
   roadmap item. Ljubljana, Zagreb, Split, Kotor, Sarajevo, Belgrade; Stockholm, Oslo, Helsinki,
   Tallinn; Berlin, Krakow; Lima, La Paz, Quito, Santiago; Hue, Hoi An; Casablanca, Rabat (12-16

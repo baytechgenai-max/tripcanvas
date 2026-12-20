@@ -15,7 +15,9 @@
     "scripts/create-app.mjs",
     "scripts/make-skeleton.mjs",
     "scripts/free-port.mjs",
-    "scripts/skeleton/"
+    "scripts/skeleton/",
+    "backend/dist/",
+    "backend/assets/"
   ],
   "workspaces": [
     "backend",

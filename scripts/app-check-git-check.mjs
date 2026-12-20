@@ -8,7 +8,8 @@
 //
 // What npm does: it clones the commit, runs `npm install` in the clone (the whole workspace, dev
 // dependencies included), runs `prepare` (scripts/app-check-prepare.mjs: bundles the AppBridge
-// host), packs only the `files` of package.json (the check and host.js), and installs that with
+// host and builds the TripCanvas server for `setup` / `serve`), packs only the `files` of
+// package.json (the check, host.js and the server), and installs that with
 // its two dependencies (@modelcontextprotocol/client, playwright-core). Uncommitted changes are
 // not in HEAD, so they are not tested here.
 import { execFileSync, spawnSync } from 'node:child_process';
