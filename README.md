@@ -2,17 +2,31 @@
 
 [![CI: Linux, macOS, Windows](https://github.com/baytechgenai-max/tripcanvas/actions/workflows/ci.yml/badge.svg)](https://github.com/baytechgenai-max/tripcanvas/actions/workflows/ci.yml)
 
-**Is your MCP App right? Find out in one command.** This repository holds two things:
+Three things for [MCP Apps](https://github.com/modelcontextprotocol/ext-apps) (a tool whose result
+renders as a UI inside the chat). The first two are one command each, with Node.js 20 or newer,
+no clone and no npm package:
 
-- **`mcp-app-check`**, a check for any [MCP App](https://github.com/modelcontextprotocol/ext-apps)
-  server (a tool whose result renders as a UI inside the chat), in any language, with no test to
-  write. It runs your server, calls its tools, loads its view in the official `AppBridge` in
-  headless Chrome and tells you what a chat host would trip over, with the fix for each finding.
-- **TripCanvas**, the reference MCP App the check was built from: a travel planner that draws a
-  day-by-day trip on a live globe, with no API keys and no network calls. Read it, fork it, or
-  plan a trip with it.
+**1. Check your MCP App.** `mcp-app-check` runs any MCP App server, in any language, calls its
+tools, loads its view in the official `AppBridge` in headless Chrome and tells you what a chat host
+would trip over, with the fix for each finding. No test to write. [Details](#check-your-mcp-app-in-one-command).
 
-**Live demo, no install:** <https://tripcanvas-30u.pages.dev> (the real view and server, running in your browser).
+```bash
+npx -y github:baytechgenai-max/tripcanvas#6e414a8 --render -- node /path/to/your/server.js
+```
+
+**2. Start a new MCP App.** `create` writes a minimal App that already passes that check: one tool
+with a view, stdio and Streamable HTTP, tests through a real MCP client, an `AppBridge` end-to-end
+test in headless Chrome, and the check itself. Nothing of travel in it. [Details](#start-a-new-mcp-app-in-one-command).
+
+```bash
+npx -y github:baytechgenai-max/tripcanvas#1420ada create my-app
+cd my-app && npm install && npm run build && npm test && npm run check:app
+```
+
+**3. TripCanvas, the reference MCP App** both were built from: a travel planner that draws a
+day-by-day trip on a live globe, with no API keys and no network calls. Read it, fork it, or plan
+a trip with it. **Live demo, no install:** <https://tripcanvas-30u.pages.dev> (the real view and
+server, running in your browser). [Details](#tripcanvas-the-reference-mcp-app).
 
 ## Check your MCP App in one command
 
@@ -126,6 +140,34 @@ two steps with bash twice: with that tarball, and with no package (the check fro
 repository, as `uses:` gets it). TripCanvas's own CI runs the Action on itself on every push
 (`uses: ./tools/mcp-app-check`, no package: `npm ci` 1 s, 21 of 21 pass; first run 2026-12-20, 20 of 20 before the phone-width check).
 
+## Start a new MCP App in one command
+
+```bash
+npx -y github:baytechgenai-max/tripcanvas#1420ada create my-app
+cd my-app
+npm install
+npm run build
+npm test             # the server through a real MCP client
+npm run check:app    # the MCP App check with --render --strict (needs Google Chrome)
+```
+
+`create <folder>` writes into a folder that does not exist or is empty; `--name` sets the package
+name (default: the folder's name) and `--title` the App's title. You get one tool, `say_hello`,
+with a view; replace it with yours. What each file holds, and the rules the tests protect, are in
+[docs/FORK_AS_TEMPLATE.md](docs/FORK_AS_TEMPLATE.md). It is the same App as `npm run skeleton` in a
+clone, with the dependency versions TripCanvas is tested with, and it borrows TripCanvas's own test
+host around `AppBridge`. The command is pinned to a short commit hash (npm 10, the Node 20 default,
+cannot fetch a full 40-character one).
+
+**How we know it works:** `npm run check:create` runs the whole path from the checked-out commit,
+installed from git through a `git+file` URL with an empty npm cache, from a folder outside the
+repository: `create`, `npm install`, build, tests and `check:app` (every check passes, no warnings),
+plus a scan for travel code. CI runs it on Linux on Node 20 and 22. Measured on 2026-12-20 on a
+macOS dev machine, empty npm cache: Node 20.19 (npm 10.8) create 10.5 s, `npm install` 11.9 s, build
+5.4 s, tests 1.9 s (5 tests), `check:app` 18.2 s, 48 s in all; Node 24.22 (npm 11.19) create 25.1 s,
+install 12.6 s, build 1.4 s, tests 0.6 s, `check:app` 2.5 s, 42 s in all (the machine was busy
+with other work; `create` is mostly npm cloning and installing this repository).
+
 ## TripCanvas, the reference MCP App
 
 The check grew out of TripCanvas, which is meant to be read and forked. It is a complete [MCP App](https://github.com/modelcontextprotocol/ext-apps)
@@ -145,9 +187,8 @@ one place and each tested:
 | **Testing an App in a test host.** A host of about 120 lines around the official `AppBridge` embeds the built view in headless Chrome and drives it like a chat client would: tool input and results, calls back to the server, downloads, display modes, model-context updates. | [`scripts/e2e/host.ts`](scripts/e2e/host.ts), [`scripts/e2e-host.mjs`](scripts/e2e-host.mjs) |
 | **Running with no server at all.** The same MCP server runs inside a web page over the SDK's in-memory transport, which is how the [browser demo](#for-travellers) is built. | [`scripts/web-demo/`](scripts/web-demo/), [`scripts/build-web-demo.mjs`](scripts/build-web-demo.mjs) |
 
-To start your own App from it, see [docs/FORK_AS_TEMPLATE.md](docs/FORK_AS_TEMPLATE.md):
-`npm run skeleton -- ../my-app` writes a minimal "hello" App with the same layout and the same
-AppBridge test harness, and `npm run skeleton:check` proves that skeleton builds and passes its e2e.
+To start your own App from it, use `create` ([above](#start-a-new-mcp-app-in-one-command)), or
+see [docs/FORK_AS_TEMPLATE.md](docs/FORK_AS_TEMPLATE.md) for forking the whole repository.
 
 ## For travellers
 
@@ -417,6 +458,7 @@ npm run e2e              # the built view inside the AppBridge test host in head
 npm run demo             # the browser host with a form in place of the model
 npm run web:build && npm run web:check   # the static demo: leak scan + headless Chrome
 npm run skeleton:check   # the fork skeleton builds and passes its own e2e
+npm run check:create     # create from git (this commit), npm install, build, test, check:app
 npm run layout           # overflow check from 320 to 1100 px, light and dark, every layout
 npm run a11y             # axe-core accessibility scan in every layout
 npm run bench            # planning and export timings

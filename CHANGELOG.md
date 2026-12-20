@@ -190,6 +190,16 @@ First version.
 
 ### Tooling
 
+- Start a new MCP App with no clone (round 9, 2026-12-20):
+  `npx -y github:baytechgenai-max/tripcanvas#<commit> create my-app` writes the fork skeleton (one
+  tool with a view, stdio and HTTP, MCP tests, the AppBridge e2e, the check) into `my-app`; then
+  `npm install`, `npm run build`, `npm test`, `npm run check:app`. The root `bin` is now
+  `scripts/cli.mjs`, still the one bin `mcp-app-check` (so `npx` knows what to run): `create` writes
+  the App, anything else is the check, as before. `prepare` also saves the dependency versions and
+  the AppBridge host source (`scripts/skeleton/sources.json`, gitignored), which a git install does
+  not pack. `npm run check:create` runs the whole path from the checked-out commit through a
+  `git+file` URL with an empty npm cache; CI runs it on Linux on Node 20 and 22. The README's first
+  screen offers the check, `create`, then TripCanvas. [Log](logs/2026-12-20-r9-create.md).
 - The MCP App check runs with no clone and no npm package (round 7c, 2026-12-20):
   `npx -y github:baytechgenai-max/tripcanvas#<commit> --render -- <server command>`. The root
   package.json gains `bin` (`mcp-app-check`), `files` (only the check), `dependencies`

@@ -54,6 +54,9 @@ jobs:
           calls: scripts/app-check.calls.json
           strict: 'true'
       - run: npm run skeleton:check
+      # Start a new MCP App as a stranger does, no clone: npx installs this commit from git (git+file,
+      # short hash, empty npm cache) and runs `create`; then npm install, build, test, check:app --render.
+      - run: npm run check:create
 
   quickstart:
     # The README quick start, followed literally on a fresh runner as a new user would from a clone
@@ -69,6 +72,8 @@ jobs:
         with:
           node-version: 20
       - run: node scripts/quickstart-check.mjs
+      # The same `create` path on the oldest supported Node (npm 10): needs no npm ci here.
+      - run: node scripts/create-git-check.mjs
 
   # macOS and Windows, since the repo went public (2026-12-20; Actions are free for public repos).
   os:

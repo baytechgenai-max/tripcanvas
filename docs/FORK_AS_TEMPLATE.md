@@ -15,15 +15,24 @@ There are two ways to start.
 
 ## 1. Start from the skeleton (recommended)
 
+One command, no clone (Node.js 20 or newer; `npx` installs this repository from git, pinned to a
+commit, and runs its `create`):
+
 ```bash
-git clone <this repo> tripcanvas && cd tripcanvas && npm install
-npm run skeleton -- ../my-app --name my-app --title "My App"
-cd ../my-app
+npx -y github:baytechgenai-max/tripcanvas#1420ada create my-app   # --name my-app --title "My App" are optional
+cd my-app
 npm install
 npm run build && npm test && npm run e2e && npm run check:app
 ```
 
-`scripts/make-skeleton.mjs` writes:
+Or from a clone:
+
+```bash
+git clone https://github.com/baytechgenai-max/tripcanvas && cd tripcanvas && npm install
+npm run skeleton -- ../my-app --name my-app --title "My App"
+```
+
+Both run `scripts/make-skeleton.mjs`, which writes:
 
 | File | What it holds |
 |---|---|
@@ -44,6 +53,10 @@ copyright line above it.
 **How we know the skeleton works:** `npm run skeleton:check` in TripCanvas writes the skeleton to a
 temporary folder, checks that no travel code came along, and runs the skeleton's own typecheck,
 build, tests, e2e and `check:app` there (the check must pass with no warnings). `npm test` also covers the generator without building it.
+`npm run check:create` runs the no-clone path itself: `npx` installs the checked-out commit from
+git (a `git+file` URL, short hash, empty npm cache), runs `create my-app` outside the repository,
+then `npm install`, build, tests and `check:app` in the new App, from the npm registry. CI runs it
+on Linux on Node 20 and 22.
 
 Then replace `say_hello` with your tool. Keep these rules; they are what the tests protect:
 
