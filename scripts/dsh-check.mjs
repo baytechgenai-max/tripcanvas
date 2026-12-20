@@ -355,6 +355,7 @@ async function run(install, scenario, scratch, calls, chromium) {
       let clicked;
       let found = [];
       let lastError;
+      let unfolded = false;
       let before = out.calls.length;
       for (const limit = Date.now() + 20_000; !clicked && Date.now() < limit; ) {
         found = await readViews();
@@ -372,21 +373,27 @@ async function run(install, scenario, scratch, calls, chromium) {
             break;
           }
         }
-        if (!clicked) {
-          // A long turn ends folded ("Completed in 40s"): open it, as a person would, to reach the cards.
-          for (const label of [/^Completed in /, /^Called tools/]) {
-            const folded = page.getByText(label).last();
-            if ((await folded.count()) === 0) continue;
-            if (await folded.evaluate((el) => el.closest('[aria-expanded]')?.getAttribute('aria-expanded') === 'true').catch(() => false)) continue;
-            await folded.click({ timeout: 3000 }).catch(() => {});
+        if (!clicked && !unfolded) {
+          // A long turn ends folded: "Completed in 40s", and inside it "Called tools". Open each
+          // once if it is closed, as a person would, to reach the cards (a second click closes it).
+          unfolded = true;
+          const visible = async (re) => (await page.getByText(re).count()) > 0 && (await page.getByText(re).first().isVisible().catch(() => false));
+          if ((await visible(/^Completed in /)) && !(await visible(/^Called tools/))) {
+            await page.getByText(/^Completed in /).last().click({ timeout: 3000 }).catch(() => {});
             out.unfolded = true;
             await sleep(800);
           }
-          await sleep(1500);
+          if ((await visible(/^Called tools/)) && !(await visible(/^Context injection/))) {
+            await page.getByText(/^Called tools/).last().click({ timeout: 3000 }).catch(() => {});
+            out.unfolded = true;
+            await sleep(800);
+          }
         }
+        if (!clicked) await sleep(1500);
       }
       if (!clicked && process.env.DSH_CHECK_SHOTS) {
         await page.screenshot({ path: path.join(process.env.DSH_CHECK_SHOTS, `${scenario.name}-${when.replace(/\W+/g, '-')}.png`), fullPage: true }).catch(() => {});
+        if (found[0]) fs.writeFileSync(path.join(process.env.DSH_CHECK_SHOTS, `${scenario.name}-view.html`), await found[0].frame.content().catch(() => ''));
         fs.writeFileSync(path.join(process.env.DSH_CHECK_SHOTS, `${scenario.name}-frames.json`), JSON.stringify(await Promise.all(page.frames().map(async (f) => ({ url: f.url().slice(0, 80), box: await (await f.frameElement().catch(() => null))?.boundingBox().catch(() => null) })))));
       }
       if (!clicked) return out.interactions.push({ when, clicked: undefined, views: found.map((v) => v.text.slice(0, 100)), frames: page.frames().length - 1, error: lastError });
