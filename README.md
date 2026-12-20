@@ -31,8 +31,8 @@ was not found, or it started and exited (with its exit code or signal and the la
 its stderr); for a URL, connection refused, a timeout, or the HTTP status. Without Chrome, run `npx playwright-core install chromium` once and set
 `APP_CHECK_CHANNEL=chromium`, or leave out `--render` for the protocol checks only.
 `node scripts/app-check.mjs --help` lists the options. Measured on 2026-12-20 on a macOS dev machine with an
-empty npm cache: the clone 1.4 s, `npm ci` 3.3 s, and the `--render` run on `scenario-modeler`
-below 4.6 s.
+empty npm cache, on an idle machine: the clone 1.4 s, `npm ci` 3.3 s, and the `--render` run on `scenario-modeler`
+below 4.6 s (10 to 30 s on a heavily loaded machine).
 
 On the official `scenario-modeler` example (`@modelcontextprotocol/server-scenario-modeler` 2.2.0,
 rerun 2026-12-19) it reports, among 15 passes:
@@ -94,11 +94,11 @@ renders the view through App Bridge in a browser with 8 PASS/FAIL checks (real C
 MCPJam's `apps conformance` runs 8 server-side checks (UI tools, `_meta.ui`, `ui://` URIs, MIME
 type, CSP and permission shapes) with JSON or JUnit output and exit codes 0/1/2/3, and
 `apps render` renders one tool result headlessly through a local MCPJam Inspector, with a
-screenshot and a verdict. (Read in the released `@mcpjam/cli` 7.4.0 package and docs.mcpjam.com on
+screenshot and a verdict. (Read in the released `@mcpjam/cli` 7.4.0 package (7.5.0 has the same checks) and docs.mcpjam.com on
 2026-12-19: a versioned conformance profile appears for its MCP protocol suite, none for Apps.)
 The official
 Inspector has an App review recipe (`--app-info` plus a render link you write assertions
-against). What this check adds: input size limits and an oversized-field refusal test,
+against). What this check adds, as far as we could tell from their published packages and docs: input size limits and an oversized-field refusal test,
 read-only / destructive hints (MCPJam's SDK has an eval assertion for those, outside its
 `apps conformance`), text for the model plus `structuredContent`, whether the view
 shows an error result instead of throwing, whether it fits a phone-width frame (not found as a
@@ -116,7 +116,7 @@ this repository with no build tool, but it is **not on npm yet**. `npm run check
 packs it, installs it in an empty folder, runs it on TripCanvas, then runs the GitHub Action's
 two steps with bash twice: with that tarball, and with no package (the check from a copy of this
 repository, as `uses:` gets it). TripCanvas's own CI runs the Action on itself on every push
-(`uses: ./tools/mcp-app-check`, no package: `npm ci` 1 s, 20 of 20 pass, first run 2026-12-20).
+(`uses: ./tools/mcp-app-check`, no package: `npm ci` 1 s, 21 of 21 pass; first run 2026-12-20, 20 of 20 before the phone-width check).
 
 ## TripCanvas, the reference MCP App
 
@@ -196,8 +196,8 @@ against a source; the other sights and all train times are estimates (see [About
 - **Take it with you.** Export to your calendar (.ics) or as Markdown, from the view or by asking.
 - **It thinks about time.** With a start date, days are reordered so museums are not planned on the
   day they are closed; day trips start on arrival; sunrise treks and night shows keep their hour.
-- **Small and testable.** The view is one 351 kB HTML file (103 kB gzipped), the server bundle is
-  about 75 kB, the engine answers in well under a millisecond, and a settled globe redraws only its
+- **Small and testable.** The view is one 358 kB HTML file (105 kB gzipped), the server bundle is
+  about 78 kB, the engine answers in well under a millisecond, and a settled globe redraws only its
   moving route.
 
 ## Quick start
@@ -423,8 +423,8 @@ docker build -f infra/docker/Dockerfile -t tripcanvas .
 docker run --rm -p 3001:3001 tripcanvas
 ```
 
-CI runs from `.github/workflows/ci.yml` (Ubuntu, Node 20 and 22, plus the browser checks and the
-quick start above); `infra/github/workflows/ci.yml` is the copy for forks.
+CI runs from `.github/workflows/ci.yml` (Ubuntu on Node 20 and 22, macOS and Windows on Node 22, plus the browser
+checks, the GitHub Action and the quick start above); `infra/github/workflows/ci.yml` is the copy for forks.
 
 ## About the data
 
