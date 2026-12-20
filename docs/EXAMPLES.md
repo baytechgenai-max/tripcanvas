@@ -3,7 +3,7 @@
 These are real outputs from the built server, captured through MCP calls on 2026-12-03 (the `explore_destinations` block refreshed on 2026-12-21, when 20 cities were added, and the train block's last lines on 2026-12-21, when the train times were sourced). They are
 what a host shows when it does no rendering at all; with MCP Apps the same data drives the globe and
 itinerary view. Costs and times are planning estimates, not live prices. Each text result ends with
-a one-line note saying so (1118 of 1139 sights and 54 of 59 train connections checked against a
+a one-line note saying so (1118 of 1139 sights and 55 of 59 train connections checked against a
 published source; the rest unverified estimates); the blocks below leave that line out.
 
 ## `plan_trip`: 4 days in Lisbon, 10 May 2027, two travelers, food lovers, $2,000
@@ -47,21 +47,22 @@ Day 8 - Rome: Piazza di Spagna [train from Paris via Milan, about 11.7 h]. 20:45
 Day 9 - Rome: Monti, Centro Storico & more. 09:00 Colosseum and Roman Forum; 13:45 Pantheon; 14:30 Capitoline Museums; 18:00 Trevi Fountain
 Day 10 - Rome: Vatican, Centro Storico & more. 09:00 Vatican Museums and Sistine Chapel; 13:40 St Peter's Basilica; 15:25 Piazza Navona; 18:00 Trastevere
 Notes: Madrid to Paris is a long haul (about 10.6 h door to door). Paris to Rome is a long haul (about 11.7 h door to door).
-Train times: 1 of 2 are taken from published journey times; Paris to Rome is an estimate.
+Both train times are taken from published journey times.
 ```
 
 `travelMode: "train"` takes the train on every leg that has one (this route would fly by default);
 arrival days start after the journey, so a train that gets in at dinner time leaves the day open
 or keeps only an evening sight. Each leg also carries the flight as the alternative, with its time,
 price and CO2, so a host can show both. Train times come from a graph of direct services, each
-timed by the fastest regular service a published source states (54 of the 59; the record is
+timed by the fastest regular service a published source states (55 of the 59; the record is
 `data/sources/2026-12-21-rail.json`), plus 45 minutes per change and half an hour to and from the
 stations; a leg that changes trains names where (`via`). Neither Madrid to Paris nor Paris to Rome
 has a through train: Madrid to Paris is 10.6 h via Barcelona and $159 by rail against 3.8 h and $134
 by air, with about a quarter of the CO2 (47 kg against 190 kg). The notes flag both legs as long
-hauls, and the last line says which train times are sourced: Paris to Milan has no published time,
-so that leg is an estimate and `structuredContent.dataQuality.railTimesVerified` is `false` for
-this trip (`trainTimes: { total: 2, verified: 1 }`).
+hauls, and the last line says the train times are sourced: every link on both routes cites a
+published journey time, so `structuredContent.dataQuality` has `railTimesVerified: true` and
+`trainTimes: { total: 2, verified: 2 }`. A trip over one of the four unsourced links (Lisbon to
+Madrid, say) gets `false` and a line naming the leg that is an estimate.
 
 ## `export_trip`: two days in Kyoto as Markdown
 

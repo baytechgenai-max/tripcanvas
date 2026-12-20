@@ -239,7 +239,7 @@ test('every link has its source in the rail record, and the record matches the g
 
 test('a route is verified only when every service on it has a source', () => {
   assert.equal(railRoute('london', 'paris')!.verified, true);
-  assert.equal(railRoute('paris', 'milan')!.verified, false, 'Paris-Milan has no published time');
+  assert.equal(railRoute('madrid', 'lisbon')!.verified, false, 'Madrid-Lisbon has no published time');
   // Edinburgh-Amsterdam changes at London over two sourced links.
   assert.equal(railRoute('edinburgh', 'amsterdam')!.verified, true);
   assert.equal(railRoute('amsterdam', 'edinburgh')!.verified, true);

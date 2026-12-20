@@ -9,9 +9,9 @@
 //
 // SOURCES: on 2026-12-21 every link was compared with a published journey time for its fastest
 // regular direct service (Wikivoyage and Wikipedia, read at a stated page revision); the
-// record, link by link, is data/sources/2026-12-21-rail.json. 51 matched within 15 minutes or 10%,
+// record, link by link, is data/sources/2026-12-21-rail.json. 52 matched within 15 minutes or 10%,
 // 3 were corrected to the source (Seoul-Busan 2.7 -> 2.3, Madrid-Seville 2.6 -> 2.3, Munich-Venice
-// 6.7 -> 9), and the 5 in UNVERIFIED_RAIL_LINKS have no published time found. A travel guide or an
+// 6.7 -> 9), and the 4 in UNVERIFIED_RAIL_LINKS have no published time found. A travel guide or an
 // encyclopedia is not an operator timetable and some statements are years old, so read a sourced
 // time as "agrees with a citable statement", not as today's timetable. Change a link only with a
 // source, and update the record (backend/test/rail.test.ts holds the two in step; see
@@ -174,7 +174,6 @@ export const RAIL_LINKS: ReadonlyArray<readonly [string, string, number]> = [
 export const UNVERIFIED_RAIL_LINKS: ReadonlyArray<readonly [string, string]> = [
   ['hamburg', 'amsterdam'],
   ['madrid', 'lisbon'],
-  ['paris', 'milan'],
   ['verona', 'florence'],
   ['verona', 'rome'],
 ];

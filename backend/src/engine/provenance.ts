@@ -36,7 +36,7 @@ export const DISCLAIMER =
 export interface TrainTimes {
   total: number;
   verified: number;
-  /** The legs whose train time is not sourced, as "Paris to Milan". */
+  /** The legs whose train time is not sourced, as "Lisbon to Madrid". */
   unverified: string[];
 }
 
@@ -66,6 +66,9 @@ export function tripDataQuality(legs: readonly Leg[]) {
 export function trainTimesNote(legs: readonly Leg[]): string | undefined {
   const t = trainTimes(legs);
   if (t.total === 0) return undefined;
-  if (t.verified === t.total) return t.total === 1 ? 'The train time is taken from a published journey time.' : `All ${t.total} train times are taken from published journey times.`;
+  if (t.verified === t.total) {
+    if (t.total === 1) return 'The train time is taken from a published journey time.';
+    return t.total === 2 ? 'Both train times are taken from published journey times.' : `All ${t.total} train times are taken from published journey times.`;
+  }
   return `Train times: ${t.verified} of ${t.total} are taken from published journey times; ${t.unverified.join(', ')} ${t.unverified.length === 1 ? 'is an estimate' : 'are estimates'}.`;
 }

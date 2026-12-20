@@ -2,7 +2,7 @@
   "description": "Where each train time in backend/src/engine/rail.ts (RAIL_LINKS) was checked: for each direct service, the published journey time it was compared with. Not read by the validators; it is the citation record.",
   "retrieved": "2026-12-21",
   "method": [
-    "Sources: the English Wikivoyage pages of both cities (their \"Get in / By train\" sections) and of the country rail-travel guides, English Wikipedia articles on the lines and services, and, for the links those left open, the German Wikivoyage city pages, read as wikitext through the MediaWiki API, one request at a time. revision is the page revision read; quote is the statement as it appears there, with link and flag markup removed.",
+    "Sources: the English Wikivoyage pages of both cities (their \"Get in / By train\" sections) and of the country rail-travel guides, English Wikipedia articles on the lines and services, and, for the links those left open, the German, Italian, French, Dutch and Spanish Wikivoyage city pages, read as wikitext through the MediaWiki API, one request at a time. revision is the page revision read; quote is the statement as it appears there, with link and flag markup removed.",
     "The figure compared (source) is the most specific published statement of the fastest regular direct service: a stated minimum or fastest time first, then a single figure, then the fast end of a range. Other statements found are listed under otherStatements, including those that disagree (disagrees: true), which are usually slower stopping services or older timetables.",
     "A link matches when its hours are within 15 minutes or 10% of the source figure, whichever is larger. Otherwise the source wins: the link is set to the source figure, rounded to the tenth of an hour, and the old value is kept as previousHours.",
     "Wikivoyage is a travel guide and Wikipedia an encyclopedia, not operator timetables, and some statements are years old (see revisionTime, and dated where the text gives a year). A match means the time agrees with a published, citable statement, not that it is today's timetable.",
@@ -10,9 +10,9 @@
   ],
   "summary": {
     "links": 59,
-    "matches": 51,
+    "matches": 52,
     "corrected": 3,
-    "unverified": 5
+    "unverified": 4
   },
   "links": [
     {
@@ -438,7 +438,7 @@
       "to": "amsterdam",
       "hours": 5.3,
       "status": "unverified",
-      "reason": "No source states a journey time for a direct Hamburg-Amsterdam train. The Wikivoyage pages for Amsterdam and Hamburg give none, and \"Rail travel in the Netherlands\" lists only GoVolta's daily open-access service, without a duration. The usual trip changes at Osnabrueck or Bremen."
+      "reason": "No source states a journey time for a direct Hamburg-Amsterdam train. The English, German, French and Dutch Wikivoyage pages for Amsterdam and Hamburg give none, and English Wikivoyage's \"Rail travel in the Netherlands\" lists only GoVolta's daily open-access service, without a duration. The usual trip changes at Osnabrueck or Bremen."
     },
     {
       "from": "berlin",
@@ -647,7 +647,7 @@
       "to": "lisbon",
       "hours": 10,
       "status": "unverified",
-      "reason": "There is no through train (the Lusitania night train stopped in 2020; Wikivoyage, Lisbon and Madrid). This link stands for a trip with changes. Wikivoyage's Badajoz page gives the legs, Madrid-Badajoz about 5 hours and Lisbon-Badajoz \"just over 4 hours\" with a change at Entroncamento, but no figure for the whole trip, so the 10 h is not checked."
+      "reason": "There is no through train (the Lusitania night train stopped in 2020; English Wikivoyage, Lisbon and Madrid). This link stands for a trip with changes. English Wikivoyage's Badajoz page gives the legs, Madrid-Badajoz about 5 hours and Lisbon-Badajoz \"just over 4 hours\" with a change at Entroncamento, and the Spanish one a daily 18:30 train from Badajoz to Entroncamento, but no source gives the whole trip, so the 10 h is not checked."
     },
     {
       "from": "madrid",
@@ -726,8 +726,16 @@
       "from": "paris",
       "to": "milan",
       "hours": 7.2,
-      "status": "unverified",
-      "reason": "Wikivoyage (Paris, Milan, Turin) names the direct TGV and Frecciarossa service via Lyon and Turin but gives no time; no Wikipedia article read states one."
+      "status": "matches",
+      "source": {
+        "url": "https://it.wikivoyage.org/wiki/Parigi",
+        "revision": 940853,
+        "revisionTime": "2026-08-12T15:08:43Z",
+        "retrieved": "2026-12-21",
+        "quote": "Treni ad alta velocità TGV collegano Milano e Torino con Parigi con arrivo alla Gare de Lyon in circa 7 ore e mezza.",
+        "hours": 7.5,
+        "note": "Italian Wikivoyage; the English, German and French pages give no time (the German Paris page's 9 hours from Milan is by car)"
+      }
     },
     {
       "from": "milan",
@@ -846,14 +854,14 @@
       "to": "florence",
       "hours": 1.5,
       "status": "unverified",
-      "reason": "Wikivoyage (Verona, Florence, Bologna) gives no Verona-Florence time; no Wikipedia article read states one."
+      "reason": "The English, German, Italian and French Wikivoyage pages for Verona and Florence (and English Bologna) give no Verona-Florence time; no Wikipedia article read states one."
     },
     {
       "from": "verona",
       "to": "rome",
       "hours": 3,
       "status": "unverified",
-      "reason": "Wikivoyage (Verona, Rome) gives no Verona-Rome time; no Wikipedia article read states one."
+      "reason": "The English, German, Italian and French Wikivoyage pages for Verona and Rome give no Verona-Rome time; no Wikipedia article read states one."
     },
     {
       "from": "rome",
