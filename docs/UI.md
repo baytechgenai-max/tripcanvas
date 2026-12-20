@@ -171,6 +171,13 @@ what moved and that `request.order` carries the order. Focus stays on the moved 
 name; at an end of the list it moves to the other button); a moved day changes number, so focus
 follows it to `data-move-day="<new day>"`. A refused call redraws the plan as it was.
 
+While a re-plan is in flight the panel is dimmed, takes no pointer input and carries
+`aria-busy="true"`. A move made then from the keyboard waits for it, kept by what moves and how
+far (`holdMove()` / `resolveHeld()` in `ui/reorder.ts`) rather than by index, which the new plan
+may give to another stop: two quick Alt+Down presses on one stop move it two places. `#move-status`
+says "Moving <name> once the current change lands.", and if the move no longer fits the new plan
+(the stop is gone, or already at the end) it says so instead of moving something else.
+
 A theme opts in with four helpers and no CSS of its own (`.mv` and `.grip` are shared components in
 `style.css`): `stopDrag(actions, day)` and `stopMover(actions, day, index)` on each stop's `li`
 (the mover inside the stop's body), `dayDrag(actions, day)` and `dayMover(actions, trip, day)` on

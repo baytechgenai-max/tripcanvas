@@ -11,8 +11,8 @@ import { describeLeg } from './ui/legs';
 import { liveArgs } from './ui/live';
 import type { FocusItem, FocusMark } from './ui/focus';
 import { readModel } from './ui/model';
-import { planMove } from './ui/reorder';
-import type { PlannedMove } from './ui/reorder';
+import { holdMove, mergeHeld, planMove, resolveHeld } from './ui/reorder';
+import type { HeldMove, PlannedMove } from './ui/reorder';
 import { DEFAULT_THEME_ID, themeById, themeInfos } from './ui/registry';
 import type { MoveRequest, ThemeActions, ViewModel } from './ui/types';
 
@@ -101,6 +101,11 @@ let busy = false;
  * dropping it. A re-plan is queued as its patch and applied to the plan on screen at that point.
  */
 let queued: (() => void) | undefined;
+/**
+ * A move made while a call was in flight (keyboard only: the busy panel takes no pointer input),
+ * kept by item and distance, not index, so it applies to the plan that lands (ui/reorder.ts).
+ */
+let held: HeldMove | undefined;
 let toastTimer = 0;
 let fullscreen = false;
 
@@ -212,6 +217,8 @@ async function callTool(name: string, args: Record<string, unknown>, done?: Plan
   }
   busy = true;
   root.classList.add('busy');
+  // Says "wait" to assistive tech too: the panel is dimmed and takes no clicks until this lands.
+  panel.setAttribute('aria-busy', 'true');
   try {
     const res = await app.callServerTool({ name, arguments: args });
     if (res.isError) {
@@ -246,8 +253,11 @@ async function callTool(name: string, args: Record<string, unknown>, done?: Plan
   } finally {
     busy = false;
     root.classList.remove('busy');
+    panel.removeAttribute('aria-busy');
     const next = queued;
     queued = undefined;
+    // A held move that a newer request replaced is dropped with it.
+    if (next !== moveHeld) held = undefined;
     next?.();
   }
 }
@@ -264,13 +274,29 @@ function replan(patch: Record<string, unknown>): void {
 
 /** Re-plan with a stop or a day moved (the reorder switch); waits like a re-plan when busy. */
 function move(m: MoveRequest): void {
+  if (current?.kind !== 'trip') return;
   if (busy) {
-    queued = () => move(m);
+    // Read against the plan the visitor sees now; applied to the one that lands (see `held`).
+    const h = holdMove(current.trip, m);
+    if (!h) return;
+    held = mergeHeld(held, h);
+    queued = moveHeld;
+    moveStatus.textContent = `Moving ${h.label} once the current change lands.`;
     return;
   }
-  if (current?.kind !== 'trip') return;
+  held = undefined;
   const planned = planMove(current.trip, m);
   if (planned) void callPlan({ ...current.trip.request, ...liveArgs(current.trip), order: planned.order }, planned);
+}
+
+/** Run the held move on the plan now on screen, or say why it no longer applies. */
+function moveHeld(): void {
+  const h = held;
+  held = undefined;
+  if (!h || current?.kind !== 'trip') return;
+  const m = resolveHeld(current.trip, h);
+  if (m) move(m);
+  else moveStatus.textContent = `Did not move ${h.label}: it cannot go further that way in the new plan.`;
 }
 
 async function exportTrip(format: 'ics' | 'markdown'): Promise<void> {

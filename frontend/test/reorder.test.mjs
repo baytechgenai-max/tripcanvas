@@ -7,7 +7,7 @@ import { FakeElement } from './fake-dom.mjs';
 
 const { themes } = await import('../src/ui/registry.ts');
 const { describeLeg } = await import('../src/ui/legs.ts');
-const { planMove } = await import('../src/ui/reorder.ts');
+const { holdMove, mergeHeld, planMove, resolveHeld } = await import('../src/ui/reorder.ts');
 const { planTrip } = await import('../../backend/src/engine/planner.ts');
 
 const trip = planTrip({ destinations: ['Tokyo', 'Kyoto'], days: 6, startDate: '2027-04-12', interests: ['food'] });
@@ -156,4 +156,51 @@ test('planMove keeps a sight the last plan could not fit in the traveller\'s ord
   const first = m.order[0].days[0];
   assert.deepEqual(first.slice(shownFirst.length), unfit);
   assert.deepEqual(first.slice(0, 2), [shownFirst[1], shownFirst[0]]);
+});
+
+// A move made while the last one is still re-planning (round 13). The old code queued the move
+// by index, so a second Alt+Down on the same stop, pressed before the first plan landed, moved
+// the stop's new neighbour back instead: two presses left the day as it was. The held move names
+// the stop (or day) and the distance, and is read against the plan that lands.
+test('a move held while busy follows its stop into the new plan and adds up', () => {
+  const d = trip.days.find((x) => x.destinationId === 'tokyo' && x.stops.length >= 3);
+  const [a, b] = d.stops;
+  // First press: a from 1st to 2nd, sent. Second press on the same (old) screen, while busy.
+  const first = planMove(trip, { kind: 'stop', day: d.day, from: 0, to: 1 });
+  const landed = planTrip({ ...trip.request, order: first.order });
+  assert.deepEqual(landed.days.find((x) => x.day === d.day).stops.slice(0, 2).map((s) => s.poiId), [b.poiId, a.poiId]);
+  const held = holdMove(trip, { kind: 'stop', day: d.day, from: 0, to: 1 });
+  assert.deepEqual(held, { kind: 'stop', key: a.poiId, delta: 1, label: a.name });
+  // The old behaviour, for the record: the same index on the new plan moves b, not a.
+  assert.equal(landed.days.find((x) => x.day === d.day).stops[0].poiId, b.poiId);
+  // The held move moves a again: from 2nd to 3rd.
+  assert.deepEqual(resolveHeld(landed, held), { kind: 'stop', day: d.day, from: 1, to: 2 });
+  const sent = planMove(landed, resolveHeld(landed, held)).order.find((o) => o.city === 'tokyo');
+  const di = landed.days.filter((x) => x.destinationId === 'tokyo').findIndex((x) => x.day === d.day);
+  assert.deepEqual(sent.days[di].slice(0, 3), [b.poiId, landed.days.find((x) => x.day === d.day).stops[2].poiId, a.poiId]);
+  // Three presses: two held add up; at the end of the day it stops there, and past it nothing is sent.
+  const two = mergeHeld(held, holdMove(trip, { kind: 'stop', day: d.day, from: 0, to: 1 }));
+  assert.equal(two.delta, 2);
+  assert.deepEqual(resolveHeld(landed, { ...two, delta: 99 }), { kind: 'stop', day: d.day, from: 1, to: d.stops.length - 1 });
+  const lastStop = { ...held, key: d.stops.at(-1).poiId };
+  assert.equal(resolveHeld(trip, lastStop), undefined);
+  // Another item replaces the held one (the newest request wins, as with every switch).
+  const other = holdMove(trip, { kind: 'stop', day: d.day, from: 2, to: 1 });
+  assert.equal(mergeHeld(held, other), other);
+  // A stop that is no longer planned is not moved.
+  assert.equal(resolveHeld(trip, { ...held, key: 'no-such-sight' }), undefined);
+});
+
+test('a day move held while busy follows the day to its new number', () => {
+  const kyoto = trip.days.filter((x) => x.destinationId === 'kyoto');
+  assert.ok(kyoto.length >= 3, 'Kyoto needs three days');
+  const first = kyoto[0];
+  const m = planMove(trip, { kind: 'day', day: first.day, to: kyoto[1].day });
+  const landed = planTrip({ ...trip.request, order: m.order });
+  const held = holdMove(trip, { kind: 'day', day: first.day, to: kyoto[1].day });
+  assert.equal(held.delta, 1);
+  // The day now sits second, so the held move takes it on to third (not the day now first).
+  assert.deepEqual(resolveHeld(landed, held), { kind: 'day', day: kyoto[1].day, to: kyoto[2].day });
+  assert.equal(holdMove(trip, { kind: 'day', day: first.day, to: first.day }), undefined);
+  assert.equal(holdMove(trip, { kind: 'day', day: 99, to: 1 }), undefined);
 });

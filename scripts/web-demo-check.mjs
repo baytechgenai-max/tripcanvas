@@ -256,8 +256,25 @@ try {
   const down = rv.locator('.mv button[data-move-stop][data-dir=down]:not([disabled])').first();
   const stopLabel = await down.getAttribute('aria-label');
   const callsBefore = await rp.evaluate(() => window.host.calls.length);
+  // The view is a cross-origin frame (out of process in Chrome) and the button sits below the
+  // fold. A click sent in the same instant as the scroll that brings it on screen reaches Chrome
+  // before the scrolled picture does; Chrome then routes it by the old picture to the host page's
+  // <iframe> element and the view never sees it (about 1 run in 3 here at load 25, any layout, the
+  // product included). A person clicks what is already drawn: scroll first, let both documents
+  // draw a frame, then click. A click the host page still gets is reported as such, not as a
+  // 20 s wait for a tool call.
+  await down.scrollIntoViewIfNeeded();
+  const drawn = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  await rp.evaluate(drawn);
+  await rv.evaluate(drawn);
+  await rp.evaluate(() => {
+    window.missedClick = '';
+    document.addEventListener('click', (e) => { if (e.target.id === 'view') window.missedClick = `${e.clientX},${e.clientY}`; }, { capture: true, once: true });
+  });
   await down.click();
-  await rp.waitForFunction((n) => window.host.calls.length > n, callsBefore);
+  await rp.waitForFunction((n) => window.host.calls.length > n || window.missedClick, callsBefore);
+  const missed = await rp.evaluate(() => window.missedClick);
+  assert.equal(missed, '', `the click on "${stopLabel}" reached the host page's <iframe> at ${missed}, not the view`);
   await rv.waitForFunction(() => /^Moved /.test(document.querySelector('#move-status')?.textContent ?? ''));
   const order = await rp.evaluate(() => window.host.calls.at(-1).arguments.order);
   assert.ok(Array.isArray(order) && order.length === 1, `the move should send an order, got ${JSON.stringify(order)}`);

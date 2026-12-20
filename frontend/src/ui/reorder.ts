@@ -82,6 +82,67 @@ export function planMove(t: Trip, m: MoveRequest): PlannedMove | undefined {
   };
 }
 
+// ---------- a move made while the last one is still re-planning ----------
+
+/**
+ * A move that arrives while a call is in flight, kept by what moves and how far rather than by
+ * index: the plan it was made on is about to be replaced, and an index from it can name a
+ * different stop or day in the next one. Two quick Alt+Down presses on one stop must move that
+ * stop twice, not move it once and then move its new neighbour back.
+ */
+export interface HeldMove {
+  kind: 'stop' | 'day';
+  /** The stop's poiId, or the day's city and stops (a day changes number when it moves). */
+  key: string;
+  /** How many places later (negative: earlier). */
+  delta: number;
+  /** For the status line when the move no longer applies. */
+  label: string;
+}
+
+const dayKey = (d: Trip['days'][number]): string => `${d.destinationId}:${d.stops.map((s) => s.poiId).sort().join(',')}`;
+
+/** What a move asks for, read against the plan the visitor saw when they made it. */
+export function holdMove(t: Trip, m: MoveRequest): HeldMove | undefined {
+  const day = t.days.find((d) => d.day === m.day);
+  if (!day) return undefined;
+  if (m.kind === 'stop') {
+    const s = day.stops[m.from];
+    if (!s || m.to === m.from) return undefined;
+    return { kind: 'stop', key: s.poiId, delta: m.to - m.from, label: s.name };
+  }
+  const days = t.days.filter((d) => d.destinationId === day.destinationId);
+  const to = days.findIndex((d) => d.day === m.to);
+  const delta = to - days.indexOf(day);
+  if (to < 0 || delta === 0) return undefined;
+  return { kind: 'day', key: dayKey(day), delta, label: `day ${day.day}` };
+}
+
+/** A second move of the same item adds up (three quick presses move it three places); another item replaces it. */
+export function mergeHeld(prev: HeldMove | undefined, next: HeldMove): HeldMove {
+  return prev && prev.kind === next.kind && prev.key === next.key ? { ...prev, delta: prev.delta + next.delta } : next;
+}
+
+/**
+ * The held move as a request on the plan now on screen, or undefined when it no longer applies
+ * (the stop is gone, the day cannot be told apart from another, or the item is already at the end).
+ */
+export function resolveHeld(t: Trip, held: HeldMove): MoveRequest | undefined {
+  if (held.kind === 'stop') {
+    const day = t.days.find((d) => d.stops.some((s) => s.poiId === held.key));
+    if (!day) return undefined;
+    const from = day.stops.findIndex((s) => s.poiId === held.key);
+    const to = Math.max(0, Math.min(day.stops.length - 1, from + held.delta));
+    return to === from ? undefined : { kind: 'stop', day: day.day, from, to };
+  }
+  const found = t.days.filter((d) => dayKey(d) === held.key);
+  if (found.length !== 1) return undefined;
+  const days = t.days.filter((d) => d.destinationId === found[0].destinationId);
+  const at = days.indexOf(found[0]);
+  const to = Math.max(0, Math.min(days.length - 1, at + held.delta));
+  return to === at ? undefined : { kind: 'day', day: found[0].day, to: days[to].day };
+}
+
 // ---------- the controls ----------
 
 /** Alt+Up / Alt+Down on a mover button move the item too (Up and Down alone keep scrolling). */

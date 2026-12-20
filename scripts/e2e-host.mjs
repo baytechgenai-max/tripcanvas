@@ -1051,9 +1051,41 @@ try {
       assert.equal(await rv.evaluate(() => document.querySelector('.budget .total, .tl-total, .cp-total')?.textContent ?? ''), budget, `${id}: budget`);
       lines.push(`${id}: keyboard stop move, Alt+Down, day move (focus on day 3), budget ${budget || 'unchanged'}`);
     }
-    // d) A mouse drag in Classic: day 4's (Kyoto) first stop dragged below its second.
+    // c2) Two quick Alt+Down presses on one stop while the first move is still re-planning (the
+    //     host holds each call): the stop moves two places. A move made while busy used to be
+    //     queued by index, so the second press moved the stop's new neighbour back and the day
+    //     ended as it started. Meanwhile the panel is aria-busy and the status line says the
+    //     move waits for the current one.
     await rv.locator('select[aria-label="UI theme"]').selectOption('classic');
     await rv.waitForFunction(() => document.querySelector('.panel')?.dataset.themeId === 'classic');
+    {
+      const day = await rv.evaluate(() => {
+        // A Tokyo day, so the Kyoto drags below start from the plan they always did.
+        const s = [...document.querySelectorAll('section.day[data-drag-group="days-tokyo"]')].find((x) => x.querySelectorAll('li.stop[data-drag-group]').length >= 3);
+        return s ? Number(/^Day (\d+)/.exec(s.querySelector('h2').textContent)[1]) : 0;
+      });
+      assert.ok(day > 0, 'a day with three stops');
+      const s0 = await stopsOf(day);
+      const later = rv.locator(`button[aria-label="Move ${s0[0]} later"]`);
+      const id = await later.getAttribute('data-move-stop');
+      const n0 = await callCount();
+      await rp.evaluate(() => (window.HOST_DELAY_MS = 500));
+      await later.focus();
+      await rp.keyboard.press('Alt+ArrowDown');
+      await rp.keyboard.press('Alt+ArrowDown');
+      assert.equal(await rv.locator('.panel').getAttribute('aria-busy'), 'true', 'the panel says it is busy while a move re-plans');
+      assert.equal(await said(), `Moving ${s0[0]} once the current change lands.`);
+      await rp.waitForFunction((n) => window.host.calls.length >= n + 2, n0);
+      await rp.evaluate(() => (window.HOST_DELAY_MS = 0));
+      await idle();
+      const second = await lastCall();
+      const group = second.arguments.order.flatMap((o) => o.days).find((g) => g.includes(id));
+      assert.equal(group.indexOf(id), 2, `two presses move ${s0[0]} two places, got ${JSON.stringify(group)}`);
+      assert.equal(await rv.locator('.panel').getAttribute('aria-busy'), null, 'not busy once it lands');
+      lines.push(`classic: two quick Alt+Down presses while busy moved ${s0[0]} two places on day ${day}`);
+    }
+
+    // d) A mouse drag in Classic: day 4's (Kyoto) first stop dragged below its second.
     const kyotoDay = await rv.evaluate(() => {
       const secs = [...document.querySelectorAll('section.day[data-drag-group^="days-kyoto"]')];
       const s = secs.find((x) => x.querySelectorAll('li.stop').length >= 2);
