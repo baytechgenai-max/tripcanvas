@@ -143,15 +143,15 @@ are shown as "via London" in the view, the text summary and both exports.
 
 **Where the durations come from.** Each link is the fastest regular direct service as a published
 source states it. On 2026-12-21 every link was compared with English Wikivoyage (the "Get in / By
-train" sections of both cities and the country rail-travel guides) and English Wikipedia (articles on
-the lines and services), read at a recorded page revision; the record, link by link, is
-`data/sources/2026-12-21-rail.json`: the source URL, revision and retrieval date, the statement as
+train" sections of both cities and the country rail-travel guides), English Wikipedia (articles on
+the lines and services) and, for the links those left open, German Wikivoyage, read at a recorded
+page revision; the record, link by link, is `data/sources/2026-12-21-rail.json`: the source URL, revision and retrieval date, the statement as
 quoted, the hours it gives, and other statements found, including ones that disagree. A link
 matches when it is within 15 minutes or 10% of the source, whichever is larger; otherwise the source
-wins. Result: 50 matched, 3 were corrected (Seoul-Busan 2.7 -> 2.3 h, Madrid-Seville 2.6 -> 2.3 h,
-Munich-Venice 6.7 -> 9 h, so Munich to Venice now changes at Verona), and 6 have no published time
+wins. Result: 51 matched, 3 were corrected (Seoul-Busan 2.7 -> 2.3 h, Madrid-Seville 2.6 -> 2.3 h,
+Munich-Venice 6.7 -> 9 h, so Munich to Venice now changes at Verona), and 5 have no published time
 found and stay estimates (`UNVERIFIED_RAIL_LINKS` in `rail.ts`: Hamburg-Amsterdam,
-Barcelona-Seville, Madrid-Lisbon, Paris-Milan, Verona-Florence, Verona-Rome; the record gives each
+Madrid-Lisbon, Paris-Milan, Verona-Florence, Verona-Rome; the record gives each
 reason). A travel guide or an encyclopedia is not an operator timetable, and some statements are
 years old: a sourced time agrees with a citable statement, it is not today's timetable, so read
 the times like the dataset's costs, good enough to choose between a train and a flight, not to
@@ -159,7 +159,7 @@ catch a train. Night trains, seasonal engineering works and cross-border fares a
 and Taiwan, Hong Kong and India have no rail graph.
 
 What the tools say about it: every result's `structuredContent.dataQuality` carries
-`railLinksVerified` and `railLinksTotal` (53 of 59), and its text ends with the same counts. A
+`railLinksVerified` and `railLinksTotal` (54 of 59), and its text ends with the same counts. A
 result with a trip (`plan_trip`, `export_trip`) also carries `trainTimes: { total, verified }`,
 counting each leg that quotes a train time (by train, or a train offered beside a flight), and
 `railTimesVerified` is `true` only when there is at least one and every one runs over sourced links;

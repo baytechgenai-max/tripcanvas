@@ -3,7 +3,7 @@
 These are real outputs from the built server, captured through MCP calls on 2026-12-03 (the `explore_destinations` block refreshed on 2026-12-21, when 20 cities were added, and the train block's last lines on 2026-12-21, when the train times were sourced). They are
 what a host shows when it does no rendering at all; with MCP Apps the same data drives the globe and
 itinerary view. Costs and times are planning estimates, not live prices. Each text result ends with
-a one-line note saying so (1118 of 1139 sights and 53 of 59 train connections checked against a
+a one-line note saying so (1118 of 1139 sights and 54 of 59 train connections checked against a
 published source; the rest unverified estimates); the blocks below leave that line out.
 
 ## `plan_trip`: 4 days in Lisbon, 10 May 2027, two travelers, food lovers, $2,000
@@ -54,7 +54,7 @@ Train times: 1 of 2 are taken from published journey times; Paris to Rome is an 
 arrival days start after the journey, so a train that gets in at dinner time leaves the day open
 or keeps only an evening sight. Each leg also carries the flight as the alternative, with its time,
 price and CO2, so a host can show both. Train times come from a graph of direct services, each
-timed by the fastest regular service a published source states (53 of the 59; the record is
+timed by the fastest regular service a published source states (54 of the 59; the record is
 `data/sources/2026-12-21-rail.json`), plus 45 minutes per change and half an hour to and from the
 stations; a leg that changes trains names where (`via`). Neither Madrid to Paris nor Paris to Rome
 has a through train: Madrid to Paris is 10.6 h via Barcelona and $159 by rail against 3.8 h and $134

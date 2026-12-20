@@ -2,7 +2,7 @@
   "description": "Where each train time in backend/src/engine/rail.ts (RAIL_LINKS) was checked: for each direct service, the published journey time it was compared with. Not read by the validators; it is the citation record.",
   "retrieved": "2026-12-21",
   "method": [
-    "Sources: the English Wikivoyage pages of both cities (their \"Get in / By train\" sections) and of the country rail-travel guides, and English Wikipedia articles on the lines and services, read as wikitext through the MediaWiki API, one request at a time. revision is the page revision read; quote is the statement as it appears there, with link and flag markup removed.",
+    "Sources: the English Wikivoyage pages of both cities (their \"Get in / By train\" sections) and of the country rail-travel guides, English Wikipedia articles on the lines and services, and, for the links those left open, the German Wikivoyage city pages, read as wikitext through the MediaWiki API, one request at a time. revision is the page revision read; quote is the statement as it appears there, with link and flag markup removed.",
     "The figure compared (source) is the most specific published statement of the fastest regular direct service: a stated minimum or fastest time first, then a single figure, then the fast end of a range. Other statements found are listed under otherStatements, including those that disagree (disagrees: true), which are usually slower stopping services or older timetables.",
     "A link matches when its hours are within 15 minutes or 10% of the source figure, whichever is larger. Otherwise the source wins: the link is set to the source figure, rounded to the tenth of an hour, and the old value is kept as previousHours.",
     "Wikivoyage is a travel guide and Wikipedia an encyclopedia, not operator timetables, and some statements are years old (see revisionTime, and dated where the text gives a year). A match means the time agrees with a published, citable statement, not that it is today's timetable.",
@@ -10,9 +10,9 @@
   ],
   "summary": {
     "links": 59,
-    "matches": 50,
+    "matches": 51,
     "corrected": 3,
-    "unverified": 6
+    "unverified": 5
   },
   "links": [
     {
@@ -621,8 +621,26 @@
       "from": "barcelona",
       "to": "seville",
       "hours": 5.5,
-      "status": "unverified",
-      "reason": "Wikivoyage (Barcelona, Seville, Rail travel in Spain) says high-speed trains run from Barcelona Sants to Seville but gives no time; no Wikipedia article read states one."
+      "status": "matches",
+      "source": {
+        "url": "https://de.wikivoyage.org/wiki/Sevilla",
+        "revision": 1810137,
+        "revisionTime": "2026-10-12T08:59:29Z",
+        "retrieved": "2026-12-21",
+        "quote": "Zweimal pro Tag gibt es auch eine direkte AVE-Verbindung von Barcelona nach Sevilla (5½ Std.)",
+        "hours": 5.5,
+        "note": "German Wikivoyage; the English pages give no time"
+      },
+      "otherStatements": [
+        {
+          "url": "https://de.wikivoyage.org/wiki/Barcelona",
+          "revision": 1807272,
+          "revisionTime": "2026-10-02T13:07:30Z",
+          "retrieved": "2026-12-21",
+          "quote": "Von Sevilla (5½ Std.)",
+          "hours": 5.5
+        }
+      ]
     },
     {
       "from": "madrid",
