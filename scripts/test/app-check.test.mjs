@@ -279,6 +279,26 @@ test('the command line: stdio or URL, repeatable --call, clear errors', () => {
   assert.equal(parseArgs(['--allow-destructive', '--', 'node']).allowDestructive, true);
 });
 
+test('--help, -h and --version answer with exit 0 and connect to nothing (the first thing a new user types)', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const { fileURLToPath } = await import('node:url');
+  const { CHECKER } = await import('../app-check/rules.mjs');
+  const { infoRequest } = await import('../app-check.mjs');
+  const cli = fileURLToPath(new URL('../app-check.mjs', import.meta.url));
+  for (const flag of ['--help', '-h']) {
+    const r = spawnSync(process.execPath, [cli, flag], { encoding: 'utf8', timeout: 20_000 });
+    assert.equal(r.status, 0, `${flag}: ${r.stderr}`);
+    assert.match(r.stdout, /^Usage: node scripts\/app-check\.mjs/);
+  }
+  for (const flag of ['--version', '-v']) {
+    const r = spawnSync(process.execPath, [cli, flag], { encoding: 'utf8', timeout: 20_000 });
+    assert.equal(r.status, 0, `${flag}: ${r.stderr}`);
+    assert.equal(r.stdout.trim(), CHECKER.version);
+  }
+  // After `--`, the flags belong to the server's command, not to the check.
+  assert.equal(infoRequest(['--', 'node', 'server.js', '--help']), undefined);
+});
+
 test('--calls reads a file of arguments per tool', () => {
   const dir = mkdtempSync(join(tmpdir(), 'app-check-'));
   try {

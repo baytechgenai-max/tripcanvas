@@ -8,6 +8,12 @@ mcp-app-check --render -- node path/to/your/server.js      # a stdio server
 mcp-app-check --render --url http://127.0.0.1:3001/mcp     # a Streamable HTTP server
 ```
 
+The package is **not on npm yet**. Without it, run the same check from a clone of
+[TripCanvas](https://github.com/baytechgenai-max/tripcanvas) (Node.js 20 or newer):
+`git clone --depth 1 https://github.com/baytechgenai-max/tripcanvas && cd tripcanvas && npm ci`,
+then `node scripts/app-check.mjs` in place of `mcp-app-check` above; or use the GitHub Action
+from that repository ([In GitHub Actions](#in-github-actions)).
+
 It reads your tools and views, calls each tool that has a UI (except tools that declare
 `destructiveHint: true`, see below), and (with `--render`) loads the view in the official
 `AppBridge` in headless Chrome. Every finding is PASS / WARN / FAIL with its fix (SKIP when a
@@ -151,17 +157,12 @@ summary page.
 
 ## In GitHub Actions
 
-> **Needs the npm package first.** `mcp-app-check` is not on npm yet, so the workflow below does
-> not run as written today. The action's `package` input is **required and has no default**: the
-> npm name is not registered yet, and a default such as `mcp-app-check@^0.2.0` would install
-> whatever anyone publishes under that name first. Until it is published, build the tarball
-> (`node tools/mcp-app-check/build.mjs && cd tools/mcp-app-check/dist && npm pack`), commit it
-> to your repository, and set `package: ./mcp-app-check-0.2.0.tgz`; and point `uses:` at a copy
-> of [`action.yml`](action.yml) in your repository (for example `.github/actions/mcp-app-check/action.yml`,
-> then `uses: ./.github/actions/mcp-app-check`), since the action has no repository of its own yet.
-
-The action (`action.yml`, composite) installs the check (and `playwright-core` for `--render`),
-then runs it with `--format github` against your server's command or URL:
+The action ([`action.yml`](action.yml), composite) runs from the TripCanvas repository, with no
+npm package: GitHub downloads the repository at the commit you name, the action runs
+`npm ci --ignore-scripts` in that copy (the versions in its `package-lock.json`, no install
+scripts), then `node scripts/app-check.mjs --format github` against your server's command or
+URL. Pin it to a full commit SHA, not `@main`, so the code that runs in your CI only changes when
+you change the SHA. The latest one: `git ls-remote https://github.com/baytechgenai-max/tripcanvas main`.
 
 ```yaml
 # .github/workflows/mcp-app-check.yml
@@ -175,25 +176,30 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci && npm run build
-      - uses: ./.github/actions/mcp-app-check   # your copy of action.yml (see the note above)
+      - uses: baytechgenai-max/tripcanvas/tools/mcp-app-check@<full commit sha>
         with:
           command: node dist/server.js           # or url: http://127.0.0.1:3001/mcp
           strict: 'true'                         # warnings fail the job too
           # calls: test/app-check.calls.json     # real arguments for tools that need them
-          package: ./mcp-app-check-0.2.0.tgz     # required; once on npm: mcp-app-check@0.2.0 (exact)
 ```
 
 Inputs: `command` or `url` (exactly one), `render` (default `true`), `strict` (default
 `false`), `calls`, `args` (more options, e.g. `--verbose`, `--allow-destructive`),
-`working-directory`, `package` (required: an npm install spec, a tarball path now, an exact
-version once published; the step stops with an error when it is empty), `browser` (`chrome`,
-the runner's Google Chrome, or `chromium` to download Playwright's). Inputs reach the shell only
-as environment variables. Without the action, once the package is on npm, the same in one step:
-`npm install --no-save mcp-app-check@0.2.0 playwright-core@1 && npx mcp-app-check --render --strict --format github -- node dist/server.js`.
+`working-directory`, `browser` (`chrome`, the runner's Google Chrome, or `chromium` to download
+Playwright's), and `package`. Inputs reach the shell only as environment variables.
+
+`package` is optional and empty by default, which means the check from the action's own
+repository as above. Set it to an npm install spec to use a packed package instead: a tarball you
+built (`node tools/mcp-app-check/build.mjs && cd tools/mcp-app-check/dist && npm pack`, committed
+to your repository, `package: ./mcp-app-check-0.2.0.tgz`), or, once the package is on npm, an
+exact version (`mcp-app-check@0.2.0`). The action never installs `mcp-app-check` from npm unless
+`package` names it: the npm name is not registered yet, and anyone could publish under it first.
 
 In this repository, `npm run check:app:package` runs both steps of the action with bash, the way
-a runner would, against the packed tarball and TripCanvas; the action itself has not been run on
-GitHub yet.
+a runner would, on TripCanvas with `--render --strict`: once with `package` set to the packed
+tarball, and once with no package, from a copy of only the repository files that path needs
+(`npm ci` for real). Its unit test also runs the no-package install step with a stub npm. The
+action has not run on GitHub yet.
 
 Built from [TripCanvas](https://github.com/baytechgenai-max/tripcanvas), the reference MCP App
 (`node tools/mcp-app-check/build.mjs`). MIT.

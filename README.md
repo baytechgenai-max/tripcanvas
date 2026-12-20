@@ -14,12 +14,21 @@
 
 ## Check your MCP App in one command
 
-From a clone of this repository (after `npm install`):
+Needs Node.js 20 or newer, and Google Chrome for `--render`. No npm package, no build step:
 
 ```bash
-node scripts/app-check.mjs --render -- node path/to/your/server.js   # a stdio server
-node scripts/app-check.mjs --render --url http://127.0.0.1:3001/mcp  # a Streamable HTTP server
+git clone --depth 1 https://github.com/baytechgenai-max/tripcanvas && cd tripcanvas && npm ci
+node scripts/app-check.mjs --render -- node /path/to/your/server.js     # a stdio server
+node scripts/app-check.mjs --render --url http://127.0.0.1:3001/mcp     # a Streamable HTTP server
 ```
+
+The command after `--` is any command that starts your server over stdio, in any language
+(`-- python server.py`, `-- npx -y your-app --stdio`); relative paths in it are relative to where
+you run the check. Without Chrome, run `npx playwright-core install chromium` once and set
+`APP_CHECK_CHANNEL=chromium`, or leave out `--render` for the protocol checks only.
+`node scripts/app-check.mjs --help` lists the options. Measured on 2026-12-20 on a macOS dev machine with an
+empty npm cache: the clone 1.4 s, `npm ci` 3.3 s, and the `--render` run on `scenario-modeler`
+below 4.6 s.
 
 On the official `scenario-modeler` example (`@modelcontextprotocol/server-scenario-modeler` 2.2.0,
 rerun 2026-12-19) it reports, among 14 passes:
@@ -65,9 +74,9 @@ the check must not delete a developer's data with made-up input.
 `--format github` turns each finding into an `::error` / `::warning` annotation with its fix and
 writes a step summary. Exit status: 0 nothing failed, 1 a check failed (or warned, with
 `--strict`), 2 the check could not run (bad usage, no connection, no browser for `--render`;
-under `--json` still one JSON error object). A composite GitHub Action and a copy-paste workflow
-are in [tools/mcp-app-check](tools/mcp-app-check/README.md#in-github-actions) (it needs the npm
-package, which is not published yet). TripCanvas runs the check on itself (`npm run check:app`:
+under `--json` still one JSON error object). A composite GitHub Action runs it from this repository, with no npm
+package (`uses: baytechgenai-max/tripcanvas/tools/mcp-app-check@<commit sha>`); the copy-paste
+workflow is in [tools/mcp-app-check](tools/mcp-app-check/README.md#in-github-actions). TripCanvas runs the check on itself (`npm run check:app`:
 20 of 20 pass, about 3 s), and the fork skeleton ships it.
 
 **How it compares.** It is not the only checker. [`mcp-app-debug`](https://www.npmjs.com/package/mcp-app-debug)
@@ -95,7 +104,8 @@ hides its handler exceptions. It also builds as a standalone package, `mcp-app-c
 [tools/mcp-app-check/README.md](tools/mcp-app-check/README.md)), which installs and runs outside
 this repository with no build tool, but it is **not on npm yet**. `npm run check:app:package`
 packs it, installs it in an empty folder, runs it on TripCanvas, then runs the GitHub Action's
-two steps with bash against the same tarball.
+two steps with bash twice: with that tarball, and with no package (the check from a copy of this
+repository, as `uses:` gets it). The Action has not run on GitHub yet.
 
 ## TripCanvas, the reference MCP App
 

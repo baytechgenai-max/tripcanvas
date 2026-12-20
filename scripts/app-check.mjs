@@ -15,6 +15,7 @@
 //   --json                the same as --format json: one JSON object, shape in tools/mcp-app-check/README.md
 //   --verbose             print details for passing checks too
 //   --strict              exit 1 on warnings as well as failures
+//   --help, --version     print the usage or the version and exit 0
 //
 // What it checks: the protocol half (scripts/app-check/checks.mjs: a UI tool, the view's MIME
 // type, a self-contained view, size, descriptions, annotations, input limits, text plus
@@ -46,13 +47,22 @@ function giveUp(format, code, msg) {
   if (format !== 'json' || code === 'usage') {
     // In a GitHub log a raw message could start a workflow command (the server may have written it).
     console.error(format === 'github' ? neutralizeCommands(msg) : msg);
-    if (code === 'usage') {
-      console.error('Usage: node scripts/app-check.mjs [--render] [--call tool=json] [--format text|json|github] [--strict] -- <command> [args...]\n' +
-        '       node scripts/app-check.mjs [options] --url http://127.0.0.1:3001/mcp');
-    }
+    if (code === 'usage') console.error(USAGE);
   }
   // exitCode, not exit(): on macOS a piped stdout is written asynchronously and exit() can cut it.
   process.exitCode = EXIT.usage;
+}
+
+const USAGE = 'Usage: node scripts/app-check.mjs [--render] [--call tool=json] [--format text|json|github] [--strict] -- <command> [args...]\n' +
+  '       node scripts/app-check.mjs [options] --url http://127.0.0.1:3001/mcp\n' +
+  '       node scripts/app-check.mjs --help | --version';
+
+/** `--help` / `-h` and `--version` / `-v` before `--` answer and exit 0, without connecting to anything. */
+export function infoRequest(argv) {
+  const own = argv.includes('--') ? argv.slice(0, argv.indexOf('--')) : argv;
+  if (own.includes('--help') || own.includes('-h')) return 'help';
+  if (own.includes('--version') || own.includes('-v')) return 'version';
+  return undefined;
 }
 
 /** The --format asked for, read leniently so a usage error is still reported in that format. */
@@ -122,6 +132,15 @@ async function connect(opts) {
 
 async function main() {
   const argv = process.argv.slice(2);
+  const info = infoRequest(argv);
+  if (info === 'help') {
+    console.log(`${USAGE}\n\nChecks an MCP App server (a tool with an in-chat UI): the protocol, and with --render the view in the\nofficial AppBridge in headless Chrome. Options: --render, --call tool=json, --calls file.json,\n--allow-destructive, --format text|json|github (--json), --strict (warnings fail too), --verbose.\nExit: 0 nothing failed, 1 a check failed, 2 the check could not run.`);
+    return;
+  }
+  if (info === 'version') {
+    console.log(CHECKER.version);
+    return;
+  }
   const format = formatOf(argv);
   let opts;
   try {

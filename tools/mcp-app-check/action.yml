@@ -5,12 +5,15 @@ branding:
   icon: check-square
   color: blue
 
-# Needs the `mcp-app-check` npm package, which is NOT published yet. The `package` input has no
-# default on purpose: the npm name is not registered, and a default like `mcp-app-check@^0.2.0`
-# would install whatever a stranger publishes under it. Until it is published, set `package`
-# to a tarball you built (`node tools/mcp-app-check/build.mjs && cd tools/mcp-app-check/dist &&
-# npm pack`), e.g. `package: ./mcp-app-check-0.2.0.tgz`. Copy-paste workflow:
-# tools/mcp-app-check/README.md, "In GitHub Actions".
+# Runs the check from this repository, with no npm package: on `uses:
+# baytechgenai-max/tripcanvas/tools/mcp-app-check@<commit sha>`, GitHub downloads the repository at
+# that commit, and the install step runs `npm ci --ignore-scripts` in it (the versions in its
+# package-lock.json), then the check is `node scripts/app-check.mjs` from that copy.
+# The `package` input is the other way: an npm install spec for a packed `mcp-app-check` tarball,
+# or an exact version once the package is on npm (it is NOT published yet). It has no default on
+# purpose: the npm name is not registered, and a default like `mcp-app-check@^0.2.0` would install
+# whatever a stranger publishes under it. Copy-paste workflow: tools/mcp-app-check/README.md,
+# "In GitHub Actions".
 #
 # Inputs reach the shell only through environment variables, never by ${{ }} inside a script.
 
@@ -44,8 +47,8 @@ inputs:
     required: false
     default: '.'
   package:
-    description: 'Required. What to install, as an npm install spec: a path to a tarball you built (e.g. ./mcp-app-check-0.2.0.tgz), or, once the package is on npm, an exact version (mcp-app-check@0.2.0).'
-    required: true
+    description: 'Optional. Empty (the default): run the check from this action''s own repository, no npm package. Or an npm install spec: a path to a tarball you built (e.g. ./mcp-app-check-0.2.0.tgz), or, once the package is on npm, an exact version (mcp-app-check@0.2.0).'
+    required: false
     default: ''
   browser:
     description: 'chrome (the runner''s Google Chrome; ubuntu-latest has it) or chromium (download Playwright''s Chromium first).'
@@ -64,12 +67,26 @@ runs:
         MCP_APP_CHECK_CWD: ${{ inputs.working-directory }}
       run: |
         set -euo pipefail
-        if [ -z "$MCP_APP_CHECK_PACKAGE" ]; then
-          echo "::error title=mcp-app-check::Set the package input: a tarball path (./mcp-app-check-0.2.0.tgz) or an exact npm version. There is no default while the npm name is unpublished."
-          exit 2
-        fi
         dir="$RUNNER_TEMP/mcp-app-check"
         mkdir -p "$dir"
+        if [ -z "$MCP_APP_CHECK_PACKAGE" ]; then
+          # No package: the check in this action's own repository (GitHub downloaded it for `uses:`;
+          # this file is tools/mcp-app-check/action.yml in it). Versions from its package-lock.json;
+          # no install scripts run (esbuild and playwright-core work without them).
+          repo="$(cd "$GITHUB_ACTION_PATH/../.." && pwd)"
+          if [ ! -f "$repo/scripts/app-check.mjs" ] || [ ! -f "$repo/package-lock.json" ]; then
+            echo "::error title=mcp-app-check::No check next to this action (looked for scripts/app-check.mjs in $repo). Use the action from its repository (uses: <owner>/tripcanvas/tools/mcp-app-check@<sha>) or set the package input."
+            exit 2
+          fi
+          (cd "$repo" && npm ci --ignore-scripts --no-audit --no-fund --loglevel=error)
+          if [ "$MCP_APP_CHECK_RENDER" = "true" ] && [ "$MCP_APP_CHECK_BROWSER" = "chromium" ]; then
+            (cd "$repo" && npx --no-install playwright-core install --with-deps chromium)
+          fi
+          printf '#!/usr/bin/env bash\nexec node %q "$@"\n' "$repo/scripts/app-check.mjs" > "$dir/mcp-app-check"
+          chmod +x "$dir/mcp-app-check"
+          echo "MCP_APP_CHECK_BIN=$dir/mcp-app-check" >> "$GITHUB_ENV"
+          exit 0
+        fi
         spec="$MCP_APP_CHECK_PACKAGE"
         # A relative tarball path is relative to the working directory, not to the install folder.
         case "$spec" in

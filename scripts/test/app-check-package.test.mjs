@@ -2,9 +2,11 @@
 // folder, it carries the CLI, the three check modules and the AppBridge host prebuilt, and needs no
 // build tool at run time. `npm run check:app:package` installs the packed tarball and runs it.
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { delimiter, dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { buildPackage } from '../../tools/mcp-app-check/build.mjs';
 import { CHECKER } from '../app-check/rules.mjs';
@@ -39,17 +41,26 @@ test('the mcp-app-check package is self-contained and runnable without this repo
   }
 });
 
+/** bash as GitHub's `shell: bash` finds it: Git Bash on Windows (not WSL's System32\bash.exe). */
+function bashExe() {
+  if (process.platform !== 'win32') return 'bash';
+  const git = join(process.env.ProgramFiles ?? 'C:\\Program Files', 'Git', 'bin', 'bash.exe');
+  return existsSync(git) ? git : 'bash';
+}
+
+/** action.yml as text, LF line ends (a Windows checkout may have CRLF). */
+function actionText() {
+  return readFileSync(fileURLToPath(new URL('../../tools/mcp-app-check/action.yml', import.meta.url)), 'utf8').replace(/\r\n/g, '\n');
+}
+
 // The GitHub Action (tools/mcp-app-check/action.yml): composite, inputs reach the shell only as
 // environment variables, and its run step builds the right command line. The run step is executed
 // here with bash against the in-repo check and a fixture App (render off, nothing installed).
 test('the GitHub Action is composite, keeps ${{ }} out of its scripts, and its run step works', async () => {
   const { parseAction } = await import('../../tools/mcp-app-check/build.mjs');
-  const { spawnSync } = await import('node:child_process');
-  const { writeFileSync, chmodSync } = await import('node:fs');
-  const { fileURLToPath } = await import('node:url');
-  const text = readFileSync(fileURLToPath(new URL('../../tools/mcp-app-check/action.yml', import.meta.url)), 'utf8');
+  const text = actionText();
   assert.match(text, /^runs:\n {2}using: composite$/m);
-  assert.match(text, /NOT published yet/, 'says the npm package must exist first');
+  assert.match(text, /NOT published yet/, 'says the npm package is not published');
   const { inputs, steps } = parseAction(text);
   assert.deepEqual(Object.keys(inputs).sort(), ['args', 'browser', 'calls', 'command', 'package', 'render', 'strict', 'url', 'working-directory']);
   assert.equal(inputs.render, 'true');
@@ -60,6 +71,7 @@ test('the GitHub Action is composite, keeps ${{ }} out of its scripts, and its r
   for (const s of steps) {
     assert.ok(s.run.length > 100, `${s.name} has a script`);
     assert.doesNotMatch(s.run, /\$\{\{/, `${s.name}: inputs reach the script through env only`);
+    assert.doesNotMatch(s.run, /\r/, `${s.name}: no carriage returns reach bash`);
     for (const input of Object.values(s.env)) assert.ok(input in inputs, `${s.name} reads a declared input (${input})`);
   }
   assert.match(steps[1].run, /--format github/);
@@ -71,10 +83,10 @@ test('the GitHub Action is composite, keeps ${{ }} out of its scripts, and its r
     writeFileSync(bin, `#!/bin/sh\nexec "${process.execPath}" "${cli}" "$@"\n`);
     chmodSync(bin, 0o755);
     const fixture = fileURLToPath(new URL('./fixtures/app-check-server.mjs', import.meta.url));
-    const runStep = (over) => {
-      const env = { ...process.env, MCP_APP_CHECK_BIN: bin, APP_CHECK_FIXTURE: 'warn', GITHUB_STEP_SUMMARY: '' };
+    const runStep = (over, extra = {}) => {
+      const env = { ...process.env, MCP_APP_CHECK_BIN: bin, APP_CHECK_FIXTURE: 'warn', GITHUB_STEP_SUMMARY: '', ...extra };
       for (const [k, input] of Object.entries(steps[1].env)) env[k] = over[input] ?? inputs[input];
-      return spawnSync('bash', ['-c', steps[1].run], { encoding: 'utf8', env, timeout: 60_000 });
+      return spawnSync(bashExe(), ['-c', steps[1].run], { encoding: 'utf8', env, timeout: 60_000 });
     };
     const ok = runStep({ command: `"${process.execPath}" "${fixture}"`, render: 'false' });
     assert.equal(ok.status, 0, ok.stdout + ok.stderr);
@@ -85,12 +97,71 @@ test('the GitHub Action is composite, keeps ${{ }} out of its scripts, and its r
     const neither = runStep({ render: 'false' });
     assert.equal(neither.status, 2);
     assert.match(neither.stdout, /Give exactly one of the inputs command or url/);
-    // The install step refuses to run without an explicit package, before npm is touched.
-    const env = { ...process.env, RUNNER_TEMP: dir, GITHUB_ENV: join(dir, 'github-env'), PATH: '/nonexistent' };
-    for (const [k, input] of Object.entries(steps[0].env)) env[k] = inputs[input];
-    const install = spawnSync('/bin/bash', ['-c', steps[0].run], { encoding: 'utf8', env, timeout: 60_000 });
-    assert.equal(install.status, 2, install.stdout + install.stderr);
-    assert.match(install.stdout, /^::error title=mcp-app-check::Set the package input/m);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// With no `package`, the install step uses the check in the action's own repository: what GitHub
+// downloads for `uses: <owner>/tripcanvas/tools/mcp-app-check@<sha>`. npm is a stub here that
+// records how it was called (the real `npm ci` runs in `npm run check:app:package`); the wrapper
+// the step writes then runs this repository's check through the action's run step.
+test('the Action with no package runs the check from its own repository, with no npm package', async () => {
+  const { parseAction } = await import('../../tools/mcp-app-check/build.mjs');
+  const { CHECKER } = await import('../app-check/rules.mjs');
+  const { inputs, steps } = parseAction(actionText());
+  const dir = mkdtempSync(join(tmpdir(), 'mcp-app-check-action-repo-'));
+  try {
+    const stubs = join(dir, 'stubs');
+    mkdirSync(stubs);
+    const npmLog = join(dir, 'npm-calls');
+    // Records its arguments and whether it ran at the repository root (where package-lock.json is).
+    writeFileSync(join(stubs, 'npm'), `#!/usr/bin/env bash\nwhere=elsewhere\nif [ -f package-lock.json ] && [ -f scripts/app-check.mjs ]; then where=repo-root; fi\necho "$where $*" >> "$NPM_LOG"\n`);
+    chmodSync(join(stubs, 'npm'), 0o755);
+    const githubEnv = join(dir, 'github-env');
+    const install = (actionPath, over = {}) => {
+      writeFileSync(githubEnv, '');
+      const env = {
+        ...process.env,
+        PATH: [stubs, dirname(process.execPath), process.env.PATH].join(delimiter),
+        NPM_LOG: npmLog,
+        RUNNER_TEMP: join(dir, 'runner-temp'),
+        GITHUB_ENV: githubEnv,
+        GITHUB_ACTION_PATH: actionPath,
+      };
+      mkdirSync(env.RUNNER_TEMP, { recursive: true });
+      for (const [k, input] of Object.entries(steps[0].env)) env[k] = over[input] ?? inputs[input];
+      return spawnSync(bashExe(), ['-c', steps[0].run], { encoding: 'utf8', env, timeout: 60_000 });
+    };
+    const actionDir = fileURLToPath(new URL('../../tools/mcp-app-check/', import.meta.url));
+    const r = install(actionDir, { render: 'true' });
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    const calls = readFileSync(npmLog, 'utf8').trim().split('\n');
+    assert.equal(calls.length, 1, `one npm call: ${calls.join(' | ')}`);
+    assert.match(calls[0], /^repo-root ci --ignore-scripts\b/, 'npm ci at the repository root, no install scripts');
+    const exported = /^MCP_APP_CHECK_BIN=(.+)$/m.exec(readFileSync(githubEnv, 'utf8'));
+    assert.ok(exported, 'the step exports MCP_APP_CHECK_BIN');
+    const bin = exported[1].trim();
+    assert.ok(existsSync(bin), 'the wrapper exists');
+
+    // The run step with that wrapper: this repository's check, on a fixture App.
+    const fixture = fileURLToPath(new URL('./fixtures/app-check-server.mjs', import.meta.url));
+    const env = { ...process.env, PATH: [dirname(process.execPath), process.env.PATH].join(delimiter), MCP_APP_CHECK_BIN: bin, APP_CHECK_FIXTURE: 'warn', GITHUB_STEP_SUMMARY: '' };
+    for (const [k, input] of Object.entries(steps[1].env)) env[k] = { command: `"${process.execPath}" "${fixture}"`, render: 'false' }[input] ?? inputs[input];
+    const run = spawnSync(bashExe(), ['-c', steps[1].run], { encoding: 'utf8', env, timeout: 60_000 });
+    assert.equal(run.status, 0, run.stdout + run.stderr);
+    assert.match(run.stdout, /^::warning title=MCP App check%3A 1 of 1 tool\(s\) say neither/m);
+    const version = spawnSync(bashExe(), [bin, '--version'], { encoding: 'utf8', env, timeout: 20_000 });
+    assert.equal(version.stdout.trim(), CHECKER.version, version.stderr);
+
+    // An action.yml copied out of its repository has no check next to it: a clear error, no npm.
+    rmSync(npmLog, { force: true });
+    const lone = join(dir, 'lone', 'a', 'b');
+    mkdirSync(lone, { recursive: true });
+    const away = install(lone);
+    assert.equal(away.status, 2, away.stdout + away.stderr);
+    assert.match(away.stdout, /^::error title=mcp-app-check::No check next to this action/m);
+    assert.ok(!existsSync(npmLog), 'npm was not called');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

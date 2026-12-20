@@ -64,10 +64,11 @@ export async function buildPackage(dir = out) {
 /**
  * The steps of action.yml as plain data, enough to run them outside GitHub (the package check does)
  * and to test them: { inputs: { name: default }, steps: [{ name, env: { VAR: input }, run, cwd }] }.
- * Reads only this file's own simple layout; it is not a YAML parser.
+ * Reads only this file's own simple layout; it is not a YAML parser. CRLF line ends (a Windows
+ * checkout with core.autocrlf) are read as LF, so the scripts carry no carriage returns.
  */
 export function parseAction(text) {
-  const lines = text.split('\n');
+  const lines = text.replace(/\r\n/g, '\n').split('\n');
   const inputs = {};
   const steps = [];
   let section = '';

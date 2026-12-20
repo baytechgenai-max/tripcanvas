@@ -10,7 +10,7 @@ open questions on 2026-12-11 (below). Release is blocked on the npm name, the Gi
 organization's name and publishing (Known gaps 2). Not yet run in a real chat host. This file is the single status/progress record — update it in place
 rather than adding new ones.
 
-_Last updated: 2026-12-19 (branch `r4/qa-fix`: the check's QA fixes, see Recent changes; before it, branch `r4/check`: the check's generated arguments, `--json` / `--format github`, a GitHub Action, ext-apps 2.2.0 checks, reruns on the official examples and the portfolio; see Recent changes)._
+_Last updated: 2026-12-20 (branch `r6/trip`: the check from a clone and as a GitHub Action with no npm package; see Recent changes. Before it, 2026-12-19, branch `r4/qa-fix`: the check's QA fixes, see Recent changes; before it, branch `r4/check`: the check's generated arguments, `--json` / `--format github`, a GitHub Action, ext-apps 2.2.0 checks, reruns on the official examples and the portfolio; see Recent changes)._
 
 ## Health
 
@@ -34,7 +34,7 @@ _Last updated: 2026-12-19 (branch `r4/qa-fix`: the check's QA fixes, see Recent 
 | Package | amber | real `npm pack -w backend` (12-12 round 2): 238.2 kB, 15 files, view byte-identical with all three layouts, tarball smoke + examples OK; packed before the server fixes of rounds 2 and 3, so re-pack at release |
 | Web demo | green | live at <https://tripcanvas-30u.pages.dev> (Cloudflare Pages project `tripcanvas`): the real server runs in the page; `npm run web:check` local and `--url` live green (starter trip, presets, re-plan from the view, Explore, typed trip, refused oversized input, axe on the page, no outside requests under CSP `connect-src 'none'`); leak scan clean; host.js 304 kB gzip (budget 360) |
 | Hosted endpoint | off | **Taken down 2026-12-15 01:00 HKT** (security review H1: it shared the account's daily Workers quota with live sites; see `key_decisions/2026-12-15-remote-endpoint.md`). No hosted endpoint is running and none is linked from the docs. While it ran (Cloudflare Workers free plan, 2026-12-15): SDK client check `node infra/remote/check-remote.mjs <url>` passed (initialize, 4 tools, `plan_trip`, the `ui://` view); Host check, 100 kB body cap, ~120 req/min per address plus in-code per-address/global/in-flight caps; free plan stops at 100k requests/day. Redeploy only to an isolated account (`infra/remote/README.md`, `ALLOWED_HOSTS` is now a placeholder). Details: `key_decisions/2026-12-15-remote-endpoint.md` |
-| MCP App check | green | `npm run check:app` (protocol + the view in `AppBridge`, `--strict`): TripCanvas 20/20 on 2026-12-19 (also 20/20 without `--calls`: arguments generated from the schema); `npm run check:app:selftest` 14/14 (13 one-defect views incl. view state and display modes, plus the check's own load-timeout path; run twice on 2026-12-19 under load 50–90: 136 s and 326 s, event-driven, default bounds); 43 offline tests in `scripts/test/app-check*.test.mjs` (args, output formats, the CLI end to end on a stdio fixture, destructive tools, workflow-command injection, no browser / a protocol-breaking server, the package, the Action's steps). Tools with `destructiveHint: true` are not called unless `--call` names them or `--allow-destructive` (QA B-3); every failure path is a finding or the exit-2 error object (`browser` / `internal` codes added). Output for CI: `--json` (versioned, `"version": 1`), `--format github` (annotations + step summary); exit 0 / 1 / 2. ext-apps 2.2.0 checks where an App uses them: entrypoints, display modes, view state (the repo now locks `@modelcontextprotocol/ext-apps` 2.2.0, was 2.0.4). `npm run check:app:package`: the packed 0.2.0 tarball installed in an empty `/tmp` folder passes on TripCanvas, and the GitHub Action's two steps run with bash against it (20/20). Rerun 2026-12-19 on 7 official ext-apps examples and on the portfolio ([docs/APP_CHECK_FINDINGS.md](docs/APP_CHECK_FINDINGS.md): scenario-modeler still throws on an error result; Baton 17/0/0, Vibe Atlas 20/0/0 (was 17/2/0), FounderKit 41/0/0). Not on npm; the Action has never run on GitHub; its `package` input is required (no default while the npm name is unregistered, QA B-8). Other checkers exist (`mcp-app-debug`, MCPJam `apps conformance`): README "How it compares" |
+| MCP App check | green | `npm run check:app` (protocol + the view in `AppBridge`, `--strict`): TripCanvas 20/20 on 2026-12-19 (also 20/20 without `--calls`: arguments generated from the schema); `npm run check:app:selftest` 14/14 (13 one-defect views incl. view state and display modes, plus the check's own load-timeout path; run twice on 2026-12-19 under load 50–90: 136 s and 326 s, event-driven, default bounds); 43 offline tests in `scripts/test/app-check*.test.mjs` (args, output formats, the CLI end to end on a stdio fixture, destructive tools, workflow-command injection, no browser / a protocol-breaking server, the package, the Action's steps). Tools with `destructiveHint: true` are not called unless `--call` names them or `--allow-destructive` (QA B-3); every failure path is a finding or the exit-2 error object (`browser` / `internal` codes added). Output for CI: `--json` (versioned, `"version": 1`), `--format github` (annotations + step summary); exit 0 / 1 / 2. ext-apps 2.2.0 checks where an App uses them: entrypoints, display modes, view state (the repo now locks `@modelcontextprotocol/ext-apps` 2.2.0, was 2.0.4). `npm run check:app:package`: the packed 0.2.0 tarball installed in an empty `/tmp` folder passes on TripCanvas, and the GitHub Action's two steps run with bash against it (20/20). Rerun 2026-12-19 on 7 official ext-apps examples and on the portfolio ([docs/APP_CHECK_FINDINGS.md](docs/APP_CHECK_FINDINGS.md): scenario-modeler still throws on an error result; Baton 17/0/0, Vibe Atlas 20/0/0 (was 17/2/0), FounderKit 41/0/0). Not on npm. From a clone: `npm ci` then `node scripts/app-check.mjs` (README; timed 2026-12-20 from the public repository with an empty npm cache: clone 1.4 s, `npm ci` 3.3 s on Node 24 / 4.3 s on Node 20, a `--render` run on an official example 4.6–5.4 s). The Action runs without npm: `uses: baytechgenai-max/tripcanvas/tools/mcp-app-check@<sha>` with `package` empty runs `npm ci --ignore-scripts` in the copy GitHub downloads and the check from it (2026-12-20); `package` stays optional, never an npm default (QA B-8). Never run on GitHub yet. Other checkers exist (`mcp-app-debug`, MCPJam `apps conformance`): README "How it compares" |
 | Fork skeleton | green | `npm run skeleton:check`: 24 files (2026-12-19), no travel code, typecheck, build, 5 MCP tests and the AppBridge e2e of the generated App, ~15 s |
 | Quick start (D4) | green | CI `quickstart` job, last green on `main` in run 49372930526 (first added on branch `ci/quickstart`, PR #1): the README blocks marked `<!-- quickstart -->` run in order on a fresh ubuntu runner with Node 20 (install, build, both HTTP servers, the demo, web:build, web:check), then the stdio server from the README's config, `/health` and MCP over HTTP, the Host allow-list and the demo page are checked; 7 commands, 4 checks, 28 s. No README bug found. `scripts/quickstart-check.mjs`, `logs/2026-12-15-quickstart.md` |
 | Container | amber | `tripcanvas:rehearsal-2026-12-11-loop4` (260 MB) predates loop 5; not rebuilt (local VM disk 99% full, no Docker commands run). Build context 1.5 MB |
@@ -62,6 +62,20 @@ _Last updated: 2026-12-19 (branch `r4/qa-fix`: the check's QA fixes, see Recent 
   estimates") and its `structuredContent` carries `dataQuality`.
 
 ## Recent changes
+
+- **2026-12-20, the check without npm (branch `r6/trip`)** — the GitHub Action works from this
+  public repository with no npm package: with `package` empty (the default) its install step runs
+  `npm ci --ignore-scripts` in the repository GitHub downloads for
+  `uses: baytechgenai-max/tripcanvas/tools/mcp-app-check@<sha>` and runs `scripts/app-check.mjs`
+  from it (it used to stop with "Set the package input", so the documented workflow could not run
+  as written). `package` (a tarball, or an exact version once published) stays optional; an
+  `action.yml` copied out of the repository stops with a clear error. The README's "Check your
+  MCP App" block is now copy-paste from nothing (clone, `npm ci`, run; Chrome or Chromium; timed).
+  `node scripts/app-check.mjs --help` / `--version` exit 0 (they were "unknown option", exit 2).
+  The Action's test failed on Windows CI (`core.autocrlf` CRLF in `action.yml`): `parseAction`
+  reads CRLF, the tests find Git Bash. Same change in the standalone `mcp_app_check` repository.
+  New tests fail on the old code; `check:app:package` runs the Action's steps with the tarball and
+  with no package (real `npm ci` in a copy of only the files that path needs): both 20/20 on TripCanvas.
 
 - **2026-12-19, QA fixes for the check (branch `r4/qa-fix`)** — destructive tools (explicit
   `destructiveHint: true`) are no longer called with generated arguments or probed (`--call` /
@@ -299,11 +313,15 @@ _Last updated: 2026-12-19 (branch `r4/qa-fix`: the check's QA fixes, see Recent 
    - npm name: `tripcanvas-mcp` is free on npm (registry 404 on 12-15) but not reserved; until it is
      published the docs say not to run `npx tripcanvas-mcp`;
    - clean install from the registry after publishing;
-   - `mcp-app-check` (the check's package) is also unregistered on npm: reserve it before
-     `tools/mcp-app-check/action.yml` is shared anywhere, then give the Action an exact-version
-     default (`key_decisions/2026-12-19-app-check-qa-fixes.md`);
+   - `mcp-app-check` (the check's package) is also unregistered on npm: reserve it. The Action no
+     longer needs it (2026-12-20: with no `package` it runs the check from its own repository) and
+     never installs it by default (`key_decisions/2026-12-19-app-check-qa-fixes.md`);
    - then tag v0.1.0 (the first published version; no bump), publish (`npm publish -w backend`,
      `--provenance` from CI).
+   - **owner-gated (O3):** the public copy of the check here is 0.2.0; the standalone
+     `mcp_app_check` repository (not public) is 0.3.0. Either port 0.3.0 into TripCanvas, or point
+     TripCanvas's README and Action to the standalone repository once it exists. Kept at 0.2.0 here
+     on 2026-12-20 because the checker's own launch (repository, version, timing) is decision O3.
 3. **Rail durations unverified (known gap, shipped as estimates)** — all 54 links in `RAIL_LINKS`
    are from general knowledge; check them against published timetables when web access exists
    (procedure in `data/SCHEMA.md`, "Rail timetable"), then move the graph to `data/`. Night trains, seasonal works and cross-border fares are not modelled; Taiwan, Hong
