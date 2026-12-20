@@ -73,7 +73,12 @@ went wrong. Every finding is PASS / WARN / FAIL with its fix:
   have descriptions and read-only / destructive hints; every string and list in every input has a
   size limit; results carry text for the model **and** `structuredContent` for the view; one field
   over its limit is refused, fast and without echoing the input.
-- **View (`--render`):** it completes `ui/initialize`, draws the result, shows an error result
+- **View (`--render`):** it completes `ui/initialize`, draws **each UI tool's** result (with its `--call`
+  arguments or generated ones; every tool after the first in a fresh load of its view, about a
+  second each), and warns when the view shows a successful result the way it shows one it cannot
+  read: the check first hands it a made-up result in a shape no view knows, and the real result
+  must not leave the view exactly as that did; the view throwing, or logging an error to the host,
+  on a successful result warns too. It shows an error result
   instead of throwing, makes no request a host would block, and logs no console errors. Then it
   is loaded again in a phone-width frame (360 px) with the host context a phone host sends
   (`platform: "mobile"`, touch, the container's width) and must not be wider than its frame (a

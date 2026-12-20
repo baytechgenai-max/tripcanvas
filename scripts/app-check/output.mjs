@@ -15,8 +15,14 @@ export function exitCodeFor(summary, strict = false) {
 
 const MARK = { pass: 'PASS', warn: 'WARN', fail: 'FAIL', skip: 'SKIP' };
 
-/** The plain-text report: one line per finding, details and the fix under warnings and failures. */
-export function report(findings, { verbose = false } = {}) {
+/** What the totals line adds under --strict, so an exit 1 with "0 failed" says why. */
+export const STRICT_NOTE = ' (--strict: warnings fail)';
+
+/**
+ * The plain-text report: one line per finding, details and the fix under warnings and failures,
+ * then the totals (with STRICT_NOTE under `strict`).
+ */
+export function report(findings, { verbose = false, strict = false } = {}) {
   const lines = [];
   for (const f of findings) {
     lines.push(`${MARK[f.level]}  ${f.title}`);
@@ -24,7 +30,7 @@ export function report(findings, { verbose = false } = {}) {
     if (f.fix) lines.push(`      fix: ${f.fix}`);
   }
   const s = summarize(findings);
-  lines.push('', `${s.pass} passed, ${s.warn} warning(s), ${s.fail} failed${s.skip ? `, ${s.skip} skipped` : ''}`);
+  lines.push('', `${s.pass} passed, ${s.warn} warning(s), ${s.fail} failed${s.skip ? `, ${s.skip} skipped` : ''}${strict ? STRICT_NOTE : ''}`);
   return lines.join('\n');
 }
 
@@ -97,9 +103,9 @@ export function githubReport(findings, { strict = false, label = 'MCP App check'
   }
   const s = summarize(findings);
   // The plain report is the only part not escaped as command data: neutralized line by line.
-  lines.push(`::group::${escapeData(`${label}: all ${findings.length} findings`)}`, neutralizeCommands(report(findings, { verbose })), '::endgroup::');
+  lines.push(`::group::${escapeData(`${label}: all ${findings.length} findings`)}`, neutralizeCommands(report(findings, { verbose, strict })), '::endgroup::');
   const verdict = exitCodeFor(s, strict) ? 'failed' : 'passed';
-  lines.push(`${label} ${verdict}: ${s.pass} passed, ${s.warn} warning(s), ${s.fail} failed${s.skip ? `, ${s.skip} skipped` : ''}`);
+  lines.push(`${label} ${verdict}: ${s.pass} passed, ${s.warn} warning(s), ${s.fail} failed${s.skip ? `, ${s.skip} skipped` : ''}${strict ? STRICT_NOTE : ''}`);
   return lines.join('\n');
 }
 
@@ -115,7 +121,7 @@ export function stepSummary({ findings, server, target, strict = false, seconds 
   const lines = [
     `### MCP App check: ${cell(name)} ${verdict}`,
     '',
-    `${s.pass} passed, ${s.warn} warning(s), ${s.fail} failed${s.skip ? `, ${s.skip} skipped` : ''}${seconds !== undefined ? ` in ${seconds} s` : ''}${strict ? ' (--strict: warnings fail)' : ''}.`,
+    `${s.pass} passed, ${s.warn} warning(s), ${s.fail} failed${s.skip ? `, ${s.skip} skipped` : ''}${seconds !== undefined ? ` in ${seconds} s` : ''}${strict ? STRICT_NOTE : ''}.`,
   ];
   const bad = findings.filter((f) => f.level === 'fail' || f.level === 'warn');
   if (bad.length) {

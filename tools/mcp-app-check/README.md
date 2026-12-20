@@ -47,7 +47,12 @@ check did not apply):
   `server/index.d.ts`, `RESOURCE_URI_META_KEY` in `constants.d.ts`), and a host that reads only
   the new key shows no view. Both keys with the same value, as `registerAppTool` writes them for
   older hosts, get no line (on the 20 official ext-apps 2.2.0 examples that run over stdio: none).
-- **View (`--render`):** it completes `ui/initialize`, draws the result, shows an error result
+- **View (`--render`):** it completes `ui/initialize`, draws **each UI tool's** result (with its `--call`
+  arguments or generated ones; every tool after the first in a fresh load of its view, about a
+  second each), and warns when the view shows a successful result the way it shows one it cannot
+  read: the check first hands it a made-up result in a shape no view knows, and the real result
+  must not leave the view exactly as that did; the view throwing, or logging an error to the host,
+  on a successful result warns too. It shows an error result
   instead of throwing, makes no request a host would block, and logs no console errors. Then it
   is loaded again in a phone-width frame (360 px) with the host context a phone host sends
   (`platform: "mobile"`, touch, the container's width) and must not be wider than its frame (a

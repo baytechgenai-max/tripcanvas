@@ -42,7 +42,7 @@ try {
     console.error(`npx ${spec} exited ${run.status}${run.error ? ` (${run.error.message})` : ''} after ${seconds} s`);
     process.exit(1);
   }
-  if (!/^\d+ passed, \d+ warning\(s\), 0 failed$/m.test(run.stdout)) {
+  if (!/^\d+ passed, \d+ warning\(s\), 0 failed(?: \(--strict: warnings fail\))?$/m.test(run.stdout)) {
     console.error('the run did not end with a passing summary line');
     process.exit(1);
   }

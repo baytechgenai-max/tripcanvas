@@ -86,6 +86,11 @@ bridge.onupdatemodelcontext = async (params) => {
 
 const downloads: Json[] = [];
 const displayRequests: Json[] = [];
+// The view's log messages to the host (notifications/message): `npm run check:app` reads the error ones.
+const logs: Json[] = [];
+bridge.addEventListener('loggingmessage', (params) => {
+  logs.push(params as Json);
+});
 bridge.onrequestdisplaymode = async (params) => {
   displayRequests.push(params as Json);
   return { mode: (params as { mode: string }).mode };
@@ -128,6 +133,7 @@ iframe.src = 'view.html';
   downloads,
   displayRequests,
   viewStates,
+  logs,
   /** What the view declared in ui/initialize (its appCapabilities), once it has connected. */
   appCapabilities: () => bridge.getAppCapabilities() ?? null,
   async showJson(name: string, args: Json) {

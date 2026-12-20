@@ -7,6 +7,7 @@
 //
 // Options:
 //   --render              also load the view in the official AppBridge in headless Chrome
+//                         and draw every UI tool's result in it (one page load per tool)
 //   --call <tool>=<json>  arguments for a tool (repeatable); others get arguments from their schema
 //   --calls <file.json>   the same for several tools: { "<tool>": { ...arguments } }
 //   --allow-destructive   also call tools that declare destructiveHint: true with generated
@@ -23,7 +24,7 @@
 // What it checks: the protocol half (scripts/app-check/checks.mjs: a UI tool, the view's MIME
 // type, a self-contained view, size, descriptions, annotations, input limits, text plus
 // structuredContent, oversized input refused) and, with --render, the view half
-// (scripts/app-check/render.mjs: handshake, drawing a result, an error result, network, console).
+// (scripts/app-check/render.mjs: handshake, drawing each UI tool's result, an error result, network, console).
 // Exit status: 0 when nothing failed, 1 when a check failed (or warned, with --strict), 2 when the
 // check could not run (bad usage, no connection, no browser for --render, or an internal error);
 // with --json that is an { error } object, never an empty stdout or a stack trace.
@@ -158,6 +159,28 @@ async function connect(opts) {
   return client;
 }
 
+/**
+ * --render: every UI tool that answered without an error gets its result drawn, with the
+ * arguments it was called with (--call / --calls, or generated). The first gets every render
+ * check; each other one a fresh load of its view in the same browser (render.mjs, `more`). A UI
+ * tool whose call returned an error is listed as not drawn.
+ */
+export async function renderAll({ client, tools, views, results, verbose = false }) {
+  const called = tools.filter((t) => views.has(uiUriOf(t)) && results.has(t.name)).map((t) => ({ t, r: results.get(t.name) }));
+  const ok = called.filter(({ r }) => !r.result.isError);
+  if (!ok.length) return [{ id: 'view-init', level: 'skip', title: 'Render skipped: no UI tool answered without an error (pass --call)', detail: '', fix: '' }];
+  const { renderChecks } = await import('./app-check/render.mjs');
+  const [first, ...rest] = ok;
+  const findings = await renderChecks({
+    client, view: views.get(uiUriOf(first.t)), tool: first.t.name, args: first.r.args, result: first.r.result, verbose,
+    more: rest.map(({ t, r }) => ({ tool: t.name, view: views.get(uiUriOf(t)), args: r.args, result: r.result })),
+  });
+  for (const { t } of called.filter(({ r }) => r.result.isError)) {
+    findings.push({ id: 'view-render', level: 'skip', title: `${t.name}'s result not drawn: its call returned an error`, detail: `pass --call ${t.name}=<json> with arguments it accepts`, fix: '' });
+  }
+  return findings;
+}
+
 async function main() {
   const argv = process.argv.slice(2);
   const info = infoRequest(argv);
@@ -186,14 +209,7 @@ async function main() {
   try {
     const server = client.getServerVersion?.() ?? null;
     const { findings, tools, views, results } = await protocolChecks(client, { calls: opts.calls, allowDestructive: opts.allowDestructive });
-    if (opts.render) {
-      const ok = tools.map((t) => ({ t, r: results.get(t.name) })).find(({ t, r }) => r && !r.result.isError && views.has(uiUriOf(t)));
-      if (!ok) findings.push({ id: 'view-init', level: 'skip', title: 'Render skipped: no UI tool answered without an error (pass --call)', detail: '', fix: '' });
-      else {
-        const { renderChecks } = await import('./app-check/render.mjs');
-        findings.push(...(await renderChecks({ client, view: views.get(uiUriOf(ok.t)), tool: ok.t.name, args: ok.r.args, result: ok.r.result, verbose: opts.verbose })));
-      }
-    }
+    if (opts.render) findings.push(...(await renderAll({ client, tools, views, results, verbose: opts.verbose })));
     const s = summarize(findings);
     const seconds = Number(((performance.now() - t0) / 1000).toFixed(1));
     const exitCode = exitCodeFor(s, opts.strict);

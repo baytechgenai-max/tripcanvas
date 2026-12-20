@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from '../app-check.mjs';
-import { escapeData, escapeProperty, escapeXml, exitCodeFor, githubReport, jsonError, jsonReport, junitReport, neutralizeCommands, stepSummary } from '../app-check/output.mjs';
+import { escapeData, escapeProperty, escapeXml, exitCodeFor, githubReport, jsonError, jsonReport, junitReport, neutralizeCommands, report, stepSummary } from '../app-check/output.mjs';
 import { CHECKER, summarize } from '../app-check/rules.mjs';
 
 const CLI = fileURLToPath(new URL('../app-check.mjs', import.meta.url));
@@ -137,6 +137,20 @@ test('--format junit: one testcase per finding; failures fail, warnings fail onl
 function run(args, env = {}) {
   return spawnSync(process.execPath, [CLI, ...args], { encoding: 'utf8', timeout: 60_000, env: { ...process.env, GITHUB_STEP_SUMMARY: '', ...env } });
 }
+
+// QA 2026-12-20: "19 passed, 2 warning(s), 0 failed" and exit 1 under --strict, with no reason given.
+test('--strict says on the totals line that warnings fail, in text and in the GitHub log', () => {
+  const two = findings.slice(0, 2);
+  assert.equal(report(two).split('\n').at(-1), '1 passed, 1 warning(s), 0 failed');
+  assert.equal(report(two, { strict: true }).split('\n').at(-1), '1 passed, 1 warning(s), 0 failed (--strict: warnings fail)');
+  assert.match(githubReport(two, { strict: true }), /^MCP App check failed: 1 passed, 1 warning\(s\), 0 failed \(--strict: warnings fail\)$/m);
+  const r = run(['--strict', '--', process.execPath, FIXTURE], { APP_CHECK_FIXTURE: 'warn' });
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /^\d+ passed, 1 warning\(s\), 0 failed \(--strict: warnings fail\)$/m);
+  const plain = run(['--', process.execPath, FIXTURE], { APP_CHECK_FIXTURE: 'warn' });
+  assert.equal(plain.status, 0);
+  assert.match(plain.stdout, /^\d+ passed, 1 warning\(s\), 0 failed$/m);
+});
 
 test('end to end: --json on a stdio App, and the exit status for clean, warning and failing Apps', () => {
   const clean = run(['--json', '--', process.execPath, FIXTURE], { APP_CHECK_FIXTURE: 'clean' });
