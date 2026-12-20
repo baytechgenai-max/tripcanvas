@@ -91,6 +91,13 @@ export async function explainStdio(e, w, { command, args = [], verbose = false }
   await wait(w?.stderrDone ?? Promise.resolve(), SETTLE_MS);
   const exited = child && (child.exitCode !== null || child.signalCode !== null);
   const why = e?.message ?? String(e);
+  // On Windows the command goes through cmd.exe, which reports a missing program as exit code 1
+  // and "'x' is not recognized as an internal or external command" instead of ENOENT.
+  if (exited && child.exitCode === 1 && /is not recognized as an internal or external command/.test(w?.tail ?? '')) {
+    out.push(`the command could not start: "${command}" was not found (ENOENT). Check the spelling, that it is installed, and that it is on PATH.`);
+    out.push(`  Command: ${cmd}`);
+    return out.join('\n');
+  }
   if (exited) {
     const how = child.signalCode ? `killed by ${child.signalCode}` : `exit code ${child.exitCode}`;
     out.push(`the server started, then exited before it answered initialize (${how}).`);

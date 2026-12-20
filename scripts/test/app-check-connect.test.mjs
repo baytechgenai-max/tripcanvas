@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { commandLine, explainHttp, lastLines } from '../app-check/connect.mjs';
+import { commandLine, explainHttp, explainStdio, lastLines } from '../app-check/connect.mjs';
 
 const CLI = fileURLToPath(new URL('../app-check.mjs', import.meta.url));
 const dir = mkdtempSync(join(tmpdir(), 'app-check-connect-'));
@@ -140,4 +140,13 @@ test('lastLines and commandLine', () => {
   assert.deepEqual(lastLines('a\n\nb\r\nc\n', 2), { lines: ['b', 'c'], total: 3 });
   assert.equal(commandLine('node', ['dist/server.js', '--port', '3001']), 'node dist/server.js --port 3001');
   assert.equal(commandLine('node', ['my server.js']), 'node "my server.js"');
+});
+
+test('explainStdio: cmd.exe\'s "not recognized" (exit code 1) on Windows is reported as not found', async () => {
+  const child = { exitCode: 1, signalCode: null, once() {} };
+  const tail = "'\"no-such-server\"' is not recognized as an internal or external command,\noperable program or batch file.\n";
+  const text = await explainStdio(new Error('Connection closed'), { child, tail, stderrDone: Promise.resolve() }, { command: 'no-such-server' });
+  assert.match(text, /^the command could not start: "no-such-server" was not found \(ENOENT\)/);
+  const other = await explainStdio(new Error('Connection closed'), { child, tail: 'boom\n', stderrDone: Promise.resolve() }, { command: 'srv' });
+  assert.match(other, /exited before it answered initialize \(exit code 1\)/);
 });
