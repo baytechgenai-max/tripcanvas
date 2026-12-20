@@ -28,6 +28,8 @@ test('the skeleton has the harness, its own name and nothing of the travel domai
     const pkg = JSON.parse(readFileSync(join(out, 'package.json'), 'utf8'));
     assert.equal(pkg.name, 'quiz-app');
     assert.match(pkg.scripts['check:app'], /app-check\.mjs --render --strict -- node backend\/dist\/index\.js/);
+    // The developer loop: rebuild, and the check runs again on the new server and view.
+    assert.match(pkg.scripts['check:app:watch'], /app-check\.mjs --render --watch backend\/dist,frontend\/dist -- node backend\/dist\/index\.js/);
     assert.match(pkg.dependencies['@modelcontextprotocol/ext-apps'], /^\^?\d/);
     assert.match(readFileSync(join(out, 'backend/src/server.ts'), 'utf8'), /ui:\/\/quiz-app\/view\.html/);
     // The host is TripCanvas's own, so the skeleton tests with exactly what TripCanvas tests with.

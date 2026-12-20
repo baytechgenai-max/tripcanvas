@@ -10,6 +10,7 @@ npm run build        # the view (one self-contained HTML file) and the server bu
 npm test             # the server through a real MCP client, in memory
 npm run e2e          # the built view inside a real AppBridge host, in headless Chrome
 npm run check:app    # the MCP App check: protocol, limits, the view in AppBridge (any server)
+npm run check:app:watch  # the same again after every build (npm run build in another terminal), with what changed; Ctrl+C stops
 npm start            # stdio, for desktop clients
 npm run start:http   # Streamable HTTP on http://127.0.0.1:3001/mcp
 ```

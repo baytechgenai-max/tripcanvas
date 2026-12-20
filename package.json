@@ -52,6 +52,8 @@
     "skeleton:check": "node scripts/skeleton-check.mjs",
     "precheck:app": "node scripts/ensure-built.mjs",
     "check:app": "node scripts/app-check.mjs --render --strict --calls scripts/app-check.calls.json -- node backend/dist/index.js",
+    "precheck:app:watch": "node scripts/ensure-built.mjs",
+    "check:app:watch": "node scripts/app-check.mjs --render --calls scripts/app-check.calls.json --watch backend/dist,frontend/dist -- node backend/dist/index.js",
     "check:app:selftest": "node scripts/app-check-selftest.mjs",
     "precheck:app:package": "node scripts/ensure-built.mjs",
     "check:app:package": "node scripts/app-check-package-check.mjs",

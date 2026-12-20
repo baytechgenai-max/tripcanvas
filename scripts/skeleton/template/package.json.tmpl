@@ -15,7 +15,8 @@
     "test": "node --import tsx --test backend/test/*.test.ts",
     "typecheck": "tsc -p backend && tsc -p frontend",
     "e2e": "node scripts/e2e-host.mjs",
-    "check:app": "node scripts/app-check.mjs --render --strict -- node backend/dist/index.js"
+    "check:app": "node scripts/app-check.mjs --render --strict -- node backend/dist/index.js",
+    "check:app:watch": "node scripts/app-check.mjs --render --watch backend/dist,frontend/dist -- node backend/dist/index.js"
   },
   "dependencies": "__DEPENDENCIES__",
   "devDependencies": "__DEV_DEPENDENCIES__"

@@ -25,7 +25,7 @@ const version = (rel) => JSON.parse(readFileSync(join(root, 'node_modules', rel,
 export async function buildPackage(dir = out) {
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(join(dir, 'app-check'), { recursive: true });
-  for (const f of ['args.mjs', 'checks.mjs', 'connect.mjs', 'output.mjs', 'render.mjs', 'rules.mjs']) cpSync(join(root, 'scripts', 'app-check', f), join(dir, 'app-check', f));
+  for (const f of ['args.mjs', 'checks.mjs', 'connect.mjs', 'output.mjs', 'render.mjs', 'rules.mjs', 'watch.mjs']) cpSync(join(root, 'scripts', 'app-check', f), join(dir, 'app-check', f));
   const cli = readFileSync(join(root, 'scripts', 'app-check.mjs'), 'utf8').replaceAll('node scripts/app-check.mjs', 'mcp-app-check');
   writeFileSync(join(dir, 'cli.mjs'), cli);
   chmodSync(join(dir, 'cli.mjs'), 0o755);

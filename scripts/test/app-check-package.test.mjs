@@ -15,7 +15,7 @@ test('the mcp-app-check package is self-contained and runnable without this repo
   const dir = mkdtempSync(join(tmpdir(), 'mcp-app-check-pkg-'));
   try {
     const { pkg } = await buildPackage(dir);
-    for (const f of ['cli.mjs', 'action.yml', 'app-check/args.mjs', 'app-check/checks.mjs', 'app-check/output.mjs', 'app-check/render.mjs', 'app-check/rules.mjs', 'app-check/host.js', 'README.md', 'LICENSE', 'package.json']) {
+    for (const f of ['cli.mjs', 'action.yml', 'app-check/args.mjs', 'app-check/checks.mjs', 'app-check/output.mjs', 'app-check/render.mjs', 'app-check/rules.mjs', 'app-check/watch.mjs', 'app-check/host.js', 'README.md', 'LICENSE', 'package.json']) {
       assert.ok(existsSync(join(dir, f)), `${f} is in the package`);
     }
     assert.equal(pkg.name, 'mcp-app-check');

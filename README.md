@@ -154,6 +154,7 @@ npm install
 npm run build
 npm test             # the server through a real MCP client
 npm run check:app    # the MCP App check with --render --strict (needs Google Chrome)
+npm run check:app:watch   # the check again after every `npm run build`, with what changed
 ```
 
 `create <folder>` writes into a folder that does not exist or is empty; `--name` sets the package

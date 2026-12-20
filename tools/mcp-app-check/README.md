@@ -86,6 +86,7 @@ Playwright's Chromium instead).
 | `--strict` | Warnings fail the run too |
 | `--verbose` | Details for passing checks as well |
 | `--connect-timeout <seconds>` | How long to wait for the server to answer `initialize` (default 30; after 5 s a line on stderr says it is still waiting) |
+| `--watch [paths]` | Run again whenever the server's files or the view build change: by default the folder of the server entry (the first word of the command that is a file), else the comma-separated paths given (`--watch backend/dist,frontend/dist`; needed with `--url`). Each run starts the server afresh and stops it, with any process it started, before the next; `--render` keeps one headless browser for every run; each run ends with what changed since the last one (new problems, fixed ones, how many stayed). A burst of writes is one run (300 ms quiet). Ctrl+C stops everything. Text output only |
 
 ## Destructive tools are not called by default
 

@@ -212,6 +212,25 @@ function firstLine(e) {
 const CHROME_FIX = 'Install Google Chrome, or run `npx playwright-core install chromium` and set APP_CHECK_CHANNEL=chromium; or run without --render.';
 
 /**
+ * Headless Chrome (APP_CHECK_CHANNEL picks another channel). `handleSIGINT: false` when the
+ * caller ends it on Ctrl+C itself (--watch).
+ */
+export async function launchBrowser({ handleSIGINT = true } = {}) {
+  let chromium;
+  try {
+    ({ chromium } = await import('playwright-core'));
+  } catch {
+    throw cannotRun('browser', '--render needs the playwright-core package: npm install playwright-core (and Google Chrome).');
+  }
+  const channel = process.env.APP_CHECK_CHANNEL ?? 'chrome';
+  try {
+    return await chromium.launch({ channel, headless: true, handleSIGINT });
+  } catch (e) {
+    throw cannotRun('browser', `Could not start the browser (channel "${channel}"): ${firstLine(e).replace(/\.?\s*$/, '.')} ${CHROME_FIX}`);
+  }
+}
+
+/**
  * Open the check's host page (which then loads the view in its iframe). Waits for the host
  * script, not the page's load event, so a view whose outside requests never finish does not
  * look like a broken checker; the view's own handshake is timed separately.
@@ -232,14 +251,8 @@ async function openHost(page, base, loadTimeoutMs) {
  * [{ tool, args, result, view }]: each is drawn once more, in a fresh load of its own view in the
  * same browser (one page each, about a second on a quiet machine), and judged by drawCheck.
  */
-export async function renderChecks({ client, view, tool, args, result, more = [], timeoutMs = 15_000, loadTimeoutMs = LOAD_TIMEOUT_MS, verbose = false }) {
+export async function renderChecks({ client, view, tool, args, result, more = [], timeoutMs = 15_000, loadTimeoutMs = LOAD_TIMEOUT_MS, verbose = false, browser: shared }) {
   const findings = [];
-  let chromium;
-  try {
-    ({ chromium } = await import('playwright-core'));
-  } catch {
-    throw cannotRun('browser', '--render needs the playwright-core package: npm install playwright-core (and Google Chrome).');
-  }
   // In this repository the host is bundled from scripts/e2e/host.ts on the fly, so an edit to it
   // counts at once. The standalone package and an install from git (`npx github:...`, whose
   // `prepare` writes it) carry no host.ts, only the prebuilt host.js next to this file.
@@ -286,14 +299,10 @@ export async function renderChecks({ client, view, tool, args, result, more = []
   const OWN = new Set(['/', '/host.js', '/view.html', '/call', '/favicon.ico']);
 
   let browser;
+  let page;
   try {
-    const channel = process.env.APP_CHECK_CHANNEL ?? 'chrome';
-    try {
-      browser = await chromium.launch({ channel, headless: true });
-    } catch (e) {
-      throw cannotRun('browser', `Could not start the browser (channel "${channel}"): ${firstLine(e).replace(/\.?\s*$/, '.')} ${CHROME_FIX}`);
-    }
-    const page = await browser.newPage({ viewport: { width: 900, height: 700 } });
+    browser = shared ?? (await launchBrowser());
+    page = await browser.newPage({ viewport: { width: 900, height: 700 } });
     page.setDefaultTimeout(timeoutMs);
     const errors = []; // console errors and uncaught exceptions, in order
     const uncaught = []; // uncaught exceptions only
@@ -345,7 +354,10 @@ export async function renderChecks({ client, view, tool, args, result, more = []
     }
     return findings;
   } finally {
-    await browser?.close().catch(() => {});
+    // A browser handed in (--watch keeps one between runs) stays open: only this run's page goes.
+    if (shared) await page?.close().catch(() => {});
+    else await browser?.close().catch(() => {});
+    web.closeAllConnections?.();
     await new Promise((r) => web.close(r));
   }
 }

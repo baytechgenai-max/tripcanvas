@@ -10,13 +10,14 @@
 // full 15 s ("never connects"). A run that cannot render at all (no Chrome) is reported as a
 // failed case with the reason, not a stack trace.
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { LOAD_TIMEOUT_MS, renderChecks } from './app-check/render.mjs';
+import { descendants, isAlive } from './app-check/watch.mjs';
 import { MCP_APP_MIME } from './app-check/rules.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -158,9 +159,54 @@ for (const [name, body, status, expect] of only ? [] : e2e) {
   }
 }
 
+// The same loop under --watch: the view is rebuilt to draw both results while the CLI watches it.
+// The second run says it kept the browser of the first, and that the warning is fixed; Ctrl+C
+// leaves no browser or server behind. Waits only on the CLI's output and exit.
+async function watchLoop() {
+  const dir = mkdtempSync(join(tmpdir(), 'app-check-watch-'));
+  const file = join(dir, 'view.html');
+  writeFileSync(file, await view(wordOnly));
+  const cli = spawn(process.execPath, [join(root, 'scripts', 'app-check.mjs'), '--render', '--watch', file, '--call', 'count_words={"text":"one two three"}', '--',
+    process.execPath, join(root, 'scripts', 'test', 'fixtures', 'two-tools-server.mjs')], { env: { ...process.env, APP_CHECK_VIEW: file }, stdio: ['ignore', 'pipe', 'pipe', 'ipc'] });
+  let out = '';
+  let err = '';
+  const exited = new Promise((r) => cli.once('exit', (code) => r(code)));
+  const runsDone = (n) => new Promise((resolve, reject) => {
+    const test = () => (out.match(/^Watching .* for changes/gm) ?? []).length >= n && (cli.stdout.off('data', test), resolve());
+    cli.stdout.on('data', test);
+    exited.then((code) => reject(new Error(`the CLI exited (${code}) before run ${n} ended`)));
+    test();
+  });
+  cli.stdout.on('data', (d) => (out += d));
+  cli.stderr.on('data', (d) => (err += d));
+  try {
+    await runsDone(1);
+    assert.match(out, /^WARN {2}The view does not draw count_words's result/m);
+    writeFileSync(file, await view(both));
+    await runsDone(2);
+    const two = out.slice(out.indexOf('--- Run 2:'));
+    assert.match(two, /^MCP App check: two-tools 1\.0\.0 \(with --render, browser kept from run 1\)$/m);
+    assert.match(two, /^Since run 1: 0 new, 1 fixed, 0 unchanged\n {2}- fixed {2}The view does not draw count_words's result/m);
+    const browser = await descendants(cli.pid);
+    assert.ok(browser.length > 0, 'the browser waits between runs');
+    if (process.platform === 'win32') cli.send('mcp-app-check:stop');
+    else cli.kill('SIGINT');
+    assert.equal(await exited, 0, err);
+    assert.deepEqual(browser.filter(isAlive), [], 'no browser process left after Ctrl+C');
+    console.log('ok   --watch on the same App: the view rebuilt, the browser kept, the warning fixed, nothing left after Ctrl+C');
+  } catch (e) {
+    failed++;
+    console.log(`FAIL --watch on the same App: ${e.message}\n${`${out}\n${err}`.split('\n').map((l) => `     ${l}`).join('\n')}`);
+  } finally {
+    if (cli.exitCode === null) cli.kill('SIGKILL');
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+if (!only) await watchLoop();
+
 // The check's own failure (its host page never loads; here a 1 ms bound) is an error the CLI turns
 // into exit 2 and the --json error object, not an uncaught exception (QA 2026-12-19, B-5).
-const total = only ? cases.filter(([name]) => name.includes(only)).length : cases.length + e2e.length + 1;
+const total = only ? cases.filter(([name]) => name.includes(only)).length : cases.length + e2e.length + 2;
 if (!only) try {
   const html = await view(good);
   const outcome = await renderChecks({

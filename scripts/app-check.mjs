@@ -19,6 +19,10 @@
 //   --strict              exit 1 on warnings as well as failures
 //   --connect-timeout <s> how long to wait for the server to answer initialize (default 30 s);
 //                         after 5 s a line on stderr says it is still waiting
+//   --watch [paths]       run again whenever the server's files change (default: the folder of
+//                         the server entry; else comma-separated paths, e.g. backend/dist,frontend/dist):
+//                         a fresh server each run, the browser kept, and what changed since the
+//                         last run (scripts/app-check/watch.mjs). Ctrl+C stops it all.
 //   --help, --version     print the usage or the version and exit 0
 //
 // What it checks: the protocol half (scripts/app-check/checks.mjs: a UI tool, the view's MIME
@@ -35,6 +39,7 @@ import { protocolChecks } from './app-check/checks.mjs';
 import { CONNECT_TIMEOUT_S, connectWithin, explainHttp, explainStdio, watchServer } from './app-check/connect.mjs';
 import { EXIT, escapeData, escapeProperty, exitCodeFor, githubReport, jsonError, jsonReport, junitReport, neutralizeCommands, report, stepSummary } from './app-check/output.mjs';
 import { CHECKER, summarize, uiUriOf } from './app-check/rules.mjs';
+import { defaultWatchPaths, readWatchOption, reapProbeSiblings, serverEntry, stopProcessTree, watchLoop } from './app-check/watch.mjs';
 
 export { report };
 
@@ -58,7 +63,7 @@ function giveUp(format, code, msg) {
   process.exitCode = EXIT.usage;
 }
 
-const USAGE = 'Usage: node scripts/app-check.mjs [--render] [--call tool=json] [--format text|json|github|junit] [--strict] [--connect-timeout s] -- <command> [args...]\n' +
+const USAGE = 'Usage: node scripts/app-check.mjs [--render] [--call tool=json] [--format text|json|github|junit] [--strict] [--connect-timeout s] [--watch [paths]] -- <command> [args...]\n' +
   '       node scripts/app-check.mjs [options] --url http://127.0.0.1:3001/mcp\n' +
   '       node scripts/app-check.mjs --help | --version';
 
@@ -96,6 +101,11 @@ export function parseArgs(argv) {
     else if (a === '--strict') opts.strict = true;
     else if (a === '--allow-destructive') opts.allowDestructive = true;
     else if (a === '--url') opts.url = own[++i];
+    else if (a === '--watch') {
+      const [paths, used] = readWatchOption(own[i + 1]);
+      opts.watch = [...(opts.watch ?? []), ...paths];
+      i += used;
+    }
     else if (a === '--connect-timeout') {
       const v = own[++i];
       const n = Number(v);
@@ -125,6 +135,10 @@ export function parseArgs(argv) {
     } else throw new Error(`unknown option ${a}`);
   }
   if (!opts.url === !opts.command) throw new Error('give either -- <command> [args...] or --url <url>, not both or neither');
+  if (opts.watch) {
+    if (opts.format !== 'text') throw new Error('--watch prints text: leave out --format / --json');
+    if (opts.url && !opts.watch.length) throw new Error('--watch with --url needs the paths to watch, e.g. --watch src,dist: the check does not start that server');
+  }
   return opts;
 }
 
@@ -143,6 +157,7 @@ async function connect(opts) {
     return client;
   }
   const { StdioClientTransport } = await import('@modelcontextprotocol/client/stdio');
+  if (opts.watch) reapProbeSiblings(StdioClientTransport);
   const transport = new StdioClientTransport({ command: opts.command, args: opts.args, env: process.env, stderr: 'pipe' });
   // Keep the end of the server's stderr and how it exited: when it dies before answering, that is the reason.
   const watch = watchServer(transport);
@@ -165,14 +180,14 @@ async function connect(opts) {
  * check; each other one a fresh load of its view in the same browser (render.mjs, `more`). A UI
  * tool whose call returned an error is listed as not drawn.
  */
-export async function renderAll({ client, tools, views, results, verbose = false }) {
+export async function renderAll({ client, tools, views, results, verbose = false, browser }) {
   const called = tools.filter((t) => views.has(uiUriOf(t)) && results.has(t.name)).map((t) => ({ t, r: results.get(t.name) }));
   const ok = called.filter(({ r }) => !r.result.isError);
   if (!ok.length) return [{ id: 'view-init', level: 'skip', title: 'Render skipped: no UI tool answered without an error (pass --call)', detail: '', fix: '' }];
   const { renderChecks } = await import('./app-check/render.mjs');
   const [first, ...rest] = ok;
   const findings = await renderChecks({
-    client, view: views.get(uiUriOf(first.t)), tool: first.t.name, args: first.r.args, result: first.r.result, verbose,
+    client, view: views.get(uiUriOf(first.t)), tool: first.t.name, args: first.r.args, result: first.r.result, verbose, browser,
     more: rest.map(({ t, r }) => ({ tool: t.name, view: views.get(uiUriOf(t)), args: r.args, result: r.result })),
   });
   for (const { t } of called.filter(({ r }) => r.result.isError)) {
@@ -185,7 +200,7 @@ async function main() {
   const argv = process.argv.slice(2);
   const info = infoRequest(argv);
   if (info === 'help') {
-    console.log(`${USAGE}\n\nChecks an MCP App server (a tool with an in-chat UI): the protocol, and with --render the view in the\nofficial AppBridge in headless Chrome. Options: --render, --call tool=json, --calls file.json,\n--allow-destructive, --format text|json|github|junit (--json), --strict (warnings fail too), --verbose,\n--connect-timeout <seconds> (how long to wait for the answer to initialize; default ${CONNECT_TIMEOUT_S}).\nExit: 0 nothing failed, 1 a check failed, 2 the check could not run.`);
+    console.log(`${USAGE}\n\nChecks an MCP App server (a tool with an in-chat UI): the protocol, and with --render the view in the\nofficial AppBridge in headless Chrome. Options: --render, --call tool=json, --calls file.json,\n--allow-destructive, --format text|json|github|junit (--json), --strict (warnings fail too), --verbose,\n--connect-timeout <seconds> (how long to wait for the answer to initialize; default ${CONNECT_TIMEOUT_S}),\n--watch [paths] (run again on every change; default: the server entry's folder; Ctrl+C stops).\nExit: 0 nothing failed, 1 a check failed, 2 the check could not run.`);
     return;
   }
   if (info === 'version') {
@@ -199,43 +214,19 @@ async function main() {
   } catch (e) {
     return giveUp(format, 'usage', e.message);
   }
+  if (opts.watch) return watchMode(opts);
   let client;
   try {
     client = await connect(opts);
   } catch (e) {
     return giveUp(format, 'connect', `Could not connect: ${e?.message ?? e}`);
   }
-  const t0 = performance.now();
   try {
-    const server = client.getServerVersion?.() ?? null;
-    const { findings, tools, views, results } = await protocolChecks(client, { calls: opts.calls, allowDestructive: opts.allowDestructive });
-    if (opts.render) findings.push(...(await renderAll({ client, tools, views, results, verbose: opts.verbose })));
-    const s = summarize(findings);
-    const seconds = Number(((performance.now() - t0) / 1000).toFixed(1));
-    const exitCode = exitCodeFor(s, opts.strict);
-    const target = opts.url ? { url: opts.url } : { command: opts.command, args: opts.args };
+    const r = await checkAll(opts, client);
     if (answered) return;
     answered = true;
-    if (opts.format === 'json') {
-      console.log(JSON.stringify(jsonReport({ target, server, options: opts, findings, seconds, exitCode }), null, 2));
-    } else if (opts.format === 'junit') {
-      console.log(junitReport({ findings, server, target, strict: opts.strict, seconds }));
-    } else if (opts.format === 'github') {
-      console.log(githubReport(findings, { strict: opts.strict, verbose: opts.verbose }));
-      console.log(`${seconds} s`);
-      if (process.env.GITHUB_STEP_SUMMARY) {
-        try {
-          appendFileSync(process.env.GITHUB_STEP_SUMMARY, stepSummary({ findings, server, target, strict: opts.strict, seconds }));
-        } catch (e) {
-          console.error(`Could not write the step summary: ${e?.message ?? e}`);
-        }
-      }
-    } else {
-      console.log(`MCP App check: ${server ? `${server.name} ${server.version ?? ''}`.trim() : opts.url ?? opts.command}${opts.render ? ' (with --render)' : ''}\n`);
-      console.log(report(findings, opts));
-      console.log(`${seconds} s`);
-    }
-    process.exitCode = exitCode;
+    printReport(opts, r);
+    process.exitCode = r.exitCode;
   } catch (e) {
     // No browser for --render, or something stopped the check (the server broke the protocol,
     // a bug here): the documented error, exit 2, never a stack trace instead of the report.
@@ -245,9 +236,112 @@ async function main() {
   }
 }
 
+/** Every check on a connected client: { findings, server, target, seconds, exitCode }. */
+async function checkAll(opts, client, { browser } = {}) {
+  const t0 = performance.now();
+  const server = client.getServerVersion?.() ?? null;
+  const { findings, tools, views, results } = await protocolChecks(client, { calls: opts.calls, allowDestructive: opts.allowDestructive });
+  if (opts.render) findings.push(...(await renderAll({ client, tools, views, results, verbose: opts.verbose, browser })));
+  const seconds = Number(((performance.now() - t0) / 1000).toFixed(1));
+  const target = opts.url ? { url: opts.url } : { command: opts.command, args: opts.args };
+  return { findings, server, target, seconds, exitCode: exitCodeFor(summarize(findings), opts.strict) };
+}
+
+/** The report in --format. `note` is added to the text title (--watch). */
+function printReport(opts, { findings, server, target, seconds }, { note = '' } = {}) {
+  if (opts.format === 'json') {
+    console.log(JSON.stringify(jsonReport({ target, server, options: opts, findings, seconds, exitCode: exitCodeFor(summarize(findings), opts.strict) }), null, 2));
+  } else if (opts.format === 'junit') {
+    console.log(junitReport({ findings, server, target, strict: opts.strict, seconds }));
+  } else if (opts.format === 'github') {
+    console.log(githubReport(findings, { strict: opts.strict, verbose: opts.verbose }));
+    console.log(`${seconds} s`);
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      try {
+        appendFileSync(process.env.GITHUB_STEP_SUMMARY, stepSummary({ findings, server, target, strict: opts.strict, seconds }));
+      } catch (e) {
+        console.error(`Could not write the step summary: ${e?.message ?? e}`);
+      }
+    }
+  } else {
+    const extras = [opts.render && 'with --render', note].filter(Boolean).join(', ');
+    console.log(`MCP App check: ${server ? `${server.name} ${server.version ?? ''}`.trim() : opts.url ?? opts.command}${extras ? ` (${extras})` : ''}\n`);
+    console.log(report(findings, opts));
+    console.log(`${seconds} s`);
+  }
+}
+
+/** Set while --watch runs: a late error from one run's server must not end the watching. */
+let watching = false;
+
+/**
+ * --watch: the check again after every change (scripts/app-check/watch.mjs), each run on a fresh
+ * server that is stopped with everything it started before the report's diff is printed; under
+ * --render one headless Chrome serves every run. Ends on Ctrl+C with exit 0.
+ */
+async function watchMode(opts) {
+  watching = true;
+  const entry = opts.command ? serverEntry(opts) : undefined;
+  const paths = opts.watch.length ? opts.watch : defaultWatchPaths(opts);
+  let browser;
+  let browserRun = 0;
+  let current;
+  const stopServer = (client) => stopProcessTree(client.transport?._process, { close: () => client.close() });
+  const runOnce = async ({ run }) => {
+    let client;
+    try {
+      client = await connect(opts);
+    } catch (e) {
+      console.log(`Could not connect: ${e?.message ?? e}`);
+      return undefined;
+    }
+    current = client;
+    try {
+      let note = '';
+      if (opts.render) {
+        if (browser?.isConnected()) note = `browser kept from run ${browserRun}`;
+        else {
+          const { launchBrowser } = await import('./app-check/render.mjs');
+          browser = await launchBrowser({ handleSIGINT: false });
+          browserRun = run;
+        }
+      }
+      const r = await checkAll(opts, client, { browser });
+      await stopServer(client);
+      printReport(opts, r, { note });
+      return r.findings;
+    } catch (e) {
+      await stopServer(client);
+      console.log(e?.code === 'browser' ? e.message : `The check stopped: ${e?.message ?? e}`);
+      return undefined;
+    } finally {
+      current = undefined;
+    }
+  };
+  try {
+    await watchLoop({
+      paths,
+      entry,
+      runOnce,
+      stop: async () => {
+        if (current) await stopServer(current);
+        await browser?.close().catch(() => {});
+      },
+    });
+  } catch (e) {
+    return giveUp(opts.format, 'usage', e?.message ?? String(e));
+  }
+  // Leave once stdout is written: nothing of the server or the browser is left to wait for.
+  process.stdout.write('', () => process.exit(0));
+}
+
 /** Last resort for failures outside main's own try (a transport error thrown later, say). */
 function onUncaught(e) {
   const format = formatOf(process.argv.slice(2));
+  if (watching) {
+    console.error(`MCP App check: ${e?.message ?? e} (still watching)`);
+    return;
+  }
   if (answered) {
     console.error(`MCP App check: after the report: ${format === 'github' ? neutralizeCommands(String(e?.message ?? e)) : e?.message ?? e}`);
     return;
