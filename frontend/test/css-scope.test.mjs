@@ -1,7 +1,7 @@
 // Style isolation between layouts, checked on the source files:
 //  - every rule in themes/<id>.css is scoped to that theme's panel, so it cannot style another layout;
 //  - style.css (the shared base) styles only tokens, page chrome, focus rings and the shared
-//    components from ui/dom.ts and ui/reorder.ts, so a new layout inherits none of Classic's (or any theme's) look;
+//    components from ui/dom.ts, ui/reorder.ts and ui/live.ts, so a new layout inherits none of Classic's (or any theme's) look;
 //  - every theme module is registered in the app and in scripts/themes.mjs (preview, layout, a11y).
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -100,7 +100,7 @@ for (const file of readdirSync(themeDir).filter((f) => f.endsWith('.css'))) {
 
 test('style.css styles only tokens, chrome, focus rings and the shared ui/dom.ts components', () => {
   // Classes main.ts or ui/dom.ts put in the document for every theme. Anything else is a theme's.
-  const shared = new Set(['globe', 'toast', 'show', 'busy', 'fs', 'panel', 'seg', 'on', 'themepick', 'empty', 'sr-only', 'skeleton', 'live', 'sk', 'sk-line', 'sk-title', 'sk-row', 'sk-pill', 'sk-card', 'mv', 'grip', 'dragging']);
+  const shared = new Set(['globe', 'toast', 'show', 'busy', 'fs', 'panel', 'seg', 'on', 'themepick', 'empty', 'sr-only', 'skeleton', 'live', 'sk', 'sk-line', 'sk-title', 'sk-row', 'sk-pill', 'sk-card', 'mv', 'grip', 'dragging', 'livecard', 'livehead', 'livebadge', 'livelist', 'livesrc']);
   const list = selectors(readFileSync(join(src, 'style.css'), 'utf8'));
   const foreign = list.filter((s) => (s.match(/\.[\w-]+/g) ?? []).some((c) => !shared.has(c.slice(1))));
   assert.deepEqual(foreign, [], 'style.css styles classes a theme owns: move these rules into themes/<id>.css');

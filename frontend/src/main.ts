@@ -8,6 +8,7 @@ import { isAutomatic, rememberTheme, reorderEnabled, resolveTheme } from './ui/c
 import { h, money } from './ui/dom';
 import { kindOf, markOf, pickFocus } from './ui/focus';
 import { describeLeg } from './ui/legs';
+import { liveArgs } from './ui/live';
 import type { FocusItem, FocusMark } from './ui/focus';
 import { readModel } from './ui/model';
 import { planMove } from './ui/reorder';
@@ -258,7 +259,7 @@ function replan(patch: Record<string, unknown>): void {
     queued = () => replan(patch);
     return;
   }
-  if (current?.kind === 'trip') void callPlan({ ...current.trip.request, ...patch });
+  if (current?.kind === 'trip') void callPlan({ ...current.trip.request, ...liveArgs(current.trip), ...patch });
 }
 
 /** Re-plan with a stop or a day moved (the reorder switch); waits like a re-plan when busy. */
@@ -269,7 +270,7 @@ function move(m: MoveRequest): void {
   }
   if (current?.kind !== 'trip') return;
   const planned = planMove(current.trip, m);
-  if (planned) void callPlan({ ...current.trip.request, order: planned.order }, planned);
+  if (planned) void callPlan({ ...current.trip.request, ...liveArgs(current.trip), order: planned.order }, planned);
 }
 
 async function exportTrip(format: 'ics' | 'markdown'): Promise<void> {

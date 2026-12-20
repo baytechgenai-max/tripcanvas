@@ -1,5 +1,6 @@
 import { DISCLAIMER, fmtDate, h, MAX_DAYS, money, monthName, price, segmented, showOnGlobe, themePicker } from '../ui/dom';
 import type { Child } from '../ui/dom';
+import { liveCard } from '../ui/live';
 import { dayDrag, dayMover, stopDrag, stopMover } from '../ui/reorder';
 import type { Theme, ThemeActions, ViewModel } from '../ui/types';
 import './timeline.css';
@@ -275,6 +276,7 @@ function buildTrip(t: Trip, actions: ThemeActions, container: HTMLElement): Chil
       controls,
     ),
     budgetLine(t),
+    liveCard(t),
     actionsBar(t, actions, container),
     t.cities.length > 1 ? cityStrip(t, actions) : null,
   ];

@@ -1,5 +1,6 @@
 import { DISCLAIMER, fmtDate, h, MAX_DAYS, money, monthName, price, segmented, showOnGlobe, themePicker } from '../ui/dom';
 import type { Child } from '../ui/dom';
+import { liveCard } from '../ui/live';
 import { dayDrag, dayMover, stopDrag, stopMover } from '../ui/reorder';
 import type { Theme, ThemeActions, ViewModel } from '../ui/types';
 import './compact.css';
@@ -249,6 +250,7 @@ function renderTrip(container: HTMLElement, t: Trip, actions: ThemeActions): voi
     h('div', { class: 'cp-top' }, h('h1', {}, t.title), themePicker(actions)),
     h('p', { class: 'sub' }, sub),
     budgetCard(t),
+    liveCard(t),
     controls,
     t.cities.length > 1
       ? h(

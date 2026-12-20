@@ -1,6 +1,7 @@
 import type { BudgetTier, ExploreResult, Pace, Trip } from '../../../backend/src/types';
 import { DISCLAIMER, fmtDate, h, MAX_DAYS, money, monthName, price, segmented, showOnGlobe, themePicker } from '../ui/dom';
 import type { Child } from '../ui/dom';
+import { liveCard } from '../ui/live';
 import { dayDrag, dayMover, stopDrag, stopMover } from '../ui/reorder';
 import type { Theme, ThemeActions } from '../ui/types';
 import './classic.css';
@@ -166,6 +167,7 @@ function renderTrip(container: HTMLElement, t: Trip, actions: ThemeActions): voi
     h('p', { class: 'sub' }, sub),
     controls,
     budgetCard(t),
+    liveCard(t),
     actionsBar(t, actions, container.dataset.fs === 'true'),
     t.cities.length > 1 ? cityStrip(t, actions) : null,
   ];
