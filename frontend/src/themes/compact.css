@@ -470,3 +470,9 @@
     -webkit-print-color-adjust: exact;
   }
 }
+
+/* Phones (and any touch screen): every button and menu in the panel is a 44 px touch target. */
+@media (max-width: 520px), (pointer: coarse) {
+  .panel[data-theme-id='compact'] button,
+  .panel[data-theme-id='compact'] select { min-height: 44px; min-width: 44px; }
+}

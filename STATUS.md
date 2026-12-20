@@ -63,6 +63,17 @@ _Last updated: 2026-12-20 (branch `r7c/check`: the check with no clone via `npx 
 
 ## Recent changes
 
+- **2026-12-20, accessibility of the web demo (branch `r8/a11y`)** — audit of tripcanvas-30u.pages.dev at 390 and
+  1280 px, light and dark, axe-core inside the view's iframe too. Fixed: **touch targets on phones** (63 controls in the
+  view under 44 px: remove buttons 23x22, day steppers 50x23, switches 27 px tall; the page's inputs 31 px, buttons
+  34-36 px, the "What the model sees" toggle 20 px; now 44 px under 520 px wide or on any coarse pointer, all three
+  layouts); **the globe canvas had a name but no role** (screen readers may skip a bare `<canvas>`; now
+  `role="application"`, `aria-roledescription="globe"`); **"+1 day in Osaka" was named "One more day in Osaka"**
+  (axe `label-content-name-mismatch`, WCAG 2.5.3; now the visible text is the name); explicit focus rings on the
+  page's inputs. Already fine: Tab reaches every control, no trap, reduced motion stops the globe (0 frames in 2 s).
+  `web:check` gains a phone pass (44 px targets in page and view, globe role and name, label in name) that fails
+  against the live demo; `web:check` OK, `test:ui` 98/98, `test:scripts` 109/109, typecheck, `a11y` OK,
+  `layout` OK (128 cases). `logs/2026-12-20-r8-a11y.md`
 - **2026-12-20, the check with no clone (branch `r7c/check`)** — `npx -y github:baytechgenai-max/tripcanvas#<commit> --render -- <server command>`
   installs only the check from git (npm runs `npm install` and `prepare` in its temporary clone,
   then packs the root package's `files`), about 8 s from an empty npm cache; CI runs the same from

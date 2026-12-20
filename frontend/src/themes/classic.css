@@ -87,3 +87,9 @@
   :where(.panel[data-theme-id='classic']) .budget { break-inside: avoid; border-color: #bbb; }
   :where(.panel[data-theme-id='classic']) .bar { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+
+/* Phones (and any touch screen): every button and menu in the panel is a 44 px touch target. */
+@media (max-width: 520px), (pointer: coarse) {
+  .panel[data-theme-id='classic'] button,
+  .panel[data-theme-id='classic'] select { min-height: 44px; min-width: 44px; }
+}

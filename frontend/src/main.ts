@@ -20,6 +20,9 @@ import type { ThemeActions, ViewModel } from './ui/types';
 const root = document.getElementById('app')!;
 const canvas = h('canvas', {
   class: 'globe',
+  // A role, so screen readers announce the name; "application" hands them the arrow keys.
+  role: 'application',
+  'aria-roledescription': 'globe',
   'aria-label': 'Globe showing the trip. Arrow keys rotate it, plus and minus zoom, N and P step through the cities.',
 }) as HTMLCanvasElement;
 const panel = h('div', { class: 'panel' });

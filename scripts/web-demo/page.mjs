@@ -47,6 +47,12 @@ export function demoPage({ inBrowser = false, sights, cities } = {}) {
   summary { cursor: pointer; font-weight: 600; }
   pre { white-space: pre-wrap; word-break: break-word; background: var(--code); border-radius: 8px; padding: 8px; margin: 6px 0 4px; font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 320px; overflow: auto; }
   .small { font-size: 12px; margin: 8px 0 0; }
+  input:focus-visible, input:focus-within, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* Phones (and any touch screen): 44 px touch targets. */
+  @media (max-width: 520px), (pointer: coarse) {
+    input, button { min-height: 44px; }
+    summary { padding: 12px 0; }
+  }
 </style>
 </head>
 <body>

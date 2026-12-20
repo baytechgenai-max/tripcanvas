@@ -189,6 +189,45 @@ try {
   await page.emulateMedia({ colorScheme: 'light' });
   console.log('demo page: axe-core, no violations in light or dark');
 
+  // Phones: every control in the page and in the view is a 44 px touch target (links inside a
+  // sentence are exempt, WCAG 2.5.8), the globe canvas has a role and a name, and no button's
+  // accessible name leaves out its visible text (WCAG 2.5.3, axe label-content-name-mismatch).
+  const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+  phone.setDefaultTimeout(20_000);
+  await phone.goto(`${base}/`);
+  await phone.waitForFunction(() => window.host && window.HOST_SERVER);
+  const phoneView = () => phone.frames().find((f) => f.parentFrame() === phone.mainFrame() && /\/view(\.html)?$/.test(new URL(f.url()).pathname));
+  await phone.waitForFunction(() => document.getElementById('view'));
+  let pv;
+  for (let i = 0; i < 100 && !pv; i++) { pv = phoneView(); if (!pv) await phone.waitForTimeout(100); }
+  await pv.waitForFunction(() => /^8 days: Tokyo/.test(document.querySelector('h1')?.textContent ?? ''));
+  await pv.waitForFunction(() => !document.getElementById('app').classList.contains('busy'));
+  const smallTargets = () => {
+    const out = [];
+    for (const el of document.querySelectorAll('a[href], button, input, select, textarea, summary, [role=button], [tabindex]:not([tabindex="-1"])')) {
+      const r = el.getBoundingClientRect();
+      const st = getComputedStyle(el);
+      if (r.width === 0 || r.height === 0 || st.visibility === 'hidden' || el.closest('[hidden]')) continue;
+      if (el.tagName === 'A' && st.display === 'inline') continue;
+      if (el.tagName === 'INPUT' && el.type === 'file') continue;
+      if (el.tagName === 'CANVAS') continue;
+      if (r.width < 44 || r.height < 44) out.push(`${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''} "${(el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 24)}" ${Math.round(r.width)}x${Math.round(r.height)}`);
+    }
+    return out;
+  };
+  const smallPage = await phone.evaluate(smallTargets);
+  const smallView = await pv.evaluate(smallTargets);
+  assert.deepEqual([...smallPage, ...smallView.map((x) => `view: ${x}`)], [], 'phone (390 px): controls under 44 px');
+  const globe = await pv.evaluate(() => { const c = document.querySelector('canvas.globe'); return c && { role: c.getAttribute('role'), name: c.getAttribute('aria-label') ?? '' }; });
+  assert.ok(globe && globe.role && globe.name.length > 10, `the globe canvas needs a role and a name, got ${JSON.stringify(globe)}`);
+  await pv.evaluate(readFileSync(join(root, 'node_modules', 'axe-core', 'axe.min.js'), 'utf8'));
+  const mismatch = await pv.evaluate(async () =>
+    (await window.axe.run(document, { runOnly: ['label-content-name-mismatch'] })).violations.flatMap((v) => v.nodes.map((n) => n.target.join(' '))),
+  );
+  assert.deepEqual(mismatch, [], `buttons whose name leaves out their visible text: ${mismatch.join(', ')}`);
+  await phone.close();
+  console.log('phone (390 px): every control at least 44 px, globe canvas named with a role, labels in names');
+
   if (shot) {
     await page.fill('#dest', 'Tokyo, Kyoto, Osaka');
     await page.fill('#int', 'food');

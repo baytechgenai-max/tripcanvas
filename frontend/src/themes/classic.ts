@@ -101,7 +101,7 @@ function actionsBar(t: Trip, actions: ThemeActions, isFullscreen: boolean): HTML
     { class: 'actions' },
     removed ? h('button', { type: 'button', class: 'ghost', onclick: () => actions.replan({ excludePois: [] }) }, `Undo ${removed} removal${removed === 1 ? '' : 's'}`) : null,
     t.totalDays < 60
-      ? h('button', { type: 'button', class: 'ghost', 'aria-label': `One more day in ${last.name}`, onclick: addDay }, `+1 day in ${last.name}`)
+      ? h('button', { type: 'button', class: 'ghost', onclick: addDay }, `+1 day in ${last.name}`)
       : null,
     h('button', { type: 'button', class: 'ghost', onclick: () => actions.exportTrip('ics') }, 'Calendar (.ics)'),
     h('button', { type: 'button', class: 'ghost', onclick: () => actions.exportTrip('markdown') }, 'Markdown'),
