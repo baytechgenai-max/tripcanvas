@@ -144,7 +144,7 @@ AppBridge test harness, and `npm run skeleton:check` proves that skeleton builds
 **Plan a trip on a live globe, inside your AI chat.** Ask for a trip and get a day-by-day
 itinerary, a route on a draggable globe and a budget you can retune with one tap, built to render
 right in the conversation in MCP Apps hosts (so far tested in the official AppBridge in headless
-Chrome, not yet in a real chat app). No API keys. No accounts. No network calls. It plans from a
+Chrome and run by a robot in MCP Inspector and Open WebUI; not yet in Claude, ChatGPT or VS Code). No API keys. No accounts. No network calls. It plans from a
 curated offline dataset.
 
 | Plan a trip | Explore where to go |
@@ -176,7 +176,8 @@ against a source; the other sights and all train times are estimates (see [About
 
 - **It is an app, not a wall of text.** Built on the open [MCP Apps](https://github.com/modelcontextprotocol/ext-apps)
   standard, made for hosts that support MCP Apps. So far the view has been tested in the official
-  `AppBridge` in headless Chrome (see [the check](#check-your-mcp-app-in-one-command)), not yet in a real chat host.
+  `AppBridge` in headless Chrome (see [the check](#check-your-mcp-app-in-one-command)) and run by a robot in MCP
+  Inspector and Open WebUI; not yet in Claude, ChatGPT or VS Code.
 - **Zero setup.** 66 cities and 888 points of interest ship in the repo as plain JSON. Nothing to
   sign up for, nothing to rate-limit.
 - **The UI talks back.** Switch budget tier, pace or how you travel between cities (train or the
