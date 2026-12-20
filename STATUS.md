@@ -78,6 +78,7 @@ _Last updated: 2026-12-21 (branch `r11/trip-cities`: 20 more cities for multi-ci
 
 ## Recent changes
 
+- **2026-12-21, `setup --write copilot` and an opt-in `--vscode-file root` (branch `r14/setup`)** — GitHub Copilot CLI joins the hosts (`$COPILOT_HOME` or `~/.copilot/mcp-config.json`; a terminal, tools answer in text) and `--vscode-file root` writes VS Code's project-root `.mcp.json` (its docs deprecate `.vscode/mcp.json`, removal February 2027); default writes unchanged, same guarantees, sources cited in `setup-write.ts`, neither app run.
 - **2026-12-21, connect it in one line: `setup` (branch `r13/trip-setup`)** — no more hand-edited
   JSON. `npx -y github:baytechgenai-max/tripcanvas#main setup` (or `node backend/dist/index.js
   setup` in a clone) prints the config for Claude Desktop, VS Code, Claude Code, Codex, Cursor and
