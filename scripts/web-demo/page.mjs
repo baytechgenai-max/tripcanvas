@@ -81,7 +81,7 @@ export function demoPage({ inBrowser = false, sights, cities } = {}) {
   </details>
   <iframe id="view" title="TripCanvas" sandbox="allow-scripts"></iframe>
   <p class="small">Data: ${facts}. Check prices, opening days and timetables before you travel.</p>
-  <p class="small">Open source (MIT): <a href="https://github.com/baytechgenai-max/tripcanvas" rel="noopener">TripCanvas on GitHub</a>. Fork it to build your own MCP App.</p>
+  <p class="small">Open source (MIT): <a href="https://github.com/baytechgenai-max/tripcanvas" rel="noopener">TripCanvas on GitHub</a>. Fork it to build your own MCP App. The same repository holds <a href="https://github.com/baytechgenai-max/tripcanvas#check-your-mcp-app-in-one-command" rel="noopener">mcp-app-check</a>, which tests any MCP App server the way a host would.</p>
 </main>
 <script>
   window.HOST_THEME = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
