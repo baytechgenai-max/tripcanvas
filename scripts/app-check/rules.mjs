@@ -120,13 +120,21 @@ export function overLimitArgs(schema, base = {}) {
 /**
  * What a view loads from outside itself. A `ui://` resource has no origin, so a relative `src`
  * or `href` points nowhere, and an absolute one is blocked by the host's CSP unless the resource
- * declares the domain in `_meta.ui.csp`.
+ * declares the domain in `_meta.ui.csp`. Only real tags count: a browser does not parse tags in
+ * the text of a `<script>`, `<style>`, `<textarea>` or `<title>`, or in a comment, so a
+ * `<script src=react>` in a code comment loads nothing (open-mcp-apps 0.10.1, 2026-12-20).
  */
 export function viewReferences(html) {
   const absolute = new Set();
   const relative = new Set();
+  const styles = [];
+  const markup = html.replace(RAW_TEXT, (m, open, tag, body, close) => {
+    if (!open) return ' ';
+    if (tag.toLowerCase() === 'style') styles.push(body);
+    return `${open}${close}`;
+  });
   const attr = /<(script|link|img|iframe|source|video|audio)\b[^>]*?\s(src|href)\s*=\s*(["']?)([^"'\s>]+)\3/gi;
-  for (const m of html.matchAll(attr)) {
+  for (const m of markup.matchAll(attr)) {
     const tag = m[1].toLowerCase();
     const value = m[4];
     if (tag === 'link' && !/\brel\s*=\s*["']?(stylesheet|preload|modulepreload|icon)/i.test(m[0])) continue;
@@ -134,9 +142,13 @@ export function viewReferences(html) {
     if (/^(https?:)?\/\//i.test(value)) absolute.add(value.startsWith('//') ? `https:${value}` : value);
     else relative.add(value);
   }
-  for (const m of html.matchAll(/@import\s+(?:url\()?\s*["']?(https?:\/\/[^"')\s;]+)/gi)) absolute.add(m[1]);
+  const css = styles.join('\n').replace(/\/\*[\s\S]*?\*\//g, ' ');
+  for (const m of css.matchAll(/@import\s+(?:url\()?\s*["']?(https?:\/\/[^"')\s;]+)/gi)) absolute.add(m[1]);
   return { absolute: [...absolute], relative: [...relative] };
 }
+
+/** A comment, or a raw-text element with its text (the tokenizer reads them left to right). */
+const RAW_TEXT = /<!--[\s\S]*?-->|(<(script|style|textarea|title)\b[^>]*>)([\s\S]*?)(<\/\2\s*>|$)/gi;
 
 /** Origins a resource's `_meta.ui.csp` lets the view reach. */
 export function declaredDomains(content) {

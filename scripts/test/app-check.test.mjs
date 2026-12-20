@@ -87,6 +87,23 @@ test('viewReferences separates relative paths from outside URLs and ignores inli
   assert.deepEqual(viewReferences('<script>const a = 1</script><div>hi</div>'), { absolute: [], relative: [] });
 });
 
+// In the wild (2026-12-20): open-mcp-apps 0.10.1 ships a view whose inline script has the comment
+// "the inline code after a <script src=react> expects React": a tag in script text loads nothing.
+test('viewReferences counts only real tags, not tags in script or style text or in comments', () => {
+  const html = `<!doctype html><title>a <img src="/t.png"></title>
+    <script type="module">// the inline code after a <script src=react> expects React
+      const tpl = '<link rel="stylesheet" href="/x.css">'; /* @import url("https://no.example.com/a.css"); */</script>
+    <!-- <script src="./old.js"></script> -->
+    <textarea><img src="/typed.png"></textarea>
+    <style>/* @import url("https://commented.example.com/c.css"); */ .a { color: red } @import url("https://fonts.example.net/f.css");</style>
+    <script src="./real.js"></script><img src="https://img.example.org/a.png">`;
+  const refs = viewReferences(html);
+  assert.deepEqual(refs.relative, ['./real.js']);
+  assert.deepEqual(refs.absolute.sort(), ['https://fonts.example.net/f.css', 'https://img.example.org/a.png']);
+  // An unclosed script swallows the rest of the document, as in a browser.
+  assert.deepEqual(viewReferences('<script>let a = 1; <img src="/x.png">'), { absolute: [], relative: [] });
+});
+
 test('isDeclared matches exact hosts and *.domain wildcards only', () => {
   assert.ok(isDeclared('https://api.example.com/x', ['https://api.example.com']));
   assert.ok(isDeclared('https://a.b.example.com/x', ['*.example.com']));
