@@ -1,5 +1,5 @@
 {
- "about": "Where each fact in the cities added on 2026-12-21 came from (logs/2026-12-21-r11-new-cities.md). Coordinates: the Wikipedia article primary coordinates (or Wikidata P625); three sights were then moved to the Wikidata point by a reviewed correction (scripts/verify/corrections.json). Climate: Open-Meteo Historical Weather API (ERA5 reanalysis), daily maximum temperature averaged per month over 2015-2024; rainy day = at least 1 mm of precipitation, mean days per month. Daily costs: the tiers of an anchor city already in the dataset, scaled by the World Bank price level of private consumption (PA.NUS.PRVT.PP / PA.NUS.FCRF, 2024) of the two countries; the anchor tiers are themselves planning estimates. Sight costs and closing days: the sight's listing on English Wikivoyage (price and hours, converted to USD at the exchangerate-api.com open rates of 2026-12-20), 0 for public places with no admission, or an editorial estimate where no source was found (marked estimate). On 2026-12-21 (branch r13/trip-data) 19 estimates were replaced by the adult admission on the sight's official site (retrieved that day) or a dated Wikivoyage listing on another page (a day-trip destination such as Wieliczka or Da Nang), converted at the same 2026-12-20 rates; those carry previous: estimate. Durations, best times, tags, blurbs and tips are editorial. Verification status per sight is in data/verification/.",
+ "about": "Where each fact in the cities added on 2026-12-21 came from (logs/2026-12-21-r11-new-cities.md). Coordinates: the Wikipedia article primary coordinates (or Wikidata P625); three sights were then moved to the Wikidata point by a reviewed correction (scripts/verify/corrections.json). Climate: Open-Meteo Historical Weather API (ERA5 reanalysis), daily maximum temperature averaged per month over 2015-2024; rainy day = at least 1 mm of precipitation, mean days per month. Daily costs: the tiers of an anchor city already in the dataset, scaled by the World Bank price level of private consumption (PA.NUS.PRVT.PP / PA.NUS.FCRF, 2024) of the two countries; the anchor tiers are themselves planning estimates. Sight costs and closing days: the sight's listing on English Wikivoyage (price and hours, converted to USD at the exchangerate-api.com open rates of 2026-12-20), 0 for public places with no admission, or an editorial estimate where no source was found (marked estimate). On 2026-12-21 (branch r13/trip-data) 25 estimates were replaced by the adult admission on the sight's official site (retrieved that day) or a dated Wikivoyage listing (English or German) the first pass had not matched, converted at the same 2026-12-20 rates; those carry previous: estimate. Durations, best times, tags, blurbs and tips are editorial. Verification status per sight is in data/verification/.",
  "sources": {
   "climate": "https://open-meteo.com/en/docs/historical-weather-api",
   "priceLevel": "https://api.worldbank.org/v2/indicator/PA.NUS.PRVT.PP",
@@ -1024,7 +1024,11 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://pachacamac.cultura.pe/visita",
+      "retrieved": "2026-12-21",
+      "local": "15 PEN",
+      "note": "adults, the same for all nationalities",
+      "previous": "estimate"
      }
     }
    }
@@ -1083,7 +1087,14 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://de.wikivoyage.org/wiki/La_Paz",
+      "listing": "Museo San Francisco",
+      "listingLastEdit": "2025-01-23",
+      "pageRevision": 1748271,
+      "retrieved": "2026-12-21",
+      "local": "20 BOB",
+      "note": "foreign visitors; the convent museum tour that goes up to the rooftop",
+      "previous": "estimate"
      }
     },
     "la-paz-mi-teleferico": {
@@ -1267,7 +1278,14 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://en.wikivoyage.org/wiki/Quito",
+      "listing": "Museo Guayasamin and Capilla del Hombre",
+      "listingLastEdit": "2026-08-01",
+      "pageRevision": 5464695,
+      "retrieved": "2026-12-21",
+      "local": "10 USD",
+      "note": "adults; the listing covers the Guayasamín museum and the chapel",
+      "previous": "estimate"
      }
     },
     "quito-la-carolina-park": {
@@ -2380,7 +2398,11 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://kumu.ekm.ee/en/tickets/",
+      "retrieved": "2026-12-21",
+      "local": "16 EUR",
+      "note": "adults, Kumu Art Museum",
+      "previous": "estimate"
      }
     },
     "tallinn-open-air-museum": {
@@ -2453,7 +2475,11 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://www.smb.museum/en/plan-your-visit/prices-tickets/",
+      "retrieved": "2026-12-21",
+      "local": "24 EUR",
+      "note": "Museumsinsel-Ticket, one day in all the island's museums",
+      "previous": "estimate"
      }
     },
     "berlin-neues-museum": {
@@ -2757,7 +2783,11 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://www.auschwitz.org/en/visiting/",
+      "retrieved": "2026-12-21",
+      "local": "0 PLN",
+      "note": "admission to the grounds is free; entry cards are reserved online; guided visits cost extra",
+      "previous": "estimate"
      }
     }
    }
