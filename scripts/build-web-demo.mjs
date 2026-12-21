@@ -50,6 +50,25 @@ const inBrowser = {
       resolveDir: dirname(args.path),
       loader: 'js',
     }));
+    // zod's ahead-of-time schema compiler (z.compile) and its JSON-Schema-to-zod reader
+    // (z.fromJSONSchema) stay in the bundle because zod lists compile.js as having side effects and
+    // the SDK keeps the whole `z` namespace alive. Nothing in the server, the SDK or the host calls
+    // them (z.toJSONSchema, which the SDK does use, is untouched), so they get empty stand-ins with
+    // the same export names, which throw if anyone ever does call them.
+    const notInDemo = (name) => `() => { throw new Error('${name} is not included in the web demo bundle.'); }`;
+    b.onLoad({ filter: /zod[\\/]v4[\\/]core[\\/]compile\.js$/ }, () => ({
+      contents: [
+        `export const INVALID = Symbol.for('zod.compile.invalid');`,
+        `export class ZodCompileAsyncError extends Error {}`,
+        `export class ZodCompileUnsupportedError extends Error {}`,
+        ...['compile', 'withParser', 'compileFn'].map((n) => `export const ${n} = ${notInDemo(`z.${n}`)};`),
+      ].join('\n'),
+      loader: 'js',
+    }));
+    b.onLoad({ filter: /zod[\\/]v4[\\/]classic[\\/]from-json-schema\.js$/ }, () => ({
+      contents: `export const fromJSONSchema = ${notInDemo('z.fromJSONSchema')};`,
+      loader: 'js',
+    }));
     // server.ts reads the built view for resources/read; the demo hands view.html to the iframe itself.
     b.onResolve({ filter: /^node:fs$/ }, () => ({ path: 'fs', namespace: 'tripcanvas-stub' }));
     b.onLoad({ filter: /.*/, namespace: 'tripcanvas-stub' }, () => ({
