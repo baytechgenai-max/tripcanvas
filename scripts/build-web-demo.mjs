@@ -14,6 +14,8 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { TOTAL_SIGHTS, VERIFIED_SIGHTS } from '../backend/src/engine/provenance.ts';
 import { RAIL_LINKS_TOTAL, RAIL_LINKS_VERIFIED } from '../backend/src/engine/rail.ts';
+import { pack } from './web-demo/pack.mjs';
+import { unpack } from './web-demo/unpack.ts';
 import { scanForLeaks } from './web-demo/leaks.mjs';
 import { demoPage } from './web-demo/page.mjs';
 
@@ -27,7 +29,14 @@ if (!existsSync(viewPath)) {
 
 const dataDir = join(root, 'data', 'destinations');
 const dataFiles = readdirSync(dataDir).filter((f) => f.endsWith('.json')).sort();
-const cities = new Set(dataFiles.flatMap((f) => JSON.parse(readFileSync(join(dataDir, f), 'utf8')).map((d) => d.id))).size;
+const records = dataFiles.flatMap((f) => JSON.parse(readFileSync(join(dataDir, f), 'utf8')));
+const cities = new Set(records.map((d) => d.id)).size;
+// The dataset goes into the page packed by column (scripts/web-demo/pack.mjs). The build proves the
+// packing lossless every time: unpacked, it must equal the source files, key order included.
+const packed = pack(records);
+if (JSON.stringify(unpack(JSON.parse(JSON.stringify(packed)))) !== JSON.stringify(records)) {
+  throw new Error('web demo: the packed dataset does not unpack to the source data');
+}
 
 /** Swaps the file-system pieces of the server for in-page ones; everything else is the real code. */
 const inBrowser = {
@@ -39,7 +48,7 @@ const inBrowser = {
     );
     b.onResolve({ filter: /^tripcanvas:destinations$/ }, () => ({ path: 'destinations', namespace: 'tripcanvas' }));
     b.onLoad({ filter: /.*/, namespace: 'tripcanvas' }, () => ({
-      contents: `export default [${dataFiles.map((f) => readFileSync(join(dataDir, f), 'utf8')).join(',')}];`,
+      contents: `export default ${JSON.stringify(packed)};`,
       loader: 'js',
     }));
     // zod ships 40+ translations of its error messages and bundles every one of them. The demo's
