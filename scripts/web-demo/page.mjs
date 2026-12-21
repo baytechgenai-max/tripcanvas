@@ -5,10 +5,11 @@
 // and scripts/web-demo-check.mjs: keep #dest, #days, #japan, #october, #rail, #explore, #status, #view.
 
 /**
- * @param {{ inBrowser?: boolean, sights?: { verified: number, total: number }, rail?: { verified: number, total: number }, cities?: number }} [options]
+ * @param {{ inBrowser?: boolean, sights?: { verified: number, total: number }, rail?: { verified: number, total: number }, cities?: number, preload?: string[] }} [options]
  *   inBrowser: the static build, whose server runs in the page; it says so and loads host.js relatively.
+ *   preload: files the page needs at once (the dataset index and the data chunk of the starter trip), fetched in parallel with host.js.
  */
-export function demoPage({ inBrowser = false, sights, rail, cities } = {}) {
+export function demoPage({ inBrowser = false, sights, rail, cities, preload = [] } = {}) {
   const facts =
     sights && cities
       ? `${cities} cities and ${sights.total} sights; ${sights.verified} of the sights${rail ? ` and ${rail.verified} of ${rail.total} train connections` : ''} are checked against a published source, the rest are estimates`
@@ -94,7 +95,7 @@ export function demoPage({ inBrowser = false, sights, rail, cities } = {}) {
   window.HOST_SAVE = true;
   window.HOST_AUTOSIZE = true;
 </script>
-${inBrowser ? '<link rel="modulepreload" href="dataset.js">\n' : ''}<script type="module" src="${inBrowser ? 'host.js' : '/host.js'}"></script>
+${inBrowser ? preload.map((href) => `<link rel="modulepreload" href="${href}">\n`).join('') : ''}<script type="module" src="${inBrowser ? 'host.js' : '/host.js'}"></script>
 <script type="module">
   const el = (id) => document.getElementById(id);
   const val = (id) => el(id).value.trim();

@@ -35,20 +35,30 @@ if (!existsSync(join(dir, 'index.html'))) {
 const leaks = scanForLeaks(dir);
 assert.deepEqual(leaks, [], `the web demo would publish things it must not: ${JSON.stringify(leaks, null, 1)}`);
 const gz = (f) => gzipSync(readFileSync(join(dir, f))).length / 1024;
-// Budgets with headroom over today's sizes (gzip: host.js ~155 kB = SDK client + server + zod 36 +
-// the engine and host; dataset.js ~126 kB; view.html ~103). The JS together has its own budget
-// (it was 356 kB in one file before the demo was slimmed and the dataset moved out), so a growing
-// dataset is caught on dataset.js and the total, and code growth on host.js.
-const budgets = { 'host.js': 175, 'dataset.js': 170, 'view.html': 115, 'index.html': 6 };
+// Budgets with headroom over today's sizes (gzip: host.js ~157 kB = SDK client + server + zod 36 +
+// the engine and host; dataset-index.js ~21 kB; the largest data chunk ~11 kB; view.html ~103). The
+// dataset was one file of 164 kB (170 kB budget) until it was split: the index is what every visitor
+// loads, a chunk (the cities of one country) only what a trip needs, so each has its own budget, and
+// what a visitor downloads to see the starter trip (host.js + index + the starter's chunk) has one too.
+const budgets = { 'host.js': 175, 'dataset-index.js': 30, 'view.html': 115, 'index.html': 6 };
+const CHUNK_BUDGET = 16; // one country's chunk: the largest is ~11 kB (the USA, 9 cities); a country that outgrows this wants splitting
+const chunkFiles = readdirSync(join(dir, 'chunks')).filter((f) => f.endsWith('.js'));
+assert.ok(chunkFiles.length >= 10, `expected the data chunks in ${join(dir, 'chunks')}, found ${chunkFiles.length}`);
 for (const [f, max] of Object.entries(budgets)) assert.ok(gz(f) <= max, `${f} is ${gz(f).toFixed(1)} kB gzipped, over the ${max} kB budget`);
-const jsTotal = gz('host.js') + gz('dataset.js');
-assert.ok(jsTotal <= 345, `host.js + dataset.js are ${jsTotal.toFixed(1)} kB gzipped, over the 345 kB budget`);
+for (const f of chunkFiles) assert.ok(gz(`chunks/${f}`) <= CHUNK_BUDGET, `chunks/${f} is ${gz(`chunks/${f}`).toFixed(1)} kB gzipped, over the ${CHUNK_BUDGET} kB budget`);
+// First load: what the page fetches to show the starter trip (Tokyo, Kyoto, Osaka): host.js, the index and the Japan chunk.
+const starterChunk = readFileSync(join(dir, 'index.html'), 'utf8').match(/<link rel="modulepreload" href="(chunks\/[^"?]+\.js)\?v=[0-9a-f]+">/)?.[1];
+assert.ok(starterChunk, "index.html should preload the starter trip's chunk");
+const firstLoad = gz('host.js') + gz('dataset-index.js') + gz(starterChunk);
+assert.ok(firstLoad <= 200, `first load (host.js + index + ${starterChunk}) is ${firstLoad.toFixed(1)} kB gzipped, over the 200 kB budget`);
 assert.equal(
   readFileSync(join(dir, 'view.html'), 'utf8'),
   readFileSync(join(root, 'frontend', 'dist', 'index.html'), 'utf8'),
   'view.html should be the built view, byte for byte (the same resource a chat host gets)',
 );
-console.log(`published files: no leaks; gzip host.js ${gz('host.js').toFixed(1)} kB, dataset.js ${gz('dataset.js').toFixed(1)} kB, view.html ${gz('view.html').toFixed(1)} kB, index.html ${gz('index.html').toFixed(1)} kB`);
+const allChunks = chunkFiles.reduce((n, f) => n + gz(`chunks/${f}`), 0);
+const biggest = chunkFiles.map((f) => [f, gz(`chunks/${f}`)]).sort((x, y) => y[1] - x[1])[0];
+console.log(`published files: no leaks; gzip host.js ${gz('host.js').toFixed(1)} kB, dataset-index.js ${gz('dataset-index.js').toFixed(1)} kB, ${chunkFiles.length} chunks ${allChunks.toFixed(1)} kB (largest ${biggest[0]} ${biggest[1].toFixed(1)}), view.html ${gz('view.html').toFixed(1)} kB, index.html ${gz('index.html').toFixed(1)} kB; first load ${firstLoad.toFixed(1)} kB`);
 
 // ---------- 2. the page in a browser ----------
 /** The `/*` block of _headers, the way Cloudflare Pages applies it. */
@@ -106,10 +116,14 @@ try {
     if (!url.startsWith(`${base}/`) && !url.startsWith('data:') && !url.startsWith('blob:')) external.push(url);
   });
   page.on('websocket', (ws) => external.push(ws.url()));
-  // The dataset is its own file; the page must get it from its own folder (a module script, so the CSP needs no connect-src).
+  // The dataset is an index plus one chunk per country; the page must get them from its own folder (module
+  // scripts, so the CSP needs no connect-src), the index at start and a chunk only for the cities a request needs.
   let datasetRequests = 0;
+  const chunkRequests = [];
   page.on('request', (r) => {
-    if (r.url() === `${base}/dataset.js`) datasetRequests++;
+    if (r.url() === `${base}/dataset-index.js`) datasetRequests++;
+    const m = r.url().match(/^.*\/chunks\/([a-z]+)\.js\?v=[0-9a-f]+$/);
+    if (m && r.url().startsWith(`${base}/`)) chunkRequests.push(m[1]);
   });
 
   const res = await page.goto(`${base}/`);
@@ -122,7 +136,7 @@ try {
   await page.evaluate(() => window.host.ready);
   const tools = await page.evaluate(async () => (await window.HOST_SERVER.listTools()).tools.map((t) => t.name).sort());
   assert.deepEqual(tools, ['explore_destinations', 'export_trip', 'get_destination', 'plan_trip']);
-  assert.equal(datasetRequests, 1, 'the page should load dataset.js once, from its own folder');
+  assert.equal(datasetRequests, 1, 'the page should load dataset-index.js once, from its own folder');
   // Cloudflare Pages answers /view.html with a 308 to /view (its pretty URLs), so match either.
   const view = page.frames().find((f) => f.parentFrame() === page.mainFrame() && /\/view(\.html)?$/.test(new URL(f.url()).pathname));
   assert.ok(view, `the view iframe should load view.html, frames: ${page.frames().map((f) => f.url()).join(', ')}`);
@@ -141,6 +155,11 @@ try {
   const meta = await page.textContent('#model-meta');
   assert.match(meta, /^plan_trip: text [\d.]+ kB, structuredContent [\d.]+ kB/);
   console.log(`starter trip: "${await h1()}"; model panel: ${meta}`);
+  // Only the starter trip's chunk was fetched (once, though the page preloads it and the server imports it); the other countries' were not.
+  assert.deepEqual(chunkRequests, ['jp'], `the starter trip should load only the Japan chunk, got ${chunkRequests.join(', ')}`);
+  const chunkState = await page.evaluate(() => window.HOST_SERVER.chunks());
+  assert.deepEqual(chunkState.loaded, ['jp']);
+  assert.ok(chunkState.all.length >= 10, 'the index should know the other chunks');
 
   // A switch inside the view: the view calls the server through the host, re-renders, tells the model.
   await notBusy();
@@ -178,7 +197,8 @@ try {
   await page.fill('#int', 'history');
   await page.click('button[type=submit]');
   await titled(/^5 days\b.*Lisbon/);
-  console.log(`explore: ${cards} cards; typed trip: "${await h1()}"`);
+  console.log(`explore: ${cards} cards; typed trip: "${await h1()}"; chunks fetched in all: ${[...new Set(chunkRequests)].sort().join(' ')}`);
+  assert.equal(new Set(chunkRequests).size, chunkRequests.length, `no chunk should be fetched twice, got ${chunkRequests.join(', ')}`);
 
   // A request the schema refuses comes back as an error the page and the view both show.
   // (The form splits on commas, so this is one 201-character city name: the per-name limit.)

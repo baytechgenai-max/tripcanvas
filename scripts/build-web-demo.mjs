@@ -4,9 +4,11 @@
 //   index.html  the demo page (scripts/web-demo/page.mjs): a form in place of the model
 //   host.js     the AppBridge host (scripts/e2e/host.ts) plus the MCP server, connected to an MCP
 //               client over the SDK's in-memory transport
-//   dataset.js  the dataset, packed by column (scripts/web-demo/pack.mjs); host.js loads it as a
-//               module from its own folder, so the CSP stays 'self' only and a data change does not
-//               change host.js
+//   dataset-index.js  the cities' names, places, tags, climate, costs and a summary of their sights,
+//               packed by column (scripts/web-demo/pack.mjs); host.js loads it at start
+//   chunks/<cc>.js  the rest of each country's cities (sights, tips ...); host.js loads a chunk only
+//               when a request needs one of its cities. Both are modules loaded with import() from
+//               host.js's own folder, so the CSP stays 'self' only and a data change does not change host.js
 //   view.html   frontend/dist/index.html, byte for byte: the same ui:// resource a chat host gets
 //   _headers    security headers for Cloudflare Pages (CSP: no network requests at all)
 // Usage: npm run build && npm run web:build [-- <out-dir>]   (default .web-demo/)
@@ -17,8 +19,8 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { TOTAL_SIGHTS, VERIFIED_SIGHTS } from '../backend/src/engine/provenance.ts';
 import { RAIL_LINKS_TOTAL, RAIL_LINKS_VERIFIED } from '../backend/src/engine/rail.ts';
-import { pack } from './web-demo/pack.mjs';
-import { unpack } from './web-demo/unpack.ts';
+import { split } from './web-demo/pack.mjs';
+import { unpackAll } from './web-demo/unpack.ts';
 import { scanForLeaks } from './web-demo/leaks.mjs';
 import { demoPage } from './web-demo/page.mjs';
 
@@ -32,14 +34,32 @@ if (!existsSync(viewPath)) {
 
 const dataDir = join(root, 'data', 'destinations');
 const dataFiles = readdirSync(dataDir).filter((f) => f.endsWith('.json')).sort();
-const records = dataFiles.flatMap((f) => JSON.parse(readFileSync(join(dataDir, f), 'utf8')));
-const cities = new Set(records.map((d) => d.id)).size;
-// The dataset is its own file, dataset.js, packed by column (scripts/web-demo/pack.mjs). The build proves the
-// packing lossless every time: unpacked, it must equal the source files, key order included.
-const packed = pack(records);
-if (JSON.stringify(unpack(JSON.parse(JSON.stringify(packed)))) !== JSON.stringify(records)) {
-  throw new Error('web demo: the packed dataset does not unpack to the source data');
+// The server's rule (backend/src/data.ts): files in name order, the first record of an id wins.
+const records = [];
+const seenIds = new Set();
+for (const f of dataFiles) {
+  for (const d of JSON.parse(readFileSync(join(dataDir, f), 'utf8'))) {
+    if (seenIds.has(d.id)) continue;
+    seenIds.add(d.id);
+    records.push(d);
+  }
 }
+const cities = records.length;
+// The dataset is an index plus one chunk per country (scripts/web-demo/pack.mjs). The build proves the split
+// lossless every time: put together again, the pieces must equal the source files, key order included.
+const { index: packedIndex, chunks } = split(records);
+const roundTrip = (o) => JSON.parse(JSON.stringify(o));
+if (JSON.stringify(unpackAll(roundTrip(packedIndex), roundTrip(chunks))) !== JSON.stringify(records)) {
+  throw new Error('web demo: the split dataset does not put back together to the source data');
+}
+// The starter trip (the page's default form) needs one chunk at once: it is fetched with host.js.
+const STARTER = ['Tokyo', 'Kyoto', 'Osaka'];
+const starterChunks = [...new Set(STARTER.map((n) => {
+  const d = records.find((r) => r.name === n);
+  if (!d) throw new Error(`web demo: the starter city ${n} is not in the dataset`);
+  return d.countryCode.toLowerCase();
+}))];
+const chunkUrl = (k) => `chunks/${k}.js?v=${packedIndex.chunks[k]}`;
 
 /** Swaps the file-system pieces of the server for in-page ones; everything else is the real code. */
 const inBrowser = {
@@ -108,9 +128,11 @@ const bundle = await build({
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'host.js'), bundle.outputFiles[0].text);
-writeFileSync(join(out, 'dataset.js'), `export default ${JSON.stringify(packed)};\n`);
+writeFileSync(join(out, 'dataset-index.js'), `export default ${JSON.stringify(packedIndex)};\n`);
+mkdirSync(join(out, 'chunks'));
+for (const [k, c] of Object.entries(chunks)) writeFileSync(join(out, 'chunks', `${k}.js`), `export default ${JSON.stringify(c)};\n`);
 cpSync(viewPath, join(out, 'view.html'));
-writeFileSync(join(out, 'index.html'), demoPage({ inBrowser: true, cities, sights: { verified: VERIFIED_SIGHTS, total: TOTAL_SIGHTS }, rail: { verified: RAIL_LINKS_VERIFIED, total: RAIL_LINKS_TOTAL } }));
+writeFileSync(join(out, 'index.html'), demoPage({ inBrowser: true, preload: ['dataset-index.js', ...starterChunks.map(chunkUrl)], cities, sights: { verified: VERIFIED_SIGHTS, total: TOTAL_SIGHTS }, rail: { verified: RAIL_LINKS_VERIFIED, total: RAIL_LINKS_TOTAL } }));
 // Cloudflare Pages reads _headers. connect-src 'none' is the offline promise made checkable: the
 // page, the server in it and the view cannot fetch anything. Inline scripts and styles are needed
 // because the view is a single self-contained HTML file (that is what an MCP Apps resource is).
@@ -135,4 +157,5 @@ if (leaks.length) {
   process.exit(1);
 }
 const kb = (f) => (readFileSync(join(out, f)).length / 1024).toFixed(1);
-console.log(`web demo: ${out} (index.html ${kb('index.html')} kB, host.js ${kb('host.js')} kB, dataset.js ${kb('dataset.js')} kB, view.html ${kb('view.html')} kB; no leaks)`);
+const chunkKb = Object.keys(chunks).reduce((n, k) => n + readFileSync(join(out, 'chunks', `${k}.js`)).length, 0) / 1024;
+console.log(`web demo: ${out} (index.html ${kb('index.html')} kB, host.js ${kb('host.js')} kB, dataset-index.js ${kb('dataset-index.js')} kB, ${Object.keys(chunks).length} chunks ${chunkKb.toFixed(1)} kB, view.html ${kb('view.html')} kB; no leaks)`);
