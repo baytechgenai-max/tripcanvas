@@ -47,7 +47,7 @@ function sandbox(): Sandbox {
   const project = join(root, 'project');
   mkdirSync(home);
   mkdirSync(project);
-  // Built from scratch: no CLAUDE_CONFIG_DIR, CODEX_HOME or GEMINI_CLI_HOME from the real environment.
+  // Built from scratch: no CLAUDE_CONFIG_DIR, CODEX_HOME, GEMINI_CLI_HOME or QWEN_HOME from the real environment.
   const env = { HOME: home, USERPROFILE: home, APPDATA: join(home, 'AppData', 'Roaming'), XDG_CONFIG_HOME: join(home, '.config'), PATH: '' };
   const input: SetupInput = {
     script: join(root, 'clone', 'backend', 'dist', 'index.js'),
@@ -146,6 +146,7 @@ function fixture(host: Host, stale: boolean): { text: string; keep: string[] } {
     case 'vscode':
     case 'cursor':
     case 'gemini':
+    case 'qwen':
     case 'copilot': {
       const key = host === 'vscode' ? 'servers' : 'mcpServers';
       return {
@@ -505,7 +506,7 @@ test('the printed setup names every host, says where the globe draws, and writes
   try {
     const text = setupText(s.input, { home: s.home, env: s.env });
     assert.match(text, /Claude Desktop and VS Code are MCP Apps hosts: the globe and\nthe itinerary draw there/);
-    for (const name of ['Claude Desktop', 'VS Code', 'Claude Code', 'Codex', 'Cursor', 'Gemini CLI', 'OpenCode', 'GitHub Copilot CLI', 'Cline', 'Roo Code', 'Kilo Code', 'Zed', 'Continue', 'Goose']) assert.ok(text.includes(name), name);
+    for (const name of ['Claude Desktop', 'VS Code', 'Claude Code', 'Codex', 'Cursor', 'Gemini CLI', 'OpenCode', 'GitHub Copilot CLI', 'Cline', 'Roo Code', 'Kilo Code', 'Zed', 'Continue', 'Goose', 'Qwen Code']) assert.ok(text.includes(name), name);
     assert.ok(text.includes(`Roo Code, for this folder: merge this into "mcpServers" in ${join(s.project, '.roo', 'mcp.json')} (every project:`), 'the Roo Code file');
     assert.match(text, /Roo Code's chat does not draw the globe or the itinerary: the tools answer in text there/);
     assert.ok(text.includes(`"mcpServers": {\n        "tripcanvas": { "type": "stdio", "command": ${JSON.stringify(s.input.nodeAbsolute)}, "args": [${JSON.stringify(s.input.script)}] }`), 'Roo Code: absolute Node, type stdio');
@@ -1842,4 +1843,120 @@ test('edits are one splice: add then remove gives every file back byte for byte,
   }
   assert.throws(() => planJson('{"servers": []}', entry, { key: 'servers' }), /"servers" is not an object/);
   assert.throws(() => planJson('{"mcpServers": {"tripcanvas": {}, "tripcanvas": {}}}', entry), /names "tripcanvas" 2 times/);
+});
+
+// Qwen Code (QwenLM/qwen-code v0.30.9, read in its source, never run): Gemini CLI's { command, args } entry under
+// "mcpServers" in ~/.qwen/settings.json, or $QWEN_HOME/settings.json. Hand-written files only, in the sandbox.
+const QWEN_FILE = '{\n  // Qwen Code user settings\n  "$version": 3,\n  "general": { "vimMode": false },\n  "mcpServers": {\n    "github": { "command": "gh-mcp", "trust": false }\n  }\n}\n';
+
+test('qwen: settings.json in ~/.qwen, or in $QWEN_HOME (absolute, ~, or relative to the folder); --global and --editor are not for qwen', () => {
+  const linux = { platform: 'linux' as const, project: '/home/ana/work/shop' };
+  const mac = { platform: 'darwin' as const, project: '/home/ana/shop' };
+  const win = { platform: 'win32' as const, project: 'C:\\work\\shop' };
+  assert.equal(configFile('qwen', linux, { home: '/home/ana', env: {} }), path.posix.join('/home/ana', '.qwen', 'settings.json'));
+  assert.equal(configFile('qwen', mac, { home: '/home/ana', env: { GEMINI_CLI_HOME: '/g', XDG_CONFIG_HOME: '/x' } }), path.posix.join('/home/ana', '.qwen', 'settings.json'), 'Gemini CLI and XDG folders are not Qwen Code\'s');
+  assert.equal(configFile('qwen', linux, { home: '/home/ana', env: { QWEN_HOME: '/srv/qwen' } }), path.posix.join('/srv/qwen', 'settings.json'), 'QWEN_HOME replaces ~/.qwen itself');
+  assert.equal(configFile('qwen', linux, { home: '/home/ana', env: { QWEN_HOME: '~/qwen-config' } }), path.posix.join('/home/ana', 'qwen-config', 'settings.json'));
+  assert.equal(configFile('qwen', linux, { home: '/home/ana', env: { QWEN_HOME: '~' } }), path.posix.join('/home/ana', 'settings.json'));
+  assert.equal(configFile('qwen', linux, { home: '/home/ana', env: { QWEN_HOME: 'cfg/qwen' } }), path.posix.join('/home/ana/work/shop', 'cfg', 'qwen', 'settings.json'));
+  assert.equal(configFile('qwen', win, { home: 'C:\\Users\\Ana Li', env: {} }), path.win32.join('C:\\Users\\Ana Li', '.qwen', 'settings.json'));
+  assert.equal(configFile('qwen', win, { home: 'C:\\Users\\Ana Li', env: { QWEN_HOME: 'D:\\qwen' } }), path.win32.join('D:\\qwen', 'settings.json'));
+  assert.equal(configFile('qwen', win, { home: 'C:\\Users\\Ana Li', env: { QWEN_HOME: '~\\qwen-config' } }), path.win32.join('C:\\Users\\Ana Li', 'qwen-config', 'settings.json'));
+  assert.equal(configFile('qwen', win, { home: 'C:\\Users\\Ana Li', env: { QWEN_HOME: 'cfg\\qwen' } }), path.win32.join('C:\\work\\shop', 'cfg', 'qwen', 'settings.json'));
+  assert.equal(configFile('qwen', linux, { home: '/home/ana', env: {}, global: true }), configFile('qwen', linux, { home: '/home/ana', env: {} }), 'one file either way');
+  assert.deepEqual(parseSetupArgs(['--write', 'qwen']), { action: 'write', host: 'qwen', yes: false, global: false });
+  assert.deepEqual(parseSetupArgs(['--remove', 'qwen', '-y']), { action: 'remove', host: 'qwen', yes: true, global: false });
+  assert.throws(() => parseSetupArgs(['--write', 'qwen', '--global']), /--global is for --write \/ --remove cursor, opencode, roo, kilo, zed or continue only/);
+  assert.throws(() => parseSetupArgs(['--write', 'qwen', '--editor', 'code']), /--editor is for --write \/ --remove cline or roo only/);
+});
+
+test('qwen: the entry is Gemini CLI\'s; setup prints the qwen mcp add line, the snippet, the trusted-folder note and where the globe draws', () => {
+  const s = sandbox();
+  try {
+    assert.deepEqual(entryFor('qwen', s.input), { command: s.input.node, args: [s.input.script] });
+    assert.deepEqual(entryFor('qwen', s.input), entryFor('gemini', s.input));
+    const viaNpx: SetupInput = { ...s.input, platform: 'linux', npx: { spec: 'github:baytechgenai-max/tripcanvas#5acad2e', commit: '5acad2e', npx: 'npx', npxAbsolute: '/n/bin/npx' } };
+    assert.deepEqual(entryFor('qwen', viaNpx), { command: 'npx', args: ['-y', 'github:baytechgenai-max/tripcanvas#5acad2e', 'serve'] }, 'no PATH env: the qwen terminal has the shell\'s');
+    const text = setupText(s.input, { home: s.home, env: s.env });
+    const script = shellQuote(s.input.script, s.input.platform);
+    const line = text.split('\n').find((l) => l.trim().startsWith('qwen mcp add'))!.trim();
+    assert.equal(line, `qwen mcp add --scope user tripcanvas node -- ${script}`);
+    assert.ok(text.includes(`Qwen Code, for every project (written to ${fileOf(s, 'qwen')}; $QWEN_HOME/settings.json when set):`), 'the Qwen Code file');
+    assert.ok(text.includes(`"mcpServers": {\n        "tripcanvas": { "command": ${JSON.stringify(s.input.node)}, "args": [${JSON.stringify(s.input.script)}] }`), 'the Qwen Code snippet');
+    assert.match(text, /Start qwen in a trusted folder:\nin an untrusted one Qwen Code connects no MCP server/);
+    assert.match(text, /Its Web Shell \(qwen serve, also the Qwen Code\ndesktop app\) renders MCP Apps views, so the globe should draw there; the qwen terminal answers in text/);
+    assert.match(text, /Continue's chat, Goose Desktop and Qwen Code's Web Shell render MCP Apps views/);
+    assert.ok(text.includes(', goose, qwen.'), 'qwen is in the hosts --write takes');
+    const npxText = setupText(viaNpx, { home: '/h', env: {} });
+    assert.ok(npxText.includes('qwen mcp add --scope user tripcanvas npx -- -y github:baytechgenai-max/tripcanvas#5acad2e serve'));
+    assert.ok(npxText.includes(`written to ${path.posix.join('/h', '.qwen', 'settings.json')};`));
+    const winText = setupText({ ...viaNpx, platform: 'win32' }, { home: 'C:\\Users\\Ana Li', env: { QWEN_HOME: 'D:\\qwen' } });
+    assert.ok(winText.includes('qwen mcp add --scope user tripcanvas cmd -- /c npx -y github:baytechgenai-max/tripcanvas#5acad2e serve'));
+    assert.ok(winText.includes(`written to ${path.win32.join('D:\\qwen', 'settings.json')};`));
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
+});
+
+test('qwen: a Qwen Code settings file keeps its comments and other settings; QWEN_HOME is followed on disk; --remove gives the file back', async () => {
+  const s = sandbox();
+  try {
+    const env = { ...s.env, QWEN_HOME: join(s.root, 'qwen-home') };
+    const file = join(s.root, 'qwen-home', 'settings.json');
+    put(file, QWEN_FILE);
+    let r = await run(s, 'qwen', 'write', { env });
+    assert.equal(r.code, 0, r.out);
+    assert.ok(!existsSync(join(s.home, '.qwen')), 'nothing in ~/.qwen when QWEN_HOME is set');
+    const written = readFileSync(file, 'utf8');
+    assert.ok(written.includes('// Qwen Code user settings'), 'the comment stays');
+    const parsed = JSON.parse(blankJsonComments(written)) as { $version: number; general: unknown; mcpServers: Record<string, unknown> };
+    assert.equal(parsed.$version, 3);
+    assert.deepEqual(parsed.general, { vimMode: false });
+    assert.deepEqual(parsed.mcpServers.github, { command: 'gh-mcp', trust: false });
+    assert.deepEqual(parsed.mcpServers.tripcanvas, entryFor('qwen', s.input));
+    assert.equal(backups(file).length, 1);
+    assert.match((await run(s, 'qwen', 'write', { env })).out, /nothing to change/);
+    r = await run(s, 'qwen', 'remove', { env });
+    assert.equal(r.code, 0, r.out);
+    assert.match(r.out, /Removed TripCanvas from Qwen Code/);
+    assert.equal(readFileSync(file, 'utf8'), QWEN_FILE, '--remove gives back the file byte for byte');
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
+});
+
+test('qwen: the reply says it is the user settings, to start qwen in a trusted folder, how to check, and that the Web Shell should draw the globe', async () => {
+  const s = sandbox();
+  try {
+    const r = await run(s, 'qwen', 'write');
+    assert.equal(r.code, 0, r.out);
+    assert.ok(existsSync(join(s.home, '.qwen', 'settings.json')), 'the file in the sandbox HOME');
+    assert.match(r.out, /Qwen Code's user settings: it applies to every project/);
+    assert.match(r.out, /Start qwen in a trusted folder \(Qwen Code connects no MCP server in an untrusted one\)/);
+    assert.match(r.out, /\/mcp or qwen mcp list shows tripcanvas/);
+    assert.match(r.out, /Qwen Code's Web Shell \(the browser UI of qwen serve, also in the Qwen Code desktop app\) renders MCP Apps views/);
+    assert.match(r.out, /the qwen terminal does not: the tools answer in text there/);
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
+});
+
+test('qwen through setupMain: write with --yes, write again, remove; --global qwen exits 2', async () => {
+  const s = sandbox();
+  try {
+    let out = '';
+    let err = '';
+    const io = { env: s.env, cwd: s.project, out: (t: string) => void (out += t), err: (t: string) => void (err += t), confirm: null, claude: noClaude, input: s.input };
+    const file = fileOf(s, 'qwen');
+    assert.equal(await setupMain(['--write', 'qwen', '--yes'], s.input.script, io), 0, out + err);
+    assert.deepEqual(servers('qwen', readFileSync(file, 'utf8')).tripcanvas, entryFor('qwen', s.input));
+    assert.equal(await setupMain(['--write', 'qwen', '--yes'], s.input.script, io), 0);
+    assert.match(out, /nothing to change/);
+    assert.equal(await setupMain(['--remove', 'qwen', '--yes'], s.input.script, io), 0);
+    assert.equal(servers('qwen', readFileSync(file, 'utf8')).tripcanvas, undefined);
+    assert.equal(await setupMain(['--write', 'qwen', '--global'], s.input.script, io), 2);
+    assert.match(err, /--global is for/);
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
 });

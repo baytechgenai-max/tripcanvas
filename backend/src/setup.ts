@@ -22,7 +22,7 @@ export const SERVER_NAME = 'tripcanvas';
 export const DEFAULT_SOURCE = 'github:baytechgenai-max/tripcanvas';
 export const SHORT_COMMIT = 7;
 
-export const HOSTS = ['claude-desktop', 'vscode', 'claude-code', 'codex', 'cursor', 'gemini', 'opencode', 'copilot', 'cline', 'roo', 'kilo', 'zed', 'continue', 'goose'] as const;
+export const HOSTS = ['claude-desktop', 'vscode', 'claude-code', 'codex', 'cursor', 'gemini', 'opencode', 'copilot', 'cline', 'roo', 'kilo', 'zed', 'continue', 'goose', 'qwen'] as const;
 export type Host = (typeof HOSTS)[number];
 export const HOST_NAMES: Record<Host, string> = {
   'claude-desktop': 'Claude Desktop',
@@ -39,6 +39,7 @@ export const HOST_NAMES: Record<Host, string> = {
   zed: 'Zed',
   continue: 'Continue',
   goose: 'Goose',
+  qwen: 'Qwen Code',
 };
 /** Hosts that render MCP Apps views: the globe and itinerary draw there. Elsewhere the tools answer in text. */
 export const APPS_HOSTS: readonly Host[] = ['claude-desktop', 'vscode'];
@@ -418,7 +419,21 @@ export function configFile(host: Host, input: Pick<SetupInput, 'platform' | 'pro
       return options.global ? p.join(continueConfigDir(p, home, env), 'mcpServers', `${SERVER_NAME}.yaml`) : p.join(input.project, '.continue', 'mcpServers', `${SERVER_NAME}.yaml`);
     case 'goose':
       return p.join(gooseConfigDir(p, input.platform, home, env), 'config.yaml');
+    case 'qwen':
+      return p.join(qwenGlobalDir(p, home, env, input.project), 'settings.json');
   }
+}
+
+/**
+ * Qwen Code's global folder (`Storage.getGlobalQwenDir`, QwenLM/qwen-code v0.30.9): `$QWEN_HOME` when set
+ * (it replaces `~/.qwen` itself; a leading `~` is the home folder, a relative path is taken from `cwd`),
+ * else `~/.qwen`.
+ */
+export function qwenGlobalDir(p: typeof path.posix, home: string, env: Record<string, string | undefined>, cwd: string): string {
+  const value = env.QWEN_HOME;
+  if (!value) return p.join(home, '.qwen');
+  const expanded = value === '~' || value.startsWith('~/') || value.startsWith('~\\') ? p.join(home, ...value.slice(2).split(/[/\\]+/).filter(Boolean)) : value;
+  return p.isAbsolute(expanded) ? expanded : p.resolve(cwd, expanded);
 }
 
 /** The JSON a host keeps its servers in, one line per server so the paths read at a glance. */
@@ -448,8 +463,9 @@ export function setupText(input: SetupInput, options: TargetOptions): string {
   const [geminiCommand, ...geminiArgs] = serverWords(input);
   return [
     `Connect TripCanvas to your chat app. Claude Desktop and VS Code are MCP Apps hosts: the globe and`,
-    `the itinerary draw there. Continue's chat and Goose Desktop render MCP Apps views too, so they should`,
-    `draw there as well (read in their source; not run here). In the others the same tools answer in text.`,
+    `the itinerary draw there. Continue's chat, Goose Desktop and Qwen Code's Web Shell render MCP Apps views`,
+    `too, so they should draw there as well (read in their source; not run here). In the others the same`,
+    `tools answer in text.`,
     ...(input.npx ? npxNote(input) : []),
     ``,
     `Let TripCanvas write the config for you (it shows the change, asks first and keeps a backup;`,
@@ -479,6 +495,15 @@ export function setupText(input: SetupInput, options: TargetOptions): string {
     ``,
     `Gemini CLI, for every project (written to ${file('gemini')}):`,
     `    gemini mcp add --scope user ${SERVER_NAME} ${[geminiCommand!, '--', ...geminiArgs].map(q).join(' ')}`,
+    ``,
+    // `qwen mcp add` takes Gemini CLI's form: its handler appends what follows `--` to the args
+    // (packages/cli/src/commands/mcp/add.ts, QwenLM/qwen-code v0.30.9).
+    `Qwen Code, for every project (written to ${file('qwen')}; $QWEN_HOME/settings.json when set):`,
+    `    qwen mcp add --scope user ${SERVER_NAME} ${[geminiCommand!, '--', ...geminiArgs].map(q).join(' ')}`,
+    `Or merge this into "mcpServers" there (comments in the file are fine). Start qwen in a trusted folder:`,
+    `in an untrusted one Qwen Code connects no MCP server. Its Web Shell (qwen serve, also the Qwen Code`,
+    `desktop app) renders MCP Apps views, so the globe should draw there; the qwen terminal answers in text.`,
+    indent(jsonSnippet('mcpServers', entryFor('qwen', input))),
     ``,
     `OpenCode, for this folder: merge this into ${file('opencode')} (or ${(input.platform === 'win32' ? path.win32 : path.posix).join(openCodeConfigDir(input.platform === 'win32' ? path.win32 : path.posix, options.home, options.env), 'opencode.json')} for every project).`,
     `OpenCode's terminal does not draw the globe or the itinerary: the tools answer in text there.`,
@@ -600,6 +625,9 @@ Hosts: ${HOSTS.join(', ')}.
   goose adds an entry under "extensions:" in Goose's config.yaml (~/.config/goose,
   $XDG_CONFIG_HOME/goose; %APPDATA%\\Block\\goose\\config on Windows; $GOOSE_PATH_ROOT/config), which
   must exist (run goose configure once). Goose Desktop draws the globe; the goose CLI answers in text.
+  qwen (Qwen Code) adds an entry under "mcpServers" in ~/.qwen/settings.json ($QWEN_HOME/settings.json
+  when set); comments are kept. Qwen Code connects no MCP server in an untrusted folder. Its Web Shell
+  (qwen serve, the desktop app) draws the globe; the qwen terminal answers in text.
 
 Flags:
   --yes, -y    write without asking (needed when not run in a terminal)

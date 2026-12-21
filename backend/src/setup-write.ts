@@ -201,6 +201,22 @@
  *   MCP Apps: Goose Desktop is a host (since 1.19: the agent attaches a tool's `_meta.ui.resourceUri`
  *   resource to its result and ui/desktop/src/components/McpApps renders it in a sandboxed iframe), so the
  *   globe and the itinerary should draw there; the CLI is a terminal, where the tools answer in text.
+ * - Qwen Code (github.com/QwenLM/qwen-code, an open-source fork of Gemini CLI), read at tag v0.30.9 (commit
+ *   07cb75e, 2026-12-20; ported from Vibe Atlas c1e08ba, where the source was read); Qwen Code was not run
+ *   here. MCP servers are `mcpServers` in `settings.json`, Gemini CLI's `{ command, args, env?, cwd?,
+ *   timeout?, trust? }` shape (packages/settings/src/config/settingsSchema.ts; `qwen mcp add`,
+ *   packages/cli/src/commands/mcp/add.ts; docs/users/features/mcp.md: user scope `~/.qwen/settings.json`,
+ *   project scope `.qwen/settings.json`). The user file is in Qwen Code's global folder, `$QWEN_HOME` when
+ *   set (it replaces `~/.qwen` itself, unlike `GEMINI_CLI_HOME`; a leading `~` is the home folder and a
+ *   relative path is taken from the current folder: `Storage.getGlobalQwenDir`,
+ *   packages/core/src/config/storage.ts). Only the user file is written: TripCanvas is not tied to a
+ *   project. Qwen Code reads it with comments stripped (`stripJsonComments`,
+ *   packages/settings/src/config/settings.ts), so comments are kept. In an untrusted folder Qwen Code
+ *   connects no MCP server, user scope included. The entry is Gemini CLI's (the `qwen` terminal starts the
+ *   server with the shell's PATH). MCP Apps: Qwen Code's Web Shell (the browser UI `qwen serve` serves,
+ *   which the desktop app also shows) is a host (packages/web-shell/client/components/messages/McpApp.tsx,
+ *   the ext-apps AppBridge; `rendersMcpApps` in packages/core/src/config/config.ts); the `qwen` terminal is
+ *   not, so the globe and the itinerary should draw in the Web Shell only.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -228,7 +244,7 @@ export interface Target {
   format: "json" | "toml" | "yaml" | "goose-yaml";
   /** The object that holds the servers: `servers` for VS Code's own file, `mcp` for OpenCode, `extensions` for Goose, `mcpServers` for the other files (the project's `.mcp.json` too). */
   key: string;
-  /** JSON with `//` and `/* *\/` comments allowed (VS Code's own file, Cursor, Gemini CLI, OpenCode, Copilot CLI, Kilo Code, Zed read them). */
+  /** JSON with `//` and `/* *\/` comments allowed (VS Code's own file, Cursor, Gemini CLI, Qwen Code, OpenCode, Copilot CLI, Kilo Code, Zed read them). */
   comments: boolean;
   /** Trailing commas allowed too (the JSONC of OpenCode, Kilo Code and Zed). */
   trailingCommas: boolean;
@@ -245,7 +261,7 @@ export function target(host: Host, input: SetupInput, options: TargetOptions): T
     format: host === "codex" ? "toml" : host === "continue" ? "yaml" : host === "goose" ? "goose-yaml" : "json",
     key: ownVscodeFile ? "servers" : host === "opencode" || host === "kilo" ? "mcp" : host === "zed" ? "context_servers" : host === "goose" ? "extensions" : "mcpServers",
     // The project's .mcp.json is shared with Claude Code, which reads plain JSON: no comments there.
-    comments: ownVscodeFile || host === "cursor" || host === "gemini" || host === "opencode" || host === "kilo" || host === "copilot" || host === "zed",
+    comments: ownVscodeFile || host === "cursor" || host === "gemini" || host === "qwen" || host === "opencode" || host === "kilo" || host === "copilot" || host === "zed",
     trailingCommas: host === "opencode" || host === "kilo" || host === "zed",
     entry: entryFor(host, input),
     ...(host === "cline" ? { keep: CLINE_KEEP } : host === "roo" ? { keep: ROO_KEEP } : host === "kilo" ? { keep: KILO_KEEP } : host === "zed" ? { keep: ZED_KEEP } : host === "goose" ? { keep: GOOSE_KEEP_KEYS } : {}),
@@ -1261,6 +1277,13 @@ function nextStep(host: Host, input: SetupInput, global: boolean, rootFile = fal
         "Then ask it to plan a trip. Goose Desktop renders MCP Apps views (since 1.19, read in its source; not run here), so the globe and the itinerary should draw there;",
         "the goose CLI is a terminal and does not: the tools answer in text there.",
         "Goose rewrites config.yaml (without comments) whenever you change an extension in its own screens; the entry survives that.",
+      ].join("\n");
+    case "qwen":
+      return [
+        "That is Qwen Code's user settings: it applies to every project (TripCanvas is not tied to one).",
+        "Start qwen in a trusted folder (Qwen Code connects no MCP server in an untrusted one) and ask it to plan a trip; /mcp or qwen mcp list shows tripcanvas.",
+        "Qwen Code's Web Shell (the browser UI of qwen serve, also in the Qwen Code desktop app) renders MCP Apps views (read in its source; not run here), so the globe and the itinerary should draw there;",
+        "the qwen terminal does not: the tools answer in text there.",
       ].join("\n");
     case "copilot":
       return [
