@@ -1,0 +1,342 @@
+[
+  {
+    "id": "washington-dc",
+    "name": "Washington, D.C.",
+    "aliases": ["Washington DC", "Washington", "DC"],
+    "country": "United States",
+    "countryCode": "US",
+    "region": "americas",
+    "lat": 38.9047,
+    "lon": -77.0164,
+    "timezone": "America/New_York",
+    "currency": "USD",
+    "languages": ["English"],
+    "airport": "DCA",
+    "tagline": "The capital's monuments and free Smithsonian museums along two miles of the National Mall.",
+    "tags": ["history", "culture", "art", "family", "city", "architecture"],
+    "bestMonths": [4, 5, 9, 10],
+    "climate": {
+      "avgHighC": [7, 10, 14, 20, 24, 29, 31, 30, 27, 21, 14, 10],
+      "rainyDays": [11, 10, 10, 11, 14, 13, 15, 14, 12, 9, 8, 10]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 75, "food": 30, "transport": 10, "activities": 15 },
+      "mid": { "stay": 230, "food": 70, "transport": 15, "activities": 45 },
+      "luxury": { "stay": 580, "food": 180, "transport": 50, "activities": 110 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "washington-dc-national-mall", "name": "National Mall", "lat": 38.89, "lon": -77.0236, "category": "landmark", "durationHours": 2, "costUSD": 0, "bestTime": "any", "tags": ["history", "photography"], "neighborhood": "National Mall", "blurb": "Two miles of lawn from the Capitol to the Lincoln Memorial, lined by museums and monuments." },
+      { "id": "washington-dc-lincoln-memorial", "name": "Lincoln Memorial", "lat": 38.8893, "lon": -77.0501, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "evening", "tags": ["history", "architecture"], "neighborhood": "National Mall", "blurb": "Greek temple to Abraham Lincoln over the Reflecting Pool, open day and night." },
+      { "id": "washington-dc-air-and-space-museum", "name": "National Air and Space Museum", "lat": 38.8883, "lon": -77.02, "category": "museum", "durationHours": 2.5, "costUSD": 0, "bestTime": "morning", "tags": ["family", "history"], "neighborhood": "National Mall", "blurb": "Smithsonian museum of flight, from the Wright Flyer to the Apollo 11 command module." },
+      { "id": "washington-dc-natural-history-museum", "name": "National Museum of Natural History", "lat": 38.8913, "lon": -77.0259, "category": "museum", "durationHours": 2.5, "costUSD": 0, "bestTime": "any", "tags": ["family", "wildlife"], "neighborhood": "National Mall", "blurb": "Smithsonian museum of dinosaurs, a blue whale model and the Hope Diamond." },
+      { "id": "washington-dc-african-american-museum", "name": "National Museum of African American History and Culture", "lat": 38.8911, "lon": -77.0328, "category": "museum", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["history", "culture", "music"], "neighborhood": "National Mall", "blurb": "Smithsonian museum of African American history, from slavery to civil rights and music." },
+      { "id": "washington-dc-capitol", "name": "United States Capitol", "lat": 38.8897, "lon": -77.0089, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "closedDays": [0], "neighborhood": "Capitol Hill", "blurb": "Seat of Congress under its cast-iron dome; free guided tours from the underground visitor centre." },
+      { "id": "washington-dc-white-house", "name": "White House", "lat": 38.8978, "lon": -77.0364, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "photography"], "neighborhood": "Downtown", "blurb": "Home of the president, best seen from Lafayette Square to the north or the Ellipse to the south." },
+      { "id": "washington-dc-washington-monument", "name": "Washington Monument", "lat": 38.8894, "lon": -77.0353, "category": "viewpoint", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["history", "photography"], "neighborhood": "National Mall", "blurb": "Marble obelisk of 169 m with a lift to a viewing floor; timed tickets are released online." },
+      { "id": "washington-dc-arlington-cemetery", "name": "Arlington National Cemetery", "lat": 38.8792, "lon": -77.0722, "category": "landmark", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["history"], "neighborhood": "Arlington", "blurb": "Military cemetery with the Kennedy graves and the changing of the guard at the Tomb of the Unknown Soldier." },
+      { "id": "washington-dc-national-gallery", "name": "National Gallery of Art", "lat": 38.8914, "lon": -77.02, "category": "museum", "durationHours": 2.5, "costUSD": 0, "bestTime": "any", "tags": ["art"], "neighborhood": "National Mall", "blurb": "Free art museum with the only Leonardo painting in the Americas and an I. M. Pei East Building." },
+      { "id": "washington-dc-georgetown", "name": "Georgetown", "lat": 38.9094, "lon": -77.065, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["shopping", "food", "history"], "neighborhood": "Georgetown", "blurb": "Old port town of brick houses, shops and a canal towpath along the Potomac." },
+      { "id": "washington-dc-holocaust-museum", "name": "United States Holocaust Memorial Museum", "lat": 38.8867, "lon": -77.0325, "category": "museum", "durationHours": 2.5, "costUSD": 0, "bestTime": "morning", "tags": ["history"], "neighborhood": "National Mall", "blurb": "Museum of the Holocaust; the permanent exhibition needs a timed pass from March to August." },
+      { "id": "washington-dc-mount-vernon", "name": "Mount Vernon", "lat": 38.708, "lon": -77.0861, "category": "landmark", "durationHours": 4, "costUSD": 28, "bestTime": "morning", "tags": ["history"], "neighborhood": "Mount Vernon", "blurb": "George Washington's estate on the Potomac, with his mansion, farm and tomb." },
+      { "id": "washington-dc-vietnam-veterans-memorial", "name": "Vietnam Veterans Memorial", "lat": 38.8911, "lon": -77.0478, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history"], "neighborhood": "National Mall", "blurb": "Maya Lin's black granite wall carved with the names of over 58,000 dead." }
+    ],
+    "tips": [
+      "The Smithsonian museums are free; a few, such as the African American history museum, need free timed passes at busy times.",
+      "Capitol tours are free but booked online; the White House tour must be requested through a member of Congress months ahead.",
+      "Cherry blossoms around the Tidal Basin peak in late March or early April and bring the biggest crowds of the year."
+    ]
+  },
+  {
+    "id": "boston",
+    "name": "Boston",
+    "country": "United States",
+    "countryCode": "US",
+    "region": "americas",
+    "lat": 42.3603,
+    "lon": -71.0578,
+    "timezone": "America/New_York",
+    "currency": "USD",
+    "languages": ["English"],
+    "airport": "BOS",
+    "tagline": "Revolutionary history on the Freedom Trail, Harvard across the river, and seafood by the harbour.",
+    "tags": ["history", "culture", "food", "art", "city"],
+    "bestMonths": [5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [3, 5, 8, 13, 20, 25, 29, 28, 24, 18, 11, 6],
+      "rainyDays": [10, 10, 12, 12, 11, 11, 12, 11, 9, 9, 8, 11]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 110, "food": 35, "transport": 8, "activities": 15 },
+      "mid": { "stay": 280, "food": 80, "transport": 15, "activities": 45 },
+      "luxury": { "stay": 750, "food": 220, "transport": 60, "activities": 120 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "boston-freedom-trail", "name": "Freedom Trail", "lat": 42.36, "lon": -71.0567, "category": "landmark", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["history"], "neighborhood": "Downtown", "blurb": "Four-kilometre red line linking 16 sites of the American Revolution." },
+      { "id": "boston-boston-common", "name": "Boston Common", "lat": 42.355, "lon": -71.0656, "category": "nature", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["nature", "history"], "neighborhood": "Downtown", "blurb": "The oldest public park in the United States, laid out in 1634." },
+      { "id": "boston-faneuil-hall", "name": "Faneuil Hall", "lat": 42.36, "lon": -71.0561, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["history", "shopping", "food"], "neighborhood": "Downtown", "blurb": "Market hall and meeting place of 1742, beside the Quincy Market food hall." },
+      { "id": "boston-museum-of-fine-arts", "name": "Museum of Fine Arts", "lat": 42.3394, "lon": -71.0942, "category": "museum", "durationHours": 3, "costUSD": 30, "bestTime": "any", "tags": ["art"], "neighborhood": "Fenway", "blurb": "One of the largest art museums in the country, strong in Impressionism and Egyptian art." },
+      { "id": "boston-gardner-museum", "name": "Isabella Stewart Gardner Museum", "lat": 42.3382, "lon": -71.0991, "category": "museum", "durationHours": 2, "costUSD": 20, "bestTime": "afternoon", "tags": ["art", "architecture"], "closedDays": [2], "neighborhood": "Fenway", "blurb": "Venetian-style palace around a flowering courtyard, hung as its founder left it; empty frames mark a 1990 theft." },
+      { "id": "boston-fenway-park", "name": "Fenway Park", "lat": 42.3464, "lon": -71.0978, "category": "experience", "durationHours": 1.5, "costUSD": 18, "bestTime": "evening", "tags": ["family", "culture"], "neighborhood": "Fenway", "blurb": "Home of the Red Sox since 1912, the oldest ballpark in the major leagues, with its Green Monster wall." },
+      { "id": "boston-harvard-yard", "name": "Harvard Yard", "lat": 42.3745, "lon": -71.1172, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Cambridge", "blurb": "Old heart of Harvard University across the Charles, with free student-led history tours." },
+      { "id": "boston-beacon-hill", "name": "Beacon Hill", "lat": 42.3583, "lon": -71.0661, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture", "photography"], "neighborhood": "Beacon Hill", "blurb": "Brick row houses, gas lamps and cobbled Acorn Street below the State House." },
+      { "id": "boston-north-end", "name": "North End", "lat": 42.365, "lon": -71.0544, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["food", "history"], "neighborhood": "North End", "blurb": "Old Italian quarter of bakeries, cannoli and trattorias, with Paul Revere's house." },
+      { "id": "boston-uss-constitution", "name": "USS Constitution", "lat": 42.3725, "lon": -71.0566, "category": "museum", "durationHours": 1.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "family"], "closedDays": [1], "neighborhood": "Charlestown", "blurb": "Wooden frigate of 1797, the oldest commissioned warship afloat, with a museum beside it." },
+      { "id": "boston-public-garden", "name": "Boston Public Garden", "lat": 42.3542, "lon": -71.07, "category": "nature", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["nature", "romance"], "neighborhood": "Back Bay", "blurb": "Victorian garden with a lagoon and its swan boats, which run in the warm months." },
+      { "id": "boston-aquarium", "name": "New England Aquarium", "lat": 42.3592, "lon": -71.0494, "category": "museum", "durationHours": 2, "costUSD": 28, "bestTime": "any", "tags": ["family", "wildlife"], "neighborhood": "Waterfront", "blurb": "Aquarium around a four-storey ocean tank, with penguins and a sea turtle." },
+      { "id": "boston-jfk-library", "name": "John F. Kennedy Presidential Library and Museum", "lat": 42.3159, "lon": -71.0341, "category": "museum", "durationHours": 2, "costUSD": 18, "bestTime": "any", "tags": ["history"], "neighborhood": "Dorchester", "blurb": "I. M. Pei's library on the harbour, telling Kennedy's life and presidency." },
+      { "id": "boston-old-north-church", "name": "Old North Church", "lat": 42.3664, "lon": -71.0544, "category": "landmark", "durationHours": 0.5, "costUSD": 3, "bestTime": "any", "tags": ["history"], "neighborhood": "North End", "blurb": "Church of 1723 where two lanterns signalled the British advance on 18 April 1775." }
+    ],
+    "tips": [
+      "The Freedom Trail is a red line in the pavement; walk it from Boston Common to Bunker Hill, about 4 km.",
+      "Boston and New York are about 4 hours apart by Amtrak; Acela is faster but costs more.",
+      "Fenway Park sells tours on game days too; game tickets are easier for weekday matches."
+    ]
+  },
+  {
+    "id": "new-orleans",
+    "name": "New Orleans",
+    "aliases": ["NOLA", "The Big Easy"],
+    "country": "United States",
+    "countryCode": "US",
+    "region": "americas",
+    "lat": 29.9761,
+    "lon": -90.0783,
+    "timezone": "America/Chicago",
+    "currency": "USD",
+    "languages": ["English"],
+    "airport": "MSY",
+    "tagline": "Jazz in the street, Creole cooking and wrought-iron balconies in the French Quarter.",
+    "tags": ["music", "food", "nightlife", "history", "culture"],
+    "bestMonths": [2, 3, 4, 10, 11],
+    "climate": {
+      "avgHighC": [17, 20, 22, 25, 28, 31, 31, 31, 29, 26, 21, 19],
+      "rainyDays": [11, 12, 11, 12, 13, 19, 22, 20, 15, 9, 9, 12]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 85, "food": 30, "transport": 8, "activities": 15 },
+      "mid": { "stay": 240, "food": 70, "transport": 18, "activities": 45 },
+      "luxury": { "stay": 680, "food": 190, "transport": 50, "activities": 120 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "new-orleans-french-quarter", "name": "French Quarter", "lat": 29.9586, "lon": -90.065, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "any", "tags": ["history", "architecture", "music"], "neighborhood": "French Quarter", "blurb": "The old city of 1718: balconied streets, courtyards, bars and street musicians." },
+      { "id": "new-orleans-jackson-square", "name": "Jackson Square", "lat": 29.9575, "lon": -90.0631, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "art"], "neighborhood": "French Quarter", "blurb": "Square of artists and street performers in front of the cathedral." },
+      { "id": "new-orleans-st-louis-cathedral", "name": "St. Louis Cathedral", "lat": 29.9578, "lon": -90.0636, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "architecture"], "neighborhood": "French Quarter", "blurb": "White three-spired cathedral facing Jackson Square, one of the oldest in the country." },
+      { "id": "new-orleans-frenchmen-street", "name": "Frenchmen Street", "lat": 29.9959, "lon": -90.0604, "category": "nightlife", "durationHours": 3, "costUSD": 0, "bestTime": "evening", "tags": ["music", "nightlife"], "neighborhood": "Marigny", "blurb": "Three blocks of jazz and brass-band clubs in the Marigny, the locals' music street." },
+      { "id": "new-orleans-ww2-museum", "name": "National WWII Museum", "lat": 29.9431, "lon": -90.0703, "category": "museum", "durationHours": 4, "costUSD": 36, "bestTime": "morning", "tags": ["history"], "neighborhood": "Warehouse District", "blurb": "Large museum of the Second World War in several pavilions, with aircraft hanging overhead." },
+      { "id": "new-orleans-garden-district", "name": "Garden District", "lat": 29.9278, "lon": -90.0847, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history", "photography"], "neighborhood": "Garden District", "blurb": "Nineteenth-century mansions and gardens along oak-shaded streets, reached by the St. Charles streetcar." },
+      { "id": "new-orleans-cafe-du-monde", "name": "Café du Monde", "lat": 29.9575, "lon": -90.0618, "category": "food", "durationHours": 0.5, "costUSD": 8, "bestTime": "morning", "tags": ["food"], "neighborhood": "French Quarter", "blurb": "Open-air café of 1862 serving beignets under powdered sugar and chicory coffee." },
+      { "id": "new-orleans-french-market", "name": "French Market", "lat": 29.959, "lon": -90.0603, "category": "market", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["shopping", "food"], "neighborhood": "French Quarter", "blurb": "Riverside market of food stalls and crafts, trading since 1791." },
+      { "id": "new-orleans-bourbon-street", "name": "Bourbon Street", "lat": 29.9589, "lon": -90.0655, "category": "nightlife", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["nightlife", "music"], "neighborhood": "French Quarter", "blurb": "Neon-lit party street of bars and clubs, loud and crowded every night." },
+      { "id": "new-orleans-preservation-hall", "name": "Preservation Hall", "lat": 29.9583, "lon": -90.0654, "category": "experience", "durationHours": 1, "costUSD": 25, "bestTime": "evening", "tags": ["music", "culture"], "neighborhood": "French Quarter", "blurb": "Small hall where traditional New Orleans jazz has played nightly since 1961; short sets, book ahead." },
+      { "id": "new-orleans-city-park", "name": "City Park", "lat": 30.0017, "lon": -90.0928, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "family"], "neighborhood": "Mid-City", "blurb": "Park larger than Central Park with live oaks, a sculpture garden and Café du Monde's second branch." },
+      { "id": "new-orleans-museum-of-art", "name": "New Orleans Museum of Art", "lat": 29.9865, "lon": -90.0934, "category": "museum", "durationHours": 1.5, "costUSD": 18, "bestTime": "afternoon", "tags": ["art"], "neighborhood": "Mid-City", "blurb": "Art museum in City Park, beside a free sculpture garden." },
+      { "id": "new-orleans-mardi-gras-world", "name": "Mardi Gras World", "lat": 29.9351, "lon": -90.0615, "category": "experience", "durationHours": 1.5, "costUSD": 22, "bestTime": "afternoon", "tags": ["culture", "family", "art"], "neighborhood": "Warehouse District", "blurb": "Workshop where carnival floats are built, shown on a guided tour." },
+      { "id": "new-orleans-barataria-preserve", "name": "Barataria Preserve", "lat": 29.9425, "lon": -89.9942, "category": "nature", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "wildlife", "hiking"], "neighborhood": "Marrero", "blurb": "Swamp and marsh boardwalks south of the city where alligators and herons are often seen." }
+    ],
+    "tips": [
+      "Mardi Gras falls in February or early March; hotels triple in price, book months ahead.",
+      "Frenchmen Street has better live music than Bourbon Street; many clubs have no cover but expect a drink.",
+      "Summer is hot and humid, and the hurricane season runs from June to November."
+    ]
+  },
+  {
+    "id": "las-vegas",
+    "name": "Las Vegas",
+    "aliases": ["Vegas"],
+    "country": "United States",
+    "countryCode": "US",
+    "region": "americas",
+    "lat": 36.1692,
+    "lon": -115.1406,
+    "timezone": "America/Los_Angeles",
+    "currency": "USD",
+    "languages": ["English"],
+    "airport": "LAS",
+    "tagline": "Casino resorts and shows on the Strip, with red-rock desert and Hoover Dam a short drive away.",
+    "tags": ["nightlife", "luxury", "nature", "adventure", "city"],
+    "bestMonths": [3, 4, 5, 10, 11],
+    "climate": {
+      "avgHighC": [15, 18, 22, 28, 32, 39, 41, 40, 36, 28, 20, 14],
+      "rainyDays": [4, 3, 3, 1, 1, 0, 2, 2, 1, 1, 1, 2]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 95, "food": 30, "transport": 12, "activities": 20 },
+      "mid": { "stay": 240, "food": 70, "transport": 20, "activities": 55 },
+      "luxury": { "stay": 620, "food": 180, "transport": 60, "activities": 130 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "las-vegas-strip", "name": "Las Vegas Strip", "lat": 36.12, "lon": -115.1725, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "evening", "tags": ["nightlife", "city", "photography"], "neighborhood": "The Strip", "blurb": "Four miles of casino resorts, each a theme park of its own, brightest after dark." },
+      { "id": "las-vegas-fountains-of-bellagio", "name": "Fountains of Bellagio", "lat": 36.1129, "lon": -115.1739, "category": "experience", "durationHours": 0.5, "costUSD": 0, "bestTime": "evening", "tags": ["romance", "music", "photography"], "neighborhood": "The Strip", "blurb": "Free water show set to music in front of the Bellagio, every 15 to 30 minutes." },
+      { "id": "las-vegas-fremont-street", "name": "Fremont Street Experience", "lat": 36.1708, "lon": -115.1442, "category": "nightlife", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["nightlife", "music"], "neighborhood": "Downtown", "blurb": "Old downtown casino street under an LED canopy with nightly light shows and a zip line." },
+      { "id": "las-vegas-neon-museum", "name": "Neon Museum", "lat": 36.1777, "lon": -115.137, "category": "museum", "durationHours": 1, "costUSD": 18, "bestTime": "evening", "tags": ["art", "history", "photography"], "neighborhood": "Downtown", "blurb": "Boneyard of old casino signs, best on a guided tour after dark." },
+      { "id": "las-vegas-high-roller", "name": "High Roller", "lat": 36.1177, "lon": -115.1681, "category": "viewpoint", "durationHours": 1, "costUSD": 29, "bestTime": "evening", "tags": ["photography"], "neighborhood": "The Strip", "blurb": "Observation wheel 167 m tall; a turn takes 30 minutes." },
+      { "id": "las-vegas-mob-museum", "name": "Mob Museum", "lat": 36.1728, "lon": -115.1413, "category": "museum", "durationHours": 2, "costUSD": 30, "bestTime": "afternoon", "tags": ["history"], "neighborhood": "Downtown", "blurb": "Museum of organised crime and its pursuers in a former federal courthouse." },
+      { "id": "las-vegas-red-rock-canyon", "name": "Red Rock Canyon", "lat": 36.1356, "lon": -115.4272, "category": "nature", "durationHours": 4, "costUSD": 20, "bestTime": "morning", "tags": ["hiking", "nature", "photography"], "neighborhood": "Red Rock", "blurb": "Red and cream sandstone cliffs with a scenic loop drive and trails, 30 minutes west." },
+      { "id": "las-vegas-hoover-dam", "name": "Hoover Dam", "lat": 36.0156, "lon": -114.7378, "category": "landmark", "durationHours": 3, "costUSD": 10, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Boulder City", "blurb": "Concrete dam of 1936 on the Colorado River; walk across the top free or take a tour inside." },
+      { "id": "las-vegas-valley-of-fire", "name": "Valley of Fire State Park", "lat": 36.4722, "lon": -114.5375, "category": "nature", "durationHours": 6, "costUSD": 15, "bestTime": "morning", "tags": ["nature", "hiking", "photography"], "neighborhood": "Overton", "blurb": "Desert park of flaming red sandstone and ancient petroglyphs, an hour north-east." },
+      { "id": "las-vegas-sphere", "name": "Sphere", "lat": 36.1211, "lon": -115.1619, "category": "experience", "durationHours": 2, "costUSD": 120, "bestTime": "evening", "tags": ["music", "adventure"], "neighborhood": "The Strip", "blurb": "Arena whose LED shell lights up the skyline; inside, films and concerts on a wraparound screen." },
+      { "id": "las-vegas-venetian", "name": "The Venetian", "lat": 36.1214, "lon": -115.1689, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "shopping"], "neighborhood": "The Strip", "blurb": "Resort built as a copy of Venice, with indoor canals and gondolas." },
+      { "id": "las-vegas-caesars-palace", "name": "Caesars Palace", "lat": 36.1178, "lon": -115.175, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["luxury", "shopping"], "neighborhood": "The Strip", "blurb": "Roman-themed resort of 1966 with the Forum Shops under a painted sky." },
+      { "id": "las-vegas-welcome-sign", "name": "Welcome to Fabulous Las Vegas sign", "lat": 36.0821, "lon": -115.1728, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["photography"], "neighborhood": "The Strip", "blurb": "The 1959 sign at the south end of the Strip, with a small free car park for photos." },
+      { "id": "las-vegas-seven-magic-mountains", "name": "Seven Magic Mountains", "lat": 35.8399, "lon": -115.271, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["art", "photography"], "neighborhood": "Jean", "blurb": "Ugo Rondinone's seven towers of painted boulders in the desert south of the city." }
+    ],
+    "tips": [
+      "Most resorts add a nightly resort fee to the room rate; compare prices with it.",
+      "Summer days pass 40 °C; do desert hikes at dawn and carry plenty of water.",
+      "A car is needed for Red Rock Canyon, Valley of Fire and Hoover Dam; Red Rock's scenic drive needs a timed entry in busy months."
+    ]
+  },
+  {
+    "id": "montreal",
+    "name": "Montreal",
+    "aliases": ["Montréal"],
+    "country": "Canada",
+    "countryCode": "CA",
+    "region": "americas",
+    "lat": 45.5089,
+    "lon": -73.5542,
+    "timezone": "America/Toronto",
+    "currency": "CAD",
+    "languages": ["French", "English"],
+    "airport": "YUL",
+    "tagline": "A French-speaking city of old stone streets, bagels, festivals and a mountain park.",
+    "tags": ["food", "culture", "history", "music", "city"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [-4, -2, 3, 11, 20, 24, 27, 25, 22, 15, 6, 0],
+      "rainyDays": [11, 12, 13, 13, 10, 13, 13, 13, 9, 12, 12, 13]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 80, "food": 30, "transport": 8, "activities": 12 },
+      "mid": { "stay": 190, "food": 65, "transport": 14, "activities": 35 },
+      "luxury": { "stay": 480, "food": 170, "transport": 50, "activities": 100 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "montreal-old-montreal", "name": "Old Montreal", "lat": 45.505, "lon": -73.555, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "any", "tags": ["history", "architecture", "photography"], "neighborhood": "Vieux-Montréal", "blurb": "Cobbled streets and stone buildings of the 17th to 19th centuries by the river." },
+      { "id": "montreal-notre-dame-basilica", "name": "Notre-Dame Basilica", "lat": 45.5044, "lon": -73.5561, "category": "landmark", "durationHours": 1, "costUSD": 10, "bestTime": "any", "tags": ["architecture", "history"], "neighborhood": "Vieux-Montréal", "blurb": "Gothic Revival basilica with a deep blue, gold-starred vault; an evening light show inside." },
+      { "id": "montreal-mount-royal-park", "name": "Mount Royal Park", "lat": 45.5064, "lon": -73.5889, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "hiking", "photography"], "neighborhood": "Mont-Royal", "blurb": "Olmsted's park on the city's hill, with the Kondiaronk lookout over downtown." },
+      { "id": "montreal-saint-josephs-oratory", "name": "Saint Joseph's Oratory", "lat": 45.4917, "lon": -73.6167, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Côte-des-Neiges", "blurb": "Huge domed basilica on the slope of Mount Royal, reached by a long stairway." },
+      { "id": "montreal-jean-talon-market", "name": "Jean-Talon Market", "lat": 45.5359, "lon": -73.6152, "category": "market", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["food", "shopping"], "neighborhood": "Little Italy", "blurb": "Open-air market of Quebec farm produce, cheese and maple products." },
+      { "id": "montreal-museum-of-fine-arts", "name": "Montreal Museum of Fine Arts", "lat": 45.4987, "lon": -73.5801, "category": "museum", "durationHours": 2.5, "costUSD": 17, "bestTime": "any", "tags": ["art"], "neighborhood": "Golden Square Mile", "blurb": "Canada's oldest art museum, with Quebec and Inuit art and international collections." },
+      { "id": "montreal-pointe-a-calliere", "name": "Pointe-à-Callière Museum", "lat": 45.5026, "lon": -73.5542, "category": "museum", "durationHours": 2, "costUSD": 18, "bestTime": "any", "tags": ["history", "family"], "neighborhood": "Vieux-Montréal", "blurb": "Archaeology museum built over the city's founding site, with remains underground." },
+      { "id": "montreal-biodome", "name": "Montreal Biodome", "lat": 45.5597, "lon": -73.5497, "category": "museum", "durationHours": 2, "costUSD": 15, "bestTime": "any", "tags": ["family", "wildlife", "nature"], "neighborhood": "Olympic Park", "blurb": "Five ecosystems, from tropical forest to sub-Antarctic islands, inside the 1976 Olympic velodrome." },
+      { "id": "montreal-botanical-garden", "name": "Montreal Botanical Garden", "lat": 45.5572, "lon": -73.5568, "category": "nature", "durationHours": 2, "costUSD": 15, "bestTime": "afternoon", "tags": ["nature", "family"], "neighborhood": "Olympic Park", "blurb": "Large botanical garden with Chinese and Japanese gardens and greenhouses." },
+      { "id": "montreal-plateau", "name": "Plateau-Mont-Royal", "lat": 45.5216, "lon": -73.5754, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["food", "culture", "architecture"], "neighborhood": "Plateau", "blurb": "Neighbourhood of colourful houses with outdoor staircases, cafés and shops." },
+      { "id": "montreal-old-port", "name": "Old Port", "lat": 45.5049, "lon": -73.5524, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["family", "photography"], "neighborhood": "Vieux-Montréal", "blurb": "Riverside promenade with a big wheel, a science centre and summer events." },
+      { "id": "montreal-olympic-stadium", "name": "Olympic Stadium", "lat": 45.558, "lon": -73.552, "category": "viewpoint", "durationHours": 1, "costUSD": 23, "bestTime": "any", "tags": ["architecture", "history"], "neighborhood": "Olympic Park", "blurb": "Stadium of the 1976 Olympics; a funicular climbs its leaning tower to a lookout." },
+      { "id": "montreal-mile-end", "name": "Mile End", "lat": 45.525, "lon": -73.5833, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["food", "culture"], "neighborhood": "Mile End", "blurb": "Home of the rival St-Viateur and Fairmount bagel bakeries, open around the clock." },
+      { "id": "montreal-parc-jean-drapeau", "name": "Parc Jean-Drapeau", "lat": 45.5095, "lon": -73.5274, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "family"], "neighborhood": "Île Sainte-Hélène", "blurb": "Island park with the Expo 67 geodesic dome, a beach and the Grand Prix circuit." }
+    ],
+    "tips": [
+      "Winters drop below -10 °C; the underground city links metro stations, malls and offices out of the cold.",
+      "Summer brings the jazz festival (late June to early July) and Just for Laughs; book rooms early.",
+      "Montreal to Quebec City is about 3.5 hours by VIA Rail and Montreal to Toronto about 5 hours."
+    ]
+  },
+  {
+    "id": "quebec-city",
+    "name": "Quebec City",
+    "aliases": ["Québec", "Ville de Québec", "Quebec"],
+    "country": "Canada",
+    "countryCode": "CA",
+    "region": "americas",
+    "lat": 46.8139,
+    "lon": -71.2081,
+    "timezone": "America/Toronto",
+    "currency": "CAD",
+    "languages": ["French"],
+    "airport": "YQB",
+    "tagline": "North America's only walled city north of Mexico, with a castle hotel above the St. Lawrence.",
+    "tags": ["history", "architecture", "food", "romance", "culture"],
+    "bestMonths": [6, 7, 8, 9, 10],
+    "climate": {
+      "avgHighC": [-6, -4, 1, 8, 18, 22, 25, 24, 20, 13, 4, -2],
+      "rainyDays": [12, 13, 12, 13, 13, 14, 16, 14, 10, 12, 12, 14]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 80, "food": 30, "transport": 8, "activities": 12 },
+      "mid": { "stay": 190, "food": 65, "transport": 14, "activities": 35 },
+      "luxury": { "stay": 480, "food": 170, "transport": 50, "activities": 100 }
+    },
+    "minDays": 1,
+    "idealDays": 3,
+    "pois": [
+      { "id": "quebec-city-chateau-frontenac", "name": "Château Frontenac", "lat": 46.8119, "lon": -71.205, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "history", "photography"], "neighborhood": "Upper Town", "blurb": "Castle-like railway hotel of 1893 that crowns the old town." },
+      { "id": "quebec-city-old-quebec", "name": "Old Quebec", "lat": 46.8094, "lon": -71.2106, "category": "neighborhood", "durationHours": 2.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "architecture", "photography"], "neighborhood": "Old Quebec", "blurb": "Walled upper town and riverside lower town, a UNESCO World Heritage Site." },
+      { "id": "quebec-city-citadelle", "name": "Citadelle of Quebec", "lat": 46.8074, "lon": -71.2071, "category": "landmark", "durationHours": 1.5, "costUSD": 15, "bestTime": "morning", "tags": ["history"], "neighborhood": "Upper Town", "blurb": "Star-shaped fortress still used by the army, with guided tours and a summer changing of the guard." },
+      { "id": "quebec-city-plains-of-abraham", "name": "Plains of Abraham", "lat": 46.7997, "lon": -71.2208, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "nature"], "neighborhood": "Battlefields Park", "blurb": "Battlefield of 1759, now a large park on the cliffs above the river." },
+      { "id": "quebec-city-montmorency-falls", "name": "Montmorency Falls", "lat": 46.8908, "lon": -71.1475, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "photography", "adventure"], "neighborhood": "Beauport", "blurb": "Waterfall 83 m high, taller than Niagara, with a cable car and a suspension bridge." },
+      { "id": "quebec-city-notre-dame-basilica", "name": "Notre-Dame de Québec Basilica-Cathedral", "lat": 46.8138, "lon": -71.2062, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "architecture"], "neighborhood": "Upper Town", "blurb": "Cathedral of the oldest diocese in the Americas north of Mexico, rebuilt after the siege of 1759." },
+      { "id": "quebec-city-petit-champlain", "name": "Petit Champlain", "lat": 46.8131, "lon": -71.2025, "category": "neighborhood", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["shopping", "photography", "romance"], "neighborhood": "Lower Town", "blurb": "Narrow pedestrian street of boutiques and bistros below the cliff." },
+      { "id": "quebec-city-musee-de-la-civilisation", "name": "Musée de la civilisation", "lat": 46.8151, "lon": -71.2024, "category": "museum", "durationHours": 2, "costUSD": 17, "bestTime": "any", "tags": ["history", "culture", "family"], "closedDays": [1], "neighborhood": "Lower Town", "blurb": "Museum of Quebec and First Nations history in the lower town." },
+      { "id": "quebec-city-fine-arts-museum", "name": "Musée national des beaux-arts du Québec", "lat": 46.7989, "lon": -71.2247, "category": "museum", "durationHours": 2, "costUSD": 15, "bestTime": "afternoon", "tags": ["art"], "closedDays": [1], "neighborhood": "Battlefields Park", "blurb": "Quebec art from the colonial era to today, in the Plains of Abraham park." },
+      { "id": "quebec-city-parliament", "name": "Parliament Building", "lat": 46.8086, "lon": -71.2142, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["history", "architecture"], "neighborhood": "Upper Town", "blurb": "Second Empire seat of the National Assembly, with free guided tours." },
+      { "id": "quebec-city-dufferin-terrace", "name": "Dufferin Terrace", "lat": 46.8111, "lon": -71.2043, "category": "viewpoint", "durationHours": 0.5, "costUSD": 0, "bestTime": "evening", "tags": ["photography", "romance"], "neighborhood": "Upper Town", "blurb": "Boardwalk in front of the Château Frontenac high above the St. Lawrence." },
+      { "id": "quebec-city-place-royale", "name": "Place Royale", "lat": 46.8128, "lon": -71.2027, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history"], "neighborhood": "Lower Town", "blurb": "Square where Champlain founded the city in 1608, with a stone church of 1688." },
+      { "id": "quebec-city-fortifications", "name": "Fortifications of Quebec", "lat": 46.81, "lon": -71.2116, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "hiking"], "neighborhood": "Upper Town", "blurb": "Walls and gates around the upper town; walk the 4.6 km circuit on top." },
+      { "id": "quebec-city-ile-d-orleans", "name": "Île d'Orléans", "lat": 46.9358, "lon": -70.9472, "category": "nature", "durationHours": 5, "costUSD": 0, "bestTime": "morning", "tags": ["food", "nature"], "neighborhood": "Île d'Orléans", "blurb": "Farm island of old villages, orchards, cider and berry stands, linked by bridge." }
+    ],
+    "tips": [
+      "The Funiculaire links the upper town with Petit Champlain; the Breakneck Stairs are the free way down.",
+      "The Winter Carnival runs for about two weeks in February; dress for -20 °C.",
+      "The Lévis ferry crossing gives the classic view of the old town for the price of a bus ticket."
+    ]
+  },
+  {
+    "id": "toronto",
+    "name": "Toronto",
+    "country": "Canada",
+    "countryCode": "CA",
+    "region": "americas",
+    "lat": 43.6525,
+    "lon": -79.3817,
+    "timezone": "America/Toronto",
+    "currency": "CAD",
+    "languages": ["English"],
+    "airport": "YYZ",
+    "tagline": "Canada's biggest city: the CN Tower, food from every continent and Niagara Falls nearby.",
+    "tags": ["food", "city", "culture", "art", "family", "shopping"],
+    "bestMonths": [5, 6, 7, 8, 9, 10],
+    "climate": {
+      "avgHighC": [0, 1, 5, 11, 18, 23, 27, 26, 23, 16, 8, 3],
+      "rainyDays": [9, 9, 10, 13, 10, 11, 12, 11, 9, 11, 10, 12]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 80, "food": 30, "transport": 8, "activities": 12 },
+      "mid": { "stay": 190, "food": 65, "transport": 14, "activities": 35 },
+      "luxury": { "stay": 480, "food": 170, "transport": 50, "activities": 100 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "toronto-cn-tower", "name": "CN Tower", "lat": 43.6426, "lon": -79.3871, "category": "viewpoint", "durationHours": 1.5, "costUSD": 30, "bestTime": "evening", "tags": ["photography", "city", "architecture"], "neighborhood": "Entertainment District", "blurb": "Tower of 553 m with a glass floor and a revolving restaurant." },
+      { "id": "toronto-royal-ontario-museum", "name": "Royal Ontario Museum", "lat": 43.6677, "lon": -79.3948, "category": "museum", "durationHours": 3, "costUSD": 16, "bestTime": "any", "tags": ["history", "art", "family"], "closedDays": [1], "neighborhood": "Annex", "blurb": "Canada's largest museum of art, world cultures and natural history, with dinosaurs." },
+      { "id": "toronto-st-lawrence-market", "name": "St. Lawrence Market", "lat": 43.6489, "lon": -79.3717, "category": "market", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["food", "shopping"], "neighborhood": "Old Town", "blurb": "Historic market hall of 1845; try the peameal bacon sandwich." },
+      { "id": "toronto-distillery-district", "name": "Distillery District", "lat": 43.6506, "lon": -79.3597, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "shopping", "food"], "neighborhood": "Distillery District", "blurb": "Victorian whisky distillery turned into a car-free quarter of galleries and cafés." },
+      { "id": "toronto-kensington-market", "name": "Kensington Market", "lat": 43.6548, "lon": -79.4007, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["food", "shopping", "culture"], "neighborhood": "Kensington", "blurb": "Bohemian neighbourhood of vintage shops and food stalls from around the world." },
+      { "id": "toronto-art-gallery-of-ontario", "name": "Art Gallery of Ontario", "lat": 43.6536, "lon": -79.3928, "category": "museum", "durationHours": 2.5, "costUSD": 17, "bestTime": "any", "tags": ["art", "architecture"], "closedDays": [1], "neighborhood": "Grange Park", "blurb": "Major art museum, rebuilt by Frank Gehry, strong in Canadian art." },
+      { "id": "toronto-toronto-islands", "name": "Toronto Islands", "lat": 43.6208, "lon": -79.3786, "category": "nature", "durationHours": 4, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "beach", "family"], "neighborhood": "Toronto Islands", "blurb": "Car-free islands with beaches, bike paths and the best skyline view, by ferry." },
+      { "id": "toronto-ripleys-aquarium", "name": "Ripley's Aquarium of Canada", "lat": 43.6425, "lon": -79.386, "category": "museum", "durationHours": 2, "costUSD": 21, "bestTime": "any", "tags": ["family", "wildlife"], "neighborhood": "Entertainment District", "blurb": "Aquarium at the foot of the CN Tower with a moving walkway through a shark tunnel." },
+      { "id": "toronto-casa-loma", "name": "Casa Loma", "lat": 43.6781, "lon": -79.4095, "category": "landmark", "durationHours": 2, "costUSD": 30, "bestTime": "any", "tags": ["architecture", "history"], "neighborhood": "Midtown", "blurb": "Gothic Revival mansion of 1914 with towers, secret passages and stables." },
+      { "id": "toronto-niagara-falls", "name": "Niagara Falls", "lat": 43.0799, "lon": -79.0747, "category": "nature", "durationHours": 7, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "photography", "adventure"], "neighborhood": "Niagara", "blurb": "The Horseshoe Falls and American Falls on the US border, about two hours away; boat rides into the spray." },
+      { "id": "toronto-high-park", "name": "High Park", "lat": 43.6468, "lon": -79.463, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "family"], "neighborhood": "High Park", "blurb": "Large park with trails, a small zoo and cherry blossoms in spring." },
+      { "id": "toronto-nathan-phillips-square", "name": "Nathan Phillips Square", "lat": 43.6525, "lon": -79.3836, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "photography"], "neighborhood": "Downtown", "blurb": "Square in front of the curved City Hall towers, with the Toronto sign and winter skating." },
+      { "id": "toronto-hockey-hall-of-fame", "name": "Hockey Hall of Fame", "lat": 43.6469, "lon": -79.3772, "category": "museum", "durationHours": 2, "costUSD": 13, "bestTime": "any", "tags": ["family", "culture"], "neighborhood": "Financial District", "blurb": "Museum of ice hockey, home of the Stanley Cup." }
+    ],
+    "tips": [
+      "Niagara Falls is about 2 hours by GO train or bus; summer weekends add direct GO trains.",
+      "The PATH tunnels link downtown buildings, useful in winter and in rain.",
+      "Ferries to the Toronto Islands leave from Jack Layton Ferry Terminal; lines are long on summer weekends."
+    ]
+  }
+]

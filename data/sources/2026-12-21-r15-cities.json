@@ -1473,6 +1473,1255 @@
      }
     }
    }
+  },
+  "washington-dc": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Washington,_D.C.",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=38.9047&longitude=-77.0164&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 24
+   },
+   "dailyCost": {
+    "anchor": "chicago",
+    "factor": 1
+   },
+   "sights": {
+    "washington-dc-national-mall": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Mall",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "washington-dc-lincoln-memorial": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lincoln_Memorial",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "washington-dc-air-and-space-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Air_and_Space_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Washington,_D.C./National_Mall",
+      "revision": 5425021,
+      "quote": "The Smithsonian is a complex of 19 large museums, the majority of which are on the east end of the Mall, all of which are free",
+      "local": "0 USD"
+     }
+    },
+    "washington-dc-natural-history-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Museum_of_Natural_History",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Washington,_D.C./National_Mall",
+      "revision": 5425021,
+      "quote": "The Smithsonian is a complex of 19 large museums, the majority of which are on the east end of the Mall, all of which are free",
+      "local": "0 USD"
+     }
+    },
+    "washington-dc-african-american-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Museum_of_African_American_History_and_Culture",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Washington,_D.C./National_Mall",
+      "revision": 5425021,
+      "quote": "The Smithsonian is a complex of 19 large museums, the majority of which are on the east end of the Mall, all of which are free",
+      "local": "0 USD"
+     }
+    },
+    "washington-dc-capitol": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/United_States_Capitol",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Washington,_D.C./Capitol_Hill",
+      "revision": 5421962,
+      "listing": "Capitol Building",
+      "listingLastEdit": null,
+      "listedPrice": "Free",
+      "local": "0 USD"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Washington,_D.C./Capitol_Hill",
+      "revision": 5421962,
+      "listing": "Capitol Building",
+      "listingLastEdit": null,
+      "hours": "Mon-Sat 8:30AM-4:30PM"
+     }
+    },
+    "washington-dc-white-house": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/White_House",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "washington-dc-washington-monument": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Washington_Monument",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Washington,_D.C./National_Mall",
+      "revision": 5425021,
+      "listing": "Washington Monument",
+      "listingLastEdit": null,
+      "listedPrice": "Free",
+      "local": "0 USD"
+     }
+    },
+    "washington-dc-arlington-cemetery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Arlington_National_Cemetery",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "washington-dc-national-gallery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Gallery_of_Art",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "washington-dc-georgetown": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Georgetown_(Washington,_D.C.)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "washington-dc-holocaust-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/United_States_Holocaust_Memorial_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Washington,_D.C./National_Mall",
+      "revision": 5425021,
+      "quote": "Entrance is by free timed ticket on a first come, first served basis during the busy months of March-August.",
+      "local": "0 USD"
+     }
+    },
+    "washington-dc-mount-vernon": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mount_Vernon",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Mount_Vernon_(Virginia)",
+      "revision": 5437082,
+      "listing": "George Washington's Mount Vernon Estate and Gardens",
+      "listingLastEdit": "2023-08-23",
+      "listedPrice": "$28/adult, $13/youth, children free",
+      "local": "28 USD"
+     }
+    },
+    "washington-dc-vietnam-veterans-memorial": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Vietnam_Veterans_Memorial",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "boston": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Boston",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=42.3603&longitude=-71.0578&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 8
+   },
+   "dailyCost": {
+    "anchor": "new-york",
+    "factor": 1
+   },
+   "sights": {
+    "boston-freedom-trail": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Freedom_Trail",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "boston-boston-common": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Boston_Common",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Boston/Back_Bay-Beacon_Hill",
+      "revision": 5443407,
+      "listing": "Boston Common",
+      "listingLastEdit": "2017-02-10",
+      "listedPrice": "Free",
+      "local": "0 USD"
+     }
+    },
+    "boston-faneuil-hall": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Faneuil_Hall",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Boston/Downtown",
+      "revision": 5461879,
+      "listing": "Faneuil Hall",
+      "listingLastEdit": "2017-03-19",
+      "listedPrice": "Free",
+      "local": "0 USD"
+     }
+    },
+    "boston-museum-of-fine-arts": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museum_of_Fine_Arts,_Boston",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Boston/Fenway-Kenmore",
+      "revision": 5451026,
+      "listing": "The Museum of Fine Arts",
+      "listingLastEdit": "2016-11-20",
+      "listedPrice": "$30, youth 7-17 $14, 6 and under Free",
+      "local": "30 USD"
+     }
+    },
+    "boston-gardner-museum": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q49135",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Boston/Fenway-Kenmore",
+      "revision": 5451026,
+      "listing": "Isabella Stewart Gardner Museum",
+      "listingLastEdit": "2021-03-17",
+      "listedPrice": "$20 adult, $18 senior, $13 student",
+      "local": "20 USD"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Boston/Fenway-Kenmore",
+      "revision": 5451026,
+      "listing": "Isabella Stewart Gardner Museum",
+      "listingLastEdit": "2021-03-17",
+      "hours": "Wed-Mon 11AM-5PM"
+     }
+    },
+    "boston-fenway-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fenway_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Boston/Fenway-Kenmore",
+      "revision": 5451026,
+      "listing": "Fenway Park",
+      "listingLastEdit": "2017-03-25",
+      "listedPrice": "Tours $18. Tickets to a game can be as cheap as $25, but expect to pay into the hundreds for a popular game during the summer",
+      "local": "18 USD",
+      "note": "ballpark tour"
+     }
+    },
+    "boston-harvard-yard": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Harvard_Yard",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "boston-beacon-hill": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Beacon_Hill,_Boston",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "boston-north-end": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/North_End,_Boston",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "boston-uss-constitution": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/USS_Constitution",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Boston/Charlestown",
+      "revision": 5395669,
+      "listing": "USS Constitution",
+      "listingLastEdit": "2017-05-31",
+      "listedPrice": "Free",
+      "local": "0 USD"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Boston/Charlestown",
+      "revision": 5395669,
+      "listing": "USS Constitution",
+      "listingLastEdit": "2017-05-31",
+      "hours": "Tue-Fri 2:30PM-6PM, Sat Sun 10AM-6PM"
+     }
+    },
+    "boston-public-garden": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Boston_Public_Garden",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Boston/Back_Bay-Beacon_Hill",
+      "revision": 5443407,
+      "listing": "The Boston Public Garden",
+      "listingLastEdit": "2017-02-10",
+      "listedPrice": "Free",
+      "local": "0 USD"
+     }
+    },
+    "boston-aquarium": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/New_England_Aquarium",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Boston/Downtown",
+      "revision": 5461879,
+      "listing": "New England Aquarium",
+      "listingLastEdit": "2018-03-08",
+      "listedPrice": "$27.95, Senior 60+ $25.95, Ages 3–11 $18.95",
+      "local": "27.95 USD"
+     }
+    },
+    "boston-jfk-library": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/John_F._Kennedy_Presidential_Library_and_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Boston/Dorchester",
+      "revision": 5395670,
+      "listing": "JFK Presidential Library and Museum",
+      "listingLastEdit": "2020-02-14",
+      "listedPrice": "Adults $18, seniors and students $12, teens $10, kids free",
+      "local": "18 USD"
+     }
+    },
+    "boston-old-north-church": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Old_North_Church",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Boston/North_End",
+      "revision": 5428887,
+      "listing": "Old North Church",
+      "listingLastEdit": "2017-03-10",
+      "listedPrice": "$3 donation; behind-the-scenes tours are $6 adults, $5 students/seniors/military, $4 children under 12",
+      "local": "3 USD",
+      "note": "donation"
+     }
+    }
+   }
+  },
+  "new-orleans": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/New_Orleans",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=29.9761&longitude=-90.0783&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 3
+   },
+   "dailyCost": {
+    "anchor": "miami",
+    "factor": 1
+   },
+   "sights": {
+    "new-orleans-french-quarter": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/French_Quarter",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "new-orleans-jackson-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Jackson_Square_(New_Orleans)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "new-orleans-st-louis-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/St._Louis_Cathedral_(New_Orleans)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/New_Orleans/French_Quarter",
+      "revision": 5445815,
+      "listing": "St. Louis Cathedral",
+      "listingLastEdit": "2024-04-08",
+      "listedPrice": "Free",
+      "local": "0 USD"
+     }
+    },
+    "new-orleans-frenchmen-street": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q5502736",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "new-orleans-ww2-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/The_National_WWII_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "new-orleans-garden-district": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Garden_District,_New_Orleans",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "new-orleans-cafe-du-monde": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Caf%C3%A9_du_Monde",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "beignets and coffee"
+     }
+    },
+    "new-orleans-french-market": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/French_Market",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "new-orleans-bourbon-street": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1105882",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "new-orleans-preservation-hall": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Preservation_Hall",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/New_Orleans/French_Quarter",
+      "revision": 5445815,
+      "listing": "Preservation Hall",
+      "listingLastEdit": "2025-03-18",
+      "listedPrice": "45-minute set: front row $50, seated $40, standing room $25 for advance online purchase seats (cash purchase at the door is no longer available)",
+      "local": "25 USD",
+      "note": "standing room bought online"
+     }
+    },
+    "new-orleans-city-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/City_Park_(New_Orleans)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "new-orleans-museum-of-art": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/New_Orleans_Museum_of_Art",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "new-orleans-mardi-gras-world": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mardi_Gras_World",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/New_Orleans/Central_Business_District",
+      "revision": 5412527,
+      "listing": "Mardi Gras World",
+      "listingLastEdit": null,
+      "listedPrice": "$22 adult, $17 student & senior",
+      "local": "22 USD"
+     }
+    },
+    "new-orleans-barataria-preserve": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Jean_Lafitte_National_Historical_Park_and_Preserve",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "las-vegas": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Las_Vegas",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=36.1692&longitude=-115.1406&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 626
+   },
+   "dailyCost": {
+    "anchor": "los-angeles",
+    "factor": 1
+   },
+   "sights": {
+    "las-vegas-strip": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q745608",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "las-vegas-fountains-of-bellagio": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fountains_of_Bellagio",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Las_Vegas/The_Strip",
+      "revision": 5458856,
+      "listing": "Fountains of Bellagio",
+      "listingLastEdit": "2017-12-29",
+      "listedPrice": "Free",
+      "local": "0 USD"
+     }
+    },
+    "las-vegas-fremont-street": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fremont_Street_Experience",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Las_Vegas/Downtown",
+      "revision": 5458855,
+      "listing": "Fremont Street Experience",
+      "listingLastEdit": null,
+      "listedPrice": "Free",
+      "local": "0 USD"
+     }
+    },
+    "las-vegas-neon-museum": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q6993430",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Las_Vegas/Downtown",
+      "revision": 5458855,
+      "listing": "Neon Museum",
+      "listingLastEdit": null,
+      "listedPrice": "$18",
+      "local": "18 USD"
+     }
+    },
+    "las-vegas-high-roller": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/High_Roller_(Ferris_wheel)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Las_Vegas/The_Strip",
+      "revision": 5458856,
+      "listing": "High Roller",
+      "listingLastEdit": "2026-09-25",
+      "listedPrice": "Online tickets: $29 daytime, $39 nighttime, family/group options available",
+      "local": "29 USD",
+      "note": "daytime, online"
+     }
+    },
+    "las-vegas-mob-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mob_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Las_Vegas/Downtown",
+      "revision": 5458855,
+      "listing": "Mob Museum",
+      "listingLastEdit": "2021-12-02",
+      "listedPrice": "$29.95 adults, $27.95 military/law enforcement, $16.95 children/students, children 10 and under free; discounts for Nevada residents",
+      "local": "29.95 USD"
+     }
+    },
+    "las-vegas-red-rock-canyon": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Red_Rock_Canyon_National_Conservation_Area",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Las_Vegas/West_of_I-15",
+      "revision": 5408405,
+      "listing": "Red Rock Canyon",
+      "listingLastEdit": "2023-02-24",
+      "listedPrice": "Reservations required October through May. $20 per vehicle",
+      "local": "20 USD",
+      "note": "per vehicle"
+     }
+    },
+    "las-vegas-hoover-dam": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hoover_Dam",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Boulder_City",
+      "revision": 5424465,
+      "listing": "Hoover Dam",
+      "listingLastEdit": "2019-08-16",
+      "listedPrice": "$10 visitor center, with powerplant tour $15, in-depth tour $30, parking garage $10 at the visitor center & free parking on the Arizona side",
+      "local": "10 USD",
+      "note": "visitor center"
+     }
+    },
+    "las-vegas-valley-of-fire": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Valley_of_Fire_State_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "per vehicle"
+     }
+    },
+    "las-vegas-sphere": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sphere_(venue)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "film show ticket"
+     }
+    },
+    "las-vegas-venetian": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/The_Venetian_Las_Vegas",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "las-vegas-caesars-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Caesars_Palace",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "las-vegas-welcome-sign": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Welcome_to_Fabulous_Las_Vegas_sign",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "las-vegas-seven-magic-mountains": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Seven_Magic_Mountains",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "montreal": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Montreal",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=45.5089&longitude=-73.5542&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 21
+   },
+   "dailyCost": {
+    "anchor": "vancouver",
+    "factor": 1
+   },
+   "sights": {
+    "montreal-old-montreal": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Old_Montreal",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "montreal-notre-dame-basilica": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Notre-Dame_Basilica_(Montreal)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Montreal/Old_Montreal",
+      "revision": 5445581,
+      "listing": "Notre-Dame Basilica",
+      "listingLastEdit": "2022-10-25",
+      "listedPrice": "Adults $14, student (17-22) children (6-16) $9, children under 6 free",
+      "local": "14 CAD"
+     }
+    },
+    "montreal-mount-royal-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mount_Royal",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "montreal-saint-josephs-oratory": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Saint_Joseph's_Oratory",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "montreal-jean-talon-market": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q3289794",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "montreal-museum-of-fine-arts": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Montreal_Museum_of_Fine_Arts",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Montreal/Downtown",
+      "revision": 5445580,
+      "listing": "Montreal Museum of Fine Arts",
+      "listingLastEdit": "2022-10-19",
+      "listedPrice": "Age 31+ $24, age 21-30 $16, under 20 free",
+      "local": "24 CAD"
+     }
+    },
+    "montreal-pointe-a-calliere": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Pointe-%C3%A0-Calli%C3%A8re_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Montreal/Old_Montreal",
+      "revision": 5445581,
+      "listing": "Pointe-à-Callière Museum",
+      "listingLastEdit": "2023-04-15",
+      "listedPrice": "$26/adult, $24/senior, $17/young adult, $13/teenager, $8/child, $52/family",
+      "local": "26 CAD"
+     }
+    },
+    "montreal-biodome": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Montreal_Biodome",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Montreal/Hochelaga-Maisonneuve",
+      "revision": 5411427,
+      "listing": "Biodôme",
+      "listingLastEdit": "2021-11-13",
+      "listedPrice": "price=Adult $22, senior $19.25, student $16, child 5-17 $11.75, family $60.75",
+      "local": "22 CAD"
+     }
+    },
+    "montreal-botanical-garden": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Montreal_Botanical_Garden",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Montreal/Hochelaga-Maisonneuve",
+      "revision": 5411427,
+      "listing": "Jardin botanique de Montréal",
+      "listingLastEdit": "2021-11-13",
+      "listedPrice": "Adult $21.50, senior $19.25, student $15.50, child 5-17 $10.75, family $59",
+      "local": "21.50 CAD"
+     }
+    },
+    "montreal-plateau": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Le_Plateau-Mont-Royal",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "montreal-old-port": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Old_Port_of_Montreal",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "montreal-olympic-stadium": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Olympic_Stadium_(Montreal)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "tower funicular"
+     }
+    },
+    "montreal-mile-end": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mile_End,_Montreal",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "montreal-parc-jean-drapeau": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Jean-Drapeau_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "quebec-city": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Quebec_City",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=46.8139&longitude=-71.2081&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 51
+   },
+   "dailyCost": {
+    "anchor": "vancouver",
+    "factor": 1
+   },
+   "sights": {
+    "quebec-city-chateau-frontenac": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_Frontenac",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "quebec-city-old-quebec": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q2114279",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "quebec-city-citadelle": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1093313",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Quebec_City",
+      "revision": 5450461,
+      "listing": "The Citadel",
+      "listingLastEdit": "2026-05-31",
+      "listedPrice": "$22 adult, $20 concession, $8 youth, children free",
+      "local": "22 CAD"
+     }
+    },
+    "quebec-city-plains-of-abraham": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Plains_of_Abraham",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "quebec-city-montmorency-falls": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Montmorency_Falls",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "park entry free; cable car and parking extra"
+     }
+    },
+    "quebec-city-notre-dame-basilica": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cathedral_Basilica_of_Notre-Dame_de_Qu%C3%A9bec",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "quebec-city-petit-champlain": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q3413097",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "quebec-city-musee-de-la-civilisation": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mus%C3%A9e_de_la_civilisation",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Quebec_City",
+      "revision": 5450461,
+      "listing": "Musée de la civilisation",
+      "listingLastEdit": "2023-04-21",
+      "listedPrice": "$24 adult, $23 senior, $19 young adult, $8 youth, $5.5/child",
+      "local": "24 CAD"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Quebec_City",
+      "revision": 5450461,
+      "listing": "Musée de la civilisation",
+      "listingLastEdit": "2023-04-21",
+      "hours": "Tue-Sun 10:00-17:00"
+     }
+    },
+    "quebec-city-fine-arts-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mus%C3%A9e_national_des_beaux-arts_du_Qu%C3%A9bec",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Quebec_City",
+      "revision": 5450461,
+      "listing": "Musée national des Beaux-arts du Québec",
+      "listingLastEdit": "2023-04-21",
+      "listedPrice": "Online: $22 adult, $20 senior, $12 young adult, $5 youth, children free",
+      "local": "22 CAD"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Quebec_City",
+      "revision": 5450461,
+      "listing": "Musée national des Beaux-arts du Québec",
+      "listingLastEdit": "2023-04-21",
+      "hours": "Tue Thu-Sun 10:00-17:00, Wed 10:00-21:00"
+     }
+    },
+    "quebec-city-parliament": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Parliament_Building_(Quebec)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Quebec_City",
+      "revision": 5450461,
+      "listing": "Parliament Building",
+      "listingLastEdit": null,
+      "listedPrice": "free",
+      "local": "0 CAD"
+     }
+    },
+    "quebec-city-dufferin-terrace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Terrasse_Dufferin",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "quebec-city-place-royale": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Place_Royale,_Quebec_City",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "quebec-city-fortifications": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ramparts_of_Quebec_City",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "quebec-city-ile-d-orleans": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/%C3%8Ele_d'Orl%C3%A9ans",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "toronto": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Toronto",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=43.6525&longitude=-79.3817&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 91
+   },
+   "dailyCost": {
+    "anchor": "vancouver",
+    "factor": 1
+   },
+   "sights": {
+    "toronto-cn-tower": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/CN_Tower",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Toronto's_Entertainment_and_Financial_Districts",
+      "revision": 5460651,
+      "listing": "CN Tower",
+      "listingLastEdit": "2023-06-22",
+      "listedPrice": "Adult (13-64) $43, Senior (65+)/Youth (6-13) $30, Child (3-5) $14; separate rates for additional attractions",
+      "local": "43 CAD"
+     }
+    },
+    "toronto-royal-ontario-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Royal_Ontario_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Yorkville_and_the_Annex",
+      "revision": 5456928,
+      "listing": "Royal Ontario Museum",
+      "listingLastEdit": "2020-02-16",
+      "listedPrice": "General admission: adult $23, student/youth (15-19)/senior (65+) $18, child (4-14) $14, [http://www.rom.on.ca/en/visit-us/tickets-hours with extra rates for special exhibits]",
+      "local": "23 CAD"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Yorkville_and_the_Annex",
+      "revision": 5456928,
+      "listing": "Royal Ontario Museum",
+      "listingLastEdit": "2020-02-16",
+      "hours": "Tue-Sun 10AM-5:30PM; Extended hours to 8:30PM on 3rd Tue of each month. Closed Mondays"
+     }
+    },
+    "toronto-st-lawrence-market": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/St._Lawrence_Market_South",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "toronto-distillery-district": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q934422",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "toronto-kensington-market": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kensington_Market",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "toronto-art-gallery-of-ontario": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Art_Gallery_of_Ontario",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kensington-Chinatown",
+      "revision": 5456881,
+      "listing": "Art Gallery of Ontario",
+      "listingLastEdit": "2020-08-31",
+      "listedPrice": "Adult $25, 25 and under free, Indigenous peoples free, [http://www.ago.net/admission other rates for special exhibits]",
+      "local": "25 CAD"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Kensington-Chinatown",
+      "revision": 5456881,
+      "listing": "Art Gallery of Ontario",
+      "listingLastEdit": "2020-08-31",
+      "hours": "Tue Thu 10:30AM-5PM, Wed Fri 10:30AM-9PM, Sat Sun 10:30AM-5:30PM"
+     }
+    },
+    "toronto-toronto-islands": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Toronto_Islands",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "toronto-ripleys-aquarium": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ripley's_Aquarium_of_Canada",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Toronto's_Entertainment_and_Financial_Districts",
+      "revision": 5460651,
+      "listing": "Ripley's Aquarium",
+      "listingLastEdit": null,
+      "listedPrice": "$30/person",
+      "local": "30 CAD"
+     }
+    },
+    "toronto-casa-loma": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Casa_Loma",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "toronto-niagara-falls": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Niagara_Falls",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "toronto-high-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/High_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "toronto-nathan-phillips-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Nathan_Phillips_Square",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "toronto-hockey-hall-of-fame": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hockey_Hall_of_Fame",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Toronto's_Entertainment_and_Financial_Districts",
+      "revision": 5460651,
+      "listing": "Hockey Hall of Fame",
+      "listingLastEdit": "2017-12-25",
+      "listedPrice": "General $19, Senior (65+) $15, Youth (4-13) $13",
+      "local": "19 CAD"
+     }
+    }
+   }
   }
  }
 }

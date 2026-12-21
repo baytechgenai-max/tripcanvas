@@ -1,0 +1,681 @@
+[
+  {
+    "id": "washington-dc-national-mall",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Mall",
+    "note": "Wikipedia 'National Mall' gives 38.89, -77.0236, about 0 m from the file point; Wikidata Q465811: avenue, square, park; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "washington-dc-lincoln-memorial",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lincoln_Memorial",
+    "note": "Wikipedia 'Lincoln Memorial' gives 38.8893, -77.0501, about 5 m from the file point; Wikidata Q213559: National Memorial of the United States, memorial; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "washington-dc-air-and-space-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Air_and_Space_Museum",
+    "note": "Wikipedia 'National Air and Space Museum' gives 38.8883, -77.02, about 5 m from the file point; Wikidata Q752669: aviation museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "washington-dc-natural-history-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Museum_of_Natural_History",
+    "note": "Wikipedia 'National Museum of Natural History' gives 38.8913, -77.0259, about 0 m from the file point; Wikidata Q148554: natural history museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "washington-dc-african-american-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Museum_of_African_American_History_and_Culture",
+    "note": "Wikipedia 'National Museum of African American History and Culture' gives 38.8911, -77.0328, about 0 m from the file point; Wikidata Q3073495: African-American museum, museum building, United States federal agency; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "washington-dc-capitol",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/United_States_Capitol",
+    "note": "Wikipedia 'United States Capitol' gives 38.8897, -77.0089, about 5 m from the file point; Wikidata Q54109: capitol building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "washington-dc-white-house",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/White_House",
+    "note": "Wikipedia 'White House' gives 38.8978, -77.0364, about 5 m from the file point; Wikidata Q35525: mansion, civic building, presidential palace; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "washington-dc-washington-monument",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Washington_Monument",
+    "note": "Wikipedia 'Washington Monument' gives 38.8894, -77.0353, about 5 m from the file point; Wikidata Q178114: obelisk, National Memorial of the United States; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "washington-dc-arlington-cemetery",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Arlington_National_Cemetery",
+    "note": "Wikipedia 'Arlington National Cemetery' gives 38.8792, -77.0722, about 5 m from the file point; Wikidata Q216344: war cemetery, United States national cemetery, cemetery; Wikidata P625 is 340 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "washington-dc-national-gallery",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Gallery_of_Art",
+    "note": "Wikipedia 'National Gallery of Art' gives 38.8914, -77.02, about 0 m from the file point; Wikidata Q214867: national gallery, publishing house, nonprofit organization; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "washington-dc-georgetown",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Georgetown_(Washington,_D.C.)",
+    "note": "Wikipedia 'Georgetown (Washington, D.C.)' gives 38.9094, -77.065, about 5 m from the file point; Wikidata Q1468648: neighborhood of Washington, D.C.; Wikidata P625 is 570 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "washington-dc-holocaust-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/United_States_Holocaust_Memorial_Museum",
+    "note": "Wikipedia 'United States Holocaust Memorial Museum' gives 38.8867, -77.0325, about 5 m from the file point; Wikidata Q238990: memorial, museum, nonprofit organization; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "washington-dc-mount-vernon",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mount_Vernon",
+    "note": "Wikipedia 'Mount Vernon' gives 38.708, -77.0861, about 0 m from the file point; Wikidata Q731635: estate, house, plantation; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "washington-dc-vietnam-veterans-memorial",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Vietnam_Veterans_Memorial",
+    "note": "Wikipedia 'Vietnam Veterans Memorial' gives 38.8911, -77.0478, about 0 m from the file point; Wikidata Q713628: National Memorial of the United States, war memorial, Passport to Your National Parks cancellation location; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "boston-freedom-trail",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Freedom_Trail",
+    "note": "Wikipedia 'Freedom Trail' gives 42.36, -71.0567, about 5 m from the file point; Wikidata Q49131: themed walk, heritage trail; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "boston-boston-common",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Boston_Common",
+    "note": "Wikipedia 'Boston Common' gives 42.355, -71.0656, about 5 m from the file point; Wikidata Q49132: urban park; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "boston-faneuil-hall",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Faneuil_Hall",
+    "note": "Wikipedia 'Faneuil Hall' gives 42.36, -71.0561, about 0 m from the file point; Wikidata Q49137: market hall, assembly hall, event venue; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "boston-museum-of-fine-arts",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museum_of_Fine_Arts,_Boston",
+    "note": "Wikipedia 'Museum of Fine Arts, Boston' gives 42.3394, -71.0942, about 0 m from the file point; Wikidata Q49133: art museum, nonprofit organization, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "boston-gardner-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q49135",
+    "note": "Wikidata Q49135 (P625, for Wikipedia 'Isabella Stewart Gardner Museum') gives 42.3382, -71.0991, about 5 m from the file point; Wikidata Q49135: art museum, nonprofit organization; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "boston-fenway-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fenway_Park",
+    "note": "Wikipedia 'Fenway Park' gives 42.3464, -71.0978, about 0 m from the file point; Wikidata Q49136: baseball venue, stadium; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "boston-harvard-yard",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Harvard_Yard",
+    "note": "Wikipedia 'Harvard Yard' gives 42.3745, -71.1172, about 5 m from the file point; Wikidata Q2838342: historic district, park, building complex; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "boston-beacon-hill",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Beacon_Hill,_Boston",
+    "note": "Wikipedia 'Beacon Hill, Boston' gives 42.3583, -71.0661, about 0 m from the file point; Wikidata Q812889: neighborhood in Boston; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "boston-north-end",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/North_End,_Boston",
+    "note": "Wikipedia 'North End, Boston' gives 42.365, -71.0544, about 5 m from the file point; Wikidata Q773538: neighborhood in Boston, Little Italy; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "boston-uss-constitution",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/USS_Constitution",
+    "note": "Wikipedia 'USS Constitution' gives 42.3725, -71.0566, about 0 m from the file point; Wikidata Q944436: preserved watercraft, frigate; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "boston-public-garden",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Boston_Public_Garden",
+    "note": "Wikipedia 'Boston Public Garden' gives 42.3542, -71.07, about 5 m from the file point; Wikidata Q894579: botanical garden; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "boston-aquarium",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/New_England_Aquarium",
+    "note": "Wikipedia 'New England Aquarium' gives 42.3592, -71.0494, about 5 m from the file point; Wikidata Q2859185: zoo, public aquarium, nonprofit organization; Wikidata P625 is 105 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "boston-jfk-library",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/John_F._Kennedy_Presidential_Library_and_Museum",
+    "note": "Wikipedia 'John F. Kennedy Presidential Library and Museum' gives 42.3159, -71.0341, about 0 m from the file point; Wikidata Q2007919: museum, library; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "boston-old-north-church",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Old_North_Church",
+    "note": "Wikipedia 'Old North Church' gives 42.3664, -71.0544, about 5 m from the file point; Wikidata Q1321240: church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "new-orleans-french-quarter",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/French_Quarter",
+    "note": "Wikipedia 'French Quarter' gives 29.9586, -90.065, about 0 m from the file point; Wikidata Q602939: neighborhood, old town, NRHP district; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "new-orleans-jackson-square",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jackson_Square_(New_Orleans)",
+    "note": "Wikipedia 'Jackson Square (New Orleans)' gives 29.9575, -90.0631, about 5 m from the file point; Wikidata Q3157436: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "new-orleans-st-louis-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/St._Louis_Cathedral_(New_Orleans)",
+    "note": "Wikipedia 'St. Louis Cathedral (New Orleans)' gives 29.9578, -90.0636, about 5 m from the file point; Wikidata Q167538: cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "new-orleans-frenchmen-street",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q5502736",
+    "note": "Wikidata Q5502736 (P625, for Wikipedia 'Frenchmen Street') gives 29.9959, -90.0604, about 5 m from the file point; Wikidata Q5502736: service street; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "new-orleans-ww2-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/The_National_WWII_Museum",
+    "note": "Wikipedia 'The National WWII Museum' gives 29.9431, -90.0703, about 5 m from the file point; Wikidata Q1477833: military museum, nonprofit organization; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "new-orleans-garden-district",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Garden_District,_New_Orleans",
+    "note": "Wikipedia 'Garden District, New Orleans' gives 29.9278, -90.0847, about 5 m from the file point; Wikidata Q5522239: neighborhood, historic district; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "new-orleans-cafe-du-monde",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Caf%C3%A9_du_Monde",
+    "note": "Wikipedia 'Café du Monde' gives 29.9575, -90.0618, about 5 m from the file point; Wikidata Q2933012: restaurant; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "new-orleans-french-market",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/French_Market",
+    "note": "Wikipedia 'French Market' gives 29.959, -90.0603, about 0 m from the file point; Wikidata Q3087476: market hall; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "new-orleans-bourbon-street",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1105882",
+    "note": "Wikidata Q1105882 (P625, for Wikipedia 'Bourbon Street') gives 29.9589, -90.0655, about 0 m from the file point; Wikidata Q1105882: road, entertainment district; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "new-orleans-preservation-hall",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/329365549",
+    "note": "OpenStreetMap way 329365549 'Preservation Hall' (amenity=theatre) gives 29.9583, -90.0654, about 5 m from the file point; OSM wikidata tag Q502333; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-21, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Preservation Hall New Orleans\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Preservation Hall'. Value left unchanged."
+  },
+  {
+    "id": "new-orleans-city-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/City_Park_(New_Orleans)",
+    "note": "Wikipedia 'City Park (New Orleans)' gives 30.0017, -90.0928, about 5 m from the file point; Wikidata Q166880: urban park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "new-orleans-museum-of-art",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/New_Orleans_Museum_of_Art",
+    "note": "Wikipedia 'New Orleans Museum of Art' gives 29.9865, -90.0934, about 5 m from the file point; Wikidata Q2063082: art museum, nonprofit organization, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "new-orleans-mardi-gras-world",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mardi_Gras_World",
+    "note": "Wikipedia 'Mardi Gras World' gives 29.9351, -90.0615, about 0 m from the file point; Wikidata Q6758658: tourist attraction; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "new-orleans-barataria-preserve",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jean_Lafitte_National_Historical_Park_and_Preserve",
+    "note": "Wikipedia 'Jean Lafitte National Historical Park and Preserve' (Wikipedia redirects 'Barataria Preserve' here) gives 29.9425, -89.9942, about 5 m from the file point; Wikidata Q3364383: National Historical Park; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "las-vegas-strip",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q745608",
+    "note": "Wikidata Q745608 (P625, for Wikipedia 'Las Vegas Strip') gives 36.12, -115.1725, about 0 m from the file point; Wikidata Q745608: street, entertainment district; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "las-vegas-fountains-of-bellagio",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fountains_of_Bellagio",
+    "note": "Wikipedia 'Fountains of Bellagio' gives 36.1129, -115.1739, about 5 m from the file point; Wikidata Q2735117: fountain; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "las-vegas-fremont-street",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fremont_Street_Experience",
+    "note": "Wikipedia 'Fremont Street Experience' gives 36.1708, -115.1442, about 5 m from the file point; Wikidata Q1368842: street; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "las-vegas-neon-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q6993430",
+    "note": "Wikidata Q6993430 (P625, for Wikipedia 'Neon Museum') gives 36.1777, -115.137, about 0 m from the file point; Wikidata Q6993430: art museum; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "las-vegas-high-roller",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/High_Roller_(Ferris_wheel)",
+    "note": "Wikipedia 'High Roller (Ferris wheel)' gives 36.1177, -115.1681, about 5 m from the file point; Wikidata Q892103: Ferris wheel; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "las-vegas-mob-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mob_Museum",
+    "note": "Wikipedia 'Mob Museum' gives 36.1728, -115.1413, about 5 m from the file point; Wikidata Q6886561: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "las-vegas-red-rock-canyon",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Red_Rock_Canyon_National_Conservation_Area",
+    "note": "Wikipedia 'Red Rock Canyon National Conservation Area' (matched by a reviewed alias: 'Red Rock Canyon National Conservation Area') gives 36.1356, -115.4272, about 5 m from the file point; Wikidata Q1143382: protected area; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "las-vegas-hoover-dam",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hoover_Dam",
+    "note": "Wikipedia 'Hoover Dam' gives 36.0156, -114.7378, about 5 m from the file point; Wikidata Q172822: arch-gravity dam, hydroelectric power station, embankment dam; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "las-vegas-valley-of-fire",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Valley_of_Fire_State_Park",
+    "note": "Wikipedia 'Valley of Fire State Park' gives 36.4722, -114.5375, about 0 m from the file point; Wikidata Q920014: Nevada state park; Wikidata P625 is 3.7 km from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "las-vegas-sphere",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sphere_(venue)",
+    "note": "Wikipedia 'Sphere (venue)' gives 36.1211, -115.1619, about 5 m from the file point; Wikidata Q60749353: music venue, built structure, entertainment venue; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "las-vegas-venetian",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/The_Venetian_Las_Vegas",
+    "note": "Wikipedia 'The Venetian Las Vegas' gives 36.1214, -115.1689, about 0 m from the file point; Wikidata Q1049209: skyscraper, casino, hotel; Wikidata P625 is 130 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "las-vegas-caesars-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Caesars_Palace",
+    "note": "Wikipedia 'Caesars Palace' gives 36.1178, -115.175, about 0 m from the file point; Wikidata Q569978: casino, hotel, music venue; Wikidata P625 is 170 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "las-vegas-welcome-sign",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Welcome_to_Fabulous_Las_Vegas_sign",
+    "note": "Wikipedia 'Welcome to Fabulous Las Vegas sign' gives 36.0821, -115.1728, about 5 m from the file point; Wikidata Q175665: neon sign, built structure; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "las-vegas-seven-magic-mountains",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Seven_Magic_Mountains",
+    "note": "Wikipedia 'Seven Magic Mountains' gives 35.8399, -115.271, about 0 m from the file point; Wikidata Q124059502: sculpture; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "montreal-old-montreal",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Old_Montreal",
+    "note": "Wikipedia 'Old Montreal' gives 45.505, -73.555, about 0 m from the file point; Wikidata Q1529351: sociological neighborhood, old town, quarter; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "montreal-notre-dame-basilica",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Notre-Dame_Basilica_(Montreal)",
+    "note": "Wikipedia 'Notre-Dame Basilica (Montreal)' gives 45.5044, -73.5561, about 5 m from the file point; Wikidata Q887686: minor basilica; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "montreal-mount-royal-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mount_Royal",
+    "note": "Wikipedia 'Mount Royal' (Wikipedia redirects 'Mount Royal Park' here) gives 45.5064, -73.5889, about 0 m from the file point; Wikidata Q1757764: hill, mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "montreal-saint-josephs-oratory",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Saint_Joseph's_Oratory",
+    "note": "Wikipedia 'Saint Joseph's Oratory' gives 45.4917, -73.6167, about 5 m from the file point; Wikidata Q284716: national shrine, minor basilica, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "montreal-jean-talon-market",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q3289794",
+    "note": "Wikidata Q3289794 (P625, for Wikipedia 'Jean-Talon Market') gives 45.5359, -73.6152, about 0 m from the file point; Wikidata Q3289794: fixed construction, commercial building, farmers' market; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "montreal-museum-of-fine-arts",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Montreal_Museum_of_Fine_Arts",
+    "note": "Wikipedia 'Montreal Museum of Fine Arts' gives 45.4987, -73.5801, about 0 m from the file point; Wikidata Q860812: art museum, collection, design museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "montreal-pointe-a-calliere",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pointe-%C3%A0-Calli%C3%A8re_Museum",
+    "note": "Wikipedia 'Pointe-à-Callière Museum' gives 45.5026, -73.5542, about 0 m from the file point; Wikidata Q1496027: museum building, archaeological museum, history museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "montreal-biodome",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Montreal_Biodome",
+    "note": "Wikipedia 'Montreal Biodome' gives 45.5597, -73.5497, about 5 m from the file point; Wikidata Q2904080: zoo; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "montreal-botanical-garden",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Montreal_Botanical_Garden",
+    "note": "Wikipedia 'Montreal Botanical Garden' gives 45.5572, -73.5568, about 5 m from the file point; Wikidata Q894652: botanical garden; Wikidata P625 is 630 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "montreal-plateau",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Le_Plateau-Mont-Royal",
+    "note": "Wikipedia 'Le Plateau-Mont-Royal' gives 45.5216, -73.5754, about 5 m from the file point; Wikidata Q1810072: borough of Montreal; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "montreal-old-port",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Old_Port_of_Montreal",
+    "note": "Wikipedia 'Old Port of Montreal' gives 45.5049, -73.5524, about 0 m from the file point; Wikidata Q437955: port; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "montreal-olympic-stadium",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Olympic_Stadium_(Montreal)",
+    "note": "Wikipedia 'Olympic Stadium (Montreal)' gives 45.558, -73.552, about 0 m from the file point; Wikidata Q285467: Olympic stadium; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "montreal-mile-end",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mile_End,_Montreal",
+    "note": "Wikipedia 'Mile End, Montreal' gives 45.525, -73.5833, about 5 m from the file point; Wikidata Q3314040: quarter, sociological neighborhood, gay village; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "montreal-parc-jean-drapeau",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jean-Drapeau_Park",
+    "note": "Wikipedia 'Jean-Drapeau Park' (Wikipedia redirects 'Parc Jean-Drapeau' here) gives 45.5095, -73.5274, about 0 m from the file point; Wikidata Q1132854: park; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "quebec-city-chateau-frontenac",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_Frontenac",
+    "note": "Wikipedia 'Château Frontenac' gives 46.8119, -71.205, about 5 m from the file point; Wikidata Q745964: hotel, hotel building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "quebec-city-old-quebec",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2114279",
+    "note": "Wikidata Q2114279 (P625, for Wikipedia 'Old Quebec') gives 46.8094, -71.2106, about 5 m from the file point; Wikidata Q2114279: old town; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "quebec-city-citadelle",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1093313",
+    "note": "Wikidata Q1093313 (P625, for Wikipedia 'Citadelle of Quebec') gives 46.8074, -71.2071, about 0 m from the file point; Wikidata Q1093313: military museum, citadel; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "quebec-city-plains-of-abraham",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Plains_of_Abraham",
+    "note": "Wikipedia 'Plains of Abraham' gives 46.7997, -71.2208, about 5 m from the file point; Wikidata Q2726825: urban park; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "quebec-city-montmorency-falls",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Montmorency_Falls",
+    "note": "Wikipedia 'Montmorency Falls' gives 46.8908, -71.1475, about 5 m from the file point; Wikidata Q1946396: waterfall; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "quebec-city-notre-dame-basilica",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cathedral_Basilica_of_Notre-Dame_de_Qu%C3%A9bec",
+    "note": "Wikipedia 'Cathedral Basilica of Notre-Dame de Québec' gives 46.8138, -71.2062, about 0 m from the file point; Wikidata Q2002465: Catholic cathedral, minor basilica, church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "quebec-city-petit-champlain",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q3413097",
+    "note": "Wikidata Q3413097 (P625, for Wikipedia 'Petit Champlain') gives 46.8131, -71.2025, about 5 m from the file point; Wikidata Q3413097: urban area; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "quebec-city-musee-de-la-civilisation",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mus%C3%A9e_de_la_civilisation",
+    "note": "Wikipedia 'Musée de la civilisation' gives 46.8151, -71.2024, about 0 m from the file point; Wikidata Q1705530: museum building, museum, history museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "quebec-city-fine-arts-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mus%C3%A9e_national_des_beaux-arts_du_Qu%C3%A9bec",
+    "note": "Wikipedia 'Musée national des beaux-arts du Québec' gives 46.7989, -71.2247, about 0 m from the file point; Wikidata Q2338135: art museum, architectural ensemble, publishing house; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "quebec-city-parliament",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Parliament_Building_(Quebec)",
+    "note": "Wikipedia 'Parliament Building (Quebec)' gives 46.8086, -71.2142, about 5 m from the file point; Wikidata Q1067302: parliament building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "quebec-city-dufferin-terrace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Terrasse_Dufferin",
+    "note": "Wikipedia 'Terrasse Dufferin' (Wikipedia redirects 'Dufferin Terrace' here) gives 46.8111, -71.2043, about 0 m from the file point; Wikidata Q3518581: belvedere; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "quebec-city-place-royale",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Place_Royale,_Quebec_City",
+    "note": "Wikipedia 'Place Royale, Quebec City' gives 46.8128, -71.2027, about 0 m from the file point; Wikidata Q844351: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "quebec-city-fortifications",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ramparts_of_Quebec_City",
+    "note": "Wikipedia 'Ramparts of Quebec City' (Wikipedia redirects 'Fortifications of Quebec' here) gives 46.81, -71.2116, about 5 m from the file point; Wikidata Q27675579: city walls; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "quebec-city-ile-d-orleans",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/%C3%8Ele_d'Orl%C3%A9ans",
+    "note": "Wikipedia 'Île d'Orléans' gives 46.9358, -70.9472, about 0 m from the file point; Wikidata Q128172: river island, island; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "toronto-cn-tower",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/CN_Tower",
+    "note": "Wikipedia 'CN Tower' gives 43.6426, -79.3871, about 5 m from the file point; Wikidata Q134883: television tower, observation tower, architectural landmark; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "toronto-royal-ontario-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Royal_Ontario_Museum",
+    "note": "Wikipedia 'Royal Ontario Museum' gives 43.6677, -79.3948, about 0 m from the file point; Wikidata Q649250: museum of culture, natural history museum, charitable organization; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "toronto-st-lawrence-market",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/St._Lawrence_Market_South",
+    "note": "Wikipedia 'St. Lawrence Market South' gives 43.6489, -79.3717, about 5 m from the file point; Wikidata Q2320221: built structure; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "toronto-distillery-district",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q934422",
+    "note": "Wikidata Q934422 (P625, for Wikipedia 'Distillery District') gives 43.6506, -79.3597, about 0 m from the file point; Wikidata Q934422: distillery, warehouse district; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "toronto-kensington-market",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kensington_Market",
+    "note": "Wikipedia 'Kensington Market' gives 43.6548, -79.4007, about 5 m from the file point; Wikidata Q3195260: neighborhood; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "toronto-art-gallery-of-ontario",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Art_Gallery_of_Ontario",
+    "note": "Wikipedia 'Art Gallery of Ontario' gives 43.6536, -79.3928, about 0 m from the file point; Wikidata Q670250: art museum, collection, charitable organization; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "toronto-toronto-islands",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Toronto_Islands",
+    "note": "Wikipedia 'Toronto Islands' gives 43.6208, -79.3786, about 5 m from the file point; Wikidata Q248110: island group; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "toronto-ripleys-aquarium",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ripley's_Aquarium_of_Canada",
+    "note": "Wikipedia 'Ripley's Aquarium of Canada' gives 43.6425, -79.386, about 5 m from the file point; Wikidata Q14875406: public aquarium; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "toronto-casa-loma",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Casa_Loma",
+    "note": "Wikipedia 'Casa Loma' gives 43.6781, -79.4095, about 0 m from the file point; Wikidata Q1046446: villa, historic house museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "toronto-niagara-falls",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Niagara_Falls",
+    "note": "Wikipedia 'Niagara Falls' gives 43.0799, -79.0747, about 0 m from the file point; Wikidata Q34221: waterfall, horseshoe waterfall; Wikidata P625 is 300 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "toronto-high-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/High_Park",
+    "note": "Wikipedia 'High Park' gives 43.6468, -79.463, about 0 m from the file point; Wikidata Q1617812: urban park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "toronto-nathan-phillips-square",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Nathan_Phillips_Square",
+    "note": "Wikipedia 'Nathan Phillips Square' gives 43.6525, -79.3836, about 0 m from the file point; Wikidata Q2915521: square, open-air event venue; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "toronto-hockey-hall-of-fame",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hockey_Hall_of_Fame",
+    "note": "Wikipedia 'Hockey Hall of Fame' gives 43.6469, -79.3772, about 0 m from the file point; Wikidata Q1136687: ice hockey hall of fame; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  }
+]
