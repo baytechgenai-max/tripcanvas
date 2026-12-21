@@ -204,11 +204,11 @@ test('the location: the nearest package.json relative to the repository root, el
     mkdirSync(join(root, 'packages', 'app', 'dist'), { recursive: true });
     mkdirSync(join(root, '.git'));
     writeFileSync(join(root, 'package.json'), '{}');
-    assert.deepEqual(artifactFor({ cwd: root }), { uri: 'package.json', source: 'package.json' });
+    assert.deepEqual(artifactFor({ cwd: root, env: {} }), { uri: 'package.json', source: 'package.json' });
     writeFileSync(join(root, 'packages', 'app', 'package.json'), '{}');
-    assert.deepEqual(artifactFor({ cwd: join(root, 'packages', 'app') }), { uri: 'packages/app/package.json', source: 'package.json' });
-    assert.deepEqual(artifactFor({ cwd: join(root, 'packages', 'app', 'dist') }), { uri: 'packages/app/package.json', source: 'package.json' }, 'found from a subfolder');
-    assert.equal(artifactFor({ cwd: join(root, 'packages', 'app'), root: join(root, 'packages') }).uri, 'app/package.json', 'relative to the given root');
+    assert.deepEqual(artifactFor({ cwd: join(root, 'packages', 'app'), env: {} }), { uri: 'packages/app/package.json', source: 'package.json' });
+    assert.deepEqual(artifactFor({ cwd: join(root, 'packages', 'app', 'dist'), env: {} }), { uri: 'packages/app/package.json', source: 'package.json' }, 'found from a subfolder');
+    assert.equal(artifactFor({ cwd: join(root, 'packages', 'app'), root: join(root, 'packages'), env: {} }).uri, 'app/package.json', 'relative to the given root');
     // No package.json inside the repository: the server's entry file, and never one outside it.
     const bare = join(dir, 'bare');
     mkdirSync(join(bare, '.git'), { recursive: true });
