@@ -42,6 +42,14 @@ const inBrowser = {
       contents: `export default [${dataFiles.map((f) => readFileSync(join(dataDir, f), 'utf8')).join(',')}];`,
       loader: 'js',
     }));
+    // zod ships 40+ translations of its error messages and bundles every one of them. The demo's
+    // server runs with zod's default English (the same `en` zod registers on its own), so the
+    // other locales are dead weight in the page: keep only `en`.
+    b.onLoad({ filter: /zod[\\/]v4[\\/]locales[\\/]index\.js$/ }, (args) => ({
+      contents: `export { default as en } from './en.js';`,
+      resolveDir: dirname(args.path),
+      loader: 'js',
+    }));
     // server.ts reads the built view for resources/read; the demo hands view.html to the iframe itself.
     b.onResolve({ filter: /^node:fs$/ }, () => ({ path: 'fs', namespace: 'tripcanvas-stub' }));
     b.onLoad({ filter: /.*/, namespace: 'tripcanvas-stub' }, () => ({
