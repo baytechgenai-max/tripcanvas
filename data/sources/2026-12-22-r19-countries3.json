@@ -1,0 +1,989 @@
+{
+ "about": "Where each fact in the 5 cities, each the first in its country, added on 2026-12-22 by branch r19/trip-countries3 came from (logs/2026-12-22-r19-countries3.md), by the same method as data/sources/2026-12-21-r16-countries2.json (and data/sources/2026-12-21-new-cities.json). Coordinates: the primary coordinates of the English Wikipedia article (looked up 50 titles to a request on the action API), or Wikidata P625 where the article has none or there is no English article; a sight with neither was left out. Climate: Open-Meteo Historical Weather API (ERA5 reanalysis) at the city centre, daily maximum temperature averaged per month over 2015-2024; rainy day = at least 1 mm of precipitation, mean days per month. Daily costs: the tiers of an anchor city already in the dataset, scaled by the World Bank price level of private consumption (PA.NUS.PRVT.PP / PA.NUS.FCRF, 2024) of the two countries (factor 1 within one country); the anchor tiers are themselves planning estimates. Sight costs and closing days: the sight's listing on English Wikivoyage (city, district or nearby-town page, read as wikitext at the stated revision; listedPrice is the listing's price field as written), converted to USD at the exchangerate-api.com open rates of 2026-12-21; a quote is used where the price is in the listing text or the page text rather than its price field; 0 for public places with no admission (free public place); otherwise an editorial estimate (estimate). A closing day is recorded only when the listing's hours apply all year. Many listings are old (listingLastEdit), so prices may have risen. Durations, best times, tags, taglines, blurbs and tips are editorial. Verification status per sight is in data/verification/.",
+ "sources": {
+  "priceLevelNote": "Every country here has a 2024 value of PA.NUS.PRVT.PP and PA.NUS.FCRF in the World Bank series. Countries screened and dropped for the lack of one: Barbados, Venezuela and Zimbabwe.",
+  "climate": "https://open-meteo.com/en/docs/historical-weather-api",
+  "priceLevel": "https://api.worldbank.org/v2/indicator/PA.NUS.PRVT.PP",
+  "exchangeRate": "https://open.er-api.com/v6/latest/USD (exchangerate-api.com, Mon, 21 Dec 2026 00:02:31 +0000)"
+ },
+ "leftOut": {
+  "about": "Candidate Wikipedia titles that were looked up and not used: no article or no coordinates, or too far from the city centre. Candidates not used for other reasons (duplicates, a different place with the same name, a district instead of a sight, or only trimmed to keep 16) are not listed.",
+  "noCoordinates": [
+   "Shalimar Gardens (lahore): the article has no coordinates and Wikidata has none",
+   "Food Street, Lahore (lahore): no English Wikipedia article under this title",
+   "Sheesh Mahal (lahore): the article has no coordinates and Wikidata has none",
+   "Liberty Market (lahore): no English Wikipedia article under this title",
+   "Sunehri Masjid (lahore): the article has no coordinates and Wikidata has none",
+   "Lahore Orange Line (lahore): no English Wikipedia article under this title",
+   "Bagh-e-Jinnah (lahore): the article has no coordinates and Wikidata has none",
+   "Islamia College, Lahore (lahore): the article has no coordinates and Wikidata has none",
+   "Government College University, Lahore (lahore): the article has no coordinates and Wikidata has none",
+   "Gulberg (lahore): the article has no coordinates and Wikidata has none",
+   "Lahore Fort Picture Wall (lahore): no English Wikipedia article under this title",
+   "Punjab University (lahore): the article has no coordinates and Wikidata has none",
+   "National Poet's Memorial (dhaka): no English Wikipedia article under this title",
+   "Bangladesh Sculpture (dhaka): no English Wikipedia article under this title",
+   "Gawsia Market (dhaka): no English Wikipedia article under this title",
+   "Chawkbazar Shahi Mosque (dhaka): no English Wikipedia article under this title",
+   "Mirpur (dhaka): the article has no coordinates and Wikidata has none",
+   "Folk Art Museum, Sonargaon (dhaka): no English Wikipedia article under this title",
+   "Mughal Dhaka (dhaka): no English Wikipedia article under this title",
+   "Shahid Minar (dhaka): the article has no coordinates and Wikidata has none",
+   "Mohammadpur (dhaka): the article has no coordinates and Wikidata has none",
+   "COPE Visitor Centre (vientiane): no English Wikipedia article under this title",
+   "Wat Ong Teu (vientiane): no English Wikipedia article under this title",
+   "Wat Haysoke (vientiane): no English Wikipedia article under this title",
+   "Wat Chanthabuly (vientiane): no English Wikipedia article under this title",
+   "Thai–Lao Friendship Bridge (vientiane): the article has no coordinates and Wikidata has none",
+   "Lao National Cultural Hall (vientiane): no English Wikipedia article under this title",
+   "Presidential Palace, Vientiane (vientiane): no English Wikipedia article under this title",
+   "Mekong riverfront Vientiane (vientiane): no English Wikipedia article under this title",
+   "Wat Sok Pa Luang (vientiane): no English Wikipedia article under this title",
+   "Vientiane Night Market (vientiane): no English Wikipedia article under this title",
+   "Lao Textile Museum (vientiane): no English Wikipedia article under this title",
+   "Tad Sae (vientiane): no English Wikipedia article under this title",
+   "Wat Mixay (vientiane): no English Wikipedia article under this title",
+   "Wat Inpeng (vientiane): no English Wikipedia article under this title",
+   "Wat Simuang (vientiane): no English Wikipedia article under this title",
+   "Lao Revolutionary Museum (vientiane): no English Wikipedia article under this title",
+   "Lao People's Army History Museum (vientiane): no English Wikipedia article under this title",
+   "Lao Military History Museum (vientiane): no English Wikipedia article under this title",
+   "Haw Pha Kaeo (vientiane): no English Wikipedia article under this title",
+   "Lao International Trade Exhibition and Convention Center (vientiane): no English Wikipedia article under this title",
+   "Ban Thaphalanxay (vientiane): no English Wikipedia article under this title",
+   "Sang Sinxay (vientiane): the article has no coordinates and Wikidata has none",
+   "Kimironko Market (kigali): no English Wikipedia article under this title",
+   "Camp Kigali (kigali): the article has no coordinates and Wikidata has none",
+   "Nyandungu Eco-Tourism Park (kigali): no English Wikipedia article under this title",
+   "Ntarama Genocide Memorial (kigali): no English Wikipedia article under this title",
+   "Kigali Public Library (kigali): no English Wikipedia article under this title",
+   "Kigali Heights (kigali): no English Wikipedia article under this title",
+   "Kigali Cultural Village (kigali): no English Wikipedia article under this title",
+   "Rwanda Cultural Heritage Academy (kigali): the article has no coordinates and Wikidata has none",
+   "Rebero (kigali): no English Wikipedia article under this title",
+   "King's Palace Museum, Nyanza (kigali): no English Wikipedia article under this title",
+   "Rwanda Parliament Building (kigali): no English Wikipedia article under this title",
+   "Urugwiro Village (kigali): no English Wikipedia article under this title",
+   "Kigali Marriott Hotel (kigali): no English Wikipedia article under this title",
+   "Musanze (kigali): the article has no coordinates and Wikidata has none",
+   "Bisesero (kigali): no English Wikipedia article under this title",
+   "Namugongo Martyrs Shrine (kampala): no English Wikipedia article under this title",
+   "Bahá'í Temple, Kampala (kampala): no English Wikipedia article under this title",
+   "Lubiri (kampala): the article has no coordinates and Wikidata has none",
+   "Entebbe Botanical Gardens (kampala): no English Wikipedia article under this title",
+   "Uganda Wildlife Education Centre (kampala): no English Wikipedia article under this title",
+   "Ndere Centre (kampala): no English Wikipedia article under this title",
+   "Owino Market (kampala): no English Wikipedia article under this title",
+   "Kabaka's Trail (kampala): no English Wikipedia article under this title",
+   "Mengo (kampala): the article has no coordinates and Wikidata has none",
+   "Jinja (kampala): the article has no coordinates and Wikidata has none",
+   "Buganda Palace (kampala): no English Wikipedia article under this title",
+   "Uganda National Theatre (kampala): no English Wikipedia article under this title",
+   "Nakasero Hill (kampala): no English Wikipedia article under this title",
+   "Kampala Capital City (kampala): no English Wikipedia article under this title",
+   "Kabaka's Lake (kampala): no English Wikipedia article under this title",
+   "Kampala Fort (kampala): no English Wikipedia article under this title",
+   "Lake Mburo (kampala): no English Wikipedia article under this title",
+   "Kampala Road (kampala): no English Wikipedia article under this title",
+   "National Theatre, Kampala (kampala): no English Wikipedia article under this title",
+   "Ndere Cultural Centre (kampala): no English Wikipedia article under this title"
+  ],
+  "tooFar": [
+   "Faisal Mosque (lahore): 272 km from the centre, the limit is 90",
+   "Vang Vieng (vientiane): 107 km from the centre, the limit is 90",
+   "Lake Victoria (kampala): 153 km from the centre, the limit is 90",
+   "Lake Nabugabo (kampala): 107 km from the centre, the limit is 90",
+   "Ssese Islands (kampala): 91 km from the centre, the limit is 90"
+  ],
+  "notThePlace": [
+   "Source of the Nile (kampala): resolves to Nile, a place 3324 km from the city, so not used",
+   "Gadaffi Mosque (kampala): resolves to Gaddafi Mosque, a place 802 km from the city, so not used"
+  ],
+  "closed": [
+   "Uganda Museum (kampala): closed to the public since 1 August 2024 for renovation with no reopening date published (English Wikivoyage listing, last edited 2026-09-21), so it was removed from the sights."
+  ],
+  "notAddedAsCities": [
+   "Countries screened (coordinates found for 12 or more sights) and not added because the round was capped at 15: Kuwait (Kuwait City), Brunei (Bandar Seri Begawan), Bahamas (Nassau), Kyrgyzstan (Bishkek), Tajikistan (Dushanbe), Fiji (Suva), Nigeria (Lagos), Ivory Coast (Abidjan), Madagascar (Antananarivo), Nicaragua (Granada).",
+   "Screened and too thin: Mozambique (Maputo, 11 sights with coordinates within 90 km).",
+   "No 2024 World Bank price level (PA.NUS.PRVT.PP): Barbados, Venezuela, Zimbabwe.",
+   "Not screened (no titles looked up): Maldives, Botswana, Honduras, Papua New Guinea, Zambia, Cameroon. Iraq and Belarus were skipped for travel-advice and sanctions reasons."
+  ]
+ },
+ "cities": {
+  "lahore": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Lahore",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=31.5497&longitude=74.3436&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 222
+   },
+   "dailyCost": {
+    "anchor": "jaipur",
+    "factor": 0.979
+   },
+   "sights": {
+    "lahore-badshahi-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Badshahi_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lahore-lahore-fort": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lahore_Fort",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Lahore",
+      "revision": 5450520,
+      "listing": "Lahore Fort",
+      "listingLastEdit": null,
+      "listedPrice": "For non-Pakistanis is Rs 500",
+      "local": "500 PKR",
+      "note": "non-Pakistani rate"
+     }
+    },
+    "lahore-wazir-khan-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Wazir_Khan_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "lahore-shalimar-gardens": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Shalamar_Gardens,_Lahore",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Lahore",
+      "revision": 5450520,
+      "listing": "Shalimar Gardens",
+      "listingLastEdit": "2017-02-15",
+      "listedPrice": "Rs 200 for foreigners",
+      "local": "200 PKR",
+      "note": "foreigners; listed in 2017"
+     }
+    },
+    "lahore-minar-e-pakistan": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Minar-e-Pakistan",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "lahore-lahore-museum": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1640876",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "lahore-walled-city": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Walled_City_of_Lahore",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lahore-delhi-gate": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Delhi_Gate,_Lahore",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lahore-jahangir-tomb": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tomb_of_Jahangir",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "lahore-data-darbar": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Data_Darbar",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lahore-anarkali-bazaar": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Anarkali_Bazaar",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lahore-wagah-border": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Wagah",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lahore-chauburji": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Chauburji",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lahore-ranjit-singh-samadhi": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Samadhi_of_Ranjit_Singh",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "lahore-lawrence-gardens": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bagh-e-Jinnah,_Lahore",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lahore-haveli-nau-nihal-singh": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Haveli_of_Nau_Nihal_Singh",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  },
+  "dhaka": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Dhaka",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=23.7644&longitude=90.3889&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 9
+   },
+   "dailyCost": {
+    "anchor": "jaipur",
+    "factor": 1.2
+   },
+   "sights": {
+    "dhaka-lalbagh-fort": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1801226",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "foreigners pay more than locals"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Dhaka/Old_Dhaka",
+      "revision": 5401065,
+      "listing": "Lalbagh Fort",
+      "listingLastEdit": null,
+      "hours": "Sun-Fri 10:00-17:00"
+     }
+    },
+    "dhaka-ahsan-manzil": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ahsan_Manzil",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Dhaka/Old_Dhaka",
+      "revision": 5401065,
+      "listing": "Ahsan Manzil",
+      "listingLastEdit": null,
+      "listedPrice": "Foreigners: Tk 75, under-12s: Tk 2, locals and SAARC citizens: Tk 5, disabled persons: free",
+      "local": "75 BDT",
+      "note": "foreigners"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Dhaka/Old_Dhaka",
+      "revision": 5401065,
+      "listing": "Ahsan Manzil",
+      "listingLastEdit": null,
+      "hours": "Apr-Sep: Sat-Wed 10:30-17:30, Fri 14:30-19:30; Oct-Mar: Sat-Wed 09:30-16:30, Fri 14:30-19:30; Ramadan: Sat-Wed 09:30-15:30"
+     }
+    },
+    "dhaka-jatiya-sangsad": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Jatiya_Sangsad_Bhaban",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Dhaka/Central",
+      "revision": 5416269,
+      "listing": "Jatiya Sangsad Bhaban",
+      "listingLastEdit": null,
+      "listedPrice": "Tk 500 for advanced bookings, Tk 600 for on arrival visits",
+      "local": "500 BDT",
+      "note": "booked in advance; 600 BDT on arrival"
+     }
+    },
+    "dhaka-star-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Star_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dhaka-armenian-church": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Armenian_Church,_Dhaka",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dhaka-sadarghat": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Port_of_Dhaka",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dhaka-national-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bangladesh_National_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Dhaka/Central",
+      "revision": 5416269,
+      "listing": "National Museum",
+      "listingLastEdit": null,
+      "listedPrice": "Foreigners: Tk 75, locals and SAARC citizens: Tk 10, disabled persons: free",
+      "local": "75 BDT",
+      "note": "foreigners"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Dhaka/Central",
+      "revision": 5416269,
+      "listing": "National Museum",
+      "listingLastEdit": null,
+      "hours": "Apr-Sep: Sat-Wed 10:30-17:30, Fri 14:30-19:30; Oct-Mar: Sat-Wed 09:30-16:30, Fri 14:30-19:30; Ramadan: Sat-Wed 09:30-15:30"
+     }
+    },
+    "dhaka-liberation-war-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Liberation_War_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "museum ticket"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Dhaka/Central",
+      "revision": 5416269,
+      "listing": "Liberation War Museum",
+      "listingLastEdit": null,
+      "hours": "Mon-Sat 10:00-15:30"
+     }
+    },
+    "dhaka-dhakeshwari-temple": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Dhakeshwari_Temple",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dhaka-old-dhaka": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Old_Dhaka",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dhaka-curzon-hall": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q5196138",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dhaka-sonargaon": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sonargaon",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "folk art museum and Panam City"
+     }
+    },
+    "dhaka-martyrs-memorial": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Martyrs'_Memorial",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dhaka-bangabandhu-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bangabandhu_Memorial_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "ticket"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Dhaka/Old_Dhaka",
+      "revision": 5401065,
+      "listing": "Bangabandhu Memorial Museum",
+      "listingLastEdit": null,
+      "hours": "Thu-Tue 10:00-18:00"
+     }
+    },
+    "dhaka-baldha-garden": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Baldha_Garden",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "dhaka-hatirjheel": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hatirjheel",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "vientiane": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Vientiane",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=17.98&longitude=102.63&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 176
+   },
+   "dailyCost": {
+    "anchor": "phnom-penh",
+    "factor": 0.765
+   },
+   "sights": {
+    "vientiane-pha-that-luang": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Pha_That_Luang",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Vientiane",
+      "revision": 5447266,
+      "listing": "Pha That Luang",
+      "listingLastEdit": "2020-02-22",
+      "listedPrice": "10,000 kip",
+      "local": "10000 LAK"
+     }
+    },
+    "vientiane-patuxai": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Patuxai",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Vientiane",
+      "revision": 5447266,
+      "listing": "Patuxai",
+      "listingLastEdit": null,
+      "listedPrice": "3,000 kip (to climb)",
+      "local": "3000 LAK",
+      "note": "to climb"
+     }
+    },
+    "vientiane-wat-si-saket": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Wat_Si_Saket",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Vientiane",
+      "revision": 5447266,
+      "listing": "Wat Si Saket",
+      "listingLastEdit": null,
+      "listedPrice": "5,000 kip",
+      "local": "5000 LAK"
+     }
+    },
+    "vientiane-haw-phra-kaew": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Haw_Phra_Kaew",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "museum ticket"
+     }
+    },
+    "vientiane-buddha-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Buddha_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "vientiane-lao-national-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lao_National_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Vientiane",
+      "revision": 5447266,
+      "listing": "Lao National Museum",
+      "listingLastEdit": "2025-03-02",
+      "listedPrice": "30,000 Kip for foreigners, 5,000 Kip for Lao nationals",
+      "local": "30000 LAK",
+      "note": "foreigners"
+     }
+    },
+    "vientiane-wat-si-muang": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Wat_Si_Muang",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Vientiane",
+      "revision": 5447266,
+      "listing": "Wat Si Muang",
+      "listingLastEdit": null,
+      "listedPrice": "Free",
+      "local": "0 LAK"
+     }
+    },
+    "vientiane-that-dam": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/That_Dam",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "vientiane-talat-sao": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Talat_Sao",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "vientiane-kaysone-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kaysone_Phomvihane_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Vientiane",
+      "revision": 5447266,
+      "listing": "Kaysone Phomvihane Museum",
+      "listingLastEdit": "2020-02-16",
+      "listedPrice": "5,000 kip",
+      "local": "5000 LAK"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Vientiane",
+      "revision": 5447266,
+      "listing": "Kaysone Phomvihane Museum",
+      "listingLastEdit": "2020-02-16",
+      "hours": "Tue-Sun 08:00-12:00, 13:00-16:00"
+     }
+    },
+    "vientiane-wat-ong-teu": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Wat_Ong_Teu_Mahawihan",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "vientiane-nam-ngum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Nam_Ngum_Dam",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "boat trip"
+     }
+    },
+    "vientiane-phou-khao-khouay": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q14229302",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "park fee and guide"
+     }
+    }
+   }
+  },
+  "kigali": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Kigali",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-1.9525&longitude=30.115&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 1519
+   },
+   "dailyCost": {
+    "anchor": "nairobi",
+    "factor": 0.833
+   },
+   "sights": {
+    "kigali-genocide-memorial": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q6405906",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kigali",
+      "revision": 5459244,
+      "listing": "The Kigali Genocide Memorial Centre",
+      "listingLastEdit": null,
+      "listedPrice": "free/donation, extra fee for photography",
+      "local": "0 RWF",
+      "note": "free; a donation is welcome and photography costs extra"
+     }
+    },
+    "kigali-kandt-house": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q11295489",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "kigali-convention-centre": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kigali_Convention_Centre",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kigali-nyamirambo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Nyamirambo",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kigali-art-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Rwanda_Art_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kigali",
+      "revision": 5459244,
+      "listing": "Presidential Palace Museum",
+      "listingLastEdit": null,
+      "listedPrice": "FRw6,000 (FRw5,000 for resident foreigners)",
+      "local": "6000 RWF",
+      "note": "listed as the Presidential Palace Museum; 5,000 for resident foreigners"
+     }
+    },
+    "kigali-mount-kigali": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mount_Kigali",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kigali-nyamata-memorial": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q24964550",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "a donation is usual"
+     }
+    },
+    "kigali-campaign-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Campaign_Against_Genocide_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "museum ticket"
+     }
+    },
+    "kigali-mille-collines": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/H%C3%B4tel_des_Mille_Collines",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kigali-inema-arts-center": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Inema_Arts_Center",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "kigali-lake-mugesera": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lake_Mugesera",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "kigali-lake-muhazi": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lake_Muhazi",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kigali-nyanza": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Nyanza,_Rwanda",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "royal palace museum"
+     }
+    },
+    "kigali-akagera": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Akagera_National_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "park fee for a day; lodges and guides are extra"
+     }
+    }
+   }
+  },
+  "kampala": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Kampala",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=0.3136&longitude=32.5811&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 1201
+   },
+   "dailyCost": {
+    "anchor": "nairobi",
+    "factor": 1.072
+   },
+   "sights": {
+    "kampala-kasubi-tombs": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kasubi_Tombs",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "kampala-national-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Uganda_National_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kampala",
+      "revision": 5428782,
+      "listing": "Uganda National Mosque",
+      "listingLastEdit": "2020-01-05",
+      "listedPrice": "USh&nbsp;20,000 to go inside and up the minaret with a guide",
+      "local": "20000 UGX",
+      "note": "with a guide, includes the minaret"
+     }
+    },
+    "kampala-rubaga-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lubaga_Cathedral",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kampala-namirembe-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Namirembe_Cathedral",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kampala-namugongo-shrine": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Basilica_of_the_Uganda_Martyrs,_Namugongo",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kampala-bahai-temple": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kampala_Bah%C3%A1%CA%BC%C3%AD_Temple",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kampala-nakasero-market": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q6960316",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kampala-kibuli-mosque": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q68780095",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kampala-fort-lugard": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fort_Lugard",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kampala-botanical-gardens": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Botanical_Gardens_(Uganda)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "kampala-uwec": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Uganda_Wildlife_Conservation_Education_Centre",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "kampala-mabira-forest": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mabira_Forest",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "kampala-bujagali-falls": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bujagali_Falls",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "kampala-mpanga-forest": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mpanga_Central_Forest_Reserve",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  }
+ }
+}

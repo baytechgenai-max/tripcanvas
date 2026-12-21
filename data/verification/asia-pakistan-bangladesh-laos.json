@@ -1,0 +1,317 @@
+[
+  {
+    "id": "lahore-badshahi-mosque",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Badshahi_Mosque",
+    "note": "Wikipedia 'Badshahi Mosque' gives 31.5881, 74.3094, about 5 m from the file point; Wikidata Q330872: mosque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lahore-lahore-fort",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lahore_Fort",
+    "note": "Wikipedia 'Lahore Fort' gives 31.5878, 74.315, about 0 m from the file point; Wikidata Q613720: fort; Wikidata P625 is 570 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lahore-wazir-khan-mosque",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Wazir_Khan_Mosque",
+    "note": "Wikipedia 'Wazir Khan Mosque' gives 31.5831, 74.3233, about 5 m from the file point; Wikidata Q2352054: mosque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lahore-shalimar-gardens",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Shalamar_Gardens,_Lahore",
+    "note": "Wikipedia 'Shalamar Gardens, Lahore' (Wikipedia redirects 'Shalimar Gardens (Lahore)' here) gives 31.5858, 74.3819, about 5 m from the file point; Wikidata Q499527: garden, park; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "lahore-minar-e-pakistan",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Minar-e-Pakistan",
+    "note": "Wikipedia 'Minar-e-Pakistan' gives 31.5925, 74.3095, about 0 m from the file point; Wikidata Q996962: built structure; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lahore-lahore-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1640876",
+    "note": "Wikidata Q1640876 (P625, for Wikipedia 'Lahore Museum') gives 31.5682, 74.3082, about 5 m from the file point; Wikidata Q1640876: museum; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lahore-walled-city",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Walled_City_of_Lahore",
+    "note": "Wikipedia 'Walled City of Lahore' gives 31.5833, 74.3183, about 5 m from the file point; Wikidata Q3694662: human settlement, city center; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "lahore-delhi-gate",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Delhi_Gate,_Lahore",
+    "note": "Wikipedia 'Delhi Gate, Lahore' gives 31.5822, 74.3264, about 0 m from the file point; Wikidata Q2027173: city gate, architectural landmark; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lahore-jahangir-tomb",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tomb_of_Jahangir",
+    "note": "Wikipedia 'Tomb of Jahangir' gives 31.6225, 74.3032, about 0 m from the file point; Wikidata Q1678536: tomb, mausoleum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lahore-data-darbar",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Data_Darbar",
+    "note": "Wikipedia 'Data Darbar' gives 31.579, 74.3047, about 5 m from the file point; Wikidata Q3399894: mausoleum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lahore-anarkali-bazaar",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Anarkali_Bazaar",
+    "note": "Wikipedia 'Anarkali Bazaar' gives 31.5667, 74.3161, about 5 m from the file point; Wikidata Q4751726: human settlement; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "lahore-wagah-border",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Attari%E2%80%93Wagah_border_ceremony",
+    "note": "Wikipedia 'Attari–Wagah border ceremony' gives 31.6046, 74.5731, about 5 m from the file point; Wikidata Q7959468: recurring event, ceremony; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lahore-chauburji",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Chauburji",
+    "note": "Wikipedia 'Chauburji' gives 31.554, 74.3048, about 0 m from the file point; Wikidata Q1777292: monument; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lahore-ranjit-singh-samadhi",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Samadhi_of_Ranjit_Singh",
+    "note": "Wikipedia 'Samadhi of Ranjit Singh' gives 31.5893, 74.3113, about 0 m from the file point; Wikidata Q3383698: samadhi; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lahore-lawrence-gardens",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bagh-e-Jinnah,_Lahore",
+    "note": "Wikipedia 'Bagh-e-Jinnah, Lahore' gives 31.5537, 74.3313, about 0 m from the file point; Wikidata Q3694552: botanical garden; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "lahore-haveli-nau-nihal-singh",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Haveli_of_Nau_Nihal_Singh",
+    "note": "Wikipedia 'Haveli of Nau Nihal Singh' gives 31.5795, 74.311, about 5 m from the file point; Wikidata Q42376569: monument; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dhaka-lalbagh-fort",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1801226",
+    "note": "Wikidata Q1801226 (P625, for Wikipedia 'Lalbagh Fort') gives 23.719, 90.3881, about 5 m from the file point; Wikidata Q1801226: fort; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dhaka-ahsan-manzil",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ahsan_Manzil",
+    "note": "Wikipedia 'Ahsan Manzil' gives 23.7086, 90.4061, about 5 m from the file point; Wikidata Q402937: palace, museum building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dhaka-jatiya-sangsad",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jatiya_Sangsad_Bhaban",
+    "note": "Wikipedia 'Jatiya Sangsad Bhaban' gives 23.7622, 90.3786, about 5 m from the file point; Wikidata Q497536: parliament building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dhaka-star-mosque",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Star_Mosque",
+    "note": "Wikipedia 'Star Mosque' gives 23.7156, 90.4017, about 5 m from the file point; Wikidata Q2993411: mosque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dhaka-armenian-church",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Armenian_Church,_Dhaka",
+    "note": "Wikipedia 'Armenian Church, Dhaka' gives 23.7125, 90.4021, about 0 m from the file point; Wikidata Q4504999: church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dhaka-sadarghat",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Port of Dhaka' (Wikipedia redirects 'Sadarghat' here) gives 23.7, 90.41, about 0 m from the file point; Wikidata Q7397575: port; Wikidata P625 is 545 m from the Wikipedia point; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Sadarghat, Dhaka\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "dhaka-national-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bangladesh_National_Museum",
+    "note": "Wikipedia 'Bangladesh National Museum' gives 23.7375, 90.3945, about 0 m from the file point; Wikidata Q51876: national museum, history museum, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dhaka-liberation-war-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Liberation_War_Museum",
+    "note": "Wikipedia 'Liberation War Museum' gives 23.7319, 90.4068, about 0 m from the file point; Wikidata Q2912841: museum; Wikidata P625 is 6.2 km from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dhaka-dhakeshwari-temple",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dhakeshwari_Temple",
+    "note": "Wikipedia 'Dhakeshwari Temple' gives 23.7226, 90.39, about 0 m from the file point; Wikidata Q1207526: Hindu temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dhaka-old-dhaka",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Old_Dhaka",
+    "note": "Wikipedia 'Old Dhaka' gives 23.7069, 90.4094, about 5 m from the file point; Wikidata Q7083845: old town; Wikidata P625 is 2.6 km from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "dhaka-curzon-hall",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q5196138",
+    "note": "Wikidata Q5196138 (P625, for Wikipedia 'Curzon Hall') gives 23.7274, 90.4019, about 0 m from the file point; Wikidata Q5196138: building; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dhaka-sonargaon",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sonargaon",
+    "note": "Wikipedia 'Sonargaon' gives 23.6475, 90.5978, about 0 m from the file point; Wikidata Q3350313: village, archaeological site; Wikidata P625 is 1.9 km from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "dhaka-martyrs-memorial",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Martyrs'_Memorial",
+    "note": "Wikipedia 'National Martyrs' Memorial' gives 23.9112, 90.2548, about 5 m from the file point; Wikidata Q3351595: built structure; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dhaka-bangabandhu-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bangabandhu_Memorial_Museum",
+    "note": "Wikipedia 'Bangabandhu Memorial Museum' gives 23.7517, 90.3764, about 5 m from the file point; Wikidata Q13058770: memorial museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dhaka-baldha-garden",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Baldha_Garden",
+    "note": "Wikipedia 'Baldha Garden' gives 23.7183, 90.4178, about 5 m from the file point; Wikidata Q4850425: botanical garden; Wikidata P625 is 225 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "dhaka-hatirjheel",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hatirjheel",
+    "note": "Wikipedia 'Hatirjheel' gives 23.7496, 90.3968, about 5 m from the file point; Wikidata Q15055383: human settlement; Wikidata P625 is 2.0 km from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "vientiane-pha-that-luang",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pha_That_Luang",
+    "note": "Wikipedia 'Pha That Luang' gives 17.9762, 102.6343, about 5 m from the file point; Wikidata Q1059720: stupa; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "vientiane-patuxai",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Patuxai",
+    "note": "Wikipedia 'Patuxai' gives 17.9706, 102.6186, about 5 m from the file point; Wikidata Q1442518: built structure; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "vientiane-wat-si-saket",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Wat_Si_Saket",
+    "note": "Wikipedia 'Wat Si Saket' gives 17.9631, 102.6117, about 5 m from the file point; Wikidata Q1442048: wat, vihāra; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "vientiane-haw-phra-kaew",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Haw_Phra_Kaew",
+    "note": "Wikipedia 'Haw Phra Kaew' gives 17.9614, 102.6117, about 5 m from the file point; Wikidata Q1442509: fixed construction; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "vientiane-buddha-park",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Buddha_Park",
+    "note": "Wikipedia 'Buddha Park' gives 17.9123, 102.7654, about 0 m from the file point; Wikidata Q655853: sculpture garden; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "vientiane-lao-national-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lao_National_Museum",
+    "note": "Wikipedia 'Lao National Museum' gives 17.9669, 102.6072, about 5 m from the file point; Wikidata Q2572281: building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "vientiane-wat-si-muang",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Wat_Si_Muang",
+    "note": "Wikipedia 'Wat Si Muang' gives 17.9579, 102.6171, about 0 m from the file point; Wikidata Q1441659: wat; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "vientiane-that-dam",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/That_Dam",
+    "note": "Wikipedia 'That Dam' gives 17.966, 102.6111, about 0 m from the file point; Wikidata Q4466863: stupa; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "vientiane-talat-sao",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Talat_Sao",
+    "note": "Wikipedia 'Talat Sao' gives 17.9652, 102.6144, about 0 m from the file point; Wikidata Q7678953: market; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "vientiane-kaysone-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kaysone_Phomvihane_Museum",
+    "note": "Wikipedia 'Kaysone Phomvihane Museum' gives 18.0067, 102.6443, about 0 m from the file point; Wikidata Q96385539: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "vientiane-wat-ong-teu",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Wat_Ong_Teu_Mahawihan",
+    "note": "Wikipedia 'Wat Ong Teu Mahawihan' gives 17.9656, 102.6038, about 0 m from the file point; Wikidata Q7972946: wat; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "vientiane-nam-ngum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Nam_Ngum_Dam",
+    "note": "Wikipedia 'Nam Ngum Dam' gives 18.5308, 102.5475, about 5 m from the file point; Wikidata Q6132621: dam, hydroelectric power station; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "vientiane-phou-khao-khouay",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q14229302",
+    "note": "Wikidata Q14229302 (P625, for Wikipedia 'Phou Khao Khouay') (Wikipedia redirects 'Phou Khao Khouay National Park' here) gives 18.382, 103.0998, about 5 m from the file point; Wikidata Q14229302: protected area; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  }
+]

@@ -1,0 +1,100 @@
+[
+  {
+    "id": "kigali",
+    "name": "Kigali",
+    "aliases": ["Rwanda"],
+    "country": "Rwanda",
+    "countryCode": "RW",
+    "region": "africa",
+    "lat": -1.9525,
+    "lon": 30.115,
+    "timezone": "Africa/Kigali",
+    "currency": "RWF",
+    "languages": ["Kinyarwanda", "English", "French"],
+    "airport": "KGL",
+    "tagline": "A clean hill capital of memorials, arts spaces and cafes, with Akagera safaris a morning away.",
+    "tags": ["history", "culture", "art", "food", "city"],
+    "bestMonths": [6, 7, 8, 9, 12, 1],
+    "climate": {
+      "avgHighC": [26, 27, 26, 25, 25, 25, 27, 27, 27, 27, 25, 25],
+      "rainyDays": [12, 12, 16, 22, 12, 2, 1, 4, 11, 16, 21, 18]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 38, "food": 17, "transport": 7, "activities": 17 },
+      "mid": { "stay": 119, "food": 38, "transport": 22, "activities": 43 },
+      "luxury": { "stay": 487, "food": 108, "transport": 65, "activities": 108 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "kigali-genocide-memorial", "name": "Kigali Genocide Memorial", "lat": -1.9309, "lon": 30.0607, "category": "museum", "durationHours": 2.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Gisozi", "blurb": "Memorial and museum of the 1994 genocide against the Tutsi, with mass graves and a children's room." },
+      { "id": "kigali-kandt-house", "name": "Kandt House Museum", "lat": -1.9466, "lon": 30.0532, "category": "museum", "durationHours": 1, "costUSD": 5, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Nyarugenge", "blurb": "The house of the city's German founder, now a natural history and city history museum." },
+      { "id": "kigali-convention-centre", "name": "Kigali Convention Centre", "lat": -1.9547, "lon": 30.0939, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "city", "photography"], "neighborhood": "Kimihurura", "blurb": "Domed conference centre lit at night, a symbol of the new Kigali, with a view over the hills." },
+      { "id": "kigali-nyamirambo", "name": "Nyamirambo", "lat": -1.9936, "lon": 30.0442, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["culture", "food", "music"], "neighborhood": "Nyamirambo", "blurb": "Muslim quarter of the south-west, with a market, tailors, cafes and walks led by local women." },
+      { "id": "kigali-art-museum", "name": "Rwanda Art Museum", "lat": -1.9753, "lon": 30.173, "category": "museum", "durationHours": 1.5, "costUSD": 4, "bestTime": "morning", "tags": ["art", "history"], "neighborhood": "Kanombe", "blurb": "Former presidential palace, now a museum of contemporary Rwandan and African art." },
+      { "id": "kigali-mount-kigali", "name": "Mount Kigali", "lat": -1.9669, "lon": 30.0383, "category": "nature", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["hiking", "nature", "photography"], "neighborhood": "Nyarugenge", "blurb": "Forested ridge above the city with a hiking track and views over Kigali." },
+      { "id": "kigali-nyamata-memorial", "name": "Nyamata Genocide Memorial", "lat": -2.149, "lon": 30.0937, "category": "museum", "durationHours": 1.5, "costUSD": 3, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Nyamata", "blurb": "Church south of the city where thousands were killed in 1994, kept as a memorial with its crypts." },
+      { "id": "kigali-campaign-museum", "name": "Campaign Against Genocide Museum", "lat": -1.9526, "lon": 30.0989, "category": "museum", "durationHours": 1, "costUSD": 5, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Kimihurura", "blurb": "Museum in the parliament building on the story of the RPF campaign that ended the genocide." },
+      { "id": "kigali-mille-collines", "name": "Hôtel des Mille Collines", "lat": -1.9469, "lon": 30.0619, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "city", "food"], "neighborhood": "Nyarugenge", "blurb": "Hotel that sheltered more than a thousand people in 1994, the setting of the film Hotel Rwanda." },
+      { "id": "kigali-inema-arts-center", "name": "Inema Arts Center", "lat": -1.9435, "lon": 30.0908, "category": "museum", "durationHours": 1.5, "costUSD": 3, "bestTime": "afternoon", "tags": ["art", "culture", "shopping"], "neighborhood": "Kacyiru", "blurb": "Gallery and studios of Rwandan painters, with shows and a shop for local work." },
+      { "id": "kigali-lake-mugesera", "name": "Lake Mugesera", "lat": -2.108, "lon": 30.315, "category": "nature", "durationHours": 4, "costUSD": 3, "bestTime": "morning", "tags": ["nature", "wildlife", "photography"], "neighborhood": "Rwamagana", "blurb": "Lake east of the city with islands and papyrus swamp, good for birds and boat trips." },
+      { "id": "kigali-lake-muhazi", "name": "Lake Muhazi", "lat": -1.85, "lon": 30.4, "category": "nature", "durationHours": 4, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "food", "family"], "neighborhood": "Gicumbi", "blurb": "Long narrow lake with lakeside restaurants, kayaks and hills, a short drive north-east." },
+      { "id": "kigali-nyanza", "name": "Nyanza", "lat": -2.35, "lon": 29.7333, "category": "neighborhood", "durationHours": 4, "costUSD": 10, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Nyanza", "blurb": "Former royal capital with a reconstructed king's palace and the long-horned Inyambo cattle." },
+      { "id": "kigali-akagera", "name": "Akagera National Park", "lat": -1.6333, "lon": 30.7833, "category": "nature", "durationHours": 8, "costUSD": 60, "bestTime": "morning", "tags": ["wildlife", "nature", "adventure"], "neighborhood": "Kayonza", "blurb": "Savanna park of lions, rhinos, giraffes and hippos, reached by a day trip or a night at its lodges." }
+    ],
+    "tips": [
+      "Plastic bags are banned in Rwanda; leave them at home and expect the check at the airport.",
+      "Moto-taxis are the quick way up and down the hills, and helmets are provided; Kigali Genocide Memorial is best given a morning.",
+      "The long dry season runs June to September; rain peaks from March to May, when roads to Akagera can be muddy."
+    ]
+  },
+  {
+    "id": "kampala",
+    "name": "Kampala",
+    "aliases": ["Uganda", "Entebbe"],
+    "country": "Uganda",
+    "countryCode": "UG",
+    "region": "africa",
+    "lat": 0.3136,
+    "lon": 32.5811,
+    "timezone": "Africa/Kampala",
+    "currency": "UGX",
+    "languages": ["English", "Luganda", "Swahili"],
+    "airport": "EBB",
+    "tagline": "Hill-top capital of royal tombs, cathedrals and markets, with the Nile and Entebbe close by.",
+    "tags": ["culture", "history", "food", "nature", "wildlife"],
+    "bestMonths": [12, 1, 2, 6, 7],
+    "climate": {
+      "avgHighC": [27, 27, 26, 25, 24, 24, 25, 25, 26, 26, 25, 25],
+      "rainyDays": [16, 15, 22, 27, 25, 18, 14, 19, 23, 25, 25, 22]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 49, "food": 21, "transport": 9, "activities": 21 },
+      "mid": { "stay": 153, "food": 49, "transport": 28, "activities": 56 },
+      "luxury": { "stay": 627, "food": 139, "transport": 84, "activities": 139 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "kampala-kasubi-tombs", "name": "Kasubi Tombs", "lat": 0.3292, "lon": 32.5533, "category": "landmark", "durationHours": 1.5, "costUSD": 5, "bestTime": "morning", "tags": ["history", "culture", "architecture"], "neighborhood": "Kasubi", "blurb": "Thatched royal tombs of the Buganda kings, a UNESCO site, rebuilt after a fire in 2010." },
+      { "id": "kampala-national-mosque", "name": "Uganda National Mosque", "lat": 0.3155, "lon": 32.5686, "category": "temple", "durationHours": 1, "costUSD": 5, "bestTime": "afternoon", "tags": ["architecture", "culture", "photography"], "neighborhood": "Old Kampala", "blurb": "Large mosque of 2006 with a minaret open to visitors for city views." },
+      { "id": "kampala-rubaga-cathedral", "name": "Rubaga Cathedral", "lat": 0.3025, "lon": 32.5522, "category": "temple", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Lubaga", "blurb": "Catholic cathedral of 1925 on a hill, with the tombs of bishops and views over the city." },
+      { "id": "kampala-namirembe-cathedral", "name": "Namirembe Cathedral", "lat": 0.315, "lon": 32.5597, "category": "temple", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Namirembe", "blurb": "Anglican cathedral of 1919 on the oldest church hill, with a long view over the city." },
+      { "id": "kampala-namugongo-shrine", "name": "Uganda Martyrs Shrine, Namugongo", "lat": 0.3853, "lon": 32.6514, "category": "temple", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Namugongo", "blurb": "Round basilica to the martyrs burned here in the 1880s, and the goal of a huge pilgrimage each 3 June." },
+      { "id": "kampala-bahai-temple", "name": "Baháʼí Temple", "lat": 0.3644, "lon": 32.5885, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "nature", "photography"], "neighborhood": "Kikaya", "blurb": "Domed Baháʼí house of worship of 1961 in landscaped grounds, called the Mother Temple of Africa." },
+      { "id": "kampala-nakasero-market", "name": "Nakasero Market", "lat": 0.312, "lon": 32.58, "category": "market", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["food", "shopping", "culture"], "neighborhood": "Nakasero", "blurb": "Central market of fruit, vegetables, spices and fish, busy from early morning." },
+      { "id": "kampala-kibuli-mosque", "name": "Kibuli Mosque", "lat": 0.311, "lon": 32.5962, "category": "temple", "durationHours": 0.75, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Kibuli", "blurb": "Mosque of 1938 on a hill, with a view of the city and a museum of Muslim history." },
+      { "id": "kampala-fort-lugard", "name": "Old Kampala Fort", "lat": 0.3163, "lon": 32.5679, "category": "landmark", "durationHours": 0.75, "costUSD": 0, "bestTime": "afternoon", "tags": ["history"], "neighborhood": "Old Kampala", "blurb": "Colonial fort of the 1890s on Old Kampala hill, now part of the mosque's grounds." },
+      { "id": "kampala-botanical-gardens", "name": "Entebbe Botanical Gardens", "lat": 0.062, "lon": 32.4793, "category": "nature", "durationHours": 2, "costUSD": 5, "bestTime": "morning", "tags": ["nature", "wildlife", "family"], "neighborhood": "Entebbe", "blurb": "Lakeshore garden of 1898 on Lake Victoria, with old trees, monkeys and many birds." },
+      { "id": "kampala-uwec", "name": "Uganda Wildlife Education Centre", "lat": 0.0528, "lon": 32.4764, "category": "nature", "durationHours": 2.5, "costUSD": 20, "bestTime": "morning", "tags": ["wildlife", "family", "nature"], "neighborhood": "Entebbe", "blurb": "Rescue zoo with chimpanzees, rhinos, lions and shoebills on Lake Victoria's shore." },
+      { "id": "kampala-mabira-forest", "name": "Mabira Forest", "lat": 0.3983, "lon": 33.0164, "category": "nature", "durationHours": 4, "costUSD": 10, "bestTime": "morning", "tags": ["nature", "hiking", "wildlife"], "neighborhood": "Mabira", "blurb": "Rainforest reserve between Kampala and Jinja, with walking trails, monkeys and many birds." },
+      { "id": "kampala-bujagali-falls", "name": "Bujagali Falls", "lat": 0.4989, "lon": 33.14, "category": "nature", "durationHours": 4, "costUSD": 5, "bestTime": "morning", "tags": ["adventure", "nature"], "neighborhood": "Jinja", "blurb": "Nile rapids upstream of the dam near Jinja, base for rafting, kayaking and boat trips." },
+      { "id": "kampala-mpanga-forest", "name": "Mpanga Forest", "lat": 0.2063, "lon": 32.3016, "category": "nature", "durationHours": 2.5, "costUSD": 8, "bestTime": "morning", "tags": ["nature", "hiking", "wildlife"], "neighborhood": "Mpigi", "blurb": "Small forest reserve south-west of the city, with trails, butterflies and monkeys." }
+    ],
+    "tips": [
+      "Boda-boda motorbike taxis are fast but risky; use a ride-hailing app or a hired driver for longer trips and for night travel.",
+      "Traffic is slow at rush hour; Entebbe airport is 40 km south, so allow two to three hours for the road.",
+      "The Kasubi Tombs burned in 2010 and the main hall was rebuilt: ask about its state before a visit."
+    ]
+  }
+]

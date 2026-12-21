@@ -1,0 +1,152 @@
+[
+  {
+    "id": "lahore",
+    "name": "Lahore",
+    "aliases": ["Lahor", "Pakistan"],
+    "country": "Pakistan",
+    "countryCode": "PK",
+    "region": "asia",
+    "lat": 31.5497,
+    "lon": 74.3436,
+    "timezone": "Asia/Karachi",
+    "currency": "PKR",
+    "languages": ["Punjabi", "Urdu", "English"],
+    "airport": "LHE",
+    "tagline": "Mughal fort, marble mosques and a walled city of bazaars, with a border drill ceremony at dusk.",
+    "tags": ["history", "architecture", "food", "culture", "photography"],
+    "bestMonths": [10, 11, 2, 3],
+    "climate": {
+      "avgHighC": [17, 22, 27, 34, 38, 39, 35, 34, 34, 32, 25, 20],
+      "rainyDays": [5, 5, 7, 4, 4, 7, 18, 16, 7, 2, 2, 2]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 15, "food": 8, "transport": 4, "activities": 8 },
+      "mid": { "stay": 54, "food": 20, "transport": 10, "activities": 18 },
+      "luxury": { "stay": 274, "food": 69, "transport": 29, "activities": 49 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "lahore-badshahi-mosque", "name": "Badshahi Mosque", "lat": 31.5881, "lon": 74.3094, "category": "temple", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history", "photography"], "neighborhood": "Walled City", "blurb": "Mughal mosque of 1673 in red sandstone and marble, with one of the largest courtyards of any mosque." },
+      { "id": "lahore-lahore-fort", "name": "Lahore Fort", "lat": 31.5878, "lon": 74.315, "category": "landmark", "durationHours": 2.5, "costUSD": 2, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Walled City", "blurb": "Mughal citadel of palaces, halls and gates, including the Sheesh Mahal of mirror work and the Alamgiri Gate." },
+      { "id": "lahore-wazir-khan-mosque", "name": "Wazir Khan Mosque", "lat": 31.5831, "lon": 74.3233, "category": "temple", "durationHours": 1, "costUSD": 2, "bestTime": "morning", "tags": ["architecture", "art", "photography"], "neighborhood": "Walled City", "blurb": "Mosque of 1635 covered in tile and fresco, at the end of the Shahi Hammam lane in the old city." },
+      { "id": "lahore-shalimar-gardens", "name": "Shalimar Gardens", "lat": 31.5858, "lon": 74.3819, "category": "nature", "durationHours": 1.5, "costUSD": 1, "bestTime": "afternoon", "tags": ["history", "romance", "photography"], "neighborhood": "Baghbanpura", "blurb": "Mughal garden of 1641 in three terraces, with marble pavilions, waterfalls and fountain channels." },
+      { "id": "lahore-minar-e-pakistan", "name": "Minar-e-Pakistan", "lat": 31.5925, "lon": 74.3095, "category": "landmark", "durationHours": 0.75, "costUSD": 1, "bestTime": "evening", "tags": ["history", "city"], "neighborhood": "Iqbal Park", "blurb": "Tower of 1968 marking the 1940 Lahore Resolution, lit at night above the park that surrounds it." },
+      { "id": "lahore-lahore-museum", "name": "Lahore Museum", "lat": 31.5682, "lon": 74.3082, "category": "museum", "durationHours": 2, "costUSD": 3, "bestTime": "afternoon", "tags": ["history", "art", "culture"], "neighborhood": "The Mall", "blurb": "Museum of 1894 with Gandharan sculpture, miniature paintings and the fasting Buddha figure." },
+      { "id": "lahore-walled-city", "name": "Walled City", "lat": 31.5833, "lon": 74.3183, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["history", "food", "culture"], "neighborhood": "Walled City", "blurb": "Old city of lanes, havelis and thirteen gates, best on foot from Delhi Gate to the Lahore Fort." },
+      { "id": "lahore-delhi-gate", "name": "Delhi Gate", "lat": 31.5822, "lon": 74.3264, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Walled City", "blurb": "Restored east gate of the old city and the usual starting point for walks up the Shahi Hammam lane." },
+      { "id": "lahore-jahangir-tomb", "name": "Tomb of Jahangir", "lat": 31.6225, "lon": 74.3032, "category": "landmark", "durationHours": 1.5, "costUSD": 2, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Shahdara", "blurb": "Tomb of the fourth Mughal emperor, in red sandstone with inlaid marble and four tall minarets." },
+      { "id": "lahore-data-darbar", "name": "Data Darbar", "lat": 31.579, "lon": 74.3047, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["culture", "music"], "neighborhood": "Bhati Gate", "blurb": "Shrine of the Sufi saint Ali Hujwiri, busy every evening and known for qawwali singing." },
+      { "id": "lahore-anarkali-bazaar", "name": "Anarkali Bazaar", "lat": 31.5667, "lon": 74.3161, "category": "market", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["shopping", "food", "culture"], "neighborhood": "Anarkali", "blurb": "Old market street of clothes, jewellery and shoes, with food stalls at its edges." },
+      { "id": "lahore-wagah-border", "name": "Wagah border ceremony", "lat": 31.6047, "lon": 74.5731, "category": "experience", "durationHours": 3, "costUSD": 0, "bestTime": "evening", "tags": ["culture", "adventure"], "neighborhood": "Wagah", "blurb": "Daily flag-lowering drill at the Pakistan-India crossing, with stands, music and cheering crowds." },
+      { "id": "lahore-chauburji", "name": "Chauburji", "lat": 31.554, "lon": 74.3048, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Multan Road", "blurb": "Mughal gateway of 1646 with four minarets, once the entrance to a large garden." },
+      { "id": "lahore-ranjit-singh-samadhi", "name": "Samadhi of Ranjit Singh", "lat": 31.5893, "lon": 74.3113, "category": "temple", "durationHours": 0.75, "costUSD": 1, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Fort Road", "blurb": "Sikh memorial of the 1840s to the founder of the Sikh Empire, beside the Badshahi Mosque." },
+      { "id": "lahore-lawrence-gardens", "name": "Bagh-e-Jinnah", "lat": 31.5537, "lon": 74.3313, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "family", "city"], "neighborhood": "Gulberg", "blurb": "Colonial park of old trees and a library, used by walkers and cricket players at dawn." },
+      { "id": "lahore-haveli-nau-nihal-singh", "name": "Haveli of Nau Nihal Singh", "lat": 31.5795, "lon": 74.311, "category": "museum", "durationHours": 1, "costUSD": 2, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Walled City", "blurb": "Sikh-era mansion with painted ceilings and carved wooden balconies, now a girls' school and museum." }
+    ],
+    "tips": [
+      "Summer highs pass 38 C from May to September; plan the Walled City for early morning and keep winter for the gardens.",
+      "Take shoes off at mosques and shrines and carry socks for hot marble; women should carry a scarf for the shrines.",
+      "Check current travel advice before you go; ride-hailing cars are the easiest way across the city, and the border ceremony needs a car or tour."
+    ]
+  },
+  {
+    "id": "dhaka",
+    "name": "Dhaka",
+    "aliases": ["Dacca", "Bangladesh"],
+    "country": "Bangladesh",
+    "countryCode": "BD",
+    "region": "asia",
+    "lat": 23.7644,
+    "lon": 90.3889,
+    "timezone": "Asia/Dhaka",
+    "currency": "BDT",
+    "languages": ["Bengali", "English"],
+    "airport": "DAC",
+    "tagline": "Rickshaw capital of Mughal forts, river ferries and a parliament by Louis Kahn.",
+    "tags": ["history", "architecture", "food", "culture", "photography"],
+    "bestMonths": [11, 12, 1, 2, 3],
+    "climate": {
+      "avgHighC": [24, 27, 31, 33, 33, 32, 31, 31, 32, 31, 29, 25],
+      "rainyDays": [1, 2, 7, 13, 21, 27, 29, 28, 25, 15, 3, 2]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 18, "food": 10, "transport": 5, "activities": 10 },
+      "mid": { "stay": 66, "food": 24, "transport": 12, "activities": 22 },
+      "luxury": { "stay": 336, "food": 84, "transport": 36, "activities": 60 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "dhaka-lalbagh-fort", "name": "Lalbagh Fort", "lat": 23.719, "lon": 90.3881, "category": "landmark", "durationHours": 1.5, "costUSD": 2, "bestTime": "morning", "tags": ["history", "architecture"], "closedDays": [6], "neighborhood": "Old Dhaka", "blurb": "Unfinished Mughal fort of the 1670s with a mosque, the tomb of Pari Bibi and gardens." },
+      { "id": "dhaka-ahsan-manzil", "name": "Ahsan Manzil", "lat": 23.7086, "lon": 90.4061, "category": "museum", "durationHours": 1.5, "costUSD": 1, "bestTime": "morning", "tags": ["history", "architecture"], "closedDays": [4], "neighborhood": "Old Dhaka", "blurb": "Pink palace of the Nawabs on the Buriganga, restored as a museum of furniture and period rooms." },
+      { "id": "dhaka-jatiya-sangsad", "name": "Jatiya Sangsad Bhaban", "lat": 23.7622, "lon": 90.3786, "category": "landmark", "durationHours": 1, "costUSD": 4, "bestTime": "afternoon", "tags": ["architecture", "photography"], "neighborhood": "Sher-e-Bangla Nagar", "blurb": "National parliament designed by Louis Kahn, a concrete complex of cut-out shapes and pools." },
+      { "id": "dhaka-star-mosque", "name": "Star Mosque", "lat": 23.7156, "lon": 90.4017, "category": "temple", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "art", "photography"], "neighborhood": "Armanitola", "blurb": "Old Dhaka mosque covered in white mosaic and star motifs of china tile." },
+      { "id": "dhaka-armenian-church", "name": "Armenian Church", "lat": 23.7125, "lon": 90.4021, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Armanitola", "blurb": "Church of 1781 from the Armenian trading community, with a quiet garden and old graves." },
+      { "id": "dhaka-sadarghat", "name": "Sadarghat", "lat": 23.7, "lon": 90.41, "category": "experience", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "photography", "adventure"], "neighborhood": "Old Dhaka", "blurb": "River port on the Buriganga, crowded with launches, wooden boats and small ferries." },
+      { "id": "dhaka-national-museum", "name": "National Museum of Bangladesh", "lat": 23.7375, "lon": 90.3945, "category": "museum", "durationHours": 2, "costUSD": 1, "bestTime": "afternoon", "tags": ["history", "art", "culture"], "closedDays": [4], "neighborhood": "Shahbag", "blurb": "Large national museum of art, natural history, folk objects and the independence story." },
+      { "id": "dhaka-liberation-war-museum", "name": "Liberation War Museum", "lat": 23.7319, "lon": 90.4068, "category": "museum", "durationHours": 2, "costUSD": 3, "bestTime": "afternoon", "tags": ["history", "culture"], "closedDays": [0], "neighborhood": "Segunbagicha", "blurb": "Museum of the 1971 independence war, with photographs, letters and personal objects." },
+      { "id": "dhaka-dhakeshwari-temple", "name": "Dhakeshwari Temple", "lat": 23.7226, "lon": 90.39, "category": "temple", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "history"], "neighborhood": "Old Dhaka", "blurb": "National Hindu temple of the city, dedicated to the goddess Durga, busy at festival times." },
+      { "id": "dhaka-old-dhaka", "name": "Old Dhaka", "lat": 23.7069, "lon": 90.4094, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["food", "history", "culture"], "neighborhood": "Old Dhaka", "blurb": "Dense old city of rickshaws, sweet shops, trade lanes and Mughal-era mosques." },
+      { "id": "dhaka-curzon-hall", "name": "Curzon Hall", "lat": 23.7274, "lon": 90.4019, "category": "landmark", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Dhaka University", "blurb": "Indo-Saracenic hall of 1904 with arches and a red-and-white front, on the university campus." },
+      { "id": "dhaka-sonargaon", "name": "Sonargaon", "lat": 23.6475, "lon": 90.5978, "category": "neighborhood", "durationHours": 4, "costUSD": 3, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Narayanganj", "blurb": "Old capital of Bengal with Panam City's row of merchant houses and a folk art museum." },
+      { "id": "dhaka-martyrs-memorial", "name": "National Martyrs' Memorial", "lat": 23.9112, "lon": 90.2548, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Savar", "blurb": "Concrete memorial of 1982 with tall triangular planes, to those killed in 1971, in a park north-west of the city." },
+      { "id": "dhaka-bangabandhu-museum", "name": "Bangabandhu Memorial Museum", "lat": 23.7517, "lon": 90.3764, "category": "museum", "durationHours": 1.5, "costUSD": 1, "bestTime": "afternoon", "tags": ["history", "culture"], "closedDays": [3], "neighborhood": "Dhanmondi", "blurb": "House museum where Sheikh Mujibur Rahman lived and where he was killed in 1975." },
+      { "id": "dhaka-baldha-garden", "name": "Baldha Garden", "lat": 23.7183, "lon": 90.4178, "category": "nature", "durationHours": 1.5, "costUSD": 1, "bestTime": "morning", "tags": ["nature", "family"], "neighborhood": "Wari", "blurb": "Botanical garden of 1909 with a Mughal-style gate, in the old city." },
+      { "id": "dhaka-hatirjheel", "name": "Hatirjheel", "lat": 23.7496, "lon": 90.3968, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["city", "family", "photography"], "neighborhood": "Tejgaon", "blurb": "Lakeside promenade with a lit bridge and boat rides, the main evening walk of the city." }
+    ],
+    "tips": [
+      "Traffic is heavy at all hours; plan one area a day, take a rickshaw inside Old Dhaka and ride-hailing cars between districts.",
+      "Monsoon rain from June to September floods streets; November to February is dry and the pleasant season.",
+      "Most museums and the parliament close on Friday mornings or full days, so check hours before crossing the city."
+    ]
+  },
+  {
+    "id": "vientiane",
+    "name": "Vientiane",
+    "aliases": ["Viangchan", "Wiang Chan", "Laos"],
+    "country": "Laos",
+    "countryCode": "LA",
+    "region": "asia",
+    "lat": 17.98,
+    "lon": 102.63,
+    "timezone": "Asia/Vientiane",
+    "currency": "LAK",
+    "languages": ["Lao", "English", "French"],
+    "airport": "VTE",
+    "tagline": "A slow Mekong capital of gilded stupas, a victory arch, and a field of giant concrete Buddhas.",
+    "tags": ["culture", "history", "food", "architecture", "budget"],
+    "bestMonths": [11, 12, 1, 2],
+    "climate": {
+      "avgHighC": [27, 29, 32, 34, 33, 31, 31, 30, 30, 30, 30, 27],
+      "rainyDays": [2, 3, 8, 9, 21, 25, 26, 27, 26, 14, 3, 2]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 11, "food": 8, "transport": 6, "activities": 15 },
+      "mid": { "stay": 38, "food": 17, "transport": 11, "activities": 23 },
+      "luxury": { "stay": 168, "food": 46, "transport": 27, "activities": 46 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "vientiane-pha-that-luang", "name": "Pha That Luang", "lat": 17.9762, "lon": 102.6343, "category": "temple", "durationHours": 1, "costUSD": 1, "bestTime": "morning", "tags": ["culture", "architecture", "photography"], "neighborhood": "That Luang", "blurb": "Gilded stupa of the 1500s and the national symbol, surrounded by a walled cloister." },
+      { "id": "vientiane-patuxai", "name": "Patuxai", "lat": 17.9706, "lon": 102.6186, "category": "landmark", "durationHours": 0.75, "costUSD": 1, "bestTime": "afternoon", "tags": ["history", "architecture", "city"], "neighborhood": "Lan Xang Avenue", "blurb": "Victory arch of the 1960s with stairs to a viewing platform, on the city's main avenue." },
+      { "id": "vientiane-wat-si-saket", "name": "Wat Si Saket", "lat": 17.9631, "lon": 102.6117, "category": "temple", "durationHours": 1, "costUSD": 1, "bestTime": "morning", "tags": ["culture", "history", "art"], "neighborhood": "Setthathirath Road", "blurb": "Temple of 1818 whose cloister holds thousands of small Buddha images in niches." },
+      { "id": "vientiane-haw-phra-kaew", "name": "Haw Phra Kaew", "lat": 17.9614, "lon": 102.6117, "category": "museum", "durationHours": 1, "costUSD": 1, "bestTime": "morning", "tags": ["culture", "art", "history"], "neighborhood": "Setthathirath Road", "blurb": "Former royal temple, now a museum of Buddhist sculpture and Lao art." },
+      { "id": "vientiane-buddha-park", "name": "Buddha Park", "lat": 17.9123, "lon": 102.7654, "category": "experience", "durationHours": 2, "costUSD": 1, "bestTime": "afternoon", "tags": ["art", "culture", "photography"], "neighborhood": "Thanaleng", "blurb": "Field of concrete Buddhist and Hindu statues of the 1950s, with a pumpkin-shaped hall to climb." },
+      { "id": "vientiane-lao-national-museum", "name": "Lao National Museum", "lat": 17.9669, "lon": 102.6072, "category": "museum", "durationHours": 1.5, "costUSD": 1, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Samsenthai Road", "blurb": "Museum of the country's history from prehistory to the revolution, in a colonial building." },
+      { "id": "vientiane-wat-si-muang", "name": "Wat Si Muang", "lat": 17.9579, "lon": 102.6171, "category": "temple", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "history"], "neighborhood": "Setthathirath Road", "blurb": "City temple of 1563 where people come to ask the guardian spirit for luck and protection." },
+      { "id": "vientiane-that-dam", "name": "That Dam", "lat": 17.966, "lon": 102.6111, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "photography"], "neighborhood": "Chanthabuly", "blurb": "Old black stupa, overgrown and crumbling, linked in local stories to a seven-headed serpent." },
+      { "id": "vientiane-talat-sao", "name": "Talat Sao", "lat": 17.9652, "lon": 102.6144, "category": "market", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["shopping", "food", "culture"], "neighborhood": "Talat Sao", "blurb": "The Morning Market, a mall and stalls of textiles, silver, electronics and food." },
+      { "id": "vientiane-kaysone-museum", "name": "Kaysone Phomvihane Museum", "lat": 18.0067, "lon": 102.6443, "category": "museum", "durationHours": 1, "costUSD": 1, "bestTime": "morning", "tags": ["history", "culture"], "closedDays": [1], "neighborhood": "Sikhottabong", "blurb": "Memorial museum to the first prime minister, with his house and a hall of revolutionary history." },
+      { "id": "vientiane-wat-ong-teu", "name": "Wat Ong Teu", "lat": 17.9656, "lon": 102.6038, "category": "temple", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "history"], "neighborhood": "Setthathirath Road", "blurb": "Temple known for its meditation hall and a large bronze Buddha, rebuilt after 1828." },
+      { "id": "vientiane-nam-ngum", "name": "Nam Ngum Reservoir", "lat": 18.5308, "lon": 102.5475, "category": "nature", "durationHours": 5, "costUSD": 5, "bestTime": "morning", "tags": ["nature", "adventure", "photography"], "neighborhood": "Nam Ngum", "blurb": "Hydropower lake of the 1970s with forested islands, boat trips and fish restaurants." },
+      { "id": "vientiane-phou-khao-khouay", "name": "Phou Khao Khouay National Park", "lat": 18.382, "lon": 103.0998, "category": "nature", "durationHours": 6, "costUSD": 5, "bestTime": "morning", "tags": ["nature", "hiking", "wildlife"], "neighborhood": "Phou Khao Khouay", "blurb": "National park of forest and waterfalls, with guided walks and a few elephant sightings." }
+    ],
+    "tips": [
+      "Temple dress codes apply: cover shoulders and knees, and take shoes off at doors; most close for a lunch break.",
+      "The hot season from March to May passes 33 C; the wettest months are May to September, and November to February is dry.",
+      "Hire a tuk-tuk or a bicycle for the temple loop and share a ride to Buddha Park, 25 km out on the Mekong road."
+    ]
+  }
+]

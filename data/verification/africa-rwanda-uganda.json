@@ -1,0 +1,198 @@
+[
+  {
+    "id": "kigali-genocide-memorial",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q6405906",
+    "note": "Wikidata Q6405906 (P625, for Wikipedia 'Kigali Genocide Memorial') gives -1.9309, 30.0607, about 0 m from the file point; Wikidata Q6405906: museum, Memorial sites of the Genocide: Nyamata, Murambi, Gisozi and Bisesero; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kigali-kandt-house",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q11295489",
+    "note": "Wikidata Q11295489 (P625, for Wikipedia 'Kandt House Museum') gives -1.9466, 30.0532, about 0 m from the file point; Wikidata Q11295489: museum, natural history museum; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kigali-convention-centre",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kigali_Convention_Centre",
+    "note": "Wikipedia 'Kigali Convention Centre' gives -1.9547, 30.0939, about 5 m from the file point; Wikidata Q25043410: convention center; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kigali-nyamirambo",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Nyamirambo",
+    "note": "Wikipedia 'Nyamirambo' gives -1.9936, 30.0442, about 5 m from the file point; Wikidata Q18355478: sector of Rwanda; Wikidata P625 is 455 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kigali-art-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Rwanda_Art_Museum",
+    "note": "Wikipedia 'Rwanda Art Museum' gives -1.9753, 30.173, about 0 m from the file point; Wikidata Q16678464: art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kigali-mount-kigali",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mount_Kigali",
+    "note": "Wikipedia 'Mount Kigali' gives -1.9669, 30.0383, about 5 m from the file point; Wikidata Q1741160: mountain; Wikidata P625 is 3.7 km from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "kigali-nyamata-memorial",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q24964550",
+    "note": "Wikidata Q24964550 (P625, for Wikipedia 'Nyamata Genocide Memorial Centre') gives -2.149, 30.0937, about 0 m from the file point; Wikidata Q24964550: Memorial sites of the Genocide: Nyamata, Murambi, Gisozi and Bisesero; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kigali-campaign-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Campaign_Against_Genocide_Museum",
+    "note": "Wikipedia 'Campaign Against Genocide Museum' gives -1.9526, 30.0989, about 0 m from the file point; Wikidata Q107315475: Memorial sites of the Genocide: Nyamata, Murambi, Gisozi and Bisesero, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kigali-mille-collines",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/H%C3%B4tel_des_Mille_Collines",
+    "note": "Wikipedia 'Hôtel des Mille Collines' gives -1.9469, 30.0619, about 0 m from the file point; Wikidata Q938343: hotel; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kigali-inema-arts-center",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Inema_Arts_Center",
+    "note": "Wikipedia 'Inema Arts Center' gives -1.9435, 30.0908, about 5 m from the file point; Wikidata Q107365835: art gallery; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kigali-lake-mugesera",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lake_Mugesera",
+    "note": "Wikipedia 'Lake Mugesera' gives -2.108, 30.315, about 0 m from the file point; Wikidata Q15045700: lake; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "kigali-lake-muhazi",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/25470189",
+    "note": "OpenStreetMap way 25470189 'Lake Muhazi' (natural=water) gives -1.8537, 30.4076, about 940 m from the file point; OSM wikidata tag Q3215074; within the 3.0 km tolerance for a large area (town, island, park, mountain). Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-22, unconfirmed): Wikipedia 'Lake Muhazi' gives -1.85, 30.4, about 0 m from the file point; Wikidata Q3215074: lake, reservoir; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged."
+  },
+  {
+    "id": "kigali-nyanza",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikidata Q528679 (P625, for Wikipedia 'Nyanza, Rwanda') gives -2.3517, 29.7508, about 2.0 km from the file point; Wikidata Q528679: city; outside the 1.0 km tolerance. Value left unchanged; needs review. OpenStreetMap check (2026-12-22): OpenStreetMap node 1567015362 'Nyanza' (place=suburb) gives -2.0004, 30.0946, about 55.9 km from the file point; outside the 3.0 km tolerance. Value left unchanged; needs review."
+  },
+  {
+    "id": "kigali-akagera",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Akagera National Park' gives -1.6333, 30.7833, about 5 m from the file point; Wikidata Q116715: national park, park, Important Bird Area; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Akagera National Park, Kigali\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "kampala-kasubi-tombs",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kasubi_Tombs",
+    "note": "Wikipedia 'Kasubi Tombs' gives 0.3292, 32.5533, about 5 m from the file point; Wikidata Q309426: tomb, monument; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kampala-national-mosque",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Uganda_National_Mosque",
+    "note": "Wikipedia 'Uganda National Mosque' gives 0.3155, 32.5686, about 5 m from the file point; Wikidata Q4022677: mosque; Wikidata P625 is 7.4 km from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kampala-rubaga-cathedral",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lubaga_Cathedral",
+    "note": "Wikipedia 'Lubaga Cathedral' (Wikipedia redirects 'Rubaga Cathedral' here) gives 0.3025, 32.5522, about 0 m from the file point; Wikidata Q16899506: Catholic cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kampala-namirembe-cathedral",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Namirembe_Cathedral",
+    "note": "Wikipedia 'Namirembe Cathedral' gives 0.315, 32.5597, about 0 m from the file point; Wikidata Q16895659: Anglican or Episcopal cathedral, church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kampala-namugongo-shrine",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Basilica_of_the_Uganda_Martyrs,_Namugongo",
+    "note": "Wikipedia 'Basilica of the Uganda Martyrs, Namugongo' (matched by a reviewed alias: 'Basilica of the Uganda Martyrs, Namugongo') gives 0.3853, 32.6514, about 5 m from the file point; Wikidata Q4867416: minor basilica; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kampala-bahai-temple",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kampala_Bah%C3%A1%CA%BC%C3%AD_Temple",
+    "note": "Wikipedia 'Kampala Baháʼí Temple' gives 0.3644, 32.5885, about 0 m from the file point; Wikidata Q138529536: building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kampala-nakasero-market",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q6960316",
+    "note": "Wikidata Q6960316 (P625, for Wikipedia 'Nakasero Market') gives 0.312, 32.58, about 0 m from the file point; Wikidata Q6960316: human-geographic territorial entity, market, human settlement; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "kampala-kibuli-mosque",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q68780095",
+    "note": "Wikidata Q68780095 (P625, for Wikipedia 'Kibuli Mosque') gives 0.311, 32.5962, about 5 m from the file point; Wikidata Q68780095: mosque; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kampala-fort-lugard",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fort_Lugard",
+    "note": "Wikipedia 'Fort Lugard' (matched by a reviewed alias: 'Fort Lugard') gives 0.3163, 32.5679, about 5 m from the file point; Wikidata Q114554350: fort, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kampala-botanical-gardens",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Botanical_Gardens_(Uganda)",
+    "note": "Wikipedia 'National Botanical Gardens (Uganda)' (matched by a reviewed alias: 'National Botanical Gardens (Uganda)') gives 0.062, 32.4793, about 0 m from the file point; Wikidata Q3726249: park, botanical garden; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kampala-uwec",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Uganda_Wildlife_Conservation_Education_Centre",
+    "note": "Wikipedia 'Uganda Wildlife Conservation Education Centre' gives 0.0528, 32.4764, about 5 m from the file point; Wikidata Q112078133: zoo, Conservation Education Centre; Wikidata P625 is 375 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kampala-mabira-forest",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mabira_Forest",
+    "note": "Wikipedia 'Mabira Forest' gives 0.3983, 33.0164, about 5 m from the file point; Wikidata Q662173: forest reserve; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "kampala-bujagali-falls",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bujagali_Falls",
+    "note": "Wikipedia 'Bujagali Falls' gives 0.4989, 33.14, about 0 m from the file point; Wikidata Q1003143: waterfall; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kampala-mpanga-forest",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mpanga_Central_Forest_Reserve",
+    "note": "Wikipedia 'Mpanga Central Forest Reserve' (Wikipedia redirects 'Mpanga Forest' here) gives 0.2063, 32.3016, about 0 m from the file point; Wikidata Q25100954: forest reserve, heritage site; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  }
+]
