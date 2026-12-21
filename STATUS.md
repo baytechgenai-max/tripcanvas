@@ -2,7 +2,7 @@
 
 **One line:** an offline-first travel planner that renders as a live globe plus a day-by-day
 itinerary inside your AI chat, built on the open MCP Apps standard. No API keys, no accounts,
-136 cities and 1867 sights shipped as JSON.
+140 cities and 1929 sights shipped as JSON.
 
 **Stage:** feature-complete 0.1.0, unreleased. The repository
 (`baytechgenai-max/tripcanvas`) is public since 2026-12-20, and CI is green on `main` on Linux, macOS and Windows; the owner decided the
@@ -10,7 +10,7 @@ open questions on 2026-12-11 (below). Release is blocked on the npm name, the Gi
 organization's name and publishing (Known gaps 2). Not yet run in a real chat host. This file is the single status/progress record — update it in place
 rather than adding new ones.
 
-_Last updated: 2026-12-21 (branch `r16/trip-countries2`, first batch: 10 more cities, each the first in its country (Luxembourg, Bratislava (Slovakia), Baku (Azerbaijan), Almaty (Kazakhstan), Ulaanbaatar (Mongolia), Beirut (Lebanon), Tunis (Tunisia), Addis Ababa (Ethiopia), Port Louis (Mauritius), San José (Costa Rica)), 126 -> 136 cities, 1707 -> 1867 sights, 77 -> 87 countries, verified 1667 -> 1820 (153 of the 160 new); see [log](logs/2026-12-21-r16-countries2.md))._
+_Last updated: 2026-12-21 (branch `r16/trip-countries2`: 14 more cities, each the first in its country (Luxembourg, Bratislava (Slovakia), Baku (Azerbaijan), Almaty (Kazakhstan), Ulaanbaatar (Mongolia), Beirut (Lebanon), Tunis (Tunisia), Addis Ababa (Ethiopia), Port Louis (Mauritius), San José (Costa Rica), Santo Domingo (Dominican Republic), Kingston (Jamaica), Accra (Ghana), Dakar (Senegal)), 126 -> 140 cities, 1707 -> 1929 sights, 77 -> 91 countries, verified 1667 -> 1879 (212 of the 222 new), 93 of the new prices are estimates; see [log](logs/2026-12-21-r16-countries2.md))._
 _Last updated: 2026-12-21 (branch `r16/trip-countries`: 20 cities in countries the dataset did not have (Dublin (Ireland), Brussels (Belgium), Riga (Latvia), Vilnius (Lithuania), Valletta (Malta), Bucharest (Romania), Sofia (Bulgaria), Tirana (Albania), Paphos (Cyprus), Tbilisi (Georgia), Yerevan (Armenia), Samarkand (Uzbekistan), Kandy (Sri Lanka), Manila (Philippines), Muscat (Oman), Doha (Qatar), Nairobi (Kenya), Antigua Guatemala (Guatemala), Panama City (Panama), Montevideo (Uruguay)), one city per country, 106 -> 126 cities, 1409 -> 1707 sights, 57 -> 77 countries, verified 1381 -> 1667 (286 of the 298 new), 68 of the new prices are estimates; see [log](logs/2026-12-21-r16-countries.md))._
 _Last updated: 2026-12-21 (branch `r15/trip-cities`: 20 more cities for multi-city trips (Hiroshima, Nara, Kanazawa, Hakone, Milan, Naples, Valencia, Granada, Washington, D.C., Boston, New Orleans, Las Vegas, Montreal, Quebec City, Toronto, Cairns, Phuket, Penang, Phnom Penh, Yogyakarta), 86 -> 106 cities, 1139 -> 1409 sights, verified 1118 -> 1381 (263 of the 270 new), 53 new prices are estimates; 12 more sourced rail links (71 of 71, one derived); see [log](logs/2026-12-21-r15-cities.md))._
 _Last updated: 2026-12-21 (branch `r14/trip-data`: all 59 of 59 rail links now sourced (the last four from Seat61's 2027 timetables; Verona-Rome corrected 3 -> 3.4 h; Madrid-Lisbon is a rail trip with changes via Badajoz, timed 10 h against 9 h 9 min in the timetable); Storkyrkan's price sourced, 59 estimates left; sights still 1118 of 1139; see [log](logs/2026-12-21-r13-trip-data.md))._

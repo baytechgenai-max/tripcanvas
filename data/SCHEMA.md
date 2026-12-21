@@ -131,7 +131,7 @@ sight's price and closing days (the Wikivoyage listing and its last edit, `free 
 `estimate`). The first is `2026-12-21-new-cities.json` (see
 `logs/2026-12-21-r11-new-cities.md`). Validators do not read it; it is the citation record.
 `2026-12-21-r15-cities.json` does the same for the twenty cities added later that day (see
-`logs/2026-12-21-r15-cities.md`). `2026-12-21-r16-countries.json` does the same for the cities, each the first of its country, added after them (see `logs/2026-12-21-r16-countries.md`; it also records why a few sights were left out). `2026-12-21-rail.json` does the same for the train times (see "Rail timetable" below); unlike the
+`logs/2026-12-21-r15-cities.md`). `2026-12-21-r16-countries.json` does the same for the cities, each the first of its country, added after them (see `logs/2026-12-21-r16-countries.md`; it also records why a few sights were left out). `2026-12-21-r16-countries2.json` does the same for the 14 cities, each the first of its country, added after those (see `logs/2026-12-21-r16-countries2.md`). `2026-12-21-rail.json` does the same for the train times (see "Rail timetable" below); unlike the
 others, a test (`backend/test/rail.test.ts`) holds the engine's rail graph to it.
 
 ## Rail timetable (in the engine, not in `data/`)

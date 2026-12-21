@@ -110,5 +110,215 @@
     "status": "unconfirmed",
     "source": "",
     "note": "Wikipedia 'Cerro de la Muerte' gives 9.5667, -83.75, about 5 m from the file point; Wikidata Q4391501: mountain; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Cerro de la Muerte, San José\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "santo-domingo-zona-colonial",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/308687875",
+    "note": "OpenStreetMap node 308687875 'Zona Colonial' (place=village) gives 18.4715, -69.8868, about 435 m from the file point; OSM wikidata tag Q2470834; within the 3.0 km tolerance for a large area (town, island, park, mountain). Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-21, unconfirmed): Wikipedia 'Ciudad Colonial (Santo Domingo)' (Wikipedia redirects 'Zona Colonial' here) gives 18.4833, -69.9167, about 3.7 km from the file point; Wikidata Q2470834: old town, urban area; Wikidata P625 is 3.7 km from the Wikipedia point; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Earlier note (2026-12-21): Wikipedia 'Ciudad Colonial (Santo Domingo)' (Wikipedia redirects 'Zona Colonial' here) gives 18.4833, -69.9167, about 5 m from the file point; Wikidata Q2470834: old town, urban area; Wikidata P625 is 3.7 km from the Wikipedia point; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged."
+  },
+  {
+    "id": "santo-domingo-alcazar-de-colon",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Alc%C3%A1zar_de_Col%C3%B3n",
+    "note": "Wikipedia 'Alcázar de Colón' gives 18.4775, -69.8828, about 0 m from the file point; Wikidata Q668772: museum, fort; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "santo-domingo-catedral-primada",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cathedral_of_Santo_Domingo",
+    "note": "Wikipedia 'Cathedral of Santo Domingo' (Wikipedia redirects 'Catedral Primada de América' here) gives 18.4728, -69.8839, about 5 m from the file point; Wikidata Q4868419: Catholic cathedral, minor basilica; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "santo-domingo-fortaleza-ozama",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fortaleza_Ozama",
+    "note": "Wikipedia 'Fortaleza Ozama' gives 18.4732, -69.8817, about 0 m from the file point; Wikidata Q2516819: fortress; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "santo-domingo-parque-colon",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Parque_Col%C3%B3n",
+    "note": "Wikipedia 'Parque Colón' gives 18.4735, -69.884, about 0 m from the file point; Wikidata Q7139633: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "santo-domingo-san-francisco-ruins",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Monastery_of_San_Francisco,_Santo_Domingo",
+    "note": "Wikipedia 'Monastery of San Francisco, Santo Domingo' gives 18.4769, -69.8857, about 5 m from the file point; Wikidata Q6898286: monastery, ruins; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "santo-domingo-hospital-san-nicolas",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hospital_San_Nicol%C3%A1s_de_Bari",
+    "note": "Wikipedia 'Hospital San Nicolás de Bari' gives 18.475, -69.8852, about 5 m from the file point; Wikidata Q5908594: former hospital, ruins; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "santo-domingo-altar-de-la-patria",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Altar_de_la_Patria",
+    "note": "Wikipedia 'Altar de la Patria' gives 18.4712, -69.8924, about 5 m from the file point; Wikidata Q2218981: mausoleum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "santo-domingo-memorial-resistencia",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Memorial_Museum_of_Dominican_Resistance",
+    "note": "Wikipedia 'Memorial Museum of Dominican Resistance' gives 18.4716, -69.8881, about 0 m from the file point; Wikidata Q13619956: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "santo-domingo-faro-a-colon",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Columbus_Lighthouse",
+    "note": "Wikipedia 'Columbus Lighthouse' gives 18.4786, -69.8682, about 5 m from the file point; Wikidata Q2983646: mausoleum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "santo-domingo-los-tres-ojos",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Los_Tres_Ojos_National_Park",
+    "note": "Wikipedia 'Los Tres Ojos National Park' (Wikipedia redirects 'Los Tres Ojos' here) gives 18.48, -69.843, about 0 m from the file point; Wikidata Q6683320: cave; Wikidata P625 is 165 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "santo-domingo-boca-chica",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Boca_Chica",
+    "note": "Wikipedia 'Boca Chica' gives 18.4539, -69.6064, about 0 m from the file point; Wikidata Q888935: municipality of the Dominican Republic; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "santo-domingo-juan-dolio",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Juan_Dolio",
+    "note": "Wikipedia 'Juan Dolio' gives 18.425, -69.4242, about 5 m from the file point; Wikidata Q984141: human settlement; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "santo-domingo-cueva-de-las-maravillas",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cueva_de_las_Maravillas_National_Park",
+    "note": "Wikipedia 'Cueva de las Maravillas National Park' (Wikipedia redirects 'Cueva de las Maravillas' here) gives 18.4528, -69.1591, about 0 m from the file point; Wikidata Q6062972: cave; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kingston-bob-marley-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bob_Marley_Museum",
+    "note": "Wikipedia 'Bob Marley Museum' gives 18.0196, -76.7798, about 5 m from the file point; Wikidata Q650517: biographical museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kingston-devon-house",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Devon_House",
+    "note": "Wikipedia 'Devon House' gives 18.0147, -76.79, about 5 m from the file point; Wikidata Q139511996: house, museum; Wikidata P625 is 275 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kingston-national-gallery",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2498011",
+    "note": "Wikidata Q2498011 (P625, for Wikipedia 'National Gallery of Jamaica') gives 17.9648, -76.7947, about 0 m from the file point; Wikidata Q2498011: national museum, art museum; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kingston-trench-town",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Trenchtown",
+    "note": "Wikipedia 'Trenchtown' (Wikipedia redirects 'Trench Town' here) gives 17.9849, -76.7968, about 5 m from the file point; Wikidata Q1753236: town; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kingston-national-heroes-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Heroes_Park",
+    "note": "Wikipedia 'National Heroes Park' gives 17.9825, -76.7887, about 5 m from the file point; Wikidata Q13643615: park, botanical garden; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "kingston-emancipation-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Emancipation_Park_(Kingston,_Jamaica)",
+    "note": "Wikipedia 'Emancipation Park (Kingston, Jamaica)' gives 18.0025, -76.79, about 0 m from the file point; Wikidata Q27120115: park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "kingston-hope-gardens",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hope_Botanical_Gardens",
+    "note": "Wikipedia 'Hope Botanical Gardens' gives 18.0225, -76.7493, about 0 m from the file point; Wikidata Q24236081: botanical garden; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kingston-port-royal",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Port_Royal",
+    "note": "Wikipedia 'Port Royal' gives 17.9375, -76.8411, about 0 m from the file point; Wikidata Q685357: human settlement, submerged settlement; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "kingston-fort-charles",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q15218067",
+    "note": "Wikidata Q15218067 (P625, for Wikipedia 'Fort Charles (Jamaica)') gives 17.935, -76.8425, about 5 m from the file point; Wikidata Q15218067: fort; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kingston-giddy-house",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Giddy_House",
+    "note": "Wikipedia 'Giddy House' gives 17.9341, -76.8424, about 0 m from the file point; Wikidata Q5559518: built structure; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kingston-lime-cay",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "note": "Wikipedia 'Lime Cay' gives 17.9184, -76.82, about 5 m from the file point; Wikidata Q3241039: island; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "kingston-spanish-town",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Spanish_Town",
+    "note": "Wikipedia 'Spanish Town' gives 17.9959, -76.9551, about 5 m from the file point; Wikidata Q846939: city, big city, former capital; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kingston-castleton-gardens",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Castleton_Gardens",
+    "note": "Wikipedia 'Castleton Gardens' gives 18.1719, -76.8228, about 5 m from the file point; Wikidata Q112701325: botanical garden; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kingston-blue-mountains",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Blue Mountains (Jamaica)' gives 18.1, -76.6667, about 5 m from the file point; Wikidata Q885808: mountain range; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Blue Mountains, Kingston\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "kingston-blue-mountain-peak",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Blue_Mountain_Peak",
+    "note": "Wikipedia 'Blue Mountain Peak' gives 18.0467, -76.5792, about 5 m from the file point; Wikidata Q885798: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "kingston-port-antonio",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Port_Antonio",
+    "note": "Wikipedia 'Port Antonio' gives 18.1757, -76.4503, about 5 m from the file point; Wikidata Q162782: town, city; Wikidata P625 is 215 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
   }
 ]

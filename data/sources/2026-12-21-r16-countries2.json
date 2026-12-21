@@ -1,5 +1,5 @@
 {
- "about": "Where each fact in the 10 cities, each the first in its country, added on 2026-12-21 by branch r16/trip-countries2 came from (logs/2026-12-21-r16-countries2.md), by the same method as data/sources/2026-12-21-r16-countries2.json (and data/sources/2026-12-21-new-cities.json). Coordinates: the primary coordinates of the English Wikipedia article (looked up 50 titles to a request on the action API), or Wikidata P625 where the article has none or there is no English article; a sight with neither was left out. Climate: Open-Meteo Historical Weather API (ERA5 reanalysis) at the city centre, daily maximum temperature averaged per month over 2015-2024; rainy day = at least 1 mm of precipitation, mean days per month. Daily costs: the tiers of an anchor city already in the dataset, scaled by the World Bank price level of private consumption (PA.NUS.PRVT.PP / PA.NUS.FCRF, 2024) of the two countries (factor 1 within one country); the anchor tiers are themselves planning estimates. Sight costs and closing days: the sight's listing on English Wikivoyage (city, district or nearby-town page, read as wikitext at the stated revision; listedPrice is the listing's price field as written), converted to USD at the exchangerate-api.com open rates of 2026-12-21; a quote is used where the price is in the listing text or the page text rather than its price field; 0 for public places with no admission (free public place); otherwise an editorial estimate (estimate). A closing day is recorded only when the listing's hours apply all year. Many listings are old (listingLastEdit), so prices may have risen. Durations, best times, tags, taglines, blurbs and tips are editorial. Verification status per sight is in data/verification/.",
+ "about": "Where each fact in the 14 cities, each the first in its country, added on 2026-12-21 by branch r16/trip-countries2 came from (logs/2026-12-21-r16-countries2.md), by the same method as data/sources/2026-12-21-r16-countries2.json (and data/sources/2026-12-21-new-cities.json). Coordinates: the primary coordinates of the English Wikipedia article (looked up 50 titles to a request on the action API), or Wikidata P625 where the article has none or there is no English article; a sight with neither was left out. Climate: Open-Meteo Historical Weather API (ERA5 reanalysis) at the city centre, daily maximum temperature averaged per month over 2015-2024; rainy day = at least 1 mm of precipitation, mean days per month. Daily costs: the tiers of an anchor city already in the dataset, scaled by the World Bank price level of private consumption (PA.NUS.PRVT.PP / PA.NUS.FCRF, 2024) of the two countries (factor 1 within one country); the anchor tiers are themselves planning estimates. Sight costs and closing days: the sight's listing on English Wikivoyage (city, district or nearby-town page, read as wikitext at the stated revision; listedPrice is the listing's price field as written), converted to USD at the exchangerate-api.com open rates of 2026-12-21; a quote is used where the price is in the listing text or the page text rather than its price field; 0 for public places with no admission (free public place); otherwise an editorial estimate (estimate). A closing day is recorded only when the listing's hours apply all year. Many listings are old (listingLastEdit), so prices may have risen. Durations, best times, tags, taglines, blurbs and tips are editorial. Verification status per sight is in data/verification/.",
  "sources": {
   "priceLevelNote": "The World Bank has no 2024 value of PA.NUS.PRVT.PP for Myanmar, so Yangon was not added. For Lebanon the exchange-rate series is the official rate of 89,500 pounds per dollar.",
   "climate": "https://open-meteo.com/en/docs/historical-weather-api",
@@ -119,7 +119,80 @@
    "Ras Mekonnen Bridge (addis-ababa): no English Wikipedia article under this title",
    "Menagesha (addis-ababa): no English Wikipedia article under this title",
    "Zuqualla (addis-ababa): no English Wikipedia article under this title",
-   "Lake Hora (addis-ababa): no English Wikipedia article under this title"
+   "Lake Hora (addis-ababa): no English Wikipedia article under this title",
+   "Emancipation Park, Kingston (kingston): no English Wikipedia article under this title",
+   "Fort Charles, Jamaica (kingston): no English Wikipedia article under this title",
+   "Hope Gardens (kingston): the article has no coordinates and Wikidata has none",
+   "Cathedral of St. Jago de la Vega (kingston): no English Wikipedia article under this title",
+   "Kingston Parish Church (kingston): no English Wikipedia article under this title",
+   "Institute of Jamaica (kingston): the article has no coordinates and Wikidata has none",
+   "Tuff Gong Studios (kingston): the article has no coordinates and Wikidata has none",
+   "Hellshire (kingston): no English Wikipedia article under this title",
+   "Gordon House (kingston): the article has no coordinates and Wikidata has none",
+   "Jamaica National Stadium (kingston): no English Wikipedia article under this title",
+   "Holywell National Park (kingston): no English Wikipedia article under this title",
+   "Jamaica House (kingston): the article has no coordinates and Wikidata has none",
+   "Bob Marley Mausoleum (kingston): no English Wikipedia article under this title",
+   "Jamaica Defence Force Museum (kingston): no English Wikipedia article under this title",
+   "Hope Zoo (kingston): no English Wikipedia article under this title",
+   "Cane River Falls (kingston): no English Wikipedia article under this title",
+   "Bath Fountain (kingston): no English Wikipedia article under this title",
+   "Jamestown, Accra (accra): the article has no coordinates and Wikidata has none",
+   "W. E. B. Du Bois Memorial Centre (accra): no English Wikipedia article under this title",
+   "Fort James, Accra (accra): no English Wikipedia article under this title",
+   "Arts Centre, Accra (accra): no English Wikipedia article under this title",
+   "Bojo Beach (accra): no English Wikipedia article under this title",
+   "Legon Botanical Gardens (accra): no English Wikipedia article under this title",
+   "Independence Square, Accra (accra): no English Wikipedia article under this title",
+   "Wli Falls (accra): no English Wikipedia article under this title",
+   "Aburi Gardens (accra): no English Wikipedia article under this title",
+   "Prempeh (accra): the article has no coordinates and Wikidata has none",
+   "W. E. B. Du Bois Memorial Centre for Pan African Culture (accra): the article has no coordinates and Wikidata has none",
+   "Jamestown/Usshertown, Accra (accra): the article has no coordinates and Wikidata has none",
+   "Soumbédioune (dakar): no English Wikipedia article under this title",
+   "Marché Kermel (dakar): no English Wikipedia article under this title",
+   "Marché Sandaga (dakar): no English Wikipedia article under this title",
+   "Mosque of the Divinity (dakar): no English Wikipedia article under this title",
+   "Ngor Island (dakar): no English Wikipedia article under this title",
+   "Bandia Reserve (dakar): no English Wikipedia article under this title",
+   "Cathedral of the Remembrance of African Heritage (dakar): no English Wikipedia article under this title",
+   "Fort d'Estrées (dakar): no English Wikipedia article under this title",
+   "Grand Théâtre National (Senegal) (dakar): no English Wikipedia article under this title",
+   "Presidential Palace (Senegal) (dakar): no English Wikipedia article under this title",
+   "Place de l'Indépendance, Dakar (dakar): no English Wikipedia article under this title",
+   "Dakar Railway Station (dakar): no English Wikipedia article under this title",
+   "Popenguine (dakar): no English Wikipedia article under this title",
+   "Somone Lagoon (dakar): no English Wikipedia article under this title",
+   "Bargny (dakar): the article has no coordinates and Wikidata has none",
+   "Corniche Ouest (dakar): no English Wikipedia article under this title",
+   "Village des Arts (dakar): no English Wikipedia article under this title",
+   "Monument to the Unknown Soldier, Dakar (dakar): no English Wikipedia article under this title",
+   "Place du Souvenir Africain (dakar): no English Wikipedia article under this title",
+   "Mausolée (dakar): no English Wikipedia article under this title",
+   "Ozama Fortress (santo-domingo): no English Wikipedia article under this title",
+   "Parque Independencia (santo-domingo): no English Wikipedia article under this title",
+   "Malecón, Santo Domingo (santo-domingo): no English Wikipedia article under this title",
+   "National Pantheon (Dominican Republic) (santo-domingo): no English Wikipedia article under this title",
+   "Calle Las Damas (santo-domingo): no English Wikipedia article under this title",
+   "Columbus Park (Santo Domingo) (santo-domingo): no English Wikipedia article under this title",
+   "Museo del Hombre Dominicano (santo-domingo): no English Wikipedia article under this title",
+   "Plaza de la Cultura (Santo Domingo) (santo-domingo): no English Wikipedia article under this title",
+   "Mercado Modelo (Santo Domingo) (santo-domingo): no English Wikipedia article under this title",
+   "Monastery of San Francisco (Santo Domingo) (santo-domingo): no English Wikipedia article under this title",
+   "La Caleta (santo-domingo): the article has no coordinates and Wikidata has none",
+   "National Botanical Garden (Santo Domingo) (santo-domingo): no English Wikipedia article under this title",
+   "Museum of Modern Art (Santo Domingo) (santo-domingo): no English Wikipedia article under this title",
+   "Casa del Cordón (santo-domingo): no English Wikipedia article under this title",
+   "Convent of the Dominicans (santo-domingo): no English Wikipedia article under this title",
+   "Mirador Sur Park (santo-domingo): no English Wikipedia article under this title",
+   "Parque Mirador del Este (santo-domingo): no English Wikipedia article under this title",
+   "Basilica of Nuestra Señora de Altagracia (santo-domingo): no English Wikipedia article under this title",
+   "Tres Ojos (santo-domingo): no English Wikipedia article under this title",
+   "Santo Domingo Zoo (santo-domingo): no English Wikipedia article under this title",
+   "Parque Zoológico Nacional (santo-domingo): no English Wikipedia article under this title",
+   "Santa Barbara Church (Santo Domingo) (santo-domingo): no English Wikipedia article under this title",
+   "Santo Domingo Aquarium (santo-domingo): no English Wikipedia article under this title",
+   "National Aquarium of the Dominican Republic (santo-domingo): no English Wikipedia article under this title"
   ],
   "tooFar": [
    "Dougga (tunis): 96 km from the centre, the limit is 90",
@@ -129,12 +202,21 @@
    "Tuul River (ulaanbaatar): 193 km from the centre, the limit is 90",
    "Gun-Galuut Nature Reserve (ulaanbaatar): 115 km from the centre, the limit is 90",
    "Amarbayasgalant Monastery (ulaanbaatar): 219 km from the centre, the limit is 90",
-   "Monteverde (san-jose-cr): 91 km from the centre, the limit is 90"
+   "Monteverde (san-jose-cr): 91 km from the centre, the limit is 90",
+   "Cape Coast Castle (accra): 125 km from the centre, the limit is 90",
+   "Kakum National Park (accra): 133 km from the centre, the limit is 90",
+   "Elmina Castle (accra): 137 km from the centre, the limit is 90",
+   "Lake Volta (accra): 108 km from the centre, the limit is 90",
+   "Bayahíbe (santo-domingo): 117 km from the centre, the limit is 90",
+   "Fortaleza San Felipe (santo-domingo): 169 km from the centre, the limit is 90"
   ],
   "notThePlace": [
    "Schengen (luxembourg): resolves to Schengen Area, a place 1424 km from the city, so not used",
    "Grand Bassin (port-louis): resolves to Grand Bassin, a place 9049 km from the city, so not used",
-   "Wenchi (addis-ababa): resolves to Wenchi, a place 4477 km from the city, so not used"
+   "Wenchi (addis-ababa): resolves to Wenchi, a place 4477 km from the city, so not used",
+   "Fort Clarence (kingston): resolves to Fort Clarence, a place 7581 km from the city, so not used",
+   "Vale Royal (kingston): resolves to Vale Royal, a place 7370 km from the city, so not used",
+   "Îles de la Madeleine (dakar): resolves to Magdalen Islands, a place 5458 km from the city, so not used"
   ]
  },
  "cities": {
@@ -1859,6 +1941,370 @@
     }
    }
   },
+  "accra": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Accra",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=5.55&longitude=-0.2&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 25
+   },
+   "dailyCost": {
+    "anchor": "nairobi",
+    "factor": 1.011
+   },
+   "sights": {
+    "accra-nkrumah-memorial-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kwame_Nkrumah_Memorial_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "accra-independence-arch": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Independence_Arch",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "accra-black-star-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Black_Star_Square",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "accra-makola-market": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Makola_Market",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "accra-national-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Museum_of_Ghana",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Accra",
+      "revision": 5461178,
+      "listing": "National Museum",
+      "listingLastEdit": "2023-08-01",
+      "listedPrice": "GH₵ 80 for a foreign adult",
+      "local": "80 GHS"
+     }
+    },
+    "accra-osu-castle": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Osu_Castle",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "accra-fort-james": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q5471403",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Accra",
+      "revision": 5461178,
+      "listing": "Fort James",
+      "listingLastEdit": "2023-08-04",
+      "listedPrice": "About GH₵ 50",
+      "local": "50 GHS",
+      "note": "listed as about 50 GHS"
+     }
+    },
+    "accra-ussher-fort": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q2424003",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Accra",
+      "revision": 5461178,
+      "listing": "Ussher Fort",
+      "listingLastEdit": "2023-08-04",
+      "listedPrice": "40 GH₵ per foreign adult",
+      "local": "40 GHS"
+     }
+    },
+    "accra-jamestown-lighthouse": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Jamestown_Lighthouse",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "accra-national-theatre": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Theatre_of_Ghana",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "accra-national-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ghana_National_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Accra",
+      "revision": 5461178,
+      "listing": "Ghana National Mosque",
+      "listingLastEdit": "2022-08-08",
+      "listedPrice": "Free",
+      "local": "0 GHS"
+     }
+    },
+    "accra-aburi-gardens": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Aburi_Botanical_Gardens",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "accra-kokrobite": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q6426863",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "accra-shai-hills": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Shai_Hills_Resource_Reserve",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Accra",
+      "revision": 5461178,
+      "listing": "Shai Hills Resource Reserve",
+      "listingLastEdit": "2020-08-23",
+      "listedPrice": "1st hour 40 GHC",
+      "local": "40 GHS",
+      "note": "first hour"
+     }
+    },
+    "accra-boti-falls": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Boti_Falls",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "accra-akosombo-dam": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Akosombo_Dam",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  },
+  "dakar": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Dakar",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=14.6928&longitude=-17.4467&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 7
+   },
+   "dailyCost": {
+    "anchor": "marrakech",
+    "factor": 0.931
+   },
+   "sights": {
+    "dakar-goree": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Gor%C3%A9e",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "return ferry; the island streets are free"
+     }
+    },
+    "dakar-house-of-slaves": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/House_of_Slaves",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "dakar-henriette-bathily-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Henriette-Bathily_Women's_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "dakar-african-renaissance-monument": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/African_Renaissance_Monument",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Dakar",
+      "revision": 5434802,
+      "listing": "African Renaissance Monument",
+      "listingLastEdit": null,
+      "listedPrice": "CFA6500",
+      "local": "6500 XOF"
+     }
+    },
+    "dakar-ifan-museum": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q2629758",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "dakar-great-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Grand_Mosque_of_Dakar",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dakar-medina": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/M%C3%A9dina,_Dakar",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dakar-pointe-des-almadies": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Pointe_des_Almadies",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dakar-mamelles-lighthouse": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Les_Mamelles_Lighthouse",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dakar-hann-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hann_Forest_and_Zoological_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "park and zoo"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Dakar",
+      "revision": 5434802,
+      "listing": "Hann Park and Zoo",
+      "listingLastEdit": null,
+      "hours": "Tue-Sun 10:00-12:30 and 15:00-18:30"
+     }
+    },
+    "dakar-lac-rose": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lake_Retba",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "dakar-boribana-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mus%C3%A9e_Boribana",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "dakar-mosque-of-the-divinity": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mosque_of_Divinity",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dakar-ngor-island": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ngor_(island)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "pirogue crossing"
+     }
+    },
+    "dakar-black-civilisations-museum": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q59521062",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "dakar-goree-historical-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Historical_Museum_of_Senegal_in_Gor%C3%A9e",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  },
   "san-jose-cr": {
    "centre": {
     "source": "https://en.wikipedia.org/wiki/San_Jos%C3%A9,_Costa_Rica",
@@ -2068,6 +2514,359 @@
     "san-jose-cr-cerro-de-la-muerte": {
      "coordinates": {
       "source": "https://en.wikipedia.org/wiki/Cerro_de_la_Muerte",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "santo-domingo": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Santo_Domingo",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=18.4625&longitude=-69.9361&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 58
+   },
+   "dailyCost": {
+    "anchor": "cartagena",
+    "factor": 1.044
+   },
+   "sights": {
+    "santo-domingo-zona-colonial": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q2470834",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "santo-domingo-alcazar-de-colon": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Alc%C3%A1zar_de_Col%C3%B3n",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "museum"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Santo_Domingo",
+      "revision": 5432082,
+      "listing": "Alcázar de Colón",
+      "listingLastEdit": "2025-03-28",
+      "hours": "Tue-Sun 09:00-17:00; closed Mon"
+     }
+    },
+    "santo-domingo-catedral-primada": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cathedral_of_Santo_Domingo",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "santo-domingo-fortaleza-ozama": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fortaleza_Ozama",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "santo-domingo-parque-colon": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Parque_Col%C3%B3n",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "santo-domingo-san-francisco-ruins": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Monastery_of_San_Francisco,_Santo_Domingo",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "santo-domingo-hospital-san-nicolas": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hospital_San_Nicol%C3%A1s_de_Bari",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "santo-domingo-altar-de-la-patria": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Altar_de_la_Patria",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "santo-domingo-memorial-resistencia": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Memorial_Museum_of_Dominican_Resistance",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Santo_Domingo",
+      "revision": 5432082,
+      "listing": "Museo Memorial de la Resistencia Dominicana",
+      "listingLastEdit": "2015-12-22",
+      "listedPrice": "RD$150",
+      "local": "150 DOP",
+      "note": "listed in 2015"
+     }
+    },
+    "santo-domingo-faro-a-colon": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Columbus_Lighthouse",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "monument and museum"
+     }
+    },
+    "santo-domingo-los-tres-ojos": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Los_Tres_Ojos_National_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "santo-domingo-boca-chica": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Boca_Chica",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "santo-domingo-juan-dolio": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Juan_Dolio",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "santo-domingo-cueva-de-las-maravillas": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cueva_de_las_Maravillas_National_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  },
+  "kingston": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Kingston,_Jamaica",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=17.9714&longitude=-76.7931&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 13
+   },
+   "dailyCost": {
+    "anchor": "panama-city",
+    "factor": 1.213
+   },
+   "sights": {
+    "kingston-bob-marley-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bob_Marley_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kingston_(Jamaica)",
+      "revision": 5463338,
+      "listing": "Bob Marley Museum",
+      "listingLastEdit": "2025-04-21",
+      "listedPrice": "residents J$500, non-residents US$25 (credit cards accepted)",
+      "local": "25 USD",
+      "note": "non-residents"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Kingston_(Jamaica)",
+      "revision": 5463338,
+      "listing": "Bob Marley Museum",
+      "listingLastEdit": "2025-04-21",
+      "hours": "Mon-Sat, tours last 1 hr, including a 20-min film. The first tour begins at 9:30AM and the last tour at 4PM"
+     }
+    },
+    "kingston-devon-house": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Devon_House",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kingston_(Jamaica)",
+      "revision": 5463338,
+      "listing": "Devon House",
+      "listingLastEdit": "2025-04-21",
+      "listedPrice": "US$24 for a tour of the mansion. Entry to garden and shops is free",
+      "local": "24 USD",
+      "note": "mansion tour; the garden and shops are free"
+     }
+    },
+    "kingston-national-gallery": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q2498011",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kingston_(Jamaica)",
+      "revision": 5463338,
+      "listing": "National Gallery of Jamaica",
+      "listingLastEdit": null,
+      "listedPrice": "J$100, students and senior citizens over 65 may enter for J$50",
+      "local": "100 JMD"
+     }
+    },
+    "kingston-trench-town": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Trenchtown",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "guided visit"
+     }
+    },
+    "kingston-national-heroes-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Heroes_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kingston-emancipation-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Emancipation_Park_(Kingston,_Jamaica)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kingston-hope-gardens": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hope_Botanical_Gardens",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kingston_(Jamaica)",
+      "revision": 5463338,
+      "listing": "Hope Botanical Gardens",
+      "listingLastEdit": "2025-04-21",
+      "listedPrice": "Free",
+      "local": "0 JMD"
+     }
+    },
+    "kingston-port-royal": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Port_Royal",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kingston-fort-charles": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q15218067",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "fort and museum"
+     }
+    },
+    "kingston-giddy-house": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Giddy_House",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kingston-lime-cay": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lime_Cay",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "boat from Port Royal"
+     }
+    },
+    "kingston-spanish-town": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Spanish_Town",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kingston-castleton-gardens": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Castleton_Gardens",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "kingston-blue-mountains": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Blue_Mountains_(Jamaica)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "protected-area entry; coffee estate tours are extra"
+     }
+    },
+    "kingston-blue-mountain-peak": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Blue_Mountain_Peak",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "guide and park fee"
+     }
+    },
+    "kingston-port-antonio": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Port_Antonio",
       "retrieved": "2026-12-21"
      },
      "cost": {

@@ -334,5 +334,229 @@
     "status": "unconfirmed",
     "source": "",
     "note": "Wikipedia 'Mahébourg' gives -20.4, 57.7, about 0 m from the file point; Wikidata Q1291379: human settlement; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Mahébourg, Port Louis\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "accra-nkrumah-memorial-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kwame_Nkrumah_Memorial_Park",
+    "note": "Wikipedia 'Kwame Nkrumah Memorial Park' gives 5.5444, -0.2028, about 5 m from the file point; Wikidata Q13848097: mausoleum; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "accra-independence-arch",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Independence_Arch",
+    "note": "Wikipedia 'Independence Arch' gives 5.5465, -0.1924, about 0 m from the file point; Wikidata Q1661042: triumphal arch; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "accra-black-star-square",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Black_Star_Square",
+    "note": "Wikipedia 'Black Star Square' gives 5.5476, -0.1926, about 0 m from the file point; Wikidata Q4921908: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "accra-makola-market",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Makola_Market",
+    "note": "Wikipedia 'Makola Market' gives 5.5478, -0.2069, about 5 m from the file point; Wikidata Q6739865: marketplace, market; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "accra-national-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Museum_of_Ghana",
+    "note": "Wikipedia 'National Museum of Ghana' gives 5.5604, -0.2064, about 5 m from the file point; Wikidata Q1967472: national museum, museum; Wikidata P625 is 410 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "accra-osu-castle",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Osu_Castle",
+    "note": "Wikipedia 'Osu Castle' gives 5.5469, -0.1825, about 5 m from the file point; Wikidata Q1082964: castle; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "accra-fort-james",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q5471403",
+    "note": "Wikidata Q5471403 (P625, for Wikipedia 'Fort James, Ghana') gives 5.5337, -0.2111, about 0 m from the file point; Wikidata Q5471403: monument, fort; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "accra-ussher-fort",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikidata Q2424003 (P625, for Wikipedia 'Ussher Fort') gives 5.5385, -0.2082, about 0 m from the file point; Wikidata Q2424003: fort, factory; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Ussher Fort, Accra\") found no object that names this sight with a matching kind; turned down: 'Ussher Fort' (highway=bus_stop): not a kind of landmark."
+  },
+  {
+    "id": "accra-jamestown-lighthouse",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jamestown_Lighthouse",
+    "note": "Wikipedia 'Jamestown Lighthouse' gives 5.5331, -0.2122, about 0 m from the file point; Wikidata Q32945367: lighthouse; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "accra-national-theatre",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Theatre_of_Ghana",
+    "note": "Wikipedia 'National Theatre of Ghana' gives 5.5537, -0.2006, about 0 m from the file point; Wikidata Q6978924: theatre building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "accra-national-mosque",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ghana_National_Mosque",
+    "note": "Wikipedia 'Ghana National Mosque' gives 5.5907, -0.1896, about 0 m from the file point; Wikidata Q105555389: mosque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "accra-aburi-gardens",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Aburi_Botanical_Gardens",
+    "note": "Wikipedia 'Aburi Botanical Gardens' gives 5.8536, -0.1758, about 5 m from the file point; Wikidata Q4055198: botanical garden; Wikidata P625 is 1.7 km from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "accra-kokrobite",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikidata Q6426863 (P625, for Wikipedia 'Kokrobite') gives 5.5, -0.3667, about 5 m from the file point; Wikidata Q6426863: human settlement; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Kokrobite, Accra\") found no object that names this sight with a matching kind; turned down: 'Kokrobite' (place=village): not a kind of beach; 'Kokrobite' (amenity=taxi): not a kind of beach; 'Kokrobite' (highway=bus_stop): not a kind of beach."
+  },
+  {
+    "id": "accra-shai-hills",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Shai_Hills_Resource_Reserve",
+    "note": "Wikipedia 'Shai Hills Resource Reserve' gives 5.9094, 0.0653, about 0 m from the file point; Wikidata Q1440461: forest reserve, nature reserve; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "accra-boti-falls",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Boti_Falls",
+    "note": "Wikipedia 'Boti Falls' gives 6.193, -0.2187, about 10 m from the file point; Wikidata Q16845075: waterfall; Wikidata P625 is 3.7 km from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "accra-akosombo-dam",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Akosombo_Dam",
+    "note": "Wikipedia 'Akosombo Dam' gives 6.2997, 0.0594, about 5 m from the file point; Wikidata Q1282314: hydroelectric dam, hydroelectric power station; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dakar-goree",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Gor%C3%A9e",
+    "note": "Wikipedia 'Gorée' (Wikipedia redirects 'Gorée Island' here) gives 14.6669, -17.3983, about 5 m from the file point; Wikidata Q244347: island, cultural heritage, Communes d'arrondissement of Senegal; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "dakar-house-of-slaves",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/House_of_Slaves",
+    "note": "Wikipedia 'House of Slaves' gives 14.6678, -17.3972, about 5 m from the file point; Wikidata Q691908: residential building, cultural heritage; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dakar-henriette-bathily-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Henriette-Bathily_Women's_Museum",
+    "note": "Wikipedia 'Henriette-Bathily Women's Museum' gives 14.6675, -17.3975, about 0 m from the file point; Wikidata Q3329908: museum building; Wikidata P625 is 8.8 km from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dakar-african-renaissance-monument",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/African_Renaissance_Monument",
+    "note": "Wikipedia 'African Renaissance Monument' gives 14.7222, -17.495, about 0 m from the file point; Wikidata Q470763: memorial, colossal statue; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dakar-ifan-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2629758",
+    "note": "Wikidata Q2629758 (P625, for Wikipedia 'Théodore Monod African Art Museum') gives 14.6633, -17.4381, about 5 m from the file point; Wikidata Q2629758: art museum; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dakar-great-mosque",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Grand_Mosque_of_Dakar",
+    "note": "Wikipedia 'Grand Mosque of Dakar' (Wikipedia redirects 'Great Mosque of Dakar' here) gives 14.6778, -17.4422, about 5 m from the file point; Wikidata Q2477297: mosque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dakar-medina",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/M%C3%A9dina,_Dakar",
+    "note": "Wikipedia 'Médina, Dakar' gives 14.685, -17.4494, about 5 m from the file point; Wikidata Q3332660: Communes d'arrondissement of Senegal, commune of Senegal, city district; Wikidata P625 is 345 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "dakar-pointe-des-almadies",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pointe_des_Almadies",
+    "note": "Wikipedia 'Pointe des Almadies' gives 14.7408, -17.53, about 0 m from the file point; Wikidata Q2581624: cape, headland; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dakar-mamelles-lighthouse",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Les_Mamelles_Lighthouse",
+    "note": "Wikipedia 'Les Mamelles Lighthouse' gives 14.7238, -17.5018, about 5 m from the file point; Wikidata Q1567959: lighthouse; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dakar-hann-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hann_Forest_and_Zoological_Park",
+    "note": "Wikipedia 'Hann Forest and Zoological Park' (matched by a reviewed alias: 'Hann Forest and Zoological Park') gives 14.7255, -17.4337, about 5 m from the file point; Wikidata Q3364375: zoo; Wikidata P625 is 180 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "dakar-lac-rose",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lake_Retba",
+    "note": "Wikipedia 'Lake Retba' gives 14.8383, -17.2448, about 5 m from the file point; Wikidata Q1522557: salt lake, quarry; Wikidata P625 is 1.1 km from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "dakar-boribana-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mus%C3%A9e_Boribana",
+    "note": "Wikipedia 'Musée Boribana' (matched by a reviewed alias: 'Musée Boribana') gives 14.7481, -17.5076, about 5 m from the file point; Wikidata Q16881568: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dakar-mosque-of-the-divinity",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mosque_of_Divinity",
+    "note": "Wikipedia 'Mosque of Divinity' gives 14.7158, -17.4906, about 5 m from the file point; Wikidata Q3324921: mosque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dakar-ngor-island",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ngor_(island)",
+    "note": "Wikipedia 'Ngor (island)' (matched by a reviewed alias: 'Ngor (island)') gives 14.7559, -17.5143, about 0 m from the file point; Wikidata Q1330062: island; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "dakar-black-civilisations-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q59521062",
+    "note": "Wikidata Q59521062 (P625, for Wikipedia 'Museum of Black Civilisations') gives 14.6775, -17.4351, about 0 m from the file point; Wikidata Q59521062: museum; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dakar-goree-historical-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Historical_Museum_of_Senegal_in_Gor%C3%A9e",
+    "note": "Wikipedia 'Historical Museum of Senegal in Gorée' gives 14.6708, -17.3996, about 5 m from the file point; Wikidata Q10283605: fortress, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   }
 ]

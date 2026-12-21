@@ -49,5 +49,105 @@
       "Poás and Irazú can be clouded by midday and Poás sometimes needs a timed ticket: check the national park site the day before.",
       "San José is a hub, not a beach: most visitors use it for two nights before heading to the coast, cloud forest or Arenal."
     ]
+  },
+  {
+    "id": "santo-domingo",
+    "name": "Santo Domingo",
+    "aliases": ["Santo Domingo de Guzmán", "Dominican Republic", "DR"],
+    "country": "Dominican Republic",
+    "countryCode": "DO",
+    "region": "americas",
+    "lat": 18.4625,
+    "lon": -69.9361,
+    "timezone": "America/Santo_Domingo",
+    "currency": "DOP",
+    "languages": ["Spanish"],
+    "airport": "SDQ",
+    "tagline": "First European city of the Americas, with a colonial quarter, Columbus' palace and a seafront.",
+    "tags": ["history", "architecture", "culture", "food", "music"],
+    "bestMonths": [12, 1, 2, 3, 4],
+    "climate": {
+      "avgHighC": [28, 28, 29, 29, 29, 30, 31, 31, 30, 30, 29, 28],
+      "rainyDays": [12, 13, 14, 19, 21, 21, 23, 23, 21, 20, 19, 15]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 37, "food": 16, "transport": 4, "activities": 10 },
+      "mid": { "stay": 115, "food": 42, "transport": 10, "activities": 31 },
+      "luxury": { "stay": 418, "food": 115, "transport": 37, "activities": 84 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "santo-domingo-zona-colonial", "name": "Zona Colonial", "lat": 18.473, "lon": -69.883, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "food"], "neighborhood": "Zona Colonial", "blurb": "UNESCO-listed old city of the 1500s with cobbled streets, plazas, churches and the oldest buildings of the Americas." },
+      { "id": "santo-domingo-alcazar-de-colon", "name": "Alcázar de Colón", "lat": 18.4775, "lon": -69.8828, "category": "museum", "durationHours": 1.5, "costUSD": 3, "bestTime": "morning", "tags": ["history", "architecture"], "closedDays": [1], "neighborhood": "Zona Colonial", "blurb": "Palace built for Diego Columbus around 1510, restored as a museum of colonial furniture and art." },
+      { "id": "santo-domingo-catedral-primada", "name": "Catedral Primada de América", "lat": 18.4728, "lon": -69.8839, "category": "temple", "durationHours": 1, "costUSD": 2, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Zona Colonial", "blurb": "First cathedral of the Americas, begun in 1512, in Gothic and Renaissance styles, beside Parque Colón." },
+      { "id": "santo-domingo-fortaleza-ozama", "name": "Fortaleza Ozama", "lat": 18.4732, "lon": -69.8817, "category": "landmark", "durationHours": 1, "costUSD": 3, "bestTime": "afternoon", "tags": ["history", "architecture", "photography"], "neighborhood": "Zona Colonial", "blurb": "Oldest military building of the Americas, a fortress above the Ozama River, with a tower view." },
+      { "id": "santo-domingo-parque-colon", "name": "Parque Colón", "lat": 18.4735, "lon": -69.884, "category": "neighborhood", "durationHours": 0.75, "costUSD": 0, "bestTime": "evening", "tags": ["city", "history", "food"], "neighborhood": "Zona Colonial", "blurb": "Main square of the old town with a statue of Columbus, the cathedral and café terraces." },
+      { "id": "santo-domingo-san-francisco-ruins", "name": "Monastery of San Francisco", "lat": 18.4769, "lon": -69.8857, "category": "landmark", "durationHours": 0.75, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture", "photography"], "neighborhood": "Zona Colonial", "blurb": "Roofless ruins of the first monastery of the Americas, used in the evening for concerts." },
+      { "id": "santo-domingo-hospital-san-nicolas", "name": "Hospital San Nicolás de Bari", "lat": 18.475, "lon": -69.8852, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Zona Colonial", "blurb": "Ruins of the first stone hospital of the Americas, from the early 1500s." },
+      { "id": "santo-domingo-altar-de-la-patria", "name": "Altar de la Patria", "lat": 18.4712, "lon": -69.8924, "category": "landmark", "durationHours": 0.75, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Parque Independencia", "blurb": "Mausoleum of the founding fathers of the country at the Puerta del Conde gate." },
+      { "id": "santo-domingo-memorial-resistencia", "name": "Memorial Museum of the Dominican Resistance", "lat": 18.4716, "lon": -69.8881, "category": "museum", "durationHours": 1.5, "costUSD": 2, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Zona Colonial", "blurb": "Museum on the Trujillo dictatorship and the people who resisted it, with photographs and testimony." },
+      { "id": "santo-domingo-faro-a-colon", "name": "Columbus Lighthouse", "lat": 18.4786, "lon": -69.8682, "category": "landmark", "durationHours": 1.5, "costUSD": 3, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Santo Domingo Este", "blurb": "Huge cross-shaped monument built for the 500th anniversary of 1492, holding a mausoleum said to be Columbus' tomb." },
+      { "id": "santo-domingo-los-tres-ojos", "name": "Los Tres Ojos", "lat": 18.48, "lon": -69.843, "category": "nature", "durationHours": 1.5, "costUSD": 4, "bestTime": "morning", "tags": ["nature", "adventure", "photography"], "neighborhood": "Santo Domingo Este", "blurb": "Limestone caves with three clear lakes, reached by steps and a hand-pulled ferry." },
+      { "id": "santo-domingo-boca-chica", "name": "Boca Chica", "lat": 18.4539, "lon": -69.6064, "category": "beach", "durationHours": 4, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "food", "family"], "neighborhood": "Boca Chica", "blurb": "Shallow, sheltered bay beach east of the capital, popular on weekends, 35 km away." },
+      { "id": "santo-domingo-juan-dolio", "name": "Juan Dolio", "lat": 18.425, "lon": -69.4242, "category": "beach", "durationHours": 4, "costUSD": 0, "bestTime": "morning", "tags": ["beach", "family"], "neighborhood": "Juan Dolio", "blurb": "Resort beach town on the coast east of Santo Domingo, with calm water and long sand, 54 km away." },
+      { "id": "santo-domingo-cueva-de-las-maravillas", "name": "Cueva de las Maravillas", "lat": 18.4528, "lon": -69.1591, "category": "nature", "durationHours": 2, "costUSD": 12, "bestTime": "morning", "tags": ["nature", "adventure"], "neighborhood": "San Pedro de Macorís", "blurb": "Limestone cave with stalactites and Taíno wall drawings, 82 km east of Santo Domingo." }
+    ],
+    "tips": [
+      "The Zona Colonial is small and walkable, but go early or late: midday heat is strong and cobbles are uneven.",
+      "Dominican merengue and bachata fill the squares in the evening; the Malecón is lively at weekends.",
+      "Hurricane season runs from June to November; the driest and coolest months are December to April."
+    ]
+  },
+  {
+    "id": "kingston",
+    "name": "Kingston",
+    "aliases": ["Kingston Jamaica", "Jamaica"],
+    "country": "Jamaica",
+    "countryCode": "JM",
+    "region": "americas",
+    "lat": 17.9714,
+    "lon": -76.7931,
+    "timezone": "America/Jamaica",
+    "currency": "JMD",
+    "languages": ["English", "Jamaican Patois"],
+    "airport": "KIN",
+    "tagline": "Reggae capital under the Blue Mountains, with Marley's home, a pirate-era port and coffee hills.",
+    "tags": ["music", "culture", "history", "hiking", "food"],
+    "bestMonths": [12, 1, 2, 3, 4],
+    "climate": {
+      "avgHighC": [29, 29, 29, 30, 30, 31, 32, 32, 31, 30, 29, 29],
+      "rainyDays": [6, 8, 8, 9, 11, 7, 6, 8, 11, 16, 13, 7]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 57, "food": 24, "transport": 6, "activities": 17 },
+      "mid": { "stay": 181, "food": 66, "transport": 17, "activities": 50 },
+      "luxury": { "stay": 655, "food": 181, "transport": 57, "activities": 131 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "kingston-bob-marley-museum", "name": "Bob Marley Museum", "lat": 18.0196, "lon": -76.7798, "category": "museum", "durationHours": 1.5, "costUSD": 25, "bestTime": "morning", "tags": ["music", "history", "culture"], "closedDays": [0], "neighborhood": "New Kingston", "blurb": "The singer's former home and studio at 56 Hope Road, with guided tours of his rooms, records and gold discs." },
+      { "id": "kingston-devon-house", "name": "Devon House", "lat": 18.0147, "lon": -76.79, "category": "landmark", "durationHours": 1.5, "costUSD": 24, "bestTime": "afternoon", "tags": ["history", "food", "architecture"], "neighborhood": "Devon House", "blurb": "Mansion of 1881 set in gardens, with guided tours and a shop and café area known for its ice cream." },
+      { "id": "kingston-national-gallery", "name": "National Gallery of Jamaica", "lat": 17.9648, "lon": -76.7947, "category": "museum", "durationHours": 1.5, "costUSD": 1, "bestTime": "afternoon", "tags": ["art", "culture"], "neighborhood": "Downtown", "blurb": "The country's main art museum, on the waterfront, with Jamaican painting and sculpture." },
+      { "id": "kingston-trench-town", "name": "Trench Town", "lat": 17.9849, "lon": -76.7968, "category": "neighborhood", "durationHours": 2.5, "costUSD": 15, "bestTime": "morning", "tags": ["music", "culture", "history"], "neighborhood": "Trench Town", "blurb": "West Kingston district where Bob Marley grew up and where reggae took shape; best visited with a local guide." },
+      { "id": "kingston-national-heroes-park", "name": "National Heroes Park", "lat": 17.9825, "lon": -76.7887, "category": "nature", "durationHours": 0.75, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "city"], "neighborhood": "Downtown", "blurb": "Central park honouring national heroes, with memorials to Marcus Garvey and Norman Manley." },
+      { "id": "kingston-emancipation-park", "name": "Emancipation Park", "lat": 18.0025, "lon": -76.79, "category": "nature", "durationHours": 0.75, "costUSD": 0, "bestTime": "afternoon", "tags": ["city", "art", "family"], "neighborhood": "New Kingston", "blurb": "City park of the 2000s with a bronze sculpture of two figures facing the sea, a common after-work spot." },
+      { "id": "kingston-hope-gardens", "name": "Hope Botanical Gardens", "lat": 18.0225, "lon": -76.7493, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "family", "photography"], "neighborhood": "Hope", "blurb": "Largest park in the country, with lawns, mature trees and a zoo next door." },
+      { "id": "kingston-port-royal", "name": "Port Royal", "lat": 17.9375, "lon": -76.8411, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["history", "food", "adventure"], "neighborhood": "Port Royal", "blurb": "Old pirate port at the end of the Palisadoes spit, destroyed by the earthquake of 1692, now a quiet fishing village." },
+      { "id": "kingston-fort-charles", "name": "Fort Charles", "lat": 17.935, "lon": -76.8425, "category": "landmark", "durationHours": 1, "costUSD": 5, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Port Royal", "blurb": "Stone fort of the 17th century, the best preserved of Port Royal's forts, with a small maritime museum." },
+      { "id": "kingston-giddy-house", "name": "Giddy House", "lat": 17.9341, "lon": -76.8424, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "photography"], "neighborhood": "Port Royal", "blurb": "Tilted old artillery store at Port Royal, thrown off balance by the earthquake of 1907." },
+      { "id": "kingston-lime-cay", "name": "Lime Cay", "lat": 17.9184, "lon": -76.82, "category": "beach", "durationHours": 4, "costUSD": 15, "bestTime": "morning", "tags": ["beach", "nature"], "neighborhood": "Port Royal", "blurb": "Small sandy cay off Port Royal, reached by boat from the fishing village, with swimming and a beach bar." },
+      { "id": "kingston-spanish-town", "name": "Spanish Town", "lat": 17.9959, "lon": -76.9551, "category": "neighborhood", "durationHours": 2.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Spanish Town", "blurb": "Former capital of Jamaica, with a Georgian square, a cathedral and museums, 17 km west." },
+      { "id": "kingston-castleton-gardens", "name": "Castleton Gardens", "lat": 18.1719, "lon": -76.8228, "category": "nature", "durationHours": 2, "costUSD": 3, "bestTime": "morning", "tags": ["nature", "family", "photography"], "neighborhood": "Castleton", "blurb": "Botanical gardens of the 19th century on the Wag Water River, north of Kingston." },
+      { "id": "kingston-blue-mountains", "name": "Blue Mountains", "lat": 18.1, "lon": -76.6667, "category": "nature", "durationHours": 5, "costUSD": 5, "bestTime": "morning", "tags": ["hiking", "nature", "food"], "neighborhood": "Blue Mountains", "blurb": "Cool, forested range with coffee estates, birdlife and views down to Kingston, an hour from the city." },
+      { "id": "kingston-blue-mountain-peak", "name": "Blue Mountain Peak", "lat": 18.0467, "lon": -76.5792, "category": "nature", "durationHours": 7, "costUSD": 40, "bestTime": "morning", "tags": ["hiking", "adventure", "photography"], "neighborhood": "Blue Mountains", "blurb": "The island's highest point at 2,256 m, usually climbed in the dark for sunrise, with a view to Cuba on clear days." },
+      { "id": "kingston-port-antonio", "name": "Port Antonio", "lat": 18.1757, "lon": -76.4503, "category": "neighborhood", "durationHours": 4, "costUSD": 0, "bestTime": "morning", "tags": ["beach", "nature", "food"], "neighborhood": "Port Antonio", "blurb": "Quiet harbour town on the north-east coast with lagoons, rivers and jerk stalls, 43 km away." }
+    ],
+    "tips": [
+      "Take licensed taxis or book tours for Trench Town and the Blue Mountains; avoid walking in unfamiliar districts after dark.",
+      "The Blue Mountain Peak hike starts around 2 a.m. to reach the top for sunrise, so book a guide and a night in the hills.",
+      "The wettest months are May to June and September to November; hurricane season runs from June to November."
+    ]
   }
 ]

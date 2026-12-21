@@ -151,5 +151,107 @@
       "Cyclone season runs from January to March; the island is driest and coolest in the southern winter, May to October.",
       "Most beaches and resorts are on the north and west coasts; Port Louis itself is for the market, museums and the waterfront."
     ]
+  },
+  {
+    "id": "accra",
+    "name": "Accra",
+    "aliases": ["Accra Ghana"],
+    "country": "Ghana",
+    "countryCode": "GH",
+    "region": "africa",
+    "lat": 5.55,
+    "lon": -0.2,
+    "timezone": "Africa/Accra",
+    "currency": "GHS",
+    "languages": ["English"],
+    "airport": "ACC",
+    "tagline": "Atlantic capital of independence monuments, colonial forts, craft markets and beach bars.",
+    "tags": ["history", "culture", "food", "beach", "music"],
+    "bestMonths": [11, 12, 1, 2, 3],
+    "climate": {
+      "avgHighC": [31, 32, 31, 31, 30, 28, 27, 27, 28, 29, 30, 31],
+      "rainyDays": [5, 8, 13, 15, 21, 24, 17, 15, 20, 21, 14, 8]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 47, "food": 20, "transport": 8, "activities": 20 },
+      "mid": { "stay": 145, "food": 47, "transport": 26, "activities": 53 },
+      "luxury": { "stay": 591, "food": 131, "transport": 79, "activities": 131 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "accra-nkrumah-memorial-park", "name": "Kwame Nkrumah Memorial Park", "lat": 5.5444, "lon": -0.2028, "category": "landmark", "durationHours": 1.5, "costUSD": 5, "bestTime": "morning", "tags": ["history", "culture", "photography"], "neighborhood": "Central Accra", "blurb": "Park and mausoleum of Ghana's first president, on the site where independence was declared in 1957." },
+      { "id": "accra-independence-arch", "name": "Independence Arch", "lat": 5.5465, "lon": -0.1924, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "photography"], "neighborhood": "Osu", "blurb": "Triumphal arch topped with a black star at the edge of the parade ground, a symbol of the country." },
+      { "id": "accra-black-star-square", "name": "Black Star Square", "lat": 5.5476, "lon": -0.1926, "category": "landmark", "durationHours": 0.75, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "city"], "neighborhood": "Osu", "blurb": "Large parade ground by the sea, used for national celebrations and military parades." },
+      { "id": "accra-makola-market", "name": "Makola Market", "lat": 5.5478, "lon": -0.2069, "category": "market", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["shopping", "food", "culture"], "neighborhood": "Central Accra", "blurb": "Busy market with food, cloth and household goods in colourful stalls; go in the morning." },
+      { "id": "accra-national-museum", "name": "National Museum of Ghana", "lat": 5.5604, "lon": -0.2064, "category": "museum", "durationHours": 1.5, "costUSD": 7, "bestTime": "morning", "tags": ["history", "culture", "art"], "neighborhood": "Central Accra", "blurb": "Oldest museum in the country, with masks, kente cloth, gold weights and objects of the Asante court." },
+      { "id": "accra-osu-castle", "name": "Osu Castle (Fort Christiansborg)", "lat": 5.5469, "lon": -0.1825, "category": "landmark", "durationHours": 1, "costUSD": 8, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Osu", "blurb": "White fort on the shore, built by the Danes in the 17th century and later used as the seat of government." },
+      { "id": "accra-fort-james", "name": "Fort James", "lat": 5.5337, "lon": -0.2111, "category": "landmark", "durationHours": 1, "costUSD": 4, "bestTime": "afternoon", "tags": ["history", "architecture", "photography"], "neighborhood": "Jamestown", "blurb": "British fort of 1673 in Jamestown, later a prison and now partly a museum, with a view of fishing boats." },
+      { "id": "accra-ussher-fort", "name": "Ussher Fort", "lat": 5.5385, "lon": -0.2082, "category": "landmark", "durationHours": 1, "costUSD": 3, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Jamestown", "blurb": "Dutch fort of 1649 in Jamestown, once used as a prison, with a small museum." },
+      { "id": "accra-jamestown-lighthouse", "name": "Jamestown Lighthouse", "lat": 5.5331, "lon": -0.2122, "category": "viewpoint", "durationHours": 1, "costUSD": 2, "bestTime": "afternoon", "tags": ["photography", "history"], "neighborhood": "Jamestown", "blurb": "Lighthouse of 1871 in the old fishing quarter, with a view over boats, drying nets and the sea." },
+      { "id": "accra-national-theatre", "name": "National Theatre of Ghana", "lat": 5.5537, "lon": -0.2006, "category": "landmark", "durationHours": 0.75, "costUSD": 3, "bestTime": "evening", "tags": ["architecture", "culture", "music"], "neighborhood": "Central Accra", "blurb": "Curving building of the 1990s in the shape of a ship, with concerts, plays and a crafts area." },
+      { "id": "accra-national-mosque", "name": "Ghana National Mosque", "lat": 5.5907, "lon": -0.1896, "category": "temple", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "culture"], "neighborhood": "Kanda", "blurb": "Large mosque of the 2010s with a tall minaret, open to visitors outside prayer times." },
+      { "id": "accra-aburi-gardens", "name": "Aburi Botanical Gardens", "lat": 5.8536, "lon": -0.1758, "category": "nature", "durationHours": 3, "costUSD": 4, "bestTime": "morning", "tags": ["nature", "family", "photography"], "neighborhood": "Aburi", "blurb": "Cool hill garden of the 1890s, 34 km north of Accra, with tall trees, lawns and a craft market." },
+      { "id": "accra-kokrobite", "name": "Kokrobite", "lat": 5.5, "lon": -0.3667, "category": "beach", "durationHours": 4, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "nightlife", "music"], "neighborhood": "Kokrobite", "blurb": "Beach village west of Accra with drumming and live music, bars and surfing; 19 km away." },
+      { "id": "accra-shai-hills", "name": "Shai Hills Resource Reserve", "lat": 5.9094, "lon": 0.0653, "category": "nature", "durationHours": 4, "costUSD": 3, "bestTime": "morning", "tags": ["wildlife", "hiking", "nature"], "neighborhood": "Shai Hills", "blurb": "Savannah reserve with baboons, antelope and zebra, and caves in granite hills; 50 km north-east." },
+      { "id": "accra-boti-falls", "name": "Boti Falls", "lat": 6.193, "lon": -0.2187, "category": "nature", "durationHours": 4, "costUSD": 5, "bestTime": "morning", "tags": ["nature", "hiking", "photography"], "neighborhood": "Boti", "blurb": "Twin waterfalls in a forest valley in the Eastern Region, 72 km from Accra, reached after steps." },
+      { "id": "accra-akosombo-dam", "name": "Akosombo Dam", "lat": 6.2997, "lon": 0.0594, "category": "landmark", "durationHours": 3, "costUSD": 5, "bestTime": "afternoon", "tags": ["nature", "photography", "adventure"], "neighborhood": "Akosombo", "blurb": "Hydropower dam on the Volta River that formed Lake Volta, one of the largest reservoirs in the world." }
+    ],
+    "tips": [
+      "Traffic is heavy at rush hours: plan sights by area, and use ride-hailing apps or a hired driver rather than tro-tro minibuses on day one.",
+      "The dry season runs from November to March; the main rains come in April to June and again in October.",
+      "Cape Coast and Elmina castles are about 130 km west, so make that a separate overnight trip rather than a day out of Accra."
+    ]
+  },
+  {
+    "id": "dakar",
+    "name": "Dakar",
+    "aliases": ["Dakar Senegal"],
+    "country": "Senegal",
+    "countryCode": "SN",
+    "region": "africa",
+    "lat": 14.6928,
+    "lon": -17.4467,
+    "timezone": "Africa/Dakar",
+    "currency": "XOF",
+    "languages": ["French", "Wolof"],
+    "airport": "DSS",
+    "tagline": "West African capital of art, music and fish markets, with Gorée island a short ferry ride away.",
+    "tags": ["culture", "history", "art", "music", "beach"],
+    "bestMonths": [11, 12, 1, 2, 3, 4],
+    "climate": {
+      "avgHighC": [27, 26, 25, 25, 26, 28, 29, 29, 29, 31, 30, 29],
+      "rainyDays": [0, 0, 0, 0, 0, 1, 7, 15, 12, 3, 0, 0]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 28, "food": 14, "transport": 4, "activities": 9 },
+      "mid": { "stay": 84, "food": 33, "transport": 9, "activities": 23 },
+      "luxury": { "stay": 354, "food": 93, "transport": 37, "activities": 74 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "dakar-goree", "name": "Gorée Island", "lat": 14.6669, "lon": -17.3983, "category": "landmark", "durationHours": 4, "costUSD": 9, "bestTime": "morning", "tags": ["history", "culture", "photography"], "neighborhood": "Gorée", "blurb": "Small car-free island of pastel colonial houses, a UNESCO site known for its slave-trade memorials, 20 minutes by ferry." },
+      { "id": "dakar-house-of-slaves", "name": "House of Slaves", "lat": 14.6678, "lon": -17.3972, "category": "landmark", "durationHours": 1, "costUSD": 3, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Gorée", "blurb": "House on Gorée with a \"door of no return\" that stands for the Atlantic slave trade." },
+      { "id": "dakar-henriette-bathily-museum", "name": "Henriette Bathily Women's Museum", "lat": 14.6675, "lon": -17.3975, "category": "museum", "durationHours": 1, "costUSD": 3, "bestTime": "afternoon", "tags": ["culture", "history"], "neighborhood": "Gorée", "blurb": "Small museum on Gorée about the lives and work of Senegalese women." },
+      { "id": "dakar-african-renaissance-monument", "name": "African Renaissance Monument", "lat": 14.7222, "lon": -17.495, "category": "landmark", "durationHours": 1.5, "costUSD": 11, "bestTime": "afternoon", "tags": ["photography", "architecture"], "neighborhood": "Ouakam", "blurb": "Bronze statue of a man, woman and child, taller than the Statue of Liberty, on a hill above the sea." },
+      { "id": "dakar-ifan-museum", "name": "Théodore Monod African Art Museum", "lat": 14.6633, "lon": -17.4381, "category": "museum", "durationHours": 1.5, "costUSD": 3, "bestTime": "morning", "tags": ["art", "culture", "history"], "neighborhood": "Plateau", "blurb": "Museum of masks, instruments and objects from across West Africa, run by IFAN." },
+      { "id": "dakar-great-mosque", "name": "Great Mosque of Dakar", "lat": 14.6778, "lon": -17.4422, "category": "temple", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "culture"], "neighborhood": "Médina", "blurb": "Large mosque of the 1960s with a tall minaret, in the Médina district." },
+      { "id": "dakar-medina", "name": "Médina", "lat": 14.685, "lon": -17.4494, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["culture", "food", "music"], "neighborhood": "Médina", "blurb": "Busy old African quarter of the city, with markets, mosques and street life." },
+      { "id": "dakar-pointe-des-almadies", "name": "Pointe des Almadies", "lat": 14.7408, "lon": -17.53, "category": "viewpoint", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["photography", "beach"], "neighborhood": "Almadies", "blurb": "Westernmost point of mainland Africa, a rocky headland with beach clubs and sunsets." },
+      { "id": "dakar-mamelles-lighthouse", "name": "Les Mamelles Lighthouse", "lat": 14.7238, "lon": -17.5018, "category": "viewpoint", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["photography", "history"], "neighborhood": "Ouakam", "blurb": "Lighthouse of 1864 on the twin hills of Les Mamelles, with views of the coast." },
+      { "id": "dakar-hann-park", "name": "Hann Park and Zoo", "lat": 14.7255, "lon": -17.4337, "category": "nature", "durationHours": 2.5, "costUSD": 3, "bestTime": "morning", "tags": ["nature", "wildlife", "family"], "closedDays": [1], "neighborhood": "Hann", "blurb": "Forest and zoo near the harbour, with walking paths and birds." },
+      { "id": "dakar-lac-rose", "name": "Lac Rose (Lake Retba)", "lat": 14.8383, "lon": -17.2448, "category": "nature", "durationHours": 3, "costUSD": 5, "bestTime": "afternoon", "tags": ["nature", "photography", "adventure"], "neighborhood": "Retba", "blurb": "Salt lake, pink in the dry season, where workers harvest salt and visitors take pirogue and quad rides; 27 km away." },
+      { "id": "dakar-boribana-museum", "name": "Boribana Museum", "lat": 14.7481, "lon": -17.5076, "category": "museum", "durationHours": 1, "costUSD": 5, "bestTime": "afternoon", "tags": ["art", "culture"], "neighborhood": "Almadies", "blurb": "Contemporary African art museum in a private collection near the Almadies." },
+      { "id": "dakar-mosque-of-the-divinity", "name": "Mosque of the Divinity", "lat": 14.7158, "lon": -17.4906, "category": "temple", "durationHours": 0.75, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "photography", "culture"], "neighborhood": "Ouakam", "blurb": "White Layene mosque on a cliff by the sea, with a view of the Atlantic." },
+      { "id": "dakar-ngor-island", "name": "Ngor Island", "lat": 14.7559, "lon": -17.5143, "category": "beach", "durationHours": 3, "costUSD": 3, "bestTime": "morning", "tags": ["beach", "nature", "food"], "neighborhood": "Ngor", "blurb": "Small island off Ngor beach, reached by a short pirogue ride, with fish restaurants and a quiet beach." },
+      { "id": "dakar-black-civilisations-museum", "name": "Museum of Black Civilisations", "lat": 14.6775, "lon": -17.4351, "category": "museum", "durationHours": 2, "costUSD": 5, "bestTime": "morning", "tags": ["culture", "history", "art"], "neighborhood": "Plateau", "blurb": "Round museum opened in 2018 on the history and arts of Africa and the diaspora." },
+      { "id": "dakar-goree-historical-museum", "name": "Gorée Historical Museum", "lat": 14.6708, "lon": -17.3996, "category": "museum", "durationHours": 1, "costUSD": 3, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Gorée", "blurb": "Museum on Gorée in the old Fort d'Estrées, about the island's history and the Atlantic slave trade." }
+    ],
+    "tips": [
+      "Ferries to Gorée leave from the port at set times and queue on weekends: go early, and keep your passport for the ticket office.",
+      "Taxis are cheap but unmetered: agree the fare before you get in.",
+      "The dry season runs from November to May; July to September is hot, humid and rainy."
+    ]
   }
 ]
