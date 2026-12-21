@@ -228,6 +228,22 @@
  *   rewritten. A stdio server starts in Kimi CLI's work folder (TripCanvas does not use it). MCP Apps:
  *   nothing in Kimi CLI renders a `ui://` resource (its terminal, `kimi web`, the ACP server for editors),
  *   so the tools answer in text there.
+ * - Crush (github.com/charmbracelet/crush, Charm's terminal agent), read at tag v1.1.0 (commit fab3133;
+ *   ported from Vibe Atlas fbba57c, where the source was read); Crush was not run here. Its global JSON
+ *   config is `$CRUSH_GLOBAL_CONFIG/crush.json`, else `crush/crush.json` in `$XDG_CONFIG_HOME`, else in
+ *   `~/.config`, Windows too (internal/config/load.go `GlobalConfig`; internal/home `Config()` has no
+ *   Windows branch). One file for every project, so `--global` is refused. Servers are the top-level
+ *   `mcp` object, a stdio entry `{ "type": "stdio", "command", "args", "env"? }` (internal/config/config.go
+ *   `MCPConfig`); `disabled`, `disabled_tools`, `enabled_tools`, `timeout` and `sessionless` on it are the
+ *   user's and kept. Crush checks the file with `json.Valid`: plain JSON, so a file with comments or
+ *   trailing commas is refused. Crush prefers a Bash `crushrc` beside it and calls the JSON "legacy", but
+ *   reads both and merges them (a crushrc wins on the same key); TripCanvas edits the JSON, which it can
+ *   change and undo without running anyone's script, and `setup` prints the crushrc line too
+ *   (`mcp add <name> --command ... --args ...`). Crush starts a stdio server in its workspace folder
+ *   (agent/tools/mcp/init.go `createTransport`). It runs `command` and each of `args` through its shell's
+ *   here-document expansion first (`ResolveValue`, mvdan.cc/sh `expand.Document`), so `$`, a backquote and
+ *   a backslash before one of those three are escaped (`crushLiteral` in setup.ts). MCP Apps: nothing in
+ *   Crush reads a `ui://` resource (a terminal UI), so the tools answer in text there.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -242,6 +258,8 @@ export const ROO_KEEP = ["disabled", "alwaysAllow", "timeout", "watchPaths", "di
 export const KILO_KEEP = ["timeout"] as const;
 /** Zed's `enabled` (switched off in its MCP Servers screen), `remote` and `timeout` on the entry are the user's. */
 export const ZED_KEEP = ["enabled", "remote", "timeout"] as const;
+/** Crush's entry keys that are the user's (its MCP screens and docs set them). */
+export const CRUSH_KEEP = ["disabled", "disabled_tools", "enabled_tools", "timeout", "sessionless"] as const;
 /** Goose's entry keys that are the user's (`enabled`, `timeout`, `description`...: setup-yaml.ts). */
 export const GOOSE_KEEP_KEYS = GOOSE_KEEP;
 
@@ -270,12 +288,12 @@ export function target(host: Host, input: SetupInput, options: TargetOptions): T
     host,
     file: configFile(host, input, options),
     format: host === "codex" ? "toml" : host === "continue" ? "yaml" : host === "goose" ? "goose-yaml" : "json",
-    key: ownVscodeFile ? "servers" : host === "opencode" || host === "kilo" ? "mcp" : host === "zed" ? "context_servers" : host === "goose" ? "extensions" : "mcpServers",
+    key: ownVscodeFile ? "servers" : host === "opencode" || host === "kilo" || host === "crush" ? "mcp" : host === "zed" ? "context_servers" : host === "goose" ? "extensions" : "mcpServers",
     // The project's .mcp.json is shared with Claude Code, which reads plain JSON: no comments there.
     comments: ownVscodeFile || host === "cursor" || host === "gemini" || host === "qwen" || host === "opencode" || host === "kilo" || host === "copilot" || host === "zed",
     trailingCommas: host === "opencode" || host === "kilo" || host === "zed",
     entry: entryFor(host, input),
-    ...(host === "cline" ? { keep: CLINE_KEEP } : host === "roo" ? { keep: ROO_KEEP } : host === "kilo" ? { keep: KILO_KEEP } : host === "zed" ? { keep: ZED_KEEP } : host === "goose" ? { keep: GOOSE_KEEP_KEYS } : {}),
+    ...(host === "cline" ? { keep: CLINE_KEEP } : host === "roo" ? { keep: ROO_KEEP } : host === "kilo" ? { keep: KILO_KEEP } : host === "zed" ? { keep: ZED_KEEP } : host === "goose" ? { keep: GOOSE_KEEP_KEYS } : host === "crush" ? { keep: CRUSH_KEEP } : {}),
   };
 }
 
@@ -1295,6 +1313,13 @@ function nextStep(host: Host, input: SetupInput, global: boolean, rootFile = fal
         "Start qwen in a trusted folder (Qwen Code connects no MCP server in an untrusted one) and ask it to plan a trip; /mcp or qwen mcp list shows tripcanvas.",
         "Qwen Code's Web Shell (the browser UI of qwen serve, also in the Qwen Code desktop app) renders MCP Apps views (read in its source; not run here), so the globe and the itinerary should draw there;",
         "the qwen terminal does not: the tools answer in text there.",
+      ].join("\n");
+    case "crush":
+      return [
+        "That is Crush's global JSON config: it applies to every project (TripCanvas is not tied to one). A crushrc of yours beside it still wins on any key it sets.",
+        "Start crush in any folder and ask it to plan a trip; its sidebar lists tripcanvas under MCPs.",
+        "Crush is a terminal and draws no MCP Apps views, so the globe and the itinerary do not draw there:",
+        "the tools answer in text.",
       ].join("\n");
     case "kimi":
       return [

@@ -22,7 +22,7 @@ export const SERVER_NAME = 'tripcanvas';
 export const DEFAULT_SOURCE = 'github:baytechgenai-max/tripcanvas';
 export const SHORT_COMMIT = 7;
 
-export const HOSTS = ['claude-desktop', 'vscode', 'claude-code', 'codex', 'cursor', 'gemini', 'opencode', 'copilot', 'cline', 'roo', 'kilo', 'zed', 'continue', 'goose', 'qwen', 'kimi'] as const;
+export const HOSTS = ['claude-desktop', 'vscode', 'claude-code', 'codex', 'cursor', 'gemini', 'opencode', 'copilot', 'cline', 'roo', 'kilo', 'zed', 'continue', 'goose', 'qwen', 'kimi', 'crush'] as const;
 export type Host = (typeof HOSTS)[number];
 export const HOST_NAMES: Record<Host, string> = {
   'claude-desktop': 'Claude Desktop',
@@ -41,6 +41,7 @@ export const HOST_NAMES: Record<Host, string> = {
   goose: 'Goose',
   qwen: 'Qwen Code',
   kimi: 'Kimi CLI',
+  crush: 'Crush',
 };
 /** Hosts that render MCP Apps views: the globe and itinerary draw there. Elsewhere the tools answer in text. */
 export const APPS_HOSTS: readonly Host[] = ['claude-desktop', 'vscode'];
@@ -176,6 +177,8 @@ export function entryFor(host: Host, input: SetupInput): StdioEntry | OpenCodeEn
   const gui = GUI_HOSTS.includes(host);
   const [command, ...args] = serverWords(input, gui);
   if (host === 'copilot') return { type: 'local', command: command!, args, tools: ['*'] };
+  // Crush, a terminal: its own `type`, and both expanded by its shell first, so `$`, backquotes and backslashes before them are escaped.
+  if (host === 'crush') return { type: 'stdio', command: crushLiteral(command!), args: args.map(crushLiteral) };
   const entry: StdioEntry = { command: command!, args };
   // npx is a `#!/usr/bin/env node` script: Claude Desktop starts servers with a minimal PATH, where
   // `env` finds no Node from nvm, fnm or Volta, and npx needs git. Give it this Node's folder first.
@@ -424,7 +427,29 @@ export function configFile(host: Host, input: Pick<SetupInput, 'platform' | 'pro
       return p.join(qwenGlobalDir(p, home, env, input.project), 'settings.json');
     case 'kimi':
       return p.join(kimiShareDir(p, home, env, input.project), 'mcp.json');
+    case 'crush':
+      return p.join(crushConfigDir(p, home, env), 'crush.json');
   }
+}
+
+/**
+ * Crush's global config folder (`GlobalConfig`, internal/config/load.go, charmbracelet/crush tag v1.1.0):
+ * `$CRUSH_GLOBAL_CONFIG`, else `crush` in `$XDG_CONFIG_HOME` or `~/.config`, on Windows too (internal/home
+ * `Config()` has no Windows branch).
+ */
+export function crushConfigDir(p: typeof path.posix, home: string, env: Record<string, string | undefined>): string {
+  return env.CRUSH_GLOBAL_CONFIG || p.join(env.XDG_CONFIG_HOME || p.join(home, '.config'), 'crush');
+}
+
+/**
+ * A value for Crush's `command` / `args`, which Crush expands as a here-document word (`ResolveValue`,
+ * mvdan.cc/sh v3.15.0 `expand.Document`): there a backslash escapes only `\`, `$` and a backquote, so
+ * escaping those three gives the value back as written (Crush's crushrc loader escapes the same three,
+ * internal/shellconfig/flags.go `templateEscaper`). A value with no `$`, no backquote and no backslash
+ * before one of them comes back unchanged anyway, and is left so (a Windows path stays readable).
+ */
+export function crushLiteral(value: string): string {
+  return /[$`]|\\[\\$`]/.test(value) ? value.replace(/[\\$`]/g, '\\$&') : value;
 }
 
 /**
@@ -447,6 +472,11 @@ export function qwenGlobalDir(p: typeof path.posix, home: string, env: Record<st
   if (!value) return p.join(home, '.qwen');
   const expanded = value === '~' || value.startsWith('~/') || value.startsWith('~\\') ? p.join(home, ...value.slice(2).split(/[/\\]+/).filter(Boolean)) : value;
   return p.isAbsolute(expanded) ? expanded : p.resolve(cwd, expanded);
+}
+
+/** A word for a Bash script (a crushrc): bare when safe, else in single quotes. */
+export function bashWord(arg: string): string {
+  return /^[\w@%+=:,./-]+$/.test(arg) ? arg : `'${arg.replace(/'/g, `'\\''`)}'`;
 }
 
 /** The JSON a host keeps its servers in, one line per server so the paths read at a glance. */
@@ -525,6 +555,15 @@ export function setupText(input: SetupInput, options: TargetOptions): string {
     `Or merge this into "mcpServers" there (plain JSON: Kimi CLI reads no comments). No Kimi CLI front end`,
     `(the terminal, kimi web, an editor over ACP) draws MCP Apps views: the tools answer in text there.`,
     indent(jsonSnippet('mcpServers', entryFor('kimi', input))),
+    ``,
+    // A crushrc is Bash on every system (Crush's own interpreter, docs/configuration/06-commands.md):
+    // single quotes keep a Windows path's backslashes. Its loader escapes `$` and the rest itself.
+    `Crush, for every project: add this line to your crushrc (~/.config/crush/crushrc, $CRUSH_GLOBAL_CONFIG/crushrc`,
+    `when set), or merge the entry into "mcp" in ${file('crush')}, the crush.json beside it (plain JSON;`,
+    `--write crush does it). Crush starts the server in its workspace folder. Crush is a terminal and draws no`,
+    `MCP Apps views, so the globe and the itinerary do not draw there: the tools answer in text.`,
+    `    ${['mcp', 'add', SERVER_NAME, '--command', geminiCommand!, ...geminiArgs.flatMap((a) => ['--args', a])].map(bashWord).join(' ')}`,
+    indent(jsonSnippet('mcp', entryFor('crush', input))),
     ``,
     `OpenCode, for this folder: merge this into ${file('opencode')} (or ${(input.platform === 'win32' ? path.win32 : path.posix).join(openCodeConfigDir(input.platform === 'win32' ? path.win32 : path.posix, options.home, options.env), 'opencode.json')} for every project).`,
     `OpenCode's terminal does not draw the globe or the itinerary: the tools answer in text there.`,
@@ -651,6 +690,9 @@ Hosts: ${HOSTS.join(', ')}.
   (qwen serve, the desktop app) draws the globe; the qwen terminal answers in text.
   kimi (Kimi CLI) adds an entry under "mcpServers" in ~/.kimi/mcp.json ($KIMI_SHARE_DIR/mcp.json
   when set); plain JSON, no comments. Kimi CLI does not draw the globe: its tools answer in text.
+  crush (Crush) adds an entry under "mcp" in ~/.config/crush/crush.json ($CRUSH_GLOBAL_CONFIG/crush.json,
+  $XDG_CONFIG_HOME/crush when set; Windows too); plain JSON. A crushrc beside it wins on the same key.
+  Crush does not draw the globe: its tools answer in text.
 
 Flags:
   --yes, -y    write without asking (needed when not run in a terminal)
