@@ -164,10 +164,48 @@
  *   entry are kept. MCP Apps: Zed's MCP client (crates/context_server) declares only sampling, roots and
  *   experimental capabilities and has no `ui://` handling, so the globe and the itinerary do not draw
  *   there; the tools answer in text.
+ * - Continue (continue.dev: the VS Code and JetBrains extensions, and the `cn` command line), read in
+ *   github.com/continuedev/continue at tags v1.5.45 and v2.1.0-vscode (ported from Vibe Atlas f474ee2,
+ *   where the source was read); Continue was not run here. Besides `config.yaml`, Continue loads every
+ *   block file in a `.continue/mcpServers/` folder: the workspace's, and the one in its global folder
+ *   (`~/.continue`, or `$CONTINUE_GLOBAL_DIR`; core/util/paths.ts). A block file has `name`, `version`,
+ *   `schema: v1` and exactly one `mcpServers` entry (docs/customize/deep-dives/mcp.mdx; `blockSchema` in
+ *   packages/config-yaml), `{ name, type: stdio, command, args, env, connectionTimeout }`. So TripCanvas
+ *   gets a file of its own, `.continue/mcpServers/tripcanvas.yaml` in the project (default) or the
+ *   global folder (`--global`), written whole; no file of Continue's own is edited. A file of that name
+ *   that is not TripCanvas's is refused, `--remove` deletes it (after the backup), and the user's
+ *   `connectionTimeout` is kept. A block file reads `${{ ... }}` as a template (secrets, inputs): a path
+ *   with one is refused. A relative `$CONTINUE_GLOBAL_DIR` is resolved from the folder Continue started
+ *   in, which is not known here: `--global` is refused then. Continue starts a stdio server with the
+ *   editor's environment (JetBrains from the Dock has no shell PATH), so the entry is absolute Node,
+ *   through npx with `env.PATH`, as for Zed. MCP Apps: Continue's chat (the GUI of both extensions)
+ *   reads a tool's `ui://` resource and shows it in a sandboxed frame through the ext-apps AppBridge
+ *   (read in its source), so the globe and the itinerary should draw there, in Agent mode (MCP tools
+ *   run only there). `cn` reads `~/.continue/config.yaml`, not these folders, and is a terminal.
+ * - Goose (Block's open-source agent: the `goose` CLI and Goose Desktop, one engine), read in
+ *   github.com/block/goose at tag v1.64.0 with the docs at that tag (ported from Vibe Atlas 737b60b, where
+ *   the source was read); Goose was not run here. MCP servers are "extensions" in `config.yaml`, key
+ *   `extensions`, a map of key to entry (documentation/docs/guides/config-files.md,
+ *   crates/goose/src/config/extensions.rs `ExtensionEntry { enabled, ..config }`; the stdio variant: `type:
+ *   stdio`, `name`, `cmd`, `args`, `envs` (alias `env`), `env_keys`, `timeout` (default 300), `description`,
+ *   `cwd`, `available_tools`; `enabled` has no default, an entry without it is skipped as malformed). The
+ *   file is `Paths::config_dir()/config.yaml` (crates/goose/src/config/paths.rs): `$GOOSE_PATH_ROOT/config`
+ *   when that is an absolute path, else `~/.config/goose` (`$XDG_CONFIG_HOME/goose`) on macOS and Linux and
+ *   `%APPDATA%\Block\goose\config` on Windows. There is no project file, so there is no `--global`; the
+ *   entry is the same anyway (TripCanvas is not tied to a folder). Goose itself rewrites the whole file
+ *   through serde_yaml when an extension changes, so its comments do not last; this edit keeps them while
+ *   the file is Goose's own plain block style and refuses anything else (setup-yaml.ts lists what). The
+ *   user's `enabled`, `timeout`, `description` and the other keys of `GOOSE_KEEP` are kept. A missing file
+ *   is not created: Goose's first run (`goose configure`: provider, default extensions) is what makes it.
+ *   Goose Desktop started from the Dock has no shell PATH: absolute Node, through npx with `envs.PATH`.
+ *   MCP Apps: Goose Desktop is a host (since 1.19: the agent attaches a tool's `_meta.ui.resourceUri`
+ *   resource to its result and ui/desktop/src/components/McpApps renders it in a sandboxed iframe), so the
+ *   globe and the itinerary should draw there; the CLI is a terminal, where the tools answer in text.
  */
 import fs from "node:fs";
 import path from "node:path";
-import { clineEnvProblem, clineFiles, configFile, entryFor, HOST_NAMES, rooFiles, SERVER_NAME, type ClineEditor, type RooEditor, type Host, type OpenCodeEntry, type SetupInput, type StdioEntry, type TargetOptions, type VscodeFile } from "./setup.js";
+import { GOOSE_KEEP, planGooseConfig, removeGooseConfig, YamlError } from "./setup-yaml.js";
+import { clineEnvProblem, clineFiles, configFile, continueEnvProblem, continueYaml, entryFor, HOST_NAMES, rooFiles, SERVER_NAME, type ClineEditor, type RooEditor, type Host, type OpenCodeEntry, type SetupInput, type StdioEntry, type TargetOptions, type VscodeFile } from "./setup.js";
 
 /** The entry keys Cline's own screens and CLI write to a server: the user's, not ours. */
 export const CLINE_KEEP = ["disabled", "autoApprove", "timeout", "metadata"] as const;
@@ -177,6 +215,8 @@ export const ROO_KEEP = ["disabled", "alwaysAllow", "timeout", "watchPaths", "di
 export const KILO_KEEP = ["timeout"] as const;
 /** Zed's `enabled` (switched off in its MCP Servers screen), `remote` and `timeout` on the entry are the user's. */
 export const ZED_KEEP = ["enabled", "remote", "timeout"] as const;
+/** Goose's entry keys that are the user's (`enabled`, `timeout`, `description`...: setup-yaml.ts). */
+export const GOOSE_KEEP_KEYS = GOOSE_KEEP;
 
 /** A config file that does not parse, or holds the entry in a form this does not edit. */
 export class ConfigError extends Error {}
@@ -184,8 +224,9 @@ export class ConfigError extends Error {}
 export interface Target {
   host: Host;
   file: string;
-  format: "json" | "toml";
-  /** The object that holds the servers: `servers` for VS Code's own file, `mcp` for OpenCode, `mcpServers` for the other JSON files (the project's `.mcp.json` too). */
+  /** `yaml`: Continue's block file, TripCanvas's own; `goose-yaml`: Goose's config.yaml (setup-yaml.ts). */
+  format: "json" | "toml" | "yaml" | "goose-yaml";
+  /** The object that holds the servers: `servers` for VS Code's own file, `mcp` for OpenCode, `extensions` for Goose, `mcpServers` for the other files (the project's `.mcp.json` too). */
   key: string;
   /** JSON with `//` and `/* *\/` comments allowed (VS Code's own file, Cursor, Gemini CLI, OpenCode, Copilot CLI, Kilo Code, Zed read them). */
   comments: boolean;
@@ -201,13 +242,13 @@ export function target(host: Host, input: SetupInput, options: TargetOptions): T
   return {
     host,
     file: configFile(host, input, options),
-    format: host === "codex" ? "toml" : "json",
-    key: ownVscodeFile ? "servers" : host === "opencode" || host === "kilo" ? "mcp" : host === "zed" ? "context_servers" : "mcpServers",
+    format: host === "codex" ? "toml" : host === "continue" ? "yaml" : host === "goose" ? "goose-yaml" : "json",
+    key: ownVscodeFile ? "servers" : host === "opencode" || host === "kilo" ? "mcp" : host === "zed" ? "context_servers" : host === "goose" ? "extensions" : "mcpServers",
     // The project's .mcp.json is shared with Claude Code, which reads plain JSON: no comments there.
     comments: ownVscodeFile || host === "cursor" || host === "gemini" || host === "opencode" || host === "kilo" || host === "copilot" || host === "zed",
     trailingCommas: host === "opencode" || host === "kilo" || host === "zed",
     entry: entryFor(host, input),
-    ...(host === "cline" ? { keep: CLINE_KEEP } : host === "roo" ? { keep: ROO_KEEP } : host === "kilo" ? { keep: KILO_KEEP } : host === "zed" ? { keep: ZED_KEEP } : {}),
+    ...(host === "cline" ? { keep: CLINE_KEEP } : host === "roo" ? { keep: ROO_KEEP } : host === "kilo" ? { keep: KILO_KEEP } : host === "zed" ? { keep: ZED_KEEP } : host === "goose" ? { keep: GOOSE_KEEP_KEYS } : {}),
   };
 }
 
@@ -996,6 +1037,32 @@ export function removeToml(text: string | null, name = SERVER_NAME): Edit {
  * ones between the common first and last lines: no line matching needed, even for a large
  * `~/.claude.json`.
  */
+// ---------------------------------------------------------------------------------------------
+// Continue's block file (YAML): a file of TripCanvas's own, written whole; no other file is edited.
+
+const CONTINUE_OURS = /^name:[ \t]*["']?TripCanvas["']?[ \t]*$/m;
+const CONTINUE_SERVER = /^[ \t]*-[ \t]*name:[ \t]*["']?tripcanvas["']?[ \t]*$/m;
+const isContinueBlock = (text: string) => CONTINUE_OURS.test(text) && CONTINUE_SERVER.test(text);
+
+/**
+ * The block file `tripcanvas.yaml` (see `continueYaml`). A missing or blank file is made; ours is rewritten when it differs
+ * (the user's `connectionTimeout` stays; anything else added by hand is replaced, and the backup has it); a file of that name
+ * that is not ours is refused, not overwritten.
+ */
+export function planYaml(text: string | null, entry: StdioEntry): Edit {
+  if (text === null || text.trim() === "") return { status: "add", text: continueYaml(entry) };
+  if (!isContinueBlock(text)) throw new ConfigError(`it is not the file TripCanvas writes (no "name: TripCanvas" block with a ${SERVER_NAME} server).`);
+  const timeout = /^[ \t]+connectionTimeout:[ \t]*([0-9.]+)[ \t]*$/m.exec(text)?.[1];
+  const next = continueYaml(entry, newline(text), timeout);
+  return { status: next === text ? "same" : "update", text: next };
+}
+
+/** Removes the block file when it is ours: the new text is empty, and the file is deleted. */
+export function removeYaml(text: string | null): Edit {
+  if (text === null || !isContinueBlock(text)) return { status: "absent", text: text ?? "" };
+  return { status: "remove", text: "" };
+}
+
 export function unifiedDiff(oldText: string | null, newText: string, file: string, context = 3): string {
   const split = (text: string) => (text === "" ? [] : text.replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n"));
   const a = split(oldText ?? "");
@@ -1036,7 +1103,7 @@ export interface SetupWriteRun {
   host: Host;
   /** Write without asking. */
   yes: boolean;
-  /** Cursor, OpenCode, Roo Code, Kilo Code and Zed: the user's file instead of the project's. */
+  /** Cursor, OpenCode, Roo Code, Kilo Code, Zed and Continue: the user's file instead of the project's. */
   global: boolean;
   /** VS Code: `root` writes the project's `.mcp.json` instead of `.vscode/mcp.json` (default `vscode`). */
   vscodeFile?: VscodeFile;
@@ -1177,6 +1244,24 @@ function nextStep(host: Host, input: SetupInput, global: boolean, rootFile = fal
         "Zed does not draw MCP Apps views (its MCP client, v1.33.0, never reads ui:// resources), so the globe and the itinerary do not draw there:",
         "the tools still answer in text.",
       ].join("\n");
+    case "continue":
+      return [
+        ...(global
+          ? ["That is the block file in Continue's global folder: it applies to every project (TripCanvas is not tied to one)."]
+          : [`That is the project's .continue/mcpServers/tripcanvas.yaml, read when ${input.project} is the workspace folder open in the window.`]),
+        "Continue should pick the file up by itself (its config watcher covers .yaml files under .continue); if it does not, reload the window.",
+        "Switch the chat to Agent mode (MCP tools work only there) and ask it to plan a trip; Continue asks before it runs a tool unless you allow it.",
+        "Continue's chat renders MCP Apps views in a sandboxed frame (read in its source, v1.5.45 and the v2.1.0 extension; not run here), so the globe and the itinerary should draw there.",
+        "The cn command line reads ~/.continue/config.yaml and not these folders: add the same entry under mcpServers there to use TripCanvas from cn (setup prints it); there the tools answer in text.",
+      ].join("\n");
+    case "goose":
+      return [
+        "That is Goose's user config: it applies to every project (TripCanvas is not tied to one).",
+        "Goose reads config.yaml when a session starts: start a new session (goose session, or a new chat in Goose Desktop); Goose Desktop's Extensions screen and goose info -v list tripcanvas.",
+        "Then ask it to plan a trip. Goose Desktop renders MCP Apps views (since 1.19, read in its source; not run here), so the globe and the itinerary should draw there;",
+        "the goose CLI is a terminal and does not: the tools answer in text there.",
+        "Goose rewrites config.yaml (without comments) whenever you change an extension in its own screens; the entry survives that.",
+      ].join("\n");
     case "copilot":
       return [
         "Start copilot (any folder: the server starts in the folder you run it in); /mcp lists the servers, /mcp reload picks up a change in a running session.",
@@ -1215,6 +1300,13 @@ export async function runSetupWrite(run: SetupWriteRun): Promise<number> {
       return 1;
     }
   }
+  if (host === "continue" && run.global) {
+    const problem = continueEnvProblem(platformPath, run.env);
+    if (problem) {
+      say(`${problem} Nothing changed.`);
+      return 1;
+    }
+  }
   if (host === "roo" && run.editor === "shared") {
     say("--editor shared is Cline's own file. Roo Code keeps its settings in the editor's storage: use --editor code, insiders, vscodium, cursor or windsurf. Nothing changed.");
     return 1;
@@ -1244,10 +1336,10 @@ export async function runSetupWrite(run: SetupWriteRun): Promise<number> {
     return 1;
   }
 
-  // Roo Code expands ${env:NAME} and ${workspaceFolder} over the whole entry; Kilo substitutes {env:NAME} and {file:path} in the config text.
-  const expands = host === "roo" ? ["${env:", "${workspaceFolder}"] : host === "kilo" ? ["{env:", "{file:"] : [];
+  // Roo Code expands ${env:NAME} and ${workspaceFolder} over the whole entry; Kilo substitutes {env:NAME} and {file:path} in the config text; Continue reads ${{ ... }} in a block file.
+  const expands = host === "roo" ? ["${env:", "${workspaceFolder}"] : host === "kilo" ? ["{env:", "{file:"] : host === "continue" ? ["${{"] : [];
   if (action === "write" && expands.some((pattern) => JSON.stringify(t.entry).includes(pattern))) {
-    say(`${host === "roo" ? "Roo Code reads ${env:NAME} and ${workspaceFolder} in a server's entry" : "Kilo Code reads {env:NAME} and {file:path} in its config"} as a variable, and a path here has one, so the entry would start the wrong thing. Nothing changed.`);
+    say(`${host === "roo" ? "Roo Code reads ${env:NAME} and ${workspaceFolder} in a server's entry" : host === "continue" ? "Continue reads ${{ ... }} in a block file as a template (a secret or an input)" : "Kilo Code reads {env:NAME} and {file:path} in its config"} as a variable, and a path here has one, so the entry would start the wrong thing. Nothing changed.`);
     say(`Move or copy TripCanvas to a folder without that in its path, or add the entry by hand (${rerun} setup prints it).`);
     return 1;
   }
@@ -1272,7 +1364,17 @@ export async function runSetupWrite(run: SetupWriteRun): Promise<number> {
     if (fs.existsSync(t.file) && !fs.statSync(t.file).isFile()) throw new ConfigError("not a file.");
     original = readConfig(t.file);
     if (t.format === "toml") edit = action === "write" ? planToml(original, t.entry as StdioEntry) : removeToml(original);
-    else {
+    else if (t.format === "yaml") edit = action === "write" ? planYaml(original, t.entry as StdioEntry) : removeYaml(original);
+    else if (t.format === "goose-yaml") {
+      // Goose's first run (provider, default extensions) looks for config.yaml: a file made here with only this entry could stand in for it.
+      if (action === "write" && original === null) throw new ConfigError("does not exist. Goose has not been set up on this machine: run goose configure (or start Goose Desktop) once, then run this again. This does not create the file.");
+      try {
+        edit = action === "write" ? planGooseConfig(original, t.entry as StdioEntry) : removeGooseConfig(original);
+      } catch (error) {
+        if (error instanceof YamlError) throw new ConfigError(error.message);
+        throw error;
+      }
+    } else {
       const options = { comments: t.comments, key: t.key, trailingCommas: t.trailingCommas, ...(t.keep ? { keep: t.keep } : {}) };
       edit = action === "write" ? planJson(original, t.entry, options) : removeJson(original, options);
     }
@@ -1349,8 +1451,10 @@ export async function runSetupWrite(run: SetupWriteRun): Promise<number> {
       return 1;
     }
   } else {
+    // Continue's block file is ours: removing the entry removes the file (the backup has it).
+    if (host === "continue" && action === "remove") fs.rmSync(t.file);
     // Copilot CLI keeps its file private (mode 0600); a file made here is too.
-    writeAtomic(t.file, edit.text, host === "copilot" ? 0o600 : undefined);
+    else writeAtomic(t.file, edit.text, host === "copilot" ? 0o600 : undefined);
   }
 
   if (action === "remove") {

@@ -11,7 +11,11 @@ import { fileURLToPath } from 'node:url';
 import {
   clineFiles,
   configFile,
+  continueEnvProblem,
+  continueShownFile,
+  continueYaml,
   entryFor,
+  gooseShownFile,
   HOSTS,
   npxSpec,
   parseResolved,
@@ -26,7 +30,7 @@ import {
   type SetupInput,
   type VscodeFile,
 } from '../src/setup.js';
-import { blankJsonComments, blankTrailingCommas, openCodeServersEntry, planJson, removeJson, runSetupWrite, scanToml, type ClaudeCli } from '../src/setup-write.js';
+import { blankJsonComments, blankTrailingCommas, ConfigError, openCodeServersEntry, planJson, planYaml, removeJson, removeYaml, runSetupWrite, scanToml, type ClaudeCli } from '../src/setup-write.js';
 import { setupMain } from '../src/setup-main.js';
 
 interface Sandbox {
@@ -169,7 +173,8 @@ function assertEntry(s: Sandbox, host: Host, text: string): void {
   } else assert.deepEqual(got, entry);
 }
 
-for (const host of HOSTS) {
+// Continue (a block file of TripCanvas's own) and Goose (config.yaml, which must exist) are YAML: their own tests are further down.
+for (const host of HOSTS.filter((h) => h !== 'continue' && h !== 'goose')) {
   test(`${host}: a new file, then a re-run changes nothing, then --remove undoes it`, async () => {
     const s = sandbox();
     try {
@@ -500,7 +505,7 @@ test('the printed setup names every host, says where the globe draws, and writes
   try {
     const text = setupText(s.input, { home: s.home, env: s.env });
     assert.match(text, /Claude Desktop and VS Code are MCP Apps hosts: the globe and\nthe itinerary draw there/);
-    for (const name of ['Claude Desktop', 'VS Code', 'Claude Code', 'Codex', 'Cursor', 'Gemini CLI', 'OpenCode', 'GitHub Copilot CLI', 'Cline', 'Roo Code', 'Kilo Code', 'Zed']) assert.ok(text.includes(name), name);
+    for (const name of ['Claude Desktop', 'VS Code', 'Claude Code', 'Codex', 'Cursor', 'Gemini CLI', 'OpenCode', 'GitHub Copilot CLI', 'Cline', 'Roo Code', 'Kilo Code', 'Zed', 'Continue', 'Goose']) assert.ok(text.includes(name), name);
     assert.ok(text.includes(`Roo Code, for this folder: merge this into "mcpServers" in ${join(s.project, '.roo', 'mcp.json')} (every project:`), 'the Roo Code file');
     assert.match(text, /Roo Code's chat does not draw the globe or the itinerary: the tools answer in text there/);
     assert.ok(text.includes(`"mcpServers": {\n        "tripcanvas": { "type": "stdio", "command": ${JSON.stringify(s.input.nodeAbsolute)}, "args": [${JSON.stringify(s.input.script)}] }`), 'Roo Code: absolute Node, type stdio');
@@ -539,7 +544,7 @@ test('setup arguments: hosts, flags and mistakes', () => {
   assert.deepEqual(parseSetupArgs(['--write', 'vscode', 'proj', '--yes']), { action: 'write', host: 'vscode', folder: 'proj', yes: true, global: false });
   assert.deepEqual(parseSetupArgs(['--remove', 'cursor', '--global', '-y']), { action: 'remove', host: 'cursor', yes: true, global: true });
   assert.deepEqual(parseSetupArgs(['--write', 'opencode', '--global']), { action: 'write', host: 'opencode', yes: false, global: true });
-  assert.throws(() => parseSetupArgs(['--write', 'gemini', '--global']), /--global is for --write \/ --remove cursor, opencode, roo, kilo or zed only/);
+  assert.throws(() => parseSetupArgs(['--write', 'gemini', '--global']), /--global is for --write \/ --remove cursor, opencode, roo, kilo, zed or continue only/);
   assert.deepEqual(parseSetupArgs(['--write', 'zed', '--global', '--yes']), { action: 'write', host: 'zed', yes: true, global: true });
   assert.deepEqual(parseSetupArgs(['--remove', 'zed']), { action: 'remove', host: 'zed', yes: false, global: false });
   assert.throws(() => parseSetupArgs(['--write', 'zed', '--editor', 'code']), /--editor is for --write \/ --remove cline or roo only/);
@@ -1460,6 +1465,355 @@ test('zed: a file with no context_servers gets one, the rest untouched; the keys
     assert.equal(await setupMain(['--remove', 'zed', '--yes'], s.input.script, io), 0);
     assert.match(out, /nothing to remove/);
     assert.equal(await setupMain(['--write', 'zed', '--editor', 'code', '--yes'], s.input.script, io), 2);
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
+});
+
+// Continue (continue.dev): a block file of TripCanvas's own, .continue/mcpServers/tripcanvas.yaml in the project or in
+// Continue's global folder; Continue's block shape (name, version, schema, one mcpServers entry). Ported from Vibe Atlas f474ee2.
+test('continue: the project\'s block file, or the one in ~/.continue (an absolute $CONTINUE_GLOBAL_DIR moves it, a relative one is refused), on every platform', () => {
+  const posix = { platform: 'linux' as const, project: '/p' };
+  const win = { platform: 'win32' as const, project: 'C:\\p' };
+  assert.equal(configFile('continue', posix, { home: '/home/ana', env: {} }), '/p/.continue/mcpServers/tripcanvas.yaml');
+  assert.equal(configFile('continue', posix, { home: '/home/ana', env: {}, global: true }), '/home/ana/.continue/mcpServers/tripcanvas.yaml');
+  assert.equal(configFile('continue', { ...posix, platform: 'darwin' }, { home: '/home/ana', env: { XDG_CONFIG_HOME: '/x' }, global: true }), '/home/ana/.continue/mcpServers/tripcanvas.yaml', 'XDG is not used');
+  assert.equal(configFile('continue', posix, { home: '/home/ana', env: { CONTINUE_GLOBAL_DIR: '/srv/continue' }, global: true }), '/srv/continue/mcpServers/tripcanvas.yaml');
+  assert.equal(configFile('continue', posix, { home: '/home/ana', env: { CONTINUE_GLOBAL_DIR: 'rel' }, global: true }), '/home/ana/.continue/mcpServers/tripcanvas.yaml');
+  assert.equal(configFile('continue', win, { home: 'C:\\Users\\Ana Li', env: {}, global: true }), 'C:\\Users\\Ana Li\\.continue\\mcpServers\\tripcanvas.yaml');
+  assert.equal(configFile('continue', win, { home: 'C:\\Users\\Ana Li', env: {} }), 'C:\\p\\.continue\\mcpServers\\tripcanvas.yaml');
+  assert.match(continueEnvProblem(path.posix, { CONTINUE_GLOBAL_DIR: 'rel/dir' }) ?? '', /relative path/);
+  assert.equal(continueEnvProblem(path.posix, { CONTINUE_GLOBAL_DIR: '/abs' }), null);
+  assert.equal(continueEnvProblem(path.posix, {}), null);
+});
+
+test('continue: the entry is Zed\'s (absolute Node, the PATH through npx); the YAML is Continue\'s block shape, strings double-quoted, the user\'s connectionTimeout kept', () => {
+  const s = sandbox();
+  try {
+    assert.deepEqual(entryFor('continue', s.input), { command: s.input.nodeAbsolute, args: [s.input.script] });
+    const viaNpx: SetupInput = { ...s.input, platform: 'linux', npx: { spec: 'github:baytechgenai-max/tripcanvas#abc1234', commit: 'abc1234', npx: 'npx', npxAbsolute: '/opt/node/bin/npx' } };
+    assert.deepEqual(entryFor('continue', viaNpx), entryFor('zed', viaNpx));
+    assert.ok(entryFor('continue', viaNpx).env?.PATH);
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
+  const entry = { command: '/n/node', args: ['/a/index.js'], env: { PATH: '/n' } };
+  assert.equal(continueYaml(entry), 'name: TripCanvas\nversion: 0.0.1\nschema: v1\nmcpServers:\n  - name: tripcanvas\n    type: stdio\n    command: "/n/node"\n    args:\n      - "/a/index.js"\n    env:\n      PATH: "/n"\n');
+  assert.ok(continueYaml({ command: 'C:\\Program Files\\nodejs\\node.exe', args: [] }, '\r\n', '30').includes('    connectionTimeout: 30\r\n    type: stdio\r\n    command: "C:\\\\Program Files\\\\nodejs\\\\node.exe"\r\n'));
+  // plan: add, same, update (line endings kept), refused when it is another file's; remove only ours.
+  assert.deepEqual(planYaml(null, entry), { status: 'add', text: continueYaml(entry) });
+  assert.equal(planYaml('  \n', entry).status, 'add');
+  assert.equal(planYaml(continueYaml(entry), entry).status, 'same');
+  assert.deepEqual(planYaml(continueYaml({ ...entry, command: '/old/node' }, '\r\n'), entry), { status: 'update', text: continueYaml(entry, '\r\n') });
+  assert.throws(() => planYaml('name: Other\nmcpServers:\n  - name: tripcanvas\n', entry), ConfigError);
+  assert.throws(() => planYaml('name: TripCanvas\nversion: 1\n', entry), ConfigError);
+  assert.deepEqual(removeYaml(continueYaml(entry)), { status: 'remove', text: '' });
+  assert.equal(removeYaml(null).status, 'absent');
+  assert.equal(removeYaml('name: Other\nmcpServers:\n  - name: tripcanvas\n').status, 'absent');
+});
+
+test('continue: the project\'s block file is written whole, nothing else is; the reply says Agent mode, that the globe should draw, and cn', async () => {
+  const s = sandbox();
+  try {
+    const r = await run(s, 'continue', 'write');
+    assert.equal(r.code, 0, r.out);
+    const file = fileOf(s, 'continue');
+    assert.equal(file, join(s.project, '.continue', 'mcpServers', 'tripcanvas.yaml'));
+    assert.equal(readFileSync(file, 'utf8'), continueYaml(entryFor('continue', s.input)));
+    assert.ok(r.out.includes(`+++ ${file}`), 'the diff is shown');
+    assert.match(r.out, /^\+name: TripCanvas$/m);
+    assert.match(r.out, /Agent mode/);
+    assert.match(r.out, /the globe and the itinerary should draw there/);
+    assert.match(r.out, /cn command line reads ~\/\.continue\/config\.yaml/);
+    assert.deepEqual(readdirSync(join(s.project, '.continue')), ['mcpServers']);
+    assert.deepEqual(readdirSync(join(s.project, '.continue', 'mcpServers')), ['tripcanvas.yaml']);
+    assert.ok(!existsSync(join(s.home, '.continue')), 'the global folder is not touched');
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
+});
+
+test('continue: a re-run changes nothing, a moved clone is an update with a backup, --remove deletes the file (the backup keeps it)', async () => {
+  const s = sandbox();
+  try {
+    const file = fileOf(s, 'continue');
+    assert.equal((await run(s, 'continue', 'write')).code, 0);
+    const written = readFileSync(file, 'utf8');
+    let r = await run(s, 'continue', 'write');
+    assert.match(r.out, /nothing to change/);
+    assert.deepEqual(backups(file), []);
+    const moved = { ...s.input, script: join(s.root, 'moved', 'backend', 'dist', 'index.js') };
+    r = await run(s, 'continue', 'write', { input: moved });
+    assert.equal(r.code, 0, r.out);
+    assert.match(r.out, /^Update the tripcanvas entry/m);
+    assert.equal(readFileSync(file, 'utf8'), continueYaml(entryFor('continue', moved)));
+    const [copy] = backups(file);
+    assert.equal(readFileSync(join(dirname(file), copy!), 'utf8'), written);
+    r = await run(s, 'continue', 'remove', { input: moved });
+    assert.equal(r.code, 0, r.out);
+    assert.match(r.out, /Removed TripCanvas from Continue/);
+    assert.match(r.out, /^-name: TripCanvas$/m);
+    assert.ok(!existsSync(file), 'the block file is gone');
+    // Both backups (the update's and the removal's) have the earlier files; nothing was named in the stamp twice.
+    assert.equal(readdirSync(dirname(file)).filter((f) => f.endsWith('.bak')).length, 2);
+    assert.match((await run(s, 'continue', 'remove')).out, /does not exist: nothing to remove/);
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
+});
+
+test('continue --global: the block file in ~/.continue (or an absolute $CONTINUE_GLOBAL_DIR); a relative $CONTINUE_GLOBAL_DIR is refused', async () => {
+  const s = sandbox();
+  try {
+    const user = join(s.home, '.continue', 'mcpServers', 'tripcanvas.yaml');
+    assert.equal(fileOf(s, 'continue', true), user);
+    let r = await run(s, 'continue', 'write', { global: true });
+    assert.equal(r.code, 0, r.out);
+    assert.equal(readFileSync(user, 'utf8'), continueYaml(entryFor('continue', s.input)));
+    assert.ok(!existsSync(fileOf(s, 'continue')), 'the project file was not made');
+    assert.match(r.out, /applies to every project/);
+    assert.equal((await run(s, 'continue', 'remove', { global: true })).code, 0);
+    assert.ok(!existsSync(user));
+    const custom = join(s.root, 'elsewhere', 'continue-data');
+    assert.equal((await run(s, 'continue', 'write', { global: true, env: { ...s.env, CONTINUE_GLOBAL_DIR: custom } })).code, 0);
+    assert.ok(existsSync(join(custom, 'mcpServers', 'tripcanvas.yaml')));
+    r = await run(s, 'continue', 'write', { global: true, env: { ...s.env, CONTINUE_GLOBAL_DIR: join('rel', 'dir') } });
+    assert.equal(r.code, 1);
+    assert.match(r.out, /relative path/);
+    assert.match(r.out, /Nothing changed/);
+    // The project's file does not depend on it.
+    assert.equal((await run(s, 'continue', 'write', { env: { ...s.env, CONTINUE_GLOBAL_DIR: join('rel', 'dir') } })).code, 0);
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
+});
+
+test('continue: the user\'s connectionTimeout stays and the same file is "nothing to change"; a file of that name that is not ours is refused and left alone; a blank one is filled', async () => {
+  const s = sandbox();
+  try {
+    const file = fileOf(s, 'continue');
+    const entry = entryFor('continue', s.input);
+    put(file, continueYaml(entry, '\n', '90'));
+    assert.match((await run(s, 'continue', 'write')).out, /nothing to change/);
+    put(file, 'name: TripCanvas\nversion: 0.0.1\nschema: v1\nmcpServers:\n  - name: tripcanvas\n    connectionTimeout: 90\n    command: node\n    args:\n      - /old/index.js\n');
+    assert.equal((await run(s, 'continue', 'write')).code, 0);
+    assert.equal(readFileSync(file, 'utf8'), continueYaml(entry, '\n', '90'));
+    // Not ours: Continue's own docs example under our file name.
+    const theirs = 'name: Playwright mcpServer\nversion: 0.0.1\nschema: v1\nmcpServers:\n  - name: Browser search\n    command: npx\n    args:\n      - "@playwright/mcp@latest"\n';
+    put(file, theirs);
+    const r = await run(s, 'continue', 'write');
+    assert.equal(r.code, 1);
+    assert.match(r.out, /not the file TripCanvas writes/);
+    assert.match(r.out, /Nothing changed/);
+    assert.equal(readFileSync(file, 'utf8'), theirs);
+    assert.match((await run(s, 'continue', 'remove')).out, /has no tripcanvas entry: nothing to remove/);
+    assert.equal(readFileSync(file, 'utf8'), theirs);
+    put(file, '\n');
+    assert.equal((await run(s, 'continue', 'write')).code, 0);
+    assert.equal(readFileSync(file, 'utf8'), continueYaml(entry));
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
+});
+
+test('continue: a path with ${{ is refused (Continue reads it as a template) and nothing is written; no terminal and no --yes writes nothing; "no" changes nothing', async () => {
+  const s = sandbox();
+  try {
+    const file = fileOf(s, 'continue');
+    let r = await run(s, 'continue', 'write', { input: { ...s.input, script: join(s.root, '${{ x }}', 'index.js') } });
+    assert.equal(r.code, 1);
+    assert.match(r.out, /template/);
+    assert.match(r.out, /Nothing changed/);
+    assert.ok(!existsSync(file));
+    r = await run(s, 'continue', 'write', { yes: false, confirm: null });
+    assert.equal(r.code, 1);
+    assert.match(r.out, /Nothing written: this is not a terminal/);
+    assert.ok(!existsSync(file));
+    r = await run(s, 'continue', 'write', { yes: false, confirm: async () => false });
+    assert.match(r.out, /Nothing changed/);
+    assert.ok(!existsSync(file));
+    assert.equal((await run(s, 'continue', 'write', { yes: false, confirm: async () => true })).code, 0);
+    assert.ok(existsSync(file));
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
+});
+
+// Goose: an entry under `extensions:` in Goose's config.yaml, which must already exist (setup-yaml.ts is tested in
+// setup-yaml.test.ts). Ported from Vibe Atlas 737b60b.
+const GOOSE_FILE = 'GOOSE_PROVIDER: anthropic\nGOOSE_MODEL: claude-sonnet-4\nextensions:\n  developer:\n    bundled: true\n    enabled: true\n    name: developer\n    timeout: 300\n    type: builtin\nGOOSE_MODE: auto\n';
+
+test('goose: config.yaml in ~/.config/goose (macOS and Linux, $XDG_CONFIG_HOME first), %APPDATA%\\Block\\goose\\config, or under an absolute GOOSE_PATH_ROOT; --global and --editor are not for goose', () => {
+  const linux = { platform: 'linux' as const, project: '/p' };
+  const win = { platform: 'win32' as const, project: 'C:\\p' };
+  assert.equal(configFile('goose', linux, { home: '/home/ana', env: {} }), '/home/ana/.config/goose/config.yaml');
+  assert.equal(configFile('goose', linux, { home: '/home/ana', env: { XDG_CONFIG_HOME: '/srv/xdg' } }), '/srv/xdg/goose/config.yaml');
+  assert.equal(configFile('goose', linux, { home: '/home/ana', env: { XDG_CONFIG_HOME: 'rel' } }), '/home/ana/.config/goose/config.yaml', 'a relative XDG_CONFIG_HOME is ignored');
+  assert.equal(configFile('goose', { ...linux, platform: 'darwin' }, { home: '/home/ana', env: {} }), '/home/ana/.config/goose/config.yaml');
+  assert.equal(configFile('goose', linux, { home: '/home/ana', env: { GOOSE_PATH_ROOT: '/g', XDG_CONFIG_HOME: '/srv/xdg' } }), '/g/config/config.yaml');
+  assert.equal(configFile('goose', linux, { home: '/home/ana', env: { GOOSE_PATH_ROOT: 'g' } }), '/home/ana/.config/goose/config.yaml', 'a relative GOOSE_PATH_ROOT is ignored');
+  assert.equal(configFile('goose', win, { home: 'C:\\Users\\Ana Li', env: { APPDATA: 'D:\\Roaming' } }), 'D:\\Roaming\\Block\\goose\\config\\config.yaml');
+  assert.equal(configFile('goose', win, { home: 'C:\\Users\\Ana Li', env: {} }), 'C:\\Users\\Ana Li\\AppData\\Roaming\\Block\\goose\\config\\config.yaml');
+  assert.equal(configFile('goose', linux, { home: '/home/ana', env: {}, global: true }), '/home/ana/.config/goose/config.yaml', 'one file either way');
+  assert.deepEqual(parseSetupArgs(['--write', 'goose']), { action: 'write', host: 'goose', yes: false, global: false });
+  assert.deepEqual(parseSetupArgs(['--remove', 'goose', '-y']), { action: 'remove', host: 'goose', yes: true, global: false });
+  assert.deepEqual(parseSetupArgs(['--write', 'continue', '--global']), { action: 'write', host: 'continue', yes: false, global: true });
+  assert.throws(() => parseSetupArgs(['--write', 'goose', '--global']), /--global is for --write \/ --remove cursor, opencode, roo, kilo, zed or continue only/);
+  assert.throws(() => parseSetupArgs(['--write', 'goose', '--editor', 'code']), /--editor is for --write \/ --remove cline or roo only/);
+});
+
+test('goose: the entry is Zed\'s (absolute Node, the PATH through npx); setup prints both YAML snippets, where they go, and where the globe draws', () => {
+  const s = sandbox();
+  try {
+    assert.deepEqual(entryFor('goose', s.input), { command: s.input.nodeAbsolute, args: [s.input.script] });
+    const viaNpx: SetupInput = { ...s.input, platform: 'linux', npx: { spec: 'github:baytechgenai-max/tripcanvas#abc1234', commit: 'abc1234', npx: 'npx', npxAbsolute: '/opt/node/bin/npx' } };
+    assert.deepEqual(entryFor('goose', viaNpx), entryFor('zed', viaNpx));
+    const text = setupText(s.input, { home: s.home, env: s.env });
+    assert.ok(text.includes(`Continue, for this folder: save this as ${fileOf(s, 'continue')} (every project: ${continueShownFile(s.input.platform)}, --write continue --global)`), 'the Continue file');
+    assert.ok(text.includes(`    name: TripCanvas\n    version: 0.0.1\n    schema: v1\n    mcpServers:\n      - name: tripcanvas\n        type: stdio\n        command: ${JSON.stringify(s.input.nodeAbsolute)}\n`), 'the Continue block, indented');
+    assert.ok(text.includes(`Goose, for every project: add this under "extensions:" in ${gooseShownFile(s.input.platform)}`), 'the Goose file');
+    assert.ok(text.includes(`    tripcanvas:\n      name: tripcanvas\n      type: stdio\n      enabled: true\n`), 'the Goose entry, indented');
+    assert.ok(text.includes(`      cmd: ${JSON.stringify(s.input.nodeAbsolute)}\n      args: [${JSON.stringify(s.input.script)}]\n      timeout: 300\n`));
+    assert.match(text, /Goose Desktop renders MCP Apps views, so the globe should draw there; the goose CLI is a terminal/);
+    assert.match(text, /goose configure/);
+    assert.equal(gooseShownFile('win32'), '%APPDATA%\\Block\\goose\\config\\config.yaml');
+    assert.equal(continueShownFile('win32'), '%USERPROFILE%\\.continue\\mcpServers\\tripcanvas.yaml');
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
+});
+
+test('goose: no config.yaml: nothing is created, and it says why; --remove has nothing to remove', async () => {
+  const s = sandbox();
+  try {
+    const file = fileOf(s, 'goose');
+    assert.ok(file.startsWith(s.root));
+    let r = await run(s, 'goose', 'write');
+    assert.equal(r.code, 1);
+    assert.match(r.out, /does not exist/);
+    assert.match(r.out, /goose configure/);
+    assert.match(r.out, /Nothing changed/);
+    assert.ok(!existsSync(dirname(file)), 'no folder was made');
+    r = await run(s, 'goose', 'remove');
+    assert.equal(r.code, 0);
+    assert.match(r.out, /does not exist: nothing to remove/);
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
+});
+
+test('goose: an existing file: the diff, a backup, the entry added, a re-run changes nothing, a moved clone updates, --remove gives the file back', async () => {
+  const s = sandbox();
+  try {
+    const root = join(s.root, 'goose-root');
+    const env = { ...s.env, GOOSE_PATH_ROOT: root };
+    const file = join(root, 'config', 'config.yaml');
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, GOOSE_FILE, { mode: 0o600 });
+    let r = await run(s, 'goose', 'write', { env });
+    assert.equal(r.code, 0, r.out);
+    assert.ok(r.out.includes(`+++ ${file}`));
+    assert.match(r.out, /^\+  tripcanvas:$/m);
+    const [copy, ...more] = backups(file);
+    assert.equal(more.length, 0);
+    assert.match(copy!, /\.tripcanvas-20261221-030405\.bak$/);
+    assert.equal(readFileSync(join(dirname(file), copy!), 'utf8'), GOOSE_FILE);
+    const written = readFileSync(file, 'utf8');
+    assert.ok(written.startsWith('GOOSE_PROVIDER: anthropic\nGOOSE_MODEL: claude-sonnet-4\nextensions:\n  developer:\n'));
+    assert.ok(written.endsWith(`    cmd: ${JSON.stringify(s.input.nodeAbsolute)}\n    args: [${JSON.stringify(s.input.script)}]\n    timeout: 300\nGOOSE_MODE: auto\n`), written);
+    if (process.platform !== 'win32') assert.equal(statSync(file).mode & 0o777, 0o600, "the file's permissions are kept");
+    r = await run(s, 'goose', 'write', { env });
+    assert.match(r.out, /nothing to change/);
+    assert.equal(readFileSync(file, 'utf8'), written);
+    const moved = { ...s.input, script: join(s.root, 'moved', 'backend', 'dist', 'index.js') };
+    r = await run(s, 'goose', 'write', { env, input: moved });
+    assert.equal(r.code, 0, r.out);
+    assert.match(r.out, /^Update the tripcanvas entry/m);
+    assert.ok(readFileSync(file, 'utf8').includes(JSON.stringify(moved.script)));
+    assert.ok(!readFileSync(file, 'utf8').includes(JSON.stringify(s.input.script)));
+    r = await run(s, 'goose', 'remove', { env });
+    assert.equal(r.code, 0, r.out);
+    assert.match(r.out, /Removed TripCanvas from Goose/);
+    assert.equal(readFileSync(file, 'utf8'), GOOSE_FILE, '--remove gives back the file byte for byte');
+    assert.match((await run(s, 'goose', 'remove', { env })).out, /has no tripcanvas entry: nothing to remove/);
+    assert.deepEqual(readdirSync(root), ['config'], 'nothing else was written');
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
+});
+
+test('goose: the reply says to start a new session, how to check, that Goose Desktop should draw the globe and the CLI answers in text', async () => {
+  const s = sandbox();
+  try {
+    put(fileOf(s, 'goose'), GOOSE_FILE);
+    const r = await run(s, 'goose', 'write');
+    assert.equal(r.code, 0, r.out);
+    assert.match(r.out, /start a new session/);
+    assert.match(r.out, /goose info -v/);
+    assert.match(r.out, /Goose Desktop renders MCP Apps views/);
+    assert.match(r.out, /the goose CLI is a terminal and does not: the tools answer in text there/);
+    assert.match(r.out, /applies to every project/);
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
+});
+
+test('goose: a file it does not edit is refused, with the line, and left alone; without --yes nothing is written unless a terminal says yes', async () => {
+  const s = sandbox();
+  try {
+    const file = fileOf(s, 'goose');
+    const odd = 'extensions: {a: {type: builtin, enabled: true}}\n';
+    put(file, odd);
+    let r = await run(s, 'goose', 'write');
+    assert.equal(r.code, 1);
+    assert.match(r.out, /not as a block of entries/);
+    assert.match(r.out, /Nothing changed/);
+    assert.equal(readFileSync(file, 'utf8'), odd);
+    assert.deepEqual(backups(file), []);
+    assert.equal((await run(s, 'goose', 'remove')).code, 1);
+    put(file, 'extensions:\n\ttripcanvas: x\n');
+    r = await run(s, 'goose', 'write');
+    assert.equal(r.code, 1);
+    assert.match(r.out, /line 2 is indented with a tab/);
+    put(file, GOOSE_FILE);
+    r = await run(s, 'goose', 'write', { yes: false, confirm: null });
+    assert.equal(r.code, 1);
+    assert.match(r.out, /Nothing written/);
+    assert.equal(readFileSync(file, 'utf8'), GOOSE_FILE);
+    const asked: string[] = [];
+    assert.equal((await run(s, 'goose', 'write', { yes: false, confirm: async (q) => (asked.push(q), false) })).code, 0);
+    assert.deepEqual(asked, [`Write this change to ${file}? [y/N] `]);
+    assert.equal(readFileSync(file, 'utf8'), GOOSE_FILE);
+    assert.equal((await run(s, 'goose', 'write', { yes: false, confirm: async () => true })).code, 0);
+    assert.ok(readFileSync(file, 'utf8').includes('  tripcanvas:\n'));
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
+});
+
+test('continue and goose through setupMain: write with --yes, write again, remove; goose with no config.yaml exits 1; --global goose exits 2', async () => {
+  const s = sandbox();
+  try {
+    let out = '';
+    let err = '';
+    const io = { env: s.env, cwd: s.project, out: (t: string) => void (out += t), err: (t: string) => void (err += t), confirm: null, claude: noClaude, input: s.input };
+    const block = fileOf(s, 'continue');
+    assert.equal(await setupMain(['--write', 'continue', '--yes'], s.input.script, io), 0, out + err);
+    assert.equal(readFileSync(block, 'utf8'), continueYaml(entryFor('continue', s.input)));
+    assert.equal(await setupMain(['--write', 'continue', '--yes'], s.input.script, io), 0);
+    assert.match(out, /nothing to change/);
+    assert.equal(await setupMain(['--remove', 'continue', '--yes'], s.input.script, io), 0);
+    assert.ok(!existsSync(block));
+    assert.equal(await setupMain(['--write', 'continue', '--global', '--yes'], s.input.script, io), 0);
+    assert.ok(existsSync(fileOf(s, 'continue', true)));
+    assert.equal(await setupMain(['--write', 'goose', '--yes'], s.input.script, io), 1);
+    assert.ok(!existsSync(fileOf(s, 'goose')));
+    put(fileOf(s, 'goose'), GOOSE_FILE);
+    assert.equal(await setupMain(['--write', 'goose', '--yes'], s.input.script, io), 0, out + err);
+    assert.equal(await setupMain(['--remove', 'goose', '--yes'], s.input.script, io), 0);
+    assert.equal(readFileSync(fileOf(s, 'goose'), 'utf8'), GOOSE_FILE);
+    assert.equal(await setupMain(['--write', 'goose', '--global'], s.input.script, io), 2);
+    assert.match(err, /--global is for/);
   } finally {
     rmSync(s.root, { recursive: true, force: true });
   }

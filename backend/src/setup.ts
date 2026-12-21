@@ -15,13 +15,14 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { gooseEntryLines } from './setup-yaml.js';
 
 export const SERVER_NAME = 'tripcanvas';
 /** Where TripCanvas comes from when the install does not say: the public repository. */
 export const DEFAULT_SOURCE = 'github:baytechgenai-max/tripcanvas';
 export const SHORT_COMMIT = 7;
 
-export const HOSTS = ['claude-desktop', 'vscode', 'claude-code', 'codex', 'cursor', 'gemini', 'opencode', 'copilot', 'cline', 'roo', 'kilo', 'zed'] as const;
+export const HOSTS = ['claude-desktop', 'vscode', 'claude-code', 'codex', 'cursor', 'gemini', 'opencode', 'copilot', 'cline', 'roo', 'kilo', 'zed', 'continue', 'goose'] as const;
 export type Host = (typeof HOSTS)[number];
 export const HOST_NAMES: Record<Host, string> = {
   'claude-desktop': 'Claude Desktop',
@@ -36,11 +37,13 @@ export const HOST_NAMES: Record<Host, string> = {
   roo: 'Roo Code',
   kilo: 'Kilo Code',
   zed: 'Zed',
+  continue: 'Continue',
+  goose: 'Goose',
 };
 /** Hosts that render MCP Apps views: the globe and itinerary draw there. Elsewhere the tools answer in text. */
 export const APPS_HOSTS: readonly Host[] = ['claude-desktop', 'vscode'];
 /** Desktop apps that may start a server without the shell's PATH: they get absolute paths. */
-const GUI_HOSTS: readonly Host[] = ['claude-desktop', 'vscode', 'cursor', 'cline', 'roo', 'kilo', 'zed'];
+const GUI_HOSTS: readonly Host[] = ['claude-desktop', 'vscode', 'cursor', 'cline', 'roo', 'kilo', 'zed', 'continue', 'goose'];
 
 export interface NpxLaunch {
   /** What npx installs: `github:<owner>/<repo>#<short commit>`, or `...#main` when the commit is unknown. */
@@ -174,8 +177,9 @@ export function entryFor(host: Host, input: SetupInput): StdioEntry | OpenCodeEn
   const entry: StdioEntry = { command: command!, args };
   // npx is a `#!/usr/bin/env node` script: Claude Desktop starts servers with a minimal PATH, where
   // `env` finds no Node from nvm, fnm or Volta, and npx needs git. Give it this Node's folder first.
-  // Cline's extension host does the same (it hands a server its default environment plus the entry's `env`), and so do Roo Code's, Kilo Code's and Zed's.
-  if ((host === 'claude-desktop' || host === 'cline' || host === 'roo' || host === 'zed') && input.npx && input.platform !== 'win32') {
+  // Cline's extension host does the same (it hands a server its default environment plus the entry's `env`), and so do Roo Code's, Kilo Code's and Zed's,
+  // Continue's (an editor extension, or JetBrains started from the Dock) and Goose Desktop's.
+  if ((host === 'claude-desktop' || host === 'cline' || host === 'roo' || host === 'zed' || host === 'continue' || host === 'goose') && input.npx && input.platform !== 'win32') {
     const dirs = [path.posix.dirname(input.nodeAbsolute), '/usr/local/bin', '/usr/bin', '/bin'];
     entry.env = { PATH: [...new Set(dirs)].join(':') };
   }
@@ -185,7 +189,7 @@ export function entryFor(host: Host, input: SetupInput): StdioEntry | OpenCodeEn
 export interface TargetOptions {
   home: string;
   env: Record<string, string | undefined>;
-  /** Cursor, OpenCode, Roo Code, Kilo Code and Zed: the user's file instead of the project's. */
+  /** Cursor, OpenCode, Roo Code, Kilo Code, Zed and Continue: the user's file instead of the project's. */
   global?: boolean;
   /** Whether a file exists (OpenCode picks the first of its file names that does). */
   exists?: (file: string) => boolean;
@@ -285,6 +289,67 @@ export function zedShownFile(platform: NodeJS.Platform): string {
   return platform === 'win32' ? '%APPDATA%\\Zed\\settings.json' : '~/.config/zed/settings.json';
 }
 
+/**
+ * Continue's global folder (core/util/paths.ts `CONTINUE_GLOBAL_DIR`): `$CONTINUE_GLOBAL_DIR` or `~/.continue`.
+ * A relative `$CONTINUE_GLOBAL_DIR` is taken from the folder Continue was started in, which is not known here: see `continueEnvProblem`.
+ */
+export function continueConfigDir(p: typeof path.posix, home: string, env: Record<string, string | undefined>): string {
+  return env.CONTINUE_GLOBAL_DIR && p.isAbsolute(env.CONTINUE_GLOBAL_DIR) ? env.CONTINUE_GLOBAL_DIR : p.join(home, '.continue');
+}
+
+/** A relative `$CONTINUE_GLOBAL_DIR` (Continue resolves it from the folder it starts in) names no one folder: the user file is refused then. */
+export function continueEnvProblem(p: typeof path.posix, env: Record<string, string | undefined>): string | null {
+  const given = env.CONTINUE_GLOBAL_DIR;
+  if (given && !p.isAbsolute(given)) return `CONTINUE_GLOBAL_DIR is "${given}", a relative path: Continue reads it from the folder it was started in, which this cannot know.`;
+  return null;
+}
+
+/** Where Continue keeps the block files of its global folder, as printed (the project's are in `.continue/mcpServers/` too). */
+export function continueShownFile(platform: NodeJS.Platform): string {
+  return platform === 'win32' ? '%USERPROFILE%\\.continue\\mcpServers\\tripcanvas.yaml' : '~/.continue/mcpServers/tripcanvas.yaml';
+}
+
+/** A YAML double-quoted string (JSON's escapes are YAML's). */
+const yamlString = (value: string) => JSON.stringify(value);
+
+/**
+ * TripCanvas's own Continue block file: `name`, `version` and `schema` as Continue's docs say a block file needs
+ * (docs/customize/deep-dives/mcp.mdx, "Quick Start"), and one `mcpServers` entry (a block holds exactly one,
+ * `blockSchema` in packages/config-yaml). `connectionTimeout` (seconds) is the user's, kept when given.
+ */
+export function continueYaml(entry: StdioEntry, nl = '\n', connectionTimeout?: string): string {
+  const lines = [
+    'name: TripCanvas',
+    'version: 0.0.1',
+    'schema: v1',
+    'mcpServers:',
+    `  - name: ${SERVER_NAME}`,
+    ...(connectionTimeout !== undefined ? [`    connectionTimeout: ${connectionTimeout}`] : []),
+    '    type: stdio',
+    `    command: ${yamlString(entry.command)}`,
+    '    args:',
+    ...entry.args.map((arg) => `      - ${yamlString(arg)}`),
+    ...(entry.env && Object.keys(entry.env).length > 0 ? ['    env:', ...Object.entries(entry.env).map(([key, value]) => `      ${key}: ${yamlString(value)}`)] : []),
+  ];
+  return lines.join(nl) + nl;
+}
+
+/**
+ * Goose's config folder (`Paths::config_dir()`, crates/goose/src/config/paths.rs): `$GOOSE_PATH_ROOT/config` when that is an
+ * absolute path, else etcetera's app strategy for ("Block", "Block", "goose"): `%APPDATA%\Block\goose\config` on Windows,
+ * `$XDG_CONFIG_HOME/goose` or `~/.config/goose` elsewhere (macOS too).
+ */
+export function gooseConfigDir(p: typeof path.posix, platform: NodeJS.Platform, home: string, env: Record<string, string | undefined>): string {
+  if (env.GOOSE_PATH_ROOT && p.isAbsolute(env.GOOSE_PATH_ROOT)) return p.join(env.GOOSE_PATH_ROOT, 'config');
+  if (platform === 'win32') return p.join(env.APPDATA || p.join(home, 'AppData', 'Roaming'), 'Block', 'goose', 'config');
+  return p.join(env.XDG_CONFIG_HOME && p.isAbsolute(env.XDG_CONFIG_HOME) ? env.XDG_CONFIG_HOME : p.join(home, '.config'), 'goose');
+}
+
+/** Where Goose keeps its config (and so its `extensions:`), as printed. */
+export function gooseShownFile(platform: NodeJS.Platform): string {
+  return platform === 'win32' ? '%APPDATA%\\Block\\goose\\config\\config.yaml' : '~/.config/goose/config.yaml';
+}
+
 /** Cline's settings files: the shared one (4.x, its CLI, JetBrains) and each editor's 3.x one. */
 export function clineFiles(p: typeof path.posix, platform: NodeJS.Platform, home: string, env: Record<string, string | undefined>): { shared: string; editors: Record<Exclude<ClineEditor, 'shared'>, string> } {
   const name = 'cline_mcp_settings.json';
@@ -349,6 +414,10 @@ export function configFile(host: Host, input: Pick<SetupInput, 'platform' | 'pro
       return kiloFile(p, options.global ? kiloConfigDir(p, home, env) : input.project, options.global === true, options.exists);
     case 'zed':
       return options.global ? p.join(zedConfigDir(p, input.platform, home, env), 'settings.json') : p.join(input.project, '.zed', 'settings.json');
+    case 'continue':
+      return options.global ? p.join(continueConfigDir(p, home, env), 'mcpServers', `${SERVER_NAME}.yaml`) : p.join(input.project, '.continue', 'mcpServers', `${SERVER_NAME}.yaml`);
+    case 'goose':
+      return p.join(gooseConfigDir(p, input.platform, home, env), 'config.yaml');
   }
 }
 
@@ -379,7 +448,8 @@ export function setupText(input: SetupInput, options: TargetOptions): string {
   const [geminiCommand, ...geminiArgs] = serverWords(input);
   return [
     `Connect TripCanvas to your chat app. Claude Desktop and VS Code are MCP Apps hosts: the globe and`,
-    `the itinerary draw there. In the others the same tools answer in text.`,
+    `the itinerary draw there. Continue's chat and Goose Desktop render MCP Apps views too, so they should`,
+    `draw there as well (read in their source; not run here). In the others the same tools answer in text.`,
     ...(input.npx ? npxNote(input) : []),
     ``,
     `Let TripCanvas write the config for you (it shows the change, asks first and keeps a backup;`,
@@ -434,6 +504,14 @@ export function setupText(input: SetupInput, options: TargetOptions): string {
     `Zed, for this folder: merge this into "context_servers" in ${file('zed')} (every project: ${zedShownFile(input.platform)}, --write zed --global)`,
     `Zed starts a project's server only in a trusted worktree. Zed does not draw the globe or the itinerary: the tools answer in text there.`,
     indent(jsonSnippet('context_servers', entryFor('zed', input))),
+    ``,
+    `Continue, for this folder: save this as ${file('continue')} (every project: ${continueShownFile(input.platform)}, --write continue --global)`,
+    `Continue's extension (VS Code, JetBrains) reads it in Agent mode and renders MCP Apps views, so the globe should draw in its chat; its cn command line reads ~/.continue/config.yaml instead (put the same mcpServers entry there).`,
+    indent(continueYaml(entryFor('continue', input)).trimEnd()),
+    ``,
+    `Goose, for every project: add this under "extensions:" in ${gooseShownFile(input.platform)} (--write goose does it; run goose configure once first)`,
+    `Goose Desktop renders MCP Apps views, so the globe should draw there; the goose CLI is a terminal: the tools answer in text there.`,
+    indent(gooseEntryLines(entryFor('goose', input)).join('\n')),
     ``,
     `Then ask: "Plan 8 days in Tokyo, Kyoto and Osaka in April for two, around $4,000."`,
     ``,
@@ -515,6 +593,13 @@ Hosts: ${HOSTS.join(', ')}.
   zed writes the project's .zed/settings.json ("context_servers"), or with --global Zed's own
   settings.json (~/.config/zed on macOS and Linux, $XDG_CONFIG_HOME/zed when set; %APPDATA%\\Zed on
   Windows). Zed starts a project's server only in a trusted worktree and does not draw the globe.
+  continue writes TripCanvas's own block file, the project's .continue/mcpServers/tripcanvas.yaml,
+  or with --global ~/.continue/mcpServers/tripcanvas.yaml ($CONTINUE_GLOBAL_DIR when set);
+  --remove deletes that file. Continue's chat draws the globe (Agent mode); its cn CLI reads
+  ~/.continue/config.yaml instead.
+  goose adds an entry under "extensions:" in Goose's config.yaml (~/.config/goose,
+  $XDG_CONFIG_HOME/goose; %APPDATA%\\Block\\goose\\config on Windows; $GOOSE_PATH_ROOT/config), which
+  must exist (run goose configure once). Goose Desktop draws the globe; the goose CLI answers in text.
 
 Flags:
   --yes, -y    write without asking (needed when not run in a terminal)
@@ -522,7 +607,7 @@ Flags:
                opencode, the same way: ~/.config/opencode/opencode.json
                ($OPENCODE_CONFIG_DIR or $XDG_CONFIG_HOME/opencode when set);
                roo, mcp_settings.json in the editor's Roo storage; kilo, ~/.config/kilo/kilo.json;
-               zed, Zed's own settings.json
+               zed, Zed's own settings.json; continue, ~/.continue/mcpServers/tripcanvas.yaml
   --vscode-file root
                vscode: the project's .mcp.json instead of .vscode/mcp.json (VS Code's docs mark
                that one deprecated, removed February 2027); off by default
@@ -573,7 +658,7 @@ export function parseSetupArgs(args: string[]): SetupArgs {
     else if (out.folder === undefined) out.folder = a;
     else throw new Error(`one folder only (got "${out.folder}" and "${a}").`);
   }
-  if (out.global && out.host !== 'cursor' && out.host !== 'opencode' && out.host !== 'roo' && out.host !== 'kilo' && out.host !== 'zed') throw new Error('--global is for --write / --remove cursor, opencode, roo, kilo or zed only.');
+  if (out.global && out.host !== 'cursor' && out.host !== 'opencode' && out.host !== 'roo' && out.host !== 'kilo' && out.host !== 'zed' && out.host !== 'continue') throw new Error('--global is for --write / --remove cursor, opencode, roo, kilo, zed or continue only.');
   if (out.vscodeFile && out.host !== 'vscode') throw new Error('--vscode-file is for --write / --remove vscode only.');
   if (out.editor && out.host !== 'cline' && out.host !== 'roo') throw new Error('--editor is for --write / --remove cline or roo only.');
   if (out.editor && out.host === 'roo') {
