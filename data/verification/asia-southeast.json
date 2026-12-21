@@ -1,0 +1,359 @@
+[
+  {
+    "id": "phuket-old-town",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Phuket_Old_Town",
+    "note": "Wikipedia 'Phuket Old Town' gives 7.8857, 98.3876, about 5 m from the file point; Wikidata Q17063772: old town; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "phuket-big-buddha",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Phuket_Big_Buddha",
+    "note": "Wikipedia 'Phuket Big Buddha' gives 7.8276, 98.3129, about 5 m from the file point; Wikidata Q1548655: Buddharupa, colossal statue; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "phuket-wat-chalong",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Wat_Chalong",
+    "note": "Wikipedia 'Wat Chalong' gives 7.8467, 98.3367, about 5 m from the file point; Wikidata Q461025: wat; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "phuket-patong-beach",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Patong",
+    "note": "Wikipedia 'Patong' (Wikipedia redirects 'Patong Beach' here) gives 7.8931, 98.2983, about 5 m from the file point; Wikidata Q630024: beach; Wikidata P625 is 510 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "phuket-kata-beach",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q14220372",
+    "note": "Wikidata Q14220372 (P625, for Wikipedia 'Hat Kata') (Wikipedia redirects 'Kata Beach' here) gives 7.8204, 98.2979, about 5 m from the file point; Wikidata Q14220372: beach; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "phuket-karon-beach",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Karon_Beach",
+    "note": "Wikipedia 'Karon Beach' gives 7.8611, 98.2917, about 5 m from the file point; Wikidata Q13424404: beach; Wikidata P625 is 2.1 km from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "phuket-phang-nga-bay",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Phang Nga Bay' gives 8.2833, 98.6, about 5 m from the file point; Wikidata Q717765: bay, sound; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Phang Nga Bay, Phuket\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "phuket-phi-phi-islands",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Phi Phi Islands' gives 7.7333, 98.7667, about 5 m from the file point; Wikidata Q511957: archipelago; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Phi Phi Islands, Phuket\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "phuket-kamala-beach",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kamala_Beach",
+    "note": "Wikipedia 'Kamala Beach' gives 7.9573, 98.283, about 5 m from the file point; Wikidata Q10542974: beach; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "phuket-sirinat-national-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sirinat_National_Park",
+    "note": "Wikipedia 'Sirinat National Park' gives 8.0881, 98.2961, about 5 m from the file point; Wikidata Q13024202: national park of Thailand; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "phuket-james-bond-island",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Khao_Phing_Kan",
+    "note": "Wikipedia 'Khao Phing Kan' (Wikipedia redirects 'James Bond Island' here) gives 8.2744, 98.5008, about 5 m from the file point; Wikidata Q1195730: island; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "phuket-ko-phi-phi-le",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ko_Phi_Phi_Le",
+    "note": "Wikipedia 'Ko Phi Phi Le' (Wikipedia redirects 'Maya Bay' here) gives 7.6789, 98.765, about 0 m from the file point; Wikidata Q612821: island; Wikidata P625 is 480 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "penang-kek-lok-si",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kek_Lok_Si",
+    "note": "Wikipedia 'Kek Lok Si' gives 5.3995, 100.2737, about 5 m from the file point; Wikidata Q822518: Buddhist temple; Wikidata P625 is 150 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "penang-penang-hill",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Penang_Hill",
+    "note": "Wikipedia 'Penang Hill' gives 5.4244, 100.2689, about 5 m from the file point; Wikidata Q1094967: mountain; Wikidata P625 is 390 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "penang-khoo-kongsi",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Khoo_Kongsi",
+    "note": "Wikipedia 'Khoo Kongsi' gives 5.415, 100.3371, about 5 m from the file point; Wikidata Q6402268: temple, Chinese temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "penang-cheong-fatt-tze-mansion",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cheong_Fatt_Tze_Mansion",
+    "note": "Wikipedia 'Cheong Fatt Tze Mansion' gives 5.4214, 100.3349, about 5 m from the file point; Wikidata Q5091627: mansion; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "penang-fort-cornwallis",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fort_Cornwallis",
+    "note": "Wikipedia 'Fort Cornwallis' gives 5.4205, 100.3439, about 0 m from the file point; Wikidata Q5470991: star fort; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "penang-clan-jetties",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Clan_Jetties",
+    "note": "Wikipedia 'Clan Jetties' gives 5.4131, 100.3413, about 5 m from the file point; Wikidata Q125397920: neighborhood; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "penang-peranakan-mansion",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pinang_Peranakan_Mansion",
+    "note": "Wikipedia 'Pinang Peranakan Mansion' gives 5.418, 100.3412, about 0 m from the file point; Wikidata Q28034427: building, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "penang-gurney-drive",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Gurney_Drive,_George_Town",
+    "note": "Wikipedia 'Gurney Drive, George Town' gives 5.4366, 100.3126, about 5 m from the file point; Wikidata Q5620210: human-geographic territorial entity, road, esplanade; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "penang-national-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Penang_National_Park",
+    "note": "Wikipedia 'Penang National Park' gives 5.448, 100.1932, about 0 m from the file point; Wikidata Q7162231: national park; Wikidata P625 is 1.8 km from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "penang-batu-ferringhi",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Batu_Ferringhi",
+    "note": "Wikipedia 'Batu Ferringhi' gives 5.4683, 100.242, about 0 m from the file point; Wikidata Q4873309: beach, suburb, human settlement; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "penang-kapitan-keling-mosque",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kapitan_Keling_Mosque",
+    "note": "Wikipedia 'Kapitan Keling Mosque' gives 5.4167, 100.3374, about 5 m from the file point; Wikidata Q3281165: mosque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "penang-armenian-street",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Armenian_Street,_George_Town",
+    "note": "Wikipedia 'Armenian Street, George Town' gives 5.4147, 100.3381, about 5 m from the file point; Wikidata Q28936939: street; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "phnom-penh-royal-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Silver_Pagoda",
+    "note": "Wikipedia 'Silver Pagoda' gives 11.5625, 104.9317, about 165 m from the file point; Wikidata Q2641555: pagoda; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "phnom-penh-tuol-sleng",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tuol_Sleng_Genocide_Museum",
+    "note": "Wikipedia 'Tuol Sleng Genocide Museum' gives 11.5494, 104.9178, about 5 m from the file point; Wikidata Q850268: museum, prison; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "phnom-penh-choeung-ek",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1075734",
+    "note": "Wikidata Q1075734 (P625, for Wikipedia 'Choeung Ek') gives 11.4844, 104.902, about 5 m from the file point; Wikidata Q1075734: Killing Fields; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "phnom-penh-national-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Museum_of_Cambodia",
+    "note": "Wikipedia 'National Museum of Cambodia' gives 11.5658, 104.929, about 0 m from the file point; Wikidata Q1929750: art museum, national museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "phnom-penh-wat-phnom",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Wat_Phnom",
+    "note": "Wikipedia 'Wat Phnom' gives 11.5761, 104.9231, about 5 m from the file point; Wikidata Q1818101: wat; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "phnom-penh-central-market",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Central_Market_(Phnom_Penh)",
+    "note": "Wikipedia 'Central Market (Phnom Penh)' gives 11.5694, 104.9211, about 5 m from the file point; Wikidata Q190668: market hall; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "phnom-penh-independence-monument",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Independence_Monument_(Cambodia)",
+    "note": "Wikipedia 'Independence Monument (Cambodia)' gives 11.5564, 104.9281, about 0 m from the file point; Wikidata Q1108673: monument; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "phnom-penh-sisowath-quay",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q7530912",
+    "note": "Wikidata Q7530912 (P625, for Wikipedia 'Sisowath Quay') gives 11.5667, 104.932, about 5 m from the file point; Wikidata Q7530912: esplanade; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "phnom-penh-wat-ounalom",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Wat_Ounalom",
+    "note": "Wikipedia 'Wat Ounalom' gives 11.5681, 104.9297, about 5 m from the file point; Wikidata Q3104564: wat; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "phnom-penh-oudong",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Oudong",
+    "note": "Wikipedia 'Oudong' gives 11.8239, 104.7425, about 0 m from the file point; Wikidata Q2431796: city; Wikidata P625 is 1.1 km from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "phnom-penh-phnom-tamao",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Phnom_Tamao_Wildlife_Rescue_Centre",
+    "note": "Wikipedia 'Phnom Tamao Wildlife Rescue Centre' gives 11.3006, 104.8011, about 5 m from the file point; Wikidata Q7186583: zoo; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "phnom-penh-wat-langka",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Wat_Langka",
+    "note": "Wikipedia 'Wat Langka' gives 11.5557, 104.9273, about 5 m from the file point; Wikidata Q2039367: wat; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "phnom-penh-olympic-stadium",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Olympic_Stadium_(Phnom_Penh)",
+    "note": "Wikipedia 'Olympic Stadium (Phnom Penh)' gives 11.5583, 104.9119, about 5 m from the file point; Wikidata Q2021522: stadium; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "yogyakarta-borobudur",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Borobudur",
+    "note": "Wikipedia 'Borobudur' gives -7.608, 110.204, about 0 m from the file point; Wikidata Q42798: Buddhist temple, archaeological site, Candi; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "yogyakarta-prambanan",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Prambanan",
+    "note": "Wikipedia 'Prambanan' gives -7.7522, 110.4917, about 5 m from the file point; Wikidata Q47721: cultural heritage of Sleman Regency, Candi, Hindu temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "yogyakarta-kraton",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kraton_Ngayogyakarta_Hadiningrat",
+    "note": "Wikipedia 'Kraton Ngayogyakarta Hadiningrat' (matched by a reviewed alias: 'Kraton Ngayogyakarta Hadiningrat') gives -7.8057, 110.3641, about 5 m from the file point; Wikidata Q10778917: kraton; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "yogyakarta-taman-sari",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Taman_Sari_(Yogyakarta)",
+    "note": "Wikipedia 'Taman Sari (Yogyakarta)' gives -7.8102, 110.3589, about 5 m from the file point; Wikidata Q3135945: royal garden, building complex; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "yogyakarta-malioboro",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jalan_Malioboro",
+    "note": "Wikipedia 'Jalan Malioboro' gives -7.7934, 110.3657, about 5 m from the file point; Wikidata Q2742133: shopping street; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "yogyakarta-ratu-boko",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ratu_Boko",
+    "note": "Wikipedia 'Ratu Boko' gives -7.77, 110.4889, about 0 m from the file point; Wikidata Q3111557: archaeological site, Candi, cultural heritage of Sleman Regency; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "yogyakarta-mount-merapi",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mount_Merapi",
+    "note": "Wikipedia 'Mount Merapi' gives -7.5414, 110.4461, about 0 m from the file point; Wikidata Q134108: stratovolcano; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "yogyakarta-kotagede",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kotagede",
+    "note": "Wikipedia 'Kotagede' gives -7.8179, 110.3954, about 5 m from the file point; Wikidata Q657168: kecamatan, kemantren; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "yogyakarta-parangtritis",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Parangtritis Beach Yogyakarta\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Parangtritis'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap way 364274285 'Pantai Parangtritis' (also named 'Parangtritis beach') (natural=beach) gives -8.0273, 110.337, about 1.9 km from the file point; OSM wikidata tag Q105624140; outside the 1.0 km tolerance. Value left unchanged; needs review."
+  },
+  {
+    "id": "yogyakarta-mendut",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2746626",
+    "note": "Wikidata Q2746626 (P625, for Wikipedia 'Mendut') gives -7.6048, 110.2301, about 0 m from the file point; Wikidata Q2746626: Buddhist temple, Candi; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "yogyakarta-beringharjo-market",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q13095806",
+    "note": "Wikidata Q13095806 (P625, for Wikipedia 'Beringharjo') (Wikipedia redirects 'Beringharjo Market' here) gives -7.7989, 110.3654, about 5 m from the file point; Wikidata Q13095806: shopping center, market, market; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "yogyakarta-ullen-sentalu",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ullen_Sentalu_Museum",
+    "note": "Wikipedia 'Ullen Sentalu Museum' gives -7.598, 110.4232, about 5 m from the file point; Wikidata Q3047067: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "yogyakarta-sonobudoyo",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sonobudoyo_Museum",
+    "note": "Wikipedia 'Sonobudoyo Museum' gives -7.8018, 110.364, about 0 m from the file point; Wikidata Q4271636: museum, museum building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "yogyakarta-plaosan",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Plaosan",
+    "note": "Wikipedia 'Plaosan' gives -7.7403, 110.5044, about 5 m from the file point; Wikidata Q2750324: Candi; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  }
+]

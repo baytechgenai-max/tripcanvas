@@ -1,0 +1,50 @@
+[
+  {
+    "id": "cairns",
+    "name": "Cairns",
+    "country": "Australia",
+    "countryCode": "AU",
+    "region": "oceania",
+    "lat": -16.92,
+    "lon": 145.78,
+    "timezone": "Australia/Brisbane",
+    "currency": "AUD",
+    "languages": ["English"],
+    "airport": "CNS",
+    "tagline": "Gateway to the Great Barrier Reef and the Daintree, the world's oldest rainforest.",
+    "tags": ["nature", "adventure", "beach", "wildlife", "family"],
+    "bestMonths": [6, 7, 8, 9, 10],
+    "climate": {
+      "avgHighC": [30, 30, 29, 28, 26, 25, 24, 24, 26, 28, 29, 30],
+      "rainyDays": [24, 19, 20, 18, 14, 11, 9, 7, 9, 9, 11, 16]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 55, "food": 30, "transport": 10, "activities": 15 },
+      "mid": { "stay": 160, "food": 70, "transport": 15, "activities": 40 },
+      "luxury": { "stay": 450, "food": 160, "transport": 50, "activities": 100 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "cairns-green-island", "name": "Green Island", "lat": -16.7597, "lon": 145.9733, "category": "beach", "durationHours": 6, "costUSD": 70, "bestTime": "morning", "tags": ["beach", "wildlife", "adventure"], "neighborhood": "Great Barrier Reef", "blurb": "Coral cay on the reef 45 minutes by boat, with snorkelling, glass-bottom boats and rainforest walks." },
+      { "id": "cairns-kuranda-scenic-railway", "name": "Kuranda Scenic Railway", "lat": -16.8849, "lon": 145.7019, "category": "experience", "durationHours": 2, "costUSD": 40, "bestTime": "morning", "tags": ["nature", "photography", "history"], "neighborhood": "Kuranda", "blurb": "Heritage railway of 1891 climbing through gorges and past Barron Falls to Kuranda." },
+      { "id": "cairns-skyrail", "name": "Skyrail Rainforest Cableway", "lat": -16.8481, "lon": 145.695, "category": "experience", "durationHours": 1.5, "costUSD": 40, "bestTime": "afternoon", "tags": ["nature", "adventure"], "neighborhood": "Kuranda", "blurb": "Gondola 7.5 km over the rainforest canopy, with boardwalk stops on the way." },
+      { "id": "cairns-mossman-gorge", "name": "Mossman Gorge", "lat": -16.4675, "lon": 145.3519, "category": "nature", "durationHours": 3, "costUSD": 9, "bestTime": "morning", "tags": ["nature", "hiking"], "neighborhood": "Daintree", "blurb": "Clear river over granite boulders in the southern Daintree rainforest; a shuttle runs from the centre." },
+      { "id": "cairns-botanic-gardens", "name": "Cairns Botanic Gardens", "lat": -16.8991, "lon": 145.7476, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["nature"], "neighborhood": "Edge Hill", "blurb": "Tropical gardens and rainforest boardwalks at the foot of Mount Whitfield." },
+      { "id": "cairns-palm-cove", "name": "Palm Cove", "lat": -16.7469, "lon": 145.6658, "category": "beach", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "romance"], "neighborhood": "Northern Beaches", "blurb": "Palm-lined beach village 25 minutes north of Cairns, with a stinger net in season." },
+      { "id": "cairns-fitzroy-island", "name": "Fitzroy Island", "lat": -16.9302, "lon": 145.9922, "category": "beach", "durationHours": 6, "costUSD": 60, "bestTime": "morning", "tags": ["beach", "hiking", "wildlife"], "neighborhood": "Great Barrier Reef", "blurb": "Rainforest island 45 minutes by ferry, with a coral beach, a turtle hospital and a lighthouse walk." },
+      { "id": "cairns-crystal-cascades", "name": "Crystal Cascades", "lat": -16.9617, "lon": 145.6794, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature"], "neighborhood": "Redlynch", "blurb": "Freshwater swimming holes and small falls in the rainforest, 20 minutes from the city." },
+      { "id": "cairns-barron-falls", "name": "Barron Falls", "lat": -16.8331, "lon": 145.643, "category": "nature", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["nature", "photography"], "neighborhood": "Kuranda", "blurb": "Waterfall at its fullest in the wet season, seen from the railway and a boardwalk." },
+      { "id": "cairns-aquarium", "name": "Cairns Aquarium", "lat": -16.9184, "lon": 145.7738, "category": "museum", "durationHours": 2, "costUSD": 35, "bestTime": "any", "tags": ["family", "wildlife"], "neighborhood": "City", "blurb": "Aquarium of reef and rainforest river life, a rainy-day alternative to the reef." },
+      { "id": "cairns-josephine-falls", "name": "Josephine Falls", "lat": -17.4294, "lon": 145.8594, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "hiking"], "neighborhood": "Wooroonooran", "blurb": "Cascades with a natural rock slide at the foot of Queensland's highest mountain." },
+      { "id": "cairns-curtain-fig-tree", "name": "Curtain Fig Tree", "lat": -17.286, "lon": 145.574, "category": "nature", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["nature", "photography"], "neighborhood": "Atherton Tablelands", "blurb": "Giant strangler fig whose aerial roots hang 15 m like a curtain, on the Tablelands." },
+      { "id": "cairns-michaelmas-cay", "name": "Michaelmas Cay", "lat": -16.6083, "lon": 145.9725, "category": "beach", "durationHours": 6, "costUSD": 150, "bestTime": "morning", "tags": ["wildlife", "adventure", "beach"], "neighborhood": "Great Barrier Reef", "blurb": "Sand cay on the outer reef, a seabird nesting ground, visited by snorkel tour boats." },
+      { "id": "cairns-lake-barrine", "name": "Lake Barrine", "lat": -17.25, "lon": 145.6333, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature"], "neighborhood": "Atherton Tablelands", "blurb": "Volcanic crater lake ringed by rainforest, with a teahouse and boat cruises." }
+    ],
+    "tips": [
+      "Box jellyfish season runs from about November to May: swim inside the stinger nets or wear a stinger suit.",
+      "The dry season, June to October, has the calmest seas and clearest water for the reef.",
+      "Go up to Kuranda on the Scenic Railway and come down on the Skyrail, or the other way round; combined tickets exist."
+    ]
+  }
+]

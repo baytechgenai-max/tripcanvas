@@ -167,7 +167,7 @@ catch a train. Night trains, seasonal engineering works and cross-border fares a
 and Taiwan, Hong Kong and India have no rail graph.
 
 What the tools say about it: every result's `structuredContent.dataQuality` carries
-`railLinksVerified` and `railLinksTotal` (59 of 59), and its text ends with the same counts. A
+`railLinksVerified` and `railLinksTotal` (71 of 71), and its text ends with the same counts. A
 result with a trip (`plan_trip`, `export_trip`) also carries `trainTimes: { total, verified }`,
 counting each leg that quotes a train time (by train, or a train offered beside a flight), and
 `railTimesVerified` is `true` only when there is at least one and every one runs over sourced links;

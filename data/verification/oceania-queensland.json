@@ -1,0 +1,100 @@
+[
+  {
+    "id": "cairns-green-island",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1430284",
+    "note": "Wikidata Q1430284 (P625, for Wikipedia 'Green Island (Queensland)') gives -16.7597, 145.9733, about 5 m from the file point; Wikidata Q1430284: island; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "cairns-kuranda-scenic-railway",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kuranda_Scenic_Railway",
+    "note": "Wikipedia 'Kuranda Scenic Railway' gives -16.8849, 145.7019, about 5 m from the file point; Wikidata Q3048580: train service, heritage railway; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "cairns-skyrail",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1423898",
+    "note": "Wikidata Q1423898 (P625, for Wikipedia 'Skyrail Rainforest Cableway') gives -16.8481, 145.695, about 0 m from the file point; Wikidata Q1423898: aerial tramway; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "cairns-mossman-gorge",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mossman_Gorge,_Queensland",
+    "note": "Wikipedia 'Mossman Gorge, Queensland' gives -16.4675, 145.3519, about 0 m from the file point; Wikidata Q6916685: locality; Wikidata P625 is 2.2 km from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "cairns-botanic-gardens",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Flecker_Botanical_Gardens",
+    "note": "Wikipedia 'Flecker Botanical Gardens' (Wikipedia redirects 'Cairns Botanic Gardens' here) gives -16.8991, 145.7476, about 0 m from the file point; Wikidata Q24190463: botanical garden; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "cairns-palm-cove",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Palm_Cove,_Queensland",
+    "note": "Wikipedia 'Palm Cove, Queensland' gives -16.7469, 145.6658, about 0 m from the file point; Wikidata Q7128027: suburb; Wikidata P625 is 640 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "cairns-fitzroy-island",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fitzroy_Island_(Queensland)",
+    "note": "Wikipedia 'Fitzroy Island (Queensland)' gives -16.9302, 145.9922, about 0 m from the file point; Wikidata Q5455704: island; Wikidata P625 is 900 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "cairns-crystal-cascades",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Crystal_Cascades",
+    "note": "Wikipedia 'Crystal Cascades' gives -16.9617, 145.6794, about 5 m from the file point; Wikidata Q5191148: waterfall; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "cairns-barron-falls",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Barron_Falls",
+    "note": "Wikipedia 'Barron Falls' gives -16.8331, 145.643, about 5 m from the file point; Wikidata Q38531: waterfall; Wikidata P625 is 160 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "cairns-aquarium",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cairns_Aquarium",
+    "note": "Wikipedia 'Cairns Aquarium' gives -16.9184, 145.7738, about 5 m from the file point; Wikidata Q50822227: public aquarium; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "cairns-josephine-falls",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Josephine_Falls",
+    "note": "Wikipedia 'Josephine Falls' gives -17.4294, 145.8594, about 5 m from the file point; Wikidata Q38572: waterfall; Wikidata P625 is 565 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "cairns-curtain-fig-tree",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Curtain_Fig_Tree",
+    "note": "Wikipedia 'Curtain Fig Tree' gives -17.286, 145.574, about 0 m from the file point; Wikidata Q3007781: remarkable tree; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "cairns-michaelmas-cay",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Michaelmas_and_Upolu_Cays_National_Park",
+    "note": "Wikipedia 'Michaelmas and Upolu Cays National Park' (Wikipedia redirects 'Michaelmas Cay' here) gives -16.6083, 145.9725, about 5 m from the file point; Wikidata Q477399: national park of Australia, national park; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "cairns-lake-barrine",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1800857",
+    "note": "Wikidata Q1800857 (P625, for Wikipedia 'Lake Barrine') gives -17.2503, 145.6353, about 210 m from the file point; Wikidata Q1800857: volcanic crater lake; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  }
+]

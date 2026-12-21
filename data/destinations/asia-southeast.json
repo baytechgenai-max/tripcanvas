@@ -1,0 +1,193 @@
+[
+  {
+    "id": "phuket",
+    "name": "Phuket",
+    "aliases": ["ภูเก็ต", "Phuket Town"],
+    "country": "Thailand",
+    "countryCode": "TH",
+    "region": "asia",
+    "lat": 7.8881,
+    "lon": 98.3975,
+    "timezone": "Asia/Bangkok",
+    "currency": "THB",
+    "languages": ["Thai"],
+    "airport": "HKT",
+    "tagline": "Thailand's biggest island: beaches, an old Sino-Portuguese town and boats to Phang Nga Bay.",
+    "tags": ["beach", "nightlife", "food", "adventure", "nature"],
+    "bestMonths": [11, 12, 1, 2, 3, 4],
+    "climate": {
+      "avgHighC": [30, 31, 32, 32, 31, 30, 30, 29, 29, 29, 29, 29],
+      "rainyDays": [10, 6, 9, 18, 26, 23, 22, 24, 25, 28, 26, 16]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 25, "food": 12, "transport": 5, "activities": 8 },
+      "mid": { "stay": 80, "food": 30, "transport": 10, "activities": 20 },
+      "luxury": { "stay": 280, "food": 90, "transport": 30, "activities": 60 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "phuket-old-town", "name": "Phuket Old Town", "lat": 7.8857, "lon": 98.3876, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "food", "history"], "neighborhood": "Phuket Town", "blurb": "Streets of Sino-Portuguese shophouses with cafés and a Sunday walking-street market." },
+      { "id": "phuket-big-buddha", "name": "Big Buddha", "lat": 7.8276, "lon": 98.3129, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["culture", "photography"], "neighborhood": "Chalong", "blurb": "White marble seated Buddha 45 m tall on a hilltop, with views over Chalong Bay." },
+      { "id": "phuket-wat-chalong", "name": "Wat Chalong", "lat": 7.8467, "lon": 98.3367, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["culture"], "neighborhood": "Chalong", "blurb": "The island's most important Buddhist temple, with a tall pagoda holding a relic." },
+      { "id": "phuket-patong-beach", "name": "Patong Beach", "lat": 7.8931, "lon": 98.2983, "category": "beach", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "nightlife"], "neighborhood": "Patong", "blurb": "Busy 3 km beach in front of the island's main resort town." },
+      { "id": "phuket-kata-beach", "name": "Kata Beach", "lat": 7.8204, "lon": 98.2979, "category": "beach", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "family"], "neighborhood": "Kata", "blurb": "Relaxed beach south of Patong, with surf in the monsoon months." },
+      { "id": "phuket-karon-beach", "name": "Karon Beach", "lat": 7.8611, "lon": 98.2917, "category": "beach", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach"], "neighborhood": "Karon", "blurb": "Long, wide beach of squeaky sand between Patong and Kata." },
+      { "id": "phuket-phang-nga-bay", "name": "Phang Nga Bay", "lat": 8.2833, "lon": 98.6, "category": "nature", "durationHours": 7, "costUSD": 50, "bestTime": "morning", "tags": ["nature", "adventure", "photography"], "neighborhood": "Phang Nga", "blurb": "Bay of sheer limestone islands explored by boat and sea canoe through hidden lagoons." },
+      { "id": "phuket-phi-phi-islands", "name": "Phi Phi Islands", "lat": 7.7333, "lon": 98.7667, "category": "beach", "durationHours": 8, "costUSD": 60, "bestTime": "morning", "tags": ["beach", "adventure", "nature"], "neighborhood": "Ko Phi Phi", "blurb": "Limestone islands with turquoise bays, reached by ferry or speedboat in about two hours." },
+      { "id": "phuket-kamala-beach", "name": "Kamala Beach", "lat": 7.9573, "lon": 98.283, "category": "beach", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach"], "neighborhood": "Kamala", "blurb": "Quieter west-coast beach with a fishing village at one end." },
+      { "id": "phuket-sirinat-national-park", "name": "Sirinat National Park", "lat": 8.0881, "lon": 98.2961, "category": "nature", "durationHours": 3, "costUSD": 6, "bestTime": "afternoon", "tags": ["beach", "nature"], "neighborhood": "Mai Khao", "blurb": "Beaches and mangroves in the north-west, where planes land low over Mai Khao beach." },
+      { "id": "phuket-james-bond-island", "name": "James Bond Island", "lat": 8.2744, "lon": 98.5008, "category": "nature", "durationHours": 1, "costUSD": 9, "bestTime": "morning", "tags": ["photography"], "neighborhood": "Phang Nga", "blurb": "Pair of limestone islets in Phang Nga Bay, with the needle-like Ko Tapu offshore; on most bay tours." },
+      { "id": "phuket-ko-phi-phi-le", "name": "Maya Bay", "lat": 7.6789, "lon": 98.765, "category": "beach", "durationHours": 2, "costUSD": 12, "bestTime": "morning", "tags": ["beach", "nature", "photography"], "neighborhood": "Ko Phi Phi", "blurb": "Cliff-ringed bay on Ko Phi Phi Le, open to visitors on foot with no swimming." }
+    ],
+    "tips": [
+      "From May to October the south-west monsoon brings rough seas; red flags on west-coast beaches mean no swimming.",
+      "Agree tuk-tuk and taxi fares before getting in; ride-hailing apps are usually cheaper.",
+      "Book Phang Nga Bay and Phi Phi boat trips with operators that limit numbers; Maya Bay closes for part of each year."
+    ]
+  },
+  {
+    "id": "penang",
+    "name": "Penang",
+    "aliases": ["George Town", "Pulau Pinang", "Pinang"],
+    "country": "Malaysia",
+    "countryCode": "MY",
+    "region": "asia",
+    "lat": 5.4144,
+    "lon": 100.3292,
+    "timezone": "Asia/Kuala_Lumpur",
+    "currency": "MYR",
+    "languages": ["Malay", "English", "Chinese"],
+    "airport": "PEN",
+    "tagline": "George Town's clan houses, street art and hawker food, with a hill and beaches beyond.",
+    "tags": ["food", "culture", "history", "architecture", "beach"],
+    "bestMonths": [12, 1, 2, 3],
+    "climate": {
+      "avgHighC": [30, 31, 31, 30, 30, 30, 30, 30, 29, 29, 29, 29],
+      "rainyDays": [19, 15, 23, 28, 28, 24, 23, 27, 27, 28, 30, 24]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 18, "food": 12, "transport": 3, "activities": 8 },
+      "mid": { "stay": 55, "food": 28, "transport": 6, "activities": 20 },
+      "luxury": { "stay": 220, "food": 90, "transport": 20, "activities": 50 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "penang-kek-lok-si", "name": "Kek Lok Si", "lat": 5.3995, "lon": 100.2737, "category": "temple", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "architecture"], "neighborhood": "Air Itam", "blurb": "Hillside Buddhist temple complex with a seven-storey pagoda and a huge bronze Guanyin." },
+      { "id": "penang-penang-hill", "name": "Penang Hill", "lat": 5.4244, "lon": 100.2689, "category": "viewpoint", "durationHours": 3, "costUSD": 18, "bestTime": "afternoon", "tags": ["nature", "photography"], "neighborhood": "Air Itam", "blurb": "Hill of 833 m reached by funicular, cooler than the town, with views over George Town." },
+      { "id": "penang-khoo-kongsi", "name": "Khoo Kongsi", "lat": 5.415, "lon": 100.3371, "category": "temple", "durationHours": 1, "costUSD": 2, "bestTime": "any", "tags": ["culture", "architecture", "history"], "neighborhood": "George Town", "blurb": "Ornate Chinese clan house of 1906, carved and gilded, in its own walled square." },
+      { "id": "penang-cheong-fatt-tze-mansion", "name": "Cheong Fatt Tze Mansion", "lat": 5.4214, "lon": 100.3349, "category": "landmark", "durationHours": 1, "costUSD": 4, "bestTime": "any", "tags": ["architecture", "history"], "neighborhood": "George Town", "blurb": "The \"Blue Mansion\" of a Chinese magnate, restored and shown on guided tours." },
+      { "id": "penang-fort-cornwallis", "name": "Fort Cornwallis", "lat": 5.4205, "lon": 100.3439, "category": "landmark", "durationHours": 1, "costUSD": 5, "bestTime": "any", "tags": ["history"], "neighborhood": "George Town", "blurb": "Star fort on the site where Francis Light landed in 1786." },
+      { "id": "penang-clan-jetties", "name": "Clan Jetties", "lat": 5.4131, "lon": 100.3413, "category": "neighborhood", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["culture", "photography"], "neighborhood": "George Town", "blurb": "Stilt villages of Chinese clans built out over the water on wooden jetties." },
+      { "id": "penang-peranakan-mansion", "name": "Pinang Peranakan Mansion", "lat": 5.418, "lon": 100.3412, "category": "museum", "durationHours": 1, "costUSD": 6, "bestTime": "any", "tags": ["culture", "history"], "neighborhood": "George Town", "blurb": "Green mansion filled with the furniture, jewellery and porcelain of Straits Chinese families." },
+      { "id": "penang-gurney-drive", "name": "Gurney Drive", "lat": 5.4366, "lon": 100.3126, "category": "food", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["food"], "neighborhood": "Gurney", "blurb": "Seafront promenade with one of the best-known hawker centres on the island." },
+      { "id": "penang-national-park", "name": "Penang National Park", "lat": 5.448, "lon": 100.1932, "category": "nature", "durationHours": 4, "costUSD": 12, "bestTime": "morning", "tags": ["hiking", "beach", "nature"], "neighborhood": "Teluk Bahang", "blurb": "Small national park of jungle trails to quiet beaches and a turtle beach." },
+      { "id": "penang-batu-ferringhi", "name": "Batu Ferringhi", "lat": 5.4683, "lon": 100.242, "category": "beach", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "nightlife"], "neighborhood": "Batu Ferringhi", "blurb": "Resort beach on the north coast with a night market." },
+      { "id": "penang-kapitan-keling-mosque", "name": "Kapitan Keling Mosque", "lat": 5.4167, "lon": 100.3374, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "culture"], "neighborhood": "George Town", "blurb": "Domed mosque of 1801 built by Indian Muslim traders." },
+      { "id": "penang-armenian-street", "name": "Armenian Street", "lat": 5.4147, "lon": 100.3381, "category": "neighborhood", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["art", "photography", "history"], "neighborhood": "George Town", "blurb": "Old street of shophouses known for its murals and wrought-iron street art." }
+    ],
+    "tips": [
+      "Hawker centres open at different hours; many stalls are evening-only, and Gurney Drive is busiest after dark.",
+      "The Penang Hill funicular has long queues on weekends; go on a weekday morning.",
+      "George Town is compact: walk it, or use the free CAT bus that loops the heritage zone."
+    ]
+  },
+  {
+    "id": "phnom-penh",
+    "name": "Phnom Penh",
+    "aliases": ["ភ្នំពេញ"],
+    "country": "Cambodia",
+    "countryCode": "KH",
+    "region": "asia",
+    "lat": 11.5694,
+    "lon": 104.9211,
+    "timezone": "Asia/Phnom_Penh",
+    "currency": "USD",
+    "languages": ["Khmer"],
+    "airport": "KTI",
+    "tagline": "Royal palaces and riverside life, and sobering memorials to the Khmer Rouge years.",
+    "tags": ["history", "culture", "food", "budget", "city"],
+    "bestMonths": [11, 12, 1, 2],
+    "climate": {
+      "avgHighC": [31, 33, 34, 35, 34, 33, 32, 32, 31, 30, 31, 30],
+      "rainyDays": [4, 2, 5, 13, 25, 23, 24, 25, 28, 26, 15, 6]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 15, "food": 10, "transport": 8, "activities": 20 },
+      "mid": { "stay": 50, "food": 22, "transport": 15, "activities": 30 },
+      "luxury": { "stay": 220, "food": 60, "transport": 35, "activities": 60 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "phnom-penh-royal-palace", "name": "Royal Palace and Silver Pagoda", "lat": 11.5637, "lon": 104.9308, "category": "landmark", "durationHours": 1.5, "costUSD": 10, "bestTime": "morning", "tags": ["history", "architecture", "culture"], "neighborhood": "Daun Penh", "blurb": "Royal residence of golden spires; the Silver Pagoda beside it has a floor of silver tiles." },
+      { "id": "phnom-penh-tuol-sleng", "name": "Tuol Sleng Genocide Museum", "lat": 11.5494, "lon": 104.9178, "category": "museum", "durationHours": 2, "costUSD": 5, "bestTime": "morning", "tags": ["history"], "neighborhood": "Tuol Svay Prey", "blurb": "Former school used as the S-21 prison by the Khmer Rouge, now a museum of its victims." },
+      { "id": "phnom-penh-choeung-ek", "name": "Choeung Ek", "lat": 11.4844, "lon": 104.902, "category": "landmark", "durationHours": 2, "costUSD": 6, "bestTime": "morning", "tags": ["history"], "neighborhood": "Dangkao", "blurb": "The best known of the Killing Fields, with a memorial stupa of skulls; 15 km south of the centre." },
+      { "id": "phnom-penh-national-museum", "name": "National Museum of Cambodia", "lat": 11.5658, "lon": 104.929, "category": "museum", "durationHours": 1.5, "costUSD": 10, "bestTime": "afternoon", "tags": ["history", "art"], "neighborhood": "Daun Penh", "blurb": "Khmer sculpture from the Angkor era and earlier, in a red pavilion around a garden." },
+      { "id": "phnom-penh-wat-phnom", "name": "Wat Phnom", "lat": 11.5761, "lon": 104.9231, "category": "temple", "durationHours": 0.5, "costUSD": 1, "bestTime": "any", "tags": ["history", "culture"], "neighborhood": "Daun Penh", "blurb": "Temple on the small hill that gave the city its name." },
+      { "id": "phnom-penh-central-market", "name": "Central Market", "lat": 11.5694, "lon": 104.9211, "category": "market", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["shopping", "food", "architecture"], "neighborhood": "Daun Penh", "blurb": "Art Deco market hall of 1937 under a great yellow dome." },
+      { "id": "phnom-penh-independence-monument", "name": "Independence Monument", "lat": 11.5564, "lon": 104.9281, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "evening", "tags": ["history", "architecture"], "neighborhood": "Chamkar Mon", "blurb": "Lotus-shaped stupa of 1958 marking independence from France, lit at night." },
+      { "id": "phnom-penh-sisowath-quay", "name": "Sisowath Quay", "lat": 11.5667, "lon": 104.932, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["food", "nightlife"], "neighborhood": "Daun Penh", "blurb": "Riverside promenade of bars and restaurants where the Tonle Sap meets the Mekong." },
+      { "id": "phnom-penh-wat-ounalom", "name": "Wat Ounalom", "lat": 11.5681, "lon": 104.9297, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["culture"], "neighborhood": "Daun Penh", "blurb": "Centre of Cambodian Buddhism, founded in the fifteenth century, on the riverfront." },
+      { "id": "phnom-penh-oudong", "name": "Oudong", "lat": 11.8239, "lon": 104.7425, "category": "landmark", "durationHours": 4, "costUSD": 0, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Kandal", "blurb": "Former royal capital on a hill crowned with stupas, about an hour north." },
+      { "id": "phnom-penh-phnom-tamao", "name": "Phnom Tamao Wildlife Rescue Centre", "lat": 11.3006, "lon": 104.8011, "category": "experience", "durationHours": 4, "costUSD": 10, "bestTime": "morning", "tags": ["wildlife", "family"], "neighborhood": "Takeo", "blurb": "Rescue centre for animals taken from traffickers, including tigers, elephants and gibbons." },
+      { "id": "phnom-penh-wat-langka", "name": "Wat Langka", "lat": 11.5557, "lon": 104.9273, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "evening", "tags": ["culture", "wellness"], "neighborhood": "Chamkar Mon", "blurb": "Temple near the Independence Monument that holds free evening meditation sessions." },
+      { "id": "phnom-penh-olympic-stadium", "name": "Olympic Stadium", "lat": 11.5583, "lon": 104.9119, "category": "landmark", "durationHours": 1, "costUSD": 1, "bestTime": "evening", "tags": ["architecture", "wellness"], "neighborhood": "Prampi Makara", "blurb": "Modernist stadium of 1964 by Vann Molyvann, where locals exercise at dusk." }
+    ],
+    "tips": [
+      "US dollars are used everywhere alongside riel; small change comes back in riel.",
+      "Visit Tuol Sleng and Choeung Ek on the same day, with the audio guides; both are harrowing.",
+      "Dress with shoulders and knees covered for the Royal Palace and Silver Pagoda."
+    ]
+  },
+  {
+    "id": "yogyakarta",
+    "name": "Yogyakarta",
+    "aliases": ["Jogja", "Jogjakarta", "Yogya"],
+    "country": "Indonesia",
+    "countryCode": "ID",
+    "region": "asia",
+    "lat": -7.8014,
+    "lon": 110.3644,
+    "timezone": "Asia/Jakarta",
+    "currency": "IDR",
+    "languages": ["Indonesian", "Javanese"],
+    "airport": "YIA",
+    "tagline": "Java's cultural capital, with the temples of Borobudur and Prambanan and a living sultan's palace.",
+    "tags": ["culture", "history", "art", "nature", "budget"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [29, 29, 30, 30, 31, 30, 30, 31, 31, 31, 30, 29],
+      "rainyDays": [29, 27, 29, 27, 18, 15, 10, 9, 14, 21, 27, 28]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 25, "food": 12, "transport": 8, "activities": 10 },
+      "mid": { "stay": 80, "food": 30, "transport": 20, "activities": 25 },
+      "luxury": { "stay": 350, "food": 90, "transport": 50, "activities": 80 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "yogyakarta-borobudur", "name": "Borobudur", "lat": -7.608, "lon": 110.204, "category": "temple", "durationHours": 4, "costUSD": 25, "bestTime": "morning", "tags": ["history", "culture", "photography"], "neighborhood": "Magelang", "blurb": "Ninth-century Buddhist monument of stacked terraces and 72 stupas, the largest in the world." },
+      { "id": "yogyakarta-prambanan", "name": "Prambanan", "lat": -7.7522, "lon": 110.4917, "category": "temple", "durationHours": 3, "costUSD": 25, "bestTime": "afternoon", "tags": ["history", "architecture", "photography"], "neighborhood": "Prambanan", "blurb": "Ninth-century Hindu temple compound of soaring spires, with the Ramayana ballet on summer nights." },
+      { "id": "yogyakarta-kraton", "name": "Kraton", "lat": -7.8057, "lon": 110.3641, "category": "landmark", "durationHours": 1.5, "costUSD": 1, "bestTime": "morning", "tags": ["history", "culture", "music"], "neighborhood": "Kraton", "blurb": "Palace of the reigning sultan, with pavilions, gamelan music and dance performances in the morning." },
+      { "id": "yogyakarta-taman-sari", "name": "Taman Sari", "lat": -7.8102, "lon": 110.3589, "category": "landmark", "durationHours": 1, "costUSD": 1, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Kraton", "blurb": "Ruined pleasure garden and bathing pools of the sultans, with an underground mosque." },
+      { "id": "yogyakarta-malioboro", "name": "Malioboro", "lat": -7.7934, "lon": 110.3657, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["shopping", "food"], "neighborhood": "Malioboro", "blurb": "Main shopping street of batik stalls and street food, busiest at night." },
+      { "id": "yogyakarta-ratu-boko", "name": "Ratu Boko", "lat": -7.77, "lon": 110.4889, "category": "landmark", "durationHours": 2, "costUSD": 25, "bestTime": "evening", "tags": ["history", "photography"], "neighborhood": "Prambanan", "blurb": "Hilltop ruins of a gateway and palace, popular at sunset." },
+      { "id": "yogyakarta-mount-merapi", "name": "Mount Merapi", "lat": -7.5414, "lon": 110.4461, "category": "nature", "durationHours": 4, "costUSD": 35, "bestTime": "morning", "tags": ["adventure", "nature"], "neighborhood": "Kaliurang", "blurb": "Indonesia's most active volcano; jeep tours run on its lower slopes." },
+      { "id": "yogyakarta-kotagede", "name": "Kotagede", "lat": -7.8179, "lon": 110.3954, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["history", "shopping"], "neighborhood": "Kotagede", "blurb": "Old capital of the Mataram kingdom, known for its silversmiths and royal graves." },
+      { "id": "yogyakarta-parangtritis", "name": "Parangtritis Beach", "lat": -8.0167, "lon": 110.35, "category": "beach", "durationHours": 3, "costUSD": 1, "bestTime": "evening", "tags": ["beach", "photography"], "neighborhood": "Bantul", "blurb": "Grey-sand beach with dunes on the south coast, for sunsets; the surf is too rough to swim." },
+      { "id": "yogyakarta-mendut", "name": "Mendut", "lat": -7.6048, "lon": 110.2301, "category": "temple", "durationHours": 0.5, "costUSD": 1, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Magelang", "blurb": "Small temple near Borobudur with three great stone Buddhas inside." },
+      { "id": "yogyakarta-beringharjo-market", "name": "Beringharjo Market", "lat": -7.7989, "lon": 110.3654, "category": "market", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["shopping", "food"], "neighborhood": "Malioboro", "blurb": "The city's main market, with floors of batik, spices and herbs." },
+      { "id": "yogyakarta-ullen-sentalu", "name": "Ullen Sentalu Museum", "lat": -7.598, "lon": 110.4232, "category": "museum", "durationHours": 1.5, "costUSD": 5, "bestTime": "any", "tags": ["culture", "art", "history"], "closedDays": [1], "neighborhood": "Kaliurang", "blurb": "Museum of Javanese court culture on the slopes of Merapi, seen on guided tours." },
+      { "id": "yogyakarta-sonobudoyo", "name": "Sonobudoyo Museum", "lat": -7.8018, "lon": 110.364, "category": "museum", "durationHours": 1, "costUSD": 1, "bestTime": "any", "tags": ["culture", "art"], "neighborhood": "Kraton", "blurb": "Javanese arts museum with shadow puppets, masks and krises; evening wayang shows." },
+      { "id": "yogyakarta-plaosan", "name": "Plaosan", "lat": -7.7403, "lon": 110.5044, "category": "temple", "durationHours": 1, "costUSD": 3, "bestTime": "afternoon", "tags": ["history", "photography"], "neighborhood": "Prambanan", "blurb": "Twin Buddhist temples near Prambanan, quiet and finely carved." }
+    ],
+    "tips": [
+      "Climbing Borobudur's upper terraces is limited to small timed groups with a guide; book the climb ticket ahead.",
+      "Start Borobudur at opening and Prambanan in the late afternoon; they are about 1.5 hours apart by road.",
+      "The rainy season runs from about November to March, with heavy afternoon storms."
+    ]
+  }
+]

@@ -2722,6 +2722,796 @@
      }
     }
    }
+  },
+  "phuket": {
+   "centre": {
+    "source": "https://www.wikidata.org/wiki/Q844430",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=7.8881&longitude=98.3975&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 13
+   },
+   "dailyCost": {
+    "anchor": "bangkok",
+    "factor": 1
+   },
+   "sights": {
+    "phuket-old-town": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Phuket_Old_Town",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "phuket-big-buddha": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Phuket_Big_Buddha",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "phuket-wat-chalong": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Wat_Chalong",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "phuket-patong-beach": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Patong",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "phuket-kata-beach": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q14220372",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "phuket-karon-beach": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Karon_Beach",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "phuket-phang-nga-bay": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Phang_Nga_Bay",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "boat and canoe day tour"
+     }
+    },
+    "phuket-phi-phi-islands": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Phi_Phi_Islands",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "ferry or speedboat day trip"
+     }
+    },
+    "phuket-kamala-beach": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kamala_Beach",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "phuket-sirinat-national-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sirinat_National_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "national park fee"
+     }
+    },
+    "phuket-james-bond-island": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Khao_Phing_Kan",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "national park fee, on a bay tour"
+     }
+    },
+    "phuket-ko-phi-phi-le": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ko_Phi_Phi_Le",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "national park fee"
+     }
+    }
+   }
+  },
+  "penang": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/George_Town,_Penang",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=5.4144&longitude=100.3292&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 8
+   },
+   "dailyCost": {
+    "anchor": "kuala-lumpur",
+    "factor": 1
+   },
+   "sights": {
+    "penang-kek-lok-si": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kek_Lok_Si",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "grounds free; pagoda and lift extra"
+     }
+    },
+    "penang-penang-hill": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Penang_Hill",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "funicular return, foreign visitor"
+     }
+    },
+    "penang-khoo-kongsi": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Khoo_Kongsi",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/George_Town_(Malaysia)",
+      "revision": 5435473,
+      "listing": "Leong San Tong Khoo Kongsi",
+      "listingLastEdit": "2018-09-05",
+      "listedPrice": "RM10 for adults, RM1 for children between the ages of 5 and 12, and free for children below 5",
+      "local": "10 MYR"
+     }
+    },
+    "penang-cheong-fatt-tze-mansion": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cheong_Fatt_Tze_Mansion",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/George_Town_(Malaysia)",
+      "revision": 5435473,
+      "listing": "Cheong Fatt Tze Mansion",
+      "listingLastEdit": "2018-09-09",
+      "listedPrice": "RM16 for adults and RM8 for children below 12",
+      "local": "16 MYR"
+     }
+    },
+    "penang-fort-cornwallis": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fort_Cornwallis",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/George_Town_(Malaysia)",
+      "revision": 5435473,
+      "listing": "Fort Cornwallis",
+      "listingLastEdit": "2018-09-05",
+      "listedPrice": "RM20 for adults (RM10 for Malaysian citizens) and RM10 for children (RM5 for Malaysian citizens)",
+      "local": "20 MYR"
+     }
+    },
+    "penang-clan-jetties": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Clan_Jetties",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "penang-peranakan-mansion": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Pinang_Peranakan_Mansion",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/George_Town_(Malaysia)",
+      "revision": 5435473,
+      "listing": "Pinang Peranakan Mansion",
+      "listingLastEdit": "2024-08-29",
+      "listedPrice": "RM25 for adults, RM 12 (6-12 years), free for children below 6",
+      "local": "25 MYR"
+     }
+    },
+    "penang-gurney-drive": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Gurney_Drive,_George_Town",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "penang-national-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Penang_National_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Batu_Ferringhi",
+      "revision": 5450959,
+      "listing": "Penang National Park",
+      "listingLastEdit": "2023-03-03",
+      "listedPrice": "Entrance is 50RM for non-Malaysian adults",
+      "local": "50 MYR",
+      "note": "non-Malaysian adults"
+     }
+    },
+    "penang-batu-ferringhi": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Batu_Ferringhi",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "penang-kapitan-keling-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kapitan_Keling_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "penang-armenian-street": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Armenian_Street,_George_Town",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "phnom-penh": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Phnom_Penh",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=11.5694&longitude=104.9211&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 14
+   },
+   "dailyCost": {
+    "anchor": "siem-reap",
+    "factor": 1
+   },
+   "sights": {
+    "phnom-penh-royal-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Royal_Palace_of_Cambodia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Phnom_Penh",
+      "revision": 5464476,
+      "listing": "The Royal Palace and Silver Pagoda",
+      "listingLastEdit": "2020-02-01",
+      "listedPrice": "US$10",
+      "local": "10 USD"
+     }
+    },
+    "phnom-penh-tuol-sleng": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tuol_Sleng_Genocide_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Phnom_Penh",
+      "revision": 5464476,
+      "listing": "Tuol Sleng Genocide Museum (S-21 Prison)",
+      "listingLastEdit": "2020-01-31",
+      "listedPrice": "US$5 entrance and US$5 more for audio tour or guided tour (please, get the audio tour, you'll get a more complete experience).",
+      "local": "5 USD",
+      "note": "audio guide 5 USD more"
+     }
+    },
+    "phnom-penh-choeung-ek": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1075734",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Phnom_Penh",
+      "revision": 5464476,
+      "listing": "The Killing Fields of Choeung Ek",
+      "listingLastEdit": "2024-04-05",
+      "listedPrice": "US$6, including audio tour (not sold separately)",
+      "local": "6 USD",
+      "note": "audio tour included"
+     }
+    },
+    "phnom-penh-national-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Museum_of_Cambodia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Phnom_Penh",
+      "revision": 5464476,
+      "listing": "The National Museum of Cambodia",
+      "listingLastEdit": "2020-01-30",
+      "listedPrice": "US$10, youth US$5",
+      "local": "10 USD"
+     }
+    },
+    "phnom-penh-wat-phnom": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Wat_Phnom",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Phnom_Penh",
+      "revision": 5464476,
+      "listing": "Wat Phnom",
+      "listingLastEdit": "2024-04-05",
+      "listedPrice": "US$1 for foreigners",
+      "local": "1 USD"
+     }
+    },
+    "phnom-penh-central-market": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Central_Market_(Phnom_Penh)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "phnom-penh-independence-monument": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Independence_Monument_(Cambodia)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "phnom-penh-sisowath-quay": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q7530912",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "phnom-penh-wat-ounalom": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Wat_Ounalom",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "phnom-penh-oudong": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Oudong",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "phnom-penh-phnom-tamao": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Phnom_Tamao_Wildlife_Rescue_Centre",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "phnom-penh-wat-langka": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Wat_Langka",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "phnom-penh-olympic-stadium": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Olympic_Stadium_(Phnom_Penh)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Phnom_Penh",
+      "revision": 5464476,
+      "listing": "Olympic Stadium",
+      "listingLastEdit": null,
+      "listedPrice": "6,000 riel to get in, 500 riel to check your things",
+      "local": "6000 KHR"
+     }
+    }
+   }
+  },
+  "yogyakarta": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Yogyakarta",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-7.8014&longitude=110.3644&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 110
+   },
+   "dailyCost": {
+    "anchor": "bali",
+    "factor": 1
+   },
+   "sights": {
+    "yogyakarta-borobudur": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Borobudur",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "foreign visitor ground ticket"
+     }
+    },
+    "yogyakarta-prambanan": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Prambanan",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "foreign visitor"
+     }
+    },
+    "yogyakarta-kraton": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kraton_Ngayogyakarta_Hadiningrat",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Yogyakarta",
+      "revision": 5433198,
+      "listing": "Kraton Yogyakarta",
+      "listingLastEdit": "2024-04-19",
+      "listedPrice": "The Residence: Rp25,000 (non-Indonesian resident) or Rp10,000 (Indonesian resident), Rp1,000 extra for a photo. You might be offered a trip to the 'sultan's servants' batik workshop'. '''This is a scam that will only bring you to a regular batik shop with inflated prices'''",
+      "local": "25000 IDR",
+      "note": "non-resident"
+     }
+    },
+    "yogyakarta-taman-sari": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Taman_Sari_(Yogyakarta)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Yogyakarta",
+      "revision": 5433198,
+      "listing": "Water Castle",
+      "listingLastEdit": "2024-04-20",
+      "listedPrice": "Foreigners adult Rp25,000, child 20,000, domestic adult 15,000, children 10,000. Photo session like prewedding Rp150,000-500,000. Entrance fee does not cover the guide, who will expect tips",
+      "local": "25000 IDR",
+      "note": "foreign adult"
+     }
+    },
+    "yogyakarta-malioboro": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Jalan_Malioboro",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "yogyakarta-ratu-boko": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ratu_Boko",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Prambanan",
+      "revision": 5414927,
+      "quote": "Kraton Ratu Boko listing: entry is separately charged >10 years old: US$25",
+      "local": "25 USD"
+     }
+    },
+    "yogyakarta-mount-merapi": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mount_Merapi",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "jeep tour"
+     }
+    },
+    "yogyakarta-kotagede": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kotagede",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "yogyakarta-parangtritis": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Parangtritis",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "beach entry fee"
+     }
+    },
+    "yogyakarta-mendut": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q2746626",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "yogyakarta-beringharjo-market": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q13095806",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "yogyakarta-ullen-sentalu": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ullen_Sentalu_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Mount_Merapi",
+      "revision": 5453311,
+      "listing": "Ullen Sentalu Museum",
+      "listingLastEdit": "2022-11-25",
+      "listedPrice": "Rp50,000-Rp100,000",
+      "local": "100000 IDR",
+      "note": "upper end of the listed Rp50,000-100,000 range"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Mount_Merapi",
+      "revision": 5453311,
+      "listing": "Ullen Sentalu Museum",
+      "listingLastEdit": "2022-11-25",
+      "hours": "Tue-Sun 08:30-16:00"
+     }
+    },
+    "yogyakarta-sonobudoyo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sonobudoyo_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Yogyakarta",
+      "revision": 5433198,
+      "listing": "Sonobudoyo Museum",
+      "listingLastEdit": "2024-04-19",
+      "listedPrice": "Museum: foreigners Rp20,000, adult Rp10,000, children Rp5,000; performances: foreigners Rp50,000, domestic Rp20,000",
+      "local": "20000 IDR",
+      "note": "foreign visitor"
+     }
+    },
+    "yogyakarta-plaosan": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Plaosan",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Prambanan",
+      "revision": 5414927,
+      "listing": "Candi Plaosan",
+      "listingLastEdit": "2024-04-25",
+      "listedPrice": "Foreigner Rp 50,000, domestic adult Rp 10,000, children Rp 2,000",
+      "local": "50000 IDR",
+      "note": "foreign visitor"
+     }
+    }
+   }
+  },
+  "cairns": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Cairns",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-16.92&longitude=145.78&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 8
+   },
+   "dailyCost": {
+    "anchor": "melbourne",
+    "factor": 1
+   },
+   "sights": {
+    "cairns-green-island": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1430284",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "return boat"
+     }
+    },
+    "cairns-kuranda-scenic-railway": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kuranda_Scenic_Railway",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "one way"
+     }
+    },
+    "cairns-skyrail": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1423898",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "one way"
+     }
+    },
+    "cairns-mossman-gorge": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mossman_Gorge,_Queensland",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "shuttle"
+     }
+    },
+    "cairns-botanic-gardens": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Flecker_Botanical_Gardens",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Cairns",
+      "revision": 5396330,
+      "listing": "Cairns Botanic Gardens",
+      "listingLastEdit": null,
+      "listedPrice": "Free",
+      "local": "0 AUD"
+     }
+    },
+    "cairns-palm-cove": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Palm_Cove,_Queensland",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "cairns-fitzroy-island": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fitzroy_Island_(Queensland)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "return ferry"
+     }
+    },
+    "cairns-crystal-cascades": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Crystal_Cascades",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "cairns-barron-falls": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Barron_Falls",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "cairns-aquarium": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cairns_Aquarium",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "cairns-josephine-falls": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Josephine_Falls",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "cairns-curtain-fig-tree": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Curtain_Fig_Tree",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "cairns-michaelmas-cay": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Michaelmas_and_Upolu_Cays_National_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "snorkel day cruise"
+     }
+    },
+    "cairns-lake-barrine": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lake_Barrine",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
   }
  }
 }
