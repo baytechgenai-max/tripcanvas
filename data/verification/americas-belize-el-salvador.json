@@ -1,0 +1,212 @@
+[
+  {
+    "id": "belize-city-altun-ha",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Altun_Ha",
+    "note": "Wikipedia 'Altun Ha' gives 17.764, -88.3471, about 5 m from the file point; Wikidata Q446176: archaeological site, protected area, Maya site in Belize‎; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "belize-city-belize-zoo",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Belize_Zoo",
+    "note": "Wikipedia 'Belize Zoo' gives 17.3549, -88.5539, about 5 m from the file point; Wikidata Q260740: zoo; Wikidata P625 is 465 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "belize-city-baboon-sanctuary",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Community_Baboon_Sanctuary",
+    "note": "Wikipedia 'Community Baboon Sanctuary' gives 17.556, -88.535, about 5 m from the file point; Wikidata Q14206836: protected area, association; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "belize-city-caye-caulker",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Caye_Caulker",
+    "note": "Wikipedia 'Caye Caulker' gives 17.7425, -88.025, about 0 m from the file point; Wikidata Q1051967: island, village; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "belize-city-ambergris-caye",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ambergris_Caye",
+    "note": "Wikipedia 'Ambergris Caye' gives 18.0139, -87.931, about 5 m from the file point; Wikidata Q457186: island; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "belize-city-hol-chan",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hol_Chan_Marine_Reserve",
+    "note": "Wikipedia 'Hol Chan Marine Reserve' gives 17.869, -88.003, about 0 m from the file point; Wikidata Q5878464: protected area; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "belize-city-st-johns-cathedral",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/St._John's_Cathedral_(Belize_City)",
+    "note": "Wikipedia 'St. John's Cathedral (Belize City)' gives 17.4886, -88.1878, about 5 m from the file point; Wikidata Q4163413: Anglican or Episcopal cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "belize-city-museum-of-belize",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/259179297",
+    "note": "OpenStreetMap way 259179297 'Museum of Belize' (tourism=museum) gives 17.4981, -88.1835, about 15 m from the file point; OSM wikidata tag Q16979616; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-22, unconfirmed): Wikidata Q16979616 (P625, for Wikipedia 'Museum of Belize') gives 17.498, -88.1835, about 5 m from the file point; Wikidata Q16979616: national museum, history museum; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged."
+  },
+  {
+    "id": "belize-city-government-house",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Government_House,_Belize",
+    "note": "Wikipedia 'Government House, Belize' gives 17.4883, -88.1867, about 5 m from the file point; Wikidata Q5588870: fixed construction; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "belize-city-great-blue-hole",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Great_Blue_Hole",
+    "note": "Wikipedia 'Great Blue Hole' gives 17.3153, -87.5344, about 5 m from the file point; Wikidata Q86486: blue hole, natural monument; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "belize-city-half-moon-caye",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Half_Moon_Caye",
+    "note": "Wikipedia 'Half Moon Caye' gives 17.2047, -87.5364, about 0 m from the file point; Wikidata Q5641714: island; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "belize-city-lamanai",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lamanai",
+    "note": "Wikipedia 'Lamanai' gives 17.7525, -88.6544, about 5 m from the file point; Wikidata Q968562: archaeological site, protected area, Maya site in Belize‎; Wikidata P625 is 1.3 km from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "belize-city-crooked-tree",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Crooked_Tree_Wildlife_Sanctuary",
+    "note": "Wikipedia 'Crooked Tree Wildlife Sanctuary' gives 17.724, -88.543, about 0 m from the file point; Wikidata Q5187869: protected area; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "belize-city-goffs-caye",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Goff's_Caye",
+    "note": "Wikipedia 'Goff's Caye' gives 17.3489, -88.0372, about 5 m from the file point; Wikidata Q5577246: island; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "san-salvador-joya-de-ceren",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Joya_de_Cer%C3%A9n",
+    "note": "Wikipedia 'Joya de Cerén' gives 13.8275, -89.3561, about 0 m from the file point; Wikidata Q27985: archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "san-salvador-san-andres",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/San_Andr%C3%A9s_(El_Salvador)",
+    "note": "Wikipedia 'San Andrés (El Salvador)' gives 13.8006, -89.3894, about 5 m from the file point; Wikidata Q139853051; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "san-salvador-tazumal",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q690372",
+    "note": "Wikidata Q690372 (P625, for Wikipedia 'Tazumal') gives 13.9796, -89.6744, about 5 m from the file point; Wikidata Q690372: archaeological site; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "san-salvador-santa-ana-volcano",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Santa_Ana_Volcano",
+    "note": "Wikipedia 'Santa Ana Volcano' gives 13.853, -89.63, about 0 m from the file point; Wikidata Q1049338: stratovolcano; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "san-salvador-izalco-volcano",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Izalco_(volcano)",
+    "note": "Wikipedia 'Izalco (volcano)' gives 13.813, -89.633, about 0 m from the file point; Wikidata Q1049619: stratovolcano; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "san-salvador-cerro-verde",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Los_Volcanes_National_Park",
+    "note": "Wikipedia 'Los Volcanes National Park' (Wikipedia redirects 'Cerro Verde National Park' here) gives 13.8272, -89.6233, about 0 m from the file point; Wikidata Q25047797: national park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "san-salvador-lake-coatepeque",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Coatepeque Caldera' (Wikipedia redirects 'Lake Coatepeque' here) gives 13.87, -89.55, about 0 m from the file point; Wikidata Q3045228: lake, mountain; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Lake Coatepeque, San Salvador\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "san-salvador-metropolitan-cathedral",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Metropolitan_Cathedral_of_San_Salvador",
+    "note": "Wikipedia 'Metropolitan Cathedral of San Salvador' gives 13.6983, -89.1908, about 0 m from the file point; Wikidata Q2942929: cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "san-salvador-national-palace",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Palace_(El_Salvador)",
+    "note": "Wikipedia 'National Palace (El Salvador)' gives 13.6975, -89.1917, about 5 m from the file point; Wikidata Q6057757: building of public administration; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "san-salvador-suchitoto",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2779509",
+    "note": "Wikidata Q2779509 (P625, for Wikipedia 'Suchitoto') gives 13.9367, -89.0259, about 880 m from the file point; Wikidata Q2779509: district of El Salvador; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "san-salvador-cihuatan",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cihuat%C3%A1n",
+    "note": "Wikipedia 'Cihuatán' gives 13.981, -89.165, about 0 m from the file point; Wikidata Q5769252: archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "san-salvador-lake-ilopango",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/3553081",
+    "note": "OpenStreetMap relation 3553081 'Lago de Ilopango' (also named 'Lake Ilopango') (water=lake) gives 13.6694, -89.0491, about 120 m from the file point; OSM wikidata tag Q14638420; within the 3.0 km tolerance for a large area (town, island, park, mountain). Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-22, unconfirmed): Wikipedia 'Lake Ilopango' gives 13.67, -89.05, about 0 m from the file point; Wikidata Q14638420: lake; Wikidata P625 is 370 m from the Wikipedia point; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged."
+  },
+  {
+    "id": "san-salvador-panchimalco",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q927563",
+    "note": "Wikidata Q927563 (P625, for Wikipedia 'Panchimalco') gives 13.6114, -89.1794, about 720 m from the file point; Wikidata Q927563: district of El Salvador; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "san-salvador-museo-palabra-imagen",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museo_de_la_Palabra_y_la_Imagen",
+    "note": "Wikipedia 'Museo de la Palabra y la Imagen' gives 13.7093, -89.2049, about 0 m from the file point; Wikidata Q1541926: history museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "san-salvador-divino-salvador",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Monumento_al_Divino_Salvador_del_Mundo",
+    "note": "Wikipedia 'Monumento al Divino Salvador del Mundo' gives 13.7014, -89.2244, about 5 m from the file point; Wikidata Q4352971: sculpture; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "san-salvador-juayua",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1006979",
+    "note": "Wikidata Q1006979 (P625, for Wikipedia 'Juayúa') gives 13.8432, -89.7465, about 1.8 km from the file point; Wikidata Q1006979: district of El Salvador, human settlement, municipality; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  }
+]

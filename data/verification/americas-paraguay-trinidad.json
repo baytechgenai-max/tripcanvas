@@ -1,0 +1,212 @@
+[
+  {
+    "id": "asuncion-panteon-nacional",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Pantheon_of_the_Heroes",
+    "note": "Wikipedia 'National Pantheon of the Heroes' (Wikipedia redirects 'Panteón Nacional de los Héroes' here) gives -25.2822, -57.6352, about 0 m from the file point; Wikidata Q3500546: church building, mausoleum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "asuncion-palacio-de-lopez",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Palacio_de_los_L%C3%B3pez",
+    "note": "Wikipedia 'Palacio de los López' gives -25.2776, -57.6376, about 5 m from the file point; Wikidata Q3298842: presidential palace; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "asuncion-casa-independencia",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Casa_de_la_Independencia_Museum",
+    "note": "Wikipedia 'Casa de la Independencia Museum' (matched by a reviewed alias: 'Casa de la Independencia Museum') gives -25.2806, -57.6362, about 0 m from the file point; Wikidata Q3300187: museum, historic house museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "asuncion-asuncion-cathedral",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Asunci%C3%B3n_Cathedral",
+    "note": "Wikipedia 'Asunción Cathedral' (matched by a reviewed alias: 'Asunción Cathedral') gives -25.2816, -57.6324, about 0 m from the file point; Wikidata Q23890126: Catholic cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "asuncion-costanera",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q19788663",
+    "note": "Wikidata Q19788663 (P625, for Wikipedia 'Costanera de Asunción') (matched by a reviewed alias: 'Costanera de Asunción') gives -25.2761, -57.638, about 0 m from the file point; Wikidata Q19788663: avenue; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "asuncion-jardin-botanico",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Botanical_Garden_and_Zoo_of_Asunci%C3%B3n",
+    "note": "Wikipedia 'Botanical Garden and Zoo of Asunción' (matched by a reviewed alias: 'Botanical Garden and Zoo of Asunción') gives -25.2488, -57.5731, about 5 m from the file point; Wikidata Q9010970: botanical garden; Wikidata P625 is 280 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "asuncion-museo-del-barro",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/323556672",
+    "note": "OpenStreetMap way 323556672 'Museo del Barro' (building=museum) gives -25.2817, -57.5593, about 20 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-22, unconfirmed): Wikidata Q9047096 (P625, for Wikipedia 'Museo del Barro') gives -25.2815, -57.5593, about 5 m from the file point; Wikidata Q9047096: museum; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged."
+  },
+  {
+    "id": "asuncion-mburuvicha-roga",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mburuvicha_R%C3%B3ga",
+    "note": "Wikipedia 'Mburuvicha Róga' gives -25.2931, -57.6011, about 0 m from the file point; Wikidata Q1122614: house; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "asuncion-nu-guasu",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/%C3%91u_Guas%C3%BA_Park",
+    "note": "Wikipedia 'Ñu Guasú Park' gives -25.2644, -57.5361, about 5 m from the file point; Wikidata Q3646777: park; Wikidata P625 is 119.1 km from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "asuncion-aregua",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Aregu%C3%A1",
+    "note": "Wikipedia 'Areguá' gives -25.2953, -57.4147, about 5 m from the file point; Wikidata Q135975: municipality of Paraguay, city; Wikidata P625 is 570 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "asuncion-itaugua",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Itauguá' gives -25.3833, -57.3333, about 5 m from the file point; Wikidata Q1093634: municipality of Paraguay; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Itauguá, Asunción\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "asuncion-luque",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Luque",
+    "note": "Wikipedia 'Luque' gives -25.27, -57.4872, about 0 m from the file point; Wikidata Q946497: municipality of Paraguay, human settlement; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "asuncion-san-lorenzo",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q938739",
+    "note": "Wikidata Q938739 (P625, for Wikipedia 'San Lorenzo, Paraguay') gives -25.3431, -57.5094, about 1.1 km from the file point; Wikidata Q938739: city, human settlement, municipality of Paraguay; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "asuncion-san-bernardino",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/San_Bernardino,_Paraguay",
+    "note": "Wikipedia 'San Bernardino, Paraguay' gives -25.3106, -57.2961, about 5 m from the file point; Wikidata Q388644: municipality of Paraguay, town; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "asuncion-caacupe",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q135959",
+    "note": "Wikidata Q135959 (P625, for Wikipedia 'Caacupé') gives -25.3861, -57.1408, about 5 m from the file point; Wikidata Q135959: municipality of Paraguay, town; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "port-of-spain-queens-park-savannah",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Queen's_Park_Savannah",
+    "note": "Wikipedia 'Queen's Park Savannah' gives 10.6693, -61.5141, about 0 m from the file point; Wikidata Q7270070: park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "port-of-spain-magnificent-seven",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)",
+    "note": "Wikipedia 'Magnificent Seven (Port of Spain)' gives 10.671, -61.519, about 0 m from the file point; Wikidata Q20828956: mansion; Wikidata P625 is 120 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "port-of-spain-caroni-swamp",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Caroni_Swamp",
+    "note": "Wikipedia 'Caroni Swamp' gives 10.5914, -61.464, about 5 m from the file point; Wikidata Q3848108: swamp; Wikidata P625 is 955 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "port-of-spain-pitch-lake",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pitch_Lake",
+    "note": "Wikipedia 'Pitch Lake' gives 10.2325, -61.6281, about 5 m from the file point; Wikidata Q717351: tar pit; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "port-of-spain-emperor-valley-zoo",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Emperor_Valley_Zoo",
+    "note": "Wikipedia 'Emperor Valley Zoo' gives 10.6742, -61.5187, about 0 m from the file point; Wikidata Q2198266: zoo; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "port-of-spain-mount-st-benedict",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mount_Saint_Benedict",
+    "note": "Wikipedia 'Mount Saint Benedict' gives 10.6628, -61.3964, about 0 m from the file point; Wikidata Q6923390: monastery; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "port-of-spain-lopinot",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Lopinot' gives 10.6833, -61.3167, about 5 m from the file point; Wikidata Q6678625: town; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Lopinot, Port of Spain\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "port-of-spain-temple-in-the-sea",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Temple_in_the_Sea",
+    "note": "Wikipedia 'Temple in the Sea' gives 10.4817, -61.4755, about 5 m from the file point; Wikidata Q27964107: Hindu temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "port-of-spain-napa",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Academy_for_the_Performing_Arts",
+    "note": "Wikipedia 'National Academy for the Performing Arts' (matched by a reviewed alias: 'National Academy for the Performing Arts') gives 10.657, -61.5098, about 0 m from the file point; Wikidata Q134274222: building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "port-of-spain-asa-wright",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikidata Q4803181 (P625, for Wikipedia 'Asa Wright Nature Centre') gives 10.7179, -61.2985, about 2.0 km from the file point; Wikidata Q4803181: park; outside the 1.0 km tolerance. Value left unchanged; needs review. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Asa Wright Nature Centre, Port of Spain\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "port-of-spain-cathedral-immaculate-conception",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cathedral_of_the_Immaculate_Conception_(Port_of_Spain)",
+    "note": "Wikipedia 'Cathedral of the Immaculate Conception (Port of Spain)' gives 10.6499, -61.5068, about 0 m from the file point; Wikidata Q16825924: cathedral, minor basilica; Wikidata P625 is 3.0 km from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "port-of-spain-holy-trinity-cathedral",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Port_of_Spain",
+    "note": "Wikipedia 'Holy Trinity Cathedral, Port of Spain' gives 10.6523, -61.5104, about 5 m from the file point; Wikidata Q16844445: Anglican or Episcopal cathedral; Wikidata P625 is 2.7 km from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "port-of-spain-chacachacare",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Chacachacare' gives 10.6833, -61.75, about 5 m from the file point; Wikidata Q77021: island; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Chacachacare, Port of Spain\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "port-of-spain-paramin",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q7135247",
+    "note": "Wikidata Q7135247 (P625, for Wikipedia 'Paramin') gives 10.7385, -61.5119, about 0 m from the file point; Wikidata Q7135247: locality; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "port-of-spain-tamana-caves",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikidata Q7680675 (P625, for Wikipedia 'Tamana Caves') gives 10.35, -61.1833, about 5 m from the file point; Wikidata Q7680675: cave; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Tamana Caves, Port of Spain\") found no object that names this sight with a matching kind."
+  }
+]

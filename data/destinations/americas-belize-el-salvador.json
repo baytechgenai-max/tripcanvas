@@ -1,0 +1,102 @@
+[
+  {
+    "id": "belize-city",
+    "name": "Belize City",
+    "aliases": ["Belize", "Caye Caulker", "San Pedro"],
+    "country": "Belize",
+    "countryCode": "BZ",
+    "region": "americas",
+    "lat": 17.4986,
+    "lon": -88.1886,
+    "timezone": "America/Belize",
+    "currency": "BZD",
+    "languages": ["English", "Spanish", "Kriol"],
+    "airport": "BZE",
+    "tagline": "Gateway to the barrier reef, Maya ruins and jungle sanctuaries, with islands a short ferry away.",
+    "tags": ["nature", "beach", "wildlife", "adventure", "history"],
+    "bestMonths": [2, 3, 4, 5],
+    "climate": {
+      "avgHighC": [26, 27, 28, 29, 30, 29, 29, 30, 30, 29, 28, 27],
+      "rainyDays": [17, 14, 14, 11, 19, 25, 26, 26, 27, 25, 21, 22]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 51, "food": 22, "transport": 5, "activities": 15 },
+      "mid": { "stay": 161, "food": 58, "transport": 15, "activities": 44 },
+      "luxury": { "stay": 584, "food": 161, "transport": 51, "activities": 117 }
+    },
+    "minDays": 3,
+    "idealDays": 5,
+    "pois": [
+      { "id": "belize-city-altun-ha", "name": "Altun Ha", "lat": 17.764, "lon": -88.3471, "category": "landmark", "durationHours": 2.5, "costUSD": 10, "bestTime": "morning", "tags": ["history", "photography", "adventure"], "neighborhood": "Altun Ha", "blurb": "Maya site with two plazas and a temple that gave up the largest carved jade head of the Maya world." },
+      { "id": "belize-city-belize-zoo", "name": "Belize Zoo", "lat": 17.3549, "lon": -88.5539, "category": "nature", "durationHours": 2.5, "costUSD": 20, "bestTime": "morning", "tags": ["wildlife", "family", "nature"], "neighborhood": "Belize Zoo", "blurb": "Zoo of native animals rescued or born in care, including jaguars and tapirs, in jungle surroundings." },
+      { "id": "belize-city-baboon-sanctuary", "name": "Community Baboon Sanctuary", "lat": 17.556, "lon": -88.535, "category": "nature", "durationHours": 3, "costUSD": 10, "bestTime": "morning", "tags": ["wildlife", "nature", "family"], "neighborhood": "Bermudian Landing", "blurb": "Community-run reserve of landowners protecting black howler monkeys, with guided walks and a museum." },
+      { "id": "belize-city-caye-caulker", "name": "Caye Caulker", "lat": 17.7425, "lon": -88.025, "category": "beach", "durationHours": 6, "costUSD": 20, "bestTime": "any", "tags": ["beach", "budget", "nightlife"], "neighborhood": "Caye Caulker", "blurb": "Car-free island with sandy streets, reef trips and a swimming spot at the Split." },
+      { "id": "belize-city-ambergris-caye", "name": "Ambergris Caye", "lat": 18.0139, "lon": -87.931, "category": "beach", "durationHours": 6, "costUSD": 20, "bestTime": "any", "tags": ["beach", "luxury", "adventure"], "neighborhood": "San Pedro", "blurb": "Largest island of the reef, with San Pedro town, diving, snorkelling and beach resorts." },
+      { "id": "belize-city-hol-chan", "name": "Hol Chan Marine Reserve", "lat": 17.869, "lon": -88.003, "category": "nature", "durationHours": 3, "costUSD": 50, "bestTime": "morning", "tags": ["wildlife", "adventure", "nature"], "neighborhood": "San Pedro", "blurb": "Marine reserve on the barrier reef with snorkelling among rays, nurse sharks and coral gardens." },
+      { "id": "belize-city-st-johns-cathedral", "name": "St John's Cathedral", "lat": 17.4886, "lon": -88.1878, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Belize City", "blurb": "Anglican cathedral of the 1810s, the oldest Anglican church in Central America, built with imported brick." },
+      { "id": "belize-city-museum-of-belize", "name": "Museum of Belize", "lat": 17.498, "lon": -88.1835, "category": "museum", "durationHours": 1, "costUSD": 7, "bestTime": "morning", "tags": ["history", "culture"], "closedDays": [0], "neighborhood": "Belize City", "blurb": "Museum in the old colonial prison, with Maya jade, stamps and the story of the country." },
+      { "id": "belize-city-government-house", "name": "Government House", "lat": 17.4883, "lon": -88.1867, "category": "museum", "durationHours": 0.75, "costUSD": 5, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Belize City", "blurb": "Colonial residence of 1814, now the House of Culture with period rooms and gardens." },
+      { "id": "belize-city-great-blue-hole", "name": "Great Blue Hole", "lat": 17.3153, "lon": -87.5344, "category": "nature", "durationHours": 8, "costUSD": 200, "bestTime": "morning", "tags": ["adventure", "nature", "photography"], "neighborhood": "Lighthouse Reef", "blurb": "Giant marine sinkhole 300 m across on Lighthouse Reef, seen from the air or on a long boat or dive trip." },
+      { "id": "belize-city-half-moon-caye", "name": "Half Moon Caye", "lat": 17.2047, "lon": -87.5364, "category": "beach", "durationHours": 5, "costUSD": 20, "bestTime": "morning", "tags": ["wildlife", "beach", "nature"], "neighborhood": "Lighthouse Reef", "blurb": "Reef island nature reserve with a red-footed booby colony and a lighthouse, a stop on Blue Hole trips." },
+      { "id": "belize-city-lamanai", "name": "Lamanai", "lat": 17.7525, "lon": -88.6544, "category": "landmark", "durationHours": 6, "costUSD": 60, "bestTime": "morning", "tags": ["history", "wildlife", "adventure"], "neighborhood": "Orange Walk", "blurb": "Jungle Maya city reached by river boat, with tall temples, monkeys and birds along the lagoon." },
+      { "id": "belize-city-crooked-tree", "name": "Crooked Tree Wildlife Sanctuary", "lat": 17.724, "lon": -88.543, "category": "nature", "durationHours": 4, "costUSD": 15, "bestTime": "morning", "tags": ["wildlife", "nature", "photography"], "neighborhood": "Crooked Tree", "blurb": "Lagoon sanctuary of wetland birds, including jabiru storks from November to May, with boat trips." },
+      { "id": "belize-city-goffs-caye", "name": "Goff's Caye", "lat": 17.3489, "lon": -88.0372, "category": "beach", "durationHours": 4, "costUSD": 40, "bestTime": "afternoon", "tags": ["beach", "budget", "family"], "neighborhood": "Goff's Caye", "blurb": "Small sandy cay 20 km offshore, a day-trip stop for snorkelling and picnic." }
+    ],
+    "tips": [
+      "Spend little time in Belize City itself: it has few sights and a high crime rate after dark, so use taxis and go straight to the cayes.",
+      "Ferries to Caye Caulker and San Pedro run from the Swing Bridge terminal; book a day ahead in high season from December to April.",
+      "The dry season is February to May; June to November is wet with hurricane risk, though reef and jungle trips still run."
+    ]
+  },
+  {
+    "id": "san-salvador",
+    "name": "San Salvador",
+    "aliases": ["El Salvador", "Salvador"],
+    "country": "El Salvador",
+    "countryCode": "SV",
+    "region": "americas",
+    "lat": 13.6989,
+    "lon": -89.1914,
+    "timezone": "America/El_Salvador",
+    "currency": "USD",
+    "languages": ["Spanish"],
+    "airport": "SAL",
+    "tagline": "Volcano-ringed capital, with Maya ruins, a colonial town and coffee hills within an hour or two.",
+    "tags": ["history", "hiking", "nature", "culture", "adventure"],
+    "bestMonths": [11, 12, 1, 2, 3],
+    "climate": {
+      "avgHighC": [31, 31, 32, 31, 29, 28, 29, 29, 28, 28, 28, 30],
+      "rainyDays": [2, 1, 5, 16, 27, 27, 24, 26, 29, 26, 15, 4]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 44, "food": 19, "transport": 5, "activities": 13 },
+      "mid": { "stay": 140, "food": 51, "transport": 13, "activities": 39 },
+      "luxury": { "stay": 508, "food": 140, "transport": 44, "activities": 102 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "san-salvador-joya-de-ceren", "name": "Joya de Cerén", "lat": 13.8275, "lon": -89.3561, "category": "landmark", "durationHours": 1.5, "costUSD": 3, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "La Libertad", "blurb": "Maya village preserved under volcanic ash around 600 CE, with houses, a sauna and store rooms." },
+      { "id": "san-salvador-san-andres", "name": "San Andrés", "lat": 13.8006, "lon": -89.3894, "category": "landmark", "durationHours": 1.5, "costUSD": 3, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "La Libertad", "blurb": "Maya ceremonial site with a large pyramid, next to Joya de Cerén in the Zapotitán valley." },
+      { "id": "san-salvador-tazumal", "name": "Tazumal", "lat": 13.9796, "lon": -89.6744, "category": "landmark", "durationHours": 1.5, "costUSD": 3, "bestTime": "morning", "tags": ["history", "architecture"], "closedDays": [1], "neighborhood": "Chalchuapa", "blurb": "Stepped Maya pyramid in Chalchuapa, one of the largest ruins in the country, with a small museum." },
+      { "id": "san-salvador-santa-ana-volcano", "name": "Santa Ana Volcano", "lat": 13.853, "lon": -89.63, "category": "nature", "durationHours": 5, "costUSD": 8, "bestTime": "morning", "tags": ["hiking", "adventure", "nature"], "neighborhood": "Santa Ana", "blurb": "Highest volcano in the country, with a guided hike to a turquoise crater lake and wide views." },
+      { "id": "san-salvador-izalco-volcano", "name": "Izalco Volcano", "lat": 13.813, "lon": -89.633, "category": "nature", "durationHours": 4, "costUSD": 5, "bestTime": "morning", "tags": ["hiking", "adventure", "photography"], "neighborhood": "Izalco", "blurb": "Near-perfect cone that erupted for two centuries, a steep climb with views toward Cerro Verde." },
+      { "id": "san-salvador-cerro-verde", "name": "Cerro Verde National Park", "lat": 13.8272, "lon": -89.6233, "category": "nature", "durationHours": 2.5, "costUSD": 3, "bestTime": "morning", "tags": ["nature", "hiking", "photography"], "neighborhood": "Santa Ana", "blurb": "Cloud-forest park on a volcano rim with viewpoints of Santa Ana, Izalco and Lake Coatepeque." },
+      { "id": "san-salvador-lake-coatepeque", "name": "Lake Coatepeque", "lat": 13.87, "lon": -89.55, "category": "nature", "durationHours": 3, "costUSD": 2, "bestTime": "afternoon", "tags": ["nature", "beach", "photography"], "neighborhood": "Coatepeque", "blurb": "Crater lake of blue-green water, with lakeside restaurants, kayaks and swimming." },
+      { "id": "san-salvador-metropolitan-cathedral", "name": "Metropolitan Cathedral", "lat": 13.6983, "lon": -89.1908, "category": "temple", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Centro", "blurb": "Cathedral with a tiled front and the tomb of Archbishop Óscar Romero in its crypt." },
+      { "id": "san-salvador-national-palace", "name": "National Palace", "lat": 13.6975, "lon": -89.1917, "category": "museum", "durationHours": 1, "costUSD": 3, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Centro", "blurb": "Government palace of the 1900s with a courtyard and museum rooms, beside the main plaza." },
+      { "id": "san-salvador-suchitoto", "name": "Suchitoto", "lat": 13.9333, "lon": -89.0333, "category": "neighborhood", "durationHours": 5, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "art", "history"], "neighborhood": "Suchitoto", "blurb": "Cobbled colonial town above Lake Suchitlán, with galleries, a church and waterfalls nearby." },
+      { "id": "san-salvador-cihuatan", "name": "Cihuatán", "lat": 13.981, "lon": -89.165, "category": "landmark", "durationHours": 1.5, "costUSD": 3, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Aguilares", "blurb": "Large Postclassic archaeological site with ball courts and pyramids, 30 km north of the capital." },
+      { "id": "san-salvador-lake-ilopango", "name": "Lake Ilopango", "lat": 13.67, "lon": -89.05, "category": "nature", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "photography"], "neighborhood": "Ilopango", "blurb": "Crater lake east of the city, a volcanic caldera ringed by hills and lakeside restaurants." },
+      { "id": "san-salvador-panchimalco", "name": "Panchimalco", "lat": 13.6167, "lon": -89.1833, "category": "neighborhood", "durationHours": 2.5, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "history"], "neighborhood": "Panchimalco", "blurb": "Pipil town with a colonial church of 1725 and a Flower and Palm festival each May." },
+      { "id": "san-salvador-museo-palabra-imagen", "name": "Museo de la Palabra y la Imagen", "lat": 13.7093, "lon": -89.2049, "category": "museum", "durationHours": 1.5, "costUSD": 3, "bestTime": "afternoon", "tags": ["history", "culture", "art"], "neighborhood": "San Benito", "blurb": "Museum of the civil war, with photographs, radio archive and murals." },
+      { "id": "san-salvador-divino-salvador", "name": "Monumento al Divino Salvador del Mundo", "lat": 13.7014, "lon": -89.2244, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["city", "photography"], "neighborhood": "Colonia Escalón", "blurb": "Monument of a globe with Christ, at a main intersection of the city, lit at night." },
+      { "id": "san-salvador-juayua", "name": "Juayúa", "lat": 13.8333, "lon": -89.7333, "category": "neighborhood", "durationHours": 4, "costUSD": 0, "bestTime": "morning", "tags": ["food", "culture", "nature"], "neighborhood": "Ruta de las Flores", "blurb": "Coffee town with a weekend food fair and a Black Christ in its church, on the Route of Flowers." }
+    ],
+    "tips": [
+      "The dry season runs November to April; May to October brings daily afternoon storms, so hike volcanoes early.",
+      "El Salvador uses the US dollar, and buses are cheap but crowded; for day trips to Joya de Cerén, Suchitoto or Santa Ana, hire a car or a driver.",
+      "Walk only in the daytime in the centre, avoid showing valuables, and ask your hotel about current advice for your route."
+    ]
+  }
+]

@@ -1,0 +1,93 @@
+[
+  {
+    "id": "chisinau-nativity-cathedral",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Nativity_Cathedral,_Chi%C8%99in%C4%83u",
+    "note": "Wikipedia 'Nativity Cathedral, Chișinău' gives 47.0261, 28.8345, about 5 m from the file point; Wikidata Q5813126: Eastern Orthodox cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "chisinau-triumphal-arch",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Triumphal_Arch,_Chi%C8%99in%C4%83u",
+    "note": "Wikipedia 'Triumphal Arch, Chișinău' gives 47.0247, 28.8325, about 0 m from the file point; Wikidata Q7844583: triumphal arch; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "chisinau-stefan-cel-mare-park",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Stephen_the_Great_Central_Park",
+    "note": "Wikipedia 'Stephen the Great Central Park' (matched by a reviewed alias: 'Stephen the Great Central Park') gives 47.025, 28.828, about 0 m from the file point; Wikidata Q8082598: park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "chisinau-history-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_History_Museum_of_Moldova",
+    "note": "Wikipedia 'National History Museum of Moldova' gives 47.0225, 28.8281, about 5 m from the file point; Wikidata Q12736098: national museum, open-access publisher; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "chisinau-ciuflea-monastery",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ciuflea_Monastery",
+    "note": "Wikipedia 'Ciuflea Monastery' gives 47.0126, 28.8469, about 5 m from the file point; Wikidata Q19315589: monastery, church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "chisinau-mazarache-church",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/M%C4%83z%C4%83rache_Church",
+    "note": "Wikipedia 'Măzărache Church' gives 47.0208, 28.8303, about 5 m from the file point; Wikidata Q4274472: church building; Wikidata P625 is 1.8 km from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "chisinau-cricova",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Cricova (winery)' gives 47.133, 28.85, about 1.3 km from the file point; Wikidata Q15212003: winery; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Cricova Winery, Chișinău\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "chisinau-milestii-mici",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikidata Q15625039 (P625, for Wikipedia 'Mileștii Mici (winery)') gives 46.9193, 28.8226, about 2.8 km from the file point; Wikidata Q15625039: winery; outside the 400 m tolerance. Value left unchanged; needs review. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Mileștii Mici Winery, Chișinău\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "chisinau-orheiul-vechi",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikidata Q2382751 (P625, for Wikipedia 'Old Orhei') (Wikipedia redirects 'Orheiul Vechi' here) gives 47.3014, 28.9725, about 1.8 km from the file point; Wikidata Q2382751: archaeological site; outside the 400 m tolerance. Value left unchanged; needs review. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Orheiul Vechi, Chișinău\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "chisinau-capriana",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/C%C4%83priana_monastery",
+    "note": "Wikipedia 'Căpriana monastery' gives 47.1166, 28.5106, about 5 m from the file point; Wikidata Q1692322: church building, Eastern Orthodox church building, monastery; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "chisinau-curchi",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Curchi_Monastery",
+    "note": "Wikipedia 'Curchi Monastery' gives 47.3339, 28.6535, about 0 m from the file point; Wikidata Q4248462: monastery; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "chisinau-hancu-monastery",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/H%C3%A2ncu_Monastery",
+    "note": "Wikipedia 'Hâncu Monastery' gives 47.0791, 28.3218, about 0 m from the file point; Wikidata Q1465488: church building, monastery; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "chisinau-saharna",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Saharna Chișinău\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Saharna Nouă', 'Ofatinți', 'Echimăuți', 'Saharna Monastery'. Value left unchanged. Earlier note (2026-12-22): Wikipedia/Wikidata search (title lookup, \"Saharna Chișinău\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Saharna Nouă', 'Ofatinți', 'Echimăuți', 'Saharna Monastery'. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Saharna, Chișinău\") found no object that names this sight with a matching kind."
+  }
+]

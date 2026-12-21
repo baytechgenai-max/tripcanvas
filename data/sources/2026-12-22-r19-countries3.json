@@ -1,5 +1,5 @@
 {
- "about": "Where each fact in the 10 cities, each the first in its country, added on 2026-12-22 by branch r19/trip-countries3 came from (logs/2026-12-22-r19-countries3.md), by the same method as data/sources/2026-12-21-r16-countries2.json (and data/sources/2026-12-21-new-cities.json). Coordinates: the primary coordinates of the English Wikipedia article (looked up 50 titles to a request on the action API), or Wikidata P625 where the article has none or there is no English article; a sight with neither was left out. Climate: Open-Meteo Historical Weather API (ERA5 reanalysis) at the city centre, daily maximum temperature averaged per month over 2015-2024; rainy day = at least 1 mm of precipitation, mean days per month. Daily costs: the tiers of an anchor city already in the dataset, scaled by the World Bank price level of private consumption (PA.NUS.PRVT.PP / PA.NUS.FCRF, 2024) of the two countries (factor 1 within one country); the anchor tiers are themselves planning estimates. Sight costs and closing days: the sight's listing on English Wikivoyage (city, district or nearby-town page, read as wikitext at the stated revision; listedPrice is the listing's price field as written), converted to USD at the exchangerate-api.com open rates of 2026-12-21; a quote is used where the price is in the listing text or the page text rather than its price field; 0 for public places with no admission (free public place); otherwise an editorial estimate (estimate). A closing day is recorded only when the listing's hours apply all year. Many listings are old (listingLastEdit), so prices may have risen. Durations, best times, tags, taglines, blurbs and tips are editorial. Verification status per sight is in data/verification/.",
+ "about": "Where each fact in the 15 cities, each the first in its country, added on 2026-12-22 by branch r19/trip-countries3 came from (logs/2026-12-22-r19-countries3.md), by the same method as data/sources/2026-12-21-r16-countries2.json (and data/sources/2026-12-21-new-cities.json). Coordinates: the primary coordinates of the English Wikipedia article (looked up 50 titles to a request on the action API), or Wikidata P625 where the article has none or there is no English article; a sight with neither was left out. Climate: Open-Meteo Historical Weather API (ERA5 reanalysis) at the city centre, daily maximum temperature averaged per month over 2015-2024; rainy day = at least 1 mm of precipitation, mean days per month. Daily costs: the tiers of an anchor city already in the dataset, scaled by the World Bank price level of private consumption (PA.NUS.PRVT.PP / PA.NUS.FCRF, 2024) of the two countries (factor 1 within one country); the anchor tiers are themselves planning estimates. Sight costs and closing days: the sight's listing on English Wikivoyage (city, district or nearby-town page, read as wikitext at the stated revision; listedPrice is the listing's price field as written), converted to USD at the exchangerate-api.com open rates of 2026-12-21; a quote is used where the price is in the listing text or the page text rather than its price field; 0 for public places with no admission (free public place); otherwise an editorial estimate (estimate). A closing day is recorded only when the listing's hours apply all year. Many listings are old (listingLastEdit), so prices may have risen. Durations, best times, tags, taglines, blurbs and tips are editorial. Verification status per sight is in data/verification/.",
  "sources": {
   "priceLevelNote": "Every country here has a 2024 value of PA.NUS.PRVT.PP and PA.NUS.FCRF in the World Bank series. Countries screened and dropped for the lack of one: Barbados, Venezuela and Zimbabwe.",
   "climate": "https://open-meteo.com/en/docs/historical-weather-api",
@@ -195,7 +195,117 @@
    "Church of St. Spas, Skopje (skopje): no English Wikipedia article under this title",
    "Saint Clement of Ohrid Church, Skopje (skopje): no English Wikipedia article under this title",
    "Church of the Holy Saviour, Skopje (skopje): no English Wikipedia article under this title",
-   "Museum of Contemporary Art, Skopje (skopje): no English Wikipedia article under this title"
+   "Museum of Contemporary Art, Skopje (skopje): no English Wikipedia article under this title",
+   "National Museum of Ethnography and Natural History (chisinau): no English Wikipedia article under this title",
+   "National Museum of Fine Arts of Moldova (chisinau): no English Wikipedia article under this title",
+   "Valea Morilor (chisinau): no English Wikipedia article under this title",
+   "Mihai Eminescu Statue (chisinau): the article has no coordinates and Wikidata has none",
+   "Stephen the Great Monument, Chișinău (chisinau): no English Wikipedia article under this title",
+   "Holy Gates, Chișinău (chisinau): no English Wikipedia article under this title",
+   "Chișinău Central Market (chisinau): no English Wikipedia article under this title",
+   "Moldexpo (chisinau): no English Wikipedia article under this title",
+   "Botanical Garden (Chișinău) (chisinau): no English Wikipedia article under this title",
+   "Mazarache (chisinau): no English Wikipedia article under this title",
+   "Dendrarium Park (chisinau): no English Wikipedia article under this title",
+   "Hancu Monastery (chisinau): no English Wikipedia article under this title",
+   "Condrița Monastery (chisinau): no English Wikipedia article under this title",
+   "Țipova Monastery (chisinau): no English Wikipedia article under this title",
+   "Bulboaca (chisinau): the article has no coordinates and Wikidata has none",
+   "Orheiul Vechi Monastery (chisinau): no English Wikipedia article under this title",
+   "Vatra (chisinau): the article has no coordinates and Wikidata has none",
+   "Holocaust Memorial (chisinau): the article has no coordinates and Wikidata has none",
+   "Lake Valea Morilor (chisinau): no English Wikipedia article under this title",
+   "Muzeul de Istorie (chisinau): no English Wikipedia article under this title",
+   "Natural History Museum (chisinau): the article has no coordinates and Wikidata has none",
+   "Alexandru Pușkin Museum (chisinau): no English Wikipedia article under this title",
+   "Poarta Sfântă (chisinau): no English Wikipedia article under this title",
+   "Parcul Valea Morilor (chisinau): no English Wikipedia article under this title",
+   "Stăuceni (chisinau): the article has no coordinates and Wikidata has none",
+   "Cricova winery (chisinau): no English Wikipedia article under this title",
+   "Mileștii Mici winery (chisinau): no English Wikipedia article under this title",
+   "Parcul Catedralei (chisinau): no English Wikipedia article under this title",
+   "Moldova National Opera (chisinau): no English Wikipedia article under this title",
+   "Museum of Archaeology (Chișinău) (chisinau): no English Wikipedia article under this title",
+   "Swing Bridge, Belize City (belize-city): no English Wikipedia article under this title",
+   "Fort George Lighthouse (belize-city): no English Wikipedia article under this title",
+   "Shark Ray Alley (belize-city): no English Wikipedia article under this title",
+   "Belize Biodiversity Centre (belize-city): no English Wikipedia article under this title",
+   "Old Belize (belize-city): no English Wikipedia article under this title",
+   "Lamanai Archaeological Reserve (belize-city): no English Wikipedia article under this title",
+   "Bacab (belize-city): the article has no coordinates and Wikidata has none",
+   "Tropical Education Center (belize-city): no English Wikipedia article under this title",
+   "Maya Flats (belize-city): no English Wikipedia article under this title",
+   "Monkey Bay Wildlife Sanctuary (belize-city): no English Wikipedia article under this title",
+   "Rio Bravo Conservation and Management Area (belize-city): the article has no coordinates and Wikidata has none",
+   "Altun Ha Ruins (belize-city): no English Wikipedia article under this title",
+   "Bermudian Landing Community Baboon Sanctuary (belize-city): no English Wikipedia article under this title",
+   "El Rosario Church (san-salvador): no English Wikipedia article under this title",
+   "San Salvador Volcano (san-salvador): no English Wikipedia article under this title",
+   "Puerta del Diablo (san-salvador): no English Wikipedia article under this title",
+   "Museo Nacional de Antropología Dr. David J. Guzmán (san-salvador): no English Wikipedia article under this title",
+   "Parque Cuscatlán (san-salvador): no English Wikipedia article under this title",
+   "Santa Tecla (san-salvador): the article has no coordinates and Wikidata has none",
+   "Teatro Nacional de San Salvador (san-salvador): no English Wikipedia article under this title",
+   "Mercado Nacional de Artesanías (san-salvador): no English Wikipedia article under this title",
+   "Cerro San Jacinto (san-salvador): no English Wikipedia article under this title",
+   "Ruta de las Flores (san-salvador): no English Wikipedia article under this title",
+   "El Boquerón (san-salvador): no English Wikipedia article under this title",
+   "Jardín Botánico La Laguna (san-salvador): no English Wikipedia article under this title",
+   "Ruta de las Flores (El Salvador) (san-salvador): no English Wikipedia article under this title",
+   "Palacio de López (asuncion): no English Wikipedia article under this title",
+   "Casa de la Independencia (asuncion): no English Wikipedia article under this title",
+   "Catedral Metropolitana de Asunción (asuncion): no English Wikipedia article under this title",
+   "Plaza de los Héroes (asuncion): no English Wikipedia article under this title",
+   "Estación Central del Ferrocarril (asuncion): no English Wikipedia article under this title",
+   "Cabildo of Asunción (asuncion): no English Wikipedia article under this title",
+   "Museo Nacional de Bellas Artes (Paraguay) (asuncion): no English Wikipedia article under this title",
+   "Lake Ypacaraí (asuncion): no English Wikipedia article under this title",
+   "Cerro Lambaré (asuncion): no English Wikipedia article under this title",
+   "Fernando de la Mora (asuncion): the article has no coordinates and Wikidata has none",
+   "Teatro Municipal Ignacio A. Pane (asuncion): no English Wikipedia article under this title",
+   "Museo Etnográfico Andrés Barbero (asuncion): no English Wikipedia article under this title",
+   "Manzana de la Rivera (asuncion): the article has no coordinates and Wikidata has none",
+   "Museum of Memory (Paraguay) (asuncion): no English Wikipedia article under this title",
+   "Parque Carlos Antonio López (asuncion): no English Wikipedia article under this title",
+   "Plaza Uruguaya (asuncion): no English Wikipedia article under this title",
+   "Catedral de Asunción (asuncion): no English Wikipedia article under this title",
+   "Casa Viola (asuncion): no English Wikipedia article under this title",
+   "Basílica de Caacupé (asuncion): no English Wikipedia article under this title",
+   "Villa Elisa (asuncion): the article has no coordinates and Wikidata has none",
+   "Museo Nacional de Bellas Artes (asuncion): the article has no coordinates and Wikidata has none",
+   "Plaza de los Héroes (Asunción) (asuncion): no English Wikipedia article under this title",
+   "Teatro Municipal (Asunción) (asuncion): no English Wikipedia article under this title",
+   "Fort George, Trinidad and Tobago (port-of-spain): no English Wikipedia article under this title",
+   "Royal Botanic Gardens, Port of Spain (port-of-spain): no English Wikipedia article under this title",
+   "Chaguaramas (port-of-spain): the article has no coordinates and Wikidata has none",
+   "Dattatreya Temple (port-of-spain): no English Wikipedia article under this title",
+   "Gasparee Caves (port-of-spain): no English Wikipedia article under this title",
+   "Maracas Waterfall (port-of-spain): no English Wikipedia article under this title",
+   "Brian Lara Promenade (port-of-spain): no English Wikipedia article under this title",
+   "Fort Picton (port-of-spain): no English Wikipedia article under this title",
+   "Ortinola Estate (port-of-spain): no English Wikipedia article under this title",
+   "Stollmeyer's Castle (port-of-spain): no English Wikipedia article under this title",
+   "Whitehall, Trinidad and Tobago (port-of-spain): no English Wikipedia article under this title",
+   "Knowsley Building (port-of-spain): no English Wikipedia article under this title",
+   "Roman Catholic Archbishop's House (port-of-spain): no English Wikipedia article under this title",
+   "Archbishop's House, Port of Spain (port-of-spain): no English Wikipedia article under this title",
+   "Lady Chancellor Road (port-of-spain): no English Wikipedia article under this title",
+   "Lady Young Lookout (port-of-spain): no English Wikipedia article under this title",
+   "Paria Waterfall (port-of-spain): no English Wikipedia article under this title",
+   "Las Cuevas (port-of-spain): the article has no coordinates and Wikidata has none",
+   "Tyrico Bay (port-of-spain): no English Wikipedia article under this title",
+   "Paria Bay (port-of-spain): no English Wikipedia article under this title",
+   "Red House, Port of Spain (port-of-spain): no English Wikipedia article under this title",
+   "Woodford Square (port-of-spain): no English Wikipedia article under this title",
+   "Independence Square, Port of Spain (port-of-spain): no English Wikipedia article under this title",
+   "Fort George, Trinidad (port-of-spain): no English Wikipedia article under this title",
+   "Gasparee Island (port-of-spain): no English Wikipedia article under this title",
+   "Las Cuevas Beach (port-of-spain): no English Wikipedia article under this title",
+   "Maracas Bay Beach (port-of-spain): no English Wikipedia article under this title",
+   "Mayaro (port-of-spain): the article has no coordinates and Wikidata has none",
+   "Lady Young Lookout (port-of-spain): no English Wikipedia article under this title",
+   "Blue Basin Waterfall (port-of-spain): no English Wikipedia article under this title",
+   "Chaguaramas Peninsula (port-of-spain): no English Wikipedia article under this title"
   ],
   "tooFar": [
    "Faisal Mosque (lahore): 272 km from the centre, the limit is 90",
@@ -206,7 +316,13 @@
    "Namib-Naukluft National Park (windhoek): 283 km from the centre, the limit is 90",
    "Waterberg Plateau Park (windhoek): 240 km from the centre, the limit is 90",
    "Gobabis (windhoek): 194 km from the centre, the limit is 90",
-   "Ohrid (skopje): 111 km from the centre, the limit is 90"
+   "Ohrid (skopje): 111 km from the centre, the limit is 90",
+   "Soroca (chisinau): 133 km from the centre, the limit is 90",
+   "Xunantunich (belize-city): 111 km from the centre, the limit is 90",
+   "Cahal Pech (belize-city): 102 km from the centre, the limit is 90",
+   "Cerros (belize-city): 97 km from the centre, the limit is 90",
+   "Sarteneja (belize-city): 95 km from the centre, the limit is 90",
+   "Placencia (belize-city): 111 km from the centre, the limit is 90"
   ],
   "notThePlace": [
    "Source of the Nile (kampala): resolves to Nile, a place 3324 km from the city, so not used",
@@ -215,7 +331,10 @@
    "Heroes Acre (windhoek): resolves to National Heroes' Acre, a place 1543 km from the city, so not used",
    "Hamma (algiers): resolves to Hamma, a place 1745 km from the city, so not used",
    "Tuwaiq (riyadh): resolves to Tuwaiq, a place 546 km from the city, so not used",
-   "Memorial Center (skopje): resolves to ETSU/Mountain States Health Alliance Athletic Center, a place 8376 km from the city, so not used"
+   "Memorial Center (skopje): resolves to ETSU/Mountain States Health Alliance Athletic Center, a place 8376 km from the city, so not used",
+   "Ataco (san-salvador): resolves to Ataco, a place 1886 km from the city, so not used",
+   "Plaza Libertad (san-salvador): resolves to Plaza Libertad, a place 15584 km from the city, so not used",
+   "Parque Bicentenario (san-salvador): resolves to Bicentennial Park (Vitacura), a place 5596 km from the city, so not used"
   ],
   "closed": [
    "Uganda Museum (kampala): closed to the public since 1 August 2024 for renovation with no reopening date published (English Wikivoyage listing, last edited 2026-09-21), so it was removed from the sights."
@@ -1952,6 +2071,821 @@
      },
      "cost": {
       "source": "estimate"
+     }
+    }
+   }
+  },
+  "chisinau": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Chi%C8%99in%C4%83u",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=47.0228&longitude=28.8353&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 90
+   },
+   "dailyCost": {
+    "anchor": "bucharest",
+    "factor": 1.051
+   },
+   "sights": {
+    "chisinau-nativity-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Nativity_Cathedral,_Chi%C8%99in%C4%83u",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "chisinau-triumphal-arch": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Triumphal_Arch,_Chi%C8%99in%C4%83u",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "chisinau-stefan-cel-mare-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Stephen_the_Great_Central_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "chisinau-history-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_History_Museum_of_Moldova",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "chisinau-ciuflea-monastery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ciuflea_Monastery",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "chisinau-mazarache-church": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/M%C4%83z%C4%83rache_Church",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "chisinau-cricova": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cricova",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "tour with a tasting"
+     }
+    },
+    "chisinau-milestii-mici": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q20858738",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "tour with a tasting"
+     }
+    },
+    "chisinau-orheiul-vechi": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Old_Orhei",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "archaeological complex"
+     }
+    },
+    "chisinau-capriana": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/C%C4%83priana_monastery",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "chisinau-curchi": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Curchi_Monastery",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "chisinau-hancu-monastery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/H%C3%A2ncu_Monastery",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "chisinau-saharna": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Saharna_Nou%C4%83",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "belize-city": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Belize_City",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=17.4986&longitude=-88.1886&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 2
+   },
+   "dailyCost": {
+    "anchor": "panama-city",
+    "factor": 1.081
+   },
+   "sights": {
+    "belize-city-altun-ha": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Altun_Ha",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "belize-city-belize-zoo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Belize_Zoo",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "belize-city-baboon-sanctuary": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Community_Baboon_Sanctuary",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "belize-city-caye-caulker": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Caye_Caulker",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "water taxi from Belize City"
+     }
+    },
+    "belize-city-ambergris-caye": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ambergris_Caye",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "water taxi from Belize City"
+     }
+    },
+    "belize-city-hol-chan": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hol_Chan_Marine_Reserve",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "snorkel trip with the reserve fee"
+     }
+    },
+    "belize-city-st-johns-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/St._John's_Cathedral_(Belize_City)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "belize-city-museum-of-belize": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q16979616",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Belize_City",
+      "revision": 5449862,
+      "listing": "The Museum of Belize",
+      "listingLastEdit": "2025-10-07",
+      "listedPrice": "BZ$14 for foreigners; lower prices for Belize citizens",
+      "local": "14 BZD",
+      "note": "foreigners"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Belize_City",
+      "revision": 5449862,
+      "listing": "The Museum of Belize",
+      "listingLastEdit": "2025-10-07",
+      "hours": "Mon-Sat 9AM-4PM"
+     }
+    },
+    "belize-city-government-house": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Government_House,_Belize",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "belize-city-great-blue-hole": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Great_Blue_Hole",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "boat or dive trip; flights cost more"
+     }
+    },
+    "belize-city-half-moon-caye": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Half_Moon_Caye",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "reserve fee, usually part of a Blue Hole trip"
+     }
+    },
+    "belize-city-lamanai": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lamanai",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "tour with boat trip"
+     }
+    },
+    "belize-city-crooked-tree": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Crooked_Tree_Wildlife_Sanctuary",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "belize-city-goffs-caye": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Goff's_Caye",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "boat trip"
+     }
+    }
+   }
+  },
+  "san-salvador": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/San_Salvador",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=13.6989&longitude=-89.1914&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 658
+   },
+   "dailyCost": {
+    "anchor": "panama-city",
+    "factor": 0.94
+   },
+   "sights": {
+    "san-salvador-joya-de-ceren": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Joya_de_Cer%C3%A9n",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "san-salvador-san-andres": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/San_Andr%C3%A9s_(El_Salvador)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "san-salvador-tazumal": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q690372",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Santa_Ana_(El_Salvador)",
+      "revision": 5446483,
+      "listing": "Tazumal",
+      "listingLastEdit": null,
+      "listedPrice": "$3 for foreigners, includes museum",
+      "local": "3 USD",
+      "note": "foreigners, includes the museum"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Santa_Ana_(El_Salvador)",
+      "revision": 5446483,
+      "listing": "Tazumal",
+      "listingLastEdit": null,
+      "hours": "Tue-Sun 09:00-16:00"
+     }
+    },
+    "san-salvador-santa-ana-volcano": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Santa_Ana_Volcano",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Santa_Ana_(El_Salvador)",
+      "revision": 5446483,
+      "listing": "Santa Ana Volcano",
+      "listingLastEdit": null,
+      "listedPrice": "$1 for guide, plus $1 to pass through some private property, plus $6 for MARN (ministerio del ambiente y resurcos naturales) to climb the volcano itself",
+      "local": "8 USD",
+      "note": "guide, a private-property fee and the environment ministry fee together"
+     }
+    },
+    "san-salvador-izalco-volcano": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Izalco_(volcano)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "san-salvador-cerro-verde": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Los_Volcanes_National_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Santa_Ana_(El_Salvador)",
+      "revision": 5446483,
+      "listing": "Cerro Verde",
+      "listingLastEdit": null,
+      "listedPrice": "Entrance fee to the park $3 for foreigners",
+      "local": "3 USD",
+      "note": "park entrance for foreigners"
+     }
+    },
+    "san-salvador-lake-coatepeque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Coatepeque_Caldera",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "san-salvador-metropolitan-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Metropolitan_Cathedral_of_San_Salvador",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "san-salvador-national-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Palace_(El_Salvador)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "san-salvador-suchitoto": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Suchitoto",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "san-salvador-cihuatan": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cihuat%C3%A1n",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "san-salvador-lake-ilopango": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lake_Ilopango",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "san-salvador-panchimalco": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Panchimalco",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "san-salvador-museo-palabra-imagen": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museo_de_la_Palabra_y_la_Imagen",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "san-salvador-divino-salvador": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Monumento_al_Divino_Salvador_del_Mundo",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "san-salvador-juayua": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Juay%C3%BAa",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "asuncion": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Asunci%C3%B3n",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-25.28&longitude=-57.6344&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 77
+   },
+   "dailyCost": {
+    "anchor": "la-paz",
+    "factor": 1.118
+   },
+   "sights": {
+    "asuncion-panteon-nacional": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Pantheon_of_the_Heroes",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "asuncion-palacio-de-lopez": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Palacio_de_los_L%C3%B3pez",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "asuncion-casa-independencia": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Casa_de_la_Independencia_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Asunci%C3%B3n",
+      "revision": 5461462,
+      "listing": "Casa de la Independencia",
+      "listingLastEdit": null,
+      "listedPrice": "Free",
+      "local": "0 PYG",
+      "note": "free"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Asunci%C3%B3n",
+      "revision": 5461462,
+      "listing": "Casa de la Independencia",
+      "listingLastEdit": null,
+      "hours": "Mon-Fri 08:00-18:00; Sat 08:00-13:00"
+     }
+    },
+    "asuncion-asuncion-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Asunci%C3%B3n_Cathedral",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "asuncion-costanera": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q19788663",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "asuncion-jardin-botanico": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Botanical_Garden_and_Zoo_of_Asunci%C3%B3n",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "asuncion-museo-del-barro": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q9047096",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "asuncion-mburuvicha-roga": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mburuvicha_R%C3%B3ga",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "asuncion-nu-guasu": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/%C3%91u_Guas%C3%BA_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "asuncion-aregua": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Aregu%C3%A1",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "asuncion-itaugua": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Itaugu%C3%A1",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "asuncion-luque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Luque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "asuncion-san-lorenzo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/San_Lorenzo,_Paraguay",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "asuncion-san-bernardino": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/San_Bernardino,_Paraguay",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "asuncion-caacupe": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q135959",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Aregu%C3%A1",
+      "revision": 5381341,
+      "listing": "Basílica Menor Nuestra Señora de los Milagros de Caacupé",
+      "listingLastEdit": "2018-06-16",
+      "listedPrice": "GS.2,000 for the tower (viewpoint, break at 10:45-13:00)",
+      "local": "2000 PYG",
+      "note": "tower viewpoint; the basilica is free"
+     }
+    }
+   }
+  },
+  "port-of-spain": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Port_of_Spain",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=10.6667&longitude=-61.5167&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 20
+   },
+   "dailyCost": {
+    "anchor": "kingston",
+    "factor": 0.933
+   },
+   "sights": {
+    "port-of-spain-queens-park-savannah": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Queen's_Park_Savannah",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "port-of-spain-magnificent-seven": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Magnificent_Seven_(Port_of_Spain)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "port-of-spain-caroni-swamp": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Caroni_Swamp",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "boat tour"
+     }
+    },
+    "port-of-spain-pitch-lake": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Pitch_Lake",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "guided walk"
+     }
+    },
+    "port-of-spain-emperor-valley-zoo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Emperor_Valley_Zoo",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "port-of-spain-mount-st-benedict": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mount_Saint_Benedict",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "port-of-spain-lopinot": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lopinot",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "port-of-spain-temple-in-the-sea": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Temple_in_the_Sea",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "port-of-spain-napa": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Academy_for_the_Performing_Arts",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "cheapest show ticket; the building is free to see"
+     }
+    },
+    "port-of-spain-asa-wright": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Asa_Wright_Nature_Centre",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "day pass"
+     }
+    },
+    "port-of-spain-cathedral-immaculate-conception": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cathedral_of_the_Immaculate_Conception_(Port_of_Spain)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "port-of-spain-holy-trinity-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Port_of_Spain",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "port-of-spain-chacachacare": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Chacachacare",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "boat trip"
+     }
+    },
+    "port-of-spain-paramin": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q7135247",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "port-of-spain-tamana-caves": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q7680675",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "guided hike"
      }
     }
    }

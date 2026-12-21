@@ -1,0 +1,102 @@
+[
+  {
+    "id": "asuncion",
+    "name": "Asunción",
+    "aliases": ["Asuncion", "Paraguay"],
+    "country": "Paraguay",
+    "countryCode": "PY",
+    "region": "americas",
+    "lat": -25.28,
+    "lon": -57.6344,
+    "timezone": "America/Asuncion",
+    "currency": "PYG",
+    "languages": ["Spanish", "Guaraní"],
+    "airport": "ASU",
+    "tagline": "Quiet riverfront capital of a pantheon, lace towns and a lake resort with a Guarani flavour.",
+    "tags": ["history", "culture", "food", "budget", "art"],
+    "bestMonths": [4, 5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [33, 32, 31, 28, 24, 23, 23, 26, 28, 29, 31, 32],
+      "rainyDays": [13, 11, 11, 9, 11, 7, 7, 6, 8, 13, 12, 12]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 21, "food": 11, "transport": 3, "activities": 15 },
+      "mid": { "stay": 67, "food": 28, "transport": 7, "activities": 34 },
+      "luxury": { "stay": 280, "food": 73, "transport": 28, "activities": 106 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "asuncion-panteon-nacional", "name": "Panteón Nacional de los Héroes", "lat": -25.2822, "lon": -57.6352, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Centro", "blurb": "Domed pantheon of the 1930s holding the remains of the country's heroes, with guards at the door." },
+      { "id": "asuncion-palacio-de-lopez", "name": "Palacio de López", "lat": -25.2776, "lon": -57.6376, "category": "landmark", "durationHours": 0.75, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture", "photography"], "neighborhood": "Centro", "blurb": "Presidential palace on the riverfront, begun in 1857 and lit at night, with a view of the Paraguay river." },
+      { "id": "asuncion-casa-independencia", "name": "Casa de la Independencia", "lat": -25.2806, "lon": -57.6362, "category": "museum", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "closedDays": [0], "neighborhood": "Centro", "blurb": "Colonial house of 1772 where the 1811 independence plot was made, now a small museum." },
+      { "id": "asuncion-asuncion-cathedral", "name": "Catedral Metropolitana", "lat": -25.2816, "lon": -57.6324, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Centro", "blurb": "Cathedral of the old centre with a plain facade and a baroque altar." },
+      { "id": "asuncion-costanera", "name": "Costanera", "lat": -25.2761, "lon": -57.638, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["city", "family", "photography"], "neighborhood": "Costanera", "blurb": "Riverfront promenade and parks with sunset views over the Paraguay river and the Chaco." },
+      { "id": "asuncion-jardin-botanico", "name": "Jardín Botánico y Zoológico", "lat": -25.2488, "lon": -57.5731, "category": "nature", "durationHours": 2.5, "costUSD": 2, "bestTime": "morning", "tags": ["nature", "family", "wildlife"], "neighborhood": "Botanico", "blurb": "Large park with old trees, a zoo and a colonial house of the López family, east of the centre." },
+      { "id": "asuncion-museo-del-barro", "name": "Museo del Barro", "lat": -25.2815, "lon": -57.5593, "category": "museum", "durationHours": 1.5, "costUSD": 3, "bestTime": "afternoon", "tags": ["art", "culture"], "neighborhood": "Isla Bogado", "blurb": "Museum of Indigenous, popular and contemporary art, with clay work and ceremonial objects." },
+      { "id": "asuncion-mburuvicha-roga", "name": "Mburuvicha Róga", "lat": -25.2931, "lon": -57.6011, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Mburuvicha Róga", "blurb": "Presidential residence and park along the river, near the city, as a quiet stop." },
+      { "id": "asuncion-nu-guasu", "name": "Parque Ñu Guasú", "lat": -25.2644, "lon": -57.5361, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["family", "nature"], "neighborhood": "Ñu Guasú", "blurb": "Large city park with lawns and lakes, a place for weekend walks and sport." },
+      { "id": "asuncion-aregua", "name": "Areguá", "lat": -25.2953, "lon": -57.4147, "category": "neighborhood", "durationHours": 4, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "art", "food"], "neighborhood": "Areguá", "blurb": "Lakeside town of ceramics, strawberries and colonial houses on Lake Ypacaraí, 25 km east." },
+      { "id": "asuncion-itaugua", "name": "Itauguá", "lat": -25.3833, "lon": -57.3333, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "shopping", "art"], "neighborhood": "Itauguá", "blurb": "Home of Ñandutí spider-web lace, sold in a lace museum and market, 30 km east." },
+      { "id": "asuncion-luque", "name": "Luque", "lat": -25.27, "lon": -57.4872, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "shopping"], "neighborhood": "Luque", "blurb": "Town known for hand-made guitars and a long main street of instrument shops." },
+      { "id": "asuncion-san-lorenzo", "name": "San Lorenzo", "lat": -25.34, "lon": -57.52, "category": "neighborhood", "durationHours": 2.5, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "shopping", "food"], "neighborhood": "San Lorenzo", "blurb": "Large town with a Guaraní crafts market and a university campus, south-east of the capital." },
+      { "id": "asuncion-san-bernardino", "name": "San Bernardino", "lat": -25.3106, "lon": -57.2961, "category": "beach", "durationHours": 5, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "family", "nightlife"], "neighborhood": "San Bernardino", "blurb": "Lake resort town on Ypacaraí with beaches and old German-Paraguayan villas, 35 km east." },
+      { "id": "asuncion-caacupe", "name": "Caacupé", "lat": -25.3861, "lon": -57.1408, "category": "temple", "durationHours": 3, "costUSD": 1, "bestTime": "morning", "tags": ["culture", "architecture"], "neighborhood": "Caacupé", "blurb": "Pilgrim town with a large basilica dedicated to the Virgin of the Miracles, 50 km east." }
+    ],
+    "tips": [
+      "Summers from December to February reach 33 C with humidity; the mild months from April to September are best.",
+      "Local buses are cheap but slow; take taxis or ride-hailing to Areguá, Itauguá and San Bernardino for day trips.",
+      "Try chipa, sopa paraguaya and mbejú, and look for Ñandutí lace in Itauguá and Guaraní crafts in the Museo del Barro."
+    ]
+  },
+  {
+    "id": "port-of-spain",
+    "name": "Port of Spain",
+    "aliases": ["Trinidad", "Trinidad and Tobago", "Port-of-Spain"],
+    "country": "Trinidad and Tobago",
+    "countryCode": "TT",
+    "region": "americas",
+    "lat": 10.6667,
+    "lon": -61.5167,
+    "timezone": "America/Port_of_Spain",
+    "currency": "TTD",
+    "languages": ["English"],
+    "airport": "POS",
+    "tagline": "Carnival capital of steel pans, colonial villas, a tar lake and scarlet ibis at dusk.",
+    "tags": ["music", "culture", "wildlife", "food", "history"],
+    "bestMonths": [1, 2, 3, 4],
+    "climate": {
+      "avgHighC": [30, 30, 31, 32, 32, 31, 30, 31, 31, 31, 30, 30],
+      "rainyDays": [12, 9, 10, 10, 13, 19, 24, 26, 24, 23, 22, 18]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 53, "food": 22, "transport": 6, "activities": 16 },
+      "mid": { "stay": 169, "food": 62, "transport": 16, "activities": 47 },
+      "luxury": { "stay": 611, "food": 169, "transport": 53, "activities": 122 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "port-of-spain-queens-park-savannah", "name": "Queen's Park Savannah", "lat": 10.6693, "lon": -61.5141, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["city", "family", "music"], "neighborhood": "Port of Spain", "blurb": "Large central park for joggers and food stalls, and the main stage of Carnival." },
+      { "id": "port-of-spain-magnificent-seven", "name": "Magnificent Seven", "lat": 10.671, "lon": -61.519, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history", "photography"], "neighborhood": "Port of Spain", "blurb": "Seven colonial mansions of the 1900s on the savannah, in turret and fretwork styles." },
+      { "id": "port-of-spain-caroni-swamp", "name": "Caroni Swamp", "lat": 10.5914, "lon": -61.464, "category": "nature", "durationHours": 3, "costUSD": 25, "bestTime": "afternoon", "tags": ["wildlife", "nature", "photography"], "neighborhood": "Caroni", "blurb": "Mangrove swamp reached by boat, with scarlet ibis flying in to roost at dusk." },
+      { "id": "port-of-spain-pitch-lake", "name": "Pitch Lake", "lat": 10.2325, "lon": -61.6281, "category": "nature", "durationHours": 2, "costUSD": 10, "bestTime": "morning", "tags": ["nature", "adventure", "photography"], "neighborhood": "La Brea", "blurb": "Largest natural asphalt lake in the world, with a guided walk over its soft surface." },
+      { "id": "port-of-spain-emperor-valley-zoo", "name": "Emperor Valley Zoo", "lat": 10.6742, "lon": -61.5187, "category": "nature", "durationHours": 2, "costUSD": 5, "bestTime": "morning", "tags": ["wildlife", "family"], "neighborhood": "Port of Spain", "blurb": "Zoo of local and exotic animals next to the Botanic Gardens, in the heart of the city." },
+      { "id": "port-of-spain-mount-st-benedict", "name": "Mount St Benedict", "lat": 10.6628, "lon": -61.3964, "category": "temple", "durationHours": 2, "costUSD": 3, "bestTime": "morning", "tags": ["history", "nature", "culture"], "neighborhood": "Tunapuna", "blurb": "Benedictine monastery of the 1910s on a hill, with a view of the northern range and a shop." },
+      { "id": "port-of-spain-lopinot", "name": "Lopinot", "lat": 10.6833, "lon": -61.3167, "category": "neighborhood", "durationHours": 3, "costUSD": 3, "bestTime": "morning", "tags": ["history", "food", "nature"], "neighborhood": "Lopinot", "blurb": "Old cocoa estate village in the hills, with a historic house, a museum and trails." },
+      { "id": "port-of-spain-temple-in-the-sea", "name": "Temple in the Sea", "lat": 10.4817, "lon": -61.4755, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "photography"], "neighborhood": "Waterloo", "blurb": "Hindu temple built on a small pier in the sea at Waterloo, with the Gulf of Paria behind." },
+      { "id": "port-of-spain-napa", "name": "NAPA", "lat": 10.657, "lon": -61.5098, "category": "landmark", "durationHours": 1, "costUSD": 20, "bestTime": "evening", "tags": ["architecture", "music", "culture"], "neighborhood": "Port of Spain", "blurb": "Glass and steel performing arts centre of 2009, with shows and a hall over the savannah." },
+      { "id": "port-of-spain-asa-wright", "name": "Asa Wright Nature Centre", "lat": 10.7, "lon": -61.3, "category": "nature", "durationHours": 4, "costUSD": 30, "bestTime": "morning", "tags": ["wildlife", "nature", "photography"], "neighborhood": "Arima Valley", "blurb": "Rainforest lodge and reserve known for hummingbirds and oilbirds, in the Arima Valley." },
+      { "id": "port-of-spain-cathedral-immaculate-conception", "name": "Cathedral of the Immaculate Conception", "lat": 10.6499, "lon": -61.5068, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Port of Spain", "blurb": "Neo-gothic Catholic cathedral of 1832 in the centre, a quiet space beside Independence Square." },
+      { "id": "port-of-spain-holy-trinity-cathedral", "name": "Holy Trinity Cathedral", "lat": 10.6523, "lon": -61.5104, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Port of Spain", "blurb": "Anglican cathedral of 1818 with a Gothic revival interior and an old hammerbeam roof." },
+      { "id": "port-of-spain-chacachacare", "name": "Chacachacare", "lat": 10.6833, "lon": -61.75, "category": "nature", "durationHours": 6, "costUSD": 40, "bestTime": "morning", "tags": ["history", "nature", "adventure"], "neighborhood": "Chacachacare", "blurb": "Abandoned island of an old leper colony and a lighthouse, reached by boat from Chaguaramas." },
+      { "id": "port-of-spain-paramin", "name": "Paramin", "lat": 10.7385, "lon": -61.5119, "category": "neighborhood", "durationHours": 2.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["food", "culture", "photography"], "neighborhood": "Paramin", "blurb": "Hill village north of the city known for seasoning, its markets and parang music at Christmas." },
+      { "id": "port-of-spain-tamana-caves", "name": "Tamana Caves", "lat": 10.35, "lon": -61.1833, "category": "nature", "durationHours": 4, "costUSD": 20, "bestTime": "morning", "tags": ["adventure", "wildlife", "hiking"], "neighborhood": "Tamana", "blurb": "Limestone caves home to thousands of bats, reached by a hike with a local guide." }
+    ],
+    "tips": [
+      "Carnival falls on the Monday and Tuesday before Ash Wednesday, with Panorama and J'ouvert earlier; book a year ahead.",
+      "Shared route taxis and maxis are cheap; for the Caroni Swamp ibis tour and Pitch Lake, book a tour or driver, and avoid walking after dark.",
+      "The dry season is January to May; June to December is wetter, with hurricane risk low, and the ibis roost best after 4 p.m."
+    ]
+  }
+]
