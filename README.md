@@ -476,7 +476,9 @@ answer. See [docs/EXAMPLES.md](docs/EXAMPLES.md) for real tool output.
 7. **Cost** the trip in all three tiers, room shared by two, and pick the best tier that fits the
    budget. The budget view shows the split between stay, food, local transport, activities and
    travel between cities.
-8. **Choose how to travel** between cities: drive under 150 km, otherwise train or flight. Trains are
+8. **Choose how to travel** between cities: under 150 km drive, unless a sourced train connection
+   is at least as quick door to door (or the traveller asked for the train, which then takes any
+   sourced connection, with the drive as the alternative); otherwise train or flight. Trains are
    timed over a graph of direct services with approximate timetable durations (Japan, Korea, China
    and Europe's network through the Channel Tunnel), plus 45 minutes per change, so Edinburgh to
    Amsterdam is about 9.7 h via London rather than a straight-line guess. A train leads when it takes

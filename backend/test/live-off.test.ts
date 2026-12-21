@@ -3,7 +3,8 @@
 // answers byte for byte what it did before they existed. The snapshot was recorded from main at
 // 58a296d, before the adapters landed; it changes only when the dataset or the tools change on
 // purpose (refreshed 2026-12-21 for the 20 new cities: the city list, the data note and the
-// explore rankings changed, no plan did). Refresh it then with:
+// explore rankings changed, no plan did; refreshed 2026-12-22 for the travelMode description, which
+// now says a short hop goes by train too: no answer changed). Refresh it then with:
 //   UPDATE_SNAPSHOTS=1 node --import tsx --test backend/test/live-off.test.ts
 // and check in the diff that nothing live leaked in.
 import assert from 'node:assert/strict';

@@ -116,7 +116,7 @@
        "type": "boolean"
       },
       "travelMode": {
-       "description": "How to travel between cities. \"train\" takes the train wherever one exists (most of Europe, Japan, Korea, China), even when a flight would be quicker; the flight stays on each leg as the alternative. Default auto.",
+       "description": "How to travel between cities. \"train\" takes the train wherever one exists (most of Europe, Japan, Korea, China), even when a flight or, on a short hop, the drive would be quicker; the other stays on each leg as the alternative. Default auto.",
        "type": "string",
        "enum": [
         "auto",
@@ -391,7 +391,7 @@
        "type": "boolean"
       },
       "travelMode": {
-       "description": "How to travel between cities. \"train\" takes the train wherever one exists (most of Europe, Japan, Korea, China), even when a flight would be quicker; the flight stays on each leg as the alternative. Default auto.",
+       "description": "How to travel between cities. \"train\" takes the train wherever one exists (most of Europe, Japan, Korea, China), even when a flight or, on a short hop, the drive would be quicker; the other stays on each leg as the alternative. Default auto.",
        "type": "string",
        "enum": [
         "auto",

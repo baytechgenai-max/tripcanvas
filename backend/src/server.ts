@@ -96,7 +96,7 @@ const planInput = z.object({
     .enum(['auto', 'train'])
     .optional()
     .describe(
-      'How to travel between cities. "train" takes the train wherever one exists (most of Europe, Japan, Korea, China), even when a flight would be quicker; the flight stays on each leg as the alternative. Default auto.',
+      'How to travel between cities. "train" takes the train wherever one exists (most of Europe, Japan, Korea, China), even when a flight or, on a short hop, the drive would be quicker; the other stays on each leg as the alternative. Default auto.',
     ),
   excludePois: list(short(), L.excludePois).optional().describe('Point-of-interest ids to leave out.'),
   order: list(

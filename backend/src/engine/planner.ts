@@ -251,21 +251,38 @@ const DRIVE_MULT: Record<BudgetTier, number> = { budget: 1, mid: 1.4, luxury: 3 
 export const TRAIN_DEFAULT_MAX_HOURS = 7;
 /** A train is an option at all only when it can be done in a day. */
 export const TRAIN_MAX_HOURS = 12;
+/**
+ * Below this straight-line distance a flight makes no sense and the leg is a short hop by road or
+ * rail. Without a sourced train it is a drive, as it always was; with one, see `legMode`.
+ */
+export const SHORT_LEG_KM = 150;
 
 type Train = NonNullable<ReturnType<typeof trainTrip>>;
 
+/** Door-to-door hours by road, the figure a drive leg quotes. */
+const driveHours = (km: number): number => km / 60 + 0.25;
+
+/**
+ * Whether the train is a real option for this leg. From SHORT_LEG_KM up, any train in the same
+ * network that can be done in a day (as before). Below it, only a route over the sourced timetable
+ * graph (rail.ts): a straight-line guess is no evidence that a train runs, so those legs stay drives.
+ */
+function railOption(km: number, train: Train | undefined): train is Train {
+  if (!train || train.hours > TRAIN_MAX_HOURS) return false;
+  return km >= SHORT_LEG_KM || (train.timetabled && train.verified);
+}
+
 function legMode(a: Destination, b: Destination, km: number, train: Train | undefined): LegMode {
-  if (km < 150) return 'drive';
+  if (km < SHORT_LEG_KM) {
+    // A short hop takes whichever is quicker door to door, compared at the tenth of an hour the
+    // leg shows; a tie goes to the train, as rail leads within a network on longer legs too.
+    return railOption(km, train) && train.hours <= round(driveHours(km), 1) ? 'train' : 'drive';
+  }
   if (train && train.hours <= TRAIN_DEFAULT_MAX_HOURS) {
     if (a.countryCode === b.countryCode && km <= 1300) return 'train';
     if (a.region === 'europe' && b.region === 'europe' && km <= 700) return 'train';
   }
   return 'flight';
-}
-
-/** Both modes make sense when the two cities share a rail network and the train can do the trip in a day. */
-function railAndFlight(km: number, train: Train | undefined): train is Train {
-  return train !== undefined && km >= 150 && train.hours <= TRAIN_MAX_HOURS;
 }
 
 function legFigures(mode: LegMode, km: number, tier: BudgetTier, train?: Train): { hours: number; costUSD: number; co2Kg: number; via?: string[] } {
@@ -284,7 +301,7 @@ function legFigures(mode: LegMode, km: number, tier: BudgetTier, train?: Train):
     cost = (12 + t.km * 0.11) * TRAIN_MULT[tier];
     co2 = t.km * 0.035;
   } else {
-    hours = km / 60 + 0.25;
+    hours = driveHours(km);
     cost = (5 + km * 0.08) * DRIVE_MULT[tier];
     co2 = km * 0.1;
   }
@@ -297,15 +314,19 @@ function buildLeg(a: Destination, b: Destination, tier: BudgetTier): Leg {
   const train = trainTrip(a, b, km);
   const mode = legMode(a, b, km, train);
   const leg: Leg = { fromId: a.id, toId: b.id, from: a.name, to: b.name, distanceKm: round(km), mode, ...legFigures(mode, km, tier, train) };
-  // Where a train and a flight both make sense, the leg carries the other option.
-  if (railAndFlight(km, train)) {
-    const other: LegMode = mode === 'train' ? 'flight' : 'train';
+  // Where the train is an option, the leg carries the other way to go: the flight, or on a short hop the drive.
+  if (railOption(km, train)) {
+    const other: LegMode = mode !== 'train' ? 'train' : km < SHORT_LEG_KM ? 'drive' : 'flight';
     leg.alternatives = [{ mode: other, ...legFigures(other, km, tier, train) }];
   }
   return leg;
 }
 
-/** A trip that prefers the train: each leg with a rail option takes it, and the flight stays as the alternative. */
+/**
+ * A trip that prefers the train: each leg with a rail option takes it, whatever the distance, and the
+ * flight (or on a short hop the drive) stays as the alternative. A leg with no sourced or practical
+ * train keeps its mode.
+ */
 function preferTrain(leg: Leg): Leg {
   const alt = leg.alternatives?.find((x) => x.mode === 'train');
   if (!alt || leg.mode === 'train') return leg;

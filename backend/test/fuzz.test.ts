@@ -2,11 +2,13 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { allDestinations } from '../src/data.js';
 import { exportTrip } from '../src/engine/export.js';
-import { PlanError, planTrip } from '../src/engine/planner.js';
+import { haversineKm } from '../src/engine/geo.js';
+import { PlanError, planTrip, SHORT_LEG_KM } from '../src/engine/planner.js';
 import type { PlanInput } from '../src/engine/planner.js';
 import type { BudgetTier, Pace } from '../src/types.js';
 
 const dests = allDestinations();
+const byId = new Map(dests.map((d) => [d.id, d]));
 
 /** Small seeded generator (mulberry32), so a failure can be reproduced. */
 function rng(seed: number): () => number {
@@ -59,15 +61,18 @@ test('500 random trips keep every invariant', () => {
     assert.equal(t.cities.length, cities.length, where);
     assert.equal(t.cities[0].id, cities[0], `${where}: the first stop must stay first`);
     assert.equal(t.legs.length, cities.length - 1, where);
-    // An alternative is offered only alongside a real mode, and in train mode it is a train or a flight.
+    // An alternative is offered only alongside a real mode: one of train and flight, or on a short hop
+    // (under SHORT_LEG_KM) one of train and drive. In train mode a leg with a rail option takes it.
     for (const leg of t.legs) {
       if (leg.alternatives) {
         assert.equal(leg.alternatives.length, 1, where);
         assert.notEqual(leg.alternatives[0].mode, leg.mode, where);
-        assert.ok(['train', 'flight'].includes(leg.alternatives[0].mode), where);
+        const pair = [leg.mode, leg.alternatives[0].mode].sort().join('+');
+        const km = haversineKm(byId.get(leg.fromId)!, byId.get(leg.toId)!);
+        assert.ok(pair === (km < SHORT_LEG_KM ? 'drive+train' : 'flight+train'), `${where}: ${pair} on a ${leg.distanceKm} km leg`);
         assert.ok(leg.alternatives[0].costUSD > 0 && leg.alternatives[0].hours > 0, where);
       }
-      if (input.travelMode === 'train' && leg.mode !== 'train' && leg.mode !== 'drive' && leg.alternatives?.[0]?.mode === 'train') {
+      if (input.travelMode === 'train' && leg.mode !== 'train' && leg.alternatives?.[0]?.mode === 'train') {
         assert.fail(`${where}: a rail option was left unused in train mode`);
       }
     }
