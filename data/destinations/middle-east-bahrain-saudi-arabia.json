@@ -1,0 +1,103 @@
+[
+  {
+    "id": "manama",
+    "name": "Manama",
+    "aliases": ["Bahrain", "Al Manamah"],
+    "country": "Bahrain",
+    "countryCode": "BH",
+    "region": "middle-east",
+    "lat": 26.2233,
+    "lon": 50.5875,
+    "timezone": "Asia/Bahrain",
+    "currency": "BHD",
+    "languages": ["Arabic", "English"],
+    "airport": "BAH",
+    "tagline": "A compact island capital of pearling heritage, a Dilmun fort, souqs and glass towers.",
+    "tags": ["history", "architecture", "food", "shopping", "culture"],
+    "bestMonths": [11, 12, 1, 2, 3],
+    "climate": {
+      "avgHighC": [20, 21, 25, 30, 34, 37, 39, 39, 37, 33, 28, 22],
+      "rainyDays": [2, 3, 2, 1, 0, 0, 0, 0, 0, 0, 2, 2]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 50, "food": 18, "transport": 6, "activities": 15 },
+      "mid": { "stay": 129, "food": 43, "transport": 15, "activities": 43 },
+      "luxury": { "stay": 432, "food": 129, "transport": 50, "activities": 108 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "manama-qalat-al-bahrain", "name": "Qal'at al-Bahrain", "lat": 26.2336, "lon": 50.5206, "category": "landmark", "durationHours": 1.5, "costUSD": 6, "bestTime": "morning", "tags": ["history", "photography", "architecture"], "neighborhood": "Karbabad", "blurb": "Tell and fort of the Dilmun and Portuguese periods, a UNESCO site beside the sea north-west of the city." },
+      { "id": "manama-national-museum", "name": "Bahrain National Museum", "lat": 26.2406, "lon": 50.5983, "category": "museum", "durationHours": 2, "costUSD": 3, "bestTime": "morning", "tags": ["history", "culture", "art"], "neighborhood": "Al-Fatih Highway", "blurb": "Museum of burial mounds, pearling, crafts and Dilmun finds, in a building on the seafront." },
+      { "id": "manama-al-fateh-mosque", "name": "Al Fateh Grand Mosque", "lat": 26.2189, "lon": 50.5981, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "culture", "photography"], "neighborhood": "Juffair", "blurb": "One of the largest mosques in the region, with a white marble dome and guided tours for visitors." },
+      { "id": "manama-bab-al-bahrain", "name": "Bab Al Bahrain", "lat": 26.2347, "lon": 50.5747, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "history", "shopping"], "neighborhood": "Manama Souq", "blurb": "Sand-coloured arch of 1945 at the entrance of the souq, now home to a shop and tourist office." },
+      { "id": "manama-manama-souq", "name": "Manama Souq", "lat": 26.2313, "lon": 50.577, "category": "market", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["shopping", "food", "culture"], "neighborhood": "Manama Souq", "blurb": "Lanes of gold, spices, fabric and perfume stalls, with old cafes and a pearl trade." },
+      { "id": "manama-beit-al-quran", "name": "Beit Al Quran", "lat": 26.2397, "lon": 50.5917, "category": "museum", "durationHours": 1, "costUSD": 2, "bestTime": "morning", "tags": ["art", "culture", "architecture"], "neighborhood": "Hoora", "blurb": "Museum of Quranic manuscripts and Islamic calligraphy, with a mosque and library." },
+      { "id": "manama-tree-of-life", "name": "Tree of Life", "lat": 25.9941, "lon": 50.5832, "category": "nature", "durationHours": 0.75, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "photography"], "neighborhood": "Jebel Dukhan", "blurb": "A lone mesquite tree in the desert, about 400 years old, 25 km south of the capital." },
+      { "id": "manama-riffa-fort", "name": "Riffa Fort", "lat": 26.1178, "lon": 50.5628, "category": "landmark", "durationHours": 1, "costUSD": 2, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Riffa", "blurb": "Fort of 1812 on a ridge in Riffa, with rooms and a rooftop view of the valley." },
+      { "id": "manama-arad-fort", "name": "Arad Fort", "lat": 26.2525, "lon": 50.6269, "category": "landmark", "durationHours": 0.75, "costUSD": 1, "bestTime": "afternoon", "tags": ["history", "architecture", "photography"], "neighborhood": "Arad", "blurb": "Small 15th-century fort on Muharraq island, lit at night, close to the airport." },
+      { "id": "manama-bahrain-wtc", "name": "Bahrain World Trade Center", "lat": 26.2392, "lon": 50.5814, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "city", "photography"], "neighborhood": "Manama", "blurb": "Twin 50-storey sail-shaped towers linked by three wind turbines, a landmark of the skyline." },
+      { "id": "manama-muharraq", "name": "Old Muharraq", "lat": 26.2533, "lon": 50.6083, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "food", "culture"], "neighborhood": "Muharraq", "blurb": "Old pearling town with merchant houses, cafes and the UNESCO Pearling Path trail." },
+      { "id": "manama-siyadi-house", "name": "Siyadi House", "lat": 26.2553, "lon": 50.6127, "category": "museum", "durationHours": 1, "costUSD": 2, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Muharraq", "blurb": "Early 20th-century pearl merchant's house with wind towers, now a heritage museum on the Pearling Path." },
+      { "id": "manama-barbar-temple", "name": "Barbar Temple", "lat": 26.2262, "lon": 50.484, "category": "landmark", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Barbar", "blurb": "Remains of Dilmun temples from the third millennium BC, with a sacred spring." },
+      { "id": "manama-dilmun-burial-mounds", "name": "Dilmun Burial Mounds", "lat": 26.1497, "lon": 50.5128, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["history", "photography"], "neighborhood": "A'ali", "blurb": "Fields of thousands of Bronze Age burial mounds, with a royal mound at A'ali." },
+      { "id": "manama-khamis-mosque", "name": "Al Khamis Mosque", "lat": 26.2082, "lon": 50.5483, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Khamis", "blurb": "Twin-minaret mosque, among the oldest in the Gulf, rebuilt in the 11th century." },
+      { "id": "manama-bahrain-circuit", "name": "Bahrain International Circuit", "lat": 26.0325, "lon": 50.5106, "category": "experience", "durationHours": 3, "costUSD": 15, "bestTime": "afternoon", "tags": ["adventure", "family"], "neighborhood": "Sakhir", "blurb": "Formula 1 circuit with tours, a track-day programme and the Sakhir desert outside the city." }
+    ],
+    "tips": [
+      "Summer highs reach 39 C and humidity is high; walk the souq and old Muharraq in the evening or between November and March.",
+      "Bahrain is small and cheap by taxi or ride-hailing; the airport is on Muharraq island, ten minutes from the old town.",
+      "Friday is the main day of rest: many museums and shops open late or close, but the souq and restaurants are lively in the evening."
+    ]
+  },
+  {
+    "id": "riyadh",
+    "name": "Riyadh",
+    "aliases": ["Ar Riyadh", "Saudi Arabia", "Diriyah"],
+    "country": "Saudi Arabia",
+    "countryCode": "SA",
+    "region": "middle-east",
+    "lat": 24.6383,
+    "lon": 46.715,
+    "timezone": "Asia/Riyadh",
+    "currency": "SAR",
+    "languages": ["Arabic", "English"],
+    "airport": "RUH",
+    "tagline": "Desert capital of a mud-brick fort, glass towers and the Diriyah heritage district.",
+    "tags": ["history", "architecture", "culture", "city", "shopping"],
+    "bestMonths": [11, 12, 1, 2, 3],
+    "climate": {
+      "avgHighC": [21, 24, 29, 33, 39, 43, 44, 43, 40, 35, 28, 22],
+      "rainyDays": [2, 2, 2, 3, 1, 0, 0, 0, 0, 0, 3, 2]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 50, "food": 18, "transport": 6, "activities": 15 },
+      "mid": { "stay": 129, "food": 43, "transport": 15, "activities": 43 },
+      "luxury": { "stay": 432, "food": 129, "transport": 50, "activities": 108 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "riyadh-masmak-fortress", "name": "Masmak Fortress", "lat": 24.6311, "lon": 46.7133, "category": "museum", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Deira", "blurb": "Clay-brick fort of the 1860s whose capture in 1902 began the Saudi state, now a museum." },
+      { "id": "riyadh-kingdom-centre", "name": "Kingdom Centre", "lat": 24.7113, "lon": 46.6744, "category": "landmark", "durationHours": 1.5, "costUSD": 16, "bestTime": "evening", "tags": ["architecture", "city", "shopping"], "neighborhood": "Olaya", "blurb": "Glass tower with a bridge-shaped opening at the top and a skybridge, above a large mall." },
+      { "id": "riyadh-national-museum", "name": "National Museum of Saudi Arabia", "lat": 24.6472, "lon": 46.7108, "category": "museum", "durationHours": 2.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "culture", "art"], "closedDays": [2], "neighborhood": "Murabba", "blurb": "Museum of the peninsula from prehistory through the Islamic era to the unification of the kingdom." },
+      { "id": "riyadh-wadi-hanifa", "name": "Wadi Hanifa", "lat": 24.5809, "lon": 46.7131, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "family", "photography"], "neighborhood": "Wadi Hanifa", "blurb": "Green valley restored as a park, with walking paths, palms and picnic spots on the southern edge." },
+      { "id": "riyadh-murabba-palace", "name": "Murabba Palace", "lat": 24.6465, "lon": 46.7093, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "closedDays": [6], "neighborhood": "Murabba", "blurb": "Palace of King Abdulaziz, built in 1936 with mud brick and palm wood, in the King Abdulaziz Historical Center." },
+      { "id": "riyadh-king-fahd-library", "name": "King Fahd National Library", "lat": 24.6858, "lon": 46.6869, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "art"], "neighborhood": "Olaya", "blurb": "Library of the 1990s with a striking Arab-style latticed facade and inner garden." },
+      { "id": "riyadh-at-turaif", "name": "At-Turaif", "lat": 24.7333, "lon": 46.5756, "category": "landmark", "durationHours": 2.5, "costUSD": 25, "bestTime": "afternoon", "tags": ["history", "architecture", "photography"], "neighborhood": "Diriyah", "blurb": "Mud-brick capital of the first Saudi state, a UNESCO site restored as a walkable heritage quarter." },
+      { "id": "riyadh-king-abdullah-park", "name": "King Abdullah Park", "lat": 24.6664, "lon": 46.7369, "category": "nature", "durationHours": 1.5, "costUSD": 2, "bestTime": "evening", "tags": ["family", "city", "nature"], "neighborhood": "Malaz", "blurb": "City park with a fountain show, a lake and lit walking paths, busy after sunset." },
+      { "id": "riyadh-al-faisaliah", "name": "Al Faisaliah Tower", "lat": 24.6903, "lon": 46.6853, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "city", "photography"], "neighborhood": "Olaya", "blurb": "Tower of 2000 with a golden glass globe, in a mall and hotel complex." },
+      { "id": "riyadh-souq-al-zal", "name": "Souq Al Zal", "lat": 24.6292, "lon": 46.7122, "category": "market", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["shopping", "culture", "history"], "neighborhood": "Deira", "blurb": "Old market near the fort selling carpets, copper, perfume and antiques." },
+      { "id": "riyadh-imam-turki-mosque", "name": "Imam Turki bin Abdullah Mosque", "lat": 24.6307, "lon": 46.7108, "category": "temple", "durationHours": 0.75, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "culture"], "neighborhood": "Deira", "blurb": "Grand mosque of Najdi design beside the old square, among the largest in the city." },
+      { "id": "riyadh-ibn-ibrahim-mosque", "name": "Sheikh Muhammad bin Ibrahim Mosque", "lat": 24.6275, "lon": 46.7122, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "culture"], "neighborhood": "Deira", "blurb": "Mosque in the old centre in the traditional Najdi style, near the clock-tower square." },
+      { "id": "riyadh-kafd", "name": "King Abdullah Financial District", "lat": 24.7628, "lon": 46.6403, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "city", "photography"], "neighborhood": "KAFD", "blurb": "Glass-tower district of the new financial centre, with a monorail and a lit skyline." },
+      { "id": "riyadh-uyayna", "name": "Uyayna", "lat": 24.9053, "lon": 46.3914, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Uyayna", "blurb": "Old Najd town with mud-brick ruins and the birthplace of the Wahhabi movement, 45 km north-west." },
+      { "id": "riyadh-boulevard-city", "name": "Boulevard City", "lat": 24.7503, "lon": 46.6133, "category": "experience", "durationHours": 2.5, "costUSD": 20, "bestTime": "evening", "tags": ["nightlife", "food", "family"], "neighborhood": "Hittin", "blurb": "Entertainment zone of the Riyadh Season, with restaurants, shows, theme areas and stalls." }
+    ],
+    "tips": [
+      "Summer highs reach 44 C; do outdoor sights at dawn or in the evening, and visit between November and March when days are mild.",
+      "Most visitors need an e-visa in advance; dress is modest and public behaviour is regulated, so read current advice before a trip.",
+      "Ride-hailing cars are the practical way to move; Diriyah is 18 km from the centre and the Masmak area can be visited on foot."
+    ]
+  }
+]

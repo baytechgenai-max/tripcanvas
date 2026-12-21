@@ -1,5 +1,5 @@
 {
- "about": "Where each fact in the 5 cities, each the first in its country, added on 2026-12-22 by branch r19/trip-countries3 came from (logs/2026-12-22-r19-countries3.md), by the same method as data/sources/2026-12-21-r16-countries2.json (and data/sources/2026-12-21-new-cities.json). Coordinates: the primary coordinates of the English Wikipedia article (looked up 50 titles to a request on the action API), or Wikidata P625 where the article has none or there is no English article; a sight with neither was left out. Climate: Open-Meteo Historical Weather API (ERA5 reanalysis) at the city centre, daily maximum temperature averaged per month over 2015-2024; rainy day = at least 1 mm of precipitation, mean days per month. Daily costs: the tiers of an anchor city already in the dataset, scaled by the World Bank price level of private consumption (PA.NUS.PRVT.PP / PA.NUS.FCRF, 2024) of the two countries (factor 1 within one country); the anchor tiers are themselves planning estimates. Sight costs and closing days: the sight's listing on English Wikivoyage (city, district or nearby-town page, read as wikitext at the stated revision; listedPrice is the listing's price field as written), converted to USD at the exchangerate-api.com open rates of 2026-12-21; a quote is used where the price is in the listing text or the page text rather than its price field; 0 for public places with no admission (free public place); otherwise an editorial estimate (estimate). A closing day is recorded only when the listing's hours apply all year. Many listings are old (listingLastEdit), so prices may have risen. Durations, best times, tags, taglines, blurbs and tips are editorial. Verification status per sight is in data/verification/.",
+ "about": "Where each fact in the 10 cities, each the first in its country, added on 2026-12-22 by branch r19/trip-countries3 came from (logs/2026-12-22-r19-countries3.md), by the same method as data/sources/2026-12-21-r16-countries2.json (and data/sources/2026-12-21-new-cities.json). Coordinates: the primary coordinates of the English Wikipedia article (looked up 50 titles to a request on the action API), or Wikidata P625 where the article has none or there is no English article; a sight with neither was left out. Climate: Open-Meteo Historical Weather API (ERA5 reanalysis) at the city centre, daily maximum temperature averaged per month over 2015-2024; rainy day = at least 1 mm of precipitation, mean days per month. Daily costs: the tiers of an anchor city already in the dataset, scaled by the World Bank price level of private consumption (PA.NUS.PRVT.PP / PA.NUS.FCRF, 2024) of the two countries (factor 1 within one country); the anchor tiers are themselves planning estimates. Sight costs and closing days: the sight's listing on English Wikivoyage (city, district or nearby-town page, read as wikitext at the stated revision; listedPrice is the listing's price field as written), converted to USD at the exchangerate-api.com open rates of 2026-12-21; a quote is used where the price is in the listing text or the page text rather than its price field; 0 for public places with no admission (free public place); otherwise an editorial estimate (estimate). A closing day is recorded only when the listing's hours apply all year. Many listings are old (listingLastEdit), so prices may have risen. Durations, best times, tags, taglines, blurbs and tips are editorial. Verification status per sight is in data/verification/.",
  "sources": {
   "priceLevelNote": "Every country here has a 2024 value of PA.NUS.PRVT.PP and PA.NUS.FCRF in the World Bank series. Countries screened and dropped for the lack of one: Barbados, Venezuela and Zimbabwe.",
   "climate": "https://open-meteo.com/en/docs/historical-weather-api",
@@ -86,18 +86,136 @@
    "Lake Mburo (kampala): no English Wikipedia article under this title",
    "Kampala Road (kampala): no English Wikipedia article under this title",
    "National Theatre, Kampala (kampala): no English Wikipedia article under this title",
-   "Ndere Cultural Centre (kampala): no English Wikipedia article under this title"
+   "Ndere Cultural Centre (kampala): no English Wikipedia article under this title",
+   "Christuskirche, Windhoek (windhoek): no English Wikipedia article under this title",
+   "Zoo Park, Windhoek (windhoek): no English Wikipedia article under this title",
+   "Namibian Craft Centre (windhoek): no English Wikipedia article under this title",
+   "Namibia Scientific Society (windhoek): no English Wikipedia article under this title",
+   "Owela Museum (windhoek): no English Wikipedia article under this title",
+   "Independence Avenue, Windhoek (windhoek): no English Wikipedia article under this title",
+   "Windhoek Cathedral (windhoek): no English Wikipedia article under this title",
+   "Namibia Craft Centre (windhoek): no English Wikipedia article under this title",
+   "Khomas Hochland (windhoek): no English Wikipedia article under this title",
+   "Gammams Water Care Works (windhoek): no English Wikipedia article under this title",
+   "Penduka (windhoek): no English Wikipedia article under this title",
+   "Olof Palme Street (windhoek): the article has no coordinates and Wikidata has none",
+   "Brewery Windhoek (windhoek): no English Wikipedia article under this title",
+   "Hakos (windhoek): the article has no coordinates and Wikidata has none",
+   "Mount Etjo (windhoek): no English Wikipedia article under this title",
+   "Okapuka (windhoek): no English Wikipedia article under this title",
+   "Ludwig von Estorff House (windhoek): no English Wikipedia article under this title",
+   "Daniel Munamava (windhoek): no English Wikipedia article under this title",
+   "TransNamib Museum (windhoek): no English Wikipedia article under this title",
+   "Namibia Craft Centre (windhoek): no English Wikipedia article under this title",
+   "Great Mosque of Algiers (algiers): the article has no coordinates and Wikidata has none",
+   "Jardin d'Essai du Hamma (algiers): no English Wikipedia article under this title",
+   "National Bardo Museum of Prehistory and Ethnography (algiers): no English Wikipedia article under this title",
+   "Great Mosque of Algiers (Old) (algiers): no English Wikipedia article under this title",
+   "Basilique Notre-Dame d'Afrique (algiers): no English Wikipedia article under this title",
+   "Palais des Raïs (algiers): no English Wikipedia article under this title",
+   "Riad El Feth (algiers): no English Wikipedia article under this title",
+   "Place des Martyrs, Algiers (algiers): no English Wikipedia article under this title",
+   "Madrasa (algiers): the article has no coordinates and Wikidata has none",
+   "Fort of Twenty-Four Hours (algiers): no English Wikipedia article under this title",
+   "Algiers Cathedral (algiers): no English Wikipedia article under this title",
+   "Mausolée royal de Maurétanie (algiers): no English Wikipedia article under this title",
+   "Museum of Fine Arts of Algiers (algiers): no English Wikipedia article under this title",
+   "Bastion 23 (algiers): no English Wikipedia article under this title",
+   "Palais du Dey (algiers): no English Wikipedia article under this title",
+   "El Kettani Mosque (algiers): no English Wikipedia article under this title",
+   "Sidi Abderrahmane Mosque (algiers): no English Wikipedia article under this title",
+   "Palais Dar Aziza (algiers): no English Wikipedia article under this title",
+   "Notre Dame (algiers): the article has no coordinates and Wikidata has none",
+   "Pearling Path (manama): no English Wikipedia article under this title",
+   "Shaikh Isa bin Ali House (manama): no English Wikipedia article under this title",
+   "Al Areen Wildlife Park and Reserve (manama): no English Wikipedia article under this title",
+   "Bahrain Fort Museum (manama): no English Wikipedia article under this title",
+   "Bahrain Pearl Monument (manama): no English Wikipedia article under this title",
+   "Bait Bin Hindi (manama): no English Wikipedia article under this title",
+   "Bahrain Fort Site Museum (manama): no English Wikipedia article under this title",
+   "Qal'at Al Bahrain (manama): no English Wikipedia article under this title",
+   "Isa bin Ali Al Khalifa (manama): the article has no coordinates and Wikidata has none",
+   "Jasra Handicraft Center (manama): no English Wikipedia article under this title",
+   "Bahrain Pearl (manama): no English Wikipedia article under this title",
+   "At-Turaif (riyadh): no English Wikipedia article under this title",
+   "Al Faisaliah Center (riyadh): no English Wikipedia article under this title",
+   "Souq Al Zal (riyadh): no English Wikipedia article under this title",
+   "Riyadh Boulevard (riyadh): no English Wikipedia article under this title",
+   "Salwa Palace (riyadh): no English Wikipedia article under this title",
+   "Riyadh Zoo (riyadh): the article has no coordinates and Wikidata has none",
+   "Edge of the World (Saudi Arabia) (riyadh): no English Wikipedia article under this title",
+   "Bujairi Terrace (riyadh): no English Wikipedia article under this title",
+   "Riyadh Front (riyadh): the article has no coordinates and Wikidata has none",
+   "Riyadh Gallery (riyadh): no English Wikipedia article under this title",
+   "Al Thumama (riyadh): the article has no coordinates and Wikidata has none",
+   "Sky Bridge (riyadh): no English Wikipedia article under this title",
+   "Al Bujairi Quarter (riyadh): no English Wikipedia article under this title",
+   "Jarir Bookstore (riyadh): the article has no coordinates and Wikidata has none",
+   "Riyadh Metro (riyadh): the article has no coordinates and Wikidata has none",
+   "Wadi Namar (riyadh): no English Wikipedia article under this title",
+   "Riyadh Season (riyadh): the article has no coordinates and Wikidata has none",
+   "Riyadh Zoo Park (riyadh): no English Wikipedia article under this title",
+   "Dirab (riyadh): no English Wikipedia article under this title",
+   "Tuwaiq Mountains (riyadh): no English Wikipedia article under this title",
+   "Camel Market Riyadh (riyadh): no English Wikipedia article under this title",
+   "Thumamah Park (riyadh): no English Wikipedia article under this title",
+   "Janadriyah (riyadh): no English Wikipedia article under this title",
+   "Dar Al Hukm (riyadh): no English Wikipedia article under this title",
+   "King Abdulaziz Historical Center, Riyadh (riyadh): no English Wikipedia article under this title",
+   "Qasr Al Hokm (riyadh): no English Wikipedia article under this title",
+   "Riyadh Book Fair (riyadh): the article has no coordinates and Wikidata has none",
+   "Abu Dhabi Gate (riyadh): no English Wikipedia article under this title",
+   "Al-Diriyah Gate (riyadh): no English Wikipedia article under this title",
+   "Salwa Palace, Diriyah (riyadh): no English Wikipedia article under this title",
+   "Saudi National Museum (riyadh): no English Wikipedia article under this title",
+   "Saad bin Abdul Rahman Palace (riyadh): no English Wikipedia article under this title",
+   "Qasr Al-Hukm District (riyadh): the article has no coordinates and Wikidata has none",
+   "Diriyah Gate (riyadh): no English Wikipedia article under this title",
+   "Stone Bridge, Skopje (skopje): no English Wikipedia article under this title",
+   "Mustafa Pasha Mosque, Skopje (skopje): no English Wikipedia article under this title",
+   "Museum of Contemporary Art, Skopje (skopje): no English Wikipedia article under this title",
+   "Museum of the Macedonian Struggle (skopje): the article has no coordinates and Wikidata has none",
+   "Daud Pasha Hammam (skopje): no English Wikipedia article under this title",
+   "Čifte Amam (skopje): no English Wikipedia article under this title",
+   "Warrior on a Horse (skopje): no English Wikipedia article under this title",
+   "Kurshumli An (skopje): no English Wikipedia article under this title",
+   "Sveti Spas Church (skopje): no English Wikipedia article under this title",
+   "Church of St. Clement of Ohrid, Skopje (skopje): no English Wikipedia article under this title",
+   "City Park, Skopje (skopje): no English Wikipedia article under this title",
+   "Saint Spas Church (skopje): no English Wikipedia article under this title",
+   "Mother Teresa Square (skopje): no English Wikipedia article under this title",
+   "Lipkovo Lake (skopje): no English Wikipedia article under this title",
+   "Treska Lake (skopje): no English Wikipedia article under this title",
+   "Matka (skopje): the article has no coordinates and Wikidata has none",
+   "Zlatno (skopje): the article has no coordinates and Wikidata has none",
+   "Sveti Pantelejmon (skopje): no English Wikipedia article under this title",
+   "Macedonian Opera and Ballet (skopje): no English Wikipedia article under this title",
+   "Kapistec (skopje): no English Wikipedia article under this title",
+   "Archaeological Museum (skopje): the article has no coordinates and Wikidata has none",
+   "Church of St. Spas, Skopje (skopje): no English Wikipedia article under this title",
+   "Saint Clement of Ohrid Church, Skopje (skopje): no English Wikipedia article under this title",
+   "Church of the Holy Saviour, Skopje (skopje): no English Wikipedia article under this title",
+   "Museum of Contemporary Art, Skopje (skopje): no English Wikipedia article under this title"
   ],
   "tooFar": [
    "Faisal Mosque (lahore): 272 km from the centre, the limit is 90",
    "Vang Vieng (vientiane): 107 km from the centre, the limit is 90",
    "Lake Victoria (kampala): 153 km from the centre, the limit is 90",
    "Lake Nabugabo (kampala): 107 km from the centre, the limit is 90",
-   "Ssese Islands (kampala): 91 km from the centre, the limit is 90"
+   "Ssese Islands (kampala): 91 km from the centre, the limit is 90",
+   "Namib-Naukluft National Park (windhoek): 283 km from the centre, the limit is 90",
+   "Waterberg Plateau Park (windhoek): 240 km from the centre, the limit is 90",
+   "Gobabis (windhoek): 194 km from the centre, the limit is 90",
+   "Ohrid (skopje): 111 km from the centre, the limit is 90"
   ],
   "notThePlace": [
    "Source of the Nile (kampala): resolves to Nile, a place 3324 km from the city, so not used",
-   "Gadaffi Mosque (kampala): resolves to Gaddafi Mosque, a place 802 km from the city, so not used"
+   "Gadaffi Mosque (kampala): resolves to Gaddafi Mosque, a place 802 km from the city, so not used",
+   "Independence Memorial Museum (windhoek): resolves to Independence Memorial Museum, a place 7571 km from the city, so not used",
+   "Heroes Acre (windhoek): resolves to National Heroes' Acre, a place 1543 km from the city, so not used",
+   "Hamma (algiers): resolves to Hamma, a place 1745 km from the city, so not used",
+   "Tuwaiq (riyadh): resolves to Tuwaiq, a place 546 km from the city, so not used",
+   "Memorial Center (skopje): resolves to ETSU/Mountain States Health Alliance Athletic Center, a place 8376 km from the city, so not used"
   ],
   "closed": [
    "Uganda Museum (kampala): closed to the public since 1 August 2024 for renovation with no reopening date published (English Wikivoyage listing, last edited 2026-09-21), so it was removed from the sights."
@@ -977,6 +1095,859 @@
     "kampala-mpanga-forest": {
      "coordinates": {
       "source": "https://en.wikipedia.org/wiki/Mpanga_Central_Forest_Reserve",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  },
+  "windhoek": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Windhoek",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-22.57&longitude=17.0836&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 1669
+   },
+   "dailyCost": {
+    "anchor": "cape-town",
+    "factor": 0.951
+   },
+   "sights": {
+    "windhoek-alte-feste": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Alte_Feste",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "windhoek-christ-church": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Christ_Church,_Windhoek",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "windhoek-tintenpalast": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Parliament_Building,_Windhoek",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "windhoek-independence-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Independence_Memorial_Museum_(Namibia)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Windhoek",
+      "revision": 5436588,
+      "listing": "Independence Museum",
+      "listingLastEdit": "2023-04-27",
+      "listedPrice": "Free entrance",
+      "local": "0 NAD",
+      "note": "free entrance"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Windhoek",
+      "revision": 5436588,
+      "listing": "Independence Museum",
+      "listingLastEdit": "2023-04-27",
+      "hours": "Mon-Fri 08:00-17:00"
+     }
+    },
+    "windhoek-national-museum": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1964321",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "windhoek-heroes-acre": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Heroes'_Acre_(Namibia)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Windhoek",
+      "revision": 5436588,
+      "listing": "Heroes' Acre",
+      "listingLastEdit": "2023-12-03",
+      "listedPrice": "N$50",
+      "local": "50 NAD"
+     }
+    },
+    "windhoek-reiterdenkmal": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Reiterdenkmal",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "windhoek-railway-station": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Windhoek_railway_station",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "windhoek-heinitzburg": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Heinitzburg",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "windhoek-katutura": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Katutura",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "guided township tour"
+     }
+    },
+    "windhoek-daan-viljoen": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Daan_Viljoen_Game_Reserve",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "park fee"
+     }
+    },
+    "windhoek-gross-barmen": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1351026",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "windhoek-okahandja": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Okahandja",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "windhoek-avis-dam": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q264484",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Windhoek",
+      "revision": 5436588,
+      "listing": "Avis Dam Nature Reserve",
+      "listingLastEdit": "2020-10-16",
+      "listedPrice": "N$30",
+      "local": "30 NAD"
+     }
+    },
+    "windhoek-von-bach-dam": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Von_Bach_Dam",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  },
+  "algiers": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Algiers",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=36.7325&longitude=3.0872&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 116
+   },
+   "dailyCost": {
+    "anchor": "marrakech",
+    "factor": 0.776
+   },
+   "sights": {
+    "algiers-casbah": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Casbah_of_Algiers",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "algiers-notre-dame-afrique": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Notre-Dame_d'Afrique",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "algiers-maqam-echahid": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Maqam_Echahid",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Algiers",
+      "revision": 5466473,
+      "listing": "Martyrs' Memorial",
+      "listingLastEdit": "2022-03-12",
+      "listedPrice": "DA50",
+      "local": "50 DZD"
+     }
+    },
+    "algiers-great-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Djamaa_el_Djaza%C3%AFr",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "minaret and museum"
+     }
+    },
+    "algiers-antiquities-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Museum_of_Antiquities_and_Islamic_Art",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "algiers-ketchaoua": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ketchaoua_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "algiers-djamaa-el-kebir": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Djamaa_el_Kebir",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "algiers-dar-hassan-pacha": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Dar_Hassan_Pacha",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "algiers-bardo-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bardo_National_Museum_(Algiers)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "algiers-jardin-essai": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Botanical_Garden_Hamma",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "algiers-sacre-coeur": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cath%C3%A9drale_du_Sacr%C3%A9-C%C5%93ur_d'Alger",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "algiers-villa-abd-el-tif": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q3558439",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "algiers-tipaza": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tipaza",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "archaeological park ticket"
+     }
+    },
+    "algiers-royal-mausoleum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Royal_Mausoleum_of_Mauretania",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "algiers-cherchell": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cherchell",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "museum ticket"
+     }
+    }
+   }
+  },
+  "manama": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Manama",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=26.2233&longitude=50.5875&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 5
+   },
+   "dailyCost": {
+    "anchor": "doha",
+    "factor": 0.663
+   },
+   "sights": {
+    "manama-qalat-al-bahrain": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Qal'at_al-Bahrain",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bahrain",
+      "revision": 5428669,
+      "listing": "Qal'at Al-Bahrain Site Museum",
+      "listingLastEdit": "2024-04-28",
+      "listedPrice": "2.2BHD",
+      "local": "2.2 BHD",
+      "note": "site museum ticket"
+     }
+    },
+    "manama-national-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bahrain_National_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Manama",
+      "revision": 5436777,
+      "listing": "Bahrain National Museum",
+      "listingLastEdit": "2025-05-10",
+      "listedPrice": "BHD1.1",
+      "local": "1.1 BHD"
+     }
+    },
+    "manama-al-fateh-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Al_Fateh_Grand_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "manama-bab-al-bahrain": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bab_Al_Bahrain",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "manama-manama-souq": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q93807",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "manama-beit-al-quran": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Beit_Al_Quran",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "manama-tree-of-life": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tree_of_Life_(Bahrain)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "manama-riffa-fort": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Riffa_Fort",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "manama-arad-fort": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Arad_Fort",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "manama-bahrain-wtc": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bahrain_World_Trade_Center",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "manama-muharraq": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Muharraq",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "manama-siyadi-house": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q7533310",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "manama-barbar-temple": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Barbar_Temple",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "manama-dilmun-burial-mounds": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Dilmun_Burial_Mounds",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "manama-khamis-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Khamis_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "manama-bahrain-circuit": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bahrain_International_Circuit",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "circuit tour; race tickets cost more"
+     }
+    }
+   }
+  },
+  "riyadh": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Riyadh",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=24.6383&longitude=46.715&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 587
+   },
+   "dailyCost": {
+    "anchor": "doha",
+    "factor": 0.663
+   },
+   "sights": {
+    "riyadh-masmak-fortress": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Al_Masmak_Palace",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Riyadh",
+      "revision": 5415858,
+      "listing": "Masmak Fortress",
+      "listingLastEdit": "2025-01-06",
+      "listedPrice": "Free",
+      "local": "0 SAR"
+     }
+    },
+    "riyadh-kingdom-centre": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kingdom_Centre",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Riyadh",
+      "revision": 5415858,
+      "listing": "Kingdom Centre",
+      "listingLastEdit": "2021-08-15",
+      "listedPrice": "SR60 (Skybridge)",
+      "local": "60 SAR",
+      "note": "Skybridge"
+     }
+    },
+    "riyadh-national-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Museum_of_Saudi_Arabia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Riyadh",
+      "revision": 5415858,
+      "listing": "National Museum",
+      "listingLastEdit": "2026-08-18",
+      "listedPrice": "Free",
+      "local": "0 SAR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Riyadh",
+      "revision": 5415858,
+      "listing": "National Museum",
+      "listingLastEdit": "2026-08-18",
+      "hours": "Sat Mon Wed Thu 8AM-8PM Fri 4PM-8PM Sun 8AM-2PM"
+     }
+    },
+    "riyadh-wadi-hanifa": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Wadi_Hanifa",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "riyadh-murabba-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Murabba_Palace",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Riyadh",
+      "revision": 5415858,
+      "listing": "Murabba Palace",
+      "listingLastEdit": null,
+      "listedPrice": "Free",
+      "local": "0 SAR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Riyadh",
+      "revision": 5415858,
+      "listing": "Murabba Palace",
+      "listingLastEdit": null,
+      "hours": "Sun-Fri 6-9PM"
+     }
+    },
+    "riyadh-king-fahd-library": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/King_Fahad_National_Library",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "riyadh-at-turaif": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q22687629",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "ticket to the heritage quarter"
+     }
+    },
+    "riyadh-king-abdullah-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/King_Abdullah_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "riyadh-al-faisaliah": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Al_Faisaliah_Tower",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "riyadh-souq-al-zal": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Souq_al-Zal",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "riyadh-imam-turki-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Imam_Turki_bin_Abdullah_Grand_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "riyadh-ibn-ibrahim-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sheikh_Muhammad_bin_Ibrahim_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "riyadh-kafd": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q12242270",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "riyadh-uyayna": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Uyayna",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "riyadh-boulevard-city": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Boulevard_City",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "entry to the Riyadh Season zone; rides and shows cost more"
+     }
+    }
+   }
+  },
+  "skopje": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Skopje",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=41.9961&longitude=21.4317&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 248
+   },
+   "dailyCost": {
+    "anchor": "belgrade",
+    "factor": 0.807
+   },
+   "sights": {
+    "skopje-stone-bridge": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Stone_Bridge_(Skopje)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "skopje-skopje-fortress": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1262367",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "skopje-mother-teresa-house": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Memorial_House_of_Mother_Teresa",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "skopje-old-bazaar": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Old_Bazaar,_Skopje",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "skopje-macedonia-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Macedonia_Square,_Skopje",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "skopje-matka-canyon": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Matka_Canyon",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "boat trip is extra"
+     }
+    },
+    "skopje-millennium-cross": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Millennium_Cross",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "cable car"
+     }
+    },
+    "skopje-nerezi": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Church_of_St._Panteleimon,_Gorno_Nerezi",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "skopje-skopje-aqueduct": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Skopje_Aqueduct",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "skopje-kokino": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kokino",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "skopje-lesok-monastery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Le%C5%A1ok_Monastery",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "skopje-kursumli-an": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kur%C5%A1umli_An",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "skopje-archaeological-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Archaeological_Museum_of_the_Republic_of_North_Macedonia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "skopje-holocaust-center": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Holocaust_Memorial_Center_for_the_Jews_of_Macedonia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "skopje-city-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museum_of_the_City_of_Skopje",
       "retrieved": "2026-12-21"
      },
      "cost": {

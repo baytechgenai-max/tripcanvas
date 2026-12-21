@@ -1,0 +1,212 @@
+[
+  {
+    "id": "windhoek-alte-feste",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Alte_Feste",
+    "note": "Wikipedia 'Alte Feste' gives -22.5694, 17.0883, about 0 m from the file point; Wikidata Q325241: national museum, castle museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "windhoek-christ-church",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Christ_Church,_Windhoek",
+    "note": "Wikipedia 'Christ Church, Windhoek' (matched by a reviewed alias: 'Christ Church, Windhoek') gives -22.5678, 17.0872, about 5 m from the file point; Wikidata Q1087458: church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "windhoek-tintenpalast",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Parliament_Building,_Windhoek",
+    "note": "Wikipedia 'Parliament Building, Windhoek' (Wikipedia redirects 'Tintenpalast' here) gives -22.5666, 17.0893, about 0 m from the file point; Wikidata Q2139956: building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "windhoek-independence-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Independence_Memorial_Museum_(Namibia)",
+    "note": "Wikipedia 'Independence Memorial Museum (Namibia)' gives -22.5688, 17.0881, about 0 m from the file point; Wikidata Q28196088: history museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "windhoek-national-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1964321",
+    "note": "Wikidata Q1964321 (P625, for Wikipedia 'National Museum of Namibia') gives -22.5639, 17.0858, about 5 m from the file point; Wikidata Q1964321: museum; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "windhoek-heroes-acre",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Heroes'_Acre_(Namibia)",
+    "note": "Wikipedia 'Heroes' Acre (Namibia)' gives -22.6638, 17.0783, about 0 m from the file point; Wikidata Q5743019: monument, cemetery; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "windhoek-reiterdenkmal",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Reiterdenkmal",
+    "note": "Wikipedia 'Reiterdenkmal' gives -22.5686, 17.0878, about 5 m from the file point; Wikidata Q2142113: statue, monument; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "windhoek-railway-station",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Windhoek_railway_station",
+    "note": "Wikipedia 'Windhoek railway station' gives -22.5594, 17.081, about 0 m from the file point; Wikidata Q801615: railway station, station located on surface; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "windhoek-heinitzburg",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Heinitzburg",
+    "note": "Wikipedia 'Heinitzburg' gives -22.5744, 17.0925, about 5 m from the file point; Wikidata Q3884677: hilltop castle; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "windhoek-katutura",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Katutura",
+    "note": "Wikipedia 'Katutura' gives -22.5231, 17.0603, about 5 m from the file point; Wikidata Q13362015: human settlement; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "windhoek-daan-viljoen",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Daan Viljoen Game Reserve' gives -22.5333, 16.9667, about 5 m from the file point; Wikidata Q1156470: protected area; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Daan Viljoen Game Reserve, Windhoek\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "windhoek-gross-barmen",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikidata Q1351026 (P625, for Wikipedia 'Gross Barmen') gives -22.1, 16.75, about 0 m from the file point; Wikidata Q1351026: protected area of Namibia; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Gross Barmen, Windhoek\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "windhoek-okahandja",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Okahandja' gives -21.9833, 16.9167, about 5 m from the file point; Wikidata Q597491: human settlement; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Okahandja, Windhoek\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "windhoek-avis-dam",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q264484",
+    "note": "Wikidata Q264484 (P625, for Wikipedia 'Avis Dam') gives -22.575, 17.13, about 0 m from the file point; Wikidata Q264484: dam; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "windhoek-von-bach-dam",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Von_Bach_Dam",
+    "note": "Wikipedia 'Von Bach Dam' gives -22.014, 16.9535, about 5 m from the file point; Wikidata Q2533092: dam; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "algiers-casbah",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Casbah_of_Algiers",
+    "note": "Wikipedia 'Casbah of Algiers' gives 36.7869, 3.0606, about 5 m from the file point; Wikidata Q662102: medina quarter, urban area, kasbah; Wikidata P625 is 405 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "algiers-notre-dame-afrique",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Notre-Dame_d'Afrique",
+    "note": "Wikipedia 'Notre-Dame d'Afrique' gives 36.8011, 3.0425, about 0 m from the file point; Wikidata Q2088381: Catholic pilgrimage church, minor basilica; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "algiers-maqam-echahid",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Maqam_Echahid",
+    "note": "Wikipedia 'Maqam Echahid' gives 36.7458, 3.0697, about 5 m from the file point; Wikidata Q3056085: memorial; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "algiers-great-mosque",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Djamaa_el_Djaza%C3%AFr",
+    "note": "Wikipedia 'Djamaa el Djazaïr' gives 36.7358, 3.1381, about 5 m from the file point; Wikidata Q23012984: mosque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "algiers-antiquities-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Museum_of_Antiquities_and_Islamic_Art",
+    "note": "Wikipedia 'National Museum of Antiquities and Islamic Art' gives 36.7614, 3.0461, about 0 m from the file point; Wikidata Q3330723: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "algiers-ketchaoua",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ketchaoua_Mosque",
+    "note": "Wikipedia 'Ketchaoua Mosque' gives 36.785, 3.0606, about 5 m from the file point; Wikidata Q2471799: mosque, cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "algiers-djamaa-el-kebir",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Djamaa_el_Kebir",
+    "note": "Wikipedia 'Djamaa el Kebir' gives 36.7853, 3.0642, about 5 m from the file point; Wikidata Q2386475: mosque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "algiers-dar-hassan-pacha",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dar_Hassan_Pacha",
+    "note": "Wikipedia 'Dar Hassan Pacha' gives 36.7858, 3.0608, about 5 m from the file point; Wikidata Q27603011: palace; Wikidata P625 is 110 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "algiers-bardo-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bardo_National_Museum_(Algiers)",
+    "note": "Wikipedia 'Bardo National Museum (Algiers)' gives 36.7603, 3.0464, about 5 m from the file point; Wikidata Q3330730: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "algiers-jardin-essai",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Botanical_Garden_Hamma",
+    "note": "Wikipedia 'Botanical Garden Hamma' (matched by a reviewed alias: 'Botanical Garden Hamma') gives 36.748, 3.076, about 0 m from the file point; Wikidata Q608638: botanical garden; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "algiers-sacre-coeur",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cath%C3%A9drale_du_Sacr%C3%A9-C%C5%93ur_d'Alger",
+    "note": "Wikipedia 'Cathédrale du Sacré-Cœur d'Alger' (matched by a reviewed alias: 'Cathédrale du Sacré-Cœur d'Alger') gives 36.7642, 3.0478, about 5 m from the file point; Wikidata Q2942908: Catholic cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "algiers-villa-abd-el-tif",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikidata Q3558439 (P625, for Wikipedia 'Villa Abd-el-Tif') gives 36.745, 3.0733, about 5 m from the file point; Wikidata Q3558439: villa; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Villa Abd-el-Tif, Algiers\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "algiers-tipaza",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tipaza",
+    "note": "Wikipedia 'Tipaza' gives 36.5919, 2.4494, about 5 m from the file point; Wikidata Q214843: commune of Algeria, town; Wikidata P625 is 625 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "algiers-royal-mausoleum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Royal_Mausoleum_of_Mauretania",
+    "note": "Wikipedia 'Royal Mausoleum of Mauretania' gives 36.5747, 2.5533, about 5 m from the file point; Wikidata Q3301866: archaeological site, mausoleum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "algiers-cherchell",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cherchell",
+    "note": "Wikipedia 'Cherchell' gives 36.6075, 2.19, about 0 m from the file point; Wikidata Q1617666: commune of Algeria; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  }
+]

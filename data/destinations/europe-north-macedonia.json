@@ -1,0 +1,52 @@
+[
+  {
+    "id": "skopje",
+    "name": "Skopje",
+    "aliases": ["Skoplje", "Shkup", "North Macedonia", "Macedonia"],
+    "country": "North Macedonia",
+    "countryCode": "MK",
+    "region": "europe",
+    "lat": 41.9961,
+    "lon": 21.4317,
+    "timezone": "Europe/Skopje",
+    "currency": "MKD",
+    "languages": ["Macedonian", "Albanian"],
+    "airport": "SKP",
+    "tagline": "An Ottoman bazaar, a Roman stone bridge and bronze statues, with a deep canyon half an hour away.",
+    "tags": ["history", "architecture", "culture", "hiking", "budget"],
+    "bestMonths": [5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [6, 11, 14, 19, 24, 29, 33, 32, 27, 20, 13, 8],
+      "rainyDays": [9, 7, 10, 9, 10, 7, 4, 4, 6, 6, 8, 8]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 32, "food": 14, "transport": 4, "activities": 7 },
+      "mid": { "stay": 73, "food": 32, "transport": 6, "activities": 16 },
+      "luxury": { "stay": 210, "food": 81, "transport": 24, "activities": 44 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "skopje-stone-bridge", "name": "Stone Bridge", "lat": 41.997, "lon": 21.4331, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Centar", "blurb": "Ottoman bridge of 14 arches over the Vardar, the city's symbol and a link between old and new centre." },
+      { "id": "skopje-skopje-fortress", "name": "Skopje Fortress", "lat": 42, "lon": 21.4344, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "photography"], "neighborhood": "Stara Čaršija", "blurb": "Hilltop fortress known as Kale, with ruined walls, towers and a wide view over the city." },
+      { "id": "skopje-mother-teresa-house", "name": "Mother Teresa Memorial House", "lat": 41.9938, "lon": 21.4308, "category": "museum", "durationHours": 0.75, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Centar", "blurb": "Small memorial house on the site of the birth house of Mother Teresa, with photos and her letters." },
+      { "id": "skopje-old-bazaar", "name": "Old Bazaar", "lat": 42.0008, "lon": 21.437, "category": "market", "durationHours": 2.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["shopping", "food", "history"], "neighborhood": "Stara Čaršija", "blurb": "Ottoman market of craft shops, tea houses, mosques and inns, among the largest in the Balkans." },
+      { "id": "skopje-macedonia-square", "name": "Macedonia Square", "lat": 41.9961, "lon": 21.4317, "category": "landmark", "durationHours": 0.75, "costUSD": 0, "bestTime": "evening", "tags": ["city", "architecture", "photography"], "neighborhood": "Centar", "blurb": "Central square with the tall Warrior on a Horse statue, fountains and bronze sculptures." },
+      { "id": "skopje-matka-canyon", "name": "Matka Canyon", "lat": 41.94, "lon": 21.3, "category": "nature", "durationHours": 4, "costUSD": 3, "bestTime": "morning", "tags": ["nature", "hiking", "adventure"], "neighborhood": "Matka", "blurb": "Narrow gorge with a lake, caves and monasteries, reached by boat or a trail from the dam." },
+      { "id": "skopje-millennium-cross", "name": "Millennium Cross", "lat": 41.9651, "lon": 21.3945, "category": "viewpoint", "durationHours": 2, "costUSD": 4, "bestTime": "afternoon", "tags": ["photography", "hiking", "city"], "neighborhood": "Vodno", "blurb": "Cross 66 m high on Mount Vodno, reached by cable car or trail, with a view over the valley." },
+      { "id": "skopje-nerezi", "name": "St Panteleimon, Gorno Nerezi", "lat": 41.977, "lon": 21.374, "category": "temple", "durationHours": 1, "costUSD": 2, "bestTime": "morning", "tags": ["art", "history", "architecture"], "neighborhood": "Nerezi", "blurb": "Byzantine church of 1164 whose frescoes anticipate the early Renaissance, on the slopes of Vodno." },
+      { "id": "skopje-skopje-aqueduct", "name": "Skopje Aqueduct", "lat": 42.0235, "lon": 21.4187, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Vizbegovo", "blurb": "Old stone aqueduct with arches, its date disputed between Roman and Ottoman, north of the city." },
+      { "id": "skopje-kokino", "name": "Kokino", "lat": 42.263, "lon": 21.954, "category": "viewpoint", "durationHours": 3, "costUSD": 3, "bestTime": "morning", "tags": ["history", "photography", "adventure"], "neighborhood": "Kumanovo", "blurb": "Bronze Age observatory on a hilltop, 52 km north-east, with marked stone seats and sunrise views." },
+      { "id": "skopje-lesok-monastery", "name": "Lešok Monastery", "lat": 42.0639, "lon": 21.0328, "category": "temple", "durationHours": 1.5, "costUSD": 1, "bestTime": "morning", "tags": ["history", "architecture", "nature"], "neighborhood": "Tetovo", "blurb": "Monastery of the 14th century in a wooded valley, with a large church and views toward the Šar mountains." },
+      { "id": "skopje-kursumli-an", "name": "Kuršumli An", "lat": 42.0031, "lon": 21.4369, "category": "landmark", "durationHours": 0.75, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Stara Čaršija", "blurb": "Ottoman inn of the 1500s with a courtyard, now used for art shows." },
+      { "id": "skopje-archaeological-museum", "name": "Archaeological Museum of North Macedonia", "lat": 41.9967, "lon": 21.4344, "category": "museum", "durationHours": 1.5, "costUSD": 3, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Centar", "blurb": "Museum on the river bank with Neolithic finds, Greek and Roman art and the gold of the region." },
+      { "id": "skopje-holocaust-center", "name": "Holocaust Memorial Center", "lat": 41.9986, "lon": 21.4336, "category": "museum", "durationHours": 1, "costUSD": 3, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Centar", "blurb": "Museum on the Jews of Macedonia, with the story of the 1943 deportation of the community." },
+      { "id": "skopje-city-museum", "name": "Museum of the City of Skopje", "lat": 41.9908, "lon": 21.4294, "category": "museum", "durationHours": 1, "costUSD": 2, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Centar", "blurb": "City history museum in the old railway station, with a clock stopped at the 1963 earthquake." }
+    ],
+    "tips": [
+      "The old bazaar and the Stone Bridge are 15 minutes from the main square on foot; wear shoes for cobbles and steep steps to the fortress.",
+      "Skopje is hot in July and August (above 32 C) and cold in winter; the Matka canyon is cooler and best in spring and autumn.",
+      "Cheap taxis and the Matka bus 60 serve the canyon; Ohrid is 170 km away and is a separate trip."
+    ]
+  }
+]

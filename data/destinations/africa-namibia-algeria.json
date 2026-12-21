@@ -1,0 +1,102 @@
+[
+  {
+    "id": "windhoek",
+    "name": "Windhoek",
+    "aliases": ["Namibia", "Windhuk"],
+    "country": "Namibia",
+    "countryCode": "NA",
+    "region": "africa",
+    "lat": -22.57,
+    "lon": 17.0836,
+    "timezone": "Africa/Windhoek",
+    "currency": "NAD",
+    "languages": ["English", "Afrikaans", "German", "Oshiwambo"],
+    "airport": "WDH",
+    "tagline": "Small German-colonial capital on a high plateau, the start of Namibia's desert and game roads.",
+    "tags": ["history", "architecture", "culture", "wildlife", "city"],
+    "bestMonths": [5, 6, 7, 8, 9, 10],
+    "climate": {
+      "avgHighC": [30, 29, 28, 26, 24, 21, 21, 25, 29, 31, 32, 31],
+      "rainyDays": [10, 8, 8, 3, 0, 0, 0, 0, 1, 2, 3, 7]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 38, "food": 19, "transport": 8, "activities": 14 },
+      "mid": { "stay": 105, "food": 43, "transport": 19, "activities": 38 },
+      "luxury": { "stay": 380, "food": 114, "transport": 57, "activities": 114 }
+    },
+    "minDays": 1,
+    "idealDays": 2,
+    "pois": [
+      { "id": "windhoek-alte-feste", "name": "Alte Feste", "lat": -22.5694, "lon": 17.0883, "category": "museum", "durationHours": 1, "costUSD": 2, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Central", "blurb": "Fort of 1890, the oldest building in the city, now a museum of the colonial period and the independence struggle." },
+      { "id": "windhoek-christ-church", "name": "Christuskirche", "lat": -22.5678, "lon": 17.0872, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history", "photography"], "neighborhood": "Central", "blurb": "Lutheran church of 1910 on a traffic island, with a tower and stained glass in neo-Romanesque style." },
+      { "id": "windhoek-tintenpalast", "name": "Tintenpalast", "lat": -22.5666, "lon": 17.0893, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "history"], "neighborhood": "Central", "blurb": "The parliament building of 1913, with gardens open to the public and guided tours." },
+      { "id": "windhoek-independence-museum", "name": "Independence Memorial Museum", "lat": -22.5688, "lon": 17.0881, "category": "museum", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "culture", "architecture"], "closedDays": [0, 6], "neighborhood": "Central", "blurb": "Museum of the struggle for independence, with a viewing deck on top and a bronze statue of Sam Nujoma." },
+      { "id": "windhoek-national-museum", "name": "National Museum of Namibia", "lat": -22.5639, "lon": 17.0858, "category": "museum", "durationHours": 1.5, "costUSD": 2, "bestTime": "morning", "tags": ["history", "culture", "wildlife"], "neighborhood": "Central", "blurb": "State museum of natural history, San and Himba culture and the colonial period." },
+      { "id": "windhoek-heroes-acre", "name": "Heroes' Acre", "lat": -22.6638, "lon": 17.0783, "category": "landmark", "durationHours": 1, "costUSD": 3, "bestTime": "afternoon", "tags": ["history", "architecture", "photography"], "neighborhood": "Heroes' Acre", "blurb": "Hill-top memorial to those who fell in the independence war, with a bronze Unknown Soldier and city views." },
+      { "id": "windhoek-reiterdenkmal", "name": "Reiterdenkmal", "lat": -22.5686, "lon": 17.0878, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "city"], "neighborhood": "Central", "blurb": "Equestrian monument of 1912 to German colonial soldiers, now in the grounds of the Alte Feste." },
+      { "id": "windhoek-railway-station", "name": "Windhoek Railway Station", "lat": -22.5594, "lon": 17.081, "category": "museum", "durationHours": 0.75, "costUSD": 2, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Central", "blurb": "Station of 1912 with a small railway museum and a steam locomotive on display." },
+      { "id": "windhoek-heinitzburg", "name": "Heinitzburg", "lat": -22.5744, "lon": 17.0925, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "history", "romance"], "neighborhood": "Central", "blurb": "Castle of 1914 on a hill, now a hotel and restaurant with terraces over the city." },
+      { "id": "windhoek-katutura", "name": "Katutura", "lat": -22.5231, "lon": 17.0603, "category": "neighborhood", "durationHours": 3, "costUSD": 15, "bestTime": "morning", "tags": ["culture", "food", "music"], "neighborhood": "Katutura", "blurb": "Former township with a lively market of grilled meat, and guided walks and music nights." },
+      { "id": "windhoek-daan-viljoen", "name": "Daan Viljoen Game Reserve", "lat": -22.5333, "lon": 16.9667, "category": "nature", "durationHours": 4, "costUSD": 5, "bestTime": "morning", "tags": ["wildlife", "hiking", "nature"], "neighborhood": "Khomas Highland", "blurb": "Hill reserve 20 km west with walking trails, springbok, kudu, zebra and an easy first game drive." },
+      { "id": "windhoek-gross-barmen", "name": "Gross Barmen", "lat": -22.1, "lon": 16.75, "category": "nature", "durationHours": 3, "costUSD": 5, "bestTime": "afternoon", "tags": ["wellness", "nature", "family"], "neighborhood": "Okahandja", "blurb": "Resort and hot-spring pool in a dam valley north of the city, with birds and short walks." },
+      { "id": "windhoek-okahandja", "name": "Okahandja", "lat": -21.9833, "lon": 16.9167, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["shopping", "history", "culture"], "neighborhood": "Okahandja", "blurb": "Town on the main road north, known for a long row of wood-carving stalls and its Herero history." },
+      { "id": "windhoek-avis-dam", "name": "Avis Dam", "lat": -22.575, "lon": 17.13, "category": "nature", "durationHours": 1.5, "costUSD": 2, "bestTime": "afternoon", "tags": ["nature", "wildlife", "photography"], "neighborhood": "Avis", "blurb": "Dam lake in the suburbs with a short path and many waterbirds, near the city centre." },
+      { "id": "windhoek-von-bach-dam", "name": "Von Bach Dam", "lat": -22.014, "lon": 16.9535, "category": "nature", "durationHours": 3, "costUSD": 4, "bestTime": "morning", "tags": ["nature", "hiking", "wildlife"], "neighborhood": "Von Bach", "blurb": "Reservoir and recreation area 60 km north, with birds, walks and a quiet picnic place." }
+    ],
+    "tips": [
+      "Windhoek is a gateway: most visitors rent a car here for Sossusvlei, Etosha and the coast, so book the car early for June to October.",
+      "The airport is 40 km east of the city, and most sights lie within a short walk of Independence Avenue; walk by day and take taxis at night.",
+      "Days are dry and warm to hot; rain falls mostly from December to March, and winter nights from June to August can approach freezing."
+    ]
+  },
+  {
+    "id": "algiers",
+    "name": "Algiers",
+    "aliases": ["Alger", "El Djazair", "Algeria"],
+    "country": "Algeria",
+    "countryCode": "DZ",
+    "region": "africa",
+    "lat": 36.7325,
+    "lon": 3.0872,
+    "timezone": "Africa/Algiers",
+    "currency": "DZD",
+    "languages": ["Arabic", "French", "Tamazight"],
+    "airport": "ALG",
+    "tagline": "White city on a bay, with a stepped Casbah, a giant new mosque and Roman ruins on the coast road.",
+    "tags": ["history", "architecture", "culture", "photography", "city"],
+    "bestMonths": [4, 5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [15, 16, 18, 20, 23, 27, 31, 31, 29, 25, 20, 17],
+      "rainyDays": [10, 8, 10, 8, 6, 2, 0, 2, 5, 6, 11, 7]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 23, "food": 12, "transport": 3, "activities": 8 },
+      "mid": { "stay": 70, "food": 27, "transport": 8, "activities": 19 },
+      "luxury": { "stay": 295, "food": 78, "transport": 31, "activities": 62 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "algiers-casbah", "name": "Casbah of Algiers", "lat": 36.7869, "lon": 3.0606, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "culture"], "neighborhood": "Casbah", "blurb": "Ottoman old city of steep lanes, courtyard houses and mosques, a UNESCO World Heritage Site." },
+      { "id": "algiers-notre-dame-afrique", "name": "Notre-Dame d'Afrique", "lat": 36.8011, "lon": 3.0425, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "photography", "history"], "neighborhood": "Bologhine", "blurb": "Basilica of 1872 on a cliff, with a wide view of the bay and a Moorish-Byzantine interior." },
+      { "id": "algiers-maqam-echahid", "name": "Maqam Echahid", "lat": 36.7458, "lon": 3.0697, "category": "landmark", "durationHours": 1, "costUSD": 1, "bestTime": "afternoon", "tags": ["history", "architecture", "photography"], "neighborhood": "El Madania", "blurb": "Three-petal concrete memorial of 1982 above the city, with a museum of the independence war." },
+      { "id": "algiers-great-mosque", "name": "Djamaa el Djazaïr", "lat": 36.7358, "lon": 3.1381, "category": "temple", "durationHours": 1.5, "costUSD": 3, "bestTime": "morning", "tags": ["architecture", "culture", "photography"], "neighborhood": "El Mohammadia", "blurb": "The Great Mosque of Algiers, opened in 2019, with a minaret of 265 m and room for 120,000 people." },
+      { "id": "algiers-antiquities-museum", "name": "National Museum of Antiquities and Islamic Art", "lat": 36.7614, "lon": 3.0461, "category": "museum", "durationHours": 1.5, "costUSD": 2, "bestTime": "morning", "tags": ["history", "art"], "neighborhood": "Parc de la Liberté", "blurb": "Roman mosaics, sculpture and Islamic manuscripts and ceramics, in a park above the city." },
+      { "id": "algiers-ketchaoua", "name": "Ketchaoua Mosque", "lat": 36.785, "lon": 3.0606, "category": "temple", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Casbah", "blurb": "Mosque of 1612 turned into a cathedral in 1832 and returned to prayer after independence." },
+      { "id": "algiers-djamaa-el-kebir", "name": "Djamaa el Kebir", "lat": 36.7853, "lon": 3.0642, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Casbah", "blurb": "The Great Mosque, one of the oldest in the country, from the end of the 11th century." },
+      { "id": "algiers-dar-hassan-pacha", "name": "Dar Hassan Pacha", "lat": 36.7858, "lon": 3.0608, "category": "landmark", "durationHours": 0.5, "costUSD": 1, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Casbah", "blurb": "Ottoman palace of the late 1700s in the lower Casbah, near the Ketchaoua Mosque." },
+      { "id": "algiers-bardo-museum", "name": "Bardo Museum", "lat": 36.7603, "lon": 3.0464, "category": "museum", "durationHours": 1.5, "costUSD": 1, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Telemly", "blurb": "Ethnography and prehistory museum in an Ottoman villa, with rock art casts and costumes." },
+      { "id": "algiers-jardin-essai", "name": "Jardin d'Essai du Hamma", "lat": 36.748, "lon": 3.076, "category": "nature", "durationHours": 2, "costUSD": 1, "bestTime": "morning", "tags": ["nature", "family", "photography"], "neighborhood": "Belouizdad", "blurb": "Botanical garden of 1832 beside the sea, with fig-tree alleys, palms and old greenhouses." },
+      { "id": "algiers-sacre-coeur", "name": "Sacré-Cœur Cathedral", "lat": 36.7642, "lon": 3.0478, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "art"], "neighborhood": "Centre", "blurb": "Concrete cathedral of the 1950s with a tall tower, now a cultural space and art venue." },
+      { "id": "algiers-villa-abd-el-tif", "name": "Villa Abd-el-Tif", "lat": 36.745, "lon": 3.0733, "category": "museum", "durationHours": 1, "costUSD": 1, "bestTime": "afternoon", "tags": ["art", "history"], "neighborhood": "El Hamma", "blurb": "Ottoman villa that once housed painters on a residency, now a studio and exhibition house." },
+      { "id": "algiers-tipaza", "name": "Tipaza", "lat": 36.5919, "lon": 2.4494, "category": "neighborhood", "durationHours": 4, "costUSD": 2, "bestTime": "morning", "tags": ["history", "beach", "photography"], "neighborhood": "Tipaza", "blurb": "Seaside town of Roman and Punic ruins and a museum, 70 km west, a UNESCO site." },
+      { "id": "algiers-royal-mausoleum", "name": "Royal Mausoleum of Mauretania", "lat": 36.5747, "lon": 2.5533, "category": "landmark", "durationHours": 1, "costUSD": 2, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Sidi Rached", "blurb": "Round stone tomb on a hilltop, built for the Mauretanian kings around 3 BC." },
+      { "id": "algiers-cherchell", "name": "Cherchell", "lat": 36.6075, "lon": 2.19, "category": "neighborhood", "durationHours": 3, "costUSD": 1, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Cherchell", "blurb": "Roman port city of Caesarea with a museum of Roman mosaics and statues, 85 km west." }
+    ],
+    "tips": [
+      "Most foreign visitors need a visa arranged in advance, and the Casbah is best seen with a local guide because the lanes are steep and unsigned.",
+      "Summers are hot and humid on the coast; spring and early autumn are the best seasons, and rain falls from October to April.",
+      "Tipaza and Cherchell are 60 to 80 km west by coach or shared taxi: leave early and plan the Roman sites for the morning."
+    ]
+  }
+]

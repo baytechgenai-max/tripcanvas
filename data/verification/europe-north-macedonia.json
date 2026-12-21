@@ -1,0 +1,107 @@
+[
+  {
+    "id": "skopje-stone-bridge",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Stone_Bridge_(Skopje)",
+    "note": "Wikipedia 'Stone Bridge (Skopje)' gives 41.997, 21.4331, about 5 m from the file point; Wikidata Q1780883: footbridge, arch bridge, stone bridge; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "skopje-skopje-fortress",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1262367",
+    "note": "Wikidata Q1262367 (P625, for Wikipedia 'Skopje Fortress') gives 42, 21.4344, about 5 m from the file point; Wikidata Q1262367: archaeological site, fortification; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "skopje-mother-teresa-house",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Memorial_House_of_Mother_Teresa",
+    "note": "Wikipedia 'Memorial House of Mother Teresa' gives 41.9938, 21.4308, about 5 m from the file point; Wikidata Q587617: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "skopje-old-bazaar",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Old_Bazaar,_Skopje",
+    "note": "Wikipedia 'Old Bazaar, Skopje' gives 42.0008, 21.437, about 5 m from the file point; Wikidata Q387: čaršija; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "skopje-macedonia-square",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Macedonia_Square,_Skopje",
+    "note": "Wikipedia 'Macedonia Square, Skopje' gives 41.9961, 21.4317, about 5 m from the file point; Wikidata Q3070972: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "skopje-matka-canyon",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Matka Canyon' gives 41.94, 21.3, about 0 m from the file point; Wikidata Q2278990: canyon; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Matka Canyon, Skopje\") found no object that names this sight with a matching kind; turned down: 'Matka Canyon' (junction=yes): not a kind of nature."
+  },
+  {
+    "id": "skopje-millennium-cross",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Millennium_Cross",
+    "note": "Wikipedia 'Millennium Cross' gives 41.9651, 21.3945, about 5 m from the file point; Wikidata Q1890632: cross, monument; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "skopje-nerezi",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Church_of_St._Panteleimon,_Gorno_Nerezi",
+    "note": "Wikipedia 'Church of St. Panteleimon, Gorno Nerezi' (matched by a reviewed alias: 'Church of St. Panteleimon, Gorno Nerezi') gives 41.977, 21.374, about 0 m from the file point; Wikidata Q1261206: monastery, Eastern Orthodox church building, abbey church; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "skopje-skopje-aqueduct",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Skopje_Aqueduct",
+    "note": "Wikipedia 'Skopje Aqueduct' gives 42.0235, 21.4187, about 5 m from the file point; Wikidata Q862032: bridge, aqueduct, archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "skopje-kokino",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kokino",
+    "note": "Wikipedia 'Kokino' gives 42.263, 21.954, about 0 m from the file point; Wikidata Q1326977: archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "skopje-lesok-monastery",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Le%C5%A1ok_Monastery",
+    "note": "Wikipedia 'Lešok Monastery' gives 42.0639, 21.0328, about 0 m from the file point; Wikidata Q1289669: monastery; Wikidata P625 is 520 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "skopje-kursumli-an",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kur%C5%A1umli_An",
+    "note": "Wikipedia 'Kuršumli An' gives 42.0031, 21.4369, about 0 m from the file point; Wikidata Q1273251: caravanserai; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "skopje-archaeological-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Archaeological_Museum_of_the_Republic_of_North_Macedonia",
+    "note": "Wikipedia 'Archaeological Museum of the Republic of North Macedonia' gives 41.9967, 21.4344, about 5 m from the file point; Wikidata Q65295584: museum, archaeological museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "skopje-holocaust-center",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Holocaust_Memorial_Center_for_the_Jews_of_Macedonia",
+    "note": "Wikipedia 'Holocaust Memorial Center for the Jews of Macedonia' (matched by a reviewed alias: 'Holocaust Memorial Center for the Jews of Macedonia') gives 41.9986, 21.4336, about 0 m from the file point; Wikidata Q3333150: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "skopje-city-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museum_of_the_City_of_Skopje",
+    "note": "Wikipedia 'Museum of the City of Skopje' gives 41.9908, 21.4294, about 5 m from the file point; Wikidata Q922143: museum, station building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  }
+]
