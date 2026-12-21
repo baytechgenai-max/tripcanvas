@@ -2,8 +2,11 @@
 // Builds the static web demo: the real view and the real MCP server, both running in a plain
 // browser page with no backend, ready for any static host (Cloudflare Pages, GitHub Pages, a folder).
 //   index.html  the demo page (scripts/web-demo/page.mjs): a form in place of the model
-//   host.js     the AppBridge host (scripts/e2e/host.ts) plus the MCP server and the dataset,
-//               connected to an MCP client over the SDK's in-memory transport
+//   host.js     the AppBridge host (scripts/e2e/host.ts) plus the MCP server, connected to an MCP
+//               client over the SDK's in-memory transport
+//   dataset.js  the dataset, packed by column (scripts/web-demo/pack.mjs); host.js loads it as a
+//               module from its own folder, so the CSP stays 'self' only and a data change does not
+//               change host.js
 //   view.html   frontend/dist/index.html, byte for byte: the same ui:// resource a chat host gets
 //   _headers    security headers for Cloudflare Pages (CSP: no network requests at all)
 // Usage: npm run build && npm run web:build [-- <out-dir>]   (default .web-demo/)
@@ -31,7 +34,7 @@ const dataDir = join(root, 'data', 'destinations');
 const dataFiles = readdirSync(dataDir).filter((f) => f.endsWith('.json')).sort();
 const records = dataFiles.flatMap((f) => JSON.parse(readFileSync(join(dataDir, f), 'utf8')));
 const cities = new Set(records.map((d) => d.id)).size;
-// The dataset goes into the page packed by column (scripts/web-demo/pack.mjs). The build proves the
+// The dataset is its own file, dataset.js, packed by column (scripts/web-demo/pack.mjs). The build proves the
 // packing lossless every time: unpacked, it must equal the source files, key order included.
 const packed = pack(records);
 if (JSON.stringify(unpack(JSON.parse(JSON.stringify(packed)))) !== JSON.stringify(records)) {
@@ -46,11 +49,6 @@ const inBrowser = {
     b.onResolve({ filter: /^\.\.?\/data\.js$/ }, (args) =>
       args.importer.includes(`${join('backend', 'src')}`) ? { path: join(root, 'scripts', 'web-demo', 'data.ts') } : undefined,
     );
-    b.onResolve({ filter: /^tripcanvas:destinations$/ }, () => ({ path: 'destinations', namespace: 'tripcanvas' }));
-    b.onLoad({ filter: /.*/, namespace: 'tripcanvas' }, () => ({
-      contents: `export default ${JSON.stringify(packed)};`,
-      loader: 'js',
-    }));
     // zod ships 40+ translations of its error messages and bundles every one of them. The demo's
     // server runs with zod's default English (the same `en` zod registers on its own), so the
     // other locales are dead weight in the page: keep only `en`.
@@ -110,6 +108,7 @@ const bundle = await build({
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'host.js'), bundle.outputFiles[0].text);
+writeFileSync(join(out, 'dataset.js'), `export default ${JSON.stringify(packed)};\n`);
 cpSync(viewPath, join(out, 'view.html'));
 writeFileSync(join(out, 'index.html'), demoPage({ inBrowser: true, cities, sights: { verified: VERIFIED_SIGHTS, total: TOTAL_SIGHTS }, rail: { verified: RAIL_LINKS_VERIFIED, total: RAIL_LINKS_TOTAL } }));
 // Cloudflare Pages reads _headers. connect-src 'none' is the offline promise made checkable: the
@@ -136,4 +135,4 @@ if (leaks.length) {
   process.exit(1);
 }
 const kb = (f) => (readFileSync(join(out, f)).length / 1024).toFixed(1);
-console.log(`web demo: ${out} (index.html ${kb('index.html')} kB, host.js ${kb('host.js')} kB, view.html ${kb('view.html')} kB; no leaks)`);
+console.log(`web demo: ${out} (index.html ${kb('index.html')} kB, host.js ${kb('host.js')} kB, dataset.js ${kb('dataset.js')} kB, view.html ${kb('view.html')} kB; no leaks)`);

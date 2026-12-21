@@ -94,7 +94,7 @@ export function demoPage({ inBrowser = false, sights, rail, cities } = {}) {
   window.HOST_SAVE = true;
   window.HOST_AUTOSIZE = true;
 </script>
-<script type="module" src="${inBrowser ? 'host.js' : '/host.js'}"></script>
+${inBrowser ? '<link rel="modulepreload" href="dataset.js">\n' : ''}<script type="module" src="${inBrowser ? 'host.js' : '/host.js'}"></script>
 <script type="module">
   const el = (id) => document.getElementById(id);
   const val = (id) => el(id).value.trim();

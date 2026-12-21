@@ -5,13 +5,15 @@
 import { Client } from '@modelcontextprotocol/client';
 import { InMemoryTransport } from '@modelcontextprotocol/server';
 import { createServer } from '../../backend/src/server.js';
+import { loadDataset } from './data.js';
 
 type Json = Record<string, unknown>;
 
 const [serverSide, clientSide] = InMemoryTransport.createLinkedPair();
-const server = createServer();
 const client = new Client({ name: 'tripcanvas-web-demo', version: '0.1.0' });
-const connected = Promise.all([server.connect(serverSide), client.connect(clientSide)]);
+// The dataset (dataset.js) starts loading now, in parallel with the rest of the page, and is needed
+// before the server exists: the plan_trip description lists the covered cities.
+const connected = loadDataset().then(() => Promise.all([createServer().connect(serverSide), client.connect(clientSide)]));
 
 (window as any).HOST_CALL = async (params: Json): Promise<Json> => {
   await connected;

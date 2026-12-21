@@ -35,16 +35,20 @@ if (!existsSync(join(dir, 'index.html'))) {
 const leaks = scanForLeaks(dir);
 assert.deepEqual(leaks, [], `the web demo would publish things it must not: ${JSON.stringify(leaks, null, 1)}`);
 const gz = (f) => gzipSync(readFileSync(join(dir, f))).length / 1024;
-// Budgets with headroom over today's sizes (host.js ~305 kB gzip: SDK client + server + zod 140,
-// the dataset ~95, the engine and host ~70; view.html ~103).
-const budgets = { 'host.js': 360, 'view.html': 115, 'index.html': 6 };
+// Budgets with headroom over today's sizes (gzip: host.js ~155 kB = SDK client + server + zod 36 +
+// the engine and host; dataset.js ~126 kB; view.html ~103). The JS together has its own budget
+// (it was 356 kB in one file before the demo was slimmed and the dataset moved out), so a growing
+// dataset is caught on dataset.js and the total, and code growth on host.js.
+const budgets = { 'host.js': 175, 'dataset.js': 170, 'view.html': 115, 'index.html': 6 };
 for (const [f, max] of Object.entries(budgets)) assert.ok(gz(f) <= max, `${f} is ${gz(f).toFixed(1)} kB gzipped, over the ${max} kB budget`);
+const jsTotal = gz('host.js') + gz('dataset.js');
+assert.ok(jsTotal <= 345, `host.js + dataset.js are ${jsTotal.toFixed(1)} kB gzipped, over the 345 kB budget`);
 assert.equal(
   readFileSync(join(dir, 'view.html'), 'utf8'),
   readFileSync(join(root, 'frontend', 'dist', 'index.html'), 'utf8'),
   'view.html should be the built view, byte for byte (the same resource a chat host gets)',
 );
-console.log(`published files: no leaks; gzip host.js ${gz('host.js').toFixed(1)} kB, view.html ${gz('view.html').toFixed(1)} kB, index.html ${gz('index.html').toFixed(1)} kB`);
+console.log(`published files: no leaks; gzip host.js ${gz('host.js').toFixed(1)} kB, dataset.js ${gz('dataset.js').toFixed(1)} kB, view.html ${gz('view.html').toFixed(1)} kB, index.html ${gz('index.html').toFixed(1)} kB`);
 
 // ---------- 2. the page in a browser ----------
 /** The `/*` block of _headers, the way Cloudflare Pages applies it. */
@@ -88,7 +92,7 @@ let browser;
 let code = 0;
 const problems = [];
 try {
-  browser = await chromium.launch({ channel: 'chrome', headless: true });
+  browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-mock-keychain', '--password-store=basic'] });
   const page = await browser.newPage(shot ? { viewport: { width: 1200, height: 900 }, deviceScaleFactor: 2 } : { viewport: { width: 1000, height: 1000 } });
   page.setDefaultTimeout(20_000);
   page.on('pageerror', (e) => problems.push(`page error: ${e}`));
@@ -102,6 +106,11 @@ try {
     if (!url.startsWith(`${base}/`) && !url.startsWith('data:') && !url.startsWith('blob:')) external.push(url);
   });
   page.on('websocket', (ws) => external.push(ws.url()));
+  // The dataset is its own file; the page must get it from its own folder (a module script, so the CSP needs no connect-src).
+  let datasetRequests = 0;
+  page.on('request', (r) => {
+    if (r.url() === `${base}/dataset.js`) datasetRequests++;
+  });
 
   const res = await page.goto(`${base}/`);
   assert.equal(res.status(), 200);
@@ -113,6 +122,7 @@ try {
   await page.evaluate(() => window.host.ready);
   const tools = await page.evaluate(async () => (await window.HOST_SERVER.listTools()).tools.map((t) => t.name).sort());
   assert.deepEqual(tools, ['explore_destinations', 'export_trip', 'get_destination', 'plan_trip']);
+  assert.equal(datasetRequests, 1, 'the page should load dataset.js once, from its own folder');
   // Cloudflare Pages answers /view.html with a 308 to /view (its pretty URLs), so match either.
   const view = page.frames().find((f) => f.parentFrame() === page.mainFrame() && /\/view(\.html)?$/.test(new URL(f.url()).pathname));
   assert.ok(view, `the view iframe should load view.html, frames: ${page.frames().map((f) => f.url()).join(', ')}`);

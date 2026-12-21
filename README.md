@@ -365,7 +365,7 @@ instead of in Node (this is the [hosted demo](https://tripcanvas-30u.pages.dev))
 
 <!-- quickstart -->
 ```bash
-npm run web:build         # .web-demo/: index.html, host.js (server + dataset), view.html, _headers
+npm run web:build         # .web-demo/: index.html, host.js (server), dataset.js, view.html, _headers
 npm run web:check         # leak scan, then the folder in headless Chrome with its own CSP headers
 ```
 
