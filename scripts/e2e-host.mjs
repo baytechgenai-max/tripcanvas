@@ -484,7 +484,7 @@ try {
   assert.ok(!md.text.includes('Senso-ji'), 'the export should reflect the removed stop');
   console.log(`export: ${md.uri} (${md.text.length} chars), ${ics.uri} (${ics.text.split('BEGIN:VEVENT').length - 1} events)`);
   // The map files go through the same download path, with their own MIME types and extensions.
-  const before = downloads.length;
+  const downloadsBefore = downloads.length;
   for (const [label, ext, mime, start] of [
     ['Map (.kml)', '.kml', 'application/vnd.google-earth.kml+xml', '<?xml'],
     ['Route (.gpx)', '.gpx', 'application/gpx+xml', '<?xml'],
@@ -499,7 +499,7 @@ try {
     assert.ok(file.text.startsWith(start), `${label} should start with ${start}`);
     assert.ok(!file.text.includes('Senso-ji'), `${label} should reflect the removed stop`);
   }
-  console.log(`export maps: ${before} + 3 files saved (kml, gpx, geojson)`);
+  console.log(`export maps: ${downloadsBefore} + 3 files saved (kml, gpx, geojson)`);
   // 3b2. Exporting through the tool itself (what the model would call) gives the same document.
   const viaTool = await page.evaluate(() => window.host.show('export_trip', { destinations: ['Kyoto'], days: 2, format: 'markdown' }));
   assert.equal(viaTool, false);
