@@ -1,0 +1,97 @@
+[
+  {
+    "id": "muscat",
+    "name": "Muscat",
+    "aliases": ["Masqat"],
+    "country": "Oman",
+    "countryCode": "OM",
+    "region": "middle-east",
+    "lat": 23.5889,
+    "lon": 58.4083,
+    "timezone": "Asia/Muscat",
+    "currency": "OMR",
+    "languages": ["Arabic"],
+    "airport": "MCT",
+    "tagline": "A white-washed Gulf harbour ringed by mountains: a grand mosque, old forts and an incense souq.",
+    "tags": ["culture", "architecture", "history", "beach", "shopping"],
+    "bestMonths": [11, 12, 1, 2, 3],
+    "climate": {
+      "avgHighC": [25, 26, 30, 34, 39, 39, 38, 37, 36, 34, 30, 26],
+      "rainyDays": [3, 1, 2, 1, 0, 0, 1, 0, 0, 1, 1, 1]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 48, "food": 17, "transport": 6, "activities": 14 },
+      "mid": { "stay": 124, "food": 41, "transport": 14, "activities": 41 },
+      "luxury": { "stay": 413, "food": 124, "transport": 48, "activities": 103 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "muscat-grand-mosque", "name": "Sultan Qaboos Grand Mosque", "lat": 23.5839, "lon": 58.3892, "category": "temple", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "culture"], "closedDays": [5], "neighborhood": "Bawshar", "blurb": "Marble mosque of 2001 with a huge chandelier and one of the world's largest hand-knotted carpets." },
+      { "id": "muscat-mutrah-souq", "name": "Mutrah Souq", "lat": 23.6167, "lon": 58.5667, "category": "market", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["shopping", "culture", "food"], "neighborhood": "Mutrah", "blurb": "Covered lanes of silver, frankincense, fabrics and spices behind the Mutrah Corniche." },
+      { "id": "muscat-muttrah", "name": "Muttrah", "lat": 23.6167, "lon": 58.5667, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["photography", "food"], "neighborhood": "Mutrah", "blurb": "Harbour district with a corniche promenade, fishing dhows and a fish market, under the hills." },
+      { "id": "muscat-royal-opera-house", "name": "Royal Opera House Muscat", "lat": 23.6141, "lon": 58.4687, "category": "landmark", "durationHours": 1.5, "costUSD": 13, "bestTime": "evening", "tags": ["music", "architecture", "culture"], "neighborhood": "Shati Al Qurm", "blurb": "Opera house of 2011 in Omani style, with tours by day and performances at night." },
+      { "id": "muscat-al-alam-palace", "name": "Al Alam Palace", "lat": 23.616, "lon": 58.5947, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "photography"], "neighborhood": "Old Muscat", "blurb": "Ceremonial palace of the sultan in blue and gold, between two 16th-century Portuguese forts." },
+      { "id": "muscat-al-jalali-fort", "name": "Al Jalali Fort", "lat": 23.6165, "lon": 58.598, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "photography"], "neighborhood": "Old Muscat", "blurb": "16th-century fort on a rock above the old harbour, closed to the public but photogenic." },
+      { "id": "muscat-al-mirani-fort", "name": "Al Mirani Fort", "lat": 23.6172, "lon": 58.5931, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "photography"], "neighborhood": "Old Muscat", "blurb": "Portuguese fort of the 1580s facing Al Jalali across the Al Alam palace." },
+      { "id": "muscat-national-museum-oman", "name": "National Museum of Oman", "lat": 23.6116, "lon": 58.5938, "category": "museum", "durationHours": 2, "costUSD": 13, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Old Muscat", "blurb": "Omani history from prehistory to today, in a modern museum near the palace." },
+      { "id": "muscat-bait-al-zubair", "name": "Bait Al Zubair", "lat": 23.6155, "lon": 58.5921, "category": "museum", "durationHours": 1.5, "costUSD": 8, "bestTime": "afternoon", "tags": ["culture", "history"], "closedDays": [5], "neighborhood": "Old Muscat", "blurb": "Family-built museum of Omani costumes, jewellery, weapons and household objects." },
+      { "id": "muscat-qurum", "name": "Qurum", "lat": 23.6167, "lon": 58.4947, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "family"], "neighborhood": "Qurum", "blurb": "Seafront district with a public beach, a mangrove nature reserve and cafés." },
+      { "id": "muscat-nakhal-fort", "name": "Nakhal Fort", "lat": 23.395, "lon": 57.829, "category": "landmark", "durationHours": 1.5, "costUSD": 2, "bestTime": "morning", "tags": ["history", "photography"], "neighborhood": "Nakhal", "blurb": "Fort of the 17th century on a rocky outcrop, 90 minutes west, near the hot springs of Al Thowarah." },
+      { "id": "muscat-wadi-dayqah-dam", "name": "Wadi Dayqah Dam", "lat": 23.0824, "lon": 58.8488, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "photography"], "neighborhood": "Qurayyat", "blurb": "Lake and dam in a mountain gorge south-east of Muscat, with a viewpoint." }
+    ],
+    "tips": [
+      "The Sultan Qaboos Grand Mosque admits visitors only in set morning hours and asks for modest dress; women cover their hair.",
+      "Summer highs pass 40 C; visit from November to March and keep the middle of the day for museums.",
+      "Mutrah Souq is liveliest in the evening; bargaining is expected, and frankincense is the local buy."
+    ]
+  },
+  {
+    "id": "doha",
+    "name": "Doha",
+    "country": "Qatar",
+    "countryCode": "QA",
+    "region": "middle-east",
+    "lat": 25.2867,
+    "lon": 51.5333,
+    "timezone": "Asia/Qatar",
+    "currency": "QAR",
+    "languages": ["Arabic"],
+    "airport": "DOH",
+    "tagline": "Skyline on the Corniche, the Museum of Islamic Art and a souk rebuilt as a cultural capital.",
+    "tags": ["architecture", "culture", "art", "shopping", "family"],
+    "bestMonths": [11, 12, 1, 2, 3],
+    "climate": {
+      "avgHighC": [23, 24, 27, 32, 38, 41, 41, 41, 39, 35, 30, 25],
+      "rainyDays": [2, 1, 3, 1, 0, 0, 0, 0, 0, 1, 2, 1]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 76, "food": 27, "transport": 9, "activities": 22 },
+      "mid": { "stay": 195, "food": 65, "transport": 22, "activities": 65 },
+      "luxury": { "stay": 651, "food": 195, "transport": 76, "activities": 163 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "doha-museum-of-islamic-art", "name": "Museum of Islamic Art", "lat": 25.295, "lon": 51.5393, "category": "museum", "durationHours": 2.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["art", "architecture", "culture"], "closedDays": [2], "neighborhood": "Corniche", "blurb": "I. M. Pei's museum on its own island, with 14 centuries of Islamic art and a bay view." },
+      { "id": "doha-souq-waqif", "name": "Souq Waqif", "lat": 25.2874, "lon": 51.5332, "category": "market", "durationHours": 2.5, "costUSD": 0, "bestTime": "evening", "tags": ["shopping", "food", "culture"], "neighborhood": "Souq Waqif", "blurb": "Rebuilt old souq of spices, textiles and falcons, with restaurants and shisha cafés." },
+      { "id": "doha-corniche", "name": "Doha Corniche", "lat": 25.2914, "lon": 51.5372, "category": "viewpoint", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["photography", "family"], "neighborhood": "Corniche", "blurb": "7 km waterfront promenade facing the West Bay skyline, a place to walk at dusk." },
+      { "id": "doha-katara", "name": "Katara Cultural Village", "lat": 25.3603, "lon": 51.5264, "category": "neighborhood", "durationHours": 2.5, "costUSD": 0, "bestTime": "evening", "tags": ["culture", "art", "food"], "neighborhood": "Katara", "blurb": "Cultural quarter with an amphitheatre, galleries, a beach and restaurants." },
+      { "id": "doha-national-museum-qatar", "name": "National Museum of Qatar", "lat": 25.2885, "lon": 51.5493, "category": "museum", "durationHours": 2.5, "costUSD": 14, "bestTime": "afternoon", "tags": ["culture", "history", "architecture"], "neighborhood": "Corniche", "blurb": "Jean Nouvel's desert-rose building on the story of Qatar, from pearl diving to today." },
+      { "id": "doha-msheireb", "name": "Msheireb Museums", "lat": 25.2861, "lon": 51.5271, "category": "museum", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture"], "closedDays": [0], "neighborhood": "Msheireb", "blurb": "Four restored historic houses in the new downtown, on Qatar's history and slavery." },
+      { "id": "doha-pearl-qatar", "name": "The Pearl", "lat": 25.3686, "lon": 51.5519, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["shopping", "food", "luxury"], "neighborhood": "The Pearl", "blurb": "Artificial island of marinas, boutiques and Mediterranean-style piazzas." },
+      { "id": "doha-qatar-national-library", "name": "Qatar National Library", "lat": 25.2825, "lon": 51.5403, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "culture"], "neighborhood": "Education City", "blurb": "Rem Koolhaas's library with a diamond-shaped open hall of shelves, free to enter." },
+      { "id": "doha-aspire-tower", "name": "Aspire Tower", "lat": 25.2625, "lon": 51.4448, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "photography"], "neighborhood": "Aspire Zone", "blurb": "Torch-shaped skyscraper of 2006 beside the sports park, a symbol of the 2006 Asian Games." },
+      { "id": "doha-mathaf", "name": "Mathaf: Arab Museum of Modern Art", "lat": 25.3106, "lon": 51.4197, "category": "museum", "durationHours": 1.5, "costUSD": 14, "bestTime": "afternoon", "tags": ["art"], "neighborhood": "Education City", "blurb": "Modern and contemporary Arab art in a converted school." },
+      { "id": "doha-lusail-stadium", "name": "Lusail Stadium", "lat": 25.4209, "lon": 51.4904, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture"], "neighborhood": "Lusail", "blurb": "Gold bowl-shaped stadium of the 2022 World Cup final, in the planned city of Lusail." },
+      { "id": "doha-old-doha-port", "name": "Old Doha Port", "lat": 25.295, "lon": 51.5439, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["food", "photography"], "neighborhood": "Corniche", "blurb": "Renovated harbour with a promenade, waterfront cafés and views to the skyline." },
+      { "id": "doha-al-wakrah", "name": "Al Wakrah", "lat": 25.18, "lon": 51.61, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["culture", "beach", "history"], "neighborhood": "Al Wakrah", "blurb": "Former pearling town south of Doha, with a souq, a heritage museum and a beach." },
+      { "id": "doha-imam-abdul-wahhab-mosque", "name": "Imam Muhammad ibn Abd al-Wahhab Mosque", "lat": 25.3171, "lon": 51.5051, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "culture"], "neighborhood": "Al Kharaitiyat", "blurb": "Qatar's state mosque, with 20,000 places and Ottoman-style domes; open to visitors." }
+    ],
+    "tips": [
+      "Summer heat and humidity are severe; visit from November to March and move between air-conditioned stops.",
+      "Dress modestly at the souq and in mosques; alcohol is sold only in licensed hotels.",
+      "The metro covers the centre, but ride-hailing reaches the Museum of Islamic Art and the desert more easily."
+    ]
+  }
+]

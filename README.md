@@ -230,7 +230,7 @@ been recorded in a real host yet. [MP4](docs/screenshots/demo-clip.mp4); remake 
 `scripts/record-clip.mjs` and `scripts/cut-clip.sh`._
 
 
-The travel side is honest about its size: 118 cities and 1593 sights, of which 1559 are checked
+The travel side is honest about its size: 122 cities and 1649 sights, of which 1613 are checked
 against a source, and all 71 of its train connections timed from a published journey time; the
 rest are estimates (see [About the data](#about-the-data)).
 
@@ -241,7 +241,7 @@ rest are estimates (see [About the data](#about-the-data)).
   standard, made for hosts that support MCP Apps. So far the view has been tested in the official
   `AppBridge` in headless Chrome (see [the check](#check-your-mcp-app-in-one-command)) and run by a robot in MCP
   Inspector and Open WebUI; not yet in Claude, ChatGPT or VS Code.
-- **Zero setup.** 118 cities and 1593 points of interest ship in the repo as plain JSON. Nothing to
+- **Zero setup.** 122 cities and 1649 points of interest ship in the repo as plain JSON. Nothing to
   sign up for, nothing to rate-limit.
 - **The UI talks back.** Switch budget tier, pace or how you travel between cities (train or the
   quickest way), add or drop a day in a city, remove a stop, or filter destinations, and the view
@@ -541,7 +541,7 @@ Be aware of what this dataset is:
   bookable inventory.
 - The first version of the dataset was drafted with AI assistance. It passes automated checks and
   every coordinate sits on land, but it is **not yet verified line by line by people who know each
-  city**. Coordinates and closing days are being checked against outside sources: **1559 of 1593
+  city**. Coordinates and closing days are being checked against outside sources: **1613 of 1649
   sights (98%)** are checked so far, `npm run verification` prints the current coverage, and
   `data/verification/` holds a source per checked sight. The other sights ship as **estimates**.
 - The 20 cities added on 2026-12-21 (the Balkans, the Nordic and Baltic capitals, Berlin, Krakow,
@@ -554,9 +554,9 @@ Be aware of what this dataset is:
   Toronto; Cairns; Phuket, Penang, Phnom Penh, Yogyakarta) are sourced the same way
   ([data/sources/](data/sources/2026-12-21-r15-cities.json), [log](logs/2026-12-21-r15-cities.md));
   53 of their 270 sight prices are estimates.
-- The 12 cities added at the end of the day, each the first of its country in the dataset (Dublin (Ireland), Brussels (Belgium), Riga (Latvia), Vilnius (Lithuania), Valletta (Malta), Bucharest (Romania), Sofia (Bulgaria), Tirana (Albania), Paphos (Cyprus), Tbilisi (Georgia), Yerevan (Armenia), Samarkand (Uzbekistan)), are sourced the same way
+- The 16 cities added at the end of the day, each the first of its country in the dataset (Dublin (Ireland), Brussels (Belgium), Riga (Latvia), Vilnius (Lithuania), Valletta (Malta), Bucharest (Romania), Sofia (Bulgaria), Tirana (Albania), Paphos (Cyprus), Tbilisi (Georgia), Yerevan (Armenia), Samarkand (Uzbekistan), Kandy (Sri Lanka), Manila (Philippines), Muscat (Oman), Doha (Qatar)), are sourced the same way
   ([data/sources/](data/sources/2026-12-21-r16-countries.json), [log](logs/2026-12-21-r16-countries.md));
-  29 of their 184 sight prices are estimates.
+  46 of their 240 sight prices are estimates.
 - Train times come from a small graph of direct services. All 71 of its links take the fastest
   regular service's time from a published source (Wikivoyage, Wikipedia or Seat61, at a recorded
   page revision or date: [data/sources/](data/sources/2026-12-21-rail.json)); Madrid-Lisbon has no

@@ -1,0 +1,184 @@
+[
+  {
+    "id": "muscat-grand-mosque",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sultan_Qaboos_Grand_Mosque",
+    "note": "Wikipedia 'Sultan Qaboos Grand Mosque' gives 23.5839, 58.3892, about 5 m from the file point; Wikidata Q1548443: mosque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "muscat-mutrah-souq",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/180910039",
+    "note": "OpenStreetMap way 180910039 'Mutrah Souq' (highway=pedestrian) gives 23.6194, 58.565, about 345 m from the file point; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-21, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Mutrah Souq Muscat\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Muscat', 'Muttrah', 'Tourism in Oman', 'Indian School, Al Wadi Al Kabir'. Value left unchanged."
+  },
+  {
+    "id": "muscat-royal-opera-house",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1332652",
+    "note": "Wikidata Q1332652 (P625, for Wikipedia 'Royal Opera House Muscat') gives 23.6141, 58.4687, about 5 m from the file point; Wikidata Q1332652: opera house; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "muscat-al-alam-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Al_Alam_Palace",
+    "note": "Wikipedia 'Al Alam Palace' gives 23.616, 58.5947, about 0 m from the file point; Wikidata Q2121461: royal palace; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "muscat-al-jalali-fort",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q5470710",
+    "note": "Wikidata Q5470710 (P625, for Wikipedia 'Al Jalali Fort') gives 23.6165, 58.598, about 5 m from the file point; Wikidata Q5470710: castle, cultural heritage; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "muscat-al-mirani-fort",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Al-Mirani_Fort",
+    "note": "Wikipedia 'Al-Mirani Fort' gives 23.6172, 58.5931, about 5 m from the file point; Wikidata Q5470708: fort, cultural heritage; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "muscat-national-museum-oman",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2158194",
+    "note": "Wikidata Q2158194 (P625, for Wikipedia 'National Museum (Oman)') (Wikipedia redirects 'National Museum of Oman' here) gives 23.6116, 58.5938, about 5 m from the file point; Wikidata Q2158194: national museum; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "muscat-bait-al-zubair",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bait_Al_Zubair",
+    "note": "Wikipedia 'Bait Al Zubair' gives 23.6155, 58.5921, about 0 m from the file point; Wikidata Q3329080: museum; Wikidata P625 is 285 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "muscat-nakhal-fort",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Nakhal_Fort",
+    "note": "Wikipedia 'Nakhal Fort' gives 23.395, 57.829, about 0 m from the file point; Wikidata Q7917433: castle; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "muscat-wadi-dayqah-dam",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Wadi_Dayqah",
+    "note": "Wikipedia 'Wadi Dayqah' gives 23.0824, 58.8488, about 5 m from the file point; Wikidata Q7959215: watercourse; Wikidata P625 is 1.9 km from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "doha-museum-of-islamic-art",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museum_of_Islamic_Art,_Doha",
+    "note": "Wikipedia 'Museum of Islamic Art, Doha' gives 25.295, 51.5393, about 5 m from the file point; Wikidata Q1148353: art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "doha-souq-waqif",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q4117959",
+    "note": "Wikidata Q4117959 (P625, for Wikipedia 'Souq Waqif') gives 25.2874, 51.5332, about 0 m from the file point; Wikidata Q4117959: souq, built structure; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "doha-corniche",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Doha_Corniche",
+    "note": "Wikipedia 'Doha Corniche' gives 25.2914, 51.5372, about 5 m from the file point; Wikidata Q1234812: boardwalk; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "doha-katara",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Katara_Cultural_Village",
+    "note": "Wikipedia 'Katara Cultural Village' gives 25.3603, 51.5264, about 5 m from the file point; Wikidata Q6375126: built structure; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "doha-national-museum-qatar",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q3084218",
+    "note": "Wikidata Q3084218 (P625, for Wikipedia 'National Museum of Qatar') gives 25.2885, 51.5493, about 5 m from the file point; Wikidata Q3084218: museum; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "doha-msheireb",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q24882755",
+    "note": "Wikidata Q24882755 (P625, for Wikipedia 'Msheireb Museums') gives 25.2869, 51.5289, about 200 m from the file point; Wikidata Q24882755: museum; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "doha-pearl-qatar",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/The_Pearl_Island",
+    "note": "Wikipedia 'The Pearl Island' (matched by a reviewed alias: 'The Pearl Island') gives 25.3686, 51.5519, about 5 m from the file point; Wikidata Q682615: artificial island; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "doha-qatar-national-library",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Qatar_National_Library",
+    "note": "Wikipedia 'Qatar National Library' gives 25.2825, 51.5403, about 0 m from the file point; Wikidata Q1361436: national library; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "doha-aspire-tower",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Aspire_Tower",
+    "note": "Wikipedia 'Aspire Tower' gives 25.2625, 51.4448, about 5 m from the file point; Wikidata Q737602: skyscraper, hyperboloid structure; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "doha-mathaf",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mathaf:_Arab_Museum_of_Modern_Art",
+    "note": "Wikipedia 'Mathaf: Arab Museum of Modern Art' gives 25.3106, 51.4197, about 0 m from the file point; Wikidata Q1908321: art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "doha-lusail-stadium",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lusail_Stadium",
+    "note": "Wikipedia 'Lusail Stadium' gives 25.4209, 51.4904, about 5 m from the file point; Wikidata Q1186333: stadium, association football venue; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "doha-old-doha-port",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Doha_Port",
+    "note": "Wikipedia 'Doha Port' (matched by a reviewed alias: 'Doha Port') gives 25.295, 51.5439, about 0 m from the file point; Wikidata Q60766975: human settlement; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "doha-al-wakrah",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Al Wakrah' gives 25.18, 51.61, about 0 m from the file point; Wikidata Q310893: city; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Al Wakrah, Doha\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "doha-imam-abdul-wahhab-mosque",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Qatar_State_Mosque",
+    "note": "Wikipedia 'Qatar State Mosque' (Wikipedia redirects 'Imam Muhammad ibn Abd al-Wahhab Mosque' here) gives 25.3171, 51.5051, about 5 m from the file point; Wikidata Q12242846: mosque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "muscat-muttrah",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Muttrah' gives 23.6167, 58.5667, about 5 m from the file point; Wikidata Q1166791: city, province of Oman; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged."
+  },
+  {
+    "id": "muscat-qurum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Qurum",
+    "note": "Wikipedia 'Qurum' gives 23.6167, 58.4947, about 5 m from the file point; Wikidata Q175414: human settlement; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  }
+]

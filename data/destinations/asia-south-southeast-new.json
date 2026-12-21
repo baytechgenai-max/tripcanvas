@@ -1,0 +1,102 @@
+[
+  {
+    "id": "kandy",
+    "name": "Kandy",
+    "aliases": ["Mahanuwara", "Senkadagala"],
+    "country": "Sri Lanka",
+    "countryCode": "LK",
+    "region": "asia",
+    "lat": 7.2931,
+    "lon": 80.635,
+    "timezone": "Asia/Colombo",
+    "currency": "LKR",
+    "languages": ["Sinhala", "Tamil"],
+    "airport": "CMB",
+    "tagline": "Hill capital of the Temple of the Tooth, with Sigiriya, Dambulla and tea country in range.",
+    "tags": ["culture", "history", "nature", "wildlife", "hiking"],
+    "bestMonths": [1, 2, 3, 4],
+    "climate": {
+      "avgHighC": [27, 29, 31, 31, 29, 28, 27, 27, 27, 27, 27, 27],
+      "rainyDays": [8, 10, 12, 20, 24, 21, 22, 22, 22, 27, 24, 17]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 18, "food": 10, "transport": 5, "activities": 10 },
+      "mid": { "stay": 67, "food": 24, "transport": 12, "activities": 22 },
+      "luxury": { "stay": 341, "food": 85, "transport": 37, "activities": 61 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "kandy-temple-of-the-tooth", "name": "Temple of the Sacred Tooth Relic", "lat": 7.2936, "lon": 80.6414, "category": "temple", "durationHours": 2, "costUSD": 6, "bestTime": "evening", "tags": ["culture", "history"], "neighborhood": "City Centre", "blurb": "Royal temple holding a relic of the Buddha's tooth, the holiest Buddhist site in Sri Lanka." },
+      { "id": "kandy-kandy-lake", "name": "Kandy Lake", "lat": 7.3, "lon": 80.6333, "category": "nature", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "romance", "photography"], "neighborhood": "City Centre", "blurb": "Artificial lake of 1807 in the heart of the city, with a walkway round it." },
+      { "id": "kandy-peradeniya-gardens", "name": "Royal Botanic Gardens, Peradeniya", "lat": 7.2711, "lon": 80.5956, "category": "nature", "durationHours": 3, "costUSD": 6, "bestTime": "morning", "tags": ["nature", "family", "romance"], "neighborhood": "Peradeniya", "blurb": "Large botanical garden of orchids, spice trees and giant bamboo by the Mahaweli River." },
+      { "id": "kandy-sigiriya", "name": "Sigiriya", "lat": 7.9569, "lon": 80.7597, "category": "landmark", "durationHours": 4, "costUSD": 35, "bestTime": "morning", "tags": ["history", "hiking", "photography"], "neighborhood": "Sigiriya", "blurb": "Rock fortress of the 5th century with frescoes and lion gate, climbed by stairs from the dawn opening; about 75 km away." },
+      { "id": "kandy-dambulla-cave-temple", "name": "Dambulla Cave Temple", "lat": 7.8567, "lon": 80.6492, "category": "temple", "durationHours": 2, "costUSD": 9, "bestTime": "morning", "tags": ["culture", "history", "art"], "neighborhood": "Dambulla", "blurb": "Five cave shrines with painted ceilings and over 150 Buddha statues, on the way to Sigiriya." },
+      { "id": "kandy-embekke", "name": "Embekke Devalaya", "lat": 7.2179, "lon": 80.5677, "category": "temple", "durationHours": 1, "costUSD": 2, "bestTime": "morning", "tags": ["architecture", "culture", "history"], "neighborhood": "Embekke", "blurb": "Temple of the 14th century with carved wooden pillars, one of the finest in the hill country." },
+      { "id": "kandy-gadaladeniya", "name": "Gadaladeniya Temple", "lat": 7.2573, "lon": 80.5561, "category": "temple", "durationHours": 1, "costUSD": 2, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Gadaladeniya", "blurb": "Stone temple of the 14th century of South Indian style on a rocky outcrop." },
+      { "id": "kandy-lankatilaka", "name": "Lankatilaka Vihara", "lat": 7.2338, "lon": 80.565, "category": "temple", "durationHours": 1, "costUSD": 2, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Lankatilaka", "blurb": "Large 14th-century temple on a rock, reached by steps from the rice fields." },
+      { "id": "kandy-udawattakele", "name": "Udawattakele Forest Reserve", "lat": 7.2994, "lon": 80.6389, "category": "nature", "durationHours": 2, "costUSD": 2, "bestTime": "morning", "tags": ["nature", "wildlife", "hiking"], "neighborhood": "City Centre", "blurb": "Forest above the Temple of the Tooth, with monkeys, birds and short trails." },
+      { "id": "kandy-pinnawala", "name": "Pinnawala Elephant Orphanage", "lat": 7.3006, "lon": 80.3883, "category": "experience", "durationHours": 2, "costUSD": 8, "bestTime": "morning", "tags": ["wildlife", "family"], "neighborhood": "Pinnawala", "blurb": "Herd of rescued elephants that bathe in the river twice a day; busy and commercial, 40 km west." },
+      { "id": "kandy-ceylon-tea-museum", "name": "Ceylon Tea Museum", "lat": 7.2686, "lon": 80.6327, "category": "museum", "durationHours": 1.5, "costUSD": 2, "bestTime": "afternoon", "tags": ["culture", "history", "food"], "neighborhood": "Hantana", "blurb": "Museum of tea in a former factory above Kandy, with a tasting room." },
+      { "id": "kandy-pidurangala", "name": "Pidurangala Rock", "lat": 7.9656, "lon": 80.7619, "category": "viewpoint", "durationHours": 2.5, "costUSD": 3, "bestTime": "morning", "tags": ["hiking", "photography"], "neighborhood": "Sigiriya", "blurb": "Rock beside Sigiriya, with a temple and the best view of its famous neighbour." },
+      { "id": "kandy-aluvihara", "name": "Aluvihare Rock Temple", "lat": 7.4972, "lon": 80.6219, "category": "temple", "durationHours": 1, "costUSD": 2, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Matale", "blurb": "Rock temple where Buddhist scriptures were first written on palm leaves, in the first century BC." },
+      { "id": "kandy-kandy-national-museum", "name": "Kandy National Museum", "lat": 7.2947, "lon": 80.6408, "category": "museum", "durationHours": 1, "costUSD": 2, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "City Centre", "blurb": "Royal regalia and relics of the Kandyan kingdom beside the Temple of the Tooth." }
+    ],
+    "tips": [
+      "Pujas at the Temple of the Tooth are held three times a day; cover knees and shoulders and remove shoes and hats.",
+      "Sigiriya opens at dawn; going early beats both the heat and the crowds, and Pidurangala is a free, quieter vantage point.",
+      "The Esala Perahera procession, in July or August, fills rooms months ahead."
+    ]
+  },
+  {
+    "id": "manila",
+    "name": "Manila",
+    "aliases": ["Maynila", "Metro Manila"],
+    "country": "Philippines",
+    "countryCode": "PH",
+    "region": "asia",
+    "lat": 14.5958,
+    "lon": 120.9772,
+    "timezone": "Asia/Manila",
+    "currency": "PHP",
+    "languages": ["Filipino", "English"],
+    "airport": "MNL",
+    "tagline": "Spanish-era Intramuros, Chinatown food crawls and the bay at sunset, with Taal volcano within reach.",
+    "tags": ["history", "food", "culture", "nightlife", "shopping"],
+    "bestMonths": [12, 1, 2, 3, 4],
+    "climate": {
+      "avgHighC": [29, 30, 32, 33, 33, 31, 30, 30, 30, 30, 31, 30],
+      "rainyDays": [10, 7, 6, 9, 18, 25, 28, 28, 27, 24, 14, 16]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 29, "food": 14, "transport": 6, "activities": 9 },
+      "mid": { "stay": 94, "food": 35, "transport": 12, "activities": 23 },
+      "luxury": { "stay": 328, "food": 105, "transport": 35, "activities": 70 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "manila-intramuros", "name": "Intramuros", "lat": 14.5915, "lon": 120.9736, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Intramuros", "blurb": "The walled Spanish colonial city of 1571, with cobbled streets, bastions and churches." },
+      { "id": "manila-fort-santiago", "name": "Fort Santiago", "lat": 14.595, "lon": 120.9694, "category": "landmark", "durationHours": 1.5, "costUSD": 2, "bestTime": "morning", "tags": ["history", "photography"], "neighborhood": "Intramuros", "blurb": "Spanish fort at the mouth of the Pasig where José Rizal was held before his execution." },
+      { "id": "manila-san-agustin-church", "name": "San Agustin Church", "lat": 14.5889, "lon": 120.9753, "category": "temple", "durationHours": 1, "costUSD": 4, "bestTime": "morning", "tags": ["history", "architecture", "art"], "neighborhood": "Intramuros", "blurb": "Baroque church of 1607, the oldest stone church in the country, a UNESCO site." },
+      { "id": "manila-manila-cathedral", "name": "Manila Cathedral", "lat": 14.5915, "lon": 120.9736, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "history"], "neighborhood": "Intramuros", "blurb": "Neo-Romanesque cathedral on Plaza de Roma, rebuilt after the war." },
+      { "id": "manila-rizal-park", "name": "Rizal Park", "lat": 14.5825, "lon": 120.9783, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "history", "family"], "neighborhood": "Ermita", "blurb": "Large city park around the monument to José Rizal, with gardens and a light-and-sound fountain." },
+      { "id": "manila-national-museum-fine-arts", "name": "National Museum of Fine Arts", "lat": 14.5869, "lon": 120.9812, "category": "museum", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["art", "history"], "neighborhood": "Ermita", "blurb": "Juan Luna's Spoliarium and other Filipino masters in the old Legislative Building, free to enter." },
+      { "id": "manila-binondo", "name": "Binondo", "lat": 14.6, "lon": 120.967, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["food", "culture", "shopping"], "neighborhood": "Binondo", "blurb": "The world's oldest Chinatown, founded in 1594, for dumplings, hopia and street food." },
+      { "id": "manila-quiapo-church", "name": "Quiapo Church", "lat": 14.5988, "lon": 120.9838, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "history"], "neighborhood": "Quiapo", "blurb": "Home of the Black Nazarene, with a huge procession each 9 January and a crowded market around it." },
+      { "id": "manila-manila-american-cemetery", "name": "Manila American Cemetery", "lat": 14.541, "lon": 121.05, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["history"], "neighborhood": "Taguig", "blurb": "Largest WWII American cemetery outside the US, with over 17,000 graves and a memorial." },
+      { "id": "manila-casa-manila", "name": "Casa Manila", "lat": 14.5897, "lon": 120.9751, "category": "museum", "durationHours": 1, "costUSD": 2, "bestTime": "afternoon", "tags": ["history", "architecture"], "closedDays": [1], "neighborhood": "Intramuros", "blurb": "Replica of a 19th-century Spanish colonial townhouse, with period furniture." },
+      { "id": "manila-bahay-tsinoy", "name": "Bahay Tsinoy", "lat": 14.5908, "lon": 120.975, "category": "museum", "durationHours": 1.5, "costUSD": 3, "bestTime": "afternoon", "tags": ["history", "culture"], "closedDays": [1], "neighborhood": "Intramuros", "blurb": "Museum of Chinese Filipino life and history, in Intramuros." },
+      { "id": "manila-cultural-center", "name": "Cultural Center of the Philippines", "lat": 14.555, "lon": 120.9833, "category": "landmark", "durationHours": 1, "costUSD": 4, "bestTime": "evening", "tags": ["art", "architecture", "music"], "neighborhood": "Pasay", "blurb": "Performing arts complex of 1969 on reclaimed land on the bay, with theatres and galleries." },
+      { "id": "manila-roxas-boulevard", "name": "Roxas Boulevard", "lat": 14.5681, "lon": 120.9833, "category": "viewpoint", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["photography", "romance"], "neighborhood": "Ermita", "blurb": "Seafront boulevard and baywalk along Manila Bay, known for its sunsets over the water." },
+      { "id": "manila-ayala-museum", "name": "Ayala Museum", "lat": 14.5536, "lon": 121.0232, "category": "museum", "durationHours": 2, "costUSD": 7, "bestTime": "afternoon", "tags": ["history", "art"], "neighborhood": "Makati", "blurb": "Dioramas of Philippine history and pre-colonial gold, in Makati." },
+      { "id": "manila-corregidor", "name": "Corregidor Island", "lat": 14.3856, "lon": 120.5731, "category": "landmark", "durationHours": 8, "costUSD": 55, "bestTime": "morning", "tags": ["history", "adventure"], "neighborhood": "Manila Bay", "blurb": "WWII fortress island in the bay, visited on a day tour by ferry, with tunnels and ruins." },
+      { "id": "manila-taal-volcano", "name": "Taal Volcano", "lat": 14.01, "lon": 120.9975, "category": "nature", "durationHours": 6, "costUSD": 40, "bestTime": "morning", "tags": ["nature", "adventure", "photography"], "neighborhood": "Tagaytay", "blurb": "Small volcano in a lake, seen from Tagaytay ridge; entry depends on its alert level." }
+    ],
+    "tips": [
+      "Traffic is severe: plan one district a day and use the LRT or MRT or ride-hailing for longer hops.",
+      "Visit Intramuros and Fort Santiago before 10 a.m., before the heat and the school groups.",
+      "Check the PHIVOLCS alert level before booking any Taal Volcano trip."
+    ]
+  }
+]

@@ -2341,6 +2341,703 @@
      }
     }
    }
+  },
+  "kandy": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Kandy",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=7.2931&longitude=80.635&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 505
+   },
+   "dailyCost": {
+    "anchor": "jaipur",
+    "factor": 1.218
+   },
+   "sights": {
+    "kandy-temple-of-the-tooth": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Temple_of_the_Tooth",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kandy",
+      "revision": 5436242,
+      "listing": "Temple of the Tooth",
+      "listingLastEdit": "2016-11-23",
+      "listedPrice": "Rs 2,000 (since Jan 2017) for foreigners and Rs 500 for South Asian passport holders",
+      "local": "2000 LKR"
+     }
+    },
+    "kandy-kandy-lake": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kandy_Lake",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kandy-peradeniya-gardens": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Royal_Botanic_Gardens,_Peradeniya",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kandy",
+      "revision": 5436242,
+      "listing": "Royal Botanical Garden in Peradeniya",
+      "listingLastEdit": "2023-02-04",
+      "listedPrice": "Foreigners Rs 2000, students Rs 1,000",
+      "local": "2000 LKR"
+     }
+    },
+    "kandy-sigiriya": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sigiriya",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "foreign adult ticket; the listing gives no price"
+     }
+    },
+    "kandy-dambulla-cave-temple": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Dambulla_cave_temple",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Dambulla",
+      "revision": 5400786,
+      "listing": "Dambulla cave temple",
+      "listingLastEdit": "2025-09-26",
+      "listedPrice": "Rs 3000 for foreigners (cash only)",
+      "local": "3000 LKR"
+     }
+    },
+    "kandy-embekke": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Embekka_Devalaya",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "kandy-gadaladeniya": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Gadaladeniya_Vihara",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "kandy-lankatilaka": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lankatilaka_Vihara",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "kandy-udawattakele": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Udawattakele_Forest_Reserve",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kandy",
+      "revision": 5436242,
+      "listing": "Udawattakele Royal Forest Sanctuary",
+      "listingLastEdit": "2016-11-23",
+      "listedPrice": "Foreigners Rs 650",
+      "local": "650 LKR"
+     }
+    },
+    "kandy-pinnawala": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Pinnawala_Elephant_Orphanage",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kandy",
+      "revision": 5436242,
+      "listing": "Pinnawala Elephant Orphanage",
+      "listingLastEdit": "2016-11-23",
+      "listedPrice": "Foreigners adult Rs 2500, children Rs 1250",
+      "local": "2500 LKR"
+     }
+    },
+    "kandy-ceylon-tea-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ceylon_Tea_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kandy",
+      "revision": 5436242,
+      "listing": "Ceylon Tea Museum",
+      "listingLastEdit": "2016-11-23",
+      "listedPrice": "Foreigner adult Rs 750, children Rs 400",
+      "local": "750 LKR"
+     }
+    },
+    "kandy-pidurangala": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q65949703",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Sigiriya",
+      "revision": 5432188,
+      "listing": "Pidurangala Rock",
+      "listingLastEdit": "2024-08-17",
+      "listedPrice": "Rs 1,000 for foreigners",
+      "local": "1000 LKR"
+     }
+    },
+    "kandy-aluvihara": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Aluvihare_Rock_Temple",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "kandy-kandy-national-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Museum_of_Kandy",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kandy",
+      "revision": 5436242,
+      "listing": "National Museum of Kandy",
+      "listingLastEdit": "2016-11-23",
+      "listedPrice": "Rs 500, and Rs 250 for a photography permit",
+      "local": "500 LKR"
+     }
+    }
+   }
+  },
+  "manila": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Manila",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=14.5958&longitude=120.9772&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 1
+   },
+   "dailyCost": {
+    "anchor": "bangkok",
+    "factor": 1.172
+   },
+   "sights": {
+    "manila-intramuros": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Intramuros",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "manila-fort-santiago": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fort_Santiago",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "manila-san-agustin-church": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/San_Agustin_Church_(Manila)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "church and museum"
+     }
+    },
+    "manila-manila-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Manila_Cathedral",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "manila-rizal-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Rizal_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "manila-national-museum-fine-arts": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Museum_of_Fine_Arts_(Manila)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Manila",
+      "revision": 5441319,
+      "listing": "National Museum of the Philippines",
+      "listingLastEdit": "2016-07-22",
+      "listedPrice": "Free",
+      "local": "0 PHP",
+      "note": "listing for the National Museum of the Philippines, of which the Fine Arts museum is a part"
+     }
+    },
+    "manila-binondo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Binondo",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "manila-quiapo-church": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Quiapo_Church",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "manila-manila-american-cemetery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Manila_American_Cemetery",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "manila-casa-manila": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Casa_Manila",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Manila/Intramuros",
+      "revision": 5454713,
+      "listing": "Casa Manila",
+      "listingLastEdit": null,
+      "hours": "Tue-Sun 9AM-6PM"
+     }
+    },
+    "manila-bahay-tsinoy": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bahay_Tsinoy",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Manila/Intramuros",
+      "revision": 5454713,
+      "listing": "Bahay Tsinoy",
+      "listingLastEdit": null,
+      "hours": "Tue-Sun 1PM-5PM"
+     }
+    },
+    "manila-cultural-center": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cultural_Center_of_the_Philippines_Complex",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "galleries and tours"
+     }
+    },
+    "manila-roxas-boulevard": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Roxas_Boulevard",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "manila-ayala-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ayala_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Makati",
+      "revision": 5430852,
+      "listing": "Ayala Museum",
+      "listingLastEdit": "2017-11-14",
+      "listedPrice": "{{PHP|425}}/adult, {{PHP|300}}/concession",
+      "local": "425 PHP"
+     }
+    },
+    "manila-corregidor": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Corregidor",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "day tour with the ferry"
+     }
+    },
+    "manila-taal-volcano": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Taal_Volcano",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "boat and guide"
+     }
+    }
+   }
+  },
+  "muscat": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Muscat",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=23.5889&longitude=58.4083&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 12
+   },
+   "dailyCost": {
+    "anchor": "dubai",
+    "factor": 0.689
+   },
+   "sights": {
+    "muscat-grand-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sultan_Qaboos_Grand_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "no admission charged"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Muscat",
+      "revision": 5437107,
+      "listing": "Sultan Qaboos Grand Mosque",
+      "listingLastEdit": null,
+      "hours": "Sat-Thu 9-11AM (for non-Muslims)"
+     }
+    },
+    "muscat-mutrah-souq": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Muttrah",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "muscat-muttrah": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Muttrah",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "muscat-royal-opera-house": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1332652",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "guided daytime tour"
+     }
+    },
+    "muscat-al-alam-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Al_Alam_Palace",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "muscat-al-jalali-fort": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q5470710",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "muscat-al-mirani-fort": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Al-Mirani_Fort",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "muscat-national-museum-oman": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q2158194",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Muscat",
+      "revision": 5437107,
+      "listing": "National Museum",
+      "listingLastEdit": "2022-09-02",
+      "listedPrice": "RO 5 (adults), free (children)",
+      "local": "5 OMR"
+     }
+    },
+    "muscat-bait-al-zubair": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bait_Al_Zubair",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Muscat",
+      "revision": 5437107,
+      "listing": "Bait Al Zubair Museum",
+      "listingLastEdit": null,
+      "hours": "Sat-Thu 9:30AM-6PM"
+     }
+    },
+    "muscat-qurum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Qurum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Muscat",
+      "revision": 5437107,
+      "listing": "Qurum Public Beach",
+      "listingLastEdit": null,
+      "listedPrice": "Free",
+      "local": "0 OMR"
+     }
+    },
+    "muscat-nakhal-fort": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Nakhal_Fort",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "muscat-wadi-dayqah-dam": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Wadi_Dayqah",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "doha": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Doha",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=25.2867&longitude=51.5333&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 7
+   },
+   "dailyCost": {
+    "anchor": "dubai",
+    "factor": 1.085
+   },
+   "sights": {
+    "doha-museum-of-islamic-art": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museum_of_Islamic_Art,_Doha",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Doha",
+      "revision": 5463692,
+      "listing": "Museum of Islamic Arts",
+      "listingLastEdit": null,
+      "listedPrice": "Free",
+      "local": "0 QAR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Doha",
+      "revision": 5463692,
+      "listing": "Museum of Islamic Arts",
+      "listingLastEdit": null,
+      "hours": "S Mon Wed 10:30-17:30; Thu Sat 12:00-20:00; Fri 14:00-20:00"
+     }
+    },
+    "doha-souq-waqif": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q4117959",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "doha-corniche": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Doha_Corniche",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "doha-katara": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Katara_Cultural_Village",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "doha-national-museum-qatar": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q3084218",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "doha-msheireb": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Msheireb_Downtown_Doha",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Doha",
+      "revision": 5463692,
+      "listing": "Msheireb Museums",
+      "listingLastEdit": "2025-04-27",
+      "listedPrice": "Free",
+      "local": "0 QAR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Doha",
+      "revision": 5463692,
+      "listing": "Msheireb Museums",
+      "listingLastEdit": "2025-04-27",
+      "hours": "Mon-Sat 09:00-17:00; open Fri until 21:, closed Sun"
+     }
+    },
+    "doha-pearl-qatar": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/The_Pearl_Island",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "doha-qatar-national-library": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Qatar_National_Library",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "doha-aspire-tower": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Aspire_Tower",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "doha-mathaf": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mathaf%3A_Arab_Museum_of_Modern_Art",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Doha",
+      "revision": 5463692,
+      "listing": "Mathaf: Arab Museum of Modern Art",
+      "listingLastEdit": null,
+      "listedPrice": "QR 50, or QR 85 for a museum pass",
+      "local": "50 QAR"
+     }
+    },
+    "doha-lusail-stadium": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lusail_Stadium",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "doha-old-doha-port": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Doha_Port",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "doha-al-wakrah": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Al_Wakrah",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "doha-imam-abdul-wahhab-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Qatar_State_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
   }
  }
 }

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "kandy-temple-of-the-tooth",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Temple_of_the_Tooth",
+    "note": "Wikipedia 'Temple of the Tooth' gives 7.2936, 80.6414, about 0 m from the file point; Wikidata Q289175: Buddhist temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kandy-kandy-lake",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q5966035",
+    "note": "Wikidata Q5966035 (P625, for Wikipedia 'Kandy Lake') gives 7.2917, 80.6396, about 1.2 km from the file point; Wikidata Q5966035: reservoir; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "kandy-peradeniya-gardens",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Royal_Botanic_Gardens,_Peradeniya",
+    "note": "Wikipedia 'Royal Botanic Gardens, Peradeniya' gives 7.2711, 80.5956, about 5 m from the file point; Wikidata Q3119056: botanical garden; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kandy-sigiriya",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sigiriya",
+    "note": "Wikipedia 'Sigiriya' gives 7.9569, 80.7597, about 5 m from the file point; Wikidata Q272153: human settlement; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "kandy-dambulla-cave-temple",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dambulla_cave_temple",
+    "note": "Wikipedia 'Dambulla cave temple' gives 7.8567, 80.6492, about 5 m from the file point; Wikidata Q45690: Buddhist temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kandy-embekke",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Embekka_Devalaya",
+    "note": "Wikipedia 'Embekka Devalaya' (matched by a reviewed alias: 'Embekka Devalaya') gives 7.2179, 80.5677, about 5 m from the file point; Wikidata Q5370021: temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kandy-gadaladeniya",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Gadaladeniya_Vihara",
+    "note": "Wikipedia 'Gadaladeniya Vihara' (matched by a reviewed alias: 'Gadaladeniya Vihara') gives 7.2573, 80.5561, about 0 m from the file point; Wikidata Q25637940: Buddhist temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kandy-lankatilaka",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lankatilaka_Vihara",
+    "note": "Wikipedia 'Lankatilaka Vihara' gives 7.2338, 80.565, about 5 m from the file point; Wikidata Q3217592: Buddhist temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kandy-udawattakele",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Udawattakele_Forest_Reserve",
+    "note": "Wikipedia 'Udawattakele Forest Reserve' gives 7.2994, 80.6389, about 5 m from the file point; Wikidata Q7876953: protected area; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "kandy-pinnawala",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pinnawala_Elephant_Orphanage",
+    "note": "Wikipedia 'Pinnawala Elephant Orphanage' gives 7.3006, 80.3883, about 5 m from the file point; Wikidata Q2672104: zoo, orphanage; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kandy-ceylon-tea-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ceylon_Tea_Museum",
+    "note": "Wikipedia 'Ceylon Tea Museum' gives 7.2686, 80.6327, about 5 m from the file point; Wikidata Q30588328: tea museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kandy-pidurangala",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q65949703",
+    "note": "Wikidata Q65949703 (P625, for Wikipedia 'Pidurangala Rock') gives 7.9656, 80.7619, about 5 m from the file point; Wikidata Q65949703: mountain; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "kandy-aluvihara",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Aluvihare_Rock_Temple",
+    "note": "Wikipedia 'Aluvihare Rock Temple' gives 7.4972, 80.6219, about 5 m from the file point; Wikidata Q19700397: Buddhist temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kandy-kandy-national-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Museum_of_Kandy",
+    "note": "Wikipedia 'National Museum of Kandy' gives 7.2947, 80.6408, about 5 m from the file point; Wikidata Q3533580: national museum; Wikidata P625 is 215 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "manila-intramuros",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Intramuros",
+    "note": "Wikipedia 'Intramuros' gives 14.5915, 120.9736, about 5 m from the file point; Wikidata Q772211: district of Manila; Wikidata P625 is 170 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "manila-fort-santiago",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fort_Santiago",
+    "note": "Wikipedia 'Fort Santiago' gives 14.595, 120.9694, about 5 m from the file point; Wikidata Q478181: fort; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "manila-san-agustin-church",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/San_Agustin_Church_(Manila)",
+    "note": "Wikipedia 'San Agustin Church (Manila)' gives 14.5889, 120.9753, about 5 m from the file point; Wikidata Q1306513: Catholic church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "manila-manila-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Manila_Cathedral",
+    "note": "Wikipedia 'Manila Cathedral' gives 14.5915, 120.9736, about 5 m from the file point; Wikidata Q773443: Catholic cathedral, minor basilica; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "manila-rizal-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Rizal_Park",
+    "note": "Wikipedia 'Rizal Park' gives 14.5825, 120.9783, about 5 m from the file point; Wikidata Q2306339: park; Wikidata P625 is 200 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "manila-national-museum-fine-arts",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Museum_of_Fine_Arts_(Manila)",
+    "note": "Wikipedia 'National Museum of Fine Arts (Manila)' gives 14.5869, 120.9812, about 0 m from the file point; Wikidata Q123815605: national museum, art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "manila-binondo",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1903520",
+    "note": "Wikidata Q1903520 (P625, for Wikipedia 'Binondo') gives 14.6, 120.974, about 755 m from the file point; Wikidata Q1903520: district of Manila, Chinatown; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "manila-quiapo-church",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Quiapo_Church",
+    "note": "Wikipedia 'Quiapo Church' gives 14.5988, 120.9838, about 5 m from the file point; Wikidata Q1899439: Catholic parish church, minor basilica; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "manila-manila-american-cemetery",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Manila_American_Cemetery",
+    "note": "Wikipedia 'Manila American Cemetery' gives 14.541, 121.05, about 0 m from the file point; Wikidata Q12061468: cemetery; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "manila-casa-manila",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Casa_Manila",
+    "note": "Wikipedia 'Casa Manila' gives 14.5897, 120.9751, about 5 m from the file point; Wikidata Q2110598: museum, museum building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "manila-bahay-tsinoy",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bahay_Tsinoy",
+    "note": "Wikipedia 'Bahay Tsinoy' gives 14.5908, 120.975, about 5 m from the file point; Wikidata Q4842518: built structure; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "manila-cultural-center",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cultural_Center_of_the_Philippines_Complex",
+    "note": "Wikipedia 'Cultural Center of the Philippines Complex' gives 14.555, 120.9833, about 5 m from the file point; Wikidata Q30590052: performing arts center; Wikidata P625 is 450 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "manila-roxas-boulevard",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Roxas_Boulevard",
+    "note": "Wikipedia 'Roxas Boulevard' gives 14.5681, 120.9833, about 5 m from the file point; Wikidata Q646686: avenue; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "manila-ayala-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ayala_Museum",
+    "note": "Wikipedia 'Ayala Museum' gives 14.5536, 121.0232, about 5 m from the file point; Wikidata Q2110963: museum, museum building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "manila-corregidor",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Corregidor",
+    "note": "Wikipedia 'Corregidor' (Wikipedia redirects 'Corregidor Island' here) gives 14.3856, 120.5731, about 5 m from the file point; Wikidata Q928075: island; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "manila-taal-volcano",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Taal_Volcano",
+    "note": "Wikipedia 'Taal Volcano' gives 14.01, 120.9975, about 0 m from the file point; Wikidata Q818475: caldera, volcano; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  }
+]
