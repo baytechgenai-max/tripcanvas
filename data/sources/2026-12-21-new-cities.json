@@ -1839,7 +1839,11 @@
       "retrieved": "2026-12-20"
      },
      "cost": {
-      "source": "estimate"
+      "source": "https://www.svenskakyrkan.se/stockholmsdomkyrkoforsamling/besokare",
+      "retrieved": "2026-12-21",
+      "local": "120 SEK",
+      "note": "adults (Entreavgifter: Ordinarie 120 kr; seniors 90 kr; under 18 free; audio guide included); the page says it was last changed 18 February 2025",
+      "previous": "estimate"
      }
     },
     "stockholm-nobel-prize-museum": {

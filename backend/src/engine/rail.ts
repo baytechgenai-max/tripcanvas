@@ -9,9 +9,10 @@
 //
 // SOURCES: on 2026-12-21 every link was compared with a published journey time for its fastest
 // regular direct service (Wikivoyage and Wikipedia, read at a stated page revision); the
-// record, link by link, is data/sources/2026-12-21-rail.json. 52 matched within 15 minutes or 10%,
-// 3 were corrected to the source (Seoul-Busan 2.7 -> 2.3, Madrid-Seville 2.6 -> 2.3, Munich-Venice
-// 6.7 -> 9), and the 4 in UNVERIFIED_RAIL_LINKS have no published time found. A travel guide or an
+// record, link by link, is data/sources/2026-12-21-rail.json. 55 matched within 15 minutes or 10%,
+// 4 were corrected to the source (Seoul-Busan 2.7 -> 2.3, Madrid-Seville 2.6 -> 2.3, Munich-Venice
+// 6.7 -> 9, Verona-Rome 3 -> 3.4); the last four links were read on Seat61 (2027 timetables), and
+// none is left in UNVERIFIED_RAIL_LINKS (kept for a future link with no source). A travel guide or an
 // encyclopedia is not an operator timetable and some statements are years old, so read a sourced
 // time as "agrees with a citable statement", not as today's timetable. Change a link only with a
 // source, and update the record (backend/test/rail.test.ts holds the two in step; see
@@ -145,7 +146,7 @@ export const RAIL_LINKS: ReadonlyArray<readonly [string, string, number]> = [
   ['verona', 'venice', 1.2],
   ['verona', 'munich', 5.4],
   ['verona', 'florence', 1.5],
-  ['verona', 'rome', 3],
+  ['verona', 'rome', 3.4],
   ['rome', 'venice', 3.8],
   ['munich', 'venice', 9],
   // Central Europe
@@ -168,14 +169,11 @@ export const RAIL_LINKS: ReadonlyArray<readonly [string, string, number]> = [
 
 /**
  * Links whose duration no published source was found for (reasons in data/sources/2026-12-21-rail.json).
- * A route over any of them is not `verified`. Madrid-Lisbon has no through train at all: its link
- * stands for a trip with changes via Badajoz.
+ * A route over any of them is not `verified`. Empty since the Seat61 pass of 2026-12-21. Madrid-Lisbon
+ * has no through train at all: its link stands for a rail trip with changes via Badajoz and
+ * Entroncamento (about 9 h in Seat61's 2027 timetable), and it is sourced as that.
  */
 export const UNVERIFIED_RAIL_LINKS: ReadonlyArray<readonly [string, string]> = [
-  ['hamburg', 'amsterdam'],
-  ['madrid', 'lisbon'],
-  ['verona', 'florence'],
-  ['verona', 'rome'],
 ];
 
 /** Order-free key of a link. */

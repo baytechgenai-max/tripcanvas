@@ -47,19 +47,23 @@ test('a trip says whether its own train times are sourced', () => {
   assert.deepEqual(tripDataQuality(sourced.legs).trainTimes, { total: 1, verified: 1 });
   assert.equal(tripDataQuality(sourced.legs).railTimesVerified, true);
   assert.equal(trainTimesNote(sourced.legs), 'The train time is taken from a published journey time.');
-  // Madrid-Lisbon has no published time (there is no through train): the train offered beside
-  // the flight is an estimate, and so is the trip's rail figure as a whole.
+  // Madrid-Lisbon has no through train; its link is a rail trip with changes via Badajoz, timed
+  // from Seat61's 2027 timetable, so the train offered beside the flight is sourced.
   const lisbon = planTrip({ destinations: ['Lisbon', 'Madrid'], days: 4 });
   assert.equal(lisbon.legs[0].mode, 'flight');
   assert.equal(lisbon.legs[0].alternatives?.[0]?.mode, 'train');
-  assert.deepEqual(trainTimes(lisbon.legs), { total: 1, verified: 0, unverified: ['Lisbon to Madrid'] });
-  assert.equal(tripDataQuality(lisbon.legs).railTimesVerified, false);
-  assert.match(trainTimesNote(lisbon.legs)!, /^Train times: 0 of 1 are taken from published journey times; Lisbon to Madrid is an estimate\.$/);
-  // A route over several links is sourced only when every link is: Amsterdam-Copenhagen changes at
-  // Hamburg, and Amsterdam-Hamburg has no published time.
+  assert.deepEqual(trainTimes(lisbon.legs), { total: 1, verified: 1, unverified: [] });
+  assert.equal(tripDataQuality(lisbon.legs).railTimesVerified, true);
+  // Every rail link has a source now, so the unsourced path is tested with a leg that has no route
+  // in the graph: a figure with no timetable behind it is never vouched for.
+  const unsourced = [{ ...lisbon.legs[0], toId: 'no-such-station' }];
+  assert.deepEqual(trainTimes(unsourced), { total: 1, verified: 0, unverified: ['Lisbon to Madrid'] });
+  assert.equal(tripDataQuality(unsourced).railTimesVerified, false);
+  assert.match(trainTimesNote(unsourced)!, /^Train times: 0 of 1 are taken from published journey times; Lisbon to Madrid is an estimate\.$/);
+  // A route over several links is sourced when every link is: Amsterdam-Copenhagen changes at Hamburg.
   const copenhagen = planTrip({ destinations: ['Amsterdam', 'Copenhagen'], days: 4, travelMode: 'train' });
   assert.deepEqual(copenhagen.legs[0].via, ['Hamburg']);
-  assert.deepEqual(trainTimes(copenhagen.legs), { total: 1, verified: 0, unverified: ['Amsterdam to Copenhagen'] });
+  assert.deepEqual(trainTimes(copenhagen.legs), { total: 1, verified: 1, unverified: [] });
   // London-Paris-Amsterdam is two sourced legs.
   const both = planTrip({ destinations: ['London', 'Paris', 'Amsterdam'], days: 6, optimizeRoute: false });
   assert.equal(trainTimesNote(both.legs), 'Both train times are taken from published journey times.');

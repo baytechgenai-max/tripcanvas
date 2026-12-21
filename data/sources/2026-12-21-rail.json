@@ -6,13 +6,14 @@
     "The figure compared (source) is the most specific published statement of the fastest regular direct service: a stated minimum or fastest time first, then a single figure, then the fast end of a range. Other statements found are listed under otherStatements, including those that disagree (disagrees: true), which are usually slower stopping services or older timetables.",
     "A link matches when its hours are within 15 minutes or 10% of the source figure, whichever is larger. Otherwise the source wins: the link is set to the source figure, rounded to the tenth of an hour, and the old value is kept as previousHours.",
     "Wikivoyage is a travel guide and Wikipedia an encyclopedia, not operator timetables, and some statements are years old (see revisionTime, and dated where the text gives a year). A match means the time agrees with a published, citable statement, not that it is today's timetable.",
-    "A link with no published time found is unverified, with the reason. Results that use one say so: structuredContent.dataQuality.railTimesVerified is false for them (see data/SCHEMA.md, \"Rail timetable\")."
+    "A link with no published time found is unverified, with the reason. Results that use one say so: structuredContent.dataQuality.railTimesVerified is false for them (see data/SCHEMA.md, \"Rail timetable\").",
+    "Second pass (r14): the four links left unverified were read on Seat61 (https://www.seat61.com/), whose pages state that their information is current for 2027, one request per page about 1.3 s apart with a descriptive User-Agent. Seat61 is a travel-advice site, not an operator timetable; where a figure is worked out from its timetable rather than stated, the record says derived. Madrid-Lisbon is a rail trip with changes via Badajoz, not a through train; see its entry."
   ],
   "summary": {
     "links": 59,
-    "matches": 52,
-    "corrected": 3,
-    "unverified": 4
+    "matches": 55,
+    "corrected": 4,
+    "unverified": 0
   },
   "links": [
     {
@@ -437,8 +438,32 @@
       "from": "hamburg",
       "to": "amsterdam",
       "hours": 5.3,
-      "status": "unverified",
-      "reason": "No source states a journey time for a direct Hamburg-Amsterdam train. The English, German, French and Dutch Wikivoyage pages for Amsterdam and Hamburg give none, and English Wikivoyage's \"Rail travel in the Netherlands\" lists only GoVolta's daily open-access service, without a duration. The usual trip changes at Osnabrueck or Bremen."
+      "status": "matches",
+      "source": {
+        "url": "https://www.seat61.com/international-trains/trains-from-Amsterdam.htm",
+        "retrieved": "2026-12-21",
+        "pageStated": "Trains from Amsterdam to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+        "quote": "You can travel from Amsterdam Centraal to Hamburg Hbf by train in as little as 5h15.",
+        "hours": 5.25
+      },
+      "otherStatements": [
+        {
+          "url": "https://www.seat61.com/international-trains/trains-from-Amsterdam.htm",
+          "retrieved": "2026-12-21",
+          "quote": "Leave Amsterdam Centraal 06:00, direct, arrive Hamburg Hbf 10:49.",
+          "hours": 4.8,
+          "disagrees": true,
+          "note": "A 2027 timetable of direct ICE trains that exist only because trackwork closes the Hannover-Berlin line and a handful of Amsterdam-Berlin trains are diverted via Hamburg throughout 2027, so not the regular service the link stands for. The page's own text says \"as little as 5h15\", which is the figure used; its sample timetable is faster than that (4 h 49 min direct) and the same trips with a change take 4 h 53 min to 6 h 38 min, so the 5h15 is the page's regular-service statement, not its fastest listed train."
+        },
+        {
+          "url": "https://www.seat61.com/international-trains/trains-from-Hamburg.htm",
+          "retrieved": "2026-12-21",
+          "quote": "Leave Hamburg Hbf 07:11, direct, arriving Amsterdam Centraal 11:58.",
+          "hours": 4.78,
+          "disagrees": true,
+          "note": "The same diverted 2027 direct trains, read in the other direction (\"throughout 2027\")."
+        }
+      ]
     },
     {
       "from": "berlin",
@@ -646,8 +671,41 @@
       "from": "madrid",
       "to": "lisbon",
       "hours": 10,
-      "status": "unverified",
-      "reason": "There is no through train (the Lusitania night train stopped in 2020; English Wikivoyage, Lisbon and Madrid). This link stands for a trip with changes. English Wikivoyage's Badajoz page gives the legs, Madrid-Badajoz about 5 hours and Lisbon-Badajoz \"just over 4 hours\" with a change at Entroncamento, and the Spanish one a daily 18:30 train from Badajoz to Entroncamento, but no source gives the whole trip, so the 10 h is not checked."
+      "status": "matches",
+      "source": {
+        "url": "https://www.seat61.com/trains-and-routes/madrid-to-lisbon-by-train.htm",
+        "retrieved": "2026-12-21",
+        "pageStated": "Madrid to Lisbon by train, \"Timetable 2027\"",
+        "quote": "Spanish time is 1 hour ahead of Portuguese time, all times shown above are local time.",
+        "hours": 9.15,
+        "derived": true,
+        "derivation": "Not a stated total: worked out from the page's timetable. Westbound, the 08:51 Madrid Atocha (Intercity to Badajoz, 13:38; Portuguese regional train Badajoz 14:09 to Entroncamento 15:55; Intercity Entroncamento 15:57 to Lisbon Santa Apolonia 17:00) takes 9 h 9 min once the one-hour difference is allowed for (17:00 Lisbon is 18:00 in Spain). Every connection on it is one the page calls recognised or comfortable."
+      },
+      "otherStatements": [
+        {
+          "url": "https://www.seat61.com/trains-and-routes/madrid-to-lisbon-by-train.htm",
+          "retrieved": "2026-12-21",
+          "quote": "Lisbon Santa Apolonia depart 12:30; Badajoz depart 17:38 (eastbound Intercity); Madrid Atocha Cercanias arrive 22:17",
+          "hours": 8.78,
+          "derived": true,
+          "note": "Eastbound, the 12:30 from Lisbon reaches Madrid Atocha at 22:17 (8 h 47 min, same allowance for the time difference), but only through an 8-minute connection at Badajoz that the page says is \"not guaranteed\"; so the link follows the westbound figure."
+        },
+        {
+          "url": "https://www.seat61.com/trains-and-routes/madrid-to-lisbon-by-train.htm",
+          "retrieved": "2026-12-21",
+          "quote": "Madrid Atocha Cercanias depart 10:55; Lisbon Santa Apolonia arrive 22:50",
+          "hours": 12.92,
+          "derived": true,
+          "note": "The slower westbound service (a Media Distancia and regional express train to Badajoz, then a wait there)."
+        },
+        {
+          "url": "https://www.seat61.com/Portugal.htm",
+          "retrieved": "2026-12-21",
+          "quote": "A fast Madrid-Lisbon daytime train may appear in 2027 or 2028 using new & rebuilt high-speed lines, but in the meantime there are just two cross-border routes between Spain & Portugal",
+          "note": "Confirms there is no through train: the link is a rail trip with two changes (Badajoz, Entroncamento; Merida on one service), and no bus is involved."
+        }
+      ],
+      "note": "The Sud Express stopped in March 2020 and no through Madrid-Lisbon train has replaced it; the link stands for the Badajoz route as a rail trip with changes, so the 45 minutes per change the planner adds elsewhere is not added again."
     },
     {
       "from": "madrid",
@@ -853,15 +911,52 @@
       "from": "verona",
       "to": "florence",
       "hours": 1.5,
-      "status": "unverified",
-      "reason": "The English, German, Italian and French Wikivoyage pages for Verona and Florence (and English Bologna) give no Verona-Florence time; no Wikipedia article read states one."
+      "status": "matches",
+      "source": {
+        "url": "https://www.seat61.com/international-trains/trains-from-Florence.htm",
+        "retrieved": "2026-12-21",
+        "pageStated": "Trains from Florence to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+        "quote": "Leave Florence SMN 08:36, arriving Verona Porta Nuova 10:08.",
+        "hours": 1.53,
+        "note": "Frecciarossa."
+      },
+      "otherStatements": [
+        {
+          "url": "https://www.seat61.com/international-trains/trains-from-Munich.htm",
+          "retrieved": "2026-12-21",
+          "quote": "Leave Verona Porta Nuova at 07:53, arriving Florence SMN 09:24 & Rome Termini 11:14.",
+          "hours": 1.52
+        }
+      ]
     },
     {
       "from": "verona",
       "to": "rome",
-      "hours": 3,
-      "status": "unverified",
-      "reason": "The English, German, Italian and French Wikivoyage pages for Verona and Rome give no Verona-Rome time; no Wikipedia article read states one."
+      "hours": 3.4,
+      "status": "corrected",
+      "previousHours": 3,
+      "source": {
+        "url": "https://www.seat61.com/international-trains/trains-from-Munich.htm",
+        "retrieved": "2026-12-21",
+        "pageStated": "Trains from Munich to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+        "quote": "Leave Verona Porta Nuova at 07:53, arriving Florence SMN 09:24 & Rome Termini 11:14.",
+        "hours": 3.35,
+        "note": "Frecciarossa, no change; 07:53 to 11:14 is 3 h 21 min."
+      },
+      "otherStatements": [
+        {
+          "url": "https://www.seat61.com/international-trains/trains-from-Munich.htm",
+          "retrieved": "2026-12-21",
+          "quote": "Leave Verona Porta Nuova at 08:52, arriving Florence SMN 10:24 & Rome Termini 12:13.",
+          "hours": 3.35
+        },
+        {
+          "url": "https://www.seat61.com/international-trains/trains-from-Munich.htm",
+          "retrieved": "2026-12-21",
+          "quote": "Leave Verona Porta Nuova at 06:52, arriving Florence SMN 08:24 & Rome Termini 10:21.",
+          "hours": 3.48
+        }
+      ]
     },
     {
       "from": "rome",

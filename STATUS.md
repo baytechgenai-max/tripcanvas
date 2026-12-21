@@ -10,6 +10,7 @@ open questions on 2026-12-11 (below). Release is blocked on the npm name, the Gi
 organization's name and publishing (Known gaps 2). Not yet run in a real chat host. This file is the single status/progress record — update it in place
 rather than adding new ones.
 
+_Last updated: 2026-12-21 (branch `r14/trip-data`: all 59 of 59 rail links now sourced (the last four from Seat61's 2027 timetables; Verona-Rome corrected 3 -> 3.4 h; Madrid-Lisbon is a rail trip with changes via Badajoz, timed 10 h against 9 h 9 min in the timetable); Storkyrkan's price sourced, 59 estimates left; sights still 1118 of 1139; see [log](logs/2026-12-21-r13-trip-data.md))._
 _Last updated: 2026-12-21 (branch `r13/trip-refused`: when the chat app refuses a call from the view (DeepSeek Harness's default `deny`, `approve` after the turn, JSON-RPC -32601, "permission denied"-style wordings), the toast says "The chat app did not let this view call TripCanvas, so nothing changed (…). Ask in the chat instead, for example "re-plan with the Budget tier", or allow this app's tool calls in the chat app's settings", the control goes back, and a waiting request or held move is dropped; same wording as FounderKit and Baton; confirmed in dsh under `deny` on both versions (6/6); view 336,167 bytes (+2,965); [log](logs/2026-12-21-r13-refused.md))._
 
 _Last updated: 2026-12-21 (branch `r13/dsh`: DeepSeek Harness checked by a robot, no model or key: with `dsh-mcp-apps` 0.3.1 on dsh 0.2.3-alpha.4 and 0.3.0-rc.4 both views draw in the tool card in every mode; the view's re-plan works under `allowAppToolCalls: allow`, is refused under the default `deny`, and under `approve` works only while the model's turn runs; the model reads the text summaries only; dsh drops `ui/update-model-context`. `npm run check:dsh` (opt-in), 22/22; [log](logs/2026-12-21-r13-dsh.md))._
@@ -72,7 +73,7 @@ _Last updated: 2026-12-21 (branch `r11/trip-cities`: 20 more cities for multi-ci
   through `plan_trip`'s `order`.
 - **MCP surface:** `plan_trip`, `explore_destinations`, `get_destination`, `export_trip`, two
   prompts, stdio and stateless HTTP transports. Every result's text ends with the data note
-  ("1118 of 1139 sights and 55 of 59 train connections are checked against a published source; the
+  ("1118 of 1139 sights and 59 of 59 train connections are checked against a published source; the
   rest are unverified estimates") and its `structuredContent` carries `dataQuality`; a trip also
   says which of its own train times are sourced.
 
@@ -107,7 +108,7 @@ _Last updated: 2026-12-21 (branch `r11/trip-cities`: 20 more cities for multi-ci
   sights each, 251 in all). Every coordinate from Wikipedia / Wikidata; climate from Open-Meteo's
   ERA5 archive 2015-2024; daily costs from an anchor city scaled by the World Bank price level;
   76 sight prices and 20 closing days from Wikivoyage listings (some listings are years old), 90
-  free public places, 85 prices that found no source marked `estimate` (60 after branch `r13/trip-data` found 25 on official sites and dated Wikivoyage listings); durations, blurbs and tips
+  free public places, 85 prices that found no source marked `estimate` (60 after branch `r13/trip-data` found 25 on official sites and dated Wikivoyage listings, 59 after `r14/trip-data` found Storkyrkan's); durations, blurbs and tips
   are editorial. Per-fact sources in `data/sources/2026-12-21-new-cities.json`. Verification: the
   Wikipedia/Wikidata pass (new `--batch` flag: 50 titles a request; Wikipedia was rate-limiting the
   REST calls) confirmed 238 and corrected 3 (reviewed corrections to the Wikidata point: My Son,

@@ -146,21 +146,28 @@ source states it. On 2026-12-21 every link was compared with English Wikivoyage 
 train" sections of both cities and the country rail-travel guides), English Wikipedia (articles on
 the lines and services) and, for the links those left open, Wikivoyage in German, Italian, French,
 Dutch and Spanish, read at a recorded
-page revision; the record, link by link, is `data/sources/2026-12-21-rail.json`: the source URL, revision and retrieval date, the statement as
+page revision; and, for the last four, Seat61's 2027 timetables (a travel-advice site that states the year its pages are current for), cited by URL and retrieval date; the record, link by link, is `data/sources/2026-12-21-rail.json`: the source URL, revision and retrieval date, the statement as
 quoted, the hours it gives, and other statements found, including ones that disagree. A link
 matches when it is within 15 minutes or 10% of the source, whichever is larger; otherwise the source
-wins. Result: 52 matched, 3 were corrected (Seoul-Busan 2.7 -> 2.3 h, Madrid-Seville 2.6 -> 2.3 h,
-Munich-Venice 6.7 -> 9 h, so Munich to Venice now changes at Verona), and 4 have no published time
-found and stay estimates (`UNVERIFIED_RAIL_LINKS` in `rail.ts`: Hamburg-Amsterdam,
-Madrid-Lisbon, Verona-Florence, Verona-Rome; the record gives each
-reason). A travel guide or an encyclopedia is not an operator timetable, and some statements are
+wins. Result: 55 matched and 4 were corrected (Seoul-Busan 2.7 -> 2.3 h, Madrid-Seville 2.6 -> 2.3 h,
+Munich-Venice 6.7 -> 9 h, so Munich to Venice now changes at Verona, and Verona-Rome 3 -> 3.4 h); no
+link is left unsourced (`UNVERIFIED_RAIL_LINKS` in `rail.ts` is empty, and is where a future link
+without a source goes, with its reason in the record). Four of the sources are Seat61's: Hamburg-Amsterdam
+(5.3 h against Seat61's "as little as 5h15"; its sample timetable shows direct trains at 4 h 49 min,
+which run only because of trackwork diversions throughout 2027, so they are recorded as disagreeing
+statements), Verona-Florence (1 h 32 min) and Verona-Rome (3 h 21 min, from the page's Frecciarossa
+times). Madrid-Lisbon has no through train since the Sud Express stopped in 2020: its link is a
+rail trip with changes via Badajoz and Entroncamento (no bus), 10 h in the graph against 9 h 9 min
+worked out from Seat61's westbound timetable (the figure is marked `derived` in the record, since
+the page states no total; the faster eastbound 8 h 47 min needs a connection the page calls "not
+guaranteed"). A travel guide or an encyclopedia is not an operator timetable, and some statements are
 years old: a sourced time agrees with a citable statement, it is not today's timetable, so read
 the times like the dataset's costs, good enough to choose between a train and a flight, not to
 catch a train. Night trains, seasonal engineering works and cross-border fares are not modelled,
 and Taiwan, Hong Kong and India have no rail graph.
 
 What the tools say about it: every result's `structuredContent.dataQuality` carries
-`railLinksVerified` and `railLinksTotal` (55 of 59), and its text ends with the same counts. A
+`railLinksVerified` and `railLinksTotal` (59 of 59), and its text ends with the same counts. A
 result with a trip (`plan_trip`, `export_trip`) also carries `trainTimes: { total, verified }`,
 counting each leg that quotes a train time (by train, or a train offered beside a flight), and
 `railTimesVerified` is `true` only when there is at least one and every one runs over sourced links;

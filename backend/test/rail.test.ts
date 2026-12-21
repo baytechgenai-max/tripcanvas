@@ -45,7 +45,7 @@ test('time on the rails matches approximate timetables for direct and connecting
     ['edinburgh', 'amsterdam', 9.2, ['London']], // via London, about 9 h
     ['madrid', 'paris', 10, ['Barcelona']], // via Barcelona, about 10 h
     ['paris', 'rome', 11.2, ['Milan']], // via Milan, about 11 h
-    ['munich', 'rome', 9.2, ['Verona']], // via Verona, about 9-9.5 h
+    ['munich', 'rome', 9.5, ['Verona']], // via Verona: 5.4 h, a change, Verona-Rome 3 h 21 min (Seat61, 2027)
     ['amsterdam', 'copenhagen', 10.9, ['Hamburg']], // via Hamburg, about 10-11 h
   ];
   for (const [a, b, hours, via] of reference) {
@@ -146,8 +146,8 @@ test('a train-mode arrival day is timed by the train, not by the flight it repla
   }
 });
 
-// The durations themselves are unverified (see the header of rail.ts and data/SCHEMA.md, "Rail
-// timetable"); this test only keeps the graph's shape sane, whatever the figures turn out to be.
+// The durations are sourced, not live (see the header of rail.ts and data/SCHEMA.md, "Rail
+// timetable"); this test only keeps the graph's shape sane.
 test('the rail graph is sane: links positive, listed once, symmetric, inside one network, each network connected', () => {
   // Hubs are not destinations, so their country is given here; destination nodes use the dataset's.
   const HUB_COUNTRY: Record<string, string> = { brussels: 'BE', milan: 'IT', verona: 'IT', frankfurt: 'DE', hamburg: 'DE', vigo: 'ES' };
@@ -239,7 +239,8 @@ test('every link has its source in the rail record, and the record matches the g
 
 test('a route is verified only when every service on it has a source', () => {
   assert.equal(railRoute('london', 'paris')!.verified, true);
-  assert.equal(railRoute('madrid', 'lisbon')!.verified, false, 'Madrid-Lisbon has no published time');
+  // Madrid-Lisbon (a rail trip with changes via Badajoz) is timed from Seat61's 2027 timetable.
+  assert.equal(railRoute('madrid', 'lisbon')!.verified, true);
   // Edinburgh-Amsterdam changes at London over two sourced links.
   assert.equal(railRoute('edinburgh', 'amsterdam')!.verified, true);
   assert.equal(railRoute('amsterdam', 'edinburgh')!.verified, true);

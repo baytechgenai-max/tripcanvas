@@ -91,12 +91,13 @@ First version.
   A train leads when it takes 7 h or less door to door and is offered as the alternative up to 12 h.
   Train fares and CO2 follow the route's length.
   Each duration is the fastest regular direct service as a published source states it: on
-  2026-12-21 all 59 links were compared with Wikivoyage (English, then other languages for the gaps) and Wikipedia (52 matched within 15 minutes
-  or 10%, 3 corrected: Seoul-Busan 2.3 h, Madrid-Seville 2.3 h, Munich-Venice 9 h so that trip
-  now changes at Verona; 4 found no source and stay estimates). The record, with each URL, page
+  2026-12-21 all 59 links were compared with Wikivoyage (English, then other languages for the gaps) and Wikipedia (55 matched within 15 minutes
+  or 10%, 4 corrected: Seoul-Busan 2.3 h, Madrid-Seville 2.3 h, Munich-Venice 9 h so that trip
+  now changes at Verona, Verona-Rome 3.4 h; the last four links were found on Seat61's 2027
+  timetables, and Madrid-Lisbon is a rail trip with changes via Badajoz, not a through train). The record, with each URL, page
   revision and quote, is `data/sources/2026-12-21-rail.json`, and a test holds the graph to it
   (see `data/SCHEMA.md`, "Rail timetable").
-- Every tool result labels what is unverified: its text ends with "1118 of 1139 sights and 55 of
+- Every tool result labels what is unverified: its text ends with "1118 of 1139 sights and 59 of
   59 train connections are checked against a published source; the rest are unverified
   estimates", the Markdown export ends with the same note, and `structuredContent.dataQuality`
   carries `estimates`, `verifiedSights`, `totalSights`, `railLinksVerified`, `railLinksTotal` and
