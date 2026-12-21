@@ -3038,6 +3038,700 @@
      }
     }
    }
+  },
+  "nairobi": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Nairobi",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-1.2864&longitude=36.8172&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 1671
+   },
+   "dailyCost": {
+    "anchor": "zanzibar",
+    "factor": 1.301
+   },
+   "sights": {
+    "nairobi-nairobi-national-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Nairobi_National_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "non-resident adult park fee"
+     }
+    },
+    "nairobi-sheldrick-trust": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sheldrick_Wildlife_Trust",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "suggested donation for the daily visit"
+     }
+    },
+    "nairobi-giraffe-centre": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Giraffe_Centre",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Nairobi",
+      "revision": 5464035,
+      "listing": "Giraffe Centre",
+      "listingLastEdit": "2025-12-05",
+      "listedPrice": "Ksh 1500/750 for non-resident adults/children",
+      "local": "1500 KES"
+     }
+    },
+    "nairobi-karen-blixen-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Karen_Blixen_Museum,_Kenya",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "nairobi-national-museum-nairobi": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Museums_of_Kenya",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Nairobi",
+      "revision": 5464035,
+      "listing": "Nairobi National Museum",
+      "listingLastEdit": "2025-12-05",
+      "listedPrice": "Adults: Kenyan citizens Ksh 200, East African residents Ksh 600, non-residents Ksh 1200",
+      "local": "1200 KES"
+     }
+    },
+    "nairobi-bomas-of-kenya": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bomas_of_Kenya",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "nairobi-karura-forest": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Karura_Forest",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Nairobi",
+      "revision": 5464035,
+      "listing": "Karura Forest",
+      "listingLastEdit": "2025-12-05",
+      "listedPrice": "Ksh 600 for non-residents",
+      "local": "600 KES"
+     }
+    },
+    "nairobi-kicc-tower": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kenyatta_International_Convention_Centre",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Nairobi",
+      "revision": 5464035,
+      "listing": "Kenyatta International Conference Centre (KICC)",
+      "listingLastEdit": "2025-12-05",
+      "listedPrice": "Ksh 500 (non-citizens)",
+      "local": "500 KES"
+     }
+    },
+    "nairobi-uhuru-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Uhuru_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "nairobi-nairobi-railway-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Nairobi_Railway_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Nairobi",
+      "revision": 5464035,
+      "listing": "National Railway Museum",
+      "listingLastEdit": "2025-12-05",
+      "listedPrice": "Adults: Kenyan citizens Ksh 200, East African residents Ksh 500, non-residents Ksh 600",
+      "local": "600 KES"
+     }
+    },
+    "nairobi-nairobi-arboretum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Nairobi_Arboretum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "nairobi-ngong-hills": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ngong_Hills",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "nairobi-mount-longonot": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mount_Longonot",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "non-resident adult park fee"
+     }
+    },
+    "nairobi-hells-gate": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hell's_Gate_National_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "non-resident adult park fee"
+     }
+    },
+    "nairobi-lake-naivasha": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lake_Naivasha",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "boat trip"
+     }
+    }
+   }
+  },
+  "antigua-guatemala": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Antigua_Guatemala",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=14.5575&longitude=-90.7333&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 1535
+   },
+   "dailyCost": {
+    "anchor": "mexico-city",
+    "factor": 0.759
+   },
+   "sights": {
+    "antigua-guatemala-santa-catalina-arch": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Arco_de_Santa_Catalina",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "antigua-guatemala-la-merced": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Iglesia_de_La_Merced,_Antigua_Guatemala",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Antigua_Guatemala",
+      "revision": 5447107,
+      "listing": "Iglesia de La Merced",
+      "listingLastEdit": "2015-07-29",
+      "listedPrice": "Admission fee to convent GTQ15",
+      "local": "15 GTQ",
+      "note": "convent"
+     }
+    },
+    "antigua-guatemala-plaza-mayor": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q25187395",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "antigua-guatemala-cathedral-ruins": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Antigua_Guatemala_Cathedral",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "antigua-guatemala-pacaya": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Pacaya",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "guided hike; park entry is about 50 quetzales"
+     }
+    },
+    "antigua-guatemala-acatenango": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Acatenango",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Antigua_Guatemala",
+      "revision": 5447107,
+      "listing": "Volcán Acatenango",
+      "listingLastEdit": "2025-12-23",
+      "listedPrice": "US$40–100",
+      "local": "40 USD",
+      "note": "overnight guided hike, US$40 to US$100"
+     }
+    },
+    "antigua-guatemala-volcan-de-agua": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Volc%C3%A1n_de_Agua",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "antigua-guatemala-palace-captains-general": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales,_Antigua_Guatemala",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "antigua-guatemala-san-francisco-church": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Iglesia_de_San_Francisco,_Antigua_Guatemala",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Antigua_Guatemala",
+      "revision": 5447107,
+      "listing": "Iglesia de San Francisco el Grande",
+      "listingLastEdit": "2015-07-27",
+      "listedPrice": "Q8",
+      "local": "8 GTQ"
+     }
+    },
+    "antigua-guatemala-capuchinas": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Iglesia_y_Convento_de_las_Capuchinas,_Antigua_Guatemala",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Antigua_Guatemala",
+      "revision": 5447107,
+      "listing": "Convento de las Capuchinas",
+      "listingLastEdit": "2015-07-27",
+      "listedPrice": "Q40",
+      "local": "40 GTQ"
+     }
+    },
+    "antigua-guatemala-casa-santo-domingo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Monasterio_de_Santo_Domingo,_Antigua_Guatemala",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "museum ticket; the listing gives hotel rates only"
+     }
+    },
+    "antigua-guatemala-ciudad-vieja": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ciudad_Vieja",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "antigua-guatemala-lake-atitlan": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lake_Atitl%C3%A1n",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "public boat between villages"
+     }
+    }
+   }
+  },
+  "panama-city": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Panama_City",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=8.9711&longitude=-79.5347&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 16
+   },
+   "dailyCost": {
+    "anchor": "cartagena",
+    "factor": 1.35
+   },
+   "sights": {
+    "panama-city-casco-viejo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Casco_Viejo,_Panama",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "panama-city-miraflores-locks": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Miraflores_(Panama)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Panama_City",
+      "revision": 5464373,
+      "listing": "Miraflores Visitor Center/Miraflores Locks",
+      "listingLastEdit": "2024-11-17",
+      "listedPrice": "Foreigners: adults $17.22, children 6-12 years $7.22; residents: adults $3, children/students/seniors $1.50",
+      "local": "17.22 USD"
+     }
+    },
+    "panama-city-panama-viejo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Panam%C3%A1_Viejo",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Panama_City",
+      "revision": 5464373,
+      "listing": "Panama Viejo",
+      "listingLastEdit": null,
+      "listedPrice": "Adults $17, children and students $5; prices include the museum, park and lookout",
+      "local": "17 USD"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Panama_City",
+      "revision": 5464373,
+      "listing": "Panama Viejo",
+      "listingLastEdit": null,
+      "hours": "Tue-Sun 08:30-16:30, Mon closed"
+     }
+    },
+    "panama-city-amador-causeway": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Causeway_Islands",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "panama-city-biomuseo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Biomuseo",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "panama-city-ancon-hill": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ancon_Hill",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "panama-city-metropolitan-natural-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Metropolitan_Natural_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Panama_City",
+      "revision": 5464373,
+      "listing": "[[Metropolitan Natural Park]] (MNP)",
+      "listingLastEdit": "2017-02-19",
+      "listedPrice": "$5",
+      "local": "5 USD"
+     }
+    },
+    "panama-city-cinta-costera": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q5121096",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "panama-city-canal-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Panama_Canal_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Panama_City",
+      "revision": 5464373,
+      "listing": "Canal Museum",
+      "listingLastEdit": null,
+      "listedPrice": "$15 for adults",
+      "local": "15 USD"
+     }
+    },
+    "panama-city-soberania-national-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Soberan%C3%ADa_National_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "panama-city-gatun-locks": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q42884122",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "panama-city-taboga-island": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q741106",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "ferry return from the Amador Causeway"
+     }
+    },
+    "panama-city-portobelo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Portobelo",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "panama-city-bridge-of-the-americas": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bridge_of_the_Americas",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "montevideo": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Montevideo",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-34.9056&longitude=-56.1842&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 44
+   },
+   "dailyCost": {
+    "anchor": "santiago",
+    "factor": 1.479
+   },
+   "sights": {
+    "montevideo-plaza-independencia": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Plaza_Independencia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "montevideo-palacio-salvo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Palacio_Salvo",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "montevideo-ciudad-vieja": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ciudad_Vieja,_Montevideo",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "montevideo-mercado-del-puerto": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mercado_del_Puerto",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "montevideo-teatro-solis": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sol%C3%ADs_Theatre",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "guided visit"
+     }
+    },
+    "montevideo-rambla": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q989939",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "montevideo-pocitos": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Pocitos",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "montevideo-montevideo-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Montevideo_Metropolitan_Cathedral",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "montevideo-legislative-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Legislative_Palace_of_Uruguay",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "montevideo-parque-rodo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Parque_Rod%C3%B3",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "montevideo-parque-prado": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Prado,_Montevideo",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "montevideo-cerro-fortress": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cerro_de_Montevideo",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "montevideo-museo-torres-garcia": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museo_Torres_Garc%C3%ADa",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Montevideo",
+      "revision": 5459369,
+      "listing": "Museo Torres Garcia",
+      "listingLastEdit": null,
+      "hours": "Mon-Fri 09:30-19:30, Sat 10:00-18:00"
+     }
+    },
+    "montevideo-estadio-centenario": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q498245",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "museum"
+     }
+    },
+    "montevideo-punta-carretas": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Punta_Carretas",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "montevideo-taranco-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Palacio_Taranco",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Montevideo",
+      "revision": 5459369,
+      "listing": "Palacio Taranco",
+      "listingLastEdit": null,
+      "listedPrice": "Free",
+      "local": "0 UYU"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Montevideo",
+      "revision": 5459369,
+      "listing": "Palacio Taranco",
+      "listingLastEdit": null,
+      "hours": "Mon-Fri 12:30-17:30"
+     }
+    }
+   }
   }
  }
 }

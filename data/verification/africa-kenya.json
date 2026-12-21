@@ -1,0 +1,107 @@
+[
+  {
+    "id": "nairobi-nairobi-national-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Nairobi_National_Park",
+    "note": "Wikipedia 'Nairobi National Park' gives -1.3733, 36.8589, about 5 m from the file point; Wikidata Q739993: national park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "nairobi-sheldrick-trust",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sheldrick_Wildlife_Trust",
+    "note": "Wikipedia 'Sheldrick Wildlife Trust' gives -1.3766, 36.7741, about 5 m from the file point; Wikidata Q1176629: charitable organization; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "nairobi-giraffe-centre",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Giraffe_Centre",
+    "note": "Wikipedia 'Giraffe Centre' gives -1.3761, 36.7461, about 0 m from the file point; Wikidata Q5564103: zoo; Wikidata P625 is 460 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "nairobi-karen-blixen-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Karen_Blixen_Museum,_Kenya",
+    "note": "Wikipedia 'Karen Blixen Museum, Kenya' gives -1.3519, 36.7125, about 0 m from the file point; Wikidata Q367631: museum, house; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "nairobi-national-museum-nairobi",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Museums_of_Kenya",
+    "note": "Wikipedia 'National Museums of Kenya' (Wikipedia redirects 'Nairobi National Museum' here) gives -1.27, 36.815, about 0 m from the file point; Wikidata Q3330879: organization, national museum; Wikidata P625 is 430 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "nairobi-bomas-of-kenya",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bomas_of_Kenya",
+    "note": "Wikipedia 'Bomas of Kenya' gives -1.3368, 36.7691, about 0 m from the file point; Wikidata Q225477: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "nairobi-karura-forest",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Karura_Forest",
+    "note": "Wikipedia 'Karura Forest' gives -1.2403, 36.8236, about 5 m from the file point; Wikidata Q6373728: forest; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "nairobi-kicc-tower",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kenyatta_International_Convention_Centre",
+    "note": "Wikipedia 'Kenyatta International Convention Centre' (matched by a reviewed alias: 'Kenyatta International Convention Centre') gives -1.2886, 36.8231, about 5 m from the file point; Wikidata Q3272625: skyscraper; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "nairobi-uhuru-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Uhuru_Park",
+    "note": "Wikipedia 'Uhuru Park' gives -1.2903, 36.8172, about 5 m from the file point; Wikidata Q3444748: park; Wikidata P625 is 100 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "nairobi-nairobi-railway-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Nairobi_Railway_Museum",
+    "note": "Wikipedia 'Nairobi Railway Museum' gives -1.2937, 36.8222, about 5 m from the file point; Wikidata Q611606: national museum, railway museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "nairobi-nairobi-arboretum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Nairobi_Arboretum",
+    "note": "Wikipedia 'Nairobi Arboretum' gives -1.2743, 36.8131, about 0 m from the file point; Wikidata Q6959773: arboretum; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "nairobi-ngong-hills",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Ngong Hills' gives -1.4, 36.6333, about 5 m from the file point; Wikidata Q1861057: mountain range; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Ngong Hills, Nairobi\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "nairobi-mount-longonot",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mount_Longonot",
+    "note": "Wikipedia 'Mount Longonot' gives -0.9153, 36.4569, about 5 m from the file point; Wikidata Q1520750: mountain, stratovolcano; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "nairobi-hells-gate",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hell's_Gate_National_Park",
+    "note": "Wikipedia 'Hell's Gate National Park' gives -0.9158, 36.3133, about 5 m from the file point; Wikidata Q1603133: national park; Wikidata P625 is 4.5 km from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "nairobi-lake-naivasha",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lake_Naivasha",
+    "note": "Wikipedia 'Lake Naivasha' gives -0.7685, 36.3506, about 5 m from the file point; Wikidata Q1365115: lake; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  }
+]

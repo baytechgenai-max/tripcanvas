@@ -1,0 +1,51 @@
+[
+  {
+    "id": "nairobi",
+    "name": "Nairobi",
+    "country": "Kenya",
+    "countryCode": "KE",
+    "region": "africa",
+    "lat": -1.2864,
+    "lon": 36.8172,
+    "timezone": "Africa/Nairobi",
+    "currency": "KES",
+    "languages": ["Swahili", "English"],
+    "airport": "NBO",
+    "tagline": "A safari capital with lions on the skyline, an elephant orphanage and a giraffe centre.",
+    "tags": ["wildlife", "nature", "culture", "family", "adventure"],
+    "bestMonths": [1, 2, 6, 7, 8, 9, 10],
+    "climate": {
+      "avgHighC": [26, 27, 27, 25, 24, 23, 23, 23, 25, 26, 24, 25],
+      "rainyDays": [9, 8, 13, 26, 18, 9, 5, 8, 8, 14, 22, 16]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 46, "food": 20, "transport": 8, "activities": 20 },
+      "mid": { "stay": 143, "food": 46, "transport": 26, "activities": 52 },
+      "luxury": { "stay": 585, "food": 130, "transport": 78, "activities": 130 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "nairobi-nairobi-national-park", "name": "Nairobi National Park", "lat": -1.3733, "lon": 36.8589, "category": "nature", "durationHours": 4, "costUSD": 43, "bestTime": "morning", "tags": ["wildlife", "nature", "adventure"], "neighborhood": "Langata", "blurb": "Savannah park with lions, giraffes and rhinos 7 km from the skyscrapers." },
+      { "id": "nairobi-sheldrick-trust", "name": "David Sheldrick Wildlife Trust", "lat": -1.3766, "lon": 36.7741, "category": "experience", "durationHours": 1.5, "costUSD": 8, "bestTime": "morning", "tags": ["wildlife", "family"], "neighborhood": "Langata", "blurb": "Orphaned baby elephants and rhinos fed and mud-bathed in front of visitors, once a day." },
+      { "id": "nairobi-giraffe-centre", "name": "Giraffe Centre", "lat": -1.3761, "lon": 36.7461, "category": "experience", "durationHours": 1.5, "costUSD": 12, "bestTime": "morning", "tags": ["wildlife", "family"], "neighborhood": "Langata", "blurb": "Raised platform for feeding Rothschild's giraffes, run by a conservation charity." },
+      { "id": "nairobi-karen-blixen-museum", "name": "Karen Blixen Museum", "lat": -1.3519, "lon": 36.7125, "category": "museum", "durationHours": 1, "costUSD": 8, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Karen", "blurb": "Farmhouse of the Out of Africa author, with period furniture and gardens." },
+      { "id": "nairobi-national-museum-nairobi", "name": "Nairobi National Museum", "lat": -1.27, "lon": 36.815, "category": "museum", "durationHours": 2, "costUSD": 9, "bestTime": "afternoon", "tags": ["culture", "history", "wildlife"], "neighborhood": "Museum Hill", "blurb": "Kenya's history, ethnography and natural history, with early hominid fossils." },
+      { "id": "nairobi-bomas-of-kenya", "name": "Bomas of Kenya", "lat": -1.3368, "lon": 36.7691, "category": "experience", "durationHours": 2, "costUSD": 12, "bestTime": "afternoon", "tags": ["culture", "music"], "neighborhood": "Langata", "blurb": "Replica villages of Kenya's peoples, with a daily afternoon show of dance and music." },
+      { "id": "nairobi-karura-forest", "name": "Karura Forest", "lat": -1.2403, "lon": 36.8236, "category": "nature", "durationHours": 3, "costUSD": 5, "bestTime": "morning", "tags": ["nature", "hiking", "family"], "neighborhood": "Muthaiga", "blurb": "Urban forest with waterfalls and caves, trails for walking or cycling." },
+      { "id": "nairobi-kicc-tower", "name": "KICC viewing deck", "lat": -1.2886, "lon": 36.8231, "category": "viewpoint", "durationHours": 1, "costUSD": 4, "bestTime": "afternoon", "tags": ["photography", "architecture"], "neighborhood": "City Centre", "blurb": "Cylindrical tower of the 1970s with a viewing deck over the city centre and the national park." },
+      { "id": "nairobi-uhuru-park", "name": "Uhuru Park", "lat": -1.2903, "lon": 36.8172, "category": "nature", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "family"], "neighborhood": "City Centre", "blurb": "City park with a lake, boat rides and open lawns by the central business district." },
+      { "id": "nairobi-nairobi-railway-museum", "name": "Nairobi Railway Museum", "lat": -1.2937, "lon": 36.8222, "category": "museum", "durationHours": 1, "costUSD": 5, "bestTime": "afternoon", "tags": ["history", "family"], "neighborhood": "Railway Station", "blurb": "Steam locomotives and carriages of the Uganda Railway, the line that founded Nairobi." },
+      { "id": "nairobi-nairobi-arboretum", "name": "Nairobi Arboretum", "lat": -1.2743, "lon": 36.8131, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "wildlife"], "neighborhood": "Kilimani", "blurb": "Quiet park of about 270 tree species, popular with birds and joggers." },
+      { "id": "nairobi-ngong-hills", "name": "Ngong Hills", "lat": -1.4, "lon": 36.6333, "category": "nature", "durationHours": 3, "costUSD": 5, "bestTime": "morning", "tags": ["hiking", "nature", "photography"], "neighborhood": "Ngong", "blurb": "Ridge walk with views of the Rift Valley, 20 km south-west of the city." },
+      { "id": "nairobi-mount-longonot", "name": "Mount Longonot", "lat": -0.9153, "lon": 36.4569, "category": "nature", "durationHours": 5, "costUSD": 26, "bestTime": "morning", "tags": ["hiking", "adventure", "nature"], "neighborhood": "Longonot", "blurb": "Dormant volcano with a crater rim hike, about 60 km north-west in the Rift Valley." },
+      { "id": "nairobi-hells-gate", "name": "Hell's Gate National Park", "lat": -0.9158, "lon": 36.3133, "category": "nature", "durationHours": 5, "costUSD": 30, "bestTime": "morning", "tags": ["nature", "wildlife", "adventure"], "neighborhood": "Naivasha", "blurb": "Gorge and cliffs where you can walk or cycle among zebras and buffalo, 75 km north-west." },
+      { "id": "nairobi-lake-naivasha", "name": "Lake Naivasha", "lat": -0.7685, "lon": 36.3506, "category": "nature", "durationHours": 4, "costUSD": 15, "bestTime": "afternoon", "tags": ["nature", "wildlife", "photography"], "neighborhood": "Naivasha", "blurb": "Freshwater lake in the Rift Valley with boat trips among hippos and birds, 75 km away." }
+    ],
+    "tips": [
+      "Nairobi National Park is only 7 km from the centre, so a morning game drive fits before a midday flight.",
+      "The David Sheldrick elephant orphanage is open to the public for about an hour around 11:00; book ahead.",
+      "Traffic is heavy: use ride-hailing apps, allow extra time and avoid walking the centre at night."
+    ]
+  }
+]

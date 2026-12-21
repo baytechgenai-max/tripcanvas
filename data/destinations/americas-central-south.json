@@ -1,0 +1,149 @@
+[
+  {
+    "id": "antigua-guatemala",
+    "name": "Antigua Guatemala",
+    "aliases": ["Antigua", "La Antigua Guatemala"],
+    "country": "Guatemala",
+    "countryCode": "GT",
+    "region": "americas",
+    "lat": 14.5575,
+    "lon": -90.7333,
+    "timezone": "America/Guatemala",
+    "currency": "GTQ",
+    "languages": ["Spanish"],
+    "airport": "GUA",
+    "tagline": "Colonial ruins and cobbled streets under three volcanoes, with coffee farms and hikes up Pacaya.",
+    "tags": ["history", "architecture", "hiking", "adventure", "food"],
+    "bestMonths": [11, 12, 1, 2, 3, 4],
+    "climate": {
+      "avgHighC": [24, 26, 27, 27, 25, 24, 25, 25, 24, 23, 23, 24],
+      "rainyDays": [3, 3, 7, 16, 26, 27, 21, 25, 28, 24, 12, 4]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 27, "food": 11, "transport": 2, "activities": 6 },
+      "mid": { "stay": 76, "food": 30, "transport": 8, "activities": 15 },
+      "luxury": { "stay": 266, "food": 91, "transport": 27, "activities": 46 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "antigua-guatemala-santa-catalina-arch", "name": "Santa Catalina Arch", "lat": 14.5596, "lon": -90.7342, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "photography", "history"], "neighborhood": "Centre", "blurb": "Yellow arch of the 17th century over 5a Avenida Norte, framing Volcán de Agua." },
+      { "id": "antigua-guatemala-la-merced", "name": "La Merced Church", "lat": 14.5617, "lon": -90.7343, "category": "temple", "durationHours": 1, "costUSD": 2, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Centre", "blurb": "Yellow Baroque church with carved stucco facade, and ruins of its convent with a huge fountain." },
+      { "id": "antigua-guatemala-plaza-mayor", "name": "Parque Central", "lat": 14.5602, "lon": -90.7329, "category": "neighborhood", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "culture", "architecture"], "neighborhood": "Centre", "blurb": "Plaza with a fountain, arcades and the cathedral ruins, the hub of colonial Antigua." },
+      { "id": "antigua-guatemala-cathedral-ruins", "name": "Cathedral ruins", "lat": 14.5567, "lon": -90.7329, "category": "landmark", "durationHours": 1, "costUSD": 5, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Centre", "blurb": "Ruined colonial cathedral with fallen vaults and crypts, destroyed by the 1773 earthquake." },
+      { "id": "antigua-guatemala-pacaya", "name": "Pacaya Volcano", "lat": 14.3808, "lon": -90.6011, "category": "nature", "durationHours": 5, "costUSD": 15, "bestTime": "afternoon", "tags": ["adventure", "hiking", "nature"], "neighborhood": "Pacaya", "blurb": "Active volcano with a day hike over black lava fields, about 25 km east of Antigua." },
+      { "id": "antigua-guatemala-acatenango", "name": "Acatenango", "lat": 14.5008, "lon": -90.8758, "category": "nature", "durationHours": 8, "costUSD": 40, "bestTime": "morning", "tags": ["hiking", "adventure", "photography"], "neighborhood": "Acatenango", "blurb": "Volcano of 3,976 m, usually climbed overnight to watch Fuego erupt; 8 hours up and down." },
+      { "id": "antigua-guatemala-volcan-de-agua", "name": "Volcán de Agua", "lat": 14.465, "lon": -90.7431, "category": "nature", "durationHours": 6, "costUSD": 8, "bestTime": "morning", "tags": ["hiking", "nature"], "neighborhood": "Agua", "blurb": "Cone of 3,760 m that dominates the city's skyline, climbed on a steep day hike." },
+      { "id": "antigua-guatemala-palace-captains-general", "name": "Palace of the Captains General", "lat": 14.5558, "lon": -90.7339, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Centre", "blurb": "Colonial government palace of the 18th century, with an arcaded facade on the Parque Central." },
+      { "id": "antigua-guatemala-san-francisco-church", "name": "San Francisco Church", "lat": 14.5539, "lon": -90.7294, "category": "temple", "durationHours": 1, "costUSD": 1, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Centre", "blurb": "Church and museum with the tomb of Hermano Pedro, the saint of Guatemala." },
+      { "id": "antigua-guatemala-capuchinas", "name": "Las Capuchinas", "lat": 14.5597, "lon": -90.7314, "category": "landmark", "durationHours": 1, "costUSD": 5, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Centre", "blurb": "Ruined convent of 1736 with a circular tower of cells and a garden courtyard." },
+      { "id": "antigua-guatemala-casa-santo-domingo", "name": "Casa Santo Domingo", "lat": 14.5586, "lon": -90.7268, "category": "museum", "durationHours": 1.5, "costUSD": 7, "bestTime": "afternoon", "tags": ["history", "art", "architecture"], "neighborhood": "Centre", "blurb": "Hotel and museum complex in a ruined convent, with galleries of colonial art." },
+      { "id": "antigua-guatemala-ciudad-vieja", "name": "Ciudad Vieja", "lat": 14.5233, "lon": -90.7667, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Ciudad Vieja", "blurb": "Town on the site of the first Spanish capital of Guatemala, at the foot of Agua." },
+      { "id": "antigua-guatemala-lake-atitlan", "name": "Lake Atitlán", "lat": 14.7, "lon": -91.2, "category": "nature", "durationHours": 8, "costUSD": 12, "bestTime": "morning", "tags": ["nature", "photography", "adventure"], "neighborhood": "Sololá", "blurb": "Volcano-ringed lake with Mayan villages, 60 km west; a long day trip." }
+    ],
+    "tips": [
+      "From May to October afternoons bring heavy rain; mornings are clear for the volcano views.",
+      "Overnight on Acatenango is cold and steep: bring warm layers and a headlamp, and book with a guide.",
+      "Agree the price before getting into a tuk-tuk; the city centre is flat and best on foot."
+    ]
+  },
+  {
+    "id": "panama-city",
+    "name": "Panama City",
+    "aliases": ["Ciudad de Panamá", "Panamá"],
+    "country": "Panama",
+    "countryCode": "PA",
+    "region": "americas",
+    "lat": 8.9711,
+    "lon": -79.5347,
+    "timezone": "America/Panama",
+    "currency": "USD",
+    "languages": ["Spanish", "English"],
+    "airport": "PTY",
+    "tagline": "Skyline city on the canal: Casco Viejo's colonial lanes, Miraflores Locks and rainforest nearby.",
+    "tags": ["history", "architecture", "nature", "wildlife", "food"],
+    "bestMonths": [12, 1, 2, 3, 4],
+    "climate": {
+      "avgHighC": [30, 31, 32, 31, 30, 29, 29, 29, 29, 29, 28, 30],
+      "rainyDays": [8, 5, 9, 19, 29, 29, 30, 30, 30, 30, 28, 19]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 47, "food": 20, "transport": 5, "activities": 14 },
+      "mid": { "stay": 149, "food": 54, "transport": 14, "activities": 41 },
+      "luxury": { "stay": 540, "food": 149, "transport": 47, "activities": 108 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "panama-city-casco-viejo", "name": "Casco Viejo", "lat": 8.9525, "lon": -79.535, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture", "food"], "neighborhood": "Casco Viejo", "blurb": "The old walled quarter of 1673, with plazas, balconies, rooftop bars and restored colonial mansions." },
+      { "id": "panama-city-miraflores-locks", "name": "Miraflores Locks", "lat": 8.9971, "lon": -79.5919, "category": "landmark", "durationHours": 2.5, "costUSD": 17, "bestTime": "morning", "tags": ["history", "family"], "neighborhood": "Miraflores", "blurb": "Watch ships rise and fall at the canal, with a museum and viewing decks." },
+      { "id": "panama-city-panama-viejo", "name": "Panamá Viejo", "lat": 9.0056, "lon": -79.4858, "category": "landmark", "durationHours": 2, "costUSD": 17, "bestTime": "morning", "tags": ["history", "architecture"], "closedDays": [1], "neighborhood": "Panamá Viejo", "blurb": "Ruins of the first Spanish city on the Pacific, destroyed by Morgan in 1671; a UNESCO site." },
+      { "id": "panama-city-amador-causeway", "name": "Amador Causeway", "lat": 8.913, "lon": -79.525, "category": "viewpoint", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["photography", "family"], "neighborhood": "Amador", "blurb": "Causeway built from canal spoil with a cycle path, cafés and views of the skyline and canal entrance." },
+      { "id": "panama-city-biomuseo", "name": "Biomuseo", "lat": 8.9325, "lon": -79.5449, "category": "museum", "durationHours": 2, "costUSD": 30, "bestTime": "afternoon", "tags": ["architecture", "nature", "family"], "neighborhood": "Amador", "blurb": "Frank Gehry's colourful museum of how the Isthmus joined two continents." },
+      { "id": "panama-city-ancon-hill", "name": "Ancón Hill", "lat": 8.9573, "lon": -79.5494, "category": "viewpoint", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "photography", "wildlife"], "neighborhood": "Ancón", "blurb": "Wooded hill of 199 m with sloths, toucans and the best city and canal view; a steep road to the top." },
+      { "id": "panama-city-metropolitan-natural-park", "name": "Metropolitan Natural Park", "lat": 8.991, "lon": -79.546, "category": "nature", "durationHours": 2.5, "costUSD": 5, "bestTime": "morning", "tags": ["nature", "wildlife", "hiking"], "neighborhood": "Metropolitan", "blurb": "Tropical forest reserve inside the city, with trails and a lookout over the skyline." },
+      { "id": "panama-city-cinta-costera", "name": "Cinta Costera", "lat": 8.95, "lon": -79.5274, "category": "viewpoint", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["photography", "family"], "neighborhood": "Bella Vista", "blurb": "Seafront promenade and park with a view of the skyline and the bay." },
+      { "id": "panama-city-canal-museum", "name": "Panama Canal Museum", "lat": 8.9519, "lon": -79.5347, "category": "museum", "durationHours": 1.5, "costUSD": 15, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Casco Viejo", "blurb": "The story of the canal, from the French attempt to the 2016 expansion, in the old Grand Hotel." },
+      { "id": "panama-city-soberania-national-park", "name": "Soberanía National Park", "lat": 9.0743, "lon": -79.6598, "category": "nature", "durationHours": 5, "costUSD": 5, "bestTime": "morning", "tags": ["wildlife", "nature", "hiking"], "neighborhood": "Gamboa", "blurb": "Rainforest park along the canal, known for birding on Pipeline Road, 30 km north." },
+      { "id": "panama-city-gatun-locks", "name": "Gatún Locks", "lat": 9.2722, "lon": -79.9229, "category": "landmark", "durationHours": 2, "costUSD": 10, "bestTime": "morning", "tags": ["history", "family"], "neighborhood": "Colón", "blurb": "Three-step locks on the Atlantic side with a visitor centre, 65 km north-west." },
+      { "id": "panama-city-taboga-island", "name": "Taboga Island", "lat": 8.7935, "lon": -79.5548, "category": "beach", "durationHours": 6, "costUSD": 14, "bestTime": "morning", "tags": ["beach", "nature", "romance"], "neighborhood": "Taboga", "blurb": "Car-free \"island of flowers\" 20 km offshore, reached by ferry from the Amador Causeway." },
+      { "id": "panama-city-portobelo", "name": "Portobelo", "lat": 9.5544, "lon": -79.655, "category": "landmark", "durationHours": 6, "costUSD": 3, "bestTime": "morning", "tags": ["history", "photography", "beach"], "neighborhood": "Portobelo", "blurb": "Caribbean fort town of the Spanish treasure route, a UNESCO site on the north coast." },
+      { "id": "panama-city-bridge-of-the-americas", "name": "Bridge of the Americas", "lat": 8.9431, "lon": -79.565, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "photography"], "neighborhood": "Balboa", "blurb": "Steel arch bridge of 1962 over the canal entrance, the Pan-American Highway link." }
+    ],
+    "tips": [
+      "The dry season runs from about December to April; the rest of the year brings afternoon downpours.",
+      "Check the Miraflores visitor centre's transit times; big ships pass mainly in the morning and late afternoon.",
+      "Pipeline Road in Soberanía National Park is a renowned birding spot; go at dawn with a guide."
+    ]
+  },
+  {
+    "id": "montevideo",
+    "name": "Montevideo",
+    "country": "Uruguay",
+    "countryCode": "UY",
+    "region": "americas",
+    "lat": -34.9056,
+    "lon": -56.1842,
+    "timezone": "America/Montevideo",
+    "currency": "UYU",
+    "languages": ["Spanish"],
+    "airport": "MVD",
+    "tagline": "A relaxed river capital: the Rambla, a port market, candombe drums and mate everywhere.",
+    "tags": ["food", "culture", "history", "beach", "art"],
+    "bestMonths": [11, 12, 1, 2, 3],
+    "climate": {
+      "avgHighC": [26, 26, 24, 21, 17, 15, 14, 15, 16, 19, 22, 25],
+      "rainyDays": [9, 8, 10, 9, 7, 8, 8, 8, 8, 10, 8, 8]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 44, "food": 21, "transport": 6, "activities": 28 },
+      "mid": { "stay": 126, "food": 52, "transport": 13, "activities": 67 },
+      "luxury": { "stay": 532, "food": 141, "transport": 59, "activities": 207 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "montevideo-plaza-independencia", "name": "Plaza Independencia", "lat": -34.9065, "lon": -56.1997, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture", "photography"], "neighborhood": "Centre", "blurb": "Main square with the statue of Artigas, the Salvo Palace and the Ciudad Vieja gate." },
+      { "id": "montevideo-palacio-salvo", "name": "Palacio Salvo", "lat": -34.9067, "lon": -56.1983, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "photography"], "neighborhood": "Centre", "blurb": "Eclectic tower of 1928 on Plaza Independencia, long the tallest in South America." },
+      { "id": "montevideo-ciudad-vieja", "name": "Ciudad Vieja", "lat": -34.9067, "lon": -56.2083, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "food"], "neighborhood": "Ciudad Vieja", "blurb": "Old walled peninsula of pedestrian streets, plazas, galleries and antique shops." },
+      { "id": "montevideo-mercado-del-puerto", "name": "Mercado del Puerto", "lat": -34.9057, "lon": -56.2117, "category": "market", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["food", "culture"], "neighborhood": "Ciudad Vieja", "blurb": "Iron-roofed 19th-century market hall with parrillas serving grilled meats." },
+      { "id": "montevideo-teatro-solis", "name": "Teatro Solís", "lat": -34.9081, "lon": -56.2011, "category": "landmark", "durationHours": 1, "costUSD": 5, "bestTime": "afternoon", "tags": ["culture", "music", "architecture"], "neighborhood": "Ciudad Vieja", "blurb": "Neoclassical opera house of 1856, with guided visits and concerts." },
+      { "id": "montevideo-rambla", "name": "The Rambla", "lat": -34.9, "lon": -56.1958, "category": "viewpoint", "durationHours": 2.5, "costUSD": 0, "bestTime": "evening", "tags": ["beach", "photography", "family"], "neighborhood": "Coastline", "blurb": "Waterfront promenade of about 22 km along the river beaches and parks." },
+      { "id": "montevideo-pocitos", "name": "Pocitos", "lat": -34.9083, "lon": -56.15, "category": "beach", "durationHours": 2.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "family", "food"], "neighborhood": "Pocitos", "blurb": "The city's main beach neighbourhood, with the Rambla, cafés and apartment towers." },
+      { "id": "montevideo-montevideo-cathedral", "name": "Metropolitan Cathedral", "lat": -34.907, "lon": -56.2041, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Ciudad Vieja", "blurb": "Neoclassical cathedral of 1804 on the Plaza Constitución." },
+      { "id": "montevideo-legislative-palace", "name": "Legislative Palace", "lat": -34.8911, "lon": -56.1873, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Aguada", "blurb": "Marble parliament of 1925 with a large dome; free guided tours." },
+      { "id": "montevideo-parque-rodo", "name": "Parque Rodó", "lat": -34.915, "lon": -56.1661, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "family"], "neighborhood": "Parque Rodó", "blurb": "Park with a lake, a funfair and the Museum of Visual Arts nearby." },
+      { "id": "montevideo-parque-prado", "name": "Prado", "lat": -34.9036, "lon": -56.1883, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "romance"], "neighborhood": "Prado", "blurb": "Leafy district of villas and parks around the Rose Garden and the Botanical Garden." },
+      { "id": "montevideo-cerro-fortress", "name": "Cerro de Montevideo", "lat": -34.8883, "lon": -56.26, "category": "viewpoint", "durationHours": 1.5, "costUSD": 1, "bestTime": "afternoon", "tags": ["history", "photography"], "neighborhood": "Cerro", "blurb": "Hill across the bay with a fortress and the best view of the harbour and the city." },
+      { "id": "montevideo-museo-torres-garcia", "name": "Museo Torres García", "lat": -34.9065, "lon": -56.2014, "category": "museum", "durationHours": 1, "costUSD": 4, "bestTime": "afternoon", "tags": ["art"], "closedDays": [0], "neighborhood": "Ciudad Vieja", "blurb": "Works of the constructivist Joaquín Torres García, on the pedestrian Peatonal Sarandí." },
+      { "id": "montevideo-estadio-centenario", "name": "Estadio Centenario", "lat": -34.8944, "lon": -56.1528, "category": "landmark", "durationHours": 1.5, "costUSD": 8, "bestTime": "afternoon", "tags": ["culture", "history"], "neighborhood": "Parque Batlle", "blurb": "Stadium of the first World Cup final in 1930, with a football museum." },
+      { "id": "montevideo-punta-carretas", "name": "Punta Carretas", "lat": -34.9283, "lon": -56.16, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["food", "shopping", "photography"], "neighborhood": "Punta Carretas", "blurb": "District with a lighthouse, a mall in a former prison and sunset spots." },
+      { "id": "montevideo-taranco-palace", "name": "Taranco Palace", "lat": -34.9069, "lon": -56.2083, "category": "museum", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["art", "architecture"], "closedDays": [6, 0], "neighborhood": "Ciudad Vieja", "blurb": "French-style mansion of 1910 now the Museum of Decorative Arts." }
+    ],
+    "tips": [
+      "The Rambla runs about 22 km along the river; walk or cycle it from Pocitos to Punta Carretas at sunset.",
+      "The Mercado del Puerto grills are busiest at lunch; order a parrillada to share.",
+      "Carnival runs for weeks in January and February, with candombe drumming and murga groups."
+    ]
+  }
+]

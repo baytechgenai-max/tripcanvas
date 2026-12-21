@@ -1,0 +1,303 @@
+[
+  {
+    "id": "antigua-guatemala-santa-catalina-arch",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Arco_de_Santa_Catalina",
+    "note": "Wikipedia 'Arco de Santa Catalina' gives 14.5596, -90.7342, about 5 m from the file point; Wikidata Q7419266: bridge; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "antigua-guatemala-la-merced",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Iglesia_de_La_Merced,_Antigua_Guatemala",
+    "note": "Wikipedia 'Iglesia de La Merced, Antigua Guatemala' (matched by a reviewed alias: 'Iglesia de La Merced, Antigua Guatemala') gives 14.5617, -90.7343, about 5 m from the file point; Wikidata Q6446470: church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "antigua-guatemala-plaza-mayor",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Parque Central Antigua Guatemala\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Parque Central', 'Guatemala City', 'History of Guatemala', 'Antigua Guatemala'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Parque Central, Antigua Guatemala\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "antigua-guatemala-cathedral-ruins",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Antigua_Guatemala_Cathedral",
+    "note": "Wikipedia 'Antigua Guatemala Cathedral' (matched by a reviewed alias: 'Antigua Guatemala Cathedral') gives 14.5567, -90.7329, about 0 m from the file point; Wikidata Q2942367: cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "antigua-guatemala-pacaya",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pacaya",
+    "note": "Wikipedia 'Pacaya' gives 14.3808, -90.6011, about 5 m from the file point; Wikidata Q753924: mountain, volcano; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "antigua-guatemala-acatenango",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Acatenango",
+    "note": "Wikipedia 'Acatenango' gives 14.5008, -90.8758, about 5 m from the file point; Wikidata Q338192: mountain, volcano; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "antigua-guatemala-volcan-de-agua",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Volc%C3%A1n_de_Agua",
+    "note": "Wikipedia 'Volcán de Agua' gives 14.465, -90.7431, about 5 m from the file point; Wikidata Q1327687: volcano; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "antigua-guatemala-palace-captains-general",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Palacio_de_los_Capitanes_Generales,_Antigua_Guatemala",
+    "note": "Wikipedia 'Palacio de los Capitanes Generales, Antigua Guatemala' (matched by a reviewed alias: 'Palacio de los Capitanes Generales, Antigua Guatemala') gives 14.5558, -90.7339, about 5 m from the file point; Wikidata Q6058370: palace, monument; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "antigua-guatemala-san-francisco-church",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Iglesia_de_San_Francisco,_Antigua_Guatemala",
+    "note": "Wikipedia 'Iglesia de San Francisco, Antigua Guatemala' gives 14.5539, -90.7294, about 0 m from the file point; Wikidata Q3670022: church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "antigua-guatemala-capuchinas",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Iglesia_y_Convento_de_las_Capuchinas,_Antigua_Guatemala",
+    "note": "Wikipedia 'Iglesia y Convento de las Capuchinas, Antigua Guatemala' (matched by a reviewed alias: 'Iglesia y Convento de las Capuchinas, Antigua Guatemala') gives 14.5597, -90.7314, about 5 m from the file point; Wikidata Q5116750: convent; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "antigua-guatemala-casa-santo-domingo",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Monasterio_de_Santo_Domingo,_Antigua_Guatemala",
+    "note": "Wikipedia 'Monasterio de Santo Domingo, Antigua Guatemala' gives 14.5586, -90.7268, about 0 m from the file point; Wikidata Q7420516: church building, hotel, cultural center; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "antigua-guatemala-ciudad-vieja",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ciudad_Vieja",
+    "note": "Wikipedia 'Ciudad Vieja' gives 14.5233, -90.7667, about 5 m from the file point; Wikidata Q2445843: municipality of Guatemala; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "antigua-guatemala-lake-atitlan",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Lake Atitlán' gives 14.7, -91.2, about 0 m from the file point; Wikidata Q273276: volcanic crater lake; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Lake Atitlán, Antigua Guatemala\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "panama-city-casco-viejo",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Casco_Viejo,_Panama",
+    "note": "Wikipedia 'Casco Viejo, Panama' gives 8.9525, -79.535, about 0 m from the file point; Wikidata Q2945651: old town; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "panama-city-miraflores-locks",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Miraflores_(Panama)",
+    "note": "Wikipedia 'Miraflores (Panama)' gives 8.9971, -79.5919, about 5 m from the file point; Wikidata Q6872559: cultural property, lock; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "panama-city-panama-viejo",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Panam%C3%A1_Viejo",
+    "note": "Wikipedia 'Panamá Viejo' gives 9.0056, -79.4858, about 5 m from the file point; Wikidata Q712335: archaeological site; Wikidata P625 is 160 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "panama-city-amador-causeway",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Causeway_Islands",
+    "note": "Wikipedia 'Causeway Islands' (matched by a reviewed alias: 'Causeway Islands') gives 8.913, -79.525, about 0 m from the file point; Wikidata Q722823: human settlement; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "panama-city-biomuseo",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Biomuseo",
+    "note": "Wikipedia 'Biomuseo' gives 8.9325, -79.5449, about 0 m from the file point; Wikidata Q6034184: science museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "panama-city-ancon-hill",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ancon_Hill",
+    "note": "Wikipedia 'Ancon Hill' gives 8.9573, -79.5494, about 5 m from the file point; Wikidata Q3493016: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "panama-city-metropolitan-natural-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Metropolitan_Natural_Park",
+    "note": "Wikipedia 'Metropolitan Natural Park' gives 8.991, -79.546, about 0 m from the file point; Wikidata Q15253271: nature park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "panama-city-cinta-costera",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q5121096",
+    "note": "Wikidata Q5121096 (P625, for Wikipedia 'Cinta Costera') gives 8.95, -79.5274, about 0 m from the file point; Wikidata Q5121096: road, land reclamation, viaduct; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "panama-city-canal-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Panama_Canal_Museum",
+    "note": "Wikipedia 'Panama Canal Museum' gives 8.9519, -79.5347, about 5 m from the file point; Wikidata Q3330421: museum, cultural property; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "panama-city-soberania-national-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Soberan%C3%ADa_National_Park",
+    "note": "Wikipedia 'Soberanía National Park' gives 9.0743, -79.6598, about 0 m from the file point; Wikidata Q1473095: national park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "panama-city-gatun-locks",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Gatún Locks Panama City\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Panama Canal', 'Gatun Lake', 'Gatun Dam', 'Panama Canal locks'. Value left unchanged. Earlier note (2026-12-21): Wikipedia/Wikidata search (title lookup, \"Gatún Locks Panama City\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Panama Canal locks', 'Panama Canal', 'Gatun Lake', 'Gatun Dam'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Gatún Locks, Panama City\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "panama-city-taboga-island",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q741106",
+    "note": "Wikidata Q741106 (P625, for Wikipedia 'Taboga Island') gives 8.7935, -79.5548, about 5 m from the file point; Wikidata Q741106: island; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "panama-city-portobelo",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Portobelo",
+    "note": "Wikipedia 'Portobelo' gives 9.5544, -79.655, about 5 m from the file point; Wikidata Q797147: port city, corregimiento of Panama; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "panama-city-bridge-of-the-americas",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bridge_of_the_Americas",
+    "note": "Wikipedia 'Bridge of the Americas' gives 8.9431, -79.565, about 5 m from the file point; Wikidata Q216061: through arch bridge, cantilever bridge, truss bridge; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "montevideo-plaza-independencia",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Plaza_Independencia",
+    "note": "Wikipedia 'Plaza Independencia' gives -34.9065, -56.1997, about 5 m from the file point; Wikidata Q2099121: square, cultural property; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "montevideo-palacio-salvo",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Palacio_Salvo",
+    "note": "Wikipedia 'Palacio Salvo' gives -34.9067, -56.1983, about 5 m from the file point; Wikidata Q1519373: skyscraper; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "montevideo-ciudad-vieja",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ciudad_Vieja,_Montevideo",
+    "note": "Wikipedia 'Ciudad Vieja, Montevideo' gives -34.9067, -56.2083, about 5 m from the file point; Wikidata Q1007576: neighborhood; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "montevideo-mercado-del-puerto",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mercado_del_Puerto",
+    "note": "Wikipedia 'Mercado del Puerto' gives -34.9057, -56.2117, about 0 m from the file point; Wikidata Q1921137: market hall; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "montevideo-teatro-solis",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sol%C3%ADs_Theatre",
+    "note": "Wikipedia 'Solís Theatre' (Wikipedia redirects 'Teatro Solís' here) gives -34.9081, -56.2011, about 5 m from the file point; Wikidata Q1570788: theatre building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "montevideo-rambla",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q989939",
+    "note": "Wikidata Q989939 (P625, for Wikipedia 'Rambla of Montevideo') gives -34.9, -56.1958, about 5 m from the file point; Wikidata Q989939: thoroughfare, road, rambla; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "montevideo-pocitos",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pocitos",
+    "note": "Wikipedia 'Pocitos' gives -34.9083, -56.15, about 5 m from the file point; Wikidata Q2094894: neighborhood; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "montevideo-montevideo-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Montevideo_Metropolitan_Cathedral",
+    "note": "Wikipedia 'Montevideo Metropolitan Cathedral' gives -34.907, -56.2041, about 0 m from the file point; Wikidata Q1050600: Catholic cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "montevideo-legislative-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Legislative_Palace_of_Uruguay",
+    "note": "Wikipedia 'Legislative Palace of Uruguay' gives -34.8911, -56.1873, about 5 m from the file point; Wikidata Q283417: palace, cultural property, legislative building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "montevideo-parque-rodo",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Parque_Rod%C3%B3",
+    "note": "Wikipedia 'Parque Rodó' gives -34.915, -56.1661, about 0 m from the file point; Wikidata Q984511: neighborhood; Wikidata P625 is 195 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "montevideo-parque-prado",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Prado,_Montevideo",
+    "note": "Wikipedia 'Prado, Montevideo' gives -34.9036, -56.1883, about 5 m from the file point; Wikidata Q389478: barrio; Wikidata P625 is 4.6 km from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "montevideo-cerro-fortress",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cerro_de_Montevideo",
+    "note": "Wikipedia 'Cerro de Montevideo' gives -34.8883, -56.26, about 5 m from the file point; Wikidata Q1056025: hill; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "montevideo-museo-torres-garcia",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museo_Torres_Garc%C3%ADa",
+    "note": "Wikipedia 'Museo Torres García' gives -34.9065, -56.2014, about 0 m from the file point; Wikidata Q1570412: art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "montevideo-estadio-centenario",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q498245",
+    "note": "Wikidata Q498245 (P625, for Wikipedia 'Estadio Centenario') gives -34.8944, -56.1528, about 5 m from the file point; Wikidata Q498245: association football venue, stadium; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "montevideo-punta-carretas",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Punta_Carretas",
+    "note": "Wikipedia 'Punta Carretas' gives -34.9283, -56.16, about 5 m from the file point; Wikidata Q984390: neighborhood; Wikidata P625 is 720 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "montevideo-taranco-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Palacio_Taranco",
+    "note": "Wikipedia 'Palacio Taranco' (matched by a reviewed alias: 'Palacio Taranco') gives -34.9069, -56.2083, about 5 m from the file point; Wikidata Q1139321: palace, cultural property; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  }
+]
