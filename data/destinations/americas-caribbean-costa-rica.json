@@ -1,0 +1,53 @@
+[
+  {
+    "id": "san-jose-cr",
+    "name": "San José",
+    "aliases": ["San Jose", "San José Costa Rica", "San Jose Costa Rica"],
+    "country": "Costa Rica",
+    "countryCode": "CR",
+    "region": "americas",
+    "lat": 9.9325,
+    "lon": -84.08,
+    "timezone": "America/Costa_Rica",
+    "currency": "CRC",
+    "languages": ["Spanish"],
+    "airport": "SJO",
+    "tagline": "Highland capital of gold and jade museums, with two volcano craters and coffee country nearby.",
+    "tags": ["nature", "culture", "hiking", "wildlife", "food"],
+    "bestMonths": [12, 1, 2, 3, 4],
+    "climate": {
+      "avgHighC": [25, 26, 27, 27, 26, 25, 25, 25, 25, 24, 24, 24],
+      "rainyDays": [8, 6, 8, 17, 27, 29, 25, 27, 29, 30, 25, 13]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 59, "food": 25, "transport": 6, "activities": 17 },
+      "mid": { "stay": 186, "food": 67, "transport": 17, "activities": 51 },
+      "luxury": { "stay": 673, "food": 186, "transport": 59, "activities": 135 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "san-jose-cr-national-theatre", "name": "National Theatre", "lat": 9.9331, "lon": -84.077, "category": "landmark", "durationHours": 1, "costUSD": 10, "bestTime": "morning", "tags": ["architecture", "culture", "music"], "neighborhood": "Centro", "blurb": "Neoclassical opera house of 1897 with a marble foyer, painted ceiling and a café." },
+      { "id": "san-jose-cr-national-museum", "name": "National Museum", "lat": 9.9328, "lon": -84.0714, "category": "museum", "durationHours": 1.5, "costUSD": 11, "bestTime": "morning", "tags": ["history", "culture"], "closedDays": [1], "neighborhood": "Bellavista", "blurb": "Museum in the former Bellavista fortress, showing pre-Columbian pieces, colonial history and a butterfly garden." },
+      { "id": "san-jose-cr-gold-museum", "name": "Pre-Columbian Gold Museum", "lat": 9.9335, "lon": -84.0768, "category": "museum", "durationHours": 1.5, "costUSD": 11, "bestTime": "afternoon", "tags": ["history", "culture", "art"], "neighborhood": "Centro", "blurb": "Museum under the Plaza de la Cultura, with pre-Columbian gold pieces from Costa Rica." },
+      { "id": "san-jose-cr-mercado-central", "name": "Central Market", "lat": 9.9347, "lon": -84.082, "category": "market", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["food", "shopping", "culture"], "neighborhood": "Centro", "blurb": "Covered market of 1880 with coffee, craft and soda-restaurant stalls, a lively place for lunch." },
+      { "id": "san-jose-cr-museo-arte-costarricense", "name": "Costa Rican Art Museum", "lat": 9.9353, "lon": -84.0992, "category": "museum", "durationHours": 1.5, "costUSD": 4, "bestTime": "afternoon", "tags": ["art", "culture"], "neighborhood": "La Sabana", "blurb": "Art museum in the former airport terminal at La Sabana, with a gilded relief hall." },
+      { "id": "san-jose-cr-jade-museum", "name": "Jade Museum", "lat": 9.9364, "lon": -84.0736, "category": "museum", "durationHours": 1.5, "costUSD": 16, "bestTime": "afternoon", "tags": ["history", "culture", "art"], "neighborhood": "Centro", "blurb": "Large collection of pre-Columbian jade, ceramics and stone sculpture, near Plaza de la Democracia." },
+      { "id": "san-jose-cr-la-sabana", "name": "La Sabana Park", "lat": 9.9356, "lon": -84.1042, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "family", "city"], "neighborhood": "La Sabana", "blurb": "Large city park with a lake, sports fields and walking tracks, beside the National Stadium." },
+      { "id": "san-jose-cr-museo-de-los-ninos", "name": "Children's Museum and Cultural Centre", "lat": 9.9411, "lon": -84.0802, "category": "museum", "durationHours": 2, "costUSD": 1, "bestTime": "afternoon", "tags": ["family", "culture"], "neighborhood": "Barrio Otoya", "blurb": "Science and arts centre in a former prison, with hands-on rooms for children." },
+      { "id": "san-jose-cr-poas-volcano", "name": "Poás Volcano", "lat": 10.2, "lon": -84.233, "category": "nature", "durationHours": 4, "costUSD": 15, "bestTime": "morning", "tags": ["adventure", "nature", "photography"], "neighborhood": "Poás", "blurb": "Active volcano with a steaming crater lake, 34 km north-west; go early, and check current access rules." },
+      { "id": "san-jose-cr-irazu-volcano", "name": "Irazú Volcano", "lat": 9.9792, "lon": -83.8525, "category": "nature", "durationHours": 4, "costUSD": 10, "bestTime": "morning", "tags": ["adventure", "nature", "photography"], "neighborhood": "Cartago", "blurb": "Highest active volcano in the country, with a crater of changing colours and, on clear days, two oceans in view." },
+      { "id": "san-jose-cr-braulio-carrillo", "name": "Braulio Carrillo National Park", "lat": 10.1599, "lon": -83.9744, "category": "nature", "durationHours": 5, "costUSD": 12, "bestTime": "morning", "tags": ["nature", "hiking", "wildlife"], "neighborhood": "Braulio Carrillo", "blurb": "Cloud forest and rainforest north of the capital, with trails, a cable car and waterfalls." },
+      { "id": "san-jose-cr-lankester-garden", "name": "Lankester Botanical Garden", "lat": 9.8389, "lon": -83.8903, "category": "nature", "durationHours": 2, "costUSD": 8, "bestTime": "morning", "tags": ["nature", "family", "photography"], "neighborhood": "Paraíso", "blurb": "Orchid garden run by the University of Costa Rica, 23 km east, with many species in bloom from February to April." },
+      { "id": "san-jose-cr-orosi", "name": "Orosí Valley", "lat": 9.6874, "lon": -83.761, "category": "nature", "durationHours": 5, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "history", "hiking"], "neighborhood": "Orosí", "blurb": "Green valley with the oldest colonial church still in use in the country, hot springs and a lookout; 44 km away." },
+      { "id": "san-jose-cr-guayabo", "name": "Guayabo National Monument", "lat": 9.9727, "lon": -83.6907, "category": "landmark", "durationHours": 3, "costUSD": 6, "bestTime": "morning", "tags": ["history", "nature", "hiking"], "neighborhood": "Turrialba", "blurb": "Pre-Columbian settlement with stone streets, aqueducts and mounds in the forest of Turrialba; 43 km east." },
+      { "id": "san-jose-cr-rescate-animal", "name": "Rescate Wildlife Rescue Center", "lat": 10.0123, "lon": -84.2756, "category": "experience", "durationHours": 3, "costUSD": 18, "bestTime": "morning", "tags": ["wildlife", "family"], "neighborhood": "Alajuela", "blurb": "Wildlife sanctuary in Alajuela where macaws, monkeys and sloths are rehabilitated." },
+      { "id": "san-jose-cr-cerro-de-la-muerte", "name": "Cerro de la Muerte", "lat": 9.5667, "lon": -83.75, "category": "nature", "durationHours": 4, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "hiking", "photography"], "neighborhood": "Cerro de la Muerte", "blurb": "Highest point of the Pan-American Highway at about 3,300 m, cold and misty, with birding." }
+    ],
+    "tips": [
+      "The dry season is December to April; in the green season rain falls in the afternoon, so plan volcano visits for early morning.",
+      "Poás and Irazú can be clouded by midday and Poás sometimes needs a timed ticket: check the national park site the day before.",
+      "San José is a hub, not a beach: most visitors use it for two nights before heading to the coast, cloud forest or Arenal."
+    ]
+  }
+]

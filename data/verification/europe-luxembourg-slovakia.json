@@ -1,0 +1,226 @@
+[
+  {
+    "id": "luxembourg-bock-casemates",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bock_(Luxembourg)",
+    "note": "Wikipedia 'Bock (Luxembourg)' gives 49.6117, 6.1369, about 5 m from the file point; Wikidata Q2714250: castle, rock formation; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "luxembourg-grand-ducal-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Grand_Ducal_Palace,_Luxembourg",
+    "note": "Wikipedia 'Grand Ducal Palace, Luxembourg' gives 49.6109, 6.1328, about 5 m from the file point; Wikidata Q1205254: palace, château; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "luxembourg-notre-dame-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Notre-Dame_Cathedral,_Luxembourg",
+    "note": "Wikipedia 'Notre-Dame Cathedral, Luxembourg' gives 49.6097, 6.1316, about 5 m from the file point; Wikidata Q1348719: Jesuit church, Catholic cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "luxembourg-place-darmes",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Place_d'Armes_(Luxembourg)",
+    "note": "Wikipedia 'Place d'Armes (Luxembourg)' gives 49.6111, 6.1289, about 0 m from the file point; Wikidata Q1414793: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "luxembourg-gelle-fra",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/G%C3%ABlle_Fra",
+    "note": "Wikipedia 'Gëlle Fra' gives 49.6094, 6.1289, about 5 m from the file point; Wikidata Q1102519: historic site, World War I and II memorial; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "luxembourg-adolphe-bridge",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Adolphe_Bridge",
+    "note": "Wikipedia 'Adolphe Bridge' gives 49.6083, 6.127, about 0 m from the file point; Wikidata Q365643: deck arch bridge, stone bridge, road bridge; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "luxembourg-grund",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1016205",
+    "note": "Wikidata Q1016205 (P625, for Wikipedia 'Grund, Luxembourg City') gives 49.611, 6.136, about 0 m from the file point; Wikidata Q1016205: quarter of Luxembourg City; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "luxembourg-neumunster-abbey",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Neum%C3%BCnster_Abbey",
+    "note": "Wikipedia 'Neumünster Abbey' gives 49.6103, 6.1364, about 5 m from the file point; Wikidata Q334068: abbey church, former hospital, religious community; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "luxembourg-petrusse",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/P%C3%A9trusse",
+    "note": "Wikipedia 'Pétrusse' (matched by a reviewed alias: 'Pétrusse') gives 49.6074, 6.1373, about 0 m from the file point; Wikidata Q950660: brook; Wikidata P625 is 1.7 km from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "luxembourg-mudam",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/MUDAM",
+    "note": "Wikipedia 'MUDAM' gives 49.6171, 6.1397, about 0 m from the file point; Wikidata Q1955758: art museum, art collection; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "luxembourg-fort-thungen",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fort_Th%C3%BCngen",
+    "note": "Wikipedia 'Fort Thüngen' gives 49.6164, 6.1389, about 0 m from the file point; Wikidata Q585990: bastion, fort; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "luxembourg-villa-vauban",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Villa_Vauban",
+    "note": "Wikipedia 'Villa Vauban' gives 49.6131, 6.1225, about 5 m from the file point; Wikidata Q2223322: art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "luxembourg-american-cemetery",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Luxembourg_American_Cemetery_and_Memorial",
+    "note": "Wikipedia 'Luxembourg American Cemetery and Memorial' gives 49.6117, 6.1856, about 5 m from the file point; Wikidata Q1552790: cemetery; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "luxembourg-vianden-castle",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Vianden_Castle",
+    "note": "Wikipedia 'Vianden Castle' gives 49.935, 6.2022, about 0 m from the file point; Wikidata Q1014402: castle; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "luxembourg-clervaux-castle",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Clervaux_Castle",
+    "note": "Wikipedia 'Clervaux Castle' gives 50.0544, 6.0294, about 5 m from the file point; Wikidata Q5131949: castle, château; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "luxembourg-echternach",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Echternach",
+    "note": "Wikipedia 'Echternach' gives 49.8117, 6.4217, about 5 m from the file point; Wikidata Q204317: municipality of Luxembourg; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "bratislava-castle",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bratislava_Castle",
+    "note": "Wikipedia 'Bratislava Castle' gives 48.1422, 17.1, about 0 m from the file point; Wikidata Q593311: castle, building complex; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bratislava-old-town",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Old_Town,_Bratislava",
+    "note": "Wikipedia 'Old Town, Bratislava' gives 48.1433, 17.1075, about 5 m from the file point; Wikidata Q1898406: quarter, administrative territorial entity; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "bratislava-st-martins-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/St_Martin's_Cathedral,_Bratislava",
+    "note": "Wikipedia 'St Martin's Cathedral, Bratislava' gives 48.1421, 17.1048, about 5 m from the file point; Wikidata Q239560: cathedral, church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bratislava-michaels-gate",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Michael's_Gate",
+    "note": "Wikipedia 'Michael's Gate' gives 48.1451, 17.1067, about 5 m from the file point; Wikidata Q1717975: city gate, tower; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bratislava-old-town-hall",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q439356",
+    "note": "Wikidata Q439356 (P625, for Wikipedia 'Old Town Hall (Bratislava)') gives 48.1436, 17.1089, about 0 m from the file point; Wikidata Q439356: Rathaus; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "bratislava-primates-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Primate's_Palace,_Bratislava",
+    "note": "Wikipedia 'Primate's Palace, Bratislava' gives 48.1442, 17.1094, about 5 m from the file point; Wikidata Q938516: palace; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bratislava-blue-church",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Blue_Church",
+    "note": "Wikipedia 'Blue Church' gives 48.1434, 17.1168, about 5 m from the file point; Wikidata Q579043: church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bratislava-hviezdoslav-square",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hviezdoslavovo_n%C3%A1mestie",
+    "note": "Wikipedia 'Hviezdoslavovo námestie' (Wikipedia redirects 'Hviezdoslav Square' here) gives 48.1417, 17.1083, about 5 m from the file point; Wikidata Q395758: Wikimedia disambiguation page; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "bratislava-national-theatre",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Slovak_National_Theatre",
+    "note": "Wikipedia 'Slovak National Theatre' gives 48.1425, 17.1105, about 0 m from the file point; Wikidata Q281805: opera company, theatre company; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bratislava-grassalkovich-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Grassalkovich_Palace",
+    "note": "Wikipedia 'Grassalkovich Palace' gives 48.1492, 17.1078, about 5 m from the file point; Wikidata Q568640: palace; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bratislava-most-snp",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Most_SNP",
+    "note": "Wikipedia 'Most SNP' (matched by a reviewed alias: 'Most SNP') gives 48.1384, 17.1046, about 0 m from the file point; Wikidata Q837291: observation tower, road bridge, cable-stayed bridge; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bratislava-slavin",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1553111",
+    "note": "Wikidata Q1553111 (P625, for Wikipedia 'Slavín') gives 48.1539, 17.0997, about 0 m from the file point; Wikidata Q1553111: cemetery; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "bratislava-devin-castle",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dev%C3%ADn_Castle",
+    "note": "Wikipedia 'Devín Castle' gives 48.1736, 16.9783, about 5 m from the file point; Wikidata Q830976: castle, castle ruin; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bratislava-kamzik",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kamz%C3%ADk_TV_Tower",
+    "note": "Wikipedia 'Kamzík TV Tower' gives 48.1825, 17.0947, about 0 m from the file point; Wikidata Q1407277: observation tower, transmitter mast; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bratislava-slovak-national-gallery",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Slovak_National_Gallery",
+    "note": "Wikipedia 'Slovak National Gallery' gives 48.14, 17.1086, about 0 m from the file point; Wikidata Q1744024: national gallery; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bratislava-cerveny-kamen",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cerven%C3%BD_Kame%C5%88_Castle",
+    "note": "Wikipedia 'Červený Kameň Castle' gives 48.3917, 17.3353, about 5 m from the file point; Wikidata Q1014752: castle; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  }
+]

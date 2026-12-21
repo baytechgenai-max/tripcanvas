@@ -1,0 +1,53 @@
+[
+  {
+    "id": "beirut",
+    "name": "Beirut",
+    "aliases": ["Beyrouth", "Bayrut"],
+    "country": "Lebanon",
+    "countryCode": "LB",
+    "region": "middle-east",
+    "lat": 33.8981,
+    "lon": 35.5058,
+    "timezone": "Asia/Beirut",
+    "currency": "LBP",
+    "languages": ["Arabic", "French", "English"],
+    "airport": "BEY",
+    "tagline": "Roman ruins, art deco streets and a seafront corniche, with mountain and castle day trips.",
+    "tags": ["history", "food", "culture", "art", "nightlife", "city"],
+    "bestMonths": [4, 5, 6, 9, 10, 11],
+    "climate": {
+      "avgHighC": [16, 17, 19, 22, 26, 29, 31, 32, 30, 28, 23, 19],
+      "rainyDays": [15, 10, 13, 7, 5, 2, 0, 1, 2, 5, 9, 12]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 69, "food": 31, "transport": 9, "activities": 31 },
+      "mid": { "stay": 184, "food": 69, "transport": 18, "activities": 77 },
+      "luxury": { "stay": 612, "food": 199, "transport": 69, "activities": 153 }
+    },
+    "minDays": 3,
+    "idealDays": 5,
+    "pois": [
+      { "id": "beirut-raouche", "name": "Pigeon Rocks (Raouché)", "lat": 33.8833, "lon": 35.4667, "category": "viewpoint", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["photography", "nature"], "neighborhood": "Raouché", "blurb": "Two huge limestone sea stacks off the western tip of the city, best at sunset from the corniche." },
+      { "id": "beirut-corniche", "name": "Corniche", "lat": 33.9, "lon": 35.4708, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["city", "photography", "family"], "neighborhood": "Ras Beirut", "blurb": "Seaside promenade where runners, fishers and families walk from the AUB to Raouché." },
+      { "id": "beirut-mohammad-al-amin-mosque", "name": "Mohammad Al-Amin Mosque", "lat": 33.895, "lon": 35.5064, "category": "temple", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "culture"], "neighborhood": "Downtown", "blurb": "Blue-domed Ottoman-style mosque on Martyrs' Square, finished in 2007, open to visitors outside prayer times." },
+      { "id": "beirut-martyrs-square", "name": "Martyrs' Square", "lat": 33.8964, "lon": 35.5072, "category": "neighborhood", "durationHours": 0.75, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "city"], "neighborhood": "Downtown", "blurb": "Central square and statue marking those killed in the Ottoman period, beside the downtown churches." },
+      { "id": "beirut-national-museum", "name": "National Museum of Beirut", "lat": 33.8782, "lon": 35.5149, "category": "museum", "durationHours": 2, "costUSD": 5, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Museum", "blurb": "Lebanon's main archaeological museum, with Phoenician sarcophagi, mosaics and a basement of tombs." },
+      { "id": "beirut-sursock-museum", "name": "Sursock Museum", "lat": 33.8929, "lon": 35.5162, "category": "museum", "durationHours": 1.5, "costUSD": 8, "bestTime": "afternoon", "tags": ["art", "architecture"], "neighborhood": "Achrafieh", "blurb": "Modern and contemporary art in a restored Ottoman-style mansion with a stairway and garden terrace." },
+      { "id": "beirut-mim-museum", "name": "MIM Mineral Museum", "lat": 33.88, "lon": 35.5142, "category": "museum", "durationHours": 1.5, "costUSD": 12, "bestTime": "afternoon", "tags": ["culture", "family"], "neighborhood": "Achrafieh", "blurb": "Museum of minerals and gems from around the world, on the Saint Joseph University campus." },
+      { "id": "beirut-st-george-cathedral", "name": "St George Maronite Cathedral", "lat": 33.8953, "lon": 35.5053, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Downtown", "blurb": "Baroque-fronted Maronite cathedral of 1894, built next to the Mohammad Al-Amin Mosque." },
+      { "id": "beirut-roman-baths", "name": "Roman Baths", "lat": 33.8969, "lon": 35.5026, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history"], "neighborhood": "Downtown", "blurb": "Ruins of Roman bathhouse and columns, on the edge of the Grand Serail gardens." },
+      { "id": "beirut-gemmayzeh", "name": "Gemmayzeh and Mar Mikhael", "lat": 33.8994, "lon": 35.5247, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["nightlife", "food", "art"], "neighborhood": "Mar Mikhael", "blurb": "Old streets of Ottoman-era houses with bars, cafés and galleries; busiest from dinner onwards." },
+      { "id": "beirut-byblos", "name": "Byblos", "lat": 34.1236, "lon": 35.6519, "category": "landmark", "durationHours": 4, "costUSD": 6, "bestTime": "morning", "tags": ["history", "food", "beach"], "neighborhood": "Byblos", "blurb": "Port town of Crusader castle, Roman ruins and a small harbour, among the oldest continuously inhabited cities." },
+      { "id": "beirut-jeita-grotto", "name": "Jeita Grotto", "lat": 33.9434, "lon": 35.6414, "category": "nature", "durationHours": 3, "costUSD": 18, "bestTime": "morning", "tags": ["nature", "adventure", "family"], "neighborhood": "Jeita", "blurb": "Two limestone caves with an underground river and a stalactite hall; closed in winter for maintenance." },
+      { "id": "beirut-harissa", "name": "Our Lady of Lebanon, Harissa", "lat": 33.9811, "lon": 35.6514, "category": "viewpoint", "durationHours": 2, "costUSD": 3, "bestTime": "afternoon", "tags": ["culture", "photography"], "neighborhood": "Harissa", "blurb": "Hilltop shrine with a bronze statue of Mary, reached by cable car from Jounieh, with Mediterranean views." },
+      { "id": "beirut-baalbek", "name": "Baalbek", "lat": 34.0063, "lon": 36.2073, "category": "landmark", "durationHours": 3, "costUSD": 15, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Bekaa", "blurb": "Roman temple complex of Jupiter and Bacchus with the largest columns in the Roman world, 66 km east." },
+      { "id": "beirut-beiteddine", "name": "Beiteddine Palace", "lat": 33.6962, "lon": 35.5799, "category": "landmark", "durationHours": 2, "costUSD": 12, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Chouf", "blurb": "Early 19th-century Emir's palace in the Chouf mountains, with courtyards and Byzantine mosaics." },
+      { "id": "beirut-sidon-sea-castle", "name": "Sidon Sea Castle", "lat": 33.567, "lon": 35.3711, "category": "landmark", "durationHours": 1.5, "costUSD": 3, "bestTime": "afternoon", "tags": ["history", "food"], "neighborhood": "Sidon", "blurb": "Crusader sea fortress on a causeway beside the old souks and soap museum of Sidon, 39 km south." }
+    ],
+    "tips": [
+      "Check your government's current travel advice before booking, especially for the south and the Bekaa Valley.",
+      "Prices are usually quoted in US dollars; bring small notes and a card, and do not count on cash machines.",
+      "Hire a driver or join a tour for Byblos, Jeita and Baalbek; they lie in different directions and public transport is informal."
+    ]
+  }
+]

@@ -1,0 +1,2080 @@
+{
+ "about": "Where each fact in the 10 cities, each the first in its country, added on 2026-12-21 by branch r16/trip-countries2 came from (logs/2026-12-21-r16-countries2.md), by the same method as data/sources/2026-12-21-r16-countries2.json (and data/sources/2026-12-21-new-cities.json). Coordinates: the primary coordinates of the English Wikipedia article (looked up 50 titles to a request on the action API), or Wikidata P625 where the article has none or there is no English article; a sight with neither was left out. Climate: Open-Meteo Historical Weather API (ERA5 reanalysis) at the city centre, daily maximum temperature averaged per month over 2015-2024; rainy day = at least 1 mm of precipitation, mean days per month. Daily costs: the tiers of an anchor city already in the dataset, scaled by the World Bank price level of private consumption (PA.NUS.PRVT.PP / PA.NUS.FCRF, 2024) of the two countries (factor 1 within one country); the anchor tiers are themselves planning estimates. Sight costs and closing days: the sight's listing on English Wikivoyage (city, district or nearby-town page, read as wikitext at the stated revision; listedPrice is the listing's price field as written), converted to USD at the exchangerate-api.com open rates of 2026-12-21; a quote is used where the price is in the listing text or the page text rather than its price field; 0 for public places with no admission (free public place); otherwise an editorial estimate (estimate). A closing day is recorded only when the listing's hours apply all year. Many listings are old (listingLastEdit), so prices may have risen. Durations, best times, tags, taglines, blurbs and tips are editorial. Verification status per sight is in data/verification/.",
+ "sources": {
+  "priceLevelNote": "The World Bank has no 2024 value of PA.NUS.PRVT.PP for Myanmar, so Yangon was not added. For Lebanon the exchange-rate series is the official rate of 89,500 pounds per dollar.",
+  "climate": "https://open-meteo.com/en/docs/historical-weather-api",
+  "priceLevel": "https://api.worldbank.org/v2/indicator/PA.NUS.PRVT.PP",
+  "exchangeRate": "https://open.er-api.com/v6/latest/USD (exchangerate-api.com, Mon, 21 Dec 2026 00:02:31 +0000)"
+ },
+ "leftOut": {
+  "about": "Candidate Wikipedia titles that were looked up and not used: no article or no coordinates, or too far from the city centre. Candidates not used for other reasons (duplicates, a different place with the same name, a district instead of a sight, or only trimmed to keep 16) are not listed.",
+  "noCoordinates": [
+   "Bock Casemates (luxembourg): no English Wikipedia article under this title",
+   "Place d'Armes, Luxembourg (luxembourg): no English Wikipedia article under this title",
+   "Chemin de la Corniche (luxembourg): no English Wikipedia article under this title",
+   "Dräi Eechelen Museum (luxembourg): no English Wikipedia article under this title",
+   "Luxembourg National Museum of History and Art (luxembourg): no English Wikipedia article under this title",
+   "Church of Saint Michael, Luxembourg (luxembourg): no English Wikipedia article under this title",
+   "St. Michael's Gate (bratislava): no English Wikipedia article under this title",
+   "Church of St. Elisabeth (bratislava): the article has no coordinates and Wikidata has none",
+   "Old Town Hall, Bratislava (bratislava): no English Wikipedia article under this title",
+   "Danubiana Meulensteen Art Museum (bratislava): no English Wikipedia article under this title",
+   "Red Stone Castle (bratislava): no English Wikipedia article under this title",
+   "Old Market Hall, Bratislava (bratislava): no English Wikipedia article under this title",
+   "Cumil (bratislava): the article has no coordinates and Wikidata has none",
+   "Bratislava Main Square (bratislava): no English Wikipedia article under this title",
+   "Reduta Palace (bratislava): no English Wikipedia article under this title",
+   "Old City, Baku (baku): no English Wikipedia article under this title",
+   "Maiden Tower (baku): the article has no coordinates and Wikidata has none",
+   "Fountain Square, Baku (baku): no English Wikipedia article under this title",
+   "Mardakan Castle (baku): the article has no coordinates and Wikidata has none",
+   "Museum of Miniature Books (baku): no English Wikipedia article under this title",
+   "Little Venice, Baku (baku): no English Wikipedia article under this title",
+   "Highland Park, Baku (baku): no English Wikipedia article under this title",
+   "Mud volcano (baku): the article has no coordinates and Wikidata has none",
+   "Qobustan Rock Art Cultural Landscape (baku): no English Wikipedia article under this title",
+   "Zoroastrian Temple (baku): no English Wikipedia article under this title",
+   "Mohammed Mosque, Baku (baku): no English Wikipedia article under this title",
+   "Beirut Corniche (beirut): no English Wikipedia article under this title",
+   "Hamra Street (beirut): the article has no coordinates and Wikidata has none",
+   "Harissa (beirut): the article has no coordinates and Wikidata has none",
+   "Zaitunay Bay (beirut): no English Wikipedia article under this title",
+   "Dar el-Nimer (beirut): no English Wikipedia article under this title",
+   "Cathedral of Saint Elias, Beirut (beirut): no English Wikipedia article under this title",
+   "Sfeir (beirut): the article has no coordinates and Wikidata has none",
+   "Antonine Baths (tunis): no English Wikipedia article under this title",
+   "Cathedral of St. Vincent de Paul, Tunis (tunis): no English Wikipedia article under this title",
+   "Hammamet (tunis): the article has no coordinates and Wikidata has none",
+   "Roman Theatre of Carthage (tunis): no English Wikipedia article under this title",
+   "Punic Ports of Carthage (tunis): no English Wikipedia article under this title",
+   "Tophet of Salammbô (tunis): no English Wikipedia article under this title",
+   "Kasbah of Tunis (tunis): no English Wikipedia article under this title",
+   "Belvédère Park (tunis): no English Wikipedia article under this title",
+   "Dar El Annabi (tunis): no English Wikipedia article under this title",
+   "Temple of Waters (tunis): no English Wikipedia article under this title",
+   "City of Culture (Tunis) (tunis): no English Wikipedia article under this title",
+   "Souk des Chechias (tunis): no English Wikipedia article under this title",
+   "Roman Carthage (tunis): the article has no coordinates and Wikidata has none",
+   "Panfilov Park (almaty): no English Wikipedia article under this title",
+   "Green Bazaar, Almaty (almaty): no English Wikipedia article under this title",
+   "Turgen Gorge (almaty): no English Wikipedia article under this title",
+   "Abay Opera and Ballet Theatre (almaty): no English Wikipedia article under this title",
+   "Kasteyev State Museum of Arts (almaty): no English Wikipedia article under this title",
+   "Independence Monument (Almaty) (almaty): no English Wikipedia article under this title",
+   "Zhibek Zholy Street (almaty): no English Wikipedia article under this title",
+   "Almaty Arbat (almaty): no English Wikipedia article under this title",
+   "Museum of Gold and Precious Metals (almaty): no English Wikipedia article under this title",
+   "Alatau (almaty): the article has no coordinates and Wikidata has none",
+   "Bogd Khan Palace Museum (ulaanbaatar): no English Wikipedia article under this title",
+   "Zanabazar Fine Arts Museum (ulaanbaatar): no English Wikipedia article under this title",
+   "State Department Store (Ulaanbaatar) (ulaanbaatar): no English Wikipedia article under this title",
+   "Dashchoilon Monastery (ulaanbaatar): no English Wikipedia article under this title",
+   "Aryabal Meditation Temple (ulaanbaatar): no English Wikipedia article under this title",
+   "Turtle Rock (Mongolia) (ulaanbaatar): no English Wikipedia article under this title",
+   "National Museum of Natural History (Mongolia) (ulaanbaatar): no English Wikipedia article under this title",
+   "Mongolian State Opera (ulaanbaatar): no English Wikipedia article under this title",
+   "Ulaanbaatar Railway Museum (ulaanbaatar): no English Wikipedia article under this title",
+   "Museum of Mongolian Military History (ulaanbaatar): no English Wikipedia article under this title",
+   "Natsagdorj (ulaanbaatar): the article has no coordinates and Wikidata has none",
+   "Ikh Tenger (ulaanbaatar): no English Wikipedia article under this title",
+   "Basilica of Our Lady of the Angels (san-jose-cr): the article has no coordinates and Wikidata has none",
+   "Jade Museum (san-jose-cr): no English Wikipedia article under this title",
+   "Mercado Central (San José) (san-jose-cr): no English Wikipedia article under this title",
+   "La Paz Waterfall Gardens (san-jose-cr): no English Wikipedia article under this title",
+   "Sarchí (san-jose-cr): the article has no coordinates and Wikidata has none",
+   "Doka Estate (san-jose-cr): no English Wikipedia article under this title",
+   "Turrialba (san-jose-cr): the article has no coordinates and Wikidata has none",
+   "Plaza de la Cultura (San José) (san-jose-cr): no English Wikipedia article under this title",
+   "Parque Morazán (san-jose-cr): no English Wikipedia article under this title",
+   "Church of Ujarrás (san-jose-cr): no English Wikipedia article under this title",
+   "Ruins of Santiago Apóstol Parish (san-jose-cr): no English Wikipedia article under this title",
+   "Costa Rican Art Museum (san-jose-cr): no English Wikipedia article under this title",
+   "Parque Nacional (San José) (san-jose-cr): no English Wikipedia article under this title",
+   "Bajos del Toro (san-jose-cr): no English Wikipedia article under this title",
+   "Central Market, Port Louis (port-louis): no English Wikipedia article under this title",
+   "Fort Adelaide (port-louis): no English Wikipedia article under this title",
+   "Saint Louis Cathedral, Port Louis (port-louis): no English Wikipedia article under this title",
+   "Jummah Mosque, Port Louis (port-louis): no English Wikipedia article under this title",
+   "Casela World of Adventures (port-louis): no English Wikipedia article under this title",
+   "L'Aventure du Sucre (port-louis): no English Wikipedia article under this title",
+   "Domaine des Pailles (port-louis): no English Wikipedia article under this title",
+   "Seven Coloured Earth (port-louis): no English Wikipedia article under this title",
+   "Pereybere (port-louis): no English Wikipedia article under this title",
+   "Mahebourg Naval Museum (port-louis): no English Wikipedia article under this title",
+   "Chamarel Waterfall (port-louis): no English Wikipedia article under this title",
+   "Ile d'Ambre (port-louis): no English Wikipedia article under this title",
+   "Place d'Armes (Port Louis) (port-louis): no English Wikipedia article under this title",
+   "Pamplemousses (port-louis): the article has no coordinates and Wikidata has none",
+   "Mauritius Museum (port-louis): no English Wikipedia article under this title",
+   "Hindu temple (port-louis): the article has no coordinates and Wikidata has none",
+   "Ethnological Museum (Addis Ababa) (addis-ababa): no English Wikipedia article under this title",
+   "Menelik II Palace (addis-ababa): no English Wikipedia article under this title",
+   "Unity Park (Addis Ababa) (addis-ababa): no English Wikipedia article under this title",
+   "Piazza (Addis Ababa) (addis-ababa): no English Wikipedia article under this title",
+   "Adwa Victory Memorial (addis-ababa): no English Wikipedia article under this title",
+   "Gola (addis-ababa): the article has no coordinates and Wikidata has none",
+   "St. Raguel Church (addis-ababa): no English Wikipedia article under this title",
+   "Lion of Judah Monument (addis-ababa): no English Wikipedia article under this title",
+   "Bole (addis-ababa): the article has no coordinates and Wikidata has none",
+   "Ras Mekonnen Bridge (addis-ababa): no English Wikipedia article under this title",
+   "Menagesha (addis-ababa): no English Wikipedia article under this title",
+   "Zuqualla (addis-ababa): no English Wikipedia article under this title",
+   "Lake Hora (addis-ababa): no English Wikipedia article under this title"
+  ],
+  "tooFar": [
+   "Dougga (tunis): 96 km from the centre, the limit is 90",
+   "Bulla Regia (tunis): 130 km from the centre, the limit is 90",
+   "Charyn Canyon (almaty): 174 km from the centre, the limit is 90",
+   "Lake Kaindy (almaty): 126 km from the centre, the limit is 90",
+   "Tuul River (ulaanbaatar): 193 km from the centre, the limit is 90",
+   "Gun-Galuut Nature Reserve (ulaanbaatar): 115 km from the centre, the limit is 90",
+   "Amarbayasgalant Monastery (ulaanbaatar): 219 km from the centre, the limit is 90",
+   "Monteverde (san-jose-cr): 91 km from the centre, the limit is 90"
+  ],
+  "notThePlace": [
+   "Schengen (luxembourg): resolves to Schengen Area, a place 1424 km from the city, so not used",
+   "Grand Bassin (port-louis): resolves to Grand Bassin, a place 9049 km from the city, so not used",
+   "Wenchi (addis-ababa): resolves to Wenchi, a place 4477 km from the city, so not used"
+  ]
+ },
+ "cities": {
+  "luxembourg": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Luxembourg_City",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=49.6114&longitude=6.13&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 321
+   },
+   "dailyCost": {
+    "anchor": "amsterdam",
+    "factor": 1.139
+   },
+   "sights": {
+    "luxembourg-bock-casemates": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bock_(Luxembourg)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "casemate tunnels"
+     }
+    },
+    "luxembourg-grand-ducal-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Grand_Ducal_Palace,_Luxembourg",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "guided summer tour"
+     }
+    },
+    "luxembourg-notre-dame-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Notre-Dame_Cathedral,_Luxembourg",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "luxembourg-place-darmes": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Place_d'Armes_(Luxembourg)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "luxembourg-gelle-fra": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/G%C3%ABlle_Fra",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "luxembourg-adolphe-bridge": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Adolphe_Bridge",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "luxembourg-grund": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1016205",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "luxembourg-neumunster-abbey": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Neum%C3%BCnster_Abbey",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "luxembourg-petrusse": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/P%C3%A9trusse",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "luxembourg-mudam": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/MUDAM",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Luxembourg_(city)",
+      "revision": 5445277,
+      "listing": "MUDAM",
+      "listingLastEdit": null,
+      "listedPrice": "€5",
+      "local": "5 EUR"
+     }
+    },
+    "luxembourg-fort-thungen": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mus%C3%A9e_Dr%C3%A4i_Eechelen",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "museum"
+     }
+    },
+    "luxembourg-villa-vauban": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Villa_Vauban",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "museum"
+     }
+    },
+    "luxembourg-american-cemetery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Luxembourg_American_Cemetery_and_Memorial",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Luxembourg_(city)",
+      "revision": 5445277,
+      "listing": "World War II Luxembourg American Cemetery and Memorial",
+      "listingLastEdit": null,
+      "listedPrice": "Free",
+      "local": "0 EUR"
+     }
+    },
+    "luxembourg-vianden-castle": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Vianden_Castle",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Vianden",
+      "revision": 5446913,
+      "listing": "Vianden Castle",
+      "listingLastEdit": null,
+      "listedPrice": "€6, student €4.50, senior €5, child (6-12) €2, children (<6) free",
+      "local": "6 EUR"
+     }
+    },
+    "luxembourg-clervaux-castle": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Clervaux_Castle",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Clervaux",
+      "revision": 5429283,
+      "listing": "The Family of Man",
+      "listingLastEdit": "2017-05-03",
+      "listedPrice": "€6",
+      "local": "6 EUR",
+      "note": "The Family of Man exhibition in the castle"
+     }
+    },
+    "luxembourg-echternach": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Echternach",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Echternach",
+      "revision": 5462522,
+      "listing": "Basilica of Saint Willibrord",
+      "listingLastEdit": "2016-08-16",
+      "listedPrice": "Free access",
+      "local": "0 EUR",
+      "note": "basilica; the town streets are free"
+     }
+    }
+   }
+  },
+  "bratislava": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Bratislava",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=48.1439&longitude=17.1097&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 152
+   },
+   "dailyCost": {
+    "anchor": "budapest",
+    "factor": 1.14
+   },
+   "sights": {
+    "bratislava-castle": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bratislava_Castle",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bratislava",
+      "revision": 5443182,
+      "listing": "Bratislava Castle",
+      "listingLastEdit": "2026-03-01",
+      "listedPrice": "Adult €14",
+      "local": "14 EUR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Bratislava",
+      "revision": 5443182,
+      "listing": "Bratislava Castle",
+      "listingLastEdit": "2026-03-01",
+      "hours": "Tue-Sun 10:00-18:00"
+     }
+    },
+    "bratislava-old-town": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Old_Town,_Bratislava",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bratislava-st-martins-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/St_Martin's_Cathedral,_Bratislava",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bratislava",
+      "revision": 5443182,
+      "listing": "St. Martin's Cathedral",
+      "listingLastEdit": null,
+      "listedPrice": "Entrance €2",
+      "local": "2 EUR"
+     }
+    },
+    "bratislava-michaels-gate": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Michael's_Gate",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "tower and exhibition"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Bratislava",
+      "revision": 5443182,
+      "listing": "Michael's Gate with Tower",
+      "listingLastEdit": null,
+      "hours": "10:00–18:00, closed Tuesdays"
+     }
+    },
+    "bratislava-old-town-hall": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q439356",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bratislava",
+      "revision": 5443182,
+      "listing": "Old Town Hall",
+      "listingLastEdit": "2026-03-01",
+      "listedPrice": "€8",
+      "local": "8 EUR",
+      "note": "Museum of City History"
+     }
+    },
+    "bratislava-primates-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Primate's_Palace,_Bratislava",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "palace rooms"
+     }
+    },
+    "bratislava-blue-church": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Blue_Church",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bratislava-hviezdoslav-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hviezdoslavovo_n%C3%A1mestie",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bratislava-national-theatre": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Slovak_National_Theatre",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "cheapest ticket; the building is free to see"
+     }
+    },
+    "bratislava-grassalkovich-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Grassalkovich_Palace",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bratislava-most-snp": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Most_SNP",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bratislava",
+      "revision": 5443182,
+      "listing": "SNP Bridge",
+      "listingLastEdit": null,
+      "listedPrice": "Entrance €6.50, but is free of charge if you eat in the restaurant",
+      "local": "6.5 EUR"
+     }
+    },
+    "bratislava-slavin": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1553111",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bratislava-devin-castle": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Dev%C3%ADn_Castle",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bratislava",
+      "revision": 5443182,
+      "listing": "Devín Castle",
+      "listingLastEdit": "2026-02-28",
+      "listedPrice": "€8 April to October, €6 November to March",
+      "local": "8 EUR",
+      "note": "April to October; 6 EUR in winter"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Bratislava",
+      "revision": 5443182,
+      "listing": "Devín Castle",
+      "listingLastEdit": "2026-02-28",
+      "hours": "10:00–16:00, closed Mondays"
+     }
+    },
+    "bratislava-kamzik": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kamz%C3%ADk_TV_Tower",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "observation deck"
+     }
+    },
+    "bratislava-slovak-national-gallery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Slovak_National_Gallery",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "bratislava-cerveny-kamen": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/%C4%8Cerven%C3%BD_Kame%C5%88_Castle",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "guided tour"
+     }
+    }
+   }
+  },
+  "baku": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Baku",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=40.3756&longitude=49.8325&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": -8
+   },
+   "dailyCost": {
+    "anchor": "istanbul",
+    "factor": 0.812
+   },
+   "sights": {
+    "baku-old-city": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Old_City_(Baku)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "baku-maiden-tower": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Maiden_Tower_(Baku)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Baku",
+      "revision": 5450855,
+      "listing": "Maiden's Tower",
+      "listingLastEdit": "2019-10-27",
+      "listedPrice": "Foreigners 15 manat, locals 2 manat",
+      "local": "15 AZN",
+      "note": "foreigners"
+     }
+    },
+    "baku-shirvanshahs-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Palace_of_the_Shirvanshahs",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Baku",
+      "revision": 5450855,
+      "listing": "The Palace of the Shirvan Shahs",
+      "listingLastEdit": "2017-10-09",
+      "listedPrice": "Foreigners 10 manat, locals 2 manat, 2 manat to take photos",
+      "local": "10 AZN",
+      "note": "foreigners"
+     }
+    },
+    "baku-flame-towers": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Flame_Towers",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "baku-boulevard": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Baku_Boulevard",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "baku-heydar-aliyev-center": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Heydar_Aliyev_Center",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "museum halls"
+     }
+    },
+    "baku-carpet-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Azerbaijan_Carpet_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Baku",
+      "revision": 5450855,
+      "listing": "Azerbaijan Carpet Museum",
+      "listingLastEdit": "2026-11-20",
+      "listedPrice": "10 manat",
+      "local": "10 AZN"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Baku",
+      "revision": 5450855,
+      "listing": "Azerbaijan Carpet Museum",
+      "listingLastEdit": "2026-11-20",
+      "hours": "Tue-Fri 10:00-18:00, Sat Sun 10:00-20:00"
+     }
+    },
+    "baku-fountains-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fountains_Square,_Baku",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "baku-museum-modern-art": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Baku_Museum_of_Modern_Art",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "baku-martyrs-lane": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Martyrs'_Lane",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "baku-bibi-heybat": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bibi-Heybat_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Baku",
+      "revision": 5450855,
+      "listing": "Bibi-Heybat Mosque",
+      "listingLastEdit": "2019-10-27",
+      "listedPrice": "Free",
+      "local": "0 AZN"
+     }
+    },
+    "baku-taza-pir": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Taza_Pir_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "baku-funicular": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Baku_Funicular",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Baku",
+      "revision": 5450855,
+      "listing": "Baku Funicular Railroad",
+      "listingLastEdit": "2026-11-18",
+      "listedPrice": "1 manat",
+      "local": "1 AZN"
+     }
+    },
+    "baku-ateshgah": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ateshgah_of_Baku",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "entry; the grounds are outside Baku city"
+     }
+    },
+    "baku-yanar-dag": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Yanar_Dagh",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "entry"
+     }
+    },
+    "baku-gobustan": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Gobustan_State_Historical_and_Cultural_Reserve",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "reserve and museum entry; a guide is extra"
+     }
+    }
+   }
+  },
+  "almaty": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Almaty",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=43.2333&longitude=76.95&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 907
+   },
+   "dailyCost": {
+    "anchor": "istanbul",
+    "factor": 0.981
+   },
+   "sights": {
+    "almaty-ascension-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ascension_Cathedral,_Almaty",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Almaty",
+      "revision": 5448299,
+      "listing": "Ascension Cathedral",
+      "listingLastEdit": "2024-12-27",
+      "listedPrice": "Free",
+      "local": "0 KZT"
+     }
+    },
+    "almaty-panfilov-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Panfilov_Park_(Almaty)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "almaty-republic-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Republic_Square,_Almaty",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "almaty-central-state-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Central_State_Museum_of_Kazakhstan",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Almaty",
+      "revision": 5448299,
+      "listing": "Central State Museum",
+      "listingLastEdit": "2024-12-27",
+      "listedPrice": "Adult 500 tenge",
+      "local": "500 KZT"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Almaty",
+      "revision": 5448299,
+      "listing": "Central State Museum",
+      "listingLastEdit": "2024-12-27",
+      "hours": "Wed-Mon 09:00-18:00"
+     }
+    },
+    "almaty-folk-instruments-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kazakh_Museum_of_Folk_Musical_Instruments",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Almaty",
+      "revision": 5448299,
+      "listing": "Museum of Musical Instruments",
+      "listingLastEdit": "2024-12-27",
+      "listedPrice": "Adult 1500 tenge",
+      "local": "1500 KZT"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Almaty",
+      "revision": 5448299,
+      "listing": "Museum of Musical Instruments",
+      "listingLastEdit": "2024-12-27",
+      "hours": "Tue-Sun 10:00-19:00"
+     }
+    },
+    "almaty-kok-tobe": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/K%C3%B6kt%C3%B6be_(hill)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Almaty",
+      "revision": 5448299,
+      "listing": "Kok-Tobe Park",
+      "listingLastEdit": "2024-12-29",
+      "listedPrice": "Adult return by cable car 10000 tenge, by minibus 3500 tenge",
+      "local": "10000 KZT",
+      "note": "return cable car as listed; the minibus is 3500 KZT"
+     }
+    },
+    "almaty-medeu": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Medeu",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "rink entry; the cable car to Shymbulak is extra"
+     }
+    },
+    "almaty-shymbulak": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Shymbulak",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "gondola from Medeu"
+     }
+    },
+    "almaty-big-almaty-lake": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Big_Almaty_Lake",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "protected-area entry"
+     }
+    },
+    "almaty-first-presidents-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/First_President_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "almaty-central-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Central_Mosque_Almaty",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Almaty",
+      "revision": 5448299,
+      "listing": "Central Mosque",
+      "listingLastEdit": "2024-12-27",
+      "listedPrice": "Free",
+      "local": "0 KZT"
+     }
+    },
+    "almaty-botanical-garden": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Almaty_Botanical_Garden",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "almaty-lake-issyk": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lake_Issyk",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "park entry"
+     }
+    },
+    "almaty-green-bazaar": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q60851906",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "almaty-kasteyev-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/A._Kasteyev_State_Museum_of_Arts",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Almaty",
+      "revision": 5448299,
+      "listing": "Kasteyev Art Museum",
+      "listingLastEdit": "2024-12-27",
+      "listedPrice": "Adult 500 tenge",
+      "local": "500 KZT"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Almaty",
+      "revision": 5448299,
+      "listing": "Kasteyev Art Museum",
+      "listingLastEdit": "2024-12-27",
+      "hours": "Tue-Sun 10:00-18:00"
+     }
+    },
+    "almaty-issyk-kurgan": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Issyk_kurgan",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "museum and mound entry"
+     }
+    }
+   }
+  },
+  "ulaanbaatar": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Ulaanbaatar",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=47.9219&longitude=106.9153&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 1305
+   },
+   "dailyCost": {
+    "anchor": "beijing",
+    "factor": 0.668
+   },
+   "sights": {
+    "ulaanbaatar-gandan-monastery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Gandantegchinlen_Monastery",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Ulaanbaatar",
+      "revision": 5442734,
+      "listing": "Gandantegchinlen Monastery",
+      "listingLastEdit": null,
+      "listedPrice": "4000₮",
+      "local": "4000 MNT"
+     }
+    },
+    "ulaanbaatar-sukhbaatar-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/S%C3%BCkhbaatar_Square",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "ulaanbaatar-government-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Government_Palace_(Mongolia)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "ulaanbaatar-national-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Museum_of_Mongolia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Ulaanbaatar",
+      "revision": 5442734,
+      "listing": "National Museum of Mongolia",
+      "listingLastEdit": "2026-05-29",
+      "listedPrice": "Adult 20,000₮, student 10,000₮, photography fee 12,000₮",
+      "local": "20000 MNT"
+     }
+    },
+    "ulaanbaatar-choijin-lama-temple": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Choijin_Lama_Temple",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Ulaanbaatar",
+      "revision": 5442734,
+      "listing": "Choijin Lama Monastery",
+      "listingLastEdit": null,
+      "listedPrice": "8000₮, students 3000₮, children 1500₮, photography fee 50,000₮",
+      "local": "8000 MNT"
+     }
+    },
+    "ulaanbaatar-bogd-khan-winter-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Winter_Palace_of_the_Bogd_Khan",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Ulaanbaatar",
+      "revision": 5442734,
+      "listing": "Bogd Khan Winter Palace Museum",
+      "listingLastEdit": null,
+      "listedPrice": "Admission 8000₮, 50,000₮ photography fee",
+      "local": "8000 MNT"
+     }
+    },
+    "ulaanbaatar-national-art-gallery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Art_Gallery_of_Mongolia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Ulaanbaatar",
+      "revision": 5442734,
+      "listing": "National Art Gallery of Mongolia",
+      "listingLastEdit": null,
+      "listedPrice": "Admission 2000₮, students 1000₮, children 500₮",
+      "local": "2000 MNT"
+     }
+    },
+    "ulaanbaatar-zanabazar-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fine_Arts_Zanabazar_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Ulaanbaatar",
+      "revision": 5442734,
+      "listing": "The Fine Arts Zanabazar Museum",
+      "listingLastEdit": null,
+      "listedPrice": "Admission 5000₮",
+      "local": "5000 MNT"
+     }
+    },
+    "ulaanbaatar-zaisan-memorial": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Zaisan_Memorial",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "ulaanbaatar-narantuul-market": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Narantuul_Market",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "ulaanbaatar-national-garden-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Garden_Park_(Ulaanbaatar)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "ulaanbaatar-bogd-khan-uul": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bogd_Khan_Mountain",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "park entry"
+     }
+    },
+    "ulaanbaatar-manzushir-monastery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Manjusri_Monastery",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "museum and monastery entry"
+     }
+    },
+    "ulaanbaatar-genghis-khan-statue": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Equestrian_statue_of_Genghis_Khan",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "statue and museum entry"
+     }
+    },
+    "ulaanbaatar-gorkhi-terelj": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Gorkhi-Terelj_National_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "park entry; camps, meals and horses extra"
+     }
+    },
+    "ulaanbaatar-hustai-national-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hustai_National_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "park entry"
+     }
+    }
+   }
+  },
+  "beirut": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Beirut",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=33.8981&longitude=35.5058&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 28
+   },
+   "dailyCost": {
+    "anchor": "istanbul",
+    "factor": 1.53
+   },
+   "sights": {
+    "beirut-raouche": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Raouch%C3%A9",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "beirut-corniche": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Corniche_Beirut",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "beirut-mohammad-al-amin-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Al-Amin_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "beirut-martyrs-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Martyrs'_Square,_Beirut",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "beirut-national-museum": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q2915627",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "beirut-sursock-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sursock_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "beirut-mim-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/MIM_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "beirut-st-george-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Maronite_Cathedral_of_Saint_George,_Beirut",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "beirut-roman-baths": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Roman_Baths,_Beirut",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "beirut-gemmayzeh": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mar_Mikha%C3%ABl",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "beirut-byblos": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Byblos",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "Crusader castle; Wikivoyage lists LL 8000 from 2018, before the currency collapsed, so a current price in US dollars is an estimate"
+     }
+    },
+    "beirut-jeita-grotto": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Jeita_Grotto",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "beirut-harissa": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Harissa-Daraoun",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "cable car"
+     }
+    },
+    "beirut-baalbek": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Baalbek",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "beirut-beiteddine": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Beiteddine_Palace",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "beirut-sidon-sea-castle": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q2918974",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "Wikivoyage lists LL 3000, an undated price from before the currency collapsed"
+     }
+    }
+   }
+  },
+  "tunis": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Tunis",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=36.8064&longitude=10.1817&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 9
+   },
+   "dailyCost": {
+    "anchor": "marrakech",
+    "factor": 0.759
+   },
+   "sights": {
+    "tunis-medina": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q3106527",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tunis-zitouna-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Al-Zaytuna_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "courtyard visit for non-Muslims"
+     }
+    },
+    "tunis-souk-el-attarine": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Souk_El_Attarine",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tunis-bardo-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bardo_National_Museum_(Tunis)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Tunis",
+      "revision": 5460725,
+      "listing": "Bardo Museum",
+      "listingLastEdit": "2018-11-23",
+      "listedPrice": "13 DT",
+      "local": "13 TND"
+     }
+    },
+    "tunis-avenue-bourguiba": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q200425",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tunis-cathedral-vincent-de-paul": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cathedral_of_Saint_Vincent_de_Paul",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tunis-dar-ben-abdallah": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q3015922",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Tunis",
+      "revision": 5460725,
+      "listing": "Dar Ben Abdallah Museum",
+      "listingLastEdit": "2018-11-24",
+      "listedPrice": "5 DT",
+      "local": "5 TND"
+     }
+    },
+    "tunis-tourbet-el-bey": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tourbet_el_Bey",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "tunis-bab-el-bhar": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bab_el_Bhar",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tunis-antonine-baths": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Baths_of_Antoninus",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "multi-site Carthage ticket"
+     }
+    },
+    "tunis-byrsa-hill": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Byrsa",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "Carthage Museum, multi-site ticket"
+     }
+    },
+    "tunis-punic-ports": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Carthage_Punic_Ports",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tunis-tophet": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q3108571",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "multi-site Carthage ticket"
+     }
+    },
+    "tunis-sidi-bou-said": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sidi_Bou_Said",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tunis-ennejma-ezzahra": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ennejma_Ezzahra",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Sidi_Bou_Said",
+      "revision": 5356410,
+      "listing": "Ennejma Ezzahra",
+      "listingLastEdit": "2018-11-18",
+      "listedPrice": "10 DT",
+      "local": "10 TND"
+     }
+    },
+    "tunis-utica": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Utica,_Tunisia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "site entry"
+     }
+    }
+   }
+  },
+  "addis-ababa": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Addis_Ababa",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=9.0358&longitude=38.7525&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 2470
+   },
+   "dailyCost": {
+    "anchor": "nairobi",
+    "factor": 0.901
+   },
+   "sights": {
+    "addis-ababa-merkato": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Addis_Mercato",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "addis-ababa-holy-trinity": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Addis_Ababa",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "addis-ababa-national-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Museum_of_Ethiopia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "addis-ababa-red-terror-museum": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q15856263",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Addis_Ababa",
+      "revision": 5433370,
+      "listing": "\"Red Terror\" Martyrs Memorial Museum",
+      "listingLastEdit": "2020-01-04",
+      "listedPrice": "Donation",
+      "local": "0 ETB",
+      "note": "donation"
+     }
+    },
+    "addis-ababa-meskel-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Meskel_Square",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "addis-ababa-st-george-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Addis_Ababa",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Addis_Ababa",
+      "revision": 5433370,
+      "listing": "St George's Cathedral",
+      "listingLastEdit": "2020-01-04",
+      "listedPrice": "200 birr for museum, another 200 birr or more for a guide for museum and cathedral entry",
+      "local": "200 ETB",
+      "note": "museum entry"
+     }
+    },
+    "addis-ababa-yekatit-12": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Yekatit_12_monument",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "addis-ababa-ethnological-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ethnological_Museum,_Addis_Ababa",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Addis_Ababa",
+      "revision": 5433370,
+      "listing": "Ethnological Museum",
+      "listingLastEdit": "2024-10-22",
+      "listedPrice": "250 birr for adults, 150 birr for students (for foreigners)",
+      "local": "250 ETB"
+     }
+    },
+    "addis-ababa-national-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Palace,_Addis_Ababa",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Addis_Ababa",
+      "revision": 5433370,
+      "listing": "National Palace",
+      "listingLastEdit": null,
+      "listedPrice": "For non-Ethiopians US$10 for entry to the grounds only, US$25 for entry to the grounds and the palace with a guided tour. Payment in both US dollars and birr are accepted, with the daily exchange rate applied. Credit card payments are done in US dollars",
+      "local": "10 USD",
+      "note": "grounds only, non-Ethiopians; the palace tour is US$25"
+     }
+    },
+    "addis-ababa-africa-hall": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Africa_Hall",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "addis-ababa-mount-entoto": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mount_Entoto",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "addis-ababa-entoto-maryam": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q3055125",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "church and museum"
+     }
+    },
+    "addis-ababa-bishoftu": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bishoftu",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "addis-ababa-adadi-mariam": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Adadi_Mariam",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "addis-ababa-tiya": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q6130080",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "addis-ababa-debre-libanos": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Debre_Libanos",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  },
+  "port-louis": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Port_Louis",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-20.1644&longitude=57.5042&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 16
+   },
+   "dailyCost": {
+    "anchor": "cape-town",
+    "factor": 1.021
+   },
+   "sights": {
+    "port-louis-aapravasi-ghat": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Aapravasi_Ghat",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "port-louis-caudan-waterfront": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Caudan_Waterfront",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "port-louis-blue-penny-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Blue_Penny_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "port-louis-champ-de-mars": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Champ_de_Mars_Racecourse",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Port_Louis",
+      "revision": 5464634,
+      "listing": "Champs de Mars",
+      "listingLastEdit": null,
+      "listedPrice": "Free access",
+      "local": "0 MUR"
+     }
+    },
+    "port-louis-natural-history-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Natural_History_Museum,_Port_Louis",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "port-louis-pamplemousses": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sir_Seewoosagur_Ramgoolam_Botanical_Garden",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "garden entry"
+     }
+    },
+    "port-louis-eureka-house": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Eureka_House",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "house museum"
+     }
+    },
+    "port-louis-trou-aux-cerfs": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Trou_aux_Cerfs",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "port-louis-ganga-talao": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ganga_Talao",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "port-louis-chamarel": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Chamarel",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "waterfall and coloured-earth park entry"
+     }
+    },
+    "port-louis-le-morne": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Le_Morne_Brabant",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "guided hike"
+     }
+    },
+    "port-louis-black-river-gorges": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Black_River_Gorges_National_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "port-louis-blue-bay": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q107094318",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "glass-bottom boat or snorkel trip"
+     }
+    },
+    "port-louis-ile-aux-cerfs": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/%C3%8Ele_aux_Cerfs",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "boat trip"
+     }
+    },
+    "port-louis-grand-baie": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Grand_Baie",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "port-louis-mahebourg": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mah%C3%A9bourg",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "san-jose-cr": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/San_Jos%C3%A9,_Costa_Rica",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=9.9325&longitude=-84.08&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 1166
+   },
+   "dailyCost": {
+    "anchor": "panama-city",
+    "factor": 1.246
+   },
+   "sights": {
+    "san-jose-cr-national-theatre": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Theatre_of_Costa_Rica",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "guided visit"
+     }
+    },
+    "san-jose-cr-national-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museo_Nacional_de_Costa_Rica",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/San_Jos%C3%A9_(Costa_Rica)",
+      "revision": 5446470,
+      "listing": "Museo Nacional",
+      "listingLastEdit": "2024-02-04",
+      "listedPrice": "$11/foreigner, $6/foreign student, ₡2500/local",
+      "local": "11 USD"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/San_Jos%C3%A9_(Costa_Rica)",
+      "revision": 5446470,
+      "listing": "Museo Nacional",
+      "listingLastEdit": "2024-02-04",
+      "hours": "Tue-Sat 08:30-16:30, Sun 09:00-16:30"
+     }
+    },
+    "san-jose-cr-gold-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Pre-Columbian_Gold_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/San_Jos%C3%A9_(Costa_Rica)",
+      "revision": 5446470,
+      "listing": "Museo de Oro Precolombino",
+      "listingLastEdit": "2015-01",
+      "listedPrice": "₡5,500/local, US$11/foreigner, ₡4,500/student. It is cheaper to pay in colones here",
+      "local": "11 USD",
+      "note": "foreigner price; the listing dates from 2015"
+     }
+    },
+    "san-jose-cr-mercado-central": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/San_Jos%C3%A9_Central_Market",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "san-jose-cr-museo-arte-costarricense": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Costa_Rican_Museum_of_Art",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "san-jose-cr-jade-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museo_del_Jade",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/San_Jos%C3%A9_(Costa_Rica)",
+      "revision": 5446470,
+      "listing": "Museo del Jade",
+      "listingLastEdit": "2024-01-02",
+      "listedPrice": "US$16/foreigner, $5/local. It is cheaper to pay USD than colones",
+      "local": "16 USD",
+      "note": "foreigner price"
+     }
+    },
+    "san-jose-cr-la-sabana": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/La_Sabana_Metropolitan_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/San_Jos%C3%A9_(Costa_Rica)",
+      "revision": 5446470,
+      "listing": "La Sabana",
+      "listingLastEdit": "2018-08-09",
+      "listedPrice": "$0",
+      "local": "0 USD"
+     }
+    },
+    "san-jose-cr-museo-de-los-ninos": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q5174891",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/San_Jos%C3%A9_(Costa_Rica)",
+      "revision": 5446470,
+      "listing": "Museo de los Niños",
+      "listingLastEdit": "2018-07-06",
+      "listedPrice": "₡600 for adults and ₡300 for children",
+      "local": "600 CRC",
+      "note": "adult price in colones, listed 2018"
+     }
+    },
+    "san-jose-cr-poas-volcano": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Po%C3%A1s_Volcano",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "park entry"
+     }
+    },
+    "san-jose-cr-irazu-volcano": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Iraz%C3%BA_Volcano",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Cartago",
+      "revision": 5396994,
+      "listing": "Volcán Irazú",
+      "listingLastEdit": null,
+      "listedPrice": "US$10",
+      "local": "10 USD"
+     }
+    },
+    "san-jose-cr-braulio-carrillo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Braulio_Carrillo_National_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "park entry; the cable car is a separate ticket"
+     }
+    },
+    "san-jose-cr-lankester-garden": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lankester_Botanical_Garden",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Cartago",
+      "revision": 5396994,
+      "listing": "Lankester Botanical Gardens",
+      "listingLastEdit": null,
+      "listedPrice": "US$7.50",
+      "local": "7.5 USD"
+     }
+    },
+    "san-jose-cr-orosi": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Orosi,_Cartago",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Cartago",
+      "revision": 5396994,
+      "listing": "Iglesia de San José de Orosi",
+      "listingLastEdit": null,
+      "listedPrice": "Free",
+      "local": "0 USD",
+      "note": "church and overlooks are free"
+     }
+    },
+    "san-jose-cr-guayabo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Guayabo_National_Monument",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "monument entry"
+     }
+    },
+    "san-jose-cr-rescate-animal": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Rescate_Wildlife_Rescue_Center",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "wildlife centre entry"
+     }
+    },
+    "san-jose-cr-cerro-de-la-muerte": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cerro_de_la_Muerte",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,338 @@
+[
+  {
+    "id": "baku-old-city",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q344569",
+    "note": "Wikidata Q344569 (P625, for Wikipedia 'Old City (Baku)') (matched by a reviewed alias: 'Old City (Baku)') gives 40.365, 49.836, about 295 m from the file point; Wikidata Q344569: old town, fortification; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "baku-maiden-tower",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Maiden_Tower_(Baku)",
+    "note": "Wikipedia 'Maiden Tower (Baku)' gives 40.3661, 49.8372, about 0 m from the file point; Wikidata Q842822: tower, monument; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "baku-shirvanshahs-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Palace_of_the_Shirvanshahs",
+    "note": "Wikipedia 'Palace of the Shirvanshahs' gives 40.3661, 49.8334, about 5 m from the file point; Wikidata Q338889: palace; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "baku-flame-towers",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Flame_Towers",
+    "note": "Wikipedia 'Flame Towers' gives 40.3594, 49.8267, about 5 m from the file point; Wikidata Q80499: skyscraper; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "baku-boulevard",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Baku_Boulevard",
+    "note": "Wikipedia 'Baku Boulevard' gives 40.36, 49.8371, about 0 m from the file point; Wikidata Q2665945: park, boulevard; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "baku-heydar-aliyev-center",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Heydar_Aliyev_Center",
+    "note": "Wikipedia 'Heydar Aliyev Center' gives 40.3953, 49.8669, about 5 m from the file point; Wikidata Q43928: performing arts center; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "baku-carpet-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Azerbaijan_Carpet_Museum",
+    "note": "Wikipedia 'Azerbaijan Carpet Museum' gives 40.3597, 49.8356, about 5 m from the file point; Wikidata Q1136822: art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "baku-fountains-square",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fountains_Square,_Baku",
+    "note": "Wikipedia 'Fountains Square, Baku' gives 40.3708, 49.8369, about 5 m from the file point; Wikidata Q5474853: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "baku-museum-modern-art",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Baku_Museum_of_Modern_Art",
+    "note": "Wikipedia 'Baku Museum of Modern Art' gives 40.3781, 49.8647, about 5 m from the file point; Wikidata Q1678321: art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "baku-martyrs-lane",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Martyrs'_Lane",
+    "note": "Wikipedia 'Martyrs' Lane' gives 40.3567, 49.8283, about 5 m from the file point; Wikidata Q2664885: cemetery, war memorial, avenue; Wikidata P625 is 175 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "baku-bibi-heybat",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bibi-Heybat_Mosque",
+    "note": "Wikipedia 'Bibi-Heybat Mosque' gives 40.3086, 49.8203, about 0 m from the file point; Wikidata Q856262: mosque, destroyed building or structure; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "baku-taza-pir",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Taza_Pir_Mosque",
+    "note": "Wikipedia 'Taza Pir Mosque' gives 40.3719, 49.8314, about 5 m from the file point; Wikidata Q2096562: mosque; Wikidata P625 is 230 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "baku-funicular",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Baku_Funicular",
+    "note": "Wikipedia 'Baku Funicular' gives 40.3584, 49.8285, about 0 m from the file point; Wikidata Q4075930: funicular; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "baku-ateshgah",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ateshgah_of_Baku",
+    "note": "Wikipedia 'Ateshgah of Baku' gives 40.4154, 50.0086, about 5 m from the file point; Wikidata Q754560: building, religious object, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "baku-yanar-dag",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Yanar_Dagh",
+    "note": "Wikipedia 'Yanar Dagh' (Wikipedia redirects 'Yanar Dag' here) gives 40.5018, 49.8913, about 5 m from the file point; Wikidata Q917489: persistent natural fires; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "baku-gobustan",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Gobustan_State_Historical_and_Cultural_Reserve",
+    "note": "Wikipedia 'Gobustan State Historical and Cultural Reserve' (matched by a reviewed alias: 'Gobustan State Historical and Cultural Reserve') gives 40.125, 49.375, about 0 m from the file point; Wikidata Q318181: conservation area; Wikidata P625 is 2.5 km from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "almaty-ascension-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ascension_Cathedral,_Almaty",
+    "note": "Wikipedia 'Ascension Cathedral, Almaty' gives 43.2588, 76.9532, about 5 m from the file point; Wikidata Q1078589: Eastern Orthodox cathedral, wooden church; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "almaty-panfilov-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Panfilov_Park_(Almaty)",
+    "note": "Wikipedia 'Panfilov Park (Almaty)' gives 43.2589, 76.9531, about 5 m from the file point; Wikidata Q2052602: park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "almaty-republic-square",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Republic_Square,_Almaty",
+    "note": "Wikipedia 'Republic Square, Almaty' gives 43.2383, 76.9453, about 5 m from the file point; Wikidata Q4365743: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "almaty-central-state-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Central_State_Museum_of_Kazakhstan",
+    "note": "Wikipedia 'Central State Museum of Kazakhstan' gives 43.2358, 76.9508, about 5 m from the file point; Wikidata Q190456: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "almaty-folk-instruments-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kazakh_Museum_of_Folk_Musical_Instruments",
+    "note": "Wikipedia 'Kazakh Museum of Folk Musical Instruments' gives 43.2594, 76.9569, about 5 m from the file point; Wikidata Q2498214: national museum, museum building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "almaty-kok-tobe",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/K%C3%B6kt%C3%B6be_(hill)",
+    "note": "Wikipedia 'Köktöbe (hill)' (Wikipedia redirects 'Kok Tobe' here) gives 43.2331, 76.9761, about 5 m from the file point; Wikidata Q1795699: mountain, scenic viewpoint, zakaznik; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "almaty-medeu",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Medeu",
+    "note": "Wikipedia 'Medeu' gives 43.1575, 77.0586, about 0 m from the file point; Wikidata Q864796: sports venue; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "almaty-shymbulak",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Shymbulak",
+    "note": "Wikipedia 'Shymbulak' gives 43.1281, 77.0808, about 5 m from the file point; Wikidata Q2963663: ski resort; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "almaty-big-almaty-lake",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Big_Almaty_Lake",
+    "note": "Wikipedia 'Big Almaty Lake' gives 43.0506, 76.985, about 0 m from the file point; Wikidata Q4092255: lake; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "almaty-first-presidents-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/First_President_Park",
+    "note": "Wikipedia 'First President Park' gives 43.188, 76.887, about 0 m from the file point; Wikidata Q16684909: park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "almaty-central-mosque",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Central_Mosque_Almaty",
+    "note": "Wikipedia 'Central Mosque Almaty' gives 43.2684, 76.9533, about 5 m from the file point; Wikidata Q190682: mosque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "almaty-botanical-garden",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Almaty_Botanical_Garden",
+    "note": "Wikipedia 'Almaty Botanical Garden' gives 43.225, 76.915, about 0 m from the file point; Wikidata Q4062764: park, botanical garden, protected area; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "almaty-lake-issyk",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lake_Issyk",
+    "note": "Wikipedia 'Lake Issyk' gives 43.2531, 77.4847, about 0 m from the file point; Wikidata Q2387908: lake; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "almaty-green-bazaar",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q60851906",
+    "note": "Wikidata Q60851906 (P625, for Wikipedia 'Green Bazaar') gives 43.2637, 76.9535, about 0 m from the file point; Wikidata Q60851906: market, building; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "almaty-kasteyev-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/A._Kasteyev_State_Museum_of_Arts",
+    "note": "Wikipedia 'A. Kasteyev State Museum of Arts' gives 43.2356, 76.9195, about 0 m from the file point; Wikidata Q2324596: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "almaty-issyk-kurgan",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Issyk_kurgan",
+    "note": "Wikipedia 'Issyk kurgan' gives 43.33, 77.6186, about 0 m from the file point; Wikidata Q2605056: burial mound; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "ulaanbaatar-gandan-monastery",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Gandantegchinlen_Monastery",
+    "note": "Wikipedia 'Gandantegchinlen Monastery' gives 47.9231, 106.895, about 5 m from the file point; Wikidata Q965633: Tibetan Buddhist monastery; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "ulaanbaatar-sukhbaatar-square",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/S%C3%BCkhbaatar_Square",
+    "note": "Wikipedia 'Sükhbaatar Square' gives 47.9189, 106.9175, about 0 m from the file point; Wikidata Q1348864: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "ulaanbaatar-government-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Government_Palace_(Mongolia)",
+    "note": "Wikipedia 'Government Palace (Mongolia)' gives 47.9208, 106.9172, about 5 m from the file point; Wikidata Q2370147: building of public administration, public building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "ulaanbaatar-national-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Museum_of_Mongolia",
+    "note": "Wikipedia 'National Museum of Mongolia' gives 47.9208, 106.9154, about 0 m from the file point; Wikidata Q2154176: national museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "ulaanbaatar-choijin-lama-temple",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Choijin_Lama_Temple",
+    "note": "Wikipedia 'Choijin Lama Temple' gives 47.915, 106.9183, about 0 m from the file point; Wikidata Q2093410: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "ulaanbaatar-bogd-khan-winter-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Winter_Palace_of_the_Bogd_Khan",
+    "note": "Wikipedia 'Winter Palace of the Bogd Khan' gives 47.8975, 106.9067, about 0 m from the file point; Wikidata Q1579833: fixed construction; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "ulaanbaatar-national-art-gallery",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Art_Gallery_of_Mongolia",
+    "note": "Wikipedia 'National Art Gallery of Mongolia' gives 47.9197, 106.9212, about 0 m from the file point; Wikidata Q17034485: art gallery; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "ulaanbaatar-zanabazar-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fine_Arts_Zanabazar_Museum",
+    "note": "Wikipedia 'Fine Arts Zanabazar Museum' gives 47.9202, 106.9097, about 0 m from the file point; Wikidata Q2370206: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "ulaanbaatar-zaisan-memorial",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Zaisan_Memorial",
+    "note": "Wikipedia 'Zaisan Memorial' gives 47.8842, 106.9158, about 5 m from the file point; Wikidata Q144444: memorial; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "ulaanbaatar-narantuul-market",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Narantuul_Market",
+    "note": "Wikipedia 'Narantuul Market' gives 47.9092, 106.9481, about 5 m from the file point; Wikidata Q130051111: market; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "ulaanbaatar-national-garden-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Garden_Park_(Ulaanbaatar)",
+    "note": "Wikipedia 'National Garden Park (Ulaanbaatar)' gives 47.9003, 106.9433, about 0 m from the file point; Wikidata Q131416188: urban park, national park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "ulaanbaatar-bogd-khan-uul",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bogd_Khan_Mountain",
+    "note": "Wikipedia 'Bogd Khan Mountain' (Wikipedia redirects 'Bogd Khan Uul' here) gives 47.8039, 106.9864, about 0 m from the file point; Wikidata Q654413: mountain range, mountain; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "ulaanbaatar-manzushir-monastery",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Manjusri_Monastery",
+    "note": "Wikipedia 'Manjusri Monastery' (Wikipedia redirects 'Manzushir Monastery' here) gives 47.7644, 106.9922, about 5 m from the file point; Wikidata Q148612: vihāra; Wikidata P625 is 110 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "ulaanbaatar-genghis-khan-statue",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Equestrian_statue_of_Genghis_Khan",
+    "note": "Wikipedia 'Equestrian statue of Genghis Khan' gives 47.8081, 107.5298, about 5 m from the file point; Wikidata Q1165021: colossal statue, equestrian statue; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "ulaanbaatar-gorkhi-terelj",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Gorkhi-Terelj_National_Park",
+    "note": "Wikipedia 'Gorkhi-Terelj National Park' gives 48.1502, 107.576, about 0 m from the file point; Wikidata Q1266074: national park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "ulaanbaatar-hustai-national-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hustai_National_Park",
+    "note": "Wikipedia 'Hustai National Park' gives 47.765, 105.8783, about 0 m from the file point; Wikidata Q1639106: national park; Wikidata P625 is 7.4 km from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  }
+]

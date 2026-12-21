@@ -1,0 +1,155 @@
+[
+  {
+    "id": "baku",
+    "name": "Baku",
+    "aliases": ["Bakı", "Baki"],
+    "country": "Azerbaijan",
+    "countryCode": "AZ",
+    "region": "asia",
+    "lat": 40.3756,
+    "lon": 49.8325,
+    "timezone": "Asia/Baku",
+    "currency": "AZN",
+    "languages": ["Azerbaijani", "Russian"],
+    "airport": "GYD",
+    "tagline": "Caspian capital of a walled old city, curved glass towers and fire-lit hills.",
+    "tags": ["history", "architecture", "city", "culture", "photography"],
+    "bestMonths": [4, 5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [8, 9, 11, 17, 23, 29, 31, 31, 26, 20, 14, 10],
+      "rainyDays": [7, 5, 7, 5, 6, 2, 2, 2, 3, 8, 9, 8]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 37, "food": 16, "transport": 5, "activities": 16 },
+      "mid": { "stay": 97, "food": 37, "transport": 10, "activities": 41 },
+      "luxury": { "stay": 325, "food": 106, "transport": 37, "activities": 81 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "baku-old-city", "name": "Old City (Icherisheher)", "lat": 40.3667, "lon": 49.8333, "category": "neighborhood", "durationHours": 2.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Icherisheher", "blurb": "Walled medieval quarter of stone lanes, caravanserais and mosques, a UNESCO World Heritage site." },
+      { "id": "baku-maiden-tower", "name": "Maiden Tower", "lat": 40.3661, "lon": 49.8372, "category": "landmark", "durationHours": 1, "costUSD": 9, "bestTime": "morning", "tags": ["history", "photography"], "neighborhood": "Icherisheher", "blurb": "Cylindrical 12th-century tower, the city's symbol, with a museum and a rooftop view of the bay." },
+      { "id": "baku-shirvanshahs-palace", "name": "Palace of the Shirvanshahs", "lat": 40.3661, "lon": 49.8334, "category": "landmark", "durationHours": 1.5, "costUSD": 6, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Icherisheher", "blurb": "15th-century palace complex of the rulers of Shirvan, with a mosque, mausoleum and courtyards." },
+      { "id": "baku-flame-towers", "name": "Flame Towers", "lat": 40.3594, "lon": 49.8267, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "photography"], "neighborhood": "Dagustu Park", "blurb": "Three flame-shaped skyscrapers on the hill that are lit with moving fire patterns after dark." },
+      { "id": "baku-boulevard", "name": "Baku Boulevard", "lat": 40.36, "lon": 49.8371, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["city", "photography", "family"], "neighborhood": "Seaside", "blurb": "Long seaside promenade with parks, a Ferris wheel and Caspian views, popular for evening walks." },
+      { "id": "baku-heydar-aliyev-center", "name": "Heydar Aliyev Center", "lat": 40.3953, "lon": 49.8669, "category": "museum", "durationHours": 2, "costUSD": 12, "bestTime": "afternoon", "tags": ["architecture", "art", "photography"], "neighborhood": "Narimanov", "blurb": "Curving white building by Zaha Hadid with museum halls, exhibitions and a park around it." },
+      { "id": "baku-carpet-museum", "name": "Azerbaijan Carpet Museum", "lat": 40.3597, "lon": 49.8356, "category": "museum", "durationHours": 1.5, "costUSD": 6, "bestTime": "afternoon", "tags": ["culture", "art"], "closedDays": [1], "neighborhood": "Seaside", "blurb": "Museum in a building shaped like a rolled carpet, with weavings from every region of the country." },
+      { "id": "baku-fountains-square", "name": "Fountains Square", "lat": 40.3708, "lon": 49.8369, "category": "neighborhood", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["city", "shopping", "food"], "neighborhood": "Center", "blurb": "Pedestrian square with fountains and cafés, the start of the shopping streets next to the old city." },
+      { "id": "baku-museum-modern-art", "name": "Baku Museum of Modern Art", "lat": 40.3781, "lon": 49.8647, "category": "museum", "durationHours": 1.5, "costUSD": 5, "bestTime": "afternoon", "tags": ["art", "architecture"], "neighborhood": "Seaside", "blurb": "Museum of 20th and 21st century art in a modern building, with Azerbaijani and international works." },
+      { "id": "baku-martyrs-lane", "name": "Martyrs' Lane", "lat": 40.3567, "lon": 49.8283, "category": "viewpoint", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "photography"], "neighborhood": "Dagustu Park", "blurb": "Memorial cemetery and monument on the hill above the bay, with the best view of the harbour." },
+      { "id": "baku-bibi-heybat", "name": "Bibi-Heybat Mosque", "lat": 40.3086, "lon": 49.8203, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Bibiheybat", "blurb": "Mosque of the 1990s rebuilt on a 13th-century shrine, on the south shore of the bay." },
+      { "id": "baku-taza-pir", "name": "Taza Pir Mosque", "lat": 40.3719, "lon": 49.8314, "category": "temple", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Center", "blurb": "19th-century mosque with a pale facade and tall minaret, at the centre of the old city's edge." },
+      { "id": "baku-funicular", "name": "Baku Funicular", "lat": 40.3584, "lon": 49.8285, "category": "experience", "durationHours": 0.5, "costUSD": 1, "bestTime": "afternoon", "tags": ["city", "family"], "neighborhood": "Dagustu Park", "blurb": "Short funicular ride from the boulevard up to Martyrs' Lane and the park above." },
+      { "id": "baku-ateshgah", "name": "Ateshgah of Baku", "lat": 40.4154, "lon": 50.0086, "category": "temple", "durationHours": 1.5, "costUSD": 3, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Surakhani", "blurb": "Pentagonal fire temple of the 17th-18th centuries, visited by Hindu and Zoroastrian pilgrims; 17 km east." },
+      { "id": "baku-yanar-dag", "name": "Yanar Dag", "lat": 40.5018, "lon": 49.8913, "category": "nature", "durationHours": 1, "costUSD": 3, "bestTime": "evening", "tags": ["nature", "photography"], "neighborhood": "Absheron", "blurb": "Natural gas fire burning on a hillside by the Caspian; best after dark; about 15 km north of the centre." },
+      { "id": "baku-gobustan", "name": "Gobustan Reserve", "lat": 40.125, "lon": 49.375, "category": "experience", "durationHours": 4, "costUSD": 10, "bestTime": "morning", "tags": ["history", "adventure", "nature"], "neighborhood": "Gobustan", "blurb": "Rock engravings up to 10,000 years old and small mud volcanoes, about 50 km south-west of Baku." }
+    ],
+    "tips": [
+      "Baku is windy off the Caspian; bring a layer even in spring and autumn.",
+      "Most visitors need an e-visa, applied for online in advance; check the official ASAN portal rather than agents.",
+      "The old town, boulevard and fountain square are all within walking distance; use the metro or a ride-hailing app for Heydar Aliyev Center and Gobustan."
+    ]
+  },
+  {
+    "id": "almaty",
+    "name": "Almaty",
+    "aliases": ["Alma-Ata", "Alma Ata"],
+    "country": "Kazakhstan",
+    "countryCode": "KZ",
+    "region": "asia",
+    "lat": 43.2333,
+    "lon": 76.95,
+    "timezone": "Asia/Almaty",
+    "currency": "KZT",
+    "languages": ["Kazakh", "Russian"],
+    "airport": "ALA",
+    "tagline": "Former capital below snowy peaks, with a wooden cathedral, a green bazaar and ski slopes nearby.",
+    "tags": ["nature", "hiking", "city", "culture", "adventure"],
+    "bestMonths": [4, 5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [-1, 2, 9, 16, 21, 26, 30, 28, 22, 14, 5, 0],
+      "rainyDays": [7, 7, 13, 12, 12, 8, 5, 6, 6, 8, 9, 7]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 44, "food": 20, "transport": 6, "activities": 20 },
+      "mid": { "stay": 118, "food": 44, "transport": 12, "activities": 49 },
+      "luxury": { "stay": 392, "food": 128, "transport": 44, "activities": 98 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "almaty-ascension-cathedral", "name": "Ascension Cathedral (Zenkov)", "lat": 43.2588, "lon": 76.9532, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history", "photography"], "neighborhood": "Panfilov Park", "blurb": "Tall wooden Orthodox cathedral of 1907, painted in pastel colours, built without nails." },
+      { "id": "almaty-panfilov-park", "name": "Panfilov Park", "lat": 43.2589, "lon": 76.9531, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "family", "city"], "neighborhood": "Panfilov Park", "blurb": "Central park with the Soviet war memorial and Eternal Flame, around the cathedral and the museum of folk instruments." },
+      { "id": "almaty-republic-square", "name": "Republic Square", "lat": 43.2383, "lon": 76.9453, "category": "neighborhood", "durationHours": 0.75, "costUSD": 0, "bestTime": "afternoon", "tags": ["city", "history", "photography"], "neighborhood": "Center", "blurb": "Wide square with the Independence Monument, where the city's major events take place." },
+      { "id": "almaty-central-state-museum", "name": "Central State Museum", "lat": 43.2358, "lon": 76.9508, "category": "museum", "durationHours": 2, "costUSD": 1, "bestTime": "afternoon", "tags": ["history", "culture"], "closedDays": [2], "neighborhood": "Samal", "blurb": "Large museum of Kazakh history, archaeology and nomad life, in the Samal district." },
+      { "id": "almaty-folk-instruments-museum", "name": "Museum of Folk Musical Instruments", "lat": 43.2594, "lon": 76.9569, "category": "museum", "durationHours": 1, "costUSD": 3, "bestTime": "afternoon", "tags": ["music", "culture"], "closedDays": [1], "neighborhood": "Panfilov Park", "blurb": "Wooden building in Panfilov Park with dombra, kobyz and other traditional instruments to see and hear." },
+      { "id": "almaty-kok-tobe", "name": "Kok Tobe", "lat": 43.2331, "lon": 76.9761, "category": "viewpoint", "durationHours": 2.5, "costUSD": 22, "bestTime": "evening", "tags": ["photography", "family", "city"], "neighborhood": "Kok Tobe", "blurb": "Hill above the city, reached by cable car, with a TV tower, a small zoo and an evening view of the grid." },
+      { "id": "almaty-medeu", "name": "Medeu", "lat": 43.1575, "lon": 77.0586, "category": "experience", "durationHours": 2, "costUSD": 8, "bestTime": "morning", "tags": ["adventure", "nature"], "neighborhood": "Medeu", "blurb": "High-altitude skating rink in a mountain gorge, 12 km from the centre, with a long staircase and a dam." },
+      { "id": "almaty-shymbulak", "name": "Shymbulak", "lat": 43.1281, "lon": 77.0808, "category": "experience", "durationHours": 4, "costUSD": 25, "bestTime": "morning", "tags": ["adventure", "hiking", "nature"], "neighborhood": "Shymbulak", "blurb": "Ski resort reached by gondola above Medeu; in summer a base for walks above 2,000 m." },
+      { "id": "almaty-big-almaty-lake", "name": "Big Almaty Lake", "lat": 43.0506, "lon": 76.985, "category": "nature", "durationHours": 3, "costUSD": 3, "bestTime": "morning", "tags": ["nature", "hiking", "photography"], "neighborhood": "Ile-Alatau", "blurb": "Turquoise reservoir at 2,500 m in the Ile Alatau mountains, 21 km south, ringed by peaks." },
+      { "id": "almaty-first-presidents-park", "name": "First President's Park", "lat": 43.188, "lon": 76.887, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "family", "city"], "neighborhood": "Almaty", "blurb": "Large green park in the south-west of the city, popular for evening walks." },
+      { "id": "almaty-central-mosque", "name": "Almaty Central Mosque", "lat": 43.2684, "lon": 76.9533, "category": "temple", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "culture"], "neighborhood": "Almaty", "blurb": "Large central mosque of the late 1990s, open to visitors outside prayer times." },
+      { "id": "almaty-botanical-garden", "name": "Almaty Botanical Garden", "lat": 43.225, "lon": 76.915, "category": "nature", "durationHours": 2, "costUSD": 2, "bestTime": "morning", "tags": ["nature", "family"], "neighborhood": "Almaty", "blurb": "Garden with tree collections and quiet paths in the south-west of the city." },
+      { "id": "almaty-lake-issyk", "name": "Lake Issyk", "lat": 43.2531, "lon": 77.4847, "category": "nature", "durationHours": 3, "costUSD": 3, "bestTime": "morning", "tags": ["nature", "hiking", "photography"], "neighborhood": "Issyk", "blurb": "Mountain lake in the Ile Alatau foothills, 43 km east of Almaty, with picnic areas and short walks." },
+      { "id": "almaty-green-bazaar", "name": "Green Bazaar", "lat": 43.2637, "lon": 76.9535, "category": "market", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["food", "shopping", "culture"], "neighborhood": "Center", "blurb": "Covered market for dried fruit, nuts, spices and horse-meat sausage, a first stop for Kazakh food." },
+      { "id": "almaty-kasteyev-museum", "name": "Kasteyev Art Museum", "lat": 43.2356, "lon": 76.9195, "category": "museum", "durationHours": 1.5, "costUSD": 1, "bestTime": "afternoon", "tags": ["art", "culture"], "closedDays": [1], "neighborhood": "Center", "blurb": "Art museum with Kazakh, Russian and Soviet painting and applied art." },
+      { "id": "almaty-issyk-kurgan", "name": "Issyk Kurgan", "lat": 43.33, "lon": 77.6186, "category": "landmark", "durationHours": 2, "costUSD": 3, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Issyk", "blurb": "Saka burial mound where the gold-clad warrior known as the Golden Man was found in 1969; 55 km east." }
+    ],
+    "tips": [
+      "The mountain sights (Medeu, Shymbulak, Big Almaty Lake) are 12 to 21 km uphill: go in the morning, as cloud often builds by afternoon.",
+      "Big Almaty Lake sits at about 2,500 m and is a protected area with a checkpoint; take a passport and warm layers.",
+      "Buses, the metro and a ride-hailing app cover the city; the Green Bazaar is the place to try horse-meat sausage, dried fruit and nuts."
+    ]
+  },
+  {
+    "id": "ulaanbaatar",
+    "name": "Ulaanbaatar",
+    "aliases": ["Ulan Bator", "Ulanbator", "UB"],
+    "country": "Mongolia",
+    "countryCode": "MN",
+    "region": "asia",
+    "lat": 47.9219,
+    "lon": 106.9153,
+    "timezone": "Asia/Ulaanbaatar",
+    "currency": "MNT",
+    "languages": ["Mongolian"],
+    "airport": "UBN",
+    "tagline": "Steppe capital of monasteries and Genghis Khan statues, with ger camps and wild horses outside.",
+    "tags": ["culture", "history", "nature", "adventure", "hiking"],
+    "bestMonths": [6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [-13, -8, 2, 9, 16, 22, 25, 22, 16, 7, -4, -12],
+      "rainyDays": [1, 1, 3, 5, 7, 10, 13, 12, 8, 4, 3, 1]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 27, "food": 10, "transport": 3, "activities": 8 },
+      "mid": { "stay": 73, "food": 27, "transport": 7, "activities": 20 },
+      "luxury": { "stay": 254, "food": 87, "transport": 30, "activities": 60 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "ulaanbaatar-gandan-monastery", "name": "Gandantegchinlen Monastery", "lat": 47.9231, "lon": 106.895, "category": "temple", "durationHours": 1.5, "costUSD": 1, "bestTime": "morning", "tags": ["culture", "history", "photography"], "neighborhood": "Gandan", "blurb": "Working Buddhist monastery with prayer wheels and a tall statue of Migjid Janraisig, the city's main temple." },
+      { "id": "ulaanbaatar-sukhbaatar-square", "name": "Sükhbaatar Square", "lat": 47.9189, "lon": 106.9175, "category": "neighborhood", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "city", "photography"], "neighborhood": "Center", "blurb": "Main city square with Genghis Khan's statue at the Government Palace and views of the skyline." },
+      { "id": "ulaanbaatar-government-palace", "name": "Government Palace", "lat": 47.9208, "lon": 106.9172, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "history", "photography"], "neighborhood": "Center", "blurb": "Palace on the north side of the square, where a monument of Genghis Khan and his sons overlooks the plaza." },
+      { "id": "ulaanbaatar-national-museum", "name": "National Museum of Mongolia", "lat": 47.9208, "lon": 106.9154, "category": "museum", "durationHours": 2, "costUSD": 6, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Center", "blurb": "Museum covering prehistory to the 20th century, with Mongol costume, armour and a Xiongnu gallery." },
+      { "id": "ulaanbaatar-choijin-lama-temple", "name": "Choijin Lama Temple Museum", "lat": 47.915, "lon": 106.9183, "category": "museum", "durationHours": 1, "costUSD": 2, "bestTime": "afternoon", "tags": ["culture", "art", "history"], "neighborhood": "Center", "blurb": "Early 20th-century monastery temple complex turned museum, with masks and Buddhist art among the city's towers." },
+      { "id": "ulaanbaatar-bogd-khan-winter-palace", "name": "Winter Palace of the Bogd Khan", "lat": 47.8975, "lon": 106.9067, "category": "museum", "durationHours": 1.5, "costUSD": 2, "bestTime": "morning", "tags": ["history", "art", "culture"], "neighborhood": "Khan Uul", "blurb": "Home of the last theocratic ruler of Mongolia, with a ger palace and objects from his collection." },
+      { "id": "ulaanbaatar-national-art-gallery", "name": "National Art Gallery", "lat": 47.9197, "lon": 106.9212, "category": "museum", "durationHours": 1.5, "costUSD": 1, "bestTime": "afternoon", "tags": ["art", "culture"], "neighborhood": "Center", "blurb": "Gallery of Mongolian painting and sculpture, from traditional scroll painting to modern work." },
+      { "id": "ulaanbaatar-zanabazar-museum", "name": "Zanabazar Fine Arts Museum", "lat": 47.9202, "lon": 106.9097, "category": "museum", "durationHours": 1.5, "costUSD": 1, "bestTime": "afternoon", "tags": ["art", "culture", "history"], "neighborhood": "Center", "blurb": "Museum of Buddhist art and Mongolian painting, with works attributed to the 17th-century sculptor Zanabazar." },
+      { "id": "ulaanbaatar-zaisan-memorial", "name": "Zaisan Memorial", "lat": 47.8842, "lon": 106.9158, "category": "viewpoint", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["photography", "history", "hiking"], "neighborhood": "Zaisan", "blurb": "Soviet war memorial on a hill south of the centre, with a mosaic and a view over the whole valley, reached by 300 steps." },
+      { "id": "ulaanbaatar-narantuul-market", "name": "Narantuul Market", "lat": 47.9092, "lon": 106.9481, "category": "market", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["shopping", "culture", "food"], "neighborhood": "Narantuul", "blurb": "Huge open-air market (\"Black Market\") for cashmere, felt, saddles and household goods." },
+      { "id": "ulaanbaatar-national-garden-park", "name": "National Garden Park", "lat": 47.9003, "lon": 106.9433, "category": "nature", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "family", "city"], "neighborhood": "Center", "blurb": "Central park with fountains and walkways beside the river, used by families on summer evenings." },
+      { "id": "ulaanbaatar-bogd-khan-uul", "name": "Bogd Khan Uul", "lat": 47.8039, "lon": 106.9864, "category": "nature", "durationHours": 5, "costUSD": 2, "bestTime": "morning", "tags": ["hiking", "nature", "wildlife"], "neighborhood": "Bogd Khan Uul", "blurb": "Forested mountain south of the city, protected since the 18th century, with trails and a monastery." },
+      { "id": "ulaanbaatar-manzushir-monastery", "name": "Manzushir Monastery", "lat": 47.7644, "lon": 106.9922, "category": "temple", "durationHours": 3, "costUSD": 3, "bestTime": "afternoon", "tags": ["history", "hiking", "culture"], "neighborhood": "Manzushir", "blurb": "Ruined 18th-century monastery in a forested valley on Bogd Khan Uul, 18 km south." },
+      { "id": "ulaanbaatar-genghis-khan-statue", "name": "Genghis Khan Statue Complex", "lat": 47.8081, "lon": 107.5298, "category": "landmark", "durationHours": 2, "costUSD": 12, "bestTime": "afternoon", "tags": ["photography", "history"], "neighborhood": "Tsonjin Boldog", "blurb": "Giant stainless-steel equestrian statue with a museum in its base, on the steppe 48 km east." },
+      { "id": "ulaanbaatar-gorkhi-terelj", "name": "Gorkhi-Terelj National Park", "lat": 48.1502, "lon": 107.576, "category": "nature", "durationHours": 8, "costUSD": 4, "bestTime": "morning", "tags": ["nature", "hiking", "adventure"], "neighborhood": "Terelj", "blurb": "Rock formations, rivers and ger camps in a park 55 km east, popular for overnight horse rides and walks." },
+      { "id": "ulaanbaatar-hustai-national-park", "name": "Hustai National Park", "lat": 47.765, "lon": 105.8783, "category": "nature", "durationHours": 8, "costUSD": 5, "bestTime": "morning", "tags": ["wildlife", "nature", "hiking"], "neighborhood": "Hustai", "blurb": "Steppe reserve where Przewalski's wild horses were reintroduced; best at dawn or dusk, 79 km west." }
+    ],
+    "tips": [
+      "Winters are bitterly cold and the city air is poor from coal heating; June to September suits visits and ger-camp stays.",
+      "Book a trip to Terelj or Hustai through a camp or tour operator: roads are rough and public transport does not reach them.",
+      "Traffic is heavy; plan sights on foot around Sükhbaatar Square, and take taxis or a driver for the rest."
+    ]
+  }
+]

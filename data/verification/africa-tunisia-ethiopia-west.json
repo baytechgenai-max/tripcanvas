@@ -1,0 +1,338 @@
+[
+  {
+    "id": "tunis-medina",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q3106527",
+    "note": "Wikidata Q3106527 (P625, for Wikipedia 'Medina of Tunis') gives 36.799, 10.1701, about 5 m from the file point; Wikidata Q3106527: medina quarter, urban area; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "tunis-zitouna-mosque",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Al-Zaytuna_Mosque",
+    "note": "Wikipedia 'Al-Zaytuna Mosque' (Wikipedia redirects 'Zitouna Mosque' here) gives 36.7972, 10.1711, about 0 m from the file point; Wikidata Q1291779: mosque, educational institution; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tunis-souk-el-attarine",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Souk_El_Attarine",
+    "note": "Wikipedia 'Souk El Attarine' gives 36.7976, 10.1711, about 0 m from the file point; Wikidata Q12217367: souq; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "tunis-bardo-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bardo_National_Museum_(Tunis)",
+    "note": "Wikipedia 'Bardo National Museum (Tunis)' gives 36.8094, 10.1344, about 5 m from the file point; Wikidata Q1429003: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tunis-avenue-bourguiba",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q200425",
+    "note": "Wikidata Q200425 (P625, for Wikipedia 'Avenue Habib Bourguiba') gives 36.8, 10.185, about 0 m from the file point; Wikidata Q200425: avenue; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "tunis-cathedral-vincent-de-paul",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cathedral_of_Saint_Vincent_de_Paul",
+    "note": "Wikipedia 'Cathedral of Saint Vincent de Paul' gives 36.8, 10.1789, about 0 m from the file point; Wikidata Q2296514: Catholic cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tunis-dar-ben-abdallah",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q3015922",
+    "note": "Wikidata Q3015922 (P625, for Wikipedia 'Dar Ben Abdallah') gives 36.7943, 10.1716, about 0 m from the file point; Wikidata Q3015922: palace; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tunis-tourbet-el-bey",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tourbet_el_Bey",
+    "note": "Wikipedia 'Tourbet el Bey' gives 36.7937, 10.173, about 5 m from the file point; Wikidata Q3533905: mausoleum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tunis-bab-el-bhar",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bab_el_Bhar",
+    "note": "Wikipedia 'Bab el Bhar' gives 36.7992, 10.1756, about 5 m from the file point; Wikidata Q3033800: city gate; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tunis-antonine-baths",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Baths_of_Antoninus",
+    "note": "Wikipedia 'Baths of Antoninus' (matched by a reviewed alias: 'Baths of Antoninus') gives 36.8543, 10.3351, about 0 m from the file point; Wikidata Q3523842: thermae; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tunis-byrsa-hill",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Byrsa",
+    "note": "Wikipedia 'Byrsa' (matched by a reviewed alias: 'Byrsa') gives 36.8522, 10.3239, about 5 m from the file point; Wikidata Q1018648: hill, Carthaginian archaeological site; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "tunis-punic-ports",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Carthage_Punic_Ports",
+    "note": "Wikipedia 'Carthage Punic Ports' gives 36.8456, 10.3255, about 5 m from the file point; Wikidata Q2743152: port, Carthaginian archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tunis-tophet",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikidata Q3108571 (P625, for Wikipedia 'Carthage tophet') (matched by a reviewed alias: 'Carthage tophet') gives 36.8415, 10.3231, about 0 m from the file point; Wikidata Q3108571: Punic necropolis, sanctuary; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Earlier note (2026-12-21): Wikipedia/Wikidata search (title lookup, \"Tophet of Salammbô Tunis\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Carthage', 'Tanit', 'Bardo National Museum (Tunis)', 'Carthage tophet'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Tophet of Salammbô, Tunis\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "tunis-sidi-bou-said",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sidi_Bou_Said",
+    "note": "Wikipedia 'Sidi Bou Said' gives 36.8717, 10.3472, about 5 m from the file point; Wikidata Q877391: municipality of Tunisia; Wikidata P625 is 590 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "tunis-ennejma-ezzahra",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ennejma_Ezzahra",
+    "note": "Wikipedia 'Ennejma Ezzahra' (matched by a reviewed alias: 'Ennejma Ezzahra') gives 36.8692, 10.3482, about 0 m from the file point; Wikidata Q12194283: palace; Wikidata P625 is 350 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tunis-utica",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Utica,_Tunisia",
+    "note": "Wikipedia 'Utica, Tunisia' gives 37.0569, 10.0619, about 5 m from the file point; Wikidata Q166523: archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "addis-ababa-merkato",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Addis_Mercato",
+    "note": "Wikipedia 'Addis Mercato' (Wikipedia redirects 'Merkato' here) gives 9.0306, 38.7389, about 5 m from the file point; Wikidata Q2920069: market; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "addis-ababa-holy-trinity",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Addis_Ababa",
+    "note": "Wikipedia 'Holy Trinity Cathedral, Addis Ababa' gives 9.0308, 38.7666, about 5 m from the file point; Wikidata Q2599114: Eastern Orthodox cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "addis-ababa-national-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Museum_of_Ethiopia",
+    "note": "Wikipedia 'National Museum of Ethiopia' gives 9.0383, 38.7619, about 5 m from the file point; Wikidata Q2652168: national museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "addis-ababa-red-terror-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q15856263",
+    "note": "Wikidata Q15856263 (P625, for Wikipedia 'Red Terror Martyrs' Memorial Museum') gives 9.0102, 38.7632, about 5 m from the file point; Wikidata Q15856263: museum; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "addis-ababa-meskel-square",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Meskel_Square",
+    "note": "Wikipedia 'Meskel Square' gives 9.0103, 38.7611, about 5 m from the file point; Wikidata Q2915799: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "addis-ababa-st-george-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/St._George's_Cathedral,_Addis_Ababa",
+    "note": "Wikipedia 'St. George's Cathedral, Addis Ababa' gives 9.0367, 38.7514, about 0 m from the file point; Wikidata Q641447: cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "addis-ababa-yekatit-12",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Yekatit_12_monument",
+    "note": "Wikipedia 'Yekatit 12 monument' gives 9.0438, 38.7612, about 5 m from the file point; Wikidata Q2916449: monument; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "addis-ababa-ethnological-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ethnological_Museum,_Addis_Ababa",
+    "note": "Wikipedia 'Ethnological Museum, Addis Ababa' gives 9.0467, 38.7578, about 0 m from the file point; Wikidata Q6585314: ethnographic museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "addis-ababa-national-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Palace,_Addis_Ababa",
+    "note": "Wikipedia 'National Palace, Addis Ababa' gives 9.0165, 38.7605, about 5 m from the file point; Wikidata Q3609008: royal palace, palace, city palace; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "addis-ababa-africa-hall",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Africa_Hall",
+    "note": "Wikipedia 'Africa Hall' gives 9.0147, 38.762, about 0 m from the file point; Wikidata Q2826149: building; Wikidata P625 is 470 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "addis-ababa-mount-entoto",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mount_Entoto",
+    "note": "Wikipedia 'Mount Entoto' gives 9.1156, 38.7722, about 5 m from the file point; Wikidata Q2671162: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "addis-ababa-entoto-maryam",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q3055125",
+    "note": "Wikidata Q3055125 (P625, for Wikipedia 'Entoto Maryam Church') gives 9.0895, 38.7637, about 5 m from the file point; Wikidata Q3055125: church building; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "addis-ababa-bishoftu",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Bishoftu' gives 8.75, 38.9833, about 5 m from the file point; Wikidata Q740499: city, district of Ethiopia; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Earlier note (2026-12-21): Wikipedia/Wikidata search (title lookup, \"Bishoftu crater lakes Addis Ababa\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'List of accidents and incidents involving commercial aircraft', 'Bishoftu', 'Mount Zuqualla', 'Harar Meda Airport'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Bishoftu, Addis Ababa\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "addis-ababa-adadi-mariam",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Adadi_Mariam",
+    "note": "Wikipedia 'Adadi Mariam' gives 8.6302, 38.5025, about 5 m from the file point; Wikidata Q2823879: church building; Wikidata P625 is 485 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "addis-ababa-tiya",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q6130080",
+    "note": "Wikidata Q6130080 (P625, for Wikipedia 'Tiya (archaeological site)') gives 8.4349, 38.6121, about 0 m from the file point; Wikidata Q6130080: archaeological site, stone row, stele; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "addis-ababa-debre-libanos",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Debre_Libanos",
+    "note": "Wikipedia 'Debre Libanos' gives 9.7119, 38.8475, about 5 m from the file point; Wikidata Q2511832: monastery; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "port-louis-aapravasi-ghat",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Aapravasi_Ghat",
+    "note": "Wikipedia 'Aapravasi Ghat' gives -20.1586, 57.5031, about 5 m from the file point; Wikidata Q9276: building complex; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "port-louis-caudan-waterfront",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Caudan_Waterfront",
+    "note": "Wikipedia 'Caudan Waterfront' gives -20.1615, 57.4984, about 5 m from the file point; Wikidata Q2943077: port; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "port-louis-blue-penny-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Blue_Penny_Museum",
+    "note": "Wikipedia 'Blue Penny Museum' gives -20.1609, 57.4975, about 0 m from the file point; Wikidata Q495247: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "port-louis-champ-de-mars",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Champ_de_Mars_Racecourse",
+    "note": "Wikipedia 'Champ de Mars Racecourse' gives -20.1692, 57.5101, about 5 m from the file point; Wikidata Q5069865: horse racing venue; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "port-louis-natural-history-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Natural_History_Museum,_Port_Louis",
+    "note": "Wikipedia 'Natural History Museum, Port Louis' gives -20.1632, 57.5024, about 5 m from the file point; Wikidata Q110288946: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "port-louis-pamplemousses",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sir_Seewoosagur_Ramgoolam_Botanical_Garden",
+    "note": "Wikipedia 'Sir Seewoosagur Ramgoolam Botanical Garden' (matched by a reviewed alias: 'Sir Seewoosagur Ramgoolam Botanical Garden') gives -20.1082, 57.5773, about 5 m from the file point; Wikidata Q931430: botanical garden; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "port-louis-eureka-house",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Eureka_House",
+    "note": "Wikipedia 'Eureka House' gives -20.2185, 57.4975, about 5 m from the file point; Wikidata Q140274997: historic site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "port-louis-trou-aux-cerfs",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Trou_aux_Cerfs",
+    "note": "Wikipedia 'Trou aux Cerfs' gives -20.315, 57.505, about 0 m from the file point; Wikidata Q429442: mountain; Wikidata P625 is 765 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "port-louis-ganga-talao",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ganga_Talao",
+    "note": "Wikipedia 'Ganga Talao' (matched by a reviewed alias: 'Ganga Talao') gives -20.4181, 57.4919, about 5 m from the file point; Wikidata Q2338515: lake; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "port-louis-chamarel",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Chamarel",
+    "note": "Wikipedia 'Chamarel' gives -20.425, 57.3911, about 0 m from the file point; Wikidata Q1060502: human settlement, village; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "port-louis-le-morne",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Le_Morne_Brabant",
+    "note": "Wikipedia 'Le Morne Brabant' gives -20.4519, 57.3283, about 5 m from the file point; Wikidata Q1129992: mountain, kitesurf spot, peninsula; Wikidata P625 is 1.8 km from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "port-louis-black-river-gorges",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Black River Gorges National Park' gives -20.4167, 57.4167, about 5 m from the file point; Wikidata Q2421766: national park; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Black River Gorges National Park, Port Louis\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "port-louis-blue-bay",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikidata Q107094318 (P625, for Wikipedia 'Blue Bay Marine Park') gives -20.4448, 57.7098, about 0 m from the file point; Wikidata Q107094318: marine park; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Blue Bay Marine Park, Port Louis\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "port-louis-ile-aux-cerfs",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/%C3%8Ele_aux_Cerfs",
+    "note": "Wikipedia 'Île aux Cerfs' gives -20.2722, 57.8042, about 5 m from the file point; Wikidata Q292217: island; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "port-louis-grand-baie",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Grand_Baie",
+    "note": "Wikipedia 'Grand Baie' gives -20.0131, 57.5844, about 5 m from the file point; Wikidata Q992154: city, village; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "port-louis-mahebourg",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Mahébourg' gives -20.4, 57.7, about 0 m from the file point; Wikidata Q1291379: human settlement; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Mahébourg, Port Louis\") found no object that names this sight with a matching kind."
+  }
+]

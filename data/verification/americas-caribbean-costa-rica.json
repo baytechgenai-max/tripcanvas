@@ -1,0 +1,114 @@
+[
+  {
+    "id": "san-jose-cr-national-theatre",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Theatre_of_Costa_Rica",
+    "note": "Wikipedia 'National Theatre of Costa Rica' (matched by a reviewed alias: 'National Theatre of Costa Rica') gives 9.9331, -84.077, about 5 m from the file point; Wikidata Q1138822: theatre building, opera house; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "san-jose-cr-national-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museo_Nacional_de_Costa_Rica",
+    "note": "Wikipedia 'Museo Nacional de Costa Rica' (matched by a reviewed alias: 'Museo Nacional de Costa Rica') gives 9.9328, -84.0714, about 5 m from the file point; Wikidata Q1968698: national museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "san-jose-cr-gold-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pre-Columbian_Gold_Museum",
+    "note": "Wikipedia 'Pre-Columbian Gold Museum' gives 9.9335, -84.0768, about 5 m from the file point; Wikidata Q10941394: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "san-jose-cr-mercado-central",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/San_Jos%C3%A9_Central_Market",
+    "note": "Wikipedia 'San José Central Market' gives 9.9347, -84.082, about 5 m from the file point; Wikidata Q7414518: market; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "san-jose-cr-museo-arte-costarricense",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Costa_Rican_Museum_of_Art",
+    "note": "Wikipedia 'Costa Rican Museum of Art' gives 9.9353, -84.0992, about 5 m from the file point; Wikidata Q20022317: art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "san-jose-cr-jade-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museo_del_Jade",
+    "note": "Wikipedia 'Museo del Jade' (matched by a reviewed alias: 'Museo del Jade') gives 9.9364, -84.0736, about 0 m from the file point; Wikidata Q6940563: museum; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "san-jose-cr-la-sabana",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/La_Sabana_Metropolitan_Park",
+    "note": "Wikipedia 'La Sabana Metropolitan Park' gives 9.9356, -84.1042, about 5 m from the file point; Wikidata Q3438120: urban green space; Wikidata P625 is 200 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "san-jose-cr-museo-de-los-ninos",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q5174891",
+    "note": "Wikidata Q5174891 (P625, for Wikipedia 'Costa Rican Center of Science and Culture') (matched by a reviewed alias: 'Costa Rican Center of Science and Culture') gives 9.9411, -84.0802, about 5 m from the file point; Wikidata Q5174891: opera house; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "san-jose-cr-poas-volcano",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1969482",
+    "note": "Wikidata Q1969482 (P625, for Wikipedia 'Poás Volcano') gives 10.1978, -84.2303, about 385 m from the file point; Wikidata Q1969482: stratovolcano, volcanic landform; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "san-jose-cr-irazu-volcano",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Iraz%C3%BA_Volcano",
+    "note": "Wikipedia 'Irazú Volcano' gives 9.9792, -83.8525, about 5 m from the file point; Wikidata Q1672472: volcano; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "san-jose-cr-braulio-carrillo",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Braulio_Carrillo_National_Park",
+    "note": "Wikipedia 'Braulio Carrillo National Park' gives 10.1599, -83.9744, about 5 m from the file point; Wikidata Q1757413: national park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "san-jose-cr-lankester-garden",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lankester_Botanical_Garden",
+    "note": "Wikipedia 'Lankester Botanical Garden' gives 9.8389, -83.8903, about 5 m from the file point; Wikidata Q3369639: botanical garden; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "san-jose-cr-orosi",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Orosi,_Cartago",
+    "note": "Wikipedia 'Orosi, Cartago' (matched by a reviewed alias: 'Orosi, Cartago') gives 9.6874, -83.761, about 5 m from the file point; Wikidata Q1757497: district of Costa Rica; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "san-jose-cr-guayabo",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Guayabo_National_Monument",
+    "note": "Wikipedia 'Guayabo National Monument' gives 9.9727, -83.6907, about 5 m from the file point; Wikidata Q5614364: protected area of Costa Rica, archaeological site; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "san-jose-cr-rescate-animal",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Rescate_Wildlife_Rescue_Center",
+    "note": "Wikipedia 'Rescate Wildlife Rescue Center' gives 10.0123, -84.2756, about 5 m from the file point; Wikidata Q26840408: rescue, sanctuary, nonprofit organization; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "san-jose-cr-cerro-de-la-muerte",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Cerro de la Muerte' gives 9.5667, -83.75, about 5 m from the file point; Wikidata Q4391501: mountain; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Cerro de la Muerte, San José\") found no object that names this sight with a matching kind."
+  }
+]

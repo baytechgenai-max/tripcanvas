@@ -1,0 +1,104 @@
+[
+  {
+    "id": "luxembourg",
+    "name": "Luxembourg City",
+    "aliases": ["Luxembourg", "Lëtzebuerg", "Luxemburg"],
+    "country": "Luxembourg",
+    "countryCode": "LU",
+    "region": "europe",
+    "lat": 49.6114,
+    "lon": 6.13,
+    "timezone": "Europe/Luxembourg",
+    "currency": "EUR",
+    "languages": ["Luxembourgish", "French", "German"],
+    "airport": "LUX",
+    "tagline": "A fortress city on cliffs above two river gorges, with free buses and castles an hour away.",
+    "tags": ["history", "architecture", "city", "hiking", "culture"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [4, 7, 10, 13, 17, 22, 23, 24, 19, 15, 9, 6],
+      "rainyDays": [14, 12, 14, 11, 13, 12, 10, 11, 9, 12, 13, 15]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 114, "food": 40, "transport": 11, "activities": 17 },
+      "mid": { "stay": 251, "food": 80, "transport": 16, "activities": 40 },
+      "luxury": { "stay": 740, "food": 216, "transport": 57, "activities": 114 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "luxembourg-bock-casemates", "name": "Bock Casemates", "lat": 49.6117, "lon": 6.1369, "category": "landmark", "durationHours": 1.5, "costUSD": 8, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Ville Haute", "blurb": "Tunnels cut into the Bock rock under the old castle site, with openings over the Alzette valley." },
+      { "id": "luxembourg-grand-ducal-palace", "name": "Grand Ducal Palace", "lat": 49.6109, "lon": 6.1328, "category": "landmark", "durationHours": 0.75, "costUSD": 10, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Ville Haute", "blurb": "Town palace of the Grand Duke with a Flemish Renaissance front; inside, tours are offered only in some months." },
+      { "id": "luxembourg-notre-dame-cathedral", "name": "Notre-Dame Cathedral", "lat": 49.6097, "lon": 6.1316, "category": "temple", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Ville Haute", "blurb": "Late Gothic church with Renaissance details; the royal crypt lies below the choir." },
+      { "id": "luxembourg-place-darmes", "name": "Place d'Armes", "lat": 49.6111, "lon": 6.1289, "category": "neighborhood", "durationHours": 0.75, "costUSD": 0, "bestTime": "evening", "tags": ["city", "food"], "neighborhood": "Ville Haute", "blurb": "Café square at the heart of the old town, with a bandstand and summer concerts." },
+      { "id": "luxembourg-gelle-fra", "name": "Gëlle Fra", "lat": 49.6094, "lon": 6.1289, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "photography"], "neighborhood": "Ville Haute", "blurb": "The Golden Lady, a war memorial with a gilded figure on an obelisk at the edge of the Pétrusse valley." },
+      { "id": "luxembourg-adolphe-bridge", "name": "Adolphe Bridge", "lat": 49.6083, "lon": 6.127, "category": "viewpoint", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "photography"], "neighborhood": "Ville Haute", "blurb": "Double-arched stone bridge of 1903 over the Pétrusse, with views of the old town and the valley." },
+      { "id": "luxembourg-grund", "name": "Grund", "lat": 49.611, "lon": 6.136, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["food", "nightlife", "history"], "neighborhood": "Grund", "blurb": "Old lower town on the Alzette, below the cliffs, with riverside pubs and the Neumünster Abbey." },
+      { "id": "luxembourg-neumunster-abbey", "name": "Neumünster Abbey", "lat": 49.6103, "lon": 6.1364, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["culture", "history"], "neighborhood": "Grund", "blurb": "Former abbey and prison in the Grund, now a cultural centre with exhibitions and a garden." },
+      { "id": "luxembourg-petrusse", "name": "Pétrusse valley", "lat": 49.6074, "lon": 6.1373, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "hiking"], "neighborhood": "Pétrusse", "blurb": "Green valley under the Adolphe Bridge with paths along the stream and old casemates." },
+      { "id": "luxembourg-mudam", "name": "Mudam", "lat": 49.6171, "lon": 6.1397, "category": "museum", "durationHours": 1.5, "costUSD": 5, "bestTime": "afternoon", "tags": ["art", "architecture"], "neighborhood": "Kirchberg", "blurb": "Museum of contemporary art in a glass-and-stone building by I. M. Pei, built beside the old Fort Thüngen." },
+      { "id": "luxembourg-fort-thungen", "name": "Fort Thüngen and Three Acorns", "lat": 49.6164, "lon": 6.1389, "category": "museum", "durationHours": 1.5, "costUSD": 5, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Kirchberg", "blurb": "Rebuilt 18th-century fort whose towers and museum tell the story of the fortress of Luxembourg." },
+      { "id": "luxembourg-villa-vauban", "name": "Villa Vauban", "lat": 49.6131, "lon": 6.1225, "category": "museum", "durationHours": 1.5, "costUSD": 5, "bestTime": "afternoon", "tags": ["art", "culture"], "neighborhood": "Ville Haute", "blurb": "City art museum in a 19th-century villa set in the Vauban park, with Dutch and French paintings." },
+      { "id": "luxembourg-american-cemetery", "name": "Luxembourg American Cemetery", "lat": 49.6117, "lon": 6.1856, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["history"], "neighborhood": "Hamm", "blurb": "Military cemetery where General George Patton lies among thousands of American soldiers of 1944-45." },
+      { "id": "luxembourg-vianden-castle", "name": "Vianden Castle", "lat": 49.935, "lon": 6.2022, "category": "landmark", "durationHours": 3, "costUSD": 6, "bestTime": "morning", "tags": ["history", "architecture", "family"], "neighborhood": "Vianden", "blurb": "Hilltop castle in the Our valley, restored in the 20th century; 40 minutes by bus from the capital." },
+      { "id": "luxembourg-clervaux-castle", "name": "Clervaux Castle", "lat": 50.0544, "lon": 6.0294, "category": "landmark", "durationHours": 2, "costUSD": 6, "bestTime": "afternoon", "tags": ["history", "art"], "neighborhood": "Clervaux", "blurb": "Castle in the Ardennes town of Clervaux, home of the photo exhibition The Family of Man." },
+      { "id": "luxembourg-echternach", "name": "Echternach", "lat": 49.8117, "lon": 6.4217, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "culture", "hiking"], "neighborhood": "Echternach", "blurb": "Oldest town in the country, built around a medieval abbey; gateway to the Mullerthal hiking trails." }
+    ],
+    "tips": [
+      "Public transport across the whole country is free for everyone, so day trips to Vianden or Echternach cost nothing in fares.",
+      "The old town and the Grund below it are joined by lifts and steep paths: wear shoes with grip, and do the Grund on the way down.",
+      "Hotels and restaurants cost far more than in neighbouring cities; many visitors sleep in Trier or Thionville and come by train."
+    ]
+  },
+  {
+    "id": "bratislava",
+    "name": "Bratislava",
+    "aliases": ["Pressburg", "Pozsony"],
+    "country": "Slovakia",
+    "countryCode": "SK",
+    "region": "europe",
+    "lat": 48.1439,
+    "lon": 17.1097,
+    "timezone": "Europe/Bratislava",
+    "currency": "EUR",
+    "languages": ["Slovak"],
+    "airport": "BTS",
+    "tagline": "A compact Danube capital under a white castle, with a pastel old town and a vineyard hill.",
+    "tags": ["history", "architecture", "food", "city", "budget"],
+    "bestMonths": [4, 5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [4, 8, 12, 16, 20, 26, 28, 28, 22, 16, 10, 5],
+      "rainyDays": [11, 9, 7, 9, 11, 11, 9, 8, 9, 9, 9, 9]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 51, "food": 23, "transport": 7, "activities": 14 },
+      "mid": { "stay": 125, "food": 51, "transport": 11, "activities": 34 },
+      "luxury": { "stay": 365, "food": 137, "transport": 40, "activities": 80 }
+    },
+    "minDays": 1,
+    "idealDays": 2,
+    "pois": [
+      { "id": "bratislava-castle", "name": "Bratislava Castle", "lat": 48.1422, "lon": 17.1, "category": "landmark", "durationHours": 2, "costUSD": 15, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "closedDays": [1], "neighborhood": "Castle Hill", "blurb": "Four-towered castle above the Danube, rebuilt in the 1950s, with history museum rooms and wide views." },
+      { "id": "bratislava-old-town", "name": "Old Town", "lat": 48.1433, "lon": 17.1075, "category": "neighborhood", "durationHours": 2.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "city", "food"], "neighborhood": "Old Town", "blurb": "Pedestrian lanes of Baroque palaces, squares and cafés, with bronze statues at street corners." },
+      { "id": "bratislava-st-martins-cathedral", "name": "St Martin's Cathedral", "lat": 48.1421, "lon": 17.1048, "category": "temple", "durationHours": 0.75, "costUSD": 2, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Old Town", "blurb": "Gothic cathedral where Hungarian kings were crowned between 1563 and 1830." },
+      { "id": "bratislava-michaels-gate", "name": "Michael's Gate", "lat": 48.1451, "lon": 17.1067, "category": "landmark", "durationHours": 0.75, "costUSD": 4, "bestTime": "afternoon", "tags": ["history", "architecture", "photography"], "closedDays": [2], "neighborhood": "Old Town", "blurb": "The last surviving gate of the city walls, with a tower that has a viewing gallery and a museum." },
+      { "id": "bratislava-old-town-hall", "name": "Old Town Hall", "lat": 48.1436, "lon": 17.1089, "category": "museum", "durationHours": 1, "costUSD": 9, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Old Town", "blurb": "Medieval town hall on the Main Square, now the city museum, with a tower viewpoint." },
+      { "id": "bratislava-primates-palace", "name": "Primate's Palace", "lat": 48.1442, "lon": 17.1094, "category": "landmark", "durationHours": 1, "costUSD": 3, "bestTime": "afternoon", "tags": ["history", "architecture", "art"], "neighborhood": "Old Town", "blurb": "Neoclassical palace where the Peace of Pressburg was signed in 1805; its Mirror Hall holds a gallery." },
+      { "id": "bratislava-blue-church", "name": "Blue Church", "lat": 48.1434, "lon": 17.1168, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "photography"], "neighborhood": "Old Town East", "blurb": "Art Nouveau church of St Elizabeth, painted entirely in pale blue, with a blue-glazed roof." },
+      { "id": "bratislava-hviezdoslav-square", "name": "Hviezdoslav Square", "lat": 48.1417, "lon": 17.1083, "category": "neighborhood", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["city", "food", "culture"], "neighborhood": "Old Town", "blurb": "Tree-lined promenade between the National Theatre and the Carlton, with café terraces and fountains." },
+      { "id": "bratislava-national-theatre", "name": "Slovak National Theatre", "lat": 48.1425, "lon": 17.1105, "category": "landmark", "durationHours": 1, "costUSD": 15, "bestTime": "evening", "tags": ["architecture", "culture", "music"], "neighborhood": "Old Town", "blurb": "Neo-Renaissance opera house of 1886 on the square, with ballet and opera on most evenings." },
+      { "id": "bratislava-grassalkovich-palace", "name": "Grassalkovich Palace", "lat": 48.1492, "lon": 17.1078, "category": "landmark", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Old Town North", "blurb": "Rococo palace of 1760, now the seat of the president, with a French garden open to the public." },
+      { "id": "bratislava-most-snp", "name": "UFO Observation Deck", "lat": 48.1384, "lon": 17.1046, "category": "viewpoint", "durationHours": 1, "costUSD": 7, "bestTime": "evening", "tags": ["photography", "architecture", "food"], "neighborhood": "Petržalka", "blurb": "Saucer-shaped restaurant and deck on the pylon of the Most SNP bridge, 95 m above the Danube." },
+      { "id": "bratislava-slavin", "name": "Slavín", "lat": 48.1539, "lon": 17.0997, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "photography"], "neighborhood": "Slavín", "blurb": "Soviet war memorial and cemetery on a hill, with a tall obelisk and a view over the old town." },
+      { "id": "bratislava-devin-castle", "name": "Devín Castle", "lat": 48.1736, "lon": 16.9783, "category": "landmark", "durationHours": 2, "costUSD": 9, "bestTime": "morning", "tags": ["history", "hiking", "photography"], "closedDays": [1], "neighborhood": "Devín", "blurb": "Ruined fortress on a rock where the Morava meets the Danube, former border castle of Great Moravia." },
+      { "id": "bratislava-kamzik", "name": "Kamzík TV Tower", "lat": 48.1825, "lon": 17.0947, "category": "viewpoint", "durationHours": 1.5, "costUSD": 9, "bestTime": "evening", "tags": ["photography", "hiking", "food"], "neighborhood": "Kamzík", "blurb": "TV tower on a forested hill with a viewing deck and restaurant; reached by cable car or bus from the Koliba." },
+      { "id": "bratislava-slovak-national-gallery", "name": "Slovak National Gallery", "lat": 48.14, "lon": 17.1086, "category": "museum", "durationHours": 1.5, "costUSD": 8, "bestTime": "afternoon", "tags": ["art", "culture"], "neighborhood": "Old Town", "blurb": "The national art collection in a former palace and a 1970s extension on the Danube embankment." },
+      { "id": "bratislava-cerveny-kamen", "name": "Červený Kameň Castle", "lat": 48.3917, "lon": 17.3353, "category": "landmark", "durationHours": 2.5, "costUSD": 12, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Častá", "blurb": "Red-roofed castle of the Pálffy family in the Little Carpathians, with guided tours of its interiors; about 30 km away." }
+    ],
+    "tips": [
+      "Vienna is about an hour away by train, so many visitors split a night here between the two capitals.",
+      "The old town is small and mostly pedestrian; the castle hill is a 10-minute climb from the Danube side.",
+      "Slovak wines and local pubs cost much less than in Vienna; try bryndzové halušky, sheep-cheese dumplings, at a traditional restaurant."
+    ]
+  }
+]

@@ -1,0 +1,155 @@
+[
+  {
+    "id": "tunis",
+    "name": "Tunis",
+    "aliases": ["Tunis Medina", "Carthage"],
+    "country": "Tunisia",
+    "countryCode": "TN",
+    "region": "africa",
+    "lat": 36.8064,
+    "lon": 10.1817,
+    "timezone": "Africa/Tunis",
+    "currency": "TND",
+    "languages": ["Arabic", "French"],
+    "airport": "TUN",
+    "tagline": "Medina souks, Roman mosaics, Carthage ruins by the sea and a white-and-blue village.",
+    "tags": ["history", "culture", "food", "architecture", "budget"],
+    "bestMonths": [4, 5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [16, 17, 19, 22, 26, 32, 36, 35, 31, 27, 21, 18],
+      "rainyDays": [6, 7, 9, 6, 6, 3, 0, 3, 5, 7, 9, 7]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 23, "food": 11, "transport": 3, "activities": 8 },
+      "mid": { "stay": 68, "food": 27, "transport": 8, "activities": 19 },
+      "luxury": { "stay": 288, "food": 76, "transport": 30, "activities": 61 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "tunis-medina", "name": "Medina of Tunis", "lat": 36.799, "lon": 10.1701, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["history", "shopping", "culture"], "neighborhood": "Medina", "blurb": "Walled old city of vaulted souks, mosques and merchant houses, a UNESCO World Heritage site." },
+      { "id": "tunis-zitouna-mosque", "name": "Zitouna Mosque", "lat": 36.7972, "lon": 10.1711, "category": "temple", "durationHours": 0.75, "costUSD": 3, "bestTime": "morning", "tags": ["architecture", "history", "culture"], "neighborhood": "Medina", "blurb": "Mosque of the 8th century at the centre of the souks, with a courtyard and a square minaret." },
+      { "id": "tunis-souk-el-attarine", "name": "Souk El Attarine", "lat": 36.7976, "lon": 10.1711, "category": "market", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["shopping", "food", "culture"], "neighborhood": "Medina", "blurb": "Perfume sellers' souk beside the Zitouna Mosque, with arched passages and small stalls." },
+      { "id": "tunis-bardo-museum", "name": "Bardo National Museum", "lat": 36.8094, "lon": 10.1344, "category": "museum", "durationHours": 2.5, "costUSD": 4, "bestTime": "morning", "tags": ["art", "history", "culture"], "neighborhood": "Le Bardo", "blurb": "Former Beylical palace that holds one of the largest collections of Roman mosaics anywhere." },
+      { "id": "tunis-avenue-bourguiba", "name": "Avenue Habib Bourguiba", "lat": 36.8, "lon": 10.185, "category": "neighborhood", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["city", "architecture", "food"], "neighborhood": "Centre Ville", "blurb": "Tree-lined boulevard of cafés and colonial-era buildings between the French Embassy and the medina." },
+      { "id": "tunis-cathedral-vincent-de-paul", "name": "Cathedral of St Vincent de Paul", "lat": 36.8, "lon": 10.1789, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "history"], "neighborhood": "Centre Ville", "blurb": "Neo-Romanesque and Moorish cathedral of 1897 on the Place de l'Indépendance, used for exhibitions." },
+      { "id": "tunis-dar-ben-abdallah", "name": "Dar Ben Abdallah", "lat": 36.7943, "lon": 10.1716, "category": "museum", "durationHours": 1, "costUSD": 2, "bestTime": "afternoon", "tags": ["culture", "architecture"], "neighborhood": "Medina", "blurb": "Restored 18th-century town house that now shows traditional life and crafts of Tunis." },
+      { "id": "tunis-tourbet-el-bey", "name": "Tourbet el Bey", "lat": 36.7937, "lon": 10.173, "category": "landmark", "durationHours": 1, "costUSD": 3, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Medina", "blurb": "Mausoleum of the Husainid beys, with tiled halls, painted ceilings and a pale courtyard." },
+      { "id": "tunis-bab-el-bhar", "name": "Bab el Bhar (Porte de France)", "lat": 36.7992, "lon": 10.1756, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "architecture"], "neighborhood": "Centre Ville", "blurb": "Old city gate at the foot of Avenue Bourguiba, dividing the medina from the French-built new town." },
+      { "id": "tunis-antonine-baths", "name": "Antonine Baths", "lat": 36.8543, "lon": 10.3351, "category": "landmark", "durationHours": 1.5, "costUSD": 5, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Carthage", "blurb": "Ruins of the 2nd-century Roman baths by the sea, with columns and underground vaults; part of Carthage." },
+      { "id": "tunis-byrsa-hill", "name": "Byrsa Hill and Carthage Museum", "lat": 36.8522, "lon": 10.3239, "category": "museum", "durationHours": 2, "costUSD": 5, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Carthage", "blurb": "The citadel of Punic Carthage, with the national museum and a view over the gulf." },
+      { "id": "tunis-punic-ports", "name": "Punic Ports of Carthage", "lat": 36.8456, "lon": 10.3255, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["history"], "neighborhood": "Carthage", "blurb": "Two circular and rectangular harbour basins of ancient Carthage, now shallow lagoons beside the road." },
+      { "id": "tunis-tophet", "name": "Tophet of Salammbô", "lat": 36.8415, "lon": 10.3231, "category": "landmark", "durationHours": 0.75, "costUSD": 5, "bestTime": "afternoon", "tags": ["history"], "neighborhood": "Carthage", "blurb": "Punic sacred burial ground with small stelae, a quiet site near the Punic ports." },
+      { "id": "tunis-sidi-bou-said", "name": "Sidi Bou Said", "lat": 36.8717, "lon": 10.3472, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["photography", "food", "architecture"], "neighborhood": "Sidi Bou Said", "blurb": "Hill village of white houses with blue doors and shutters, above the gulf, with café terraces." },
+      { "id": "tunis-ennejma-ezzahra", "name": "Ennejma Ezzahra Palace", "lat": 36.8692, "lon": 10.3482, "category": "museum", "durationHours": 1.5, "costUSD": 3, "bestTime": "afternoon", "tags": ["architecture", "music", "culture"], "neighborhood": "Sidi Bou Said", "blurb": "Early 20th-century palace of Baron d'Erlanger, now a Centre of Arab and Mediterranean Music." },
+      { "id": "tunis-utica", "name": "Utica", "lat": 37.0569, "lon": 10.0619, "category": "landmark", "durationHours": 2, "costUSD": 4, "bestTime": "morning", "tags": ["history"], "neighborhood": "Utica", "blurb": "Ruins of a Phoenician and Roman port town, older than Carthage, with mosaics; 30 km north-west." }
+    ],
+    "tips": [
+      "Take the TGM light rail from Tunis Marine to Carthage, Sidi Bou Said and La Marsa; it is cheap and runs every 15 minutes.",
+      "The Bardo Museum is among the world's richest for Roman mosaics; arrive when it opens to avoid the tour groups.",
+      "Carthage is a scatter of sites across a suburb, not one park: choose three or four and take a taxi between them."
+    ]
+  },
+  {
+    "id": "addis-ababa",
+    "name": "Addis Ababa",
+    "aliases": ["Addis", "Addis Abeba"],
+    "country": "Ethiopia",
+    "countryCode": "ET",
+    "region": "africa",
+    "lat": 9.0358,
+    "lon": 38.7525,
+    "timezone": "Africa/Addis_Ababa",
+    "currency": "ETB",
+    "languages": ["Amharic", "English"],
+    "airport": "ADD",
+    "tagline": "Highland capital of a huge market, cathedrals and museums, with coffee ceremonies at 2,350 m.",
+    "tags": ["culture", "history", "food", "hiking", "city"],
+    "bestMonths": [10, 11, 12, 1, 2],
+    "climate": {
+      "avgHighC": [22, 23, 23, 23, 22, 21, 19, 19, 19, 20, 21, 21],
+      "rainyDays": [2, 5, 9, 16, 15, 22, 31, 31, 24, 6, 3, 1]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 41, "food": 18, "transport": 7, "activities": 18 },
+      "mid": { "stay": 129, "food": 41, "transport": 23, "activities": 47 },
+      "luxury": { "stay": 527, "food": 117, "transport": 70, "activities": 117 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "addis-ababa-merkato", "name": "Merkato", "lat": 9.0306, "lon": 38.7389, "category": "market", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["shopping", "culture", "food"], "neighborhood": "Merkato", "blurb": "One of the largest open-air markets in Africa, with spice, coffee and clothing districts; go with a guide and keep valuables close." },
+      { "id": "addis-ababa-holy-trinity", "name": "Holy Trinity Cathedral", "lat": 9.0308, "lon": 38.7666, "category": "temple", "durationHours": 1.5, "costUSD": 5, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Arat Kilo", "blurb": "Orthodox cathedral of the 1940s where Haile Selassie and other leaders are buried, with stained glass." },
+      { "id": "addis-ababa-national-museum", "name": "National Museum of Ethiopia", "lat": 9.0383, "lon": 38.7619, "category": "museum", "durationHours": 2, "costUSD": 4, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Arat Kilo", "blurb": "Museum that houses a cast of Lucy (Dinkinesh), the 3.2-million-year-old fossil, with Ethiopian art." },
+      { "id": "addis-ababa-red-terror-museum", "name": "Red Terror Martyrs' Memorial Museum", "lat": 9.0102, "lon": 38.7632, "category": "museum", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Meskel Square", "blurb": "Museum on the violent Derg period of 1977-78, with exhibits from the victims' families." },
+      { "id": "addis-ababa-meskel-square", "name": "Meskel Square", "lat": 9.0103, "lon": 38.7611, "category": "neighborhood", "durationHours": 0.75, "costUSD": 0, "bestTime": "afternoon", "tags": ["city", "culture"], "neighborhood": "Meskel", "blurb": "Large public square in the city centre, venue of the Meskel festival each September." },
+      { "id": "addis-ababa-st-george-cathedral", "name": "St George's Cathedral", "lat": 9.0367, "lon": 38.7514, "category": "temple", "durationHours": 1, "costUSD": 1, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Piazza", "blurb": "Octagonal church of 1896 built to mark the victory over Italy at Adwa, with paintings by Afewerk Tekle." },
+      { "id": "addis-ababa-yekatit-12", "name": "Yekatit 12 Monument", "lat": 9.0438, "lon": 38.7612, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "photography"], "neighborhood": "Sidist Kilo", "blurb": "Obelisk memorial to those killed in the Italian massacre of 1937 in the city." },
+      { "id": "addis-ababa-ethnological-museum", "name": "Ethnological Museum", "lat": 9.0467, "lon": 38.7578, "category": "museum", "durationHours": 1.5, "costUSD": 2, "bestTime": "morning", "tags": ["culture", "history"], "neighborhood": "Sidist Kilo", "blurb": "Museum of Ethiopian peoples and crafts, in the former palace of Haile Selassie on the university campus." },
+      { "id": "addis-ababa-national-palace", "name": "National Palace", "lat": 9.0165, "lon": 38.7605, "category": "landmark", "durationHours": 1.5, "costUSD": 10, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Arat Kilo", "blurb": "Imperial palace compound in the city centre, open to visitors for a grounds-only or guided palace entry." },
+      { "id": "addis-ababa-africa-hall", "name": "Africa Hall", "lat": 9.0147, "lon": 38.762, "category": "landmark", "durationHours": 1, "costUSD": 5, "bestTime": "any", "tags": ["history", "architecture"], "neighborhood": "Kirkos", "blurb": "Headquarters of the UN Economic Commission for Africa, with a large stained-glass window by Afewerk Tekle." },
+      { "id": "addis-ababa-mount-entoto", "name": "Mount Entoto", "lat": 9.1156, "lon": 38.7722, "category": "nature", "durationHours": 3, "costUSD": 2, "bestTime": "morning", "tags": ["hiking", "nature", "photography"], "neighborhood": "Entoto", "blurb": "Eucalyptus-clad mountain north of the city, 9 km away, with views and the first palace of Emperor Menelik." },
+      { "id": "addis-ababa-entoto-maryam", "name": "Entoto Maryam Church", "lat": 9.0895, "lon": 38.7637, "category": "temple", "durationHours": 1, "costUSD": 4, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Entoto", "blurb": "Church of the 1880s on the mountain, with a museum of imperial treasures and a view down to the city." },
+      { "id": "addis-ababa-bishoftu", "name": "Bishoftu", "lat": 8.75, "lon": 38.9833, "category": "neighborhood", "durationHours": 4, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "food", "photography"], "neighborhood": "Bishoftu", "blurb": "Town of crater lakes 41 km south-east, a favourite weekend lunch stop for people from Addis." },
+      { "id": "addis-ababa-adadi-mariam", "name": "Adadi Mariam", "lat": 8.6302, "lon": 38.5025, "category": "temple", "durationHours": 3, "costUSD": 5, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Adadi", "blurb": "Rock-hewn church of the 12th or 13th century in the Gurage hills, 53 km from Addis." },
+      { "id": "addis-ababa-tiya", "name": "Tiya Stelae", "lat": 8.4349, "lon": 38.6121, "category": "landmark", "durationHours": 2.5, "costUSD": 3, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Tiya", "blurb": "UNESCO site of carved stone stelae marking graves, 69 km south on the way to the Rift Valley." },
+      { "id": "addis-ababa-debre-libanos", "name": "Debre Libanos", "lat": 9.7119, "lon": 38.8475, "category": "temple", "durationHours": 4, "costUSD": 5, "bestTime": "morning", "tags": ["history", "culture", "nature"], "neighborhood": "Debre Libanos", "blurb": "Monastery of the 13th century on the edge of the Blue Nile gorge, 76 km north." }
+    ],
+    "tips": [
+      "The city sits at about 2,350 m: take it easy on the first day, and bring a jacket for the evenings.",
+      "The rainy season runs from June to September; October to February is dry and clear.",
+      "Eat injera with wot at a traditional restaurant, and try a coffee ceremony; Tuesdays and Fridays are traditional fasting days with vegetarian menus."
+    ]
+  },
+  {
+    "id": "port-louis",
+    "name": "Port Louis",
+    "aliases": ["Mauritius", "Port-Louis"],
+    "country": "Mauritius",
+    "countryCode": "MU",
+    "region": "africa",
+    "lat": -20.1644,
+    "lon": 57.5042,
+    "timezone": "Indian/Mauritius",
+    "currency": "MUR",
+    "languages": ["English", "French", "Mauritian Creole"],
+    "airport": "MRU",
+    "tagline": "Island capital of markets and heritage sites, with a lily garden, waterfalls and beaches close by.",
+    "tags": ["beach", "nature", "history", "culture", "romance"],
+    "bestMonths": [5, 6, 9, 10, 11],
+    "climate": {
+      "avgHighC": [29, 29, 29, 29, 27, 26, 25, 25, 26, 28, 29, 30],
+      "rainyDays": [24, 22, 21, 17, 11, 7, 8, 8, 7, 10, 13, 19]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 41, "food": 20, "transport": 8, "activities": 15 },
+      "mid": { "stay": 112, "food": 46, "transport": 20, "activities": 41 },
+      "luxury": { "stay": 408, "food": 123, "transport": 61, "activities": 123 }
+    },
+    "minDays": 3,
+    "idealDays": 6,
+    "pois": [
+      { "id": "port-louis-aapravasi-ghat", "name": "Aapravasi Ghat", "lat": -20.1586, "lon": 57.5031, "category": "landmark", "durationHours": 1, "costUSD": 2, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Port Louis", "blurb": "UNESCO site where indentured workers from India landed from the 1830s, with the original landing steps." },
+      { "id": "port-louis-caudan-waterfront", "name": "Caudan Waterfront", "lat": -20.1615, "lon": 57.4984, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["shopping", "food", "city"], "neighborhood": "Port Louis", "blurb": "Harbour-side development of shops, cafés and cinemas, home to the Blue Penny Museum and craft market." },
+      { "id": "port-louis-blue-penny-museum", "name": "Blue Penny Museum", "lat": -20.1609, "lon": 57.4975, "category": "museum", "durationHours": 1.5, "costUSD": 10, "bestTime": "afternoon", "tags": ["history", "culture", "art"], "neighborhood": "Port Louis", "blurb": "Museum with the island's two rare Post Office stamps of 1847 and exhibits on its colonial history." },
+      { "id": "port-louis-champ-de-mars", "name": "Champ de Mars Racecourse", "lat": -20.1692, "lon": 57.5101, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Port Louis", "blurb": "Horse-racing track opened in 1812, among the oldest still in use, at the foot of the Citadel hill." },
+      { "id": "port-louis-natural-history-museum", "name": "Natural History Museum", "lat": -20.1632, "lon": 57.5024, "category": "museum", "durationHours": 1, "costUSD": 2, "bestTime": "afternoon", "tags": ["culture", "family", "wildlife"], "neighborhood": "Port Louis", "blurb": "Small museum with a dodo skeleton cast and other animals of the Mascarene islands." },
+      { "id": "port-louis-pamplemousses", "name": "SSR Botanical Garden, Pamplemousses", "lat": -20.1082, "lon": 57.5773, "category": "nature", "durationHours": 2.5, "costUSD": 5, "bestTime": "morning", "tags": ["nature", "family", "photography"], "neighborhood": "Pamplemousses", "blurb": "Garden of 1767 known for its giant water lilies, palm avenue and giant tortoises; 10 km north." },
+      { "id": "port-louis-eureka-house", "name": "Eureka House", "lat": -20.2185, "lon": 57.4975, "category": "landmark", "durationHours": 1.5, "costUSD": 12, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Moka", "blurb": "Creole mansion of the 1830s in Moka, now a museum with a waterfall walk nearby." },
+      { "id": "port-louis-trou-aux-cerfs", "name": "Trou aux Cerfs", "lat": -20.315, "lon": 57.505, "category": "viewpoint", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "photography"], "neighborhood": "Curepipe", "blurb": "Dormant volcanic crater above Curepipe, with a rim walk and a view across the island." },
+      { "id": "port-louis-ganga-talao", "name": "Grand Bassin (Ganga Talao)", "lat": -20.4181, "lon": 57.4919, "category": "temple", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "photography"], "neighborhood": "Grand Bassin", "blurb": "Crater lake sacred to Hindus, with statues of Shiva and Durga and a pilgrimage each February." },
+      { "id": "port-louis-chamarel", "name": "Chamarel", "lat": -20.425, "lon": 57.3911, "category": "nature", "durationHours": 3, "costUSD": 8, "bestTime": "morning", "tags": ["nature", "photography", "hiking"], "neighborhood": "Chamarel", "blurb": "Village in the south-west with a waterfall, a field of coloured earths and a rum distillery." },
+      { "id": "port-louis-le-morne", "name": "Le Morne Brabant", "lat": -20.4519, "lon": 57.3283, "category": "nature", "durationHours": 4, "costUSD": 25, "bestTime": "morning", "tags": ["hiking", "history", "beach"], "neighborhood": "Le Morne", "blurb": "Basalt mountain on the south-west tip, a UNESCO site tied to escaped slaves, with a guided hike to the top." },
+      { "id": "port-louis-black-river-gorges", "name": "Black River Gorges National Park", "lat": -20.4167, "lon": 57.4167, "category": "nature", "durationHours": 5, "costUSD": 0, "bestTime": "morning", "tags": ["hiking", "wildlife", "nature"], "neighborhood": "Black River", "blurb": "Forest park with waterfalls, trails and endemic birds in the island's southwest highlands." },
+      { "id": "port-louis-blue-bay", "name": "Blue Bay Marine Park", "lat": -20.4448, "lon": 57.7098, "category": "beach", "durationHours": 4, "costUSD": 20, "bestTime": "morning", "tags": ["beach", "nature", "wildlife"], "neighborhood": "Blue Bay", "blurb": "Marine reserve on the south-east coast with clear shallows for snorkelling and glass-bottom boats." },
+      { "id": "port-louis-ile-aux-cerfs", "name": "Île aux Cerfs", "lat": -20.2722, "lon": 57.8042, "category": "beach", "durationHours": 5, "costUSD": 20, "bestTime": "morning", "tags": ["beach", "adventure", "family"], "neighborhood": "Trou d'Eau Douce", "blurb": "Lagoon island on the east coast, reached by boat from Trou d'Eau Douce, with beaches and a golf course." },
+      { "id": "port-louis-grand-baie", "name": "Grand Baie", "lat": -20.0131, "lon": 57.5844, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "evening", "tags": ["beach", "nightlife", "food"], "neighborhood": "Grand Baie", "blurb": "Main resort town of the north, with sheltered waters, restaurants, shops and boat trips." },
+      { "id": "port-louis-mahebourg", "name": "Mahébourg", "lat": -20.4, "lon": 57.7, "category": "neighborhood", "durationHours": 2.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "food", "culture"], "neighborhood": "Mahébourg", "blurb": "Old port town in the south-east with a Monday market and views of the Lion Mountain." }
+    ],
+    "tips": [
+      "Buses link Port Louis to nearly all of the island and cost little, but the island is small enough to hire a car or driver for a day.",
+      "Cyclone season runs from January to March; the island is driest and coolest in the southern winter, May to October.",
+      "Most beaches and resorts are on the north and west coasts; Port Louis itself is for the market, museums and the waterfront."
+    ]
+  }
+]

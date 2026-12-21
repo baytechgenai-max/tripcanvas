@@ -1,0 +1,114 @@
+[
+  {
+    "id": "beirut-raouche",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikidata Q7293719 (P625, for Wikipedia 'Raouché') (matched by a reviewed alias: 'Raouché') gives 33.8875, 35.475, about 895 m from the file point; Wikidata Q7293719: sector; outside the 400 m tolerance. Value left unchanged; needs review. Earlier note (2026-12-21): Wikipedia/Wikidata search (title lookup, \"Pigeon Rocks (Raouché) Beirut\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Beirut', 'Natural arch', 'List of rock formations', 'Raouché'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Pigeon Rocks (Raouché), Beirut\", \"Pigeon Rocks, Beirut\", \"Raouché, Beirut\") found no object that names this sight with a matching kind; turned down: 'Pigeon Rocks' (historic=monument): not a kind of viewpoint."
+  },
+  {
+    "id": "beirut-corniche",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Corniche_Beirut",
+    "note": "Wikipedia 'Corniche Beirut' gives 33.9, 35.4708, about 5 m from the file point; Wikidata Q728168: esplanade; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "beirut-mohammad-al-amin-mosque",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mohammad_Al-Amin_Mosque",
+    "note": "Wikipedia 'Mohammad Al-Amin Mosque' gives 33.895, 35.5064, about 5 m from the file point; Wikidata Q1942724: mosque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "beirut-martyrs-square",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Martyrs'_Square,_Beirut",
+    "note": "Wikipedia 'Martyrs' Square, Beirut' gives 33.8964, 35.5072, about 0 m from the file point; Wikidata Q2919220: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "beirut-national-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2915627",
+    "note": "Wikidata Q2915627 (P625, for Wikipedia 'National Museum of Beirut') gives 33.8782, 35.5149, about 0 m from the file point; Wikidata Q2915627: national museum, archaeological museum; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "beirut-sursock-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sursock_Museum",
+    "note": "Wikipedia 'Sursock Museum' gives 33.8929, 35.5162, about 5 m from the file point; Wikidata Q287360: art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "beirut-mim-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/MIM_Museum",
+    "note": "Wikipedia 'MIM Museum' gives 33.88, 35.5142, about 0 m from the file point; Wikidata Q40888888: mineralogical museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "beirut-st-george-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Maronite_Cathedral_of_Saint_George,_Beirut",
+    "note": "Wikipedia 'Maronite Cathedral of Saint George, Beirut' gives 33.8953, 35.5053, about 5 m from the file point; Wikidata Q7401302: Catholic cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "beirut-roman-baths",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Roman_Baths,_Beirut",
+    "note": "Wikipedia 'Roman Baths, Beirut' gives 33.8969, 35.5026, about 0 m from the file point; Wikidata Q22948573: thermae, archaeological site, ancient Roman structure; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "beirut-gemmayzeh",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mar_Mikha%C3%ABl",
+    "note": "Wikipedia 'Mar Mikhaël' gives 33.8994, 35.5247, about 5 m from the file point; Wikidata Q18352478: sector, village/town/city in Lebanon; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "beirut-byblos",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Byblos",
+    "note": "Wikipedia 'Byblos' gives 34.1236, 35.6519, about 5 m from the file point; Wikidata Q173532: human settlement, archaeological site, city; Wikidata P625 is 795 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "beirut-jeita-grotto",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jeita_Grotto",
+    "note": "Wikipedia 'Jeita Grotto' gives 33.9434, 35.6414, about 5 m from the file point; Wikidata Q1552568: show cave; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "beirut-harissa",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Our_Lady_of_Lebanon",
+    "note": "Wikipedia 'Our Lady of Lebanon' gives 33.9817, 35.6514, about 65 m from the file point; Wikidata Q2898390: shrine; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "beirut-baalbek",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Baalbek",
+    "note": "Wikipedia 'Baalbek' gives 34.0063, 36.2073, about 5 m from the file point; Wikidata Q178835: city, archaeological site, ancient city; Wikidata P625 is 120 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "beirut-beiteddine",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Beiteddine_Palace",
+    "note": "Wikipedia 'Beiteddine Palace' gives 33.6962, 35.5799, about 5 m from the file point; Wikidata Q814899: palace; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "beirut-sidon-sea-castle",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2918974",
+    "note": "Wikidata Q2918974 (P625, for Wikipedia 'Sidon Sea Castle') gives 33.567, 35.3711, about 0 m from the file point; Wikidata Q2918974: castle, crusader castle; within the 400 m tolerance for a single site."
+  }
+]
