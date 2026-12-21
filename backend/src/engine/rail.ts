@@ -15,7 +15,10 @@
 // 6.7 -> 9, Verona-Rome 3 -> 3.4); the last four links were read on Seat61 (2027 timetables), and
 // none is left in UNVERIFIED_RAIL_LINKS (kept for a future link with no source). Twelve links
 // were added later that day with the cities of branch r15 (Hiroshima, Nara, Kanazawa, Hakone, Naples,
-// Valencia, Granada, and the Tsuruga hub), each with its source in the same record. A travel guide or an
+// Valencia, Granada, and the Tsuruga hub), each with its source in the same record. Thirteen more came on
+// 2026-12-22 with the Swiss cities (Zurich, Lucerne, Bern, Interlaken, Geneva): international ones from
+// Seat61 (2027) and Wikivoyage, and the five domestic links no guide times from the official Swiss timetable
+// for a weekday in January 2027 (via transport.opendata.ch), each in the same record. A travel guide or an
 // encyclopedia is not an operator timetable and some statements are years old, so read a sourced
 // time as "agrees with a citable statement", not as today's timetable. Change a link only with a
 // source, and update the record (backend/test/rail.test.ts holds the two in step; see
@@ -95,6 +98,11 @@ export const RAIL_NODES: Readonly<Record<string, LatLon>> = {
   oslo: { lat: 59.9133, lon: 10.7389 },
   ljubljana: { lat: 46.0514, lon: 14.5061 },
   brussels: { lat: 50.8358, lon: 4.336 },
+  zurich: { lat: 47.3744, lon: 8.5411 },
+  lucerne: { lat: 47.0523, lon: 8.3059 },
+  bern: { lat: 46.9481, lon: 7.4475 },
+  interlaken: { lat: 46.6872, lon: 7.8649 },
+  geneva: { lat: 46.2017, lon: 6.1469 },
   // Europe: hubs that are not destinations
   verona: { lat: 45.429, lon: 10.982 },
   frankfurt: { lat: 50.1071, lon: 8.6638 },
@@ -188,6 +196,20 @@ export const RAIL_LINKS: ReadonlyArray<readonly [string, string, number]> = [
   ['ljubljana', 'munich', 6.3],
   ['ljubljana', 'vienna', 6],
   ['ljubljana', 'budapest', 7.5],
+  // Switzerland (r19): the domestic links without a guide figure are timed from the 2027 Swiss timetable
+  ['zurich', 'bern', 0.9],
+  ['zurich', 'lucerne', 0.7],
+  ['zurich', 'geneva', 2.9],
+  ['bern', 'geneva', 1.9],
+  ['bern', 'interlaken', 0.9],
+  ['bern', 'lucerne', 1],
+  ['lucerne', 'interlaken', 1.8], // Luzern-Interlaken Express over the Brunig pass: metre gauge with rack sections
+  ['paris', 'zurich', 4.1],
+  ['paris', 'geneva', 3.2],
+  ['milan', 'zurich', 3.3],
+  ['munich', 'zurich', 3.5],
+  ['frankfurt', 'zurich', 3.9],
+  ['vienna', 'zurich', 7.9],
 ];
 
 /**

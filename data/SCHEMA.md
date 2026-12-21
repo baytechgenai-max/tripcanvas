@@ -138,7 +138,7 @@ sight's price and closing days (the Wikivoyage listing and its last edit, `free 
 `estimate`). The first is `2026-12-21-new-cities.json` (see
 `logs/2026-12-21-r11-new-cities.md`). Validators do not read it; it is the citation record.
 `2026-12-21-r15-cities.json` does the same for the twenty cities added later that day (see
-`logs/2026-12-21-r15-cities.md`). `2026-12-21-r16-countries.json` does the same for the cities, each the first of its country, added after them (see `logs/2026-12-21-r16-countries.md`; it also records why a few sights were left out). `2026-12-21-r16-countries2.json` does the same for the 14 cities, each the first of its country, added after those (see `logs/2026-12-21-r16-countries2.md`). `2026-12-21-rail.json` does the same for the train times (see "Rail timetable" below); unlike the
+`logs/2026-12-21-r15-cities.md`). `2026-12-21-r16-countries.json` does the same for the cities, each the first of its country, added after them (see `logs/2026-12-21-r16-countries.md`; it also records why a few sights were left out). `2026-12-21-r16-countries2.json` does the same for the 14 cities, each the first of its country, added after those (see `logs/2026-12-21-r16-countries2.md`). `2026-12-22-r19-swiss.json` does the same for the five Swiss cities (see `logs/2026-12-22-r19-swiss.md`). `2026-12-21-rail.json` does the same for the train times (see "Rail timetable" below); unlike the
 others, a test (`backend/test/rail.test.ts`) holds the engine's rail graph to it.
 
 ## Rail timetable (in the engine, not in `data/`)
@@ -163,7 +163,13 @@ link is left unsourced (`UNVERIFIED_RAIL_LINKS` in `rail.ts` is empty, and is wh
 without a source goes, with its reason in the record). Twelve links added later that day with the r15 cities (Hiroshima, Nara,
 Kanazawa, Hakone, Naples, Valencia, Granada and the Tsuruga hub, where trains from Kyoto and Osaka
 meet the Hokuriku Shinkansen) are sourced the same way; Kanazawa-Tsuruga is `derived` from two
-stated Tokyo times on the same line. 71 links in all. Four of the sources are Seat61's: Hamburg-Amsterdam
+stated Tokyo times on the same line. Thirteen more came on 2026-12-22 with the first Swiss cities
+(Zurich, Lucerne, Bern, Interlaken, Geneva): Paris-Zurich, Paris-Geneva, Milan-Zurich, Munich-Zurich,
+Frankfurt-Zurich, Vienna-Zurich and Zurich-Geneva from Seat61's 2027 pages or Wikivoyage, Bern-Interlaken
+from Wikivoyage, and the five domestic links no guide times (Zurich-Bern, Zurich-Lucerne, Bern-Geneva,
+Bern-Lucerne, Lucerne-Interlaken) from the official Swiss timetable itself: the fastest direct train on
+Tuesday 12 January 2027, as returned by the public API transport.opendata.ch (the record cites the exact
+request and the train it returned, `kind: "timetable query"`). 84 links in all. Four of the sources are Seat61's: Hamburg-Amsterdam
 (5.3 h against Seat61's "as little as 5h15"; its sample timetable shows direct trains at 4 h 49 min,
 which run only because of trackwork diversions throughout 2027, so they are recorded as disagreeing
 statements), Verona-Florence (1 h 32 min) and Verona-Rome (3 h 21 min, from the page's Frecciarossa
@@ -178,7 +184,7 @@ catch a train. Night trains, seasonal engineering works and cross-border fares a
 and Taiwan, Hong Kong and India have no rail graph.
 
 What the tools say about it: every result's `structuredContent.dataQuality` carries
-`railLinksVerified` and `railLinksTotal` (71 of 71), and its text ends with the same counts. A
+`railLinksVerified` and `railLinksTotal` (84 of 84), and its text ends with the same counts. A
 result with a trip (`plan_trip`, `export_trip`) also carries `trainTimes: { total, verified }`,
 counting each leg that quotes a train time (by train, or a train offered beside a flight), and
 `railTimesVerified` is `true` only when there is at least one and every one runs over sourced links;
@@ -194,7 +200,7 @@ When you check or change a link:
    record. `backend/test/rail.test.ts` fails when the two disagree, or when a link is more than
    15 minutes or 10% off its source.
 3. Run `npm test -w backend`. `backend/test/rail.test.ts` also fails if a link is not positive, is
-   listed twice, joins two networks, runs faster than 320 km/h or slower than 30 km/h, or leaves a
+   listed twice, joins two networks, runs faster than 320 km/h or slower than 25 km/h (Lucerne-Interlaken, a mountain line, runs about 29), or leaves a
    network disconnected; it checks that every pair on a network routes the same both ways (hours,
    distance, and the changes reversed); and it holds 11 reference journeys to ±0.3 h, so a
    deliberate change there needs its expected value updated too.

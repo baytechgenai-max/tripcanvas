@@ -47,6 +47,9 @@ test('time on the rails matches approximate timetables for direct and connecting
     ['paris', 'rome', 11.2, ['Milan']], // via Milan, about 11 h
     ['munich', 'rome', 9.5, ['Verona']], // via Verona: 5.4 h, a change, Verona-Rome 3 h 21 min (Seat61, 2027)
     ['amsterdam', 'copenhagen', 10.9, ['Hamburg']], // via Hamburg, about 10-11 h
+    ['zurich', 'geneva', 2.9, []], // IC 1, 2h53 (Seat61, 2027)
+    ['lucerne', 'geneva', 3.7, ['Bern']], // 1 h to Bern, a change, 1 h 51 min to Geneva (Swiss timetable, 2027)
+    ['interlaken', 'zurich', 2.6, ['Bern']], // Bern-Zurich 0.9 h, a change, Bern-Interlaken 0.9 h (Swiss timetable, 2027)
   ];
   for (const [a, b, hours, via] of reference) {
     const r = railRoute(a, b)!;
@@ -111,10 +114,12 @@ test('every shipped rail city is on the rail graph, at its dataset location', ()
       if (other !== d.id) assert.ok(railRoute(d.id, other), `${d.id} cannot reach ${other} by rail`);
     }
   }
+  // The floor catches a slipped decimal, not a slow line: the slowest real link, Lucerne-Interlaken over
+  // the Brunig pass (metre gauge, rack sections), covers its 53 km straight line at about 29 km/h.
   for (const [a, b, hours] of RAIL_LINKS) {
     assert.ok(RAIL_NODES[a] && RAIL_NODES[b], `link ${a}-${b} names an unknown node`);
     const km = haversineKm(RAIL_NODES[a], RAIL_NODES[b]);
-    assert.ok(hours > 0 && km / hours <= 320 && km / hours >= 30, `link ${a}-${b}: ${hours} h for ${Math.round(km)} km`);
+    assert.ok(hours > 0 && km / hours <= 320 && km / hours >= 25, `link ${a}-${b}: ${hours} h for ${Math.round(km)} km`);
   }
 });
 

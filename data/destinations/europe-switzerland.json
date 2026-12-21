@@ -1,0 +1,246 @@
+[
+  {
+    "id": "zurich",
+    "name": "Zurich",
+    "aliases": ["Zürich", "Zuerich"],
+    "country": "Switzerland",
+    "countryCode": "CH",
+    "region": "europe",
+    "lat": 47.3744,
+    "lon": 8.5411,
+    "timezone": "Europe/Zurich",
+    "currency": "CHF",
+    "languages": ["German"],
+    "airport": "ZRH",
+    "tagline": "Lakeside banking city with a medieval old town, big art museums and mountains on the horizon.",
+    "tags": ["culture", "art", "history", "city", "shopping", "luxury"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [5, 8, 11, 15, 18, 23, 25, 25, 20, 16, 9, 6],
+      "rainyDays": [15, 13, 13, 13, 18, 15, 15, 12, 12, 12, 13, 14]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 99, "food": 50, "transport": 13, "activities": 20 },
+      "mid": { "stay": 298, "food": 108, "transport": 20, "activities": 50 },
+      "luxury": { "stay": 795, "food": 265, "transport": 66, "activities": 132 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "zurich-grossmunster", "name": "Grossmünster", "lat": 47.3701, "lon": 8.544, "category": "landmark", "durationHours": 1, "costUSD": 5, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Altstadt", "blurb": "Twin-towered Romanesque church where Zwingli preached the Reformation; climb a tower for the view over the Limmat." },
+      { "id": "zurich-fraumunster", "name": "Fraumünster", "lat": 47.3697, "lon": 8.5411, "category": "landmark", "durationHours": 0.75, "costUSD": 6, "bestTime": "morning", "tags": ["architecture", "art", "history"], "neighborhood": "Altstadt", "blurb": "Church on the Limmat famous for its five stained-glass windows by Marc Chagall, installed in 1970." },
+      { "id": "zurich-st-peter", "name": "St. Peter", "lat": 47.3711, "lon": 8.5407, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "history"], "neighborhood": "Altstadt", "blurb": "Old parish church whose tower carries one of the largest church clock faces in Europe." },
+      { "id": "zurich-national-museum", "name": "Swiss National Museum", "lat": 47.3792, "lon": 8.5397, "category": "museum", "durationHours": 2.5, "costUSD": 15, "bestTime": "morning", "tags": ["history", "culture", "architecture"], "closedDays": [1], "neighborhood": "Hauptbahnhof", "blurb": "Castle-like museum beside the main station on Swiss history, from prehistory to the present." },
+      { "id": "zurich-kunsthaus", "name": "Kunsthaus Zürich", "lat": 47.3703, "lon": 8.5481, "category": "museum", "durationHours": 2.5, "costUSD": 18, "bestTime": "afternoon", "tags": ["art", "culture"], "closedDays": [1], "neighborhood": "Heimplatz", "blurb": "One of the largest art museums in Switzerland, from medieval painting to Giacometti, Munch and Monet." },
+      { "id": "zurich-bahnhofstrasse", "name": "Bahnhofstrasse", "lat": 47.3714, "lon": 8.5387, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["shopping", "city", "luxury"], "neighborhood": "City", "blurb": "Tree-lined shopping street from the station to the lake, with watchmakers, banks and chocolate shops." },
+      { "id": "zurich-lake-zurich", "name": "Lake Zurich", "lat": 47.2475, "lon": 8.6775, "category": "experience", "durationHours": 2, "costUSD": 30, "bestTime": "afternoon", "tags": ["nature", "photography", "romance"], "neighborhood": "Bürkliplatz", "blurb": "Round trip on a lake steamer or motor boat from Bürkliplatz, past lakeside villages with the Alps beyond." },
+      { "id": "zurich-uetliberg", "name": "Uetliberg", "lat": 47.3494, "lon": 8.4914, "category": "viewpoint", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "hiking", "photography"], "neighborhood": "Uetliberg", "blurb": "The city's own mountain, 870 m, reached by train from the main station, with a lookout tower and ridge walk." },
+      { "id": "zurich-fifa-museum", "name": "FIFA Museum", "lat": 47.3635, "lon": 8.5317, "category": "museum", "durationHours": 2, "costUSD": 28, "bestTime": "afternoon", "tags": ["culture", "family"], "closedDays": [1], "neighborhood": "Enge", "blurb": "Football museum in Enge with the World Cup trophy, shirts from every member nation and interactive games." },
+      { "id": "zurich-zoo", "name": "Zoo Zürich", "lat": 47.385, "lon": 8.5731, "category": "nature", "durationHours": 3, "costUSD": 30, "bestTime": "morning", "tags": ["family", "wildlife"], "neighborhood": "Zürichberg", "blurb": "Large zoo on the Zürichberg, with the Masoala rainforest hall and a vast elephant park." },
+      { "id": "zurich-rietberg", "name": "Museum Rietberg", "lat": 47.3589, "lon": 8.5304, "category": "museum", "durationHours": 2, "costUSD": 18, "bestTime": "afternoon", "tags": ["art", "culture"], "neighborhood": "Enge", "blurb": "Art of Asia, Africa, the Americas and Oceania in villas set in a park above the lake." },
+      { "id": "zurich-lindt", "name": "Lindt Home of Chocolate", "lat": 47.3184, "lon": 8.551, "category": "museum", "durationHours": 2, "costUSD": 17, "bestTime": "morning", "tags": ["food", "family"], "neighborhood": "Kilchberg", "blurb": "Chocolate museum at the Lindt factory in Kilchberg, with a tall chocolate fountain and tastings." },
+      { "id": "zurich-rhine-falls", "name": "Rhine Falls", "lat": 47.6772, "lon": 8.6158, "category": "nature", "durationHours": 4, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "photography", "family"], "neighborhood": "Neuhausen am Rheinfall", "blurb": "The largest waterfall in Europe by volume, 23 m high, an hour north by train; boats run to the rock mid-falls." },
+      { "id": "zurich-einsiedeln-abbey", "name": "Einsiedeln Abbey", "lat": 47.1267, "lon": 8.7515, "category": "landmark", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history", "culture"], "neighborhood": "Einsiedeln", "blurb": "Baroque Benedictine abbey and pilgrimage church with the Black Madonna, in the hills south of the lake." }
+    ],
+    "tips": [
+      "A ZVV day ticket covers trams, buses, S-Bahn trains, the Uetliberg line and the lake boats inside its zones.",
+      "Tap water is good and the old-town fountains are drinkable; fill a bottle instead of buying water at Swiss prices.",
+      "Many museums close on Mondays; check before planning a museum day, and keep Sunday for the lake and the hills."
+    ]
+  },
+  {
+    "id": "lucerne",
+    "name": "Lucerne",
+    "aliases": ["Luzern", "Lake Lucerne", "Pilatus", "Rigi", "Titlis"],
+    "country": "Switzerland",
+    "countryCode": "CH",
+    "region": "europe",
+    "lat": 47.0523,
+    "lon": 8.3059,
+    "timezone": "Europe/Zurich",
+    "currency": "CHF",
+    "languages": ["German"],
+    "airport": "ZRH",
+    "tagline": "Covered wooden bridges and a painted old town on a lake ringed by mountains.",
+    "tags": ["nature", "history", "architecture", "photography", "hiking", "family"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [5, 8, 11, 14, 18, 23, 25, 24, 20, 15, 9, 6],
+      "rainyDays": [16, 13, 14, 14, 18, 16, 17, 15, 14, 14, 14, 14]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 99, "food": 50, "transport": 13, "activities": 20 },
+      "mid": { "stay": 298, "food": 108, "transport": 20, "activities": 50 },
+      "luxury": { "stay": 795, "food": 265, "transport": 66, "activities": 132 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "lucerne-chapel-bridge", "name": "Chapel Bridge", "lat": 47.0517, "lon": 8.3075, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history", "photography"], "neighborhood": "Altstadt", "blurb": "Covered wooden bridge of the 14th century across the Reuss, with painted gable panels and the stone Water Tower." },
+      { "id": "lucerne-lion-monument", "name": "Lion Monument", "lat": 47.0583, "lon": 8.3106, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "art"], "neighborhood": "Wesemlin", "blurb": "Dying lion carved into a sandstone cliff in 1821 to remember the Swiss Guards killed in Paris in 1792." },
+      { "id": "lucerne-transport-museum", "name": "Swiss Museum of Transport", "lat": 47.0528, "lon": 8.3358, "category": "museum", "durationHours": 4, "costUSD": 37, "bestTime": "morning", "tags": ["family", "history"], "neighborhood": "Lido", "blurb": "Large museum of trains, planes, ships and cars by the lake, with a planetarium and simulators." },
+      { "id": "lucerne-pilatus", "name": "Mount Pilatus", "lat": 46.9739, "lon": 8.2411, "category": "viewpoint", "durationHours": 5, "costUSD": 80, "bestTime": "morning", "tags": ["nature", "hiking", "photography"], "neighborhood": "Pilatus", "blurb": "Rugged summit above the lake, reached by the world's steepest cogwheel railway in summer or by cable car." },
+      { "id": "lucerne-rigi", "name": "Rigi", "lat": 47.0567, "lon": 8.4856, "category": "viewpoint", "durationHours": 5, "costUSD": 75, "bestTime": "morning", "tags": ["nature", "hiking", "photography"], "neighborhood": "Rigi", "blurb": "The \"queen of the mountains\", climbed by Europe's oldest mountain railway from Vitznau, with views over many lakes." },
+      { "id": "lucerne-jesuit-church", "name": "Jesuit Church", "lat": 47.051, "lon": 8.305, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "history"], "neighborhood": "Altstadt", "blurb": "Baroque church of the 1660s on the river bank, white and gold inside, the first large baroque church in Switzerland." },
+      { "id": "lucerne-spreuer-bridge", "name": "Spreuer Bridge", "lat": 47.052, "lon": 8.3018, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "history"], "neighborhood": "Altstadt", "blurb": "The second covered bridge over the Reuss, hung with a cycle of Dance of Death paintings from the 17th century." },
+      { "id": "lucerne-bourbaki-panorama", "name": "Bourbaki Panorama", "lat": 47.057, "lon": 8.3112, "category": "museum", "durationHours": 1, "costUSD": 14, "bestTime": "afternoon", "tags": ["art", "history"], "neighborhood": "Wesemlin", "blurb": "Circular painting 112 m long of a French army interned in Switzerland in 1871, in a glass rotunda." },
+      { "id": "lucerne-titlis", "name": "Titlis", "lat": 46.7725, "lon": 8.4372, "category": "viewpoint", "durationHours": 6, "costUSD": 95, "bestTime": "morning", "tags": ["nature", "adventure", "photography"], "neighborhood": "Engelberg", "blurb": "Glacier summit above Engelberg, reached by a rotating cable car, with a cliff walk and snow all year." },
+      { "id": "lucerne-kkl", "name": "KKL Luzern", "lat": 47.05, "lon": 8.312, "category": "experience", "durationHours": 2, "costUSD": 50, "bestTime": "evening", "tags": ["music", "architecture", "culture"], "neighborhood": "Bahnhof", "blurb": "Jean Nouvel's concert hall on the lakefront, with a great roof over the water and the Lucerne Festival in summer." },
+      { "id": "lucerne-rosengart", "name": "Rosengart Collection", "lat": 47.0497, "lon": 8.3073, "category": "museum", "durationHours": 1.5, "costUSD": 23, "bestTime": "afternoon", "tags": ["art", "culture"], "neighborhood": "Neustadt", "blurb": "Private collection of Picasso and Paul Klee, with works by Cézanne, Monet and Chagall, in a former bank." },
+      { "id": "lucerne-hofkirche", "name": "Church of St. Leodegar", "lat": 47.0557, "lon": 8.3141, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "history", "music"], "neighborhood": "Hof", "blurb": "Twin-spired Renaissance church above the lakefront, with an organ of 1650 and an arcaded graveyard." },
+      { "id": "lucerne-wagner-museum", "name": "Richard Wagner Museum", "lat": 47.0424, "lon": 8.3289, "category": "museum", "durationHours": 1.5, "costUSD": 12, "bestTime": "afternoon", "tags": ["music", "history"], "neighborhood": "Tribschen", "blurb": "Lakeside villa at Tribschen where Wagner lived in the 1860s, with letters, scores and instruments." },
+      { "id": "lucerne-lake-lucerne", "name": "Lake Lucerne", "lat": 47.0194, "lon": 8.4011, "category": "experience", "durationHours": 3, "costUSD": 40, "bestTime": "afternoon", "tags": ["nature", "photography", "romance"], "neighborhood": "Lake", "blurb": "Cruise on a paddle steamer or motor boat from the station quay to Vitznau, Weggis or Flüelen." }
+    ],
+    "tips": [
+      "Mountain trips cost the most here: a Swiss Travel Pass or Half Fare Card cuts boat, train and cable car fares, so price both before buying.",
+      "Clouds can hide Pilatus and Rigi; check the summit webcams in the morning and keep the museums for a grey day.",
+      "The Golden Round Trip to Pilatus runs boat, cogwheel railway and cable car; the cogwheel section closes in winter."
+    ]
+  },
+  {
+    "id": "bern",
+    "name": "Bern",
+    "aliases": ["Berne", "Thun"],
+    "country": "Switzerland",
+    "countryCode": "CH",
+    "region": "europe",
+    "lat": 46.9481,
+    "lon": 7.4475,
+    "timezone": "Europe/Zurich",
+    "currency": "CHF",
+    "languages": ["German"],
+    "airport": "BRN",
+    "tagline": "Arcaded sandstone capital in a loop of the green Aare, with clock towers, fountains and bears.",
+    "tags": ["history", "architecture", "culture", "art", "city", "family"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [4, 7, 10, 14, 17, 22, 25, 24, 20, 15, 9, 6],
+      "rainyDays": [14, 12, 14, 13, 17, 16, 15, 13, 11, 12, 13, 14]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 99, "food": 50, "transport": 13, "activities": 20 },
+      "mid": { "stay": 298, "food": 108, "transport": 20, "activities": 50 },
+      "luxury": { "stay": 795, "food": 265, "transport": 66, "activities": 132 }
+    },
+    "minDays": 1,
+    "idealDays": 2,
+    "pois": [
+      { "id": "bern-zytglogge", "name": "Zytglogge", "lat": 46.9481, "lon": 7.4478, "category": "landmark", "durationHours": 0.75, "costUSD": 0, "bestTime": "any", "tags": ["history", "architecture"], "neighborhood": "Altstadt", "blurb": "Medieval clock tower with an astronomical clock and moving figures that play a few minutes before the hour." },
+      { "id": "bern-minster", "name": "Bern Minster", "lat": 46.9472, "lon": 7.4514, "category": "landmark", "durationHours": 1, "costUSD": 5, "bestTime": "morning", "tags": ["architecture", "history", "photography"], "neighborhood": "Altstadt", "blurb": "Late Gothic cathedral with a Last Judgement portal and the tallest church tower in Switzerland to climb." },
+      { "id": "bern-federal-palace", "name": "Federal Palace", "lat": 46.9467, "lon": 7.4442, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Bundesplatz", "blurb": "Seat of the Swiss parliament and government above the Aare, with free guided tours when parliament is not sitting." },
+      { "id": "bern-bear-park", "name": "Bear Park", "lat": 46.948, "lon": 7.4596, "category": "nature", "durationHours": 0.75, "costUSD": 0, "bestTime": "any", "tags": ["family", "wildlife"], "neighborhood": "Nydegg", "blurb": "Riverside enclosure for the city's bears, the animal on Bern's coat of arms, by the old bear pit at the Nydegg bridge." },
+      { "id": "bern-paul-klee", "name": "Zentrum Paul Klee", "lat": 46.9492, "lon": 7.4739, "category": "museum", "durationHours": 2, "costUSD": 23, "bestTime": "afternoon", "tags": ["art", "architecture"], "closedDays": [1], "neighborhood": "Schöngrün", "blurb": "Renzo Piano's wave-roofed museum holding the largest collection of works by Paul Klee." },
+      { "id": "bern-einsteinhaus", "name": "Einstein House", "lat": 46.9477, "lon": 7.45, "category": "museum", "durationHours": 0.75, "costUSD": 7, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Altstadt", "blurb": "Flat on Kramgasse where Albert Einstein lived in 1903-05, the years he wrote his special theory of relativity." },
+      { "id": "bern-historical-museum", "name": "Bern Historical Museum", "lat": 46.9431, "lon": 7.4492, "category": "museum", "durationHours": 2.5, "costUSD": 15, "bestTime": "morning", "tags": ["history", "culture"], "closedDays": [1], "neighborhood": "Kirchenfeld", "blurb": "Castle-like museum of history and culture that also houses the Einstein Museum on his life and work." },
+      { "id": "bern-kunstmuseum", "name": "Kunstmuseum Bern", "lat": 46.9511, "lon": 7.4434, "category": "museum", "durationHours": 2, "costUSD": 12, "bestTime": "afternoon", "tags": ["art", "culture"], "closedDays": [1], "neighborhood": "Altstadt", "blurb": "The oldest art museum in Switzerland, with Swiss painting from Hodler and Anker to modern works." },
+      { "id": "bern-kramgasse", "name": "Kramgasse", "lat": 46.948, "lon": 7.4503, "category": "neighborhood", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "shopping", "city"], "neighborhood": "Altstadt", "blurb": "Main street of the arcaded old town, a UNESCO site, with painted fountains, cellar shops and cafés." },
+      { "id": "bern-gurten", "name": "Gurten", "lat": 46.9172, "lon": 7.4436, "category": "viewpoint", "durationHours": 2.5, "costUSD": 12, "bestTime": "afternoon", "tags": ["nature", "hiking", "family"], "neighborhood": "Wabern", "blurb": "The city's hill, reached by funicular from Wabern, with views over Bern to the Bernese Alps and a playground." },
+      { "id": "bern-communication-museum", "name": "Museum of Communication", "lat": 46.9418, "lon": 7.45, "category": "museum", "durationHours": 2, "costUSD": 15, "bestTime": "afternoon", "tags": ["family", "culture"], "neighborhood": "Kirchenfeld", "blurb": "Hands-on museum of how people communicate, from letters and stamps to phones and computers." },
+      { "id": "bern-dahlholzli", "name": "Dählhölzli Zoo", "lat": 46.9344, "lon": 7.4497, "category": "nature", "durationHours": 2, "costUSD": 12, "bestTime": "morning", "tags": ["family", "wildlife"], "neighborhood": "Kirchenfeld", "blurb": "Woodland zoo on the Aare with European animals in large enclosures; the outdoor paths are free." },
+      { "id": "bern-thun-castle", "name": "Thun Castle", "lat": 46.7601, "lon": 7.6298, "category": "museum", "durationHours": 3, "costUSD": 12, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Thun", "blurb": "Turreted castle of the 12th century above the old town of Thun and its lake, with a museum in the keep." }
+    ],
+    "tips": [
+      "The old town's six kilometres of arcades keep you dry in rain; many shops are down cellar steps under them.",
+      "Locals swim in the Aare at Marzili in summer, drifting down with the current; it is fast and cold, so swim only where they do.",
+      "Interlaken, Thun and Lucerne are about an hour away by train, so Bern works as a base for day trips."
+    ]
+  },
+  {
+    "id": "interlaken",
+    "name": "Interlaken",
+    "aliases": ["Jungfraujoch", "Jungfrau", "Lauterbrunnen", "Grindelwald", "Bernese Oberland", "Wengen", "Mürren"],
+    "country": "Switzerland",
+    "countryCode": "CH",
+    "region": "europe",
+    "lat": 46.6872,
+    "lon": 7.8649,
+    "timezone": "Europe/Zurich",
+    "currency": "CHF",
+    "languages": ["German"],
+    "airport": "BRN",
+    "tagline": "Resort town between two lakes, the gateway to the Eiger, Mönch and Jungfrau.",
+    "tags": ["nature", "adventure", "hiking", "photography", "family"],
+    "bestMonths": [6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [6, 8, 11, 14, 17, 23, 25, 24, 20, 17, 11, 8],
+      "rainyDays": [17, 13, 15, 16, 20, 18, 18, 15, 15, 13, 14, 15]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 99, "food": 50, "transport": 13, "activities": 20 },
+      "mid": { "stay": 298, "food": 108, "transport": 20, "activities": 50 },
+      "luxury": { "stay": 795, "food": 265, "transport": 66, "activities": 132 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "interlaken-harder-kulm", "name": "Harder Kulm", "lat": 46.7, "lon": 7.85, "category": "viewpoint", "durationHours": 2, "costUSD": 40, "bestTime": "afternoon", "tags": ["nature", "photography"], "neighborhood": "Interlaken", "blurb": "Lookout 1,322 m up, reached by funicular from the town, with a glass platform over both lakes and the Jungfrau." },
+      { "id": "interlaken-jungfraujoch", "name": "Jungfraujoch", "lat": 46.5472, "lon": 7.9806, "category": "viewpoint", "durationHours": 7, "costUSD": 230, "bestTime": "morning", "tags": ["nature", "adventure", "photography"], "neighborhood": "Jungfrau", "blurb": "Saddle at 3,454 m reached by Europe's highest railway, with an ice palace and the Aletsch glacier below." },
+      { "id": "interlaken-lauterbrunnen", "name": "Lauterbrunnen Valley", "lat": 46.595, "lon": 7.9075, "category": "nature", "durationHours": 4, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "hiking", "photography"], "neighborhood": "Lauterbrunnen", "blurb": "Deep glacial valley with sheer cliffs and dozens of waterfalls, ten minutes by train from Interlaken." },
+      { "id": "interlaken-staubbach-falls", "name": "Staubbach Falls", "lat": 46.5897, "lon": 7.9055, "category": "nature", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "photography"], "neighborhood": "Lauterbrunnen", "blurb": "Waterfall dropping almost 300 m from the cliff above Lauterbrunnen village, with a path up behind it." },
+      { "id": "interlaken-trummelbach-falls", "name": "Trümmelbach Falls", "lat": 46.5691, "lon": 7.915, "category": "nature", "durationHours": 1.5, "costUSD": 16, "bestTime": "morning", "tags": ["nature", "adventure"], "neighborhood": "Lauterbrunnen", "blurb": "Glacier meltwater thundering through ten falls inside the mountain, reached by a tunnel lift; open spring to autumn." },
+      { "id": "interlaken-first", "name": "Grindelwald First", "lat": 46.6606, "lon": 8.0536, "category": "viewpoint", "durationHours": 5, "costUSD": 70, "bestTime": "morning", "tags": ["nature", "adventure", "hiking"], "neighborhood": "Grindelwald", "blurb": "Gondola from Grindelwald to a cliff walk and the walk to Bachalpsee lake, with scooters and flyers for the way down." },
+      { "id": "interlaken-schynige-platte", "name": "Schynige Platte", "lat": 46.6561, "lon": 7.9069, "category": "viewpoint", "durationHours": 4, "costUSD": 70, "bestTime": "morning", "tags": ["nature", "hiking", "photography"], "neighborhood": "Wilderswil", "blurb": "Ridge reached by a cogwheel railway of 1893 from Wilderswil, with an alpine garden; trains run June to October." },
+      { "id": "interlaken-lake-brienz", "name": "Lake Brienz", "lat": 46.7167, "lon": 7.9667, "category": "experience", "durationHours": 2.5, "costUSD": 35, "bestTime": "afternoon", "tags": ["nature", "photography", "romance"], "neighborhood": "Lake Brienz", "blurb": "Boat trip on the turquoise lake from Interlaken Ost to Iseltwald, the Giessbach falls and Brienz." },
+      { "id": "interlaken-schilthorn", "name": "Schilthorn", "lat": 46.5572, "lon": 7.8353, "category": "viewpoint", "durationHours": 5, "costUSD": 110, "bestTime": "morning", "tags": ["nature", "adventure", "photography"], "neighborhood": "Mürren", "blurb": "Summit at 2,970 m above car-free Mürren, with a revolving restaurant and a James Bond exhibition." },
+      { "id": "interlaken-oberhofen-castle", "name": "Oberhofen Castle", "lat": 46.7297, "lon": 7.6686, "category": "museum", "durationHours": 1.5, "costUSD": 12, "bestTime": "afternoon", "tags": ["history", "architecture", "photography"], "neighborhood": "Lake Thun", "blurb": "Castle with a tower standing in Lake Thun, a museum of period rooms and a lakeside park." },
+      { "id": "interlaken-ballenberg", "name": "Ballenberg Open-Air Museum", "lat": 46.7494, "lon": 8.0864, "category": "museum", "durationHours": 4, "costUSD": 28, "bestTime": "morning", "tags": ["history", "culture", "family"], "neighborhood": "Brienz", "blurb": "Over a hundred old farmhouses from all over Switzerland rebuilt on a hillside, with crafts and farm animals." },
+      { "id": "interlaken-unspunnen-castle", "name": "Unspunnen Castle", "lat": 46.6686, "lon": 7.8572, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "hiking"], "neighborhood": "Wilderswil", "blurb": "Ruined castle tower in the woods above Wilderswil, a short walk from Interlaken." },
+      { "id": "interlaken-aare-gorge", "name": "Aare Gorge", "lat": 46.7178, "lon": 8.2136, "category": "nature", "durationHours": 2, "costUSD": 12, "bestTime": "morning", "tags": ["nature", "adventure", "photography"], "neighborhood": "Meiringen", "blurb": "Walkway through a narrow limestone gorge cut by the Aare near Meiringen, open from spring to autumn." },
+      { "id": "interlaken-spiez-castle", "name": "Spiez Castle", "lat": 46.6892, "lon": 7.6874, "category": "museum", "durationHours": 1.5, "costUSD": 12, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Spiez", "blurb": "Medieval castle and church on a bay of Lake Thun, with a museum and a rose garden." }
+    ],
+    "tips": [
+      "Mountain railways are the big cost: price the Jungfrau Travel Pass, a Half Fare Card and single tickets for your plans before buying.",
+      "Go up early and watch the summit webcams: clouds often build by midday, and the Jungfraujoch is cold even in August.",
+      "Book Jungfraujoch trains with a seat reservation in summer; the cogwheel trains from Kleine Scheidegg fill up."
+    ]
+  },
+  {
+    "id": "geneva",
+    "name": "Geneva",
+    "aliases": ["Genève", "Geneve", "Genf"],
+    "country": "Switzerland",
+    "countryCode": "CH",
+    "region": "europe",
+    "lat": 46.2017,
+    "lon": 6.1469,
+    "timezone": "Europe/Zurich",
+    "currency": "CHF",
+    "languages": ["French"],
+    "airport": "GVA",
+    "tagline": "Lakeside city of diplomats and watchmakers, with a giant fountain and Mont Blanc in view.",
+    "tags": ["culture", "history", "art", "city", "luxury", "food"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [6, 8, 11, 15, 19, 24, 27, 27, 21, 16, 10, 7],
+      "rainyDays": [13, 11, 12, 11, 14, 13, 10, 9, 10, 11, 13, 13]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 99, "food": 50, "transport": 13, "activities": 20 },
+      "mid": { "stay": 298, "food": 108, "transport": 20, "activities": 50 },
+      "luxury": { "stay": 795, "food": 265, "transport": 66, "activities": 132 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "geneva-jet-deau", "name": "Jet d'Eau", "lat": 46.2072, "lon": 6.1561, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["photography", "city"], "neighborhood": "Eaux-Vives", "blurb": "Fountain throwing lake water about 140 m into the air from a jetty; it is turned off in strong wind and frost." },
+      { "id": "geneva-cathedral", "name": "St. Pierre Cathedral", "lat": 46.2011, "lon": 6.1486, "category": "landmark", "durationHours": 1, "costUSD": 18, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Old Town", "blurb": "Cathedral where Calvin preached, with towers to climb and an archaeological site beneath it." },
+      { "id": "geneva-palais-des-nations", "name": "Palais des Nations", "lat": 46.2267, "lon": 6.1406, "category": "landmark", "durationHours": 1.5, "costUSD": 14, "bestTime": "morning", "tags": ["history", "architecture", "culture"], "neighborhood": "Nations", "blurb": "The United Nations office in Geneva, built for the League of Nations, visited on guided tours with a passport." },
+      { "id": "geneva-reformation-wall", "name": "Reformation Wall", "lat": 46.2003, "lon": 6.1456, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "art"], "neighborhood": "Bastions", "blurb": "Long stone wall in the Parc des Bastions with statues of Calvin, Farel, Beza and Knox." },
+      { "id": "geneva-red-cross-museum", "name": "Red Cross and Red Crescent Museum", "lat": 46.2272, "lon": 6.1369, "category": "museum", "durationHours": 2, "costUSD": 17, "bestTime": "afternoon", "tags": ["history", "culture"], "closedDays": [1], "neighborhood": "Nations", "blurb": "Moving museum of humanitarian work beside the ICRC headquarters, with the archive of prisoners of war." },
+      { "id": "geneva-flower-clock", "name": "Flower Clock", "lat": 46.2042, "lon": 6.151, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["photography", "city"], "neighborhood": "Jardin Anglais", "blurb": "Working clock planted with thousands of flowers in the Jardin Anglais, a nod to the city's watchmaking." },
+      { "id": "geneva-bourg-de-four", "name": "Place du Bourg-de-Four", "lat": 46.2002, "lon": 6.1492, "category": "neighborhood", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["history", "food", "city"], "neighborhood": "Old Town", "blurb": "The oldest square in the city, on the hill of the old town, ringed by café terraces and a fountain." },
+      { "id": "geneva-carouge", "name": "Carouge", "lat": 46.1833, "lon": 6.1333, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["food", "shopping", "architecture"], "neighborhood": "Carouge", "blurb": "Town built by the kings of Sardinia in Italian style, with low houses, craft shops, cafés and a market." },
+      { "id": "geneva-broken-chair", "name": "Broken Chair", "lat": 46.2226, "lon": 6.139, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["art", "history"], "neighborhood": "Nations", "blurb": "Wooden chair 12 m tall with a broken leg, facing the UN, a protest against land mines and cluster bombs." },
+      { "id": "geneva-cern", "name": "CERN Science Gateway", "lat": 46.233, "lon": 6.0556, "category": "museum", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "family"], "closedDays": [1], "neighborhood": "Meyrin", "blurb": "The particle physics lab on the French border, with free exhibitions at its visitor centre and guided tours." },
+      { "id": "geneva-saleve", "name": "Salève", "lat": 46.0942, "lon": 6.1403, "category": "viewpoint", "durationHours": 3, "costUSD": 20, "bestTime": "afternoon", "tags": ["nature", "hiking", "photography"], "neighborhood": "Salève", "blurb": "Mountain just over the border in France, reached by cable car, looking down on Geneva, the lake and Mont Blanc." },
+      { "id": "geneva-ariana", "name": "Musée Ariana", "lat": 46.2254, "lon": 6.1388, "category": "museum", "durationHours": 1.5, "costUSD": 9, "bestTime": "afternoon", "tags": ["art", "history"], "closedDays": [1], "neighborhood": "Nations", "blurb": "Swiss museum of ceramics and glass in a domed palace beside the Palais des Nations." },
+      { "id": "geneva-art-history-museum", "name": "Musée d'Art et d'Histoire", "lat": 46.1993, "lon": 6.1516, "category": "museum", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["art", "history"], "closedDays": [1], "neighborhood": "Tranchées", "blurb": "The city's museum of art and archaeology, with the Witz altarpiece showing the lake in 1444." },
+      { "id": "geneva-chillon", "name": "Chillon Castle", "lat": 46.4142, "lon": 6.9275, "category": "museum", "durationHours": 6, "costUSD": 14, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Montreux", "blurb": "Medieval castle on a rock in Lake Geneva near Montreux, a long day trip by train or lake steamer." }
+    ],
+    "tips": [
+      "Hotels give guests a Geneva Transport Card for free buses, trams and the yellow water taxis; ask at check-in.",
+      "At the airport, take a free public transport ticket from the machine in the baggage hall for the train into town.",
+      "The city museums of art and history and of natural history are free; spend the money on the Salève cable car instead."
+    ]
+  }
+]

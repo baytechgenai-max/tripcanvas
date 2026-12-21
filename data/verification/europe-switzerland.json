@@ -1,0 +1,485 @@
+[
+  {
+    "id": "zurich-grossmunster",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Grossm%C3%BCnster",
+    "note": "Wikipedia 'Grossmünster' gives 47.3701, 8.544, about 5 m from the file point; Wikidata Q684948: Protestant church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "zurich-fraumunster",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fraum%C3%BCnster",
+    "note": "Wikipedia 'Fraumünster' gives 47.3697, 8.5411, about 5 m from the file point; Wikidata Q690944: Protestant church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "zurich-st-peter",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q690687",
+    "note": "Wikidata Q690687 (P625, for Wikipedia 'St. Peter, Zurich') gives 47.3711, 8.5407, about 0 m from the file point; Wikidata Q690687: church building; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "zurich-national-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Swiss_National_Museum",
+    "note": "Wikipedia 'Swiss National Museum' gives 47.3792, 8.5397, about 5 m from the file point; Wikidata Q691896: military museum, national museum, history museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "zurich-kunsthaus",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kunsthaus_Z%C3%BCrich",
+    "note": "Wikipedia 'Kunsthaus Zürich' gives 47.3703, 8.5481, about 0 m from the file point; Wikidata Q685038: art museum, memory institution; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "zurich-bahnhofstrasse",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bahnhofstrasse",
+    "note": "Wikipedia 'Bahnhofstrasse' gives 47.3714, 8.5387, about 5 m from the file point; Wikidata Q675026: street; Wikidata P625 is 255 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "zurich-uetliberg",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Uetliberg",
+    "note": "Wikipedia 'Uetliberg' gives 47.3494, 8.4914, about 5 m from the file point; Wikidata Q16524: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "zurich-fifa-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/FIFA_Museum",
+    "note": "Wikipedia 'FIFA Museum' gives 47.3635, 8.5317, about 5 m from the file point; Wikidata Q22984572: museum, sports museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "zurich-zoo",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Z%C3%BCrich_Zoologischer_Garten",
+    "note": "Wikipedia 'Zürich Zoologischer Garten' (Wikipedia redirects 'Zoo Zürich' here) gives 47.385, 8.5731, about 5 m from the file point; Wikidata Q220109: zoo, science museum, memory institution; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "zurich-rietberg",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Rietberg_Museum",
+    "note": "Wikipedia 'Rietberg Museum' gives 47.3589, 8.5304, about 0 m from the file point; Wikidata Q668300: art museum, memory institution, ethnographic museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "zurich-lindt",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lindt_Home_of_Chocolate",
+    "note": "Wikipedia 'Lindt Home of Chocolate' gives 47.3184, 8.551, about 0 m from the file point; Wikidata Q125946609: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "zurich-rhine-falls",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Rhine_Falls",
+    "note": "Wikipedia 'Rhine Falls' gives 47.6772, 8.6158, about 5 m from the file point; Wikidata Q214924: waterfall; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "zurich-einsiedeln-abbey",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Einsiedeln_Abbey",
+    "note": "Wikipedia 'Einsiedeln Abbey' gives 47.1267, 8.7515, about 5 m from the file point; Wikidata Q125072234: benedictine abbey, monastery, monument; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lucerne-chapel-bridge",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kapellbr%C3%BCcke",
+    "note": "Wikipedia 'Kapellbrücke' (Wikipedia redirects 'Chapel Bridge' here) gives 47.0517, 8.3075, about 5 m from the file point; Wikidata Q25225: wooden bridge, footbridge, covered bridge; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lucerne-lion-monument",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lion_Monument",
+    "note": "Wikipedia 'Lion Monument' gives 47.0583, 8.3106, about 5 m from the file point; Wikidata Q688214: sculpture, memorial; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lucerne-transport-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Swiss_Museum_of_Transport",
+    "note": "Wikipedia 'Swiss Museum of Transport' gives 47.0528, 8.3358, about 5 m from the file point; Wikidata Q670595: technology museum, memory institution, archives; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lucerne-pilatus",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pilatus_(mountain)",
+    "note": "Wikipedia 'Pilatus (mountain)' (Wikipedia redirects 'Mount Pilatus' here) gives 46.9739, 8.2411, about 0 m from the file point; Wikidata Q15265: mountain; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "lucerne-rigi",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Rigi",
+    "note": "Wikipedia 'Rigi' gives 47.0567, 8.4856, about 5 m from the file point; Wikidata Q15291: mountain, car-free place; Wikidata P625 is 1.6 km from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "lucerne-jesuit-church",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jesuit_Church,_Lucerne",
+    "note": "Wikipedia 'Jesuit Church, Lucerne' gives 47.051, 8.305, about 0 m from the file point; Wikidata Q675515: Catholic church building, Jesuit church; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lucerne-spreuer-bridge",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Spreuer_Bridge",
+    "note": "Wikipedia 'Spreuer Bridge' gives 47.052, 8.3018, about 5 m from the file point; Wikidata Q680284: wooden bridge, footbridge; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lucerne-bourbaki-panorama",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q895178",
+    "note": "Wikidata Q895178 (P625, for Wikipedia 'Bourbaki Panorama') gives 47.057, 8.3112, about 5 m from the file point; Wikidata Q895178: museum building, cultural center, memory institution; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lucerne-titlis",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Titlis",
+    "note": "Wikipedia 'Titlis' gives 46.7725, 8.4372, about 0 m from the file point; Wikidata Q15138: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "lucerne-hofkirche",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Church_of_St._Leodegar_(Lucerne)",
+    "note": "Wikipedia 'Church of St. Leodegar (Lucerne)' gives 47.0557, 8.3141, about 5 m from the file point; Wikidata Q665447: Catholic church building, court church; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lucerne-wagner-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Richard_Wagner_Museum,_Lucerne",
+    "note": "Wikipedia 'Richard Wagner Museum, Lucerne' gives 47.0424, 8.3289, about 5 m from the file point; Wikidata Q18221786: museum, memory institution; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bern-zytglogge",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Zytglogge",
+    "note": "Wikipedia 'Zytglogge' gives 46.9481, 7.4478, about 5 m from the file point; Wikidata Q246105: architectural landmark, astronomical clock, carillon; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bern-minster",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bern_Minster",
+    "note": "Wikipedia 'Bern Minster' gives 46.9472, 7.4514, about 5 m from the file point; Wikidata Q688315: architectural landmark, Protestant church building, minster; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bern-federal-palace",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Federal_Palace_of_Switzerland",
+    "note": "Wikipedia 'Federal Palace of Switzerland' gives 46.9467, 7.4442, about 5 m from the file point; Wikidata Q30911: parliament building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bern-bear-park",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Bear Park Bern\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Bear Park', 'Bear', 'Bern', 'Bear pit'. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Bear Park, Bern\") found no object that names this sight with a matching kind; turned down: 'Bear park' (tourism=zoo): not a kind of nature."
+  },
+  {
+    "id": "bern-paul-klee",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Zentrum_Paul_Klee",
+    "note": "Wikipedia 'Zentrum Paul Klee' gives 46.9492, 7.4739, about 5 m from the file point; Wikidata Q191189: art museum, memory institution, nonprofit organization; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bern-einsteinhaus",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Einsteinhaus",
+    "note": "Wikipedia 'Einsteinhaus' (Wikipedia redirects 'Einstein House' here) gives 46.9477, 7.45, about 5 m from the file point; Wikidata Q390003: museum, dwelling, museum building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bern-historical-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bern_Historical_Museum",
+    "note": "Wikipedia 'Bern Historical Museum' gives 46.9431, 7.4492, about 5 m from the file point; Wikidata Q670058: history museum, memory institution, organization; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bern-kunstmuseum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museum_of_Fine_Arts_Bern",
+    "note": "Wikipedia 'Museum of Fine Arts Bern' (Wikipedia redirects 'Kunstmuseum Bern' here) gives 46.9511, 7.4434, about 0 m from the file point; Wikidata Q194622: memory institution, art museum, museum collection; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bern-kramgasse",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kramgasse",
+    "note": "Wikipedia 'Kramgasse' gives 46.948, 7.4503, about 5 m from the file point; Wikidata Q680298: alley; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "bern-gurten",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Gurten_(mountain)",
+    "note": "Wikipedia 'Gurten (mountain)' gives 46.9172, 7.4436, about 5 m from the file point; Wikidata Q360492: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "bern-communication-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museum_of_Communication_(Bern)",
+    "note": "Wikipedia 'Museum of Communication (Bern)' gives 46.9418, 7.45, about 0 m from the file point; Wikidata Q1954633: postal museum, technology museum, memory institution; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bern-dahlholzli",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tierpark_D%C3%A4hlh%C3%B6lzli",
+    "note": "Wikipedia 'Tierpark Dählhölzli' (Wikipedia redirects 'Dählhölzli Zoo' here) gives 46.9344, 7.4497, about 5 m from the file point; Wikidata Q683361: zoo, science museum, memory institution; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "bern-thun-castle",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Thun_Castle",
+    "note": "Wikipedia 'Thun Castle' gives 46.7601, 7.6298, about 5 m from the file point; Wikidata Q519524: castle; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "interlaken-harder-kulm",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q382484",
+    "note": "Wikidata Q382484 (P625, for Wikipedia 'Harderkulm') (Wikipedia redirects 'Harder Kulm' here) gives 46.6973, 7.8517, about 330 m from the file point; Wikidata Q382484: mountain; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "interlaken-jungfraujoch",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jungfraujoch",
+    "note": "Wikipedia 'Jungfraujoch' gives 46.5472, 7.9806, about 5 m from the file point; Wikidata Q665676: rail mountain pass, Ortschaft; Wikidata P625 is 200 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "interlaken-lauterbrunnen",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lauterbrunnen",
+    "note": "Wikipedia 'Lauterbrunnen' (Wikipedia redirects 'Lauterbrunnen Valley' here) gives 46.595, 7.9075, about 5 m from the file point; Wikidata Q64011: village, municipality of Switzerland; Wikidata P625 is 535 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "interlaken-staubbach-falls",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Staubbach_Falls",
+    "note": "Wikipedia 'Staubbach Falls' gives 46.5897, 7.9055, about 5 m from the file point; Wikidata Q686835: waterfall; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "interlaken-trummelbach-falls",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tr%C3%BCmmelbach_Falls",
+    "note": "Wikipedia 'Trümmelbach Falls' gives 46.5691, 7.915, about 5 m from the file point; Wikidata Q38141: waterfall; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "interlaken-first",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/First_(Grindelwald)",
+    "note": "Wikipedia 'First (Grindelwald)' gives 46.6606, 8.0536, about 5 m from the file point; Wikidata Q154898: mountain; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "interlaken-schynige-platte",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Schynige_Platte",
+    "note": "Wikipedia 'Schynige Platte' gives 46.6561, 7.9069, about 5 m from the file point; Wikidata Q661856: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "interlaken-lake-brienz",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/1671617",
+    "note": "OpenStreetMap relation 1671617 'Brienzersee' (also named 'Lake Brienz') (water=lake) gives 46.723, 7.965, about 710 m from the file point; OSM wikidata tag Q14442; within the 3.0 km tolerance for a large area (town, island, park, mountain). Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-22, unconfirmed): Wikipedia 'Lake Brienz' gives 46.7167, 7.9667, about 5 m from the file point; Wikidata Q14442: lake, area not part of a municipality of Switzerland; Wikidata P625 is 1.3 km from the Wikipedia point; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged."
+  },
+  {
+    "id": "interlaken-schilthorn",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Schilthorn",
+    "note": "Wikipedia 'Schilthorn' gives 46.5572, 7.8353, about 5 m from the file point; Wikidata Q674801: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "interlaken-oberhofen-castle",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Oberhofen_Castle",
+    "note": "Wikipedia 'Oberhofen Castle' gives 46.7297, 7.6686, about 0 m from the file point; Wikidata Q679478: castle; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "interlaken-unspunnen-castle",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Unspunnen_Castle",
+    "note": "Wikipedia 'Unspunnen Castle' gives 46.6686, 7.8572, about 0 m from the file point; Wikidata Q1014334: archaeological site, castle ruin; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "interlaken-aare-gorge",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Aare_Gorge",
+    "note": "Wikipedia 'Aare Gorge' gives 46.7178, 8.2136, about 5 m from the file point; Wikidata Q301191: slot canyon; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "interlaken-spiez-castle",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Spiez_Castle",
+    "note": "Wikipedia 'Spiez Castle' gives 46.6892, 7.6874, about 5 m from the file point; Wikidata Q2243562: built structure, castle, museum building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "geneva-jet-deau",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jet_d'Eau",
+    "note": "Wikipedia 'Jet d'Eau' gives 46.2072, 6.1561, about 5 m from the file point; Wikidata Q684661: fountain; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "geneva-cathedral",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/St._Pierre_Cathedral",
+    "note": "Wikipedia 'St. Pierre Cathedral' gives 46.2011, 6.1486, about 0 m from the file point; Wikidata Q666516: cathedral, cemetery; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "geneva-palais-des-nations",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Palace_of_Nations",
+    "note": "Wikipedia 'Palace of Nations' (Wikipedia redirects 'Palais des Nations' here) gives 46.2267, 6.1406, about 5 m from the file point; Wikidata Q594846: building of public administration; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "geneva-reformation-wall",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Reformation_Wall",
+    "note": "Wikipedia 'Reformation Wall' gives 46.2003, 6.1456, about 5 m from the file point; Wikidata Q371872: memorial wall; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "geneva-red-cross-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/International_Red_Cross_and_Red_Crescent_Museum",
+    "note": "Wikipedia 'International Red Cross and Red Crescent Museum' gives 46.2272, 6.1369, about 5 m from the file point; Wikidata Q683406: history museum, memory institution, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "geneva-bourg-de-four",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Place_du_Bourg-de-Four",
+    "note": "Wikipedia 'Place du Bourg-de-Four' gives 46.2002, 6.1492, about 5 m from the file point; Wikidata Q7200245: square, street; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "geneva-carouge",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q69364",
+    "note": "Wikidata Q69364 (P625, for Wikipedia 'Carouge') gives 46.1817, 6.1404, about 575 m from the file point; Wikidata Q69364: municipality of Switzerland, city of Switzerland; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "geneva-broken-chair",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Broken_Chair",
+    "note": "Wikipedia 'Broken Chair' gives 46.2226, 6.139, about 0 m from the file point; Wikidata Q2659575: sculpture, giant furniture; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "geneva-cern",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/11745555850",
+    "note": "OpenStreetMap node 11745555850 'CERN Science Gateway' (tourism=museum) gives 46.2337, 6.0566, about 110 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-22, unconfirmed): Wikipedia/Wikidata search (title lookup, \"CERN Science Gateway Geneva\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'CERN', 'Microcosm (CERN)', 'Arup Group', 'First International Conference on the World-Wide Web'. Value left unchanged."
+  },
+  {
+    "id": "geneva-saleve",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sal%C3%A8ve",
+    "note": "Wikipedia 'Salève' gives 46.0942, 6.1403, about 5 m from the file point; Wikidata Q1711734: mountain, free flight site, hogback; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "geneva-ariana",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mus%C3%A9e_Ariana",
+    "note": "Wikipedia 'Musée Ariana' gives 46.2254, 6.1388, about 0 m from the file point; Wikidata Q671822: art museum, memory institution, collection; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "geneva-art-history-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mus%C3%A9e_d'Art_et_d'Histoire_(Geneva)",
+    "note": "Wikipedia 'Musée d'Art et d'Histoire (Geneva)' gives 46.1993, 6.1516, about 0 m from the file point; Wikidata Q679075: art museum, memory institution, history museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "geneva-chillon",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Chillon_Castle",
+    "note": "Wikipedia 'Chillon Castle' gives 46.4142, 6.9275, about 5 m from the file point; Wikidata Q372647: water castle, château, museum building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "zurich-lake-zurich",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lake_Zurich",
+    "note": "Wikipedia 'Lake Zurich' gives 47.2475, 8.6775, about 0 m from the file point; Wikidata Q14407: lake, area not part of a municipality of Switzerland; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "lucerne-kkl",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lucerne_Culture_and_Congress_Centre",
+    "note": "Wikipedia 'Lucerne Culture and Congress Centre' (matched by a reviewed alias: 'Lucerne Culture and Congress Centre') gives 47.05, 8.312, about 0 m from the file point; Wikidata Q665311: cultural center, concert hall, convention center; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lucerne-rosengart",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Rosengart_Collection_Museum",
+    "note": "Wikipedia 'Rosengart Collection Museum' (matched by a reviewed alias: 'Rosengart Collection Museum') gives 47.0497, 8.3073, about 0 m from the file point; Wikidata Q2217420: art museum, memory institution, commercial art gallery; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lucerne-lake-lucerne",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lake_Lucerne",
+    "note": "Wikipedia 'Lake Lucerne' gives 47.0194, 8.4011, about 0 m from the file point; Wikidata Q14381: lake, area not part of a municipality of Switzerland; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "interlaken-ballenberg",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ballenberg",
+    "note": "Wikipedia 'Ballenberg' (matched by a reviewed alias: 'Ballenberg') gives 46.7494, 8.0864, about 5 m from the file point; Wikidata Q680419: ethnographic museum, memory institution, open-air museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "geneva-flower-clock",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/L'horloge_fleurie",
+    "note": "Wikipedia 'L'horloge fleurie' (matched by a reviewed alias: 'L'horloge fleurie') gives 46.2042, 6.151, about 0 m from the file point; Wikidata Q926691: floral clock; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  }
+]

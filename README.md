@@ -230,8 +230,8 @@ been recorded in a real host yet. [MP4](docs/screenshots/demo-clip.mp4); remake 
 `scripts/record-clip.mjs` and `scripts/cut-clip.sh`._
 
 
-The travel side is honest about its size: 165 cities and 2297 sights, of which 2216 are checked
-against a source, and all 71 of its train connections timed from a published journey time; the
+The travel side is honest about its size: 170 cities and 2366 sights, of which 2284 are checked
+against a source, and all 84 of its train connections timed from a published journey time; the
 rest are estimates (see [About the data](#about-the-data)).
 
 ### Why plan a trip with it
@@ -241,7 +241,7 @@ rest are estimates (see [About the data](#about-the-data)).
   standard, made for hosts that support MCP Apps. So far the view has been tested in the official
   `AppBridge` in headless Chrome (see [the check](#check-your-mcp-app-in-one-command)) and run by a robot in MCP
   Inspector and Open WebUI; not yet in Claude, ChatGPT or VS Code.
-- **Zero setup.** 165 cities and 2297 points of interest ship in the repo as plain JSON. Nothing to
+- **Zero setup.** 170 cities and 2366 points of interest ship in the repo as plain JSON. Nothing to
   sign up for, nothing to rate-limit.
 - **The UI talks back.** Switch budget tier, pace or how you travel between cities (train or the
   quickest way), add or drop a day in a city, remove a stop, or filter destinations, and the view
@@ -541,8 +541,8 @@ Be aware of what this dataset is:
   bookable inventory.
 - The first version of the dataset was drafted with AI assistance. It passes automated checks and
   every coordinate sits on land, but it is **not yet verified line by line by people who know each
-  city**. Coordinates and closing days are being checked against outside sources: **2216 of 2297
-  sights (96%)** are checked so far, `npm run verification` prints the current coverage, and
+  city**. Coordinates and closing days are being checked against outside sources: **2284 of 2366
+  sights (97%)** are checked so far, `npm run verification` prints the current coverage, and
   `data/verification/` holds a source per checked sight. The other sights ship as **estimates**.
 - The 20 cities added on 2026-12-21 (the Balkans, the Nordic and Baltic capitals, Berlin, Krakow,
   the Andes, central Vietnam, Casablanca and Rabat) cite a public source for their coordinates,
@@ -560,9 +560,10 @@ Be aware of what this dataset is:
 - The 14 cities added after them, again the first of their country (Luxembourg, Bratislava (Slovakia), Baku (Azerbaijan), Almaty (Kazakhstan), Ulaanbaatar (Mongolia), Beirut (Lebanon), Tunis (Tunisia), Addis Ababa (Ethiopia), Port Louis (Mauritius), San José (Costa Rica), Santo Domingo (Dominican Republic), Kingston (Jamaica), Accra (Ghana), Dakar (Senegal)), are sourced the same way
   ([data/sources/](data/sources/2026-12-21-r16-countries2.json), [log](logs/2026-12-21-r16-countries2.md));
   93 of their 222 sight prices are estimates, because Wikivoyage lists few prices for these cities.
-- Train times come from a small graph of direct services. All 71 of its links take the fastest
+- Train times come from a small graph of direct services. All 84 of its links take the fastest
   regular service's time from a published source (Wikivoyage, Wikipedia or Seat61, at a recorded
-  page revision or date: [data/sources/](data/sources/2026-12-21-rail.json)); Madrid-Lisbon has no
+  page revision or date, or, for five short Swiss links no guide times, the official Swiss timetable
+  for a weekday in 2027: [data/sources/](data/sources/2026-12-21-rail.json)); Madrid-Lisbon has no
   through train, so it is a rail trip with changes via Badajoz. A guide or an encyclopedia is not an operator's timetable: the times are good
   enough to choose between a train and a flight, not to catch a train.
 - Every tool result says this too: its text ends with a one-line note, and its `structuredContent`

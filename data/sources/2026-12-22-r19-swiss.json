@@ -1,0 +1,1017 @@
+{
+ "about": "Where each fact in the 5 Swiss cities added on 2026-12-22 by branch r19/trip-swiss came from (logs/2026-12-22-r19-swiss.md), by the method of data/sources/2026-12-22-r19-countries5.json. Centres: the English Wikipedia article's point for Zurich, Bern and Geneva; Wikidata P625 for Lucerne (Q4191) and Interlaken (Q68103), whose article points are whole arc-minutes about 0.4 and 1.2 km from the old town and Höheweg. Coordinates: the primary coordinates of the English Wikipedia article (looked up 50 titles to a request on the action API), or Wikidata P625 where the article has none; a sight with neither was left out. Climate: Open-Meteo Historical Weather API (ERA5 reanalysis) at the city centre, daily maximum temperature averaged per month over 2015-2024; rainy day = at least 1 mm of precipitation, mean days per month. Daily costs: the tiers of Munich, scaled by the World Bank price level of private consumption (PA.NUS.PRVT.PP / PA.NUS.FCRF, 2024) of Switzerland against Germany; the anchor tiers are themselves planning estimates, and the five cities share one set of tiers. Sight costs and closing days: the sight's listing on English Wikivoyage (city or nearby-town page, read as wikitext at the stated revision; listedPrice is the listing's price field as written), converted to USD at the exchangerate-api.com open rates of 2026-12-21; 0 for public places with no admission (free public place); otherwise an editorial estimate (estimate). Mountain railways and cable cars have no Wikivoyage price on the pages read, so their fares are estimates. A closing day is recorded only when the listing's hours apply all year. Many listings are old (listingLastEdit), so prices may have risen. Durations, best times, tags, taglines, blurbs and tips are editorial. The train links between these cities are recorded in data/sources/2026-12-21-rail.json (fourth pass). Verification status per sight is in data/verification/europe-switzerland.json.",
+ "sources": {
+  "priceLevelNote": "Switzerland (CHE) and Germany (DEU) both have a 2024 value of PA.NUS.PRVT.PP and PA.NUS.FCRF; factor = level(CHE) / level(DEU), anchor Munich.",
+  "climate": "https://open-meteo.com/en/docs/historical-weather-api",
+  "priceLevel": "https://api.worldbank.org/v2/indicator/PA.NUS.PRVT.PP",
+  "exchangeRate": "https://open.er-api.com/v6/latest/USD (exchangerate-api.com, Mon, 21 Dec 2026 00:02:31 +0000)"
+ },
+ "leftOut": {
+  "about": "Candidate Wikipedia titles that were looked up and not used: no article or no coordinates, or too far from the city centre. Candidates not used for other reasons (duplicates, a different place with the same name, a district instead of a sight, or only trimmed to keep 16) are not listed.",
+  "noCoordinates": [
+   "Lindenhof, Zürich (zurich): no English Wikipedia article under this title",
+   "Niederdorf (zurich): the article has no coordinates and Wikidata has none",
+   "Lindt & Sprüngli (zurich): the article has no coordinates and Wikidata has none",
+   "Lake Zurich lakeshore promenade (zurich): no English Wikipedia article under this title",
+   "Water Tower (Lucerne) (lucerne): no English Wikipedia article under this title",
+   "Musegg Wall (lucerne): no English Wikipedia article under this title",
+   "Museggmauer (lucerne): no English Wikipedia article under this title",
+   "Jesuit Church (Lucerne) (lucerne): no English Wikipedia article under this title",
+   "Culture and Convention Centre Lucerne (lucerne): no English Wikipedia article under this title",
+   "Kultur- und Kongresszentrum Luzern (lucerne): no English Wikipedia article under this title",
+   "Sammlung Rosengart (lucerne): no English Wikipedia article under this title",
+   "Rosengart Collection (lucerne): no English Wikipedia article under this title",
+   "Glacier Garden of Lucerne (lucerne): no English Wikipedia article under this title",
+   "Gletschergarten (lucerne): no English Wikipedia article under this title",
+   "Church of St. Leodegar (lucerne): no English Wikipedia article under this title",
+   "Kapellplatz (lucerne): no English Wikipedia article under this title",
+   "Weinmarkt (Lucerne) (lucerne): no English Wikipedia article under this title",
+   "Lucerne Old Town (lucerne): no English Wikipedia article under this title",
+   "Historical Museum Lucerne (lucerne): no English Wikipedia article under this title",
+   "Natural History Museum Lucerne (lucerne): no English Wikipedia article under this title",
+   "Bear Pit (Bern) (bern): no English Wikipedia article under this title",
+   "Rosengarten, Bern (bern): no English Wikipedia article under this title",
+   "Rose Garden (Bern) (bern): no English Wikipedia article under this title",
+   "Gurten (bern): the article has no coordinates and Wikidata has none",
+   "Marzili (bern): the article has no coordinates and Wikidata has none",
+   "Nydegg Bridge (bern): no English Wikipedia article under this title",
+   "Gerechtigkeitsbrunnen (bern): the article has no coordinates and Wikidata has none",
+   "Botanical Garden of the University of Bern (bern): no English Wikipedia article under this title",
+   "Kirchenfeldbrücke (bern): no English Wikipedia article under this title",
+   "Bern Rathaus (bern): no English Wikipedia article under this title",
+   "Rathaus, Bern (bern): no English Wikipedia article under this title",
+   "Emmental (bern): the article has no coordinates and Wikidata has none",
+   "Marzili (bern): the article has no coordinates and Wikidata has none",
+   "Höhematte (interlaken): no English Wikipedia article under this title",
+   "Giessbach Falls (interlaken): no English Wikipedia article under this title",
+   "Giessbachfälle (interlaken): no English Wikipedia article under this title",
+   "St. Beatus Caves (interlaken): the article has no coordinates and Wikidata has none",
+   "Beatus Caves (interlaken): no English Wikipedia article under this title",
+   "Ballenberg Open-Air Museum (interlaken): no English Wikipedia article under this title",
+   "Patek Philippe Museum (geneva): no English Wikipedia article under this title",
+   "Musée d'art et d'histoire (Geneva) (geneva): no English Wikipedia article under this title",
+   "Musée d'Art et d'Histoire (geneva): the article has no coordinates and Wikidata has none",
+   "Flower Clock (geneva): no English Wikipedia article under this title",
+   "English Garden (Geneva) (geneva): no English Wikipedia article under this title",
+   "Bains des Pâquis (geneva): no English Wikipedia article under this title",
+   "Parc des Bastions (geneva): no English Wikipedia article under this title",
+   "Conservatoire et Jardin botaniques de Genève (geneva): no English Wikipedia article under this title",
+   "Maison Tavel (geneva): no English Wikipedia article under this title",
+   "Parc des Eaux-Vives (geneva): no English Wikipedia article under this title",
+   "Château de Prangins (geneva): no English Wikipedia article under this title",
+   "Swiss National Museum Prangins (geneva): no English Wikipedia article under this title",
+   "Les Pâquis (geneva): no English Wikipedia article under this title",
+   "Hôtel de Ville, Geneva (geneva): no English Wikipedia article under this title"
+  ],
+  "tooFar": [],
+  "notThePlace": [],
+  "notChosen": [
+   "Swiss cities not screened this round: Basel, Lausanne, Lugano, Zermatt and St. Moritz. The five added are the usual first bases (Zurich, Lucerne, Bern, Interlaken, Geneva), each with 13 or 14 sights that have coordinates, and each joined to the rail graph by sourced links.",
+   "Lindenhof (Zürich) redirects to the article on the whole old town (Altstadt), so it was not used as a sight."
+  ],
+  "railLinksNotAdded": [
+   "Geneva-Milan: English Wikivoyage (Switzerland, revision 5449851) gives Milan-Geneva 4 hr and Seat61 (Milan) a 17:09 departure arriving 21:31, but the timetable query for 12 January 2027 found no direct train, so the link was not added; Geneva reaches Milan via Bern and Zurich.",
+   "Bern-Milan: Wikivoyage (Switzerland) gives Milan-Bern 3 hr 12 min; the same query found no direct train, so the link was not added.",
+   "Lucerne-Interlaken is added (1.8 h, the Luzern-Interlaken Express); it runs about 29 km/h over the straight line, so the rail test's lower speed bound, a check against slipped decimals, moved from 30 to 25 km/h."
+  ]
+ },
+ "cities": {
+  "zurich": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Zurich",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=47.3744&longitude=8.5411&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 416
+   },
+   "dailyCost": {
+    "anchor": "munich",
+    "factor": 1.656
+   },
+   "sights": {
+    "zurich-grossmunster": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Grossm%C3%BCnster",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Zurich",
+      "revision": 5466798,
+      "listing": "Grossmünster",
+      "listingLastEdit": "2017-05-26",
+      "listedPrice": "Tower Fr.&nbsp;4, Fr.&nbsp;2 for students",
+      "local": "4 CHF",
+      "note": "tower climb; the church is free"
+     }
+    },
+    "zurich-fraumunster": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fraum%C3%BCnster",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Zurich",
+      "revision": 5466798,
+      "listing": "Fraumünster",
+      "listingLastEdit": "2017-05-26",
+      "listedPrice": "Fr. 5",
+      "local": "5 CHF"
+     }
+    },
+    "zurich-st-peter": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q690687",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "zurich-national-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Swiss_National_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Zurich",
+      "revision": 5466798,
+      "listing": "Landesmuseum",
+      "listingLastEdit": "2017-07-20",
+      "listedPrice": "Fr. 13/10 (free with Zürich Card)",
+      "local": "13 CHF"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Zurich",
+      "revision": 5466798,
+      "listing": "Landesmuseum",
+      "listingLastEdit": "2017-07-20",
+      "hours": "Tue-Sun 10:00–17:00 and most public holidays including Mon, Thu until 19ː00"
+     }
+    },
+    "zurich-kunsthaus": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kunsthaus_Z%C3%BCrich",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Zurich",
+      "revision": 5466798,
+      "listing": "Kunsthaus",
+      "listingLastEdit": "2017-07-21",
+      "listedPrice": "Fr. 16/11 for the permanent collection. Free on Wednesdays",
+      "local": "16 CHF",
+      "note": "permanent collection"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Zurich",
+      "revision": 5466798,
+      "listing": "Kunsthaus",
+      "listingLastEdit": "2017-07-21",
+      "hours": "Tue, Fri-Sun 10ː00-18ː00, Wed-Thu 10ː00-18ː00"
+     }
+    },
+    "zurich-bahnhofstrasse": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bahnhofstrasse",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "zurich-lake-zurich": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lake_Zurich",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "long round trip on the lake boats, second class; short trips are covered by a ZVV ticket"
+     }
+    },
+    "zurich-uetliberg": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Uetliberg",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "zurich-fifa-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/FIFA_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Zurich",
+      "revision": 5466798,
+      "listing": "FIFA World Football Museum",
+      "listingLastEdit": "2017-06-01",
+      "listedPrice": "Fr. 24/14 (free with Zürich Card)",
+      "local": "24 CHF"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Zurich",
+      "revision": 5466798,
+      "listing": "FIFA World Football Museum",
+      "listingLastEdit": "2017-06-01",
+      "hours": "Tue-Sat 10:00-19:00, Sun 09:00-18:00"
+     }
+    },
+    "zurich-zoo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Z%C3%BCrich_Zoologischer_Garten",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Zurich",
+      "revision": 5466798,
+      "listing": "Zoo",
+      "listingLastEdit": "2017-07-14",
+      "listedPrice": "Fr. 26 for adults (Fr. 19 for those under 25)",
+      "local": "26 CHF",
+      "note": "adults"
+     }
+    },
+    "zurich-rietberg": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Rietberg_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "adult entry"
+     }
+    },
+    "zurich-lindt": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lindt_Home_of_Chocolate",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "adult entry with tastings"
+     }
+    },
+    "zurich-rhine-falls": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Rhine_Falls",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "free from the Neuhausen bank; the Laufen Castle platforms and the boats cost extra"
+     }
+    },
+    "zurich-einsiedeln-abbey": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Einsiedeln_Abbey",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "lucerne": {
+   "centre": {
+    "source": "https://www.wikidata.org/wiki/Q4191",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=47.0523&longitude=8.3059&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 450
+   },
+   "dailyCost": {
+    "anchor": "munich",
+    "factor": 1.656
+   },
+   "sights": {
+    "lucerne-chapel-bridge": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kapellbr%C3%BCcke",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lucerne-lion-monument": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lion_Monument",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lucerne-transport-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Swiss_Museum_of_Transport",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Lucerne",
+      "revision": 5430794,
+      "listing": "Swiss Museum of Transport",
+      "listingLastEdit": null,
+      "listedPrice": "Fr.&nbsp;32 for adults, Fr.&nbsp;21 for children 6-16, and free for younger kids",
+      "local": "32 CHF",
+      "note": "adults"
+     }
+    },
+    "lucerne-pilatus": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Pilatus_(mountain)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "return by cable car or cogwheel railway, second class"
+     }
+    },
+    "lucerne-rigi": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Rigi",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "return by railway from Vitznau or Arth-Goldau, second class"
+     }
+    },
+    "lucerne-jesuit-church": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Jesuit_Church,_Lucerne",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lucerne-spreuer-bridge": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Spreuer_Bridge",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lucerne-bourbaki-panorama": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q895178",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Lucerne",
+      "revision": 5430794,
+      "listing": "Bourbaki Panorama",
+      "listingLastEdit": null,
+      "listedPrice": "Fr.&nbsp;12",
+      "local": "12 CHF"
+     }
+    },
+    "lucerne-titlis": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Titlis",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "return cable cars from Engelberg"
+     }
+    },
+    "lucerne-kkl": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lucerne_Culture_and_Congress_Centre",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "concert ticket; the building is free to walk around"
+     }
+    },
+    "lucerne-rosengart": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Rosengart_Collection_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Lucerne",
+      "revision": 5430794,
+      "listing": "The Rosengart Collection",
+      "listingLastEdit": "2024-05-31",
+      "listedPrice": "Admission Fr.&nbsp;20 (''Fr.&nbsp;18 for senior citizens over 65 and registered disabled people, 10 for students up to 30 years old, children 7-16 years'')",
+      "local": "20 CHF"
+     }
+    },
+    "lucerne-hofkirche": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Church_of_St._Leodegar_(Lucerne)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lucerne-wagner-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Richard_Wagner_Museum,_Lucerne",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "adult entry"
+     }
+    },
+    "lucerne-lake-lucerne": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lake_Lucerne",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "return boat to Vitznau, second class"
+     }
+    }
+   }
+  },
+  "bern": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Bern",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=46.9481&longitude=7.4475&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 549
+   },
+   "dailyCost": {
+    "anchor": "munich",
+    "factor": 1.656
+   },
+   "sights": {
+    "bern-zytglogge": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Zytglogge",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bern-minster": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bern_Minster",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "tower climb; the church is free"
+     }
+    },
+    "bern-federal-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Federal_Palace_of_Switzerland",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bern-bear-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/B%C3%A4rengraben",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bern-paul-klee": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Zentrum_Paul_Klee",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bern",
+      "revision": 5443317,
+      "listing": "Zentrum Paul Klee",
+      "listingLastEdit": "2018-07-03",
+      "listedPrice": "Adult Fr. 20, students Fr. 10, children 6-16 Fr. 7, families (1 adult + children 6-16) Fr. 27, families (2 adults + children 6-16) Fr. 40",
+      "local": "20 CHF"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Bern",
+      "revision": 5443317,
+      "listing": "Zentrum Paul Klee",
+      "listingLastEdit": "2018-07-03",
+      "hours": "Tue-Sun 10:00–17:00"
+     }
+    },
+    "bern-einsteinhaus": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Einsteinhaus",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bern",
+      "revision": 5443317,
+      "listing": "Einsteinhaus",
+      "listingLastEdit": "2018-07-08",
+      "listedPrice": "Adult Fr. 6, concessions Fr. 4.50",
+      "local": "6 CHF"
+     }
+    },
+    "bern-historical-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bern_Historical_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bern",
+      "revision": 5443317,
+      "listing": "Bern Historical Museum",
+      "listingLastEdit": "2018-07-03",
+      "listedPrice": "Adult Fr. 13; Fr. 18 including Einsteinhaus",
+      "local": "13 CHF",
+      "note": "adults; 18 with the Einsteinhaus"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Bern",
+      "revision": 5443317,
+      "listing": "Bern Historical Museum",
+      "listingLastEdit": "2018-07-03",
+      "hours": "Tue-Sun 10:00-17:00"
+     }
+    },
+    "bern-kunstmuseum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museum_of_Fine_Arts_Bern",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bern",
+      "revision": 5443317,
+      "listing": "Kunstmuseum",
+      "listingLastEdit": "2018-07-03",
+      "listedPrice": "Adult Fr. 10 permanent collection",
+      "local": "10 CHF",
+      "note": "permanent collection"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Bern",
+      "revision": 5443317,
+      "listing": "Kunstmuseum",
+      "listingLastEdit": "2018-07-03",
+      "hours": "Tue 10:00-21:00, Wed-Sun 10:00-17:00, closed Mon"
+     }
+    },
+    "bern-kramgasse": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kramgasse",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bern-gurten": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Gurten_(mountain)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "return funicular from Wabern; walking up is free"
+     }
+    },
+    "bern-communication-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museum_of_Communication_(Bern)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "adult entry"
+     }
+    },
+    "bern-dahlholzli": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tierpark_D%C3%A4hlh%C3%B6lzli",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bern",
+      "revision": 5443317,
+      "listing": "Tierpark Dählhölzli (Zoo)",
+      "listingLastEdit": "2018-07-03",
+      "listedPrice": "Adult Fr. 10, child 6-15 Fr. 6",
+      "local": "10 CHF",
+      "note": "the vivarium; the outdoor paths are free"
+     }
+    },
+    "bern-thun-castle": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Thun_Castle",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Thun",
+      "revision": 5442576,
+      "listing": "Thun Castle",
+      "listingLastEdit": "2018-10-15",
+      "listedPrice": "Adults Fr.&nbsp;10; seniors, students, apprentices, military, and groups of more than 10 persons Fr.&nbsp;8; family pass Fr.&nbsp;20",
+      "local": "10 CHF"
+     }
+    }
+   }
+  },
+  "interlaken": {
+   "centre": {
+    "source": "https://www.wikidata.org/wiki/Q68103",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=46.6872&longitude=7.8649&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 573
+   },
+   "dailyCost": {
+    "anchor": "munich",
+    "factor": 1.656
+   },
+   "sights": {
+    "interlaken-harder-kulm": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Harderkulm",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "return funicular"
+     }
+    },
+    "interlaken-jungfraujoch": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Jungfraujoch",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "return train from Interlaken in summer, second class; passes and Half Fare Cards cut it"
+     }
+    },
+    "interlaken-lauterbrunnen": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lauterbrunnen",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "interlaken-staubbach-falls": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Staubbach_Falls",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "interlaken-trummelbach-falls": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tr%C3%BCmmelbach_Falls",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Lauterbrunnen",
+      "revision": 5436486,
+      "listing": "Trümmelbach Falls",
+      "listingLastEdit": "2022-02-28",
+      "listedPrice": "Adult Fr. 14, child Fr. 6",
+      "local": "14 CHF"
+     }
+    },
+    "interlaken-first": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/First_(Grindelwald)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "return gondola from Grindelwald"
+     }
+    },
+    "interlaken-schynige-platte": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Schynige_Platte",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "return cogwheel train from Wilderswil"
+     }
+    },
+    "interlaken-lake-brienz": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lake_Brienz",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "boat to Brienz and back, second class"
+     }
+    },
+    "interlaken-schilthorn": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Schilthorn",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "return cable cars from Stechelberg"
+     }
+    },
+    "interlaken-oberhofen-castle": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Oberhofen_Castle",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "museum entry; the park is free"
+     }
+    },
+    "interlaken-ballenberg": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ballenberg",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Brienz",
+      "revision": 5395915,
+      "listing": "Ballenberg Swiss open-air museum",
+      "listingLastEdit": "2017-01-11",
+      "listedPrice": "Fr.&nbsp;24/12",
+      "local": "24 CHF",
+      "note": "adults; open mid-April to October"
+     }
+    },
+    "interlaken-unspunnen-castle": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Unspunnen_Castle",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "interlaken-aare-gorge": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Aare_Gorge",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "adult entry, spring to autumn"
+     }
+    },
+    "interlaken-spiez-castle": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Spiez_Castle",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Spiez",
+      "revision": 5356631,
+      "listing": "Spiez Castle",
+      "listingLastEdit": null,
+      "listedPrice": "Museum Fr. 10, Special Exhibition Fr. 15",
+      "local": "10 CHF",
+      "note": "museum"
+     }
+    }
+   }
+  },
+  "geneva": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Geneva",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=46.2017&longitude=6.1469&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 396
+   },
+   "dailyCost": {
+    "anchor": "munich",
+    "factor": 1.656
+   },
+   "sights": {
+    "geneva-jet-deau": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Jet_d'Eau",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "geneva-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/St._Pierre_Cathedral",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Geneva",
+      "revision": 5459329,
+      "listing": "Cathédrale St-Pierre and Calvin's auditorium",
+      "listingLastEdit": null,
+      "listedPrice": "Adults Fr.&nbsp;16 (Seniors, Disabled, Students aged 16-25, and groups of more than 15 qualify for a Fr.&nbsp;10 pass, children aged 7-16 qualify for an Fr.&nbsp;8 pass. Entry to the church itself is free, of course, but donations are welcome.)",
+      "local": "16 CHF",
+      "note": "towers, archaeological site and Calvin's auditorium; the church itself is free"
+     }
+    },
+    "geneva-palais-des-nations": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Palace_of_Nations",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Geneva",
+      "revision": 5459329,
+      "listing": "Palais des Nations",
+      "listingLastEdit": null,
+      "listedPrice": "Fr. 12 each for adults (groups of 20 adults or more qualify for a 20% discount; private tour of 1-14 adults Fr. 127.50; Fr. 10 each for students, senior citizens, and disabled persons; Fr. 4 for schoolchildren; free for children under six years old)",
+      "local": "12 CHF",
+      "note": "guided tour, adults"
+     }
+    },
+    "geneva-reformation-wall": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Reformation_Wall",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "geneva-red-cross-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/International_Red_Cross_and_Red_Crescent_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Geneva",
+      "revision": 5459329,
+      "listing": "Museum of the International Committee of the Red Cross",
+      "listingLastEdit": null,
+      "listedPrice": "Adult Fr. 15; child, ICRC members, the elderly, and others Fr. 7",
+      "local": "15 CHF",
+      "note": "adults"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Geneva",
+      "revision": 5459329,
+      "listing": "Museum of the International Committee of the Red Cross",
+      "listingLastEdit": null,
+      "hours": "Tue-Sun 10:00-17:00. Closed on 24, 25 and 31 December and on 1 January. Access for disabled visitors."
+     }
+    },
+    "geneva-flower-clock": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/L'horloge_fleurie",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "geneva-bourg-de-four": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Place_du_Bourg-de-Four",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "geneva-carouge": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Carouge",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "geneva-broken-chair": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Broken_Chair",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "geneva-cern": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/CERN",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Geneva",
+      "revision": 5459329,
+      "listing": "CERN Science Gateway",
+      "listingLastEdit": null,
+      "listedPrice": "Free",
+      "local": "0 CHF"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Geneva",
+      "revision": 5459329,
+      "listing": "CERN Science Gateway",
+      "listingLastEdit": null,
+      "hours": "9AM-5PM Tue-Sun"
+     }
+    },
+    "geneva-saleve": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sal%C3%A8ve",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "return cable car, paid in euros on the French side"
+     }
+    },
+    "geneva-ariana": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mus%C3%A9e_Ariana",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Geneva",
+      "revision": 5459329,
+      "listing": "Musée Ariana",
+      "listingLastEdit": "2022-08-15",
+      "listedPrice": "Fr. 8",
+      "local": "8 CHF"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Geneva",
+      "revision": 5459329,
+      "listing": "Musée Ariana",
+      "listingLastEdit": "2022-08-15",
+      "hours": "Tue-Sun 10:00-18:00"
+     }
+    },
+    "geneva-art-history-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mus%C3%A9e_d'Art_et_d'Histoire_(Geneva)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Geneva",
+      "revision": 5459329,
+      "listing": "Musée d'Art et d'Histoire",
+      "listingLastEdit": null,
+      "listedPrice": "Free, except special exhibits",
+      "local": "0 CHF",
+      "note": "free except special exhibitions"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Geneva",
+      "revision": 5459329,
+      "listing": "Musée d'Art et d'Histoire",
+      "listingLastEdit": null,
+      "hours": "Tue-Sun 10:00-17:00"
+     }
+    },
+    "geneva-chillon": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Chillon_Castle",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Montreux",
+      "revision": 5431126,
+      "listing": "Château de Chillon",
+      "listingLastEdit": "2018-10-15",
+      "listedPrice": "Adult Fr. 12.50",
+      "local": "12.5 CHF",
+      "note": "adults"
+     }
+    }
+   }
+  }
+ }
+}

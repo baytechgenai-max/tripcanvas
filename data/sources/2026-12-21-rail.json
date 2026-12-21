@@ -8,11 +8,12 @@
     "Wikivoyage is a travel guide and Wikipedia an encyclopedia, not operator timetables, and some statements are years old (see revisionTime, and dated where the text gives a year). A match means the time agrees with a published, citable statement, not that it is today's timetable.",
     "A link with no published time found is unverified, with the reason. Results that use one say so: structuredContent.dataQuality.railTimesVerified is false for them (see data/SCHEMA.md, \"Rail timetable\").",
     "Second pass (r14): the four links left unverified were read on Seat61 (https://www.seat61.com/), whose pages state that their information is current for 2027, one request per page about 1.3 s apart with a descriptive User-Agent. Seat61 is a travel-advice site, not an operator timetable; where a figure is worked out from its timetable rather than stated, the record says derived. Madrid-Lisbon is a rail trip with changes via Badajoz, not a through train; see its entry.",
-    "Third pass (r15, 2026-12-21): twelve links added with the new cities Hiroshima, Nara, Kanazawa, Hakone, Naples, Valencia and Granada, and the Tsuruga hub (where the Hokuriku Shinkansen from Kanazawa meets the Thunderbird to Kyoto and Osaka). Each is sourced the same way, from the English Wikivoyage page of one of the two cities or English Wikipedia, read as wikitext through the MediaWiki API at the stated revision; Kanazawa-Tsuruga is derived (the difference of two stated Tokyo times on the same line), as the record says. Milan, a hub until then, became a destination; its links are unchanged."
+    "Third pass (r15, 2026-12-21): twelve links added with the new cities Hiroshima, Nara, Kanazawa, Hakone, Naples, Valencia and Granada, and the Tsuruga hub (where the Hokuriku Shinkansen from Kanazawa meets the Thunderbird to Kyoto and Osaka). Each is sourced the same way, from the English Wikivoyage page of one of the two cities or English Wikipedia, read as wikitext through the MediaWiki API at the stated revision; Kanazawa-Tsuruga is derived (the difference of two stated Tokyo times on the same line), as the record says. Milan, a hub until then, became a destination; its links are unchanged.",
+    "Fourth pass (r19, 2026-12-22): thirteen links added with the first Swiss cities, Zurich, Lucerne, Bern, Interlaken and Geneva. The six international ones (Paris-Zurich, Paris-Geneva, Milan-Zurich, Munich-Zurich, Frankfurt-Zurich, Vienna-Zurich) and Zurich-Geneva and Bern-Interlaken are sourced as before, from Seat61 (pages current for 2027) or English Wikivoyage at the stated revision. For the other five Swiss links (Zurich-Bern, Zurich-Lucerne, Bern-Geneva, Bern-Lucerne, Lucerne-Interlaken) no guide or encyclopedia states a time, so the source is the timetable itself: the fastest direct train in the official Swiss timetable for Tuesday 12 January 2027, as returned by transport.opendata.ch (Opendata.ch), a public API that serves that timetable through search.ch (kind: timetable query; the URL is the exact request, the quote the train, departure and arrival it returned). It is a timetable, not SBB's own page; a weekday in January can carry engineering works (see Milan-Zurich), so the same query is listed beside the guide figures as a cross-check where it returned a direct train."
   ],
   "summary": {
-    "links": 71,
-    "matches": 67,
+    "links": 84,
+    "matches": 80,
     "corrected": 4,
     "unverified": 0
   },
@@ -1492,6 +1493,364 @@
         "quote": "The three times per day AVE service between Madrid Atocha and Granada covers the distance of 568 km in 3 h 5 min.",
         "hours": 3.08
       }
+    },
+    {
+      "from": "zurich",
+      "to": "bern",
+      "hours": 0.9,
+      "status": "matches",
+      "source": {
+        "url": "https://transport.opendata.ch/v1/connections?from=Z%C3%BCrich%20HB&to=Bern&date=2027-01-12&time=07:00&direct=1&limit=6",
+        "retrieved": "2026-12-21",
+        "kind": "timetable query",
+        "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+        "quote": "IC 81 (SBB), Zürich HB dep 2027-01-12T07:02:00+0100, Bern arr 2027-01-12T07:58:00+0100, direct",
+        "hours": 0.93
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Mattstetten%E2%80%93Rothrist_new_line",
+          "revision": 1284771351,
+          "revisionTime": "2025-04-09T16:39:40Z",
+          "retrieved": "2026-12-21",
+          "quote": "The line has a maximum speed of 200 km/h and has reduced the travel time between major Swiss hubs of Bern, Basel and Zurich to under an hour",
+          "hours": 1,
+          "bound": "under an hour"
+        }
+      ]
+    },
+    {
+      "from": "zurich",
+      "to": "lucerne",
+      "hours": 0.7,
+      "status": "matches",
+      "source": {
+        "url": "https://transport.opendata.ch/v1/connections?from=Z%C3%BCrich%20HB&to=Luzern&date=2027-01-12&time=07:00&direct=1&limit=6",
+        "retrieved": "2026-12-21",
+        "kind": "timetable query",
+        "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+        "quote": "IR 70 (SBB), Zürich HB dep 2027-01-12T07:10:00+0100, Luzern arr 2027-01-12T07:51:00+0100, direct",
+        "hours": 0.68
+      }
+    },
+    {
+      "from": "zurich",
+      "to": "geneva",
+      "hours": 2.9,
+      "status": "matches",
+      "source": {
+        "url": "https://www.seat61.com/international-trains/trains-from-Vienna.htm",
+        "retrieved": "2026-12-21",
+        "pageStated": "Trains from Vienna to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+        "quote": "Step 2, travel from Zurich to Geneva by Swiss Intercity train, leaving Zurich HB at 09:32, arriving Geneva 12:25.",
+        "hours": 2.88
+      },
+      "otherStatements": [
+        {
+          "url": "https://transport.opendata.ch/v1/connections?from=Z%C3%BCrich%20HB&to=Gen%C3%A8ve&date=2027-01-12&time=07:00&direct=1&limit=6",
+          "retrieved": "2026-12-21",
+          "kind": "timetable query",
+          "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+          "quote": "IC 1 (SBB), Zürich HB dep 2027-01-12T07:32:00+0100, Genève arr 2027-01-12T10:25:00+0100, direct",
+          "hours": 2.88
+        },
+        {
+          "url": "https://de.wikivoyage.org/wiki/Genf",
+          "revision": 1803061,
+          "revisionTime": "2026-09-08T19:43:35Z",
+          "retrieved": "2026-12-21",
+          "quote": "Ein Flug innerhalb der Schweiz nach Genf wird nur ab Zürich (mit SWISS) angeboten, wobei die Verbindung mit dem Zug nur ca. 2:40 Stunden dauert.",
+          "hours": 2.67
+        }
+      ]
+    },
+    {
+      "from": "bern",
+      "to": "geneva",
+      "hours": 1.9,
+      "status": "matches",
+      "source": {
+        "url": "https://transport.opendata.ch/v1/connections?from=Bern&to=Gen%C3%A8ve&date=2027-01-12&time=07:00&direct=1&limit=6",
+        "retrieved": "2026-12-21",
+        "kind": "timetable query",
+        "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+        "quote": "IC 1 (SBB), Bern dep 2027-01-12T07:34:00+0100, Genève arr 2027-01-12T09:25:00+0100, direct",
+        "hours": 1.85
+      }
+    },
+    {
+      "from": "bern",
+      "to": "interlaken",
+      "hours": 0.9,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Switzerland",
+        "revision": 5449851,
+        "revisionTime": "2026-12-06T12:04:51Z",
+        "retrieved": "2026-12-21",
+        "quote": "or Interlaken Ost-Bern 52 min",
+        "hours": 0.87
+      },
+      "otherStatements": [
+        {
+          "url": "https://transport.opendata.ch/v1/connections?from=Bern&to=Interlaken%20Ost&date=2027-01-12&time=07:00&direct=1&limit=6",
+          "retrieved": "2026-12-21",
+          "kind": "timetable query",
+          "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+          "quote": "IC 61 (SBB), Bern dep 2027-01-12T08:34:00+0100, Interlaken Ost arr 2027-01-12T09:28:00+0100, direct",
+          "hours": 0.9
+        },
+        {
+          "url": "https://en.wikivoyage.org/wiki/Interlaken",
+          "revision": 5436070,
+          "revisionTime": "2026-11-20T15:51:21Z",
+          "retrieved": "2026-12-21",
+          "quote": "Trains run every 30 min from Bern, taking just under an hour via Thun and Spiez to Interlaken West and Ost (east).",
+          "hours": 1,
+          "bound": "just under an hour"
+        },
+        {
+          "url": "https://de.wikivoyage.org/wiki/Bern",
+          "revision": 1806850,
+          "revisionTime": "2026-09-29T14:24:17Z",
+          "retrieved": "2026-12-21",
+          "quote": "Als Ausflüge von Bern aus bieten sich die zweisprachige Stadt Biel (30 min) oder der Bergort Interlaken (60 min), Thun (20 min) an.",
+          "hours": 1
+        }
+      ]
+    },
+    {
+      "from": "bern",
+      "to": "lucerne",
+      "hours": 1,
+      "status": "matches",
+      "source": {
+        "url": "https://transport.opendata.ch/v1/connections?from=Bern&to=Luzern&date=2027-01-12&time=07:00&direct=1&limit=6",
+        "retrieved": "2026-12-21",
+        "kind": "timetable query",
+        "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+        "quote": "IR 15 (SBB), Bern dep 2027-01-12T07:00:00+0100, Luzern arr 2027-01-12T08:01:00+0100, direct",
+        "hours": 1.02
+      }
+    },
+    {
+      "from": "lucerne",
+      "to": "interlaken",
+      "hours": 1.8,
+      "status": "matches",
+      "source": {
+        "url": "https://transport.opendata.ch/v1/connections?from=Luzern&to=Interlaken%20Ost&date=2027-01-12&time=07:00&direct=1&limit=6",
+        "retrieved": "2026-12-21",
+        "kind": "timetable query",
+        "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+        "quote": "PE 82 (ZB), Luzern dep 2027-01-12T07:06:00+0100, Interlaken Ost arr 2027-01-12T08:54:00+0100, direct",
+        "hours": 1.8,
+        "note": "PE: the Luzern-Interlaken Express of the Zentralbahn over the Brünig pass, a metre-gauge line with rack sections"
+      }
+    },
+    {
+      "from": "paris",
+      "to": "zurich",
+      "hours": 4.1,
+      "status": "matches",
+      "source": {
+        "url": "https://www.seat61.com/international-trains/trains-from-Paris.htm",
+        "retrieved": "2026-12-21",
+        "pageStated": "Trains from Paris to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+        "quote": "TGV-Lyria high-speed trains link Paris Gare de Lyon with Geneva (3h11), Lausanne (3h45), Basel SBB (3h05) & Zurich HB (4h04).",
+        "hours": 4.07
+      },
+      "otherStatements": [
+        {
+          "url": "https://transport.opendata.ch/v1/connections?from=Z%C3%BCrich%20HB&to=Paris%20Gare%20de%20Lyon&date=2027-01-12&time=07:00&direct=1&limit=6",
+          "retrieved": "2026-12-21",
+          "kind": "timetable query",
+          "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+          "quote": "TGV 9210 (SBB), Zürich HB dep 2027-01-12T09:34:00+0100, Paris Gare de Lyon arr 2027-01-12T13:38:00+0100, direct",
+          "hours": 4.07
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/TGV_Lyria",
+          "revision": 1390844444,
+          "revisionTime": "2026-12-11T05:19:33Z",
+          "retrieved": "2026-12-21",
+          "quote": "6 round trips per day; travel time 4 h 4 min from Zürich and 3 h 4 min from Basel",
+          "hours": 4.07
+        },
+        {
+          "url": "https://www.seat61.com/Switzerland.htm",
+          "retrieved": "2026-12-21",
+          "pageStated": "London to Switzerland by train, 2027 times & tickets",
+          "quote": "take a TGV-Lyria high-speed train from Paris to Geneva in 3h05, Lausanne in 3h39, Basel in 3h03 or Zurich in 4h03",
+          "hours": 4.05
+        }
+      ]
+    },
+    {
+      "from": "paris",
+      "to": "geneva",
+      "hours": 3.2,
+      "status": "matches",
+      "source": {
+        "url": "https://www.seat61.com/international-trains/trains-from-Paris.htm",
+        "retrieved": "2026-12-21",
+        "pageStated": "Trains from Paris to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+        "quote": "TGV-Lyria high-speed trains link Paris Gare de Lyon with Geneva (3h11), Lausanne (3h45), Basel SBB (3h05) & Zurich HB (4h04).",
+        "hours": 3.18
+      },
+      "otherStatements": [
+        {
+          "url": "https://transport.opendata.ch/v1/connections?from=Gen%C3%A8ve&to=Paris%20Gare%20de%20Lyon&date=2027-01-12&time=07:00&direct=1&limit=6",
+          "retrieved": "2026-12-21",
+          "kind": "timetable query",
+          "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+          "quote": "TGV 9768 (SBB), Genève dep 2027-01-12T10:27:00+0100, Paris Gare de Lyon arr 2027-01-12T13:42:00+0100, direct",
+          "hours": 3.25
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/TGV_Lyria",
+          "revision": 1390844444,
+          "revisionTime": "2026-12-11T05:19:33Z",
+          "retrieved": "2026-12-21",
+          "quote": "Travel time between Paris and Geneva reduced by 30 minutes, to 3 hours and 5 minutes",
+          "hours": 3.08
+        },
+        {
+          "url": "https://www.seat61.com/Switzerland.htm",
+          "retrieved": "2026-12-21",
+          "pageStated": "London to Switzerland by train, 2027 times & tickets",
+          "quote": "take a TGV-Lyria high-speed train from Paris to Geneva in 3h05, Lausanne in 3h39, Basel in 3h03 or Zurich in 4h03",
+          "hours": 3.08
+        }
+      ]
+    },
+    {
+      "from": "milan",
+      "to": "zurich",
+      "hours": 3.3,
+      "status": "matches",
+      "source": {
+        "url": "https://www.seat61.com/international-trains/trains-from-Milan.htm",
+        "retrieved": "2026-12-21",
+        "pageStated": "Trains from Milan to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+        "quote": "Milan to Zurich takes just 3h17.",
+        "hours": 3.28
+      },
+      "otherStatements": [
+        {
+          "url": "https://www.seat61.com/international-trains/trains-from-Milan.htm",
+          "retrieved": "2026-12-21",
+          "pageStated": "Trains from Milan to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+          "quote": "travel from Milan to Zurich by Eurocity train, leaving Milan Centrale at 19:09, arriving Zurich HB 22:27.",
+          "hours": 3.3
+        },
+        {
+          "url": "https://en.wikivoyage.org/wiki/Switzerland",
+          "revision": 5449851,
+          "revisionTime": "2026-12-06T12:04:51Z",
+          "retrieved": "2026-12-21",
+          "quote": "Examples of travel time: Milan-Bern 3 hr 12 min, -Basel 4 hr, -Geneva 4 hr, -Zurich 3 hr 36 min",
+          "hours": 3.6
+        },
+        {
+          "url": "https://transport.opendata.ch/v1/connections?from=Z%C3%BCrich%20HB&to=Milano%20Centrale&date=2027-01-12&time=10:00&direct=1&limit=6",
+          "retrieved": "2026-12-21",
+          "kind": "timetable query",
+          "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+          "quote": "EC 23 (SBB), Zürich HB dep 2027-01-12T10:33:00+0100, Milano Centrale arr 2027-01-12T14:51:00+0100, direct",
+          "hours": 4.3,
+          "disagrees": true,
+          "note": "On that day the other Eurocity trains end at Lugano and the timetable offers a change there (4 h 11 min to 4 h 43 min), so trackwork appears to slow the Gotthard route that day; not the regular service the link stands for."
+        }
+      ]
+    },
+    {
+      "from": "munich",
+      "to": "zurich",
+      "hours": 3.5,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Munich",
+        "revision": 5443379,
+        "revisionTime": "2026-11-28T19:02:37Z",
+        "retrieved": "2026-12-21",
+        "quote": "Zürich (3 hr 30 min) four a day via Winterthur, St Gallen, Bregenz and Memmingen.",
+        "hours": 3.5,
+        "note": "listed under \"International direct trains run to Munich from\""
+      },
+      "otherStatements": [
+        {
+          "url": "https://www.seat61.com/international-trains/trains-from-Munich.htm",
+          "retrieved": "2026-12-21",
+          "pageStated": "Trains from Munich to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+          "quote": "Munich-Zurich frequency was doubled in 2020 to 6 trains a day each way & journey time cut to 4 hours. In 2021, journey time was further cut to 3h30.",
+          "hours": 3.5
+        },
+        {
+          "url": "https://en.wikivoyage.org/wiki/Switzerland",
+          "revision": 5449851,
+          "revisionTime": "2026-12-06T12:04:51Z",
+          "retrieved": "2026-12-21",
+          "quote": "Regular EuroCity (EC) trains between Zurich and Munich, travel time 4 hr",
+          "hours": 4,
+          "disagrees": true,
+          "note": "the time before 2021 (Seat61, above)"
+        }
+      ]
+    },
+    {
+      "from": "frankfurt",
+      "to": "zurich",
+      "hours": 3.9,
+      "status": "matches",
+      "source": {
+        "url": "https://www.seat61.com/international-trains/trains-from-Frankfurt.htm",
+        "retrieved": "2026-12-21",
+        "pageStated": "Trains from Frankfurt to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+        "quote": "Superb German ICE trains link Frankfurt (Main) Hbf with Basel SBB (2h58) at least every hour through the day, some go beyond Basel to Zurich HB (3h55), Bern (4h06) or Interlaken Ost (5h07).",
+        "hours": 3.92
+      },
+      "otherStatements": [
+        {
+          "url": "https://www.seat61.com/international-trains/trains-from-Frankfurt.htm",
+          "retrieved": "2026-12-21",
+          "pageStated": "Trains from Frankfurt to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+          "quote": "travel from Frankfurt to Zurich by ICE, leaving Frankfurt (Main) Hbf at 14:50, arriving Zurich HB 19:00. This is the last direct train",
+          "hours": 4.17
+        },
+        {
+          "url": "https://en.wikivoyage.org/wiki/Switzerland",
+          "revision": 5449851,
+          "revisionTime": "2026-12-06T12:04:51Z",
+          "retrieved": "2026-12-21",
+          "quote": "Frankfurt a.M. Hbf-Berne 4 hr, -Interlaken 5 hr, -Zurich 4 hr",
+          "hours": 4
+        }
+      ]
+    },
+    {
+      "from": "vienna",
+      "to": "zurich",
+      "hours": 7.9,
+      "status": "matches",
+      "source": {
+        "url": "https://www.seat61.com/international-trains/trains-from-Vienna.htm",
+        "retrieved": "2026-12-21",
+        "pageStated": "Trains from Vienna to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+        "quote": "Railjets leave Vienna Hbf for Zurich HB at 05:28, 07:28, 09:28, 13:28 & 15:28, journey time 7h52",
+        "hours": 7.87,
+        "note": "The page adds that departures from 8 February to 9 July take 9h52 because of trackwork (that sentence says 2026; the page is current for 2027 and elsewhere gives the same dates as 2027); not modelled."
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Switzerland",
+          "revision": 5449851,
+          "revisionTime": "2026-12-06T12:04:51Z",
+          "retrieved": "2026-12-21",
+          "quote": "Regular RailJet (RJ) trains between Zurich and Innsbruck (3½ hr), Salzburg (5½ hr), Vienna (8 hr) in Austria",
+          "hours": 8
+        }
+      ]
     }
   ]
 }
