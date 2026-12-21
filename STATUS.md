@@ -80,6 +80,7 @@ _Last updated: 2026-12-21 (branch `r11/trip-cities`: 20 more cities for multi-ci
 
 ## Recent changes
 
+- **2026-12-21, `setup --write cline` (branch `r15/cline-setup`)** — Cline joins the hosts: `cline_mcp_settings.json`, `mcpServers`, entry `{ type: stdio, command, args }` (plain JSON, so comments are refused; Cline's own `disabled` / `autoApprove` / `timeout` / `metadata` kept); the Cline 4.x file (`~/.cline/data/settings/`, `$CLINE_MCP_SETTINGS_PATH` / `$CLINE_DATA_DIR` / `$CLINE_DIR`) by default, else the first Cline 3.x VS Code-storage file that exists, `--editor shared|code|insiders|vscodium|cursor|windsurf` picks; the globe does not draw in Cline (tools answer in text); read from Cline's source (tags v4.1.30, v3.88.1), Cline not run.
 - **2026-12-21, `setup --write copilot` and an opt-in `--vscode-file root` (branch `r14/setup`)** — GitHub Copilot CLI joins the hosts (`$COPILOT_HOME` or `~/.copilot/mcp-config.json`; a terminal, tools answer in text) and `--vscode-file root` writes VS Code's project-root `.mcp.json` (its docs deprecate `.vscode/mcp.json`, removal February 2027); default writes unchanged, same guarantees, sources cited in `setup-write.ts`, neither app run.
 - **2026-12-21, connect it in one line: `setup` (branch `r13/trip-setup`)** — no more hand-edited
   JSON. `npx -y github:baytechgenai-max/tripcanvas#main setup` (or `node backend/dist/index.js

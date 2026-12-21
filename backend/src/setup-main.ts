@@ -73,6 +73,7 @@ export async function setupMain(args: string[], script: string, io: SetupIo = re
     yes: parsed.yes,
     global: parsed.global,
     ...(parsed.vscodeFile ? { vscodeFile: parsed.vscodeFile } : {}),
+    ...(parsed.editor ? { editor: parsed.editor } : {}),
     input,
     home,
     env: io.env,

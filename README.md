@@ -295,7 +295,7 @@ asks first. It keeps a backup beside the file and changes only the `tripcanvas` 
 terminal it writes nothing unless you add `--yes`. `--remove` instead of `--write` takes it out.
 
 `copilot` is GitHub Copilot CLI (`~/.copilot/mcp-config.json`, or `$COPILOT_HOME`); it is a terminal, so
-the tools answer in text there. VS Code marks `.vscode/mcp.json` deprecated (removed February 2027):
+the tools answer in text there. `cline` writes Cline's `cline_mcp_settings.json` (Cline 4.x: `~/.cline/data/settings/`; an older Cline 3.x file in VS Code's storage when only that exists, or `--editor code|insiders|vscodium|cursor|windsurf|shared`); its chat draws no MCP Apps view, so the tools answer in text. VS Code marks `.vscode/mcp.json` deprecated (removed February 2027):
 `setup --write vscode --vscode-file root` writes the project's `.mcp.json` instead (off by default).
 
 DeepSeek Harness (`dsh web`) draws the view with the community `dsh-mcp-apps` 0.3.1 plugin (run by a robot with a stand-in model on dsh 0.2.3-alpha.4 and 0.3.0-rc.4); set `allowAppToolCalls: allow` there or the view's buttons are refused ([config and results](docs/HOST_RUNS.md#2026-12-21-deepseek-harness-dsh)).
