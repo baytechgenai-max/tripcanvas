@@ -130,14 +130,15 @@ climate (the Open-Meteo archive request), the daily-cost anchor and price-level 
 sight's price and closing days (the Wikivoyage listing and its last edit, `free public place`, or
 `estimate`). The first is `2026-12-21-new-cities.json` (see
 `logs/2026-12-21-r11-new-cities.md`). Validators do not read it; it is the citation record.
-`2026-12-21-rail.json` does the same for the train times (see "Rail timetable" below); unlike the
+`2026-12-21-r15-cities.json` does the same for the twenty cities added later that day (see
+`logs/2026-12-21-r15-cities.md`). `2026-12-21-rail.json` does the same for the train times (see "Rail timetable" below); unlike the
 others, a test (`backend/test/rail.test.ts`) holds the engine's rail graph to it.
 
 ## Rail timetable (in the engine, not in `data/`)
 
 Train times come from a small graph of direct services in `backend/src/engine/rail.ts`:
 `RAIL_NODES` (stations: destinations plus a few hubs that are not destinations, such as Brussels
-and Milan) and `RAIL_LINKS` (`[from, to, hours]`, each running both ways). A trip is timed over the
+and Tsuruga) and `RAIL_LINKS` (`[from, to, hours]`, each running both ways). A trip is timed over the
 fastest route, plus 45 min per change and 30 min to reach and leave the stations, and its changes
 are shown as "via London" in the view, the text summary and both exports.
 
@@ -152,7 +153,10 @@ matches when it is within 15 minutes or 10% of the source, whichever is larger; 
 wins. Result: 55 matched and 4 were corrected (Seoul-Busan 2.7 -> 2.3 h, Madrid-Seville 2.6 -> 2.3 h,
 Munich-Venice 6.7 -> 9 h, so Munich to Venice now changes at Verona, and Verona-Rome 3 -> 3.4 h); no
 link is left unsourced (`UNVERIFIED_RAIL_LINKS` in `rail.ts` is empty, and is where a future link
-without a source goes, with its reason in the record). Four of the sources are Seat61's: Hamburg-Amsterdam
+without a source goes, with its reason in the record). Twelve links added later that day with the r15 cities (Hiroshima, Nara,
+Kanazawa, Hakone, Naples, Valencia, Granada and the Tsuruga hub, where trains from Kyoto and Osaka
+meet the Hokuriku Shinkansen) are sourced the same way; Kanazawa-Tsuruga is `derived` from two
+stated Tokyo times on the same line. 71 links in all. Four of the sources are Seat61's: Hamburg-Amsterdam
 (5.3 h against Seat61's "as little as 5h15"; its sample timetable shows direct trains at 4 h 49 min,
 which run only because of trackwork diversions throughout 2027, so they are recorded as disagreeing
 statements), Verona-Florence (1 h 32 min) and Verona-Rome (3 h 21 min, from the page's Frecciarossa

@@ -230,8 +230,8 @@ been recorded in a real host yet. [MP4](docs/screenshots/demo-clip.mp4); remake 
 `scripts/record-clip.mjs` and `scripts/cut-clip.sh`._
 
 
-The travel side is honest about its size: 86 cities and 1139 sights, of which 1118 are checked
-against a source, and all 59 of its train connections timed from a published journey time; the
+The travel side is honest about its size: 106 cities and 1409 sights, of which 1381 are checked
+against a source, and all 71 of its train connections timed from a published journey time; the
 rest are estimates (see [About the data](#about-the-data)).
 
 ### Why plan a trip with it
@@ -241,7 +241,7 @@ rest are estimates (see [About the data](#about-the-data)).
   standard, made for hosts that support MCP Apps. So far the view has been tested in the official
   `AppBridge` in headless Chrome (see [the check](#check-your-mcp-app-in-one-command)) and run by a robot in MCP
   Inspector and Open WebUI; not yet in Claude, ChatGPT or VS Code.
-- **Zero setup.** 86 cities and 1139 points of interest ship in the repo as plain JSON. Nothing to
+- **Zero setup.** 106 cities and 1409 points of interest ship in the repo as plain JSON. Nothing to
   sign up for, nothing to rate-limit.
 - **The UI talks back.** Switch budget tier, pace or how you travel between cities (train or the
   quickest way), add or drop a day in a city, remove a stop, or filter destinations, and the view
@@ -541,7 +541,7 @@ Be aware of what this dataset is:
   bookable inventory.
 - The first version of the dataset was drafted with AI assistance. It passes automated checks and
   every coordinate sits on land, but it is **not yet verified line by line by people who know each
-  city**. Coordinates and closing days are being checked against outside sources: **1118 of 1139
+  city**. Coordinates and closing days are being checked against outside sources: **1381 of 1409
   sights (98%)** are checked so far, `npm run verification` prints the current coverage, and
   `data/verification/` holds a source per checked sight. The other sights ship as **estimates**.
 - The 20 cities added on 2026-12-21 (the Balkans, the Nordic and Baltic capitals, Berlin, Krakow,
@@ -549,7 +549,12 @@ Be aware of what this dataset is:
   climate, daily costs and, where one was found, each sight's price and closing days
   ([data/sources/](data/sources/2026-12-21-new-cities.json)); 59 of their 251 sight prices found
   no source (an official site or a Wikivoyage listing) and are estimates, and durations and descriptions are editorial.
-- Train times come from a small graph of direct services. all 59 of its links take the fastest
+- The 20 cities added later the same day (Hiroshima, Nara, Kanazawa, Hakone; Milan, Naples,
+  Valencia, Granada; Washington, D.C., Boston, New Orleans, Las Vegas; Montreal, Quebec City,
+  Toronto; Cairns; Phuket, Penang, Phnom Penh, Yogyakarta) are sourced the same way
+  ([data/sources/](data/sources/2026-12-21-r15-cities.json), [log](logs/2026-12-21-r15-cities.md));
+  53 of their 270 sight prices are estimates.
+- Train times come from a small graph of direct services. All 71 of its links take the fastest
   regular service's time from a published source (Wikivoyage, Wikipedia or Seat61, at a recorded
   page revision or date: [data/sources/](data/sources/2026-12-21-rail.json)); Madrid-Lisbon has no
   through train, so it is a rail trip with changes via Badajoz. A guide or an encyclopedia is not an operator's timetable: the times are good
@@ -613,8 +618,10 @@ the traveller is sent.
 
 ## Roadmap
 
-- More cities, reviewed by locals (20 added on 2026-12-21 for multi-city routes: the Balkans, the
-  Nordic and Baltic capitals, Berlin and Krakow, the Andes, central Vietnam, Morocco's coast)
+- More cities, reviewed by locals (40 added on 2026-12-21 for multi-city routes: the Balkans, the
+  Nordic and Baltic capitals, Berlin and Krakow, the Andes, central Vietnam, Morocco's coast; then
+  Japan beyond Tokyo, Kyoto and Osaka, Milan, Naples, Valencia, Granada, the US East Coast, New
+  Orleans, Las Vegas, eastern Canada, Cairns, Phuket, Penang, Phnom Penh, Yogyakarta)
 - Finish verifying the dataset against outside sources
 - Try the live adapters (weather, exchange rates; built, off by default, see
   [Live weather and exchange rates](#live-weather-and-exchange-rates-optional-off-by-default)) in
