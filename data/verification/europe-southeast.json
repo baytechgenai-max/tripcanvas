@@ -1,0 +1,415 @@
+[
+  {
+    "id": "bucharest-palace-of-parliament",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Palace_of_the_Parliament",
+    "note": "Wikipedia 'Palace of the Parliament' gives 44.4275, 26.0875, about 0 m from the file point; Wikidata Q164150: palace, parliament building, convention center; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bucharest-romanian-athenaeum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Romanian_Athenaeum",
+    "note": "Wikipedia 'Romanian Athenaeum' gives 44.4413, 26.0973, about 0 m from the file point; Wikidata Q755457: concert hall; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bucharest-lipscani",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lipscani",
+    "note": "Wikipedia 'Lipscani' gives 44.4318, 26.1016, about 5 m from the file point; Wikidata Q1827587: thoroughfare, quarter of Bucharest; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "bucharest-village-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dimitrie_Gusti_National_Village_Museum",
+    "note": "Wikipedia 'Dimitrie Gusti National Village Museum' gives 44.4734, 26.0766, about 5 m from the file point; Wikidata Q1956214: museum, open-air museum, ethnographic museum; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "bucharest-herastrau-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2074133",
+    "note": "Wikidata Q2074133 (P625, for Wikipedia 'King Michael I Park') (Wikipedia redirects 'Herăstrău Park' here) gives 44.4792, 26.0817, about 0 m from the file point; Wikidata Q2074133: urban park; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "bucharest-arcul-de-triumf",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Arcul_de_Triumf",
+    "note": "Wikipedia 'Arcul de Triumf' gives 44.4672, 26.0781, about 5 m from the file point; Wikidata Q638278: triumphal arch; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bucharest-cismigiu-gardens",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q959632",
+    "note": "Wikidata Q959632 (P625, for Wikipedia 'Cișmigiu Gardens') gives 44.437, 26.0907, about 0 m from the file point; Wikidata Q959632: park; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "bucharest-stavropoleos-monastery",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Stavropoleos_Monastery",
+    "note": "Wikipedia 'Stavropoleos Monastery' gives 44.4318, 26.0988, about 5 m from the file point; Wikidata Q3119683: Eastern Orthodox church building, monastery; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bucharest-cec-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q5010221",
+    "note": "Wikidata Q5010221 (P625, for Wikipedia 'CEC Palace') gives 44.432, 26.0965, about 0 m from the file point; Wikidata Q5010221: palace; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bucharest-national-museum-art",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Museum_of_Art_of_Romania",
+    "note": "Wikipedia 'National Museum of Art of Romania' gives 44.4402, 26.0955, about 5 m from the file point; Wikidata Q1319192: national museum, art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bucharest-revolution-square",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Revolution_Square,_Bucharest",
+    "note": "Wikipedia 'Revolution Square, Bucharest' gives 44.4406, 26.0965, about 5 m from the file point; Wikidata Q3390456: square; Wikidata P625 is 240 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "bucharest-antipa-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Grigore_Antipa_National_Museum_of_Natural_History",
+    "note": "Wikipedia 'Grigore Antipa National Museum of Natural History' gives 44.4531, 26.0846, about 0 m from the file point; Wikidata Q3330898: natural history museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bucharest-peasant-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Museum_of_the_Romanian_Peasant",
+    "note": "Wikipedia 'National Museum of the Romanian Peasant' gives 44.4544, 26.0839, about 5 m from the file point; Wikidata Q623662: museum, ethnographic museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bucharest-mogosoaia-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mogo%C8%99oaia_Palace",
+    "note": "Wikipedia 'Mogoșoaia Palace' gives 44.5277, 25.9927, about 0 m from the file point; Wikidata Q1503441: château, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bucharest-snagov-monastery",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Snagov_Monastery",
+    "note": "Wikipedia 'Snagov Monastery' gives 44.7295, 26.1757, about 5 m from the file point; Wikidata Q3320343: monastery; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bucharest-patriarchal-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Romanian_Patriarchal_Cathedral",
+    "note": "Wikipedia 'Romanian Patriarchal Cathedral' gives 44.4246, 26.0978, about 0 m from the file point; Wikidata Q1514860: Eastern Orthodox cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "sofia-alexander-nevsky-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Saint_Alexander_Nevsky_Cathedral,_Sofia",
+    "note": "Wikipedia 'Saint Alexander Nevsky Cathedral, Sofia' gives 42.6958, 23.333, about 5 m from the file point; Wikidata Q43282: cathedral, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "sofia-boyana-church",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Boyana_Church",
+    "note": "Wikipedia 'Boyana Church' gives 42.6447, 23.2662, about 5 m from the file point; Wikidata Q276553: Eastern Orthodox church building, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "sofia-national-historical-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1968325",
+    "note": "Wikidata Q1968325 (P625, for Wikipedia 'National Historical Museum, Bulgaria') gives 42.6553, 23.2708, about 5 m from the file point; Wikidata Q1968325: national museum; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "sofia-vitosha",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikidata Q378943 (P625, for Wikipedia 'Vitosha') gives 42.5667, 23.2833, about 5 m from the file point; Wikidata Q378943: mountain; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap relation 1407626 'Витоша' (also named 'Vitosha') (boundary=protected_area) gives 42.5438, 23.2535, about 3.5 km from the file point; OSM wikidata tag Q12275358; outside the 3.0 km tolerance. Value left unchanged; needs review."
+  },
+  {
+    "id": "sofia-serdica",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Serdica",
+    "note": "Wikipedia 'Serdica' gives 42.6978, 23.3231, about 5 m from the file point; Wikidata Q4067160: fortress, ancient city, Roman city; Wikidata P625 is 158.1 km from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "sofia-st-george-rotunda",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Church_of_Saint_George,_Sofia",
+    "note": "Wikipedia 'Church of Saint George, Sofia' gives 42.6969, 23.3228, about 5 m from the file point; Wikidata Q2598073: church building, Eastern Orthodox church building, rotunda; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "sofia-sveta-nedelya",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Saint_Nedelya_Cathedral,_Sofia",
+    "note": "Wikipedia 'Saint Nedelya Cathedral, Sofia' (Wikipedia redirects 'Sveta Nedelya Church' here) gives 42.6967, 23.3214, about 0 m from the file point; Wikidata Q520753: Eastern Orthodox cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "sofia-banya-bashi-mosque",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Banya_Bashi_Mosque",
+    "note": "Wikipedia 'Banya Bashi Mosque' gives 42.6994, 23.3225, about 5 m from the file point; Wikidata Q790052: mosque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "sofia-central-market-hall",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Central_Sofia_Market_Hall",
+    "note": "Wikipedia 'Central Sofia Market Hall' gives 42.7, 23.3217, about 5 m from the file point; Wikidata Q190675: built structure; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "sofia-vitosha-boulevard",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q7937209",
+    "note": "Wikidata Q7937209 (P625, for Wikipedia 'Vitosha Boulevard') gives 42.6913, 23.3197, about 5 m from the file point; Wikidata Q7937209: boulevard; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "sofia-national-palace-of-culture",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Palace_of_Culture",
+    "note": "Wikipedia 'National Palace of Culture' gives 42.6847, 23.3189, about 5 m from the file point; Wikidata Q3269914: convention center, house of culture, performing arts center; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "sofia-sofia-synagogue",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sofia_Synagogue",
+    "note": "Wikipedia 'Sofia Synagogue' gives 42.7, 23.3211, about 0 m from the file point; Wikidata Q942127: synagogue; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "sofia-borisova-gradina",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q893826",
+    "note": "Wikidata Q893826 (P625, for Wikipedia 'Borisova gradina') gives 42.6864, 23.3406, about 5 m from the file point; Wikidata Q893826: urban park, sports venue; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "sofia-saint-sofia-church",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Saint_Sophia_Church,_Sofia",
+    "note": "Wikipedia 'Saint Sophia Church, Sofia' (matched by a reviewed alias: 'Saint Sophia Church, Sofia') gives 42.6965, 23.3314, about 0 m from the file point; Wikidata Q602853: church building, Eastern Orthodox church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "sofia-russian-church",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Russian_Church,_Sofia",
+    "note": "Wikipedia 'Russian Church, Sofia' gives 42.6957, 23.3291, about 0 m from the file point; Wikidata Q873892: Eastern Orthodox church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "sofia-national-gallery",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Art_Gallery,_Bulgaria",
+    "note": "Wikipedia 'National Art Gallery, Bulgaria' gives 42.6965, 23.3268, about 0 m from the file point; Wikidata Q2991178: art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tirana-skanderbeg-square",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Skanderbeg_Square",
+    "note": "Wikipedia 'Skanderbeg Square' gives 41.3283, 19.8183, about 5 m from the file point; Wikidata Q609528: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "tirana-ethem-bey-mosque",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Et'hem_Bey_Mosque",
+    "note": "Wikipedia 'Et'hem Bey Mosque' gives 41.3278, 19.8192, about 5 m from the file point; Wikidata Q798610: mosque, historic site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tirana-clock-tower",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2474224",
+    "note": "Wikidata Q2474224 (P625, for Wikipedia 'Tirana Clock Tower') gives 41.3277, 19.8196, about 5 m from the file point; Wikidata Q2474224: clock tower, historic site; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tirana-bunkart-1",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/4306447779",
+    "note": "OpenStreetMap node 4306447779 'Bunk'Art' (tourism=museum) gives 41.3531, 19.8612, about 165 m from the file point; OSM wikidata tag Q31665506; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-21, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Bunk'Art 1 Tirana\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Tirana', 'Agricultural University of Tirana', 'Bunkers in Albania', 'List of museums in Albania'. Value left unchanged."
+  },
+  {
+    "id": "tirana-mount-dajti",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1157724",
+    "note": "Wikidata Q1157724 (P625, for Wikipedia 'Dajti') (Wikipedia redirects 'Mount Dajti' here) gives 41.3658, 19.9256, about 5 m from the file point; Wikidata Q1157724: mountain; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "tirana-blloku",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ish-Blloku",
+    "note": "Wikipedia 'Ish-Blloku' gives 41.3208, 19.8164, about 5 m from the file point; Wikidata Q2911983: bar district; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "tirana-grand-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Grand_Park_of_Tirana",
+    "note": "Wikipedia 'Grand Park of Tirana' gives 41.3128, 19.8222, about 5 m from the file point; Wikidata Q73397: urban park, artificial lake park; Wikidata P625 is 190 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "tirana-pyramid-of-tirana",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pyramid_of_Tirana",
+    "note": "Wikipedia 'Pyramid of Tirana' gives 41.3231, 19.8214, about 5 m from the file point; Wikidata Q177335: pyramid, monument, memorial; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tirana-kruja-castle",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fortress_of_Kruj%C3%AB",
+    "note": "Wikipedia 'Fortress of Krujë' (Wikipedia redirects 'Kruja Castle' here) gives 41.5069, 19.7939, about 5 m from the file point; Wikidata Q1409023: fortress; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tirana-skanderbeg-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Skanderbeg_Museum",
+    "note": "Wikipedia 'Skanderbeg Museum' gives 41.5075, 19.7939, about 0 m from the file point; Wikidata Q3303191: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tirana-durres-amphitheatre",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Amphitheatre_of_Durr%C3%ABs",
+    "note": "Wikipedia 'Amphitheatre of Durrës' gives 41.3122, 19.445, about 0 m from the file point; Wikidata Q779868: Roman amphitheatre, archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tirana-resurrection-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Resurrection_Cathedral,_Tirana",
+    "note": "Wikipedia 'Resurrection Cathedral, Tirana' gives 41.3264, 19.8175, about 0 m from the file point; Wikidata Q1736146: cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tirana-bektashi-headquarters",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/World_Headquarters_of_the_Bektashi",
+    "note": "Wikipedia 'World Headquarters of the Bektashi' gives 41.3313, 19.8494, about 0 m from the file point; Wikidata Q42757437: cultural property, Sufi lodge, religious complex; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tirana-petrela-castle",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Petrel%C3%AB_Castle",
+    "note": "Wikipedia 'Petrelë Castle' (matched by a reviewed alias: 'Petrelë Castle') gives 41.255, 19.854, about 0 m from the file point; Wikidata Q2741891: castle; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "paphos-paphos-archaeological-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Nea_Paphos_(ancient_city)",
+    "note": "Wikipedia 'Nea Paphos (ancient city)' (Wikipedia redirects 'Paphos Archaeological Park' here) gives 34.76, 32.407, about 0 m from the file point; Wikidata Q12065255: museum, polis; Wikidata P625 is 545 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "paphos-tombs-of-the-kings",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tombs_of_the_Kings_(Paphos)",
+    "note": "Wikipedia 'Tombs of the Kings (Paphos)' gives 34.775, 32.4069, about 5 m from the file point; Wikidata Q1796353: necropolis; Wikidata P625 is 240 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "paphos-paphos-castle",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2505824",
+    "note": "Wikidata Q2505824 (P625, for Wikipedia 'Paphos Castle') gives 34.7537, 32.407, about 5 m from the file point; Wikidata Q2505824: castle; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "paphos-petra-tou-romiou",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Petra_tou_Romiou",
+    "note": "Wikipedia 'Petra tou Romiou' gives 34.6635, 32.627, about 5 m from the file point; Wikidata Q2061165: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "paphos-palaepaphos",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Palaepaphos Paphos\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Paphos (ancient city-state)', 'Paphos', 'Nicocles of Paphos', 'Paphos Archaeological Museum'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Palaepaphos, Paphos\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "paphos-agia-kyriaki",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Panagia_Chrysopolitissa",
+    "note": "Wikipedia 'Panagia Chrysopolitissa' (matched by a reviewed alias: 'Panagia Chrysopolitissa') gives 34.7578, 32.4142, about 5 m from the file point; Wikidata Q54500886: church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "paphos-baths-of-aphrodite",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Baths of Aphrodite Paphos\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Ares', 'Astarte', 'Polis, Cyprus', 'Roman Cyprus'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Baths of Aphrodite, Paphos\") found no object that names this sight with a matching kind; turned down: 'Baths of Aphrodite' (waterway=waterfall): not a kind of nature."
+  },
+  {
+    "id": "paphos-akamas-peninsula",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Akamas' gives 35.04, 32.32, about 0 m from the file point; Wikidata Q2087483: cape; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap relation 14980373 'Χερσόνησος Ακάμα' (also named 'Akamas Peninsula') (leisure=nature_reserve) gives 35.0014, 32.3227, about 4.3 km from the file point; outside the 3.0 km tolerance. Value left unchanged; needs review."
+  },
+  {
+    "id": "paphos-kykkos-monastery",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kykkos_Monastery",
+    "note": "Wikipedia 'Kykkos Monastery' gives 34.984, 32.741, about 0 m from the file point; Wikidata Q225373: monastery, mausoleum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "paphos-coral-bay",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Coral_Bay,_Cyprus",
+    "note": "Wikipedia 'Coral Bay, Cyprus' gives 34.854, 32.3695, about 0 m from the file point; Wikidata Q5169445: bay; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "paphos-house-of-dionysos",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Nea_Paphos_(ancient_city)",
+    "note": "Wikipedia 'Nea Paphos (ancient city)' (Wikipedia redirects 'House of Dionysos' here) gives 34.76, 32.407, about 0 m from the file point; Wikidata Q12065255: museum, polis; Wikidata P625 is 545 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "paphos-agios-neophytos",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Agios_Neophytos_Monastery",
+    "note": "Wikipedia 'Agios Neophytos Monastery' gives 34.725, 32.6042, about 0 m from the file point; Wikidata Q11739828: monastery; Wikidata P625 is 19.8 km from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "paphos-polis-bay",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2626631",
+    "note": "Wikidata Q2626631 (P625, for Wikipedia 'Polis, Cyprus') gives 35.034, 32.4255, about 715 m from the file point; Wikidata Q2626631: municipalities of Cyprus Republic; within the 1.0 km tolerance for an area."
+  }
+]

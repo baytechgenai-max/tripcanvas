@@ -1,0 +1,200 @@
+[
+  {
+    "id": "bucharest",
+    "name": "Bucharest",
+    "aliases": ["București"],
+    "country": "Romania",
+    "countryCode": "RO",
+    "region": "europe",
+    "lat": 44.4325,
+    "lon": 26.1039,
+    "timezone": "Europe/Bucharest",
+    "currency": "RON",
+    "languages": ["Romanian"],
+    "airport": "OTP",
+    "tagline": "The Palace of the Parliament, belle-époque boulevards and a village museum inside a lakeside park.",
+    "tags": ["history", "architecture", "nightlife", "culture", "food"],
+    "bestMonths": [5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [4, 8, 12, 18, 22, 27, 30, 30, 25, 18, 11, 6],
+      "rainyDays": [8, 7, 10, 9, 11, 12, 8, 6, 4, 7, 9, 8]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 39, "food": 17, "transport": 5, "activities": 10 },
+      "mid": { "stay": 95, "food": 39, "transport": 9, "activities": 26 },
+      "luxury": { "stay": 276, "food": 104, "transport": 30, "activities": 60 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "bucharest-palace-of-parliament", "name": "Palace of the Parliament", "lat": 44.4275, "lon": 26.0875, "category": "landmark", "durationHours": 2, "costUSD": 12, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Sector 5", "blurb": "One of the world's largest administrative buildings, built under Ceaușescu; guided tours only." },
+      { "id": "bucharest-romanian-athenaeum", "name": "Romanian Athenaeum", "lat": 44.4413, "lon": 26.0973, "category": "landmark", "durationHours": 1, "costUSD": 7, "bestTime": "afternoon", "tags": ["music", "architecture", "culture"], "neighborhood": "Revolution Square", "blurb": "Neoclassical concert hall of 1888 with a frieze of Romanian history; home of the George Enescu orchestra." },
+      { "id": "bucharest-lipscani", "name": "Lipscani", "lat": 44.4318, "lon": 26.1016, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["nightlife", "food", "history"], "neighborhood": "Old Town", "blurb": "Pedestrian lanes of former merchants' houses, now bars, cafés and restaurants." },
+      { "id": "bucharest-village-museum", "name": "Dimitrie Gusti National Village Museum", "lat": 44.4734, "lon": 26.0766, "category": "museum", "durationHours": 2.5, "costUSD": 3, "bestTime": "morning", "tags": ["culture", "history", "family"], "neighborhood": "Herăstrău", "blurb": "Open-air museum of over 100 peasant houses, churches and windmills moved from across Romania." },
+      { "id": "bucharest-herastrau-park", "name": "Herăstrău Park", "lat": 44.4792, "lon": 26.0817, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "family"], "neighborhood": "Herăstrău", "blurb": "Large lakeside park with boat rentals, cafés and a cycle path." },
+      { "id": "bucharest-arcul-de-triumf", "name": "Arcul de Triumf", "lat": 44.4672, "lon": 26.0781, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "history", "photography"], "neighborhood": "Kiseleff", "blurb": "Triumphal arch of 1936 at the northern end of Kiseleff Road, modelled on Paris." },
+      { "id": "bucharest-cismigiu-gardens", "name": "Cișmigiu Gardens", "lat": 44.437, "lon": 26.0907, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "romance"], "neighborhood": "Centre", "blurb": "Bucharest's oldest park, with a lake, rowing boats and chess players." },
+      { "id": "bucharest-stavropoleos-monastery", "name": "Stavropoleos Monastery", "lat": 44.4318, "lon": 26.0988, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "architecture", "history"], "neighborhood": "Old Town", "blurb": "Small Brâncovenesc church of 1724 in a courtyard of carved stone and frescoes." },
+      { "id": "bucharest-cec-palace", "name": "CEC Palace", "lat": 44.432, "lon": 26.0965, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "photography"], "neighborhood": "Calea Victoriei", "blurb": "Savings-bank palace of 1900 with a glass dome, on Calea Victoriei." },
+      { "id": "bucharest-national-museum-art", "name": "National Museum of Art of Romania", "lat": 44.4402, "lon": 26.0955, "category": "museum", "durationHours": 2, "costUSD": 5, "bestTime": "afternoon", "tags": ["art", "history"], "neighborhood": "Revolution Square", "blurb": "Romanian and European art in the former royal palace on Revolution Square." },
+      { "id": "bucharest-revolution-square", "name": "Revolution Square", "lat": 44.4406, "lon": 26.0965, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history"], "neighborhood": "Centre", "blurb": "Square where Ceaușescu gave his last speech in December 1989, with a memorial." },
+      { "id": "bucharest-antipa-museum", "name": "Grigore Antipa Natural History Museum", "lat": 44.4531, "lon": 26.0846, "category": "museum", "durationHours": 2, "costUSD": 7, "bestTime": "afternoon", "tags": ["family", "wildlife"], "neighborhood": "Kiseleff", "blurb": "Dioramas of wildlife, minerals and a mammoth skeleton, one of Europe's oldest natural history museums." },
+      { "id": "bucharest-peasant-museum", "name": "Museum of the Romanian Peasant", "lat": 44.4544, "lon": 26.0839, "category": "museum", "durationHours": 1.5, "costUSD": 2, "bestTime": "afternoon", "tags": ["culture", "history"], "neighborhood": "Kiseleff", "blurb": "Costumes, icons and folk art, voted European Museum of the Year in 1996." },
+      { "id": "bucharest-mogosoaia-palace", "name": "Mogoșoaia Palace", "lat": 44.5277, "lon": 25.9927, "category": "landmark", "durationHours": 2.5, "costUSD": 1, "bestTime": "morning", "tags": ["architecture", "history"], "closedDays": [1], "neighborhood": "Mogoșoaia", "blurb": "Brâncovenesc palace of 1702 on a lake, in a park 15 km north-west of the centre." },
+      { "id": "bucharest-snagov-monastery", "name": "Snagov Monastery", "lat": 44.7295, "lon": 26.1757, "category": "temple", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Snagov", "blurb": "Island monastery on Lake Snagov, 35 km north, reputed burial place of Vlad the Impaler." },
+      { "id": "bucharest-patriarchal-cathedral", "name": "Patriarchal Cathedral", "lat": 44.4246, "lon": 26.0978, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["culture", "architecture"], "neighborhood": "Dealul Mitropoliei", "blurb": "Seat of the Romanian Orthodox Church on a hill, with a 17th-century church and bell tower." }
+    ],
+    "tips": [
+      "The Palace of the Parliament is visited by guided tour only; bring a passport or ID and book ahead.",
+      "The Old Town (Lipscani) is busiest at night; cafés and bars there are priced for visitors, so look one street over.",
+      "Mogoșoaia Palace and Snagov Monastery are 15 to 35 km out; taxis or ride-hailing make half-day trips easy."
+    ]
+  },
+  {
+    "id": "sofia",
+    "name": "Sofia",
+    "country": "Bulgaria",
+    "countryCode": "BG",
+    "region": "europe",
+    "lat": 42.7,
+    "lon": 23.33,
+    "timezone": "Europe/Sofia",
+    "currency": "EUR",
+    "languages": ["Bulgarian"],
+    "airport": "SOF",
+    "tagline": "Orthodox domes, Roman streets beneath the metro and Vitosha mountain at the end of the bus line.",
+    "tags": ["history", "culture", "hiking", "food", "architecture"],
+    "bestMonths": [5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [5, 9, 11, 17, 21, 25, 28, 28, 24, 18, 12, 7],
+      "rainyDays": [9, 8, 12, 10, 14, 13, 6, 6, 5, 7, 9, 10]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 37, "food": 16, "transport": 5, "activities": 10 },
+      "mid": { "stay": 90, "food": 37, "transport": 8, "activities": 24 },
+      "luxury": { "stay": 261, "food": 98, "transport": 29, "activities": 57 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "sofia-alexander-nevsky-cathedral", "name": "Alexander Nevsky Cathedral", "lat": 42.6958, "lon": 23.333, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history", "culture"], "neighborhood": "Centre", "blurb": "Gold-domed cathedral of 1912, among the largest Orthodox churches in the Balkans." },
+      { "id": "sofia-boyana-church", "name": "Boyana Church", "lat": 42.6447, "lon": 23.2662, "category": "temple", "durationHours": 1, "costUSD": 6, "bestTime": "morning", "tags": ["art", "history", "culture"], "neighborhood": "Boyana", "blurb": "UNESCO church whose frescoes of 1259 are a landmark of medieval art; timed small groups." },
+      { "id": "sofia-national-historical-museum", "name": "National Historical Museum", "lat": 42.6553, "lon": 23.2708, "category": "museum", "durationHours": 2, "costUSD": 5, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Boyana", "blurb": "Thracian gold treasures and Bulgarian history in a former presidential residence at the foot of Vitosha." },
+      { "id": "sofia-vitosha", "name": "Vitosha", "lat": 42.5667, "lon": 23.2833, "category": "nature", "durationHours": 5, "costUSD": 0, "bestTime": "morning", "tags": ["hiking", "nature"], "neighborhood": "Vitosha", "blurb": "Mountain of 2,290 m above the city, for walks and views, reached by bus and cable car." },
+      { "id": "sofia-serdica", "name": "Serdica ruins", "lat": 42.6978, "lon": 23.3231, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Centre", "blurb": "Roman city streets and buildings under central Sofia, partly shown inside Serdica metro station." },
+      { "id": "sofia-st-george-rotunda", "name": "Church of St George", "lat": 42.6969, "lon": 23.3228, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "art", "architecture"], "neighborhood": "Centre", "blurb": "Brick rotunda of the 4th century, the oldest building in the city, with medieval frescoes." },
+      { "id": "sofia-sveta-nedelya", "name": "Sveta Nedelya Church", "lat": 42.6967, "lon": 23.3214, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "history"], "neighborhood": "Centre", "blurb": "Domed church in the centre of the city, rebuilt after a 1925 bombing." },
+      { "id": "sofia-banya-bashi-mosque", "name": "Banya Bashi Mosque", "lat": 42.6994, "lon": 23.3225, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "history"], "neighborhood": "Centre", "blurb": "Ottoman mosque of 1576 by Mimar Sinan, beside the mineral springs and the central market hall." },
+      { "id": "sofia-central-market-hall", "name": "Central Sofia Market Hall", "lat": 42.7, "lon": 23.3217, "category": "market", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["food", "shopping", "architecture"], "neighborhood": "Centre", "blurb": "Neo-Renaissance hall of 1911 with cheese, cured meats and produce." },
+      { "id": "sofia-vitosha-boulevard", "name": "Vitosha Boulevard", "lat": 42.6913, "lon": 23.3197, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "evening", "tags": ["shopping", "food"], "neighborhood": "Centre", "blurb": "Pedestrian shopping street with cafés and a view of Vitosha at its far end." },
+      { "id": "sofia-national-palace-of-culture", "name": "National Palace of Culture", "lat": 42.6847, "lon": 23.3189, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "culture"], "neighborhood": "Centre", "blurb": "Huge congress and concert centre of 1981 in a park with fountains." },
+      { "id": "sofia-sofia-synagogue", "name": "Sofia Synagogue", "lat": 42.7, "lon": 23.3211, "category": "landmark", "durationHours": 0.5, "costUSD": 4, "bestTime": "any", "tags": ["architecture", "history"], "neighborhood": "Centre", "blurb": "Moorish-style synagogue of 1909, one of the largest in south-east Europe." },
+      { "id": "sofia-borisova-gradina", "name": "Borisova Gradina", "lat": 42.6864, "lon": 23.3406, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "family"], "neighborhood": "Centre", "blurb": "Large city park of the 1880s with lakes, tree-lined paths and sports grounds." },
+      { "id": "sofia-saint-sofia-church", "name": "Church of St Sofia", "lat": 42.6965, "lon": 23.3314, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "architecture"], "neighborhood": "Centre", "blurb": "Early Christian basilica of the 6th century that gave the city its name." },
+      { "id": "sofia-russian-church", "name": "Russian Church", "lat": 42.6957, "lon": 23.3291, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "photography"], "neighborhood": "Centre", "blurb": "Green-roofed church of St Nicholas of 1914, with gilded domes and a crypt." },
+      { "id": "sofia-national-gallery", "name": "National Art Gallery", "lat": 42.6965, "lon": 23.3268, "category": "museum", "durationHours": 1.5, "costUSD": 5, "bestTime": "afternoon", "tags": ["art"], "neighborhood": "Centre", "blurb": "Bulgarian art in the former royal palace, beside the Ethnographic Museum." }
+    ],
+    "tips": [
+      "Serdica metro station shows excavated Roman streets inside the station; the rest is a short walk above.",
+      "Vitosha is a city-bus ride away: Boyana Church lies at the foot and trails start higher up.",
+      "Many churches ask for covered shoulders and knees; some ban photography inside."
+    ]
+  },
+  {
+    "id": "tirana",
+    "name": "Tirana",
+    "aliases": ["Tiranë"],
+    "country": "Albania",
+    "countryCode": "AL",
+    "region": "europe",
+    "lat": 41.3283,
+    "lon": 19.8181,
+    "timezone": "Europe/Tirane",
+    "currency": "ALL",
+    "languages": ["Albanian"],
+    "airport": "TIA",
+    "tagline": "Painted communist-era blocks, an Ottoman mosque, cold-war bunkers and a cable car up Dajti.",
+    "tags": ["history", "culture", "nightlife", "food", "hiking"],
+    "bestMonths": [4, 5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [11, 14, 16, 20, 23, 28, 32, 32, 27, 23, 18, 13],
+      "rainyDays": [12, 10, 12, 11, 14, 7, 4, 6, 9, 9, 11, 10]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 42, "food": 18, "transport": 5, "activities": 9 },
+      "mid": { "stay": 95, "food": 42, "transport": 8, "activities": 21 },
+      "luxury": { "stay": 274, "food": 105, "transport": 32, "activities": 58 }
+    },
+    "minDays": 2,
+    "idealDays": 2,
+    "pois": [
+      { "id": "tirana-skanderbeg-square", "name": "Skanderbeg Square", "lat": 41.3283, "lon": 19.8183, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture", "photography"], "neighborhood": "Centre", "blurb": "Pedestrian main square with the Skanderbeg statue, the Clock Tower and the National Historical Museum." },
+      { "id": "tirana-ethem-bey-mosque", "name": "Et'hem Bey Mosque", "lat": 41.3278, "lon": 19.8192, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history", "culture"], "neighborhood": "Centre", "blurb": "Mosque of 1823 with painted frescoes of trees and bridges, a survivor of the communist era." },
+      { "id": "tirana-clock-tower", "name": "Tirana Clock Tower", "lat": 41.3277, "lon": 19.8196, "category": "viewpoint", "durationHours": 0.5, "costUSD": 1, "bestTime": "any", "tags": ["history", "photography"], "neighborhood": "Centre", "blurb": "Minaret-like tower of 1822 you can climb for a view over Skanderbeg Square." },
+      { "id": "tirana-bunkart-1", "name": "Bunk'Art 1", "lat": 41.3517, "lon": 19.8607, "category": "museum", "durationHours": 2, "costUSD": 8, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Outskirts", "blurb": "Cold-war nuclear bunker for Enver Hoxha's government, now a museum of the communist era." },
+      { "id": "tirana-mount-dajti", "name": "Mount Dajti", "lat": 41.3658, "lon": 19.9256, "category": "nature", "durationHours": 4, "costUSD": 17, "bestTime": "morning", "tags": ["nature", "hiking", "photography"], "neighborhood": "Dajti", "blurb": "Mountain of 1,613 m east of the city, with a cable car, walks and a view over Tirana." },
+      { "id": "tirana-blloku", "name": "Blloku", "lat": 41.3208, "lon": 19.8164, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["nightlife", "food", "history"], "neighborhood": "Blloku", "blurb": "Once sealed off for the party elite, now the city's café, bar and restaurant quarter." },
+      { "id": "tirana-grand-park", "name": "Grand Park of Tirana", "lat": 41.3128, "lon": 19.8222, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "family"], "neighborhood": "Centre", "blurb": "Large park with an artificial lake, the botanical garden and Mother Teresa square nearby." },
+      { "id": "tirana-pyramid-of-tirana", "name": "Pyramid of Tirana", "lat": 41.3231, "lon": 19.8214, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "history"], "neighborhood": "Centre", "blurb": "Pyramid built in 1988 as a museum to Hoxha, now a climbable landmark with a youth hub." },
+      { "id": "tirana-kruja-castle", "name": "Kruja Castle", "lat": 41.5069, "lon": 19.7939, "category": "landmark", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["history", "culture", "shopping"], "neighborhood": "Krujë", "blurb": "Hilltop citadel and bazaar of Albania's national hero Skanderbeg, 30 km north." },
+      { "id": "tirana-skanderbeg-museum", "name": "Skanderbeg Museum", "lat": 41.5075, "lon": 19.7939, "category": "museum", "durationHours": 1, "costUSD": 6, "bestTime": "morning", "tags": ["history"], "neighborhood": "Krujë", "blurb": "Fortress museum on the life of Skanderbeg, inside Kruja Castle." },
+      { "id": "tirana-durres-amphitheatre", "name": "Amphitheatre of Durrës", "lat": 41.3122, "lon": 19.445, "category": "landmark", "durationHours": 1.5, "costUSD": 3, "bestTime": "morning", "tags": ["history"], "neighborhood": "Durrës", "blurb": "Roman amphitheatre of the 2nd century, with Christian catacombs, in the port city 35 km west." },
+      { "id": "tirana-resurrection-cathedral", "name": "Resurrection Cathedral", "lat": 41.3264, "lon": 19.8175, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "culture"], "neighborhood": "Centre", "blurb": "Modern Orthodox cathedral of 2012 with a tall bell tower and bright interior." },
+      { "id": "tirana-bektashi-headquarters", "name": "Bektashi World Headquarters", "lat": 41.3313, "lon": 19.8494, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["culture", "architecture"], "neighborhood": "Centre", "blurb": "Seat of the Bektashi Sufi order, in a white complex with a dome and arcade." },
+      { "id": "tirana-petrela-castle", "name": "Petrela Castle", "lat": 41.255, "lon": 19.854, "category": "landmark", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "photography", "nature"], "neighborhood": "Petrela", "blurb": "Byzantine hilltop fortress about 15 km south, with views over the Erzen valley." }
+    ],
+    "tips": [
+      "The Dajti Ekspres cable car climbs from the edge of the city to Mount Dajti in about 15 minutes.",
+      "Blloku, the former party elite quarter, has the best bars and restaurants; it is busy from early evening.",
+      "Kruja and Durrës are each about an hour away by bus or furgon, as easy day trips."
+    ]
+  },
+  {
+    "id": "paphos",
+    "name": "Paphos",
+    "aliases": ["Pafos"],
+    "country": "Cyprus",
+    "countryCode": "CY",
+    "region": "europe",
+    "lat": 34.7667,
+    "lon": 32.4167,
+    "timezone": "Asia/Nicosia",
+    "currency": "EUR",
+    "languages": ["Greek", "English"],
+    "airport": "PFO",
+    "tagline": "Roman mosaics, harbour fort and the rock where Aphrodite rose from the sea, below the Troodos.",
+    "tags": ["history", "beach", "nature", "culture", "romance"],
+    "bestMonths": [4, 5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [16, 17, 18, 22, 25, 28, 31, 31, 30, 27, 23, 18],
+      "rainyDays": [14, 8, 10, 5, 4, 1, 0, 1, 2, 4, 6, 11]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 58, "food": 26, "transport": 6, "activities": 16 },
+      "mid": { "stay": 138, "food": 53, "transport": 11, "activities": 37 },
+      "luxury": { "stay": 402, "food": 138, "transport": 42, "activities": 79 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "paphos-paphos-archaeological-park", "name": "Paphos Archaeological Park", "lat": 34.76, "lon": 32.407, "category": "landmark", "durationHours": 2.5, "costUSD": 6, "bestTime": "morning", "tags": ["history", "art", "culture"], "neighborhood": "Kato Paphos", "blurb": "Roman villas with floor mosaics of the 2nd to 5th century, an Odeon and a lighthouse, by the sea." },
+      { "id": "paphos-tombs-of-the-kings", "name": "Tombs of the Kings", "lat": 34.775, "lon": 32.4069, "category": "landmark", "durationHours": 1.5, "costUSD": 3, "bestTime": "morning", "tags": ["history", "photography"], "neighborhood": "Kato Paphos", "blurb": "Rock-cut underground tombs of the Hellenistic era, with Doric columns carved from the rock." },
+      { "id": "paphos-paphos-castle", "name": "Paphos Castle", "lat": 34.7537, "lon": 32.407, "category": "landmark", "durationHours": 0.5, "costUSD": 2, "bestTime": "afternoon", "tags": ["history", "photography"], "neighborhood": "Kato Paphos", "blurb": "Small fort at the harbour entrance, rebuilt by the Ottomans in 1592; a terrace with a sea view." },
+      { "id": "paphos-petra-tou-romiou", "name": "Petra tou Romiou", "lat": 34.6635, "lon": 32.627, "category": "nature", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "romance", "photography"], "neighborhood": "Kouklia", "blurb": "Sea stacks where, in legend, Aphrodite was born from the foam, on a pebble beach east of the town." },
+      { "id": "paphos-palaepaphos", "name": "Palaepaphos", "lat": 34.7078, "lon": 32.5735, "category": "landmark", "durationHours": 1.5, "costUSD": 4, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Kouklia", "blurb": "Sanctuary of Aphrodite, the cult centre of the goddess in antiquity, with a small museum." },
+      { "id": "paphos-agia-kyriaki", "name": "Agia Kyriaki Chrysopolitissa", "lat": 34.7578, "lon": 32.4142, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "culture"], "neighborhood": "Kato Paphos", "blurb": "Church ruins with St Paul's Pillar, where tradition says he was flogged." },
+      { "id": "paphos-baths-of-aphrodite", "name": "Baths of Aphrodite", "lat": 35.0566, "lon": 32.3441, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "hiking", "romance"], "neighborhood": "Akamas", "blurb": "Spring in a grotto on the Akamas, a trailhead for walks above Polis Bay." },
+      { "id": "paphos-akamas-peninsula", "name": "Akamas Peninsula", "lat": 35.04, "lon": 32.32, "category": "nature", "durationHours": 5, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "hiking", "wildlife"], "neighborhood": "Akamas", "blurb": "Wild peninsula of gorges and sea cliffs, with the Avakas Gorge and turtle-nesting beaches." },
+      { "id": "paphos-kykkos-monastery", "name": "Kykkos Monastery", "lat": 34.984, "lon": 32.741, "category": "temple", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "history", "art"], "neighborhood": "Troodos", "blurb": "Rich mountain monastery holding an icon said to be by St Luke, and a museum of church treasures." },
+      { "id": "paphos-coral-bay", "name": "Coral Bay", "lat": 34.854, "lon": 32.3695, "category": "beach", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "family"], "neighborhood": "Coral Bay", "blurb": "Sheltered sandy bay north of Paphos, with cafés and sunbeds." },
+      { "id": "paphos-house-of-dionysos", "name": "House of Dionysos", "lat": 34.76, "lon": 32.407, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["art", "history"], "neighborhood": "Kato Paphos", "blurb": "Roman villa with the largest floor mosaics on the island, of mythological scenes and vintage." },
+      { "id": "paphos-agios-neophytos", "name": "Agios Neophytos Monastery", "lat": 34.725, "lon": 32.6042, "category": "temple", "durationHours": 1.5, "costUSD": 3, "bestTime": "morning", "tags": ["culture", "art", "history"], "neighborhood": "Tala", "blurb": "Hermit's cave and monastery of the 12th century with Byzantine frescoes, above Paphos." },
+      { "id": "paphos-polis-bay", "name": "Latchi and Polis", "lat": 35.0333, "lon": 32.4333, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "food"], "neighborhood": "Polis", "blurb": "Quiet northern seaside town with a long beach and tavernas, 45 km away." }
+    ],
+    "tips": [
+      "A rental car is the easiest way to reach Petra tou Romiou, the Baths of Aphrodite and the Akamas Peninsula.",
+      "Summers are hot and dry; visit the archaeological park early or late in the day.",
+      "Troodos villages and monasteries are about an hour inland, and cooler in July and August."
+    ]
+  }
+]

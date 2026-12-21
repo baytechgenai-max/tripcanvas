@@ -1,0 +1,151 @@
+[
+  {
+    "id": "tbilisi",
+    "name": "Tbilisi",
+    "aliases": ["Tiflis"],
+    "country": "Georgia",
+    "countryCode": "GE",
+    "region": "asia",
+    "lat": 41.7225,
+    "lon": 44.7925,
+    "timezone": "Asia/Tbilisi",
+    "currency": "GEL",
+    "languages": ["Georgian"],
+    "airport": "TBS",
+    "tagline": "Sulphur baths, wooden balconies and a fortress above the Kura, with wine country a day away.",
+    "tags": ["history", "food", "culture", "architecture", "nightlife"],
+    "bestMonths": [5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [7, 9, 12, 18, 23, 29, 31, 32, 26, 19, 13, 8],
+      "rainyDays": [5, 5, 12, 12, 14, 10, 7, 6, 8, 9, 7, 6]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 46, "food": 21, "transport": 6, "activities": 21 },
+      "mid": { "stay": 124, "food": 46, "transport": 12, "activities": 52 },
+      "luxury": { "stay": 413, "food": 134, "transport": 46, "activities": 103 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "tbilisi-narikala", "name": "Narikala Fortress", "lat": 41.6878, "lon": 44.8086, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "photography"], "neighborhood": "Old Tbilisi", "blurb": "Fortress above the old town, reached by cable car or on foot, with a view of the Kura and the roofs." },
+      { "id": "tbilisi-abanotubani", "name": "Abanotubani", "lat": 41.6878, "lon": 44.8111, "category": "experience", "durationHours": 2, "costUSD": 19, "bestTime": "evening", "tags": ["wellness", "history", "architecture"], "neighborhood": "Old Tbilisi", "blurb": "Brick-domed bathhouses over hot springs, where the city began; private rooms by the hour." },
+      { "id": "tbilisi-holy-trinity-cathedral", "name": "Holy Trinity Cathedral (Sameba)", "lat": 41.6975, "lon": 44.8167, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "culture"], "neighborhood": "Avlabari", "blurb": "Huge Georgian Orthodox cathedral of 2004, among the largest in the Caucasus, on a hill." },
+      { "id": "tbilisi-bridge-of-peace", "name": "Bridge of Peace", "lat": 41.6929, "lon": 44.8082, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "photography"], "neighborhood": "Rike Park", "blurb": "Glass and steel footbridge over the Kura, lit up at night." },
+      { "id": "tbilisi-kartlis-deda", "name": "Mother of Georgia", "lat": 41.6881, "lon": 44.8046, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "photography"], "neighborhood": "Sololaki", "blurb": "Aluminium statue of 1958 above the city holding a sword for enemies and a bowl of wine for friends." },
+      { "id": "tbilisi-old-tbilisi", "name": "Old Tbilisi", "lat": 41.6928, "lon": 44.8064, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "food", "history"], "neighborhood": "Old Tbilisi", "blurb": "Lanes of carved wooden balconies, churches, mosques and a synagogue within a few blocks." },
+      { "id": "tbilisi-sioni-cathedral", "name": "Sioni Cathedral", "lat": 41.6914, "lon": 44.8075, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Old Tbilisi", "blurb": "Medieval cathedral holding the cross of St Nino, rebuilt several times since the 6th century." },
+      { "id": "tbilisi-metekhi-church", "name": "Metekhi Church", "lat": 41.6901, "lon": 44.8112, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "photography"], "neighborhood": "Old Tbilisi", "blurb": "Church of the 13th century on a cliff over the Kura, with a statue of King Vakhtang Gorgasali." },
+      { "id": "tbilisi-rustaveli-avenue", "name": "Rustaveli Avenue", "lat": 41.6942, "lon": 44.7997, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "shopping", "culture"], "neighborhood": "Mtatsminda", "blurb": "The grand boulevard with the opera, theatres, museums and parliament, in several architectural styles." },
+      { "id": "tbilisi-national-museum", "name": "Georgian National Museum", "lat": 41.696, "lon": 44.8003, "category": "museum", "durationHours": 2, "costUSD": 3, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Rustaveli", "blurb": "Gold of ancient Colchis and a gallery on the Soviet occupation, in the main museum on Rustaveli." },
+      { "id": "tbilisi-jvari-monastery", "name": "Jvari Monastery", "lat": 41.8386, "lon": 44.7339, "category": "temple", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Mtskheta", "blurb": "Stone church of the 6th century on a ridge above Mtskheta, with a view of two rivers meeting." },
+      { "id": "tbilisi-svetitskhoveli", "name": "Svetitskhoveli Cathedral", "lat": 41.8419, "lon": 44.7211, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "culture"], "neighborhood": "Mtskheta", "blurb": "UNESCO cathedral of the 11th century in Mtskheta, the burial place of Georgian kings." },
+      { "id": "tbilisi-botanical-garden", "name": "National Botanical Garden", "lat": 41.6861, "lon": 44.8075, "category": "nature", "durationHours": 1.5, "costUSD": 2, "bestTime": "afternoon", "tags": ["nature", "hiking"], "neighborhood": "Old Tbilisi", "blurb": "Valley garden behind Narikala, with a waterfall and shaded paths." },
+      { "id": "tbilisi-anchiskhati", "name": "Anchiskhati Basilica", "lat": 41.6956, "lon": 44.8069, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "culture"], "neighborhood": "Old Tbilisi", "blurb": "The oldest surviving church in Tbilisi, from the 6th century, near Shardeni Street." },
+      { "id": "tbilisi-tv-tower", "name": "Tbilisi TV Tower", "lat": 41.6958, "lon": 44.7847, "category": "viewpoint", "durationHours": 1, "costUSD": 3, "bestTime": "evening", "tags": ["photography"], "neighborhood": "Mtatsminda", "blurb": "Lit tower on Mtatsminda ridge, reached by funicular, for the evening view of the city." },
+      { "id": "tbilisi-mtatsminda-park", "name": "Mtatsminda Park", "lat": 41.6933, "lon": 44.7802, "category": "nature", "durationHours": 2, "costUSD": 3, "bestTime": "afternoon", "tags": ["family", "nature", "photography"], "neighborhood": "Mtatsminda", "blurb": "Hilltop amusement park reached by funicular, with a view across the city." }
+    ],
+    "tips": [
+      "The sulphur baths in Abanotubani rent private rooms by the hour; book one in the evening.",
+      "Mtskheta, the old capital, is about 20 km north by minibus; Jvari Monastery above it has the best view.",
+      "Taxi apps such as Bolt are cheap; a cable car from Rike Park climbs to Narikala Fortress."
+    ]
+  },
+  {
+    "id": "yerevan",
+    "name": "Yerevan",
+    "aliases": ["Erevan"],
+    "country": "Armenia",
+    "countryCode": "AM",
+    "region": "asia",
+    "lat": 40.1778,
+    "lon": 44.5128,
+    "timezone": "Asia/Yerevan",
+    "currency": "AMD",
+    "languages": ["Armenian"],
+    "airport": "EVN",
+    "tagline": "Pink tuff boulevards, the Cascade steps and Ararat on the horizon, with monasteries within an hour.",
+    "tags": ["history", "culture", "food", "art", "architecture"],
+    "bestMonths": [5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [3, 7, 12, 18, 23, 30, 33, 34, 28, 20, 12, 6],
+      "rainyDays": [6, 6, 12, 11, 12, 5, 3, 2, 3, 7, 5, 7]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 47, "food": 21, "transport": 6, "activities": 21 },
+      "mid": { "stay": 126, "food": 47, "transport": 13, "activities": 52 },
+      "luxury": { "stay": 420, "food": 136, "transport": 47, "activities": 105 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "yerevan-republic-square", "name": "Republic Square", "lat": 40.1778, "lon": 44.5128, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "history", "photography"], "neighborhood": "Centre", "blurb": "Pink-tuff square with a fountain show, the History Museum and the National Gallery." },
+      { "id": "yerevan-cascade", "name": "Cascade Complex", "lat": 40.1911, "lon": 44.5156, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["art", "architecture", "photography"], "neighborhood": "Kentron", "blurb": "Giant stairway with modern sculpture, fountains and a view of Ararat from the top." },
+      { "id": "yerevan-matenadaran", "name": "Matenadaran", "lat": 40.1921, "lon": 44.5211, "category": "museum", "durationHours": 1.5, "costUSD": 4, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Kentron", "blurb": "Archive of over 17,000 ancient manuscripts, in a basalt building." },
+      { "id": "yerevan-tsitsernakaberd", "name": "Tsitsernakaberd", "lat": 40.1858, "lon": 44.4906, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["history"], "neighborhood": "Tsitsernakaberd", "blurb": "Memorial and museum to the victims of the 1915 Armenian genocide, on a hill." },
+      { "id": "yerevan-vernissage", "name": "Vernissage", "lat": 40.1767, "lon": 44.5172, "category": "market", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["shopping", "culture"], "neighborhood": "Kentron", "blurb": "Weekend open-air market of crafts, carpets and antiques near Republic Square." },
+      { "id": "yerevan-cafesjian-center", "name": "Cafesjian Center for the Arts", "lat": 40.1915, "lon": 44.5156, "category": "museum", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["art"], "neighborhood": "Kentron", "blurb": "Contemporary art in the Cascade's inner galleries, with sculpture on the terraces." },
+      { "id": "yerevan-blue-mosque", "name": "Blue Mosque", "lat": 40.1781, "lon": 44.5056, "category": "temple", "durationHours": 0.5, "costUSD": 2, "bestTime": "any", "tags": ["architecture", "history", "culture"], "neighborhood": "Kentron", "blurb": "Persian-style mosque of 1768 with a turquoise dome, the city's only surviving one." },
+      { "id": "yerevan-garni-temple", "name": "Garni Temple", "lat": 40.1124, "lon": 44.7303, "category": "landmark", "durationHours": 1.5, "costUSD": 4, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Garni", "blurb": "The only standing Greco-Roman colonnaded temple in Armenia, above a gorge, 30 km east." },
+      { "id": "yerevan-geghard", "name": "Geghard Monastery", "lat": 40.1404, "lon": 44.8185, "category": "temple", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Geghard", "blurb": "Monastery partly carved into a cliff, a UNESCO site beside the Garni gorge." },
+      { "id": "yerevan-khor-virap", "name": "Khor Virap", "lat": 39.8783, "lon": 44.5761, "category": "temple", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "photography"], "neighborhood": "Ararat Plain", "blurb": "Monastery on a hill facing Mount Ararat across the Turkish border, 45 km south." },
+      { "id": "yerevan-zvartnots", "name": "Zvartnots Cathedral", "lat": 40.1597, "lon": 44.3366, "category": "landmark", "durationHours": 1, "costUSD": 4, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Zvartnots", "blurb": "Ruins of a round 7th-century cathedral near the airport, a UNESCO site." },
+      { "id": "yerevan-etchmiadzin", "name": "Etchmiadzin Cathedral", "lat": 40.1619, "lon": 44.291, "category": "temple", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Vagharshapat", "blurb": "Mother church of the Armenian Apostolic Church, from the early 4th century, 20 km west." },
+      { "id": "yerevan-erebuni", "name": "Erebuni Fortress", "lat": 40.1406, "lon": 44.5381, "category": "landmark", "durationHours": 1, "costUSD": 3, "bestTime": "morning", "tags": ["history"], "neighborhood": "Erebuni", "blurb": "Urartian fortress of 782 BC, where the city's founding is dated, with a museum." },
+      { "id": "yerevan-national-gallery", "name": "National Gallery of Armenia", "lat": 40.1788, "lon": 44.5142, "category": "museum", "durationHours": 1.5, "costUSD": 4, "bestTime": "afternoon", "tags": ["art", "history"], "closedDays": [1], "neighborhood": "Republic Square", "blurb": "Armenian, Russian and European paintings on Republic Square." },
+      { "id": "yerevan-mother-armenia", "name": "Mother Armenia", "lat": 40.1953, "lon": 44.5248, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "photography"], "neighborhood": "Victory Park", "blurb": "Sculpture of 1967 over the city in Victory Park, with a military museum in its base." },
+      { "id": "yerevan-lake-sevan", "name": "Lake Sevan", "lat": 40.3167, "lon": 45.35, "category": "nature", "durationHours": 4, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "beach", "photography"], "neighborhood": "Sevan", "blurb": "Large alpine lake 60 km north-east, with a hilltop monastery and beaches." }
+    ],
+    "tips": [
+      "Mount Ararat often shows from Yerevan on clear mornings and is usually hidden by midday haze.",
+      "Garni temple and Geghard monastery, east of the city, are often combined in one half-day trip.",
+      "Tsitsernakaberd, the genocide memorial, is a quiet visit; dress respectfully."
+    ]
+  },
+  {
+    "id": "samarkand",
+    "name": "Samarkand",
+    "country": "Uzbekistan",
+    "countryCode": "UZ",
+    "region": "asia",
+    "lat": 39.6547,
+    "lon": 66.9758,
+    "timezone": "Asia/Samarkand",
+    "currency": "UZS",
+    "languages": ["Uzbek", "Russian"],
+    "airport": "SKD",
+    "tagline": "Silk Road madrasas with turquoise domes around the Registan, and the tomb of Timur.",
+    "tags": ["history", "architecture", "culture", "photography", "shopping"],
+    "bestMonths": [4, 5, 9, 10],
+    "climate": {
+      "avgHighC": [8, 10, 15, 21, 27, 33, 36, 34, 29, 21, 13, 9],
+      "rainyDays": [10, 10, 13, 9, 9, 2, 0, 1, 1, 5, 7, 7]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 31, "food": 14, "transport": 4, "activities": 14 },
+      "mid": { "stay": 84, "food": 31, "transport": 8, "activities": 35 },
+      "luxury": { "stay": 279, "food": 91, "transport": 31, "activities": 70 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "samarkand-registan", "name": "Registan", "lat": 39.6547, "lon": 66.9756, "category": "landmark", "durationHours": 2, "costUSD": 8, "bestTime": "morning", "tags": ["architecture", "history", "photography"], "neighborhood": "Centre", "blurb": "Three tiled madrasas around a square, the heart of Timurid Samarkand." },
+      { "id": "samarkand-gur-e-amir", "name": "Gur-e-Amir", "lat": 39.6483, "lon": 66.9689, "category": "landmark", "durationHours": 1, "costUSD": 6, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Centre", "blurb": "Mausoleum of Timur, his sons and Ulugh Beg, with a ribbed turquoise dome." },
+      { "id": "samarkand-bibi-khanym-mosque", "name": "Bibi-Khanym Mosque", "lat": 39.6606, "lon": 66.9792, "category": "temple", "durationHours": 1, "costUSD": 6, "bestTime": "afternoon", "tags": ["architecture", "history"], "neighborhood": "Centre", "blurb": "Once the largest mosque in the Islamic world, begun by Timur in 1399 and part-ruined." },
+      { "id": "samarkand-shah-i-zinda", "name": "Shah-i-Zinda", "lat": 39.6631, "lon": 66.9878, "category": "temple", "durationHours": 1.5, "costUSD": 6, "bestTime": "morning", "tags": ["architecture", "history", "photography"], "neighborhood": "Afrasiab", "blurb": "Avenue of mausoleums with some of the finest tilework in Central Asia." },
+      { "id": "samarkand-siab-bazaar", "name": "Siab Bazaar", "lat": 39.662, "lon": 66.98, "category": "market", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["food", "shopping"], "neighborhood": "Centre", "blurb": "The city's main market, with bread, dried fruit and spices beside Bibi-Khanym." },
+      { "id": "samarkand-ulugh-beg-observatory", "name": "Ulugh Beg Observatory", "lat": 39.675, "lon": 67.005, "category": "museum", "durationHours": 1, "costUSD": 6, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Afrasiab", "blurb": "Remains of a 15th-century observatory, with a huge sextant trench and a small museum." },
+      { "id": "samarkand-afrasiab", "name": "Afrasiab Museum", "lat": 39.6693, "lon": 66.9934, "category": "museum", "durationHours": 1.5, "costUSD": 1, "bestTime": "morning", "tags": ["history", "art"], "neighborhood": "Afrasiab", "blurb": "Site of the ancient city, with 7th-century wall paintings in the museum." },
+      { "id": "samarkand-hazrat-khizr", "name": "Hazrat-Khizr Mosque", "lat": 39.6634, "lon": 66.9832, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "history"], "neighborhood": "Afrasiab", "blurb": "Mosque on a hill of the 19th century, with painted wooden columns, on the way to Shah-i-Zinda." },
+      { "id": "samarkand-imam-al-bukhari", "name": "Imam al-Bukhari Memorial", "lat": 39.815, "lon": 66.9445, "category": "temple", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["culture", "architecture"], "neighborhood": "Payariq", "blurb": "Pilgrimage complex around the tomb of the hadith scholar, about 25 km north-east." },
+      { "id": "samarkand-ak-saray", "name": "Ak-Saray Palace, Shakhrisabz", "lat": 39.0608, "lon": 66.8292, "category": "landmark", "durationHours": 3, "costUSD": 3, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Shakhrisabz", "blurb": "Ruined gateway of Timur's summer palace in his hometown, 70 km south over the Tashtakaracha pass." },
+      { "id": "samarkand-shakhrisabz-historic-centre", "name": "Historic Centre of Shakhrisabz", "lat": 39.05, "lon": 66.8333, "category": "landmark", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Shakhrisabz", "blurb": "Timurid mausoleums and mosque in Shakhrisabz, a UNESCO historic centre." },
+      { "id": "samarkand-ishrat-khana", "name": "Ishrat-Khana Mausoleum", "lat": 39.6431, "lon": 66.9906, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Centre", "blurb": "Ruined Timurid mausoleum of 1464 for the women of the court, on the edge of the old city." },
+      { "id": "samarkand-ulugh-beg-madrasa", "name": "Ulugh Beg Madrasa", "lat": 39.6547, "lon": 66.9747, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Registan", "blurb": "Earliest of the three Registan madrasas, built in 1417-1420 by the astronomer-ruler." }
+    ],
+    "tips": [
+      "The Registan is best at first light or after sunset, when the tour groups have gone and the madrasas are lit.",
+      "Summer highs pass 35 C; sightsee early and rest at midday.",
+      "The Afrosiyob high-speed train links Samarkand and Tashkent in about two hours."
+    ]
+  }
+]

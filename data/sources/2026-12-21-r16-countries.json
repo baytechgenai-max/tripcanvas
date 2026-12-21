@@ -1104,6 +1104,1243 @@
      }
     }
    }
+  },
+  "bucharest": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Bucharest",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=44.4325&longitude=26.1039&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 84
+   },
+   "dailyCost": {
+    "anchor": "budapest",
+    "factor": 0.864
+   },
+   "sights": {
+    "bucharest-palace-of-parliament": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Palace_of_the_Parliament",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bucharest",
+      "revision": 5461917,
+      "listing": "Palace of the Parliament",
+      "listingLastEdit": "2025-01-26",
+      "listedPrice": "Adults 60 lei, students 30 lei (19-26 years old, with a valid student ID), children 20 lei (7-18 years old), children under 7 free",
+      "local": "60 RON"
+     }
+    },
+    "bucharest-romanian-athenaeum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Romanian_Athenaeum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "guided visit"
+     }
+    },
+    "bucharest-lipscani": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lipscani",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bucharest-village-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Dimitrie_Gusti_National_Village_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bucharest",
+      "revision": 5461917,
+      "listing": "Village Museum",
+      "listingLastEdit": "2018-09-07",
+      "listedPrice": "Adult 15 lei; pupils and students (with valid cards) 4 lei; pensioners and Euro 26 card holders 8 lei",
+      "local": "15 RON"
+     }
+    },
+    "bucharest-herastrau-park": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q2074133",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bucharest-arcul-de-triumf": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Arcul_de_Triumf",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bucharest-cismigiu-gardens": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q959632",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bucharest-stavropoleos-monastery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Stavropoleos_Monastery",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bucharest-cec-palace": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q5010221",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bucharest-national-museum-art": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Museum_of_Art_of_Romania",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bucharest",
+      "revision": 5461917,
+      "listing": "National Art Museum",
+      "listingLastEdit": "2019-09-03",
+      "listedPrice": "24 lei for the Romanian collection, 24 lei for the European collection, or 40 lei for booth; 75% discount for pupils, students (with valid cards), Euro 26 card holders up to 30 years old, and people with disabilities; 50% discount for pensioners",
+      "local": "24 RON",
+      "note": "one collection; both 40 lei"
+     }
+    },
+    "bucharest-revolution-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Revolution_Square,_Bucharest",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bucharest-antipa-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Grigore_Antipa_National_Museum_of_Natural_History",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "bucharest-peasant-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Museum_of_the_Romanian_Peasant",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bucharest",
+      "revision": 5461917,
+      "listing": "Museum of the Romanian Peasant",
+      "listingLastEdit": "2019-09-03",
+      "listedPrice": "12 lei for adults",
+      "local": "12 RON"
+     }
+    },
+    "bucharest-mogosoaia-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mogo%C8%99oaia_Palace",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Mogo%C8%99oaia",
+      "revision": 5411318,
+      "listing": "Palatul Mogoşoaia",
+      "listingLastEdit": null,
+      "listedPrice": "5 lei, 8 lei guided tours in English or French (only Sa-Su), 4 lei parking",
+      "local": "5 RON"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Mogo%C8%99oaia",
+      "revision": 5411318,
+      "listing": "Palatul Mogoşoaia",
+      "listingLastEdit": null,
+      "hours": "Tue-Sun 10AM-6PM (May to October), 9AM-5PM (November-April)"
+     }
+    },
+    "bucharest-snagov-monastery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Snagov_Monastery",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bucharest-patriarchal-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Romanian_Patriarchal_Cathedral",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "sofia": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Sofia",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=42.7&longitude=23.33&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 540
+   },
+   "dailyCost": {
+    "anchor": "budapest",
+    "factor": 0.815,
+    "note": "World Bank gives Bulgaria PPP factor in euro (0.39 EUR per international dollar, 2024) beside an exchange rate in lev; the factor was converted at the lev peg of 1.95583 per euro (level 0.42, not 0.22)"
+   },
+   "sights": {
+    "sofia-alexander-nevsky-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Saint_Alexander_Nevsky_Cathedral,_Sofia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "sofia-boyana-church": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Boyana_Church",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "sofia-national-historical-museum": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1968325",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Sofia",
+      "revision": 5450220,
+      "listing": "National Museum of History",
+      "listingLastEdit": null,
+      "listedPrice": "10 лв, 1 лв for students",
+      "local": "10 BGN"
+     }
+    },
+    "sofia-vitosha": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q378943",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "sofia-serdica": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Serdica",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "sofia-st-george-rotunda": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Church_of_Saint_George,_Sofia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "sofia-sveta-nedelya": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Saint_Nedelya_Cathedral,_Sofia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "sofia-banya-bashi-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Banya_Bashi_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "sofia-central-market-hall": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Central_Sofia_Market_Hall",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "sofia-vitosha-boulevard": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q7937209",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "sofia-national-palace-of-culture": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Palace_of_Culture",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "sofia-sofia-synagogue": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sofia_Synagogue",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "sofia-borisova-gradina": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q893826",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "sofia-saint-sofia-church": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Saint_Sophia_Church,_Sofia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "sofia-russian-church": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Russian_Church,_Sofia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "sofia-national-gallery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Art_Gallery,_Bulgaria",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  },
+  "tirana": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Tirana",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=41.3283&longitude=19.8181&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 109
+   },
+   "dailyCost": {
+    "anchor": "belgrade",
+    "factor": 1.054
+   },
+   "sights": {
+    "tirana-skanderbeg-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Skanderbeg_Square",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tirana-ethem-bey-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Et'hem_Bey_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tirana-clock-tower": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q2474224",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Tirana",
+      "revision": 5466330,
+      "listing": "Clock Tower",
+      "listingLastEdit": null,
+      "listedPrice": "10 lek",
+      "local": "10 ALL"
+     }
+    },
+    "tirana-bunkart-1": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q31665506",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Tirana",
+      "revision": 5466330,
+      "listing": "Bunk'Art",
+      "listingLastEdit": "2017-08-23",
+      "listedPrice": "700 leke",
+      "local": "700 ALL"
+     }
+    },
+    "tirana-mount-dajti": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1157724",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Tirana",
+      "revision": 5466330,
+      "listing": "Mount Dajti National Park & Cable Car",
+      "listingLastEdit": "2023-08",
+      "listedPrice": "700/1400 lek (cable car one-way/return)",
+      "local": "1400 ALL",
+      "note": "cable car return"
+     }
+    },
+    "tirana-blloku": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ish-Blloku",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tirana-grand-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Grand_Park_of_Tirana",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tirana-pyramid-of-tirana": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Pyramid_of_Tirana",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tirana-kruja-castle": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fortress_of_Kruj%C3%AB",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tirana-skanderbeg-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Skanderbeg_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kruj%C3%AB",
+      "revision": 5384513,
+      "listing": "Skanderbeg Museum",
+      "listingLastEdit": "2024-05-04",
+      "listedPrice": "500 lek",
+      "local": "500 ALL"
+     }
+    },
+    "tirana-durres-amphitheatre": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Amphitheatre_of_Durr%C3%ABs",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "ticket required; the perimeter view is free"
+     }
+    },
+    "tirana-resurrection-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Resurrection_Cathedral,_Tirana",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tirana-bektashi-headquarters": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/World_Headquarters_of_the_Bektashi",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tirana-petrela-castle": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Petrel%C3%AB_Castle",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Tirana",
+      "revision": 5466330,
+      "listing": "Petrela Castle",
+      "listingLastEdit": null,
+      "listedPrice": "free",
+      "local": "0 ALL"
+     }
+    }
+   }
+  },
+  "paphos": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Paphos",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=34.7667&longitude=32.4167&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 28
+   },
+   "dailyCost": {
+    "anchor": "athens",
+    "factor": 1.059
+   },
+   "sights": {
+    "paphos-paphos-archaeological-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Nea_Paphos_(ancient_city)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "paphos-tombs-of-the-kings": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tombs_of_the_Kings_(Paphos)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "paphos-paphos-castle": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q2505824",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Paphos",
+      "revision": 5413860,
+      "listing": "Paphos Fort",
+      "listingLastEdit": "2017-05-07",
+      "listedPrice": "entry €1.70",
+      "local": "1.7 EUR"
+     }
+    },
+    "paphos-petra-tou-romiou": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Petra_tou_Romiou",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "paphos-palaepaphos": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q55339028",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "paphos-agia-kyriaki": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Panagia_Chrysopolitissa",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "paphos-baths-of-aphrodite": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q22991984",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "paphos-akamas-peninsula": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Akamas",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "paphos-kykkos-monastery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kykkos_Monastery",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "paphos-coral-bay": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Coral_Bay,_Cyprus",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "paphos-house-of-dionysos": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Nea_Paphos_(ancient_city)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "included in the Paphos Archaeological Park ticket"
+     }
+    },
+    "paphos-agios-neophytos": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Agios_Neophytos_Monastery",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "paphos-polis-bay": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Polis,_Cyprus",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "tbilisi": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Tbilisi",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=41.7225&longitude=44.7925&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 422
+   },
+   "dailyCost": {
+    "anchor": "istanbul",
+    "factor": 1.033
+   },
+   "sights": {
+    "tbilisi-narikala": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Narikala",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tbilisi-abanotubani": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Abanotubani",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Tbilisi",
+      "revision": 5460498,
+      "listing": "Sulphur Baths",
+      "listingLastEdit": null,
+      "listedPrice": "Private pool: 50–200 lari/hr; massage/scrub 5–20 lari",
+      "local": "50 GEL",
+      "note": "private bath room per hour, 50 to 200 lari"
+     }
+    },
+    "tbilisi-holy-trinity-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral_of_Tbilisi",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tbilisi-bridge-of-peace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bridge_of_Peace",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tbilisi-kartlis-deda": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kartlis_Deda",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tbilisi-old-tbilisi": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Old_Tbilisi",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tbilisi-sioni-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tbilisi_Sioni_Cathedral",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tbilisi-metekhi-church": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Metekhi_Church",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tbilisi-rustaveli-avenue": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Rustaveli_Avenue",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tbilisi-national-museum": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q2586798",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Tbilisi",
+      "revision": 5460498,
+      "listing": "Museum of Georgia",
+      "listingLastEdit": "2018-10-16",
+      "listedPrice": "Adults 7 lari, students 1 lari, guided tour in English 45 lari",
+      "local": "7 GEL"
+     }
+    },
+    "tbilisi-jvari-monastery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Jvari_Monastery",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tbilisi-svetitskhoveli": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Svetitskhoveli_Cathedral",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tbilisi-botanical-garden": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Botanical_Garden_of_Georgia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Tbilisi",
+      "revision": 5460498,
+      "listing": "Botanical garden",
+      "listingLastEdit": null,
+      "listedPrice": "4 lari (adults)",
+      "local": "4 GEL"
+     }
+    },
+    "tbilisi-anchiskhati": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Anchiskhati_Basilica",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tbilisi-tv-tower": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tbilisi_TV_Broadcasting_Tower",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "funicular and viewing area"
+     }
+    },
+    "tbilisi-mtatsminda-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mtatsminda_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "park entry is low; rides cost extra"
+     }
+    }
+   }
+  },
+  "yerevan": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Yerevan",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=40.1778&longitude=44.5128&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 988
+   },
+   "dailyCost": {
+    "anchor": "istanbul",
+    "factor": 1.049
+   },
+   "sights": {
+    "yerevan-republic-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Republic_Square,_Yerevan",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "yerevan-cascade": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Yerevan_Cascade",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "yerevan-matenadaran": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1322278",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "yerevan-tsitsernakaberd": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tsitsernakaberd",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Yerevan",
+      "revision": 5449629,
+      "listing": "Armenian Genocide Memorial (Genocide Museum & Tsitsernakaberd Monument)",
+      "listingLastEdit": "2024-09-30",
+      "listedPrice": "Free",
+      "local": "0 AMD"
+     }
+    },
+    "yerevan-vernissage": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Yerevan_Vernissage",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "yerevan-cafesjian-center": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cafesjian_Museum_of_Art",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Yerevan",
+      "revision": 5449629,
+      "listing": "Cafesjian Museum of Modern Art",
+      "listingLastEdit": "2024-09-30",
+      "listedPrice": "Free",
+      "local": "0 AMD",
+      "note": "escalator gallery; special galleries 1,000 dram"
+     }
+    },
+    "yerevan-blue-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Blue_Mosque,_Yerevan",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "yerevan-garni-temple": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Garni_Temple",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Garni",
+      "revision": 5402633,
+      "listing": "Garni Temple and Fortress",
+      "listingLastEdit": "2019-10-28",
+      "listedPrice": "1,500 dram",
+      "local": "1500 AMD"
+     }
+    },
+    "yerevan-geghard": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Geghard",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "yerevan-khor-virap": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Khor_Virap",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "yerevan-zvartnots": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Zvartnots_Cathedral",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Echmiadzin",
+      "revision": 5279684,
+      "listing": "Zvartnots Cathedral",
+      "listingLastEdit": "2018-10-14",
+      "listedPrice": "1,300 dram",
+      "local": "1300 AMD"
+     }
+    },
+    "yerevan-etchmiadzin": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Echmiadzin",
+      "revision": 5279684,
+      "listing": "Cathedral of Echmiadzin",
+      "listingLastEdit": "2018-10-14",
+      "listedPrice": "Cathedral free, Treasury 1,500 dram",
+      "local": "0 AMD",
+      "note": "cathedral free; treasury 1,500 dram"
+     }
+    },
+    "yerevan-erebuni": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Erebuni_Fortress",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Yerevan",
+      "revision": 5449629,
+      "listing": "Erebuni Fortress",
+      "listingLastEdit": "2024-09-30",
+      "listedPrice": "1,000 dram",
+      "local": "1000 AMD"
+     }
+    },
+    "yerevan-national-gallery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Gallery_of_Armenia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Yerevan",
+      "revision": 5449629,
+      "listing": "The National Art Gallery",
+      "listingLastEdit": "2024-09-30",
+      "listedPrice": "1,500 dram",
+      "local": "1500 AMD"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Yerevan",
+      "revision": 5449629,
+      "listing": "The National Art Gallery",
+      "listingLastEdit": "2024-09-30",
+      "hours": "Tue-Sat 11:00-18:00, Sun 11:00-17:00"
+     }
+    },
+    "yerevan-mother-armenia": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mother_Armenia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "yerevan-lake-sevan": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lake_Sevan",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "samarkand": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Samarkand",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=39.6547&longitude=66.9758&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 718
+   },
+   "dailyCost": {
+    "anchor": "istanbul",
+    "factor": 0.697
+   },
+   "sights": {
+    "samarkand-registan": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Registan",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Samarkand",
+      "revision": 5451062,
+      "listing": "Registan",
+      "listingLastEdit": "2026-02-19",
+      "listedPrice": "Adult 100,000 som",
+      "local": "100000 UZS"
+     }
+    },
+    "samarkand-gur-e-amir": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Gur-e-Amir",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Samarkand",
+      "revision": 5451062,
+      "listing": "Gur-e-Emir Mausoleum",
+      "listingLastEdit": "2025-08-14",
+      "listedPrice": "Adult 75,000 som",
+      "local": "75000 UZS"
+     }
+    },
+    "samarkand-bibi-khanym-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bibi-Khanym_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Samarkand",
+      "revision": 5451062,
+      "listing": "Bibi-Khanym Mosque",
+      "listingLastEdit": "2026-02-15",
+      "listedPrice": "Adult 75,000 som, child 30,000 som",
+      "local": "75000 UZS"
+     }
+    },
+    "samarkand-shah-i-zinda": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Shah-i-Zinda",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Samarkand",
+      "revision": 5451062,
+      "listing": "Shah-i-Zinda Ensemble",
+      "listingLastEdit": "2026-02-19",
+      "listedPrice": "Adult 80,000 som",
+      "local": "80000 UZS"
+     }
+    },
+    "samarkand-siab-bazaar": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Siyob_Bazaar",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "samarkand-ulugh-beg-observatory": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ulugh_Beg_Observatory",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Samarkand",
+      "revision": 5451062,
+      "listing": "Ulughbek's Observatory",
+      "listingLastEdit": "2026-02-15",
+      "listedPrice": "Adult 75,000 som",
+      "local": "75000 UZS"
+     }
+    },
+    "samarkand-afrasiab": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Afrasiab_Museum_of_Samarkand",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Samarkand",
+      "revision": 5451062,
+      "listing": "Afrosiab",
+      "listingLastEdit": "2024-11-27",
+      "listedPrice": "Adult 3000 som, child 2000 som",
+      "local": "3000 UZS"
+     }
+    },
+    "samarkand-hazrat-khizr": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hazrat_Khizr_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Samarkand",
+      "revision": 5451062,
+      "listing": "Khazrat-Khizr Mosque",
+      "listingLastEdit": "2024-09-08",
+      "listedPrice": "Free",
+      "local": "0 UZS"
+     }
+    },
+    "samarkand-imam-al-bukhari": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Memorial_Complex_of_Imam_al-Bukhari",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "pilgrimage complex; its listing (2024) said it was closed until 2026"
+     }
+    },
+    "samarkand-ak-saray": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ak-Saray_Palace",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Shakhrisabz",
+      "revision": 5237878,
+      "listing": "Ak Saray Palace",
+      "listingLastEdit": null,
+      "listedPrice": "40000 som",
+      "local": "40000 UZS"
+     }
+    },
+    "samarkand-shakhrisabz-historic-centre": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Shahrisabz",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "samarkand-ishrat-khana": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q4205684",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Samarkand",
+      "revision": 5451062,
+      "listing": "Ishrat-khana Mausoleum",
+      "listingLastEdit": "2024-11-27",
+      "listedPrice": "Free",
+      "local": "0 UZS"
+     }
+    },
+    "samarkand-ulugh-beg-madrasa": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ulugh_Beg_Madrasa",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "included in the Registan ticket"
+     }
+    }
+   }
   }
  }
 }

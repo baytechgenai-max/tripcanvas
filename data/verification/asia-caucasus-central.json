@@ -1,0 +1,317 @@
+[
+  {
+    "id": "tbilisi-narikala",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Narikala",
+    "note": "Wikipedia 'Narikala' (Wikipedia redirects 'Narikala Fortress' here) gives 41.6878, 44.8086, about 5 m from the file point; Wikidata Q155453: fort, historic building, architectural landmark; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tbilisi-abanotubani",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Abanotubani",
+    "note": "Wikipedia 'Abanotubani' gives 41.6878, 44.8111, about 5 m from the file point; Wikidata Q36985: neighborhood; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "tbilisi-holy-trinity-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral_of_Tbilisi",
+    "note": "Wikipedia 'Holy Trinity Cathedral of Tbilisi' gives 41.6975, 44.8167, about 5 m from the file point; Wikidata Q36996: Eastern Orthodox cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tbilisi-bridge-of-peace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bridge_of_Peace",
+    "note": "Wikipedia 'Bridge of Peace' gives 41.6929, 44.8082, about 0 m from the file point; Wikidata Q27574: through arch bridge, deck arch bridge, footbridge; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tbilisi-kartlis-deda",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kartlis_Deda",
+    "note": "Wikipedia 'Kartlis Deda' (Wikipedia redirects 'Mother of Georgia' here) gives 41.6881, 44.8046, about 5 m from the file point; Wikidata Q1147179: colossal statue; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tbilisi-old-tbilisi",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Old_Tbilisi",
+    "note": "Wikipedia 'Old Tbilisi' gives 41.6928, 44.8064, about 5 m from the file point; Wikidata Q445572: administrative territorial entity, old town; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "tbilisi-sioni-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tbilisi_Sioni_Cathedral",
+    "note": "Wikipedia 'Tbilisi Sioni Cathedral' gives 41.6914, 44.8075, about 0 m from the file point; Wikidata Q248050: Eastern Orthodox cathedral, cultural property; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tbilisi-metekhi-church",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Metekhi_Church",
+    "note": "Wikipedia 'Metekhi Church' gives 41.6901, 44.8112, about 5 m from the file point; Wikidata Q20577625: temple, church building, cultural property; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tbilisi-rustaveli-avenue",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Rustaveli_Avenue",
+    "note": "Wikipedia 'Rustaveli Avenue' gives 41.6942, 44.7997, about 5 m from the file point; Wikidata Q1754726: street; Wikidata P625 is 495 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "tbilisi-national-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2586798",
+    "note": "Wikidata Q2586798 (P625, for Wikipedia 'Georgian National Museum') gives 41.696, 44.8003, about 5 m from the file point; Wikidata Q2586798: national museum; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tbilisi-jvari-monastery",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jvari_Monastery",
+    "note": "Wikipedia 'Jvari Monastery' gives 41.8386, 44.7339, about 0 m from the file point; Wikidata Q1262226: monastery, cultural property; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tbilisi-svetitskhoveli",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Svetitskhoveli_Cathedral",
+    "note": "Wikipedia 'Svetitskhoveli Cathedral' gives 41.8419, 44.7211, about 0 m from the file point; Wikidata Q1152972: Eastern Orthodox cathedral, cultural property, church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tbilisi-botanical-garden",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Botanical_Garden_of_Georgia",
+    "note": "Wikipedia 'National Botanical Garden of Georgia' gives 41.6861, 44.8075, about 0 m from the file point; Wikidata Q894660: botanical garden, cultural property; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "tbilisi-anchiskhati",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Anchiskhati_Basilica",
+    "note": "Wikipedia 'Anchiskhati Basilica' gives 41.6956, 44.8069, about 5 m from the file point; Wikidata Q609419: Eastern Orthodox church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tbilisi-tv-tower",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tbilisi_TV_Broadcasting_Tower",
+    "note": "Wikipedia 'Tbilisi TV Broadcasting Tower' gives 41.6958, 44.7847, about 5 m from the file point; Wikidata Q1407344: television tower; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tbilisi-mtatsminda-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mtatsminda_Park",
+    "note": "Wikipedia 'Mtatsminda Park' gives 41.6933, 44.7802, about 0 m from the file point; Wikidata Q15260155: cultural property, park; Wikidata P625 is 345 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "yerevan-republic-square",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Republic_Square,_Yerevan",
+    "note": "Wikipedia 'Republic Square, Yerevan' gives 40.1778, 44.5128, about 5 m from the file point; Wikidata Q2584192: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "yerevan-cascade",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Yerevan_Cascade",
+    "note": "Wikipedia 'Yerevan Cascade' gives 40.1911, 44.5156, about 5 m from the file point; Wikidata Q2940844: stairs; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "yerevan-matenadaran",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1322278",
+    "note": "Wikidata Q1322278 (P625, for Wikipedia 'Matenadaran') gives 40.1921, 44.5211, about 5 m from the file point; Wikidata Q1322278: art museum, archives, research institute; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "yerevan-tsitsernakaberd",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tsitsernakaberd",
+    "note": "Wikipedia 'Tsitsernakaberd' gives 40.1858, 44.4906, about 5 m from the file point; Wikidata Q154775: museum, memorial, Armenian Genocide memorial; Wikidata P625 is 205 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "yerevan-vernissage",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Yerevan_Vernissage",
+    "note": "Wikipedia 'Yerevan Vernissage' gives 40.1767, 44.5172, about 5 m from the file point; Wikidata Q15982040: fair; Wikidata P625 is 145 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "yerevan-cafesjian-center",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cafesjian_Museum_of_Art",
+    "note": "Wikipedia 'Cafesjian Museum of Art' (Wikipedia redirects 'Cafesjian Center for the Arts' here) gives 40.1915, 44.5156, about 0 m from the file point; Wikidata Q4503989: arts center; Wikidata P625 is 130 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "yerevan-blue-mosque",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Blue_Mosque,_Yerevan",
+    "note": "Wikipedia 'Blue Mosque, Yerevan' gives 40.1781, 44.5056, about 0 m from the file point; Wikidata Q1979112: mosque, cultural property; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "yerevan-garni-temple",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Garni_Temple",
+    "note": "Wikipedia 'Garni Temple' gives 40.1124, 44.7303, about 5 m from the file point; Wikidata Q684072: temple, ruins, archaeological site; Wikidata P625 is 120 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "yerevan-geghard",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Geghard",
+    "note": "Wikipedia 'Geghard' (Wikipedia redirects 'Geghard Monastery' here) gives 40.1404, 44.8185, about 5 m from the file point; Wikidata Q499285: monastery, church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "yerevan-khor-virap",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Khor_Virap",
+    "note": "Wikipedia 'Khor Virap' gives 39.8783, 44.5761, about 5 m from the file point; Wikidata Q1144626: monastery; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "yerevan-zvartnots",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Zvartnots_Cathedral",
+    "note": "Wikipedia 'Zvartnots Cathedral' gives 40.1597, 44.3366, about 5 m from the file point; Wikidata Q17054090: cathedral, church building, ruins; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "yerevan-etchmiadzin",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Etchmiadzin_Cathedral",
+    "note": "Wikipedia 'Etchmiadzin Cathedral' gives 40.1619, 44.291, about 5 m from the file point; Wikidata Q1294648: cathedral, church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "yerevan-erebuni",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Erebuni_Fortress",
+    "note": "Wikipedia 'Erebuni Fortress' gives 40.1406, 44.5381, about 0 m from the file point; Wikidata Q733610: archaeological site, fortress; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "yerevan-national-gallery",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Gallery_of_Armenia",
+    "note": "Wikipedia 'National Gallery of Armenia' gives 40.1788, 44.5142, about 5 m from the file point; Wikidata Q2087788: national gallery; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "yerevan-mother-armenia",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mother_Armenia",
+    "note": "Wikipedia 'Mother Armenia' gives 40.1953, 44.5248, about 5 m from the file point; Wikidata Q2389195: monument; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "yerevan-lake-sevan",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q181932",
+    "note": "Wikidata Q181932 (P625, for Wikipedia 'Lake Sevan') gives 40.3106, 45.3492, about 685 m from the file point; Wikidata Q181932: lake; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "samarkand-registan",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Registan",
+    "note": "Wikipedia 'Registan' gives 39.6547, 66.9756, about 5 m from the file point; Wikidata Q1373583: fixed construction, square, architectural ensemble; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "samarkand-gur-e-amir",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Gur-e-Amir",
+    "note": "Wikipedia 'Gur-e-Amir' gives 39.6483, 66.9689, about 5 m from the file point; Wikidata Q1256223: mausoleum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "samarkand-bibi-khanym-mosque",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bibi-Khanym_Mosque",
+    "note": "Wikipedia 'Bibi-Khanym Mosque' gives 39.6606, 66.9792, about 5 m from the file point; Wikidata Q679218: mosque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "samarkand-shah-i-zinda",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Shah-i-Zinda",
+    "note": "Wikipedia 'Shah-i-Zinda' gives 39.6631, 66.9878, about 5 m from the file point; Wikidata Q671935: necropolis; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "samarkand-siab-bazaar",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Siyob_Bazaar",
+    "note": "Wikipedia 'Siyob Bazaar' (matched by a reviewed alias: 'Siyob Bazaar') gives 39.662, 66.98, about 0 m from the file point; Wikidata Q13534449: bazaar; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "samarkand-ulugh-beg-observatory",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ulugh_Beg_Observatory",
+    "note": "Wikipedia 'Ulugh Beg Observatory' gives 39.675, 67.005, about 0 m from the file point; Wikidata Q608580: astronomical observatory; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "samarkand-afrasiab",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Afrasiab_Museum_of_Samarkand",
+    "note": "Wikipedia 'Afrasiab Museum of Samarkand' gives 39.6693, 66.9934, about 0 m from the file point; Wikidata Q4306302: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "samarkand-hazrat-khizr",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hazrat_Khizr_Mosque",
+    "note": "Wikipedia 'Hazrat Khizr Mosque' gives 39.6634, 66.9832, about 5 m from the file point; Wikidata Q4292369: mosque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "samarkand-imam-al-bukhari",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Memorial_Complex_of_Imam_al-Bukhari",
+    "note": "Wikipedia 'Memorial Complex of Imam al-Bukhari' gives 39.815, 66.9445, about 0 m from the file point; Wikidata Q12820736: mausoleum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "samarkand-ak-saray",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ak-Saray_Palace",
+    "note": "Wikipedia 'Ak-Saray Palace' gives 39.0608, 66.8292, about 5 m from the file point; Wikidata Q2828887: palace, architectural landmark; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "samarkand-shakhrisabz-historic-centre",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Historic Centre of Shakhrisabz Samarkand\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Shahrisabz', 'Culture of Uzbekistan', 'Tourism in Uzbekistan', 'Shahrisabz Museum of History and Material Culture'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Historic Centre of Shakhrisabz, Samarkand\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "samarkand-ishrat-khana",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ishratkhana_Mausoleum",
+    "note": "Wikipedia 'Ishratkhana Mausoleum' (matched by a reviewed alias: 'Ishratkhana Mausoleum') gives 39.6431, 66.991, about 35 m from the file point; Wikidata Q4205684: mausoleum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "samarkand-ulugh-beg-madrasa",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ulugh_Beg_Madrasa",
+    "note": "Wikipedia 'Ulugh Beg Madrasa' gives 39.6547, 66.9747, about 5 m from the file point; Wikidata Q492144: madrasa; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  }
+]
