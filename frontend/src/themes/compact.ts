@@ -1,4 +1,4 @@
-import { DISCLAIMER, fmtDate, h, MAX_DAYS, money, monthName, price, segmented, showOnGlobe, themePicker } from '../ui/dom';
+import { DISCLAIMER, exportButtons, fmtDate, h, MAX_DAYS, money, monthName, price, segmented, showOnGlobe, themePicker } from '../ui/dom';
 import type { Child } from '../ui/dom';
 import { liveCard } from '../ui/live';
 import { dayDrag, dayMover, stopDrag, stopMover } from '../ui/reorder';
@@ -187,8 +187,7 @@ function actionsBar(t: Trip, actions: ThemeActions, container: HTMLElement): HTM
     t.totalDays < 60 && last
       ? h('button', { type: 'button', class: 'ghost', onclick: addDay }, `+1 day in ${last.name}`)
       : null,
-    h('button', { type: 'button', class: 'ghost', onclick: () => actions.exportTrip('ics') }, 'Calendar (.ics)'),
-    h('button', { type: 'button', class: 'ghost', onclick: () => actions.exportTrip('markdown') }, 'Markdown'),
+    ...exportButtons(actions),
     actions.can('fullscreen')
       ? h('button', { type: 'button', class: 'ghost', onclick: () => actions.requestFullscreen() }, container.dataset.fs === 'true' ? 'Exit full screen' : 'Full screen')
       : null,

@@ -38,6 +38,9 @@ export interface ThemeInfo {
  * Everything a theme may ask the app to do. Themes never call the server or touch the globe
  * directly; they go through these actions, which keeps every layout a pure view.
  */
+/** What `export_trip` writes: Markdown, a calendar, and the map files for Google My Maps / Earth (kml), Organic Maps / OsmAnd (gpx) and GIS tools (geojson). */
+export type ExportFormat = 'markdown' | 'ics' | 'kml' | 'gpx' | 'geojson';
+
 export interface ThemeActions {
   /** Ask the server to plan a trip (used by explore cards). */
   plan(args: Record<string, unknown>): void;
@@ -45,7 +48,7 @@ export interface ThemeActions {
   explore(args: Record<string, unknown>): void;
   /** Re-plan the current trip with a patch to its echoed request. */
   replan(patch: Record<string, unknown>): void;
-  exportTrip(format: 'markdown' | 'ics'): void;
+  exportTrip(format: ExportFormat): void;
   requestFullscreen(): void;
   setTheme(id: string): void;
   /** Move the globe to a city (an explore card on hover or keyboard focus: `showOnGlobe()` in ui/dom.ts). */

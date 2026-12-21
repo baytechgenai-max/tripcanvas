@@ -1,5 +1,5 @@
 import type { BudgetTier, ExploreResult, Pace, Trip } from '../../../backend/src/types';
-import { DISCLAIMER, fmtDate, h, MAX_DAYS, money, monthName, price, segmented, showOnGlobe, themePicker } from '../ui/dom';
+import { DISCLAIMER, exportButtons, fmtDate, h, MAX_DAYS, money, monthName, price, segmented, showOnGlobe, themePicker } from '../ui/dom';
 import type { Child } from '../ui/dom';
 import { liveCard } from '../ui/live';
 import { dayDrag, dayMover, stopDrag, stopMover } from '../ui/reorder';
@@ -105,8 +105,7 @@ function actionsBar(t: Trip, actions: ThemeActions, isFullscreen: boolean): HTML
     t.totalDays < 60
       ? h('button', { type: 'button', class: 'ghost', onclick: addDay }, `+1 day in ${last.name}`)
       : null,
-    h('button', { type: 'button', class: 'ghost', onclick: () => actions.exportTrip('ics') }, 'Calendar (.ics)'),
-    h('button', { type: 'button', class: 'ghost', onclick: () => actions.exportTrip('markdown') }, 'Markdown'),
+    ...exportButtons(actions),
     actions.can('fullscreen')
       ? h('button', { type: 'button', class: 'ghost', onclick: () => actions.requestFullscreen() }, isFullscreen ? 'Exit full screen' : 'Full screen')
       : null,

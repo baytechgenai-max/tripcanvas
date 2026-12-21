@@ -1,6 +1,6 @@
 # What the text looks like
 
-These are real outputs from the built server, captured through MCP calls on 2026-12-03 (the `explore_destinations` block refreshed on 2026-12-21, when 20 cities were added and again when 14 more were, and the train block's last lines on 2026-12-21, when the train times were sourced). They are
+These are real outputs from the built server, captured through MCP calls on 2026-12-03 (the map-format blocks of `export_trip` added on 2026-12-21, the `explore_destinations` block refreshed on 2026-12-21, when 20 cities were added and again when 14 more were, and the train block's last lines on 2026-12-21, when the train times were sourced). They are
 what a host shows when it does no rendering at all; with MCP Apps the same data drives the globe and
 itinerary view. Costs and times are planning estimates, not live prices. Each text result ends with
 a one-line note saying so (1879 of 1929 sights and 71 of 71 train connections checked against a
@@ -92,6 +92,88 @@ timed as a rail trip with changes via Badajoz from Seat61's 2027 timetable).
 
 The same tool with `format: "ics"` returns a calendar with one event per stop and an all-day event
 for each journey between cities, with floating local times.
+
+The map formats take the same call with `format: "kml"`, `"gpx"` or `"geojson"`. They need no start
+date, and every coordinate is the dataset's own, as `longitude,latitude` (KML, GeoJSON) or as
+`lat` and `lon` attributes (GPX). The first lines of each, for the same two days in Kyoto (the
+estimates note that closes the description is shortened here):
+
+KML (`application/vnd.google-earth.kml+xml`, `.kml`): for Google My Maps and Google Earth. A Folder
+for the city centres, then a Folder per day with numbered Placemarks and one LineString through the
+day's stops in visit order; one colour per day.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+<name>2 days in Kyoto</name>
+<description>2027-04-12 to 2027-04-13 · 2 travelers · balanced pace · mid budget
+Costs and times are planning estimates from an offline dataset, not live prices. ...</description>
+<Style id="day0"><IconStyle><color>ff3c14dc</color><scale>1.1</scale></IconStyle><LabelStyle><scale>0.9</scale></LabelStyle><LineStyle><color>ff3c14dc</color><width>4</width></LineStyle></Style>
+<Style id="day1"><IconStyle><color>ffe16941</color><scale>1.1</scale></IconStyle><LabelStyle><scale>0.9</scale></LabelStyle><LineStyle><color>ffe16941</color><width>4</width></LineStyle></Style>
+<Style id="city"><IconStyle><color>ff808080</color><scale>1.3</scale></IconStyle><LabelStyle><scale>1.1</scale></LabelStyle></Style>
+<Folder>
+<name>Cities</name>
+<Placemark>
+<name>Kyoto</name>
+<description>Kyoto, Japan: A thousand years of temples, gardens and geisha lanes in Japan&apos;s old imperial capital.
+2 days in Kyoto
+Buses are slow and crowded; use the subway, JR and Keihan lines where you can and walk between nearby temples.
+Visit big-name temples at opening time or in the last hour; midday crowds are heavy in April and November.
+Book rooms months ahead for cherry blossom (early April) and autumn leaves (mid to late November).</description>
+<styleUrl>#city</styleUrl>
+<ExtendedData><Data name="kind"><value>city</value></Data><Data name="country"><value>Japan</value></Data><Data name="days"><value>2</value></Data></ExtendedData>
+<Point><coordinates>135.7681,35.0116,0</coordinates></Point>
+</Placemark>
+</Folder>
+<Folder>
+<name>Day 1 - Kyoto: Fushimi, Higashiyama &amp; more (2027-04-12)</name>
+...
+```
+
+GPX 1.1 (`application/gpx+xml`, `.gpx`): for Organic Maps, Maps.me and OsmAnd. A waypoint per stop
+(`D1-1 Fushimi Inari Taisha`, with the sight's category as its type) and one `<rte>` per day. The
+metadata time is the start date at 00:00 UTC, and is left out when there is none.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="TripCanvas" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+<metadata>
+<name>2 days in Kyoto</name>
+<desc>2027-04-12 to 2027-04-13 · 2 travelers · balanced pace · mid budget
+Costs and times are planning estimates from an offline dataset, not live prices. ...</desc>
+<time>2027-04-12T00:00:00Z</time>
+<bounds minlat="34.9671" minlon="135.6713" maxlat="35.0394" maxlon="135.785"/>
+</metadata>
+...
+```
+
+GeoJSON (RFC 7946, `application/geo+json`, `.geojson`): for GIS tools and geojson.io. Point features
+for the cities and the stops (properties `day`, `order`, `name`, `start`, `end`, `costUSD`, ...) and
+a LineString per day; positions are `[longitude, latitude]`.
+
+```json
+{
+  "type": "FeatureCollection",
+  "name": "2 days in Kyoto",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [135.7681, 35.0116]
+      },
+      "properties": {
+        "kind": "city",
+        "name": "Kyoto",
+        "country": "Japan",
+        "countryCode": "JP",
+        "days": 2,
+        "tagline": "A thousand years of temples, gardens and geisha lanes in Japan's old imperial capital."
+      }
+    },
+...
+```
 
 ## `get_destination`: Kyoto (first lines)
 

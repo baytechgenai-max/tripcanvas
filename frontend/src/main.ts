@@ -15,7 +15,7 @@ import { exploreAsk, isRefusedCall, moveAsk, refusedText, replanAsk } from './ui
 import { holdMove, mergeHeld, planMove, resolveHeld } from './ui/reorder';
 import type { HeldMove, PlannedMove } from './ui/reorder';
 import { DEFAULT_THEME_ID, themeById, themeInfos } from './ui/registry';
-import type { MoveRequest, ThemeActions, ViewModel } from './ui/types';
+import type { ExportFormat, MoveRequest, ThemeActions, ViewModel } from './ui/types';
 
 // ---------- layout ----------
 // The globe, the panel and the toast are shared by every theme: themes only own the panel's
@@ -313,7 +313,16 @@ function moveHeld(): void {
   else moveStatus.textContent = `Did not move ${h.label}: it cannot go further that way in the new plan.`;
 }
 
-async function exportTrip(format: 'ics' | 'markdown'): Promise<void> {
+/** What the chat is asked to do when the view cannot save the file (the words of "export the trip as ..."). */
+const EXPORT_ASK: Record<ExportFormat, string> = {
+  markdown: 'Markdown',
+  ics: 'a calendar file',
+  kml: 'a KML map file for Google My Maps',
+  gpx: 'a GPX file for Organic Maps',
+  geojson: 'a GeoJSON file',
+};
+
+async function exportTrip(format: ExportFormat): Promise<void> {
   const t = current?.kind === 'trip' ? current.trip : undefined;
   if (!t) return;
   if (!embedded) {
@@ -324,7 +333,7 @@ async function exportTrip(format: 'ics' | 'markdown'): Promise<void> {
     toast('Tell the assistant your start date to export a calendar.');
     return;
   }
-  const ask = `export the trip as ${format === 'ics' ? 'a calendar file' : 'Markdown'}`;
+  const ask = `export the trip as ${EXPORT_ASK[format]}`;
   if (!app.getHostCapabilities()?.downloadFile) {
     toast(`The chat app cannot save files from this view, so nothing was saved. Ask in the chat instead, for example "${ask}".`);
     return;

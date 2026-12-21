@@ -206,6 +206,30 @@ try {
   assert.equal(noDate.isError, true, 'a calendar without dates should be a tool error');
   console.log(`export_trip: ${ics.structuredContent.filename}, ${ics.structuredContent.text.split('BEGIN:VEVENT').length - 1} events`);
 
+  // The map formats: right file name and MIME type, a start date not needed, coordinates as lon,lat.
+  const exportTool = tools.find((t) => t.name === 'export_trip');
+  assert.deepEqual(exportTool.inputSchema.properties.format.enum, ['markdown', 'ics', 'kml', 'gpx', 'geojson']);
+  const maps = {};
+  for (const [format, mime, ext] of [
+    ['kml', 'application/vnd.google-earth.kml+xml', '.kml'],
+    ['gpx', 'application/gpx+xml', '.gpx'],
+    ['geojson', 'application/geo+json', '.geojson'],
+  ]) {
+    const r = await request('tools/call', { name: 'export_trip', arguments: { destinations: ['Tokyo', 'Kyoto'], days: 4, format } });
+    assert.ok(!r.isError, `export_trip ${format} should succeed without a start date`);
+    assert.equal(r.structuredContent.mimeType, mime);
+    assert.ok(r.structuredContent.filename.endsWith(ext), r.structuredContent.filename);
+    assert.equal(r.content[0].text, r.structuredContent.text);
+    maps[format] = r.structuredContent.text;
+  }
+  assert.ok(maps.kml.includes('<kml xmlns="http://www.opengis.net/kml/2.2">') && maps.kml.includes('<LineString>'));
+  assert.ok(maps.gpx.includes('xmlns="http://www.topografix.com/GPX/1/1"') && maps.gpx.includes('<rte>'));
+  const geo = JSON.parse(maps.geojson);
+  assert.equal(geo.type, 'FeatureCollection');
+  const tokyo = geo.features.find((f) => f.properties.kind === 'city' && f.properties.name === 'Tokyo');
+  assert.ok(tokyo.geometry.coordinates[0] > 100 && tokyo.geometry.coordinates[1] < 40, 'GeoJSON positions are [lon, lat]');
+  console.log(`export_trip maps: kml ${maps.kml.length} B, gpx ${maps.gpx.length} B, geojson ${maps.geojson.length} B`);
+
   const { prompts } = await request('prompts/list', {});
   assert.deepEqual(prompts.map((p) => p.name).sort(), ['plan-a-trip', 'where-to-go']);
   const prompt = await request('prompts/get', { name: 'plan-a-trip', arguments: { destinations: 'Tokyo, Kyoto', days: '6' } });

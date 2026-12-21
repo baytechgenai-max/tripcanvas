@@ -3,7 +3,7 @@ import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE } from '@model
 import { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { allDestinations, viewHtmlPath } from './data.js';
-import { exportTrip } from './engine/export.js';
+import { EXPORT_FORMATS, type ExportFormat, exportTrip } from './engine/export.js';
 import { MAX_CITIES, MAX_DAYS, MAX_ORDER_DAY_STOPS, MAX_ORDER_STOPS, PlanError, planTrip } from './engine/planner.js';
 import { clip } from './engine/echo.js';
 import { DATA_QUALITY, DISCLAIMER, trainTimesNote, tripDataQuality } from './engine/provenance.js';
@@ -315,13 +315,15 @@ export function createServer(options: ServerOptions = {}): McpServer {
     {
       title: 'Export a trip',
       description:
-        'Export an itinerary as Markdown or as an iCalendar (.ics) file. Takes the same arguments as plan_trip plus a format. The calendar needs a startDate.',
+        'Export an itinerary as Markdown, an iCalendar (.ics) file, or a map file: KML (Google My Maps, Google Earth), GPX (Organic Maps, Maps.me, OsmAnd) or GeoJSON (GIS tools). Takes the same arguments as plan_trip plus a format. The calendar needs a startDate; the map files do not. A map file has a numbered pin for every stop, a route line per day in visit order, and the city centres, with coordinates from the offline dataset.',
       inputSchema: planSchema.extend({
-        format: z.enum(['markdown', 'ics']).describe('markdown for a readable document, ics for a calendar file.'),
+        format: z
+          .enum(EXPORT_FORMATS)
+          .describe('markdown for a readable document, ics for a calendar file, kml for Google My Maps or Google Earth, gpx for Organic Maps, Maps.me or OsmAnd, geojson for GIS tools.'),
       }),
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
-    guarded(({ format, currency: _currency, ...args }: z.infer<typeof planInput> & { format: 'markdown' | 'ics'; currency?: string }) => {
+    guarded(({ format, currency: _currency, ...args }: z.infer<typeof planInput> & { format: ExportFormat; currency?: string }) => {
       const trip = planTrip(args);
       const file = exportTrip(trip, format);
       return {

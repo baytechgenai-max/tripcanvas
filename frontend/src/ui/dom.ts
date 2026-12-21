@@ -1,4 +1,4 @@
-import type { ThemeActions } from './types';
+import type { ExportFormat, ThemeActions } from './types';
 
 /** A child accepted by `h`: nodes, text, or nothing at all. */
 export type Child = Node | string | number | null | undefined | false;
@@ -155,4 +155,21 @@ export function themePicker(actions: ThemeActions): HTMLElement {
       ),
     ),
   );
+}
+
+/**
+ * The export buttons every layout shows, in the same order and words: a calendar, Markdown and the
+ * three map files (KML for Google My Maps and Earth, GPX for Organic Maps, Maps.me and OsmAnd,
+ * GeoJSON for GIS tools). Each goes through `actions.exportTrip`, the one download path.
+ */
+export const EXPORT_BUTTONS: ReadonlyArray<{ format: ExportFormat; label: string; title: string }> = [
+  { format: 'ics', label: 'Calendar (.ics)', title: 'A calendar file with one event per stop' },
+  { format: 'markdown', label: 'Markdown', title: 'A readable document' },
+  { format: 'kml', label: 'Map (.kml)', title: 'For Google My Maps and Google Earth' },
+  { format: 'gpx', label: 'Route (.gpx)', title: 'For Organic Maps, Maps.me and OsmAnd' },
+  { format: 'geojson', label: 'GeoJSON', title: 'For GIS tools' },
+];
+
+export function exportButtons(actions: ThemeActions): HTMLElement[] {
+  return EXPORT_BUTTONS.map((b) => h('button', { type: 'button', class: 'ghost', title: b.title, onclick: () => actions.exportTrip(b.format) }, b.label));
 }

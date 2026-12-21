@@ -33,3 +33,6 @@ time('12 cities, 60 days (max trip)', 200, () =>
 const trip = planTrip({ destinations: ['Tokyo', 'Kyoto'], days: 7, startDate: '2027-04-05' });
 time('markdown export, 7 days', 2000, () => exportTrip(trip, 'markdown'));
 time('ics export, 7 days', 2000, () => exportTrip(trip, 'ics'));
+time('kml export, 7 days', 2000, () => exportTrip(trip, 'kml'));
+time('gpx export, 7 days', 2000, () => exportTrip(trip, 'gpx'));
+time('geojson export, 7 days', 2000, () => exportTrip(trip, 'geojson'));

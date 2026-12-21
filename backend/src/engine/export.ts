@@ -1,8 +1,13 @@
 import type { Trip } from '../types.js';
 import { PlanError } from './planner.js';
+import { tripToGeoJson, tripToGpx, tripToKml } from './maps.js';
 import { DISCLAIMER, trainTimesNote } from './provenance.js';
 
-export type ExportFormat = 'markdown' | 'ics';
+export { tripToGeoJson, tripToGpx, tripToKml } from './maps.js';
+
+/** Every format `export_trip` writes: documents (markdown), a calendar (ics) and maps (kml, gpx, geojson). */
+export const EXPORT_FORMATS = ['markdown', 'ics', 'kml', 'gpx', 'geojson'] as const;
+export type ExportFormat = (typeof EXPORT_FORMATS)[number];
 
 export interface ExportFile {
   filename: string;
@@ -181,6 +186,10 @@ export function tripToIcs(t: Trip): string {
 }
 
 export function exportTrip(t: Trip, format: ExportFormat): ExportFile {
+  // Map files need no dates: they are places and an order, so they work for a trip with no start date.
+  if (format === 'kml') return { filename: `${slug(t.title)}.kml`, mimeType: 'application/vnd.google-earth.kml+xml', text: tripToKml(t) };
+  if (format === 'gpx') return { filename: `${slug(t.title)}.gpx`, mimeType: 'application/gpx+xml', text: tripToGpx(t) };
+  if (format === 'geojson') return { filename: `${slug(t.title)}.geojson`, mimeType: 'application/geo+json', text: tripToGeoJson(t) };
   if (format === 'ics') {
     if (!t.startDate) throw new PlanError('A calendar export needs a start date. Pass startDate as YYYY-MM-DD.');
     return { filename: `${slug(t.title)}.ics`, mimeType: 'text/calendar', text: tripToIcs(t) };

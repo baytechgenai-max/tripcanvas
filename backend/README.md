@@ -46,7 +46,7 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`. Environment: `PORT`
 | `plan_trip` | Day-by-day itinerary with route, timings, opening-day awareness and a three-tier budget |
 | `explore_destinations` | Rank cities by month, interests, region and daily cost |
 | `get_destination` | Details for one city: climate, costs, sights, tips |
-| `export_trip` | Markdown or iCalendar output |
+| `export_trip` | Markdown, iCalendar, KML, GPX or GeoJSON output |
 
 Costs and times are planning estimates from an offline dataset, not live prices. 1118 of 1139 sights
 and 59 of 59 train connections are checked against a published source; the rest are unverified

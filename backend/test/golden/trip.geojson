@@ -1,0 +1,323 @@
+{
+  "type": "FeatureCollection",
+  "name": "Lisbon, Madrid & Paris in 5 days",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-9.1393, 38.7223]
+      },
+      "properties": {
+        "kind": "city",
+        "name": "Lisbon",
+        "country": "Portugal",
+        "countryCode": "PT",
+        "days": 1,
+        "tagline": "Seven hills, trams and custard tarts."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-3.7038, 40.4168]
+      },
+      "properties": {
+        "kind": "city",
+        "name": "Madrid",
+        "country": "Spain",
+        "countryCode": "ES",
+        "days": 2,
+        "tagline": "Late dinners and great museums."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2.3522, 48.8566]
+      },
+      "properties": {
+        "kind": "city",
+        "name": "Paris",
+        "country": "France",
+        "countryCode": "FR",
+        "days": 2,
+        "tagline": "Boulevards, bread and the Louvre."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-9.216, 38.6916]
+      },
+      "properties": {
+        "kind": "stop",
+        "day": 1,
+        "order": 1,
+        "name": "Belem Tower",
+        "city": "Lisbon",
+        "date": "2027-05-10",
+        "start": "09:00",
+        "end": "10:30",
+        "durationHours": 1.5,
+        "costUSD": 8,
+        "category": "landmark",
+        "blurb": "Belem Tower: go early.",
+        "poiId": "belem-tower",
+        "marker-color": "#dc143c"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-9.2068, 38.6979]
+      },
+      "properties": {
+        "kind": "stop",
+        "day": 1,
+        "order": 2,
+        "name": "Jeronimos Monastery",
+        "city": "Lisbon",
+        "date": "2027-05-10",
+        "start": "11:00",
+        "end": "13:00",
+        "durationHours": 2,
+        "costUSD": 12,
+        "category": "culture",
+        "blurb": "Jeronimos Monastery: go early.",
+        "poiId": "jeronimos",
+        "marker-color": "#dc143c"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-9.13, 38.711]
+      },
+      "properties": {
+        "kind": "stop",
+        "day": 1,
+        "order": 3,
+        "name": "Tasca \"Zé\" & Sons <fado>",
+        "city": "Lisbon",
+        "date": "2027-05-10",
+        "start": "19:30",
+        "end": "21:30",
+        "durationHours": 2,
+        "costUSD": 0,
+        "category": "food",
+        "neighborhood": "Alfama",
+        "blurb": "Fado, tapas; book ahead - it's small.",
+        "poiId": "tasca",
+        "marker-color": "#dc143c"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-9.216, 38.6916],
+          [-9.2068, 38.6979],
+          [-9.13, 38.711]
+        ]
+      },
+      "properties": {
+        "kind": "route",
+        "day": 1,
+        "name": "Day 1 route",
+        "city": "Lisbon",
+        "date": "2027-05-10",
+        "stops": 3,
+        "stroke": "#dc143c",
+        "stroke-width": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-3.6845, 40.4153]
+      },
+      "properties": {
+        "kind": "stop",
+        "day": 2,
+        "order": 1,
+        "name": "Retiro Park",
+        "city": "Madrid",
+        "date": "2027-05-11",
+        "start": "17:00",
+        "end": "19:00",
+        "durationHours": 2,
+        "costUSD": 3.5,
+        "category": "nature",
+        "blurb": "Retiro Park: go early.",
+        "poiId": "retiro",
+        "marker-color": "#4169e1"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-3.6921, 40.4138]
+      },
+      "properties": {
+        "kind": "stop",
+        "day": 3,
+        "order": 1,
+        "name": "Prado Museum",
+        "city": "Madrid",
+        "date": "2027-05-12",
+        "start": "09:30",
+        "end": "12:30",
+        "durationHours": 3,
+        "costUSD": 15,
+        "category": "museum",
+        "blurb": "Prado Museum: go early.",
+        "poiId": "prado",
+        "closedNote": "Prado Museum is usually closed on Wednesdays, the day it is planned: swap it or check ahead.",
+        "marker-color": "#578b2e"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-3.6945, 40.4082]
+      },
+      "properties": {
+        "kind": "stop",
+        "day": 3,
+        "order": 2,
+        "name": "Reina Sofia",
+        "city": "Madrid",
+        "date": "2027-05-12",
+        "start": "14:30",
+        "end": "17:00",
+        "durationHours": 2.5,
+        "costUSD": 15,
+        "category": "museum",
+        "blurb": "Reina Sofia: go early.",
+        "poiId": "reina-sofia",
+        "marker-color": "#578b2e"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-3.6921, 40.4138],
+          [-3.6945, 40.4082]
+        ]
+      },
+      "properties": {
+        "kind": "route",
+        "day": 3,
+        "name": "Day 3 route",
+        "city": "Madrid",
+        "date": "2027-05-12",
+        "stops": 2,
+        "stroke": "#578b2e",
+        "stroke-width": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2.3376, 48.8606]
+      },
+      "properties": {
+        "kind": "stop",
+        "day": 5,
+        "order": 1,
+        "name": "Louvre Museum",
+        "city": "Paris",
+        "date": "2027-05-14",
+        "start": "09:00",
+        "end": "12:00",
+        "durationHours": 3,
+        "costUSD": 22,
+        "category": "museum",
+        "blurb": "Louvre Museum: go early.",
+        "poiId": "louvre",
+        "marker-color": "#9b30b4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2.345, 48.8554]
+      },
+      "properties": {
+        "kind": "stop",
+        "day": 5,
+        "order": 2,
+        "name": "Sainte-Chapelle",
+        "city": "Paris",
+        "date": "2027-05-14",
+        "start": "13:00",
+        "end": "14:00",
+        "durationHours": 1,
+        "costUSD": 5,
+        "category": "landmark",
+        "blurb": "Sainte-Chapelle: go early.",
+        "poiId": "sainte-chapelle",
+        "marker-color": "#9b30b4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2.2945, 48.8584]
+      },
+      "properties": {
+        "kind": "stop",
+        "day": 5,
+        "order": 3,
+        "name": "Eiffel Tower",
+        "city": "Paris",
+        "date": "2027-05-14",
+        "start": "17:00",
+        "end": "19:00",
+        "durationHours": 2,
+        "costUSD": 0,
+        "category": "landmark",
+        "blurb": "Summit tickets sell out: book ahead.",
+        "poiId": "eiffel",
+        "marker-color": "#9b30b4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [2.3376, 48.8606],
+          [2.345, 48.8554],
+          [2.2945, 48.8584]
+        ]
+      },
+      "properties": {
+        "kind": "route",
+        "day": 5,
+        "name": "Day 5 route",
+        "city": "Paris",
+        "date": "2027-05-14",
+        "stops": 3,
+        "stroke": "#9b30b4",
+        "stroke-width": 4
+      }
+    }
+  ],
+  "description": "2027-05-10 to 2027-05-14 · 2 travelers · balanced pace · mid budget. {DISCLAIMER}"
+}

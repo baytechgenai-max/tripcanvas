@@ -16,7 +16,7 @@ First version.
   plan whole and says what is unavailable. With the adapters off every answer is byte-identical to
   before (snapshot tests) and no fetch happens. `npm run live:probe -- --yes` is the only real call,
   never in CI.
-- Tools: `plan_trip`, `explore_destinations`, `get_destination`, `export_trip` (Markdown and iCalendar).
+- Tools: `plan_trip`, `explore_destinations`, `get_destination`, `export_trip` (Markdown, iCalendar and the map formats KML 2.2, GPX 1.1 and GeoJSON, RFC 7946: a numbered pin per stop, a route line per day, city centres, dataset coordinates; open them in Google My Maps, Google Earth, Organic Maps, Maps.me, OsmAnd or a GIS tool).
 - Prompts: `plan-a-trip`, `where-to-go`.
 - Transports: stdio and stateless Streamable HTTP with a Host header allow-list. `GET` and `DELETE`
   on `/mcp` answer 405 (they answered 404, and the MCP SDK client reported "Failed to open SSE

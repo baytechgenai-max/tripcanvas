@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="TripCanvas" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+<metadata>
+<name>Lisbon, Madrid &amp; Paris in 5 days</name>
+<desc>2027-05-10 to 2027-05-14 · 2 travelers · balanced pace · mid budget
+{DISCLAIMER}</desc>
+<time>2027-05-10T00:00:00Z</time>
+<bounds minlat="38.6916" minlon="-9.216" maxlat="48.8606" maxlon="2.345"/>
+</metadata>
+<wpt lat="38.6916" lon="-9.216"><name>D1-1 Belem Tower</name><desc>Day 1, stop 1 in Lisbon, 2027-05-10
+09:00-10:30 (1.5 h), about $8 per person
+Belem Tower: go early.</desc><type>landmark</type></wpt>
+<wpt lat="38.6979" lon="-9.2068"><name>D1-2 Jeronimos Monastery</name><desc>Day 1, stop 2 in Lisbon, 2027-05-10
+11:00-13:00 (2 h), about $12 per person
+Jeronimos Monastery: go early.</desc><type>culture</type></wpt>
+<wpt lat="38.711" lon="-9.13"><name>D1-3 Tasca &quot;Zé&quot; &amp; Sons &lt;fado&gt;</name><desc>Day 1, stop 3 in Lisbon, 2027-05-10
+19:30-21:30 (2 h), free
+Alfama
+Fado, tapas; book ahead - it&apos;s small.</desc><type>food</type></wpt>
+<wpt lat="40.4153" lon="-3.6845"><name>D2-1 Retiro Park</name><desc>Day 2, stop 1 in Madrid, 2027-05-11
+17:00-19:00 (2 h), about $3.50 per person
+Retiro Park: go early.</desc><type>nature</type></wpt>
+<wpt lat="40.4138" lon="-3.6921"><name>D3-1 Prado Museum</name><desc>Day 3, stop 1 in Madrid, 2027-05-12
+09:30-12:30 (3 h), about $15 per person
+Prado Museum: go early.
+Prado Museum is usually closed on Wednesdays, the day it is planned: swap it or check ahead.</desc><type>museum</type></wpt>
+<wpt lat="40.4082" lon="-3.6945"><name>D3-2 Reina Sofia</name><desc>Day 3, stop 2 in Madrid, 2027-05-12
+14:30-17:00 (2.5 h), about $15 per person
+Reina Sofia: go early.</desc><type>museum</type></wpt>
+<wpt lat="48.8606" lon="2.3376"><name>D5-1 Louvre Museum</name><desc>Day 5, stop 1 in Paris, 2027-05-14
+09:00-12:00 (3 h), about $22 per person
+Louvre Museum: go early.</desc><type>museum</type></wpt>
+<wpt lat="48.8554" lon="2.345"><name>D5-2 Sainte-Chapelle</name><desc>Day 5, stop 2 in Paris, 2027-05-14
+13:00-14:00 (1 h), about $5 per person
+Sainte-Chapelle: go early.</desc><type>landmark</type></wpt>
+<wpt lat="48.8584" lon="2.2945"><name>D5-3 Eiffel Tower</name><desc>Day 5, stop 3 in Paris, 2027-05-14
+17:00-19:00 (2 h), free
+Summit tickets sell out: book ahead.</desc><type>landmark</type></wpt>
+<rte>
+<name>Day 1 - Lisbon: Alfama &amp; Belem (2027-05-10)</name>
+<desc>3 stops in visit order.</desc>
+<number>1</number>
+<rtept lat="38.6916" lon="-9.216"><name>D1-1 Belem Tower</name><type>landmark</type></rtept>
+<rtept lat="38.6979" lon="-9.2068"><name>D1-2 Jeronimos Monastery</name><type>culture</type></rtept>
+<rtept lat="38.711" lon="-9.13"><name>D1-3 Tasca &quot;Zé&quot; &amp; Sons &lt;fado&gt;</name><type>food</type></rtept>
+</rte>
+<rte>
+<name>Day 2 - Madrid: Arrive in Madrid (2027-05-11)</name>
+<desc>Train from Lisbon to Madrid via Badajoz: about 10.5 h, $95 per person.
+Travel day: ease in with one sight.
+1 stops in visit order.</desc>
+<number>2</number>
+<rtept lat="40.4153" lon="-3.6845"><name>D2-1 Retiro Park</name><type>nature</type></rtept>
+</rte>
+<rte>
+<name>Day 3 - Madrid: Museums (2027-05-12)</name>
+<desc>2 stops in visit order.</desc>
+<number>3</number>
+<rtept lat="40.4138" lon="-3.6921"><name>D3-1 Prado Museum</name><type>museum</type></rtept>
+<rtept lat="40.4082" lon="-3.6945"><name>D3-2 Reina Sofia</name><type>museum</type></rtept>
+</rte>
+<rte>
+<name>Day 5 - Paris: Left Bank (2027-05-14)</name>
+<desc>3 stops in visit order.</desc>
+<number>5</number>
+<rtept lat="48.8606" lon="2.3376"><name>D5-1 Louvre Museum</name><type>museum</type></rtept>
+<rtept lat="48.8554" lon="2.345"><name>D5-2 Sainte-Chapelle</name><type>landmark</type></rtept>
+<rtept lat="48.8584" lon="2.2945"><name>D5-3 Eiffel Tower</name><type>landmark</type></rtept>
+</rte>
+</gpx>

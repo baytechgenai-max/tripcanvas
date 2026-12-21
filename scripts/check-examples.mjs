@@ -16,6 +16,9 @@ const examples = [
   { name: 'plan_trip', arguments: { destinations: ['Madrid', 'Paris', 'Rome'], days: 10, travelMode: 'train' }, lines: 14 },
   { name: 'explore_destinations', arguments: { month: 10, interests: ['food', 'history'], maxDailyUSD: 120, limit: 5 } },
   { name: 'export_trip', arguments: { destinations: ['Kyoto'], days: 2, startDate: '2027-04-12', format: 'markdown' }, lines: 13 },
+  { name: 'export_trip', arguments: { destinations: ['Kyoto'], days: 2, startDate: '2027-04-12', format: 'kml' }, lines: 24 },
+  { name: 'export_trip', arguments: { destinations: ['Kyoto'], days: 2, startDate: '2027-04-12', format: 'gpx' }, lines: 8 },
+  { name: 'export_trip', arguments: { destinations: ['Kyoto'], days: 2, startDate: '2027-04-12', format: 'geojson' }, lines: 19 },
   { name: 'get_destination', arguments: { name: 'Kyoto' }, lines: 8 },
 ];
 
