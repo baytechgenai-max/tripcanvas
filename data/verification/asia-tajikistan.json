@@ -1,0 +1,93 @@
+[
+  {
+    "id": "dushanbe-national-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tajikistan_National_Museum",
+    "note": "Wikipedia 'Tajikistan National Museum' gives 38.5634, 68.7991, about 0 m from the file point; Wikidata Q1962119: national museum; Wikidata P625 is 2.7 km from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dushanbe-flagpole",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dushanbe_Flagpole",
+    "note": "Wikipedia 'Dushanbe Flagpole' gives 38.579, 68.7801, about 0 m from the file point; Wikidata Q5316867: flagpole; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dushanbe-palace-of-the-nation",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Palace_of_the_Nation,_Dushanbe",
+    "note": "Wikipedia 'Palace of the Nation, Dushanbe' gives 38.5761, 68.7786, about 0 m from the file point; Wikidata Q30892864: building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dushanbe-dousti-square",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dousti_Square",
+    "note": "Wikipedia 'Dousti Square' gives 38.5739, 68.7853, about 0 m from the file point; Wikidata Q12141021: street, square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "dushanbe-opera",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ayni_Opera_and_Ballet_Theatre",
+    "note": "Wikipedia 'Ayni Opera and Ballet Theatre' gives 38.5686, 68.7947, about 0 m from the file point; Wikidata Q13202093: opera house; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dushanbe-ismaili-centre",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ismaili_Centre,_Dushanbe",
+    "note": "Wikipedia 'Ismaili Centre, Dushanbe' gives 38.5852, 68.7634, about 0 m from the file point; Wikidata Q48730268: Jama'at Khana; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dushanbe-zoo",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dushanbe_Zoo",
+    "note": "Wikipedia 'Dushanbe Zoo' gives 38.585, 68.7719, about 5 m from the file point; Wikidata Q5316871: zoo; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "dushanbe-abu-hanifa-mosque",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Imam_Abu_Hanifa_Cathedral_Mosque",
+    "note": "Wikipedia 'Imam Abu Hanifa Cathedral Mosque' (matched by a reviewed alias: 'Imam Abu Hanifa Cathedral Mosque') gives 38.5957, 68.7631, about 5 m from the file point; Wikidata Q76625117: mosque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dushanbe-hisor-fortress",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Hisor Fortress Dushanbe\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Dushanbe', 'Isfara', 'Khujand', 'Districts under Central Government Jurisdiction'. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Hisor Fortress, Dushanbe\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "dushanbe-varzob",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Varzob Gorge Dushanbe\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Dushanbe', 'Varzob', 'Yaghnobis', 'Varzob District'. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Varzob Gorge, Dushanbe\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "dushanbe-iskanderkul",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Iskanderkul",
+    "note": "Wikipedia 'Iskanderkul' gives 39.0725, 68.3664, about 0 m from the file point; Wikidata Q2478596: lake; Wikidata P625 is 275 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "dushanbe-nurek",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Nurek_Dam",
+    "note": "Wikipedia 'Nurek Dam' gives 38.3717, 69.3481, about 5 m from the file point; Wikidata Q913334: embankment dam, hydroelectric power station; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dushanbe-safed-dara",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikidata Q7678461 (P625, for Wikipedia 'Safed Dara') gives 38.8607, 68.9948, about 5 m from the file point; Wikidata Q7678461: geographical feature; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Safed Dara, Dushanbe\") found no object that names this sight with a matching kind."
+  }
+]

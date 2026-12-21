@@ -1,0 +1,50 @@
+[
+  {
+    "id": "dushanbe",
+    "name": "Dushanbe",
+    "aliases": ["Tajikistan", "Stalinabad"],
+    "country": "Tajikistan",
+    "countryCode": "TJ",
+    "region": "asia",
+    "lat": 38.5731,
+    "lon": 68.7864,
+    "timezone": "Asia/Dushanbe",
+    "currency": "TJS",
+    "languages": ["Tajik", "Russian"],
+    "airport": "DYU",
+    "tagline": "Tree-lined capital of grand new monuments, with river gorges and the Fann Mountains up the road.",
+    "tags": ["culture", "history", "nature", "hiking", "architecture", "budget"],
+    "bestMonths": [4, 5, 9, 10],
+    "climate": {
+      "avgHighC": [8, 11, 16, 21, 25, 32, 36, 34, 30, 21, 14, 9],
+      "rainyDays": [11, 11, 15, 13, 11, 3, 1, 1, 1, 5, 8, 8]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 34, "food": 16, "transport": 5, "activities": 16 },
+      "mid": { "stay": 93, "food": 34, "transport": 9, "activities": 38 },
+      "luxury": { "stay": 307, "food": 100, "transport": 34, "activities": 77 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "dushanbe-national-museum", "name": "National Museum of Tajikistan", "lat": 38.5634, "lon": 68.7991, "category": "museum", "durationHours": 2, "costUSD": 4, "bestTime": "morning", "tags": ["history", "culture", "art"], "neighborhood": "Centre", "blurb": "Large national museum opened in 2013, with archaeology, history, natural history and fine art over several floors." },
+      { "id": "dushanbe-flagpole", "name": "Dushanbe Flagpole", "lat": 38.579, "lon": 68.7801, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["city", "photography"], "neighborhood": "Centre", "blurb": "Flagpole 165 m tall in the park by the Palace of the Nation, among the tallest in the world, flying a vast Tajik flag." },
+      { "id": "dushanbe-palace-of-the-nation", "name": "Palace of the Nation", "lat": 38.5761, "lon": 68.7786, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "city"], "neighborhood": "Centre", "blurb": "The president's ceremonial palace of 2008, seen from outside across its lawns and fountains." },
+      { "id": "dushanbe-dousti-square", "name": "Dousti Square", "lat": 38.5739, "lon": 68.7853, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "evening", "tags": ["city", "history"], "neighborhood": "Centre", "blurb": "Central square with the gilded arch and statue of Ismail Samani, the 10th-century ruler the currency is named after." },
+      { "id": "dushanbe-opera", "name": "Ayni Opera and Ballet Theatre", "lat": 38.5686, "lon": 68.7947, "category": "experience", "durationHours": 2.5, "costUSD": 5, "bestTime": "evening", "tags": ["music", "culture", "architecture"], "neighborhood": "Centre", "blurb": "Columned theatre of the 1940s on Rudaki Avenue, staging opera, ballet and Tajik musical drama." },
+      { "id": "dushanbe-ismaili-centre", "name": "Ismaili Centre", "lat": 38.5852, "lon": 68.7634, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "culture"], "neighborhood": "Centre", "blurb": "Building of 2009 by the Aga Khan network, its courtyards and patterns drawn from Central Asian architecture." },
+      { "id": "dushanbe-zoo", "name": "Dushanbe Zoo", "lat": 38.585, "lon": 68.7719, "category": "nature", "durationHours": 1.5, "costUSD": 2, "bestTime": "morning", "tags": ["family", "wildlife"], "neighborhood": "Centre", "blurb": "The city zoo north of the centre, with animals of the Pamirs and Central Asia among its enclosures." },
+      { "id": "dushanbe-abu-hanifa-mosque", "name": "Imam Abu Hanifa Mosque", "lat": 38.5957, "lon": 68.7631, "category": "temple", "durationHours": 0.75, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "culture"], "neighborhood": "North", "blurb": "Vast new congregational mosque in the north of the city, among the largest in Central Asia." },
+      { "id": "dushanbe-hisor-fortress", "name": "Hisor Fortress", "lat": 38.5264, "lon": 68.5381, "category": "landmark", "durationHours": 3, "costUSD": 1, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Hisor", "blurb": "Rebuilt gate of the old fortress of the Hisor beks on an ancient site west of the capital, with old madrasas beside it." },
+      { "id": "dushanbe-varzob", "name": "Varzob Gorge", "lat": 38.7736, "lon": 68.8178, "category": "nature", "durationHours": 4, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "hiking"], "neighborhood": "Varzob", "blurb": "Green river gorge on the road north into the mountains, with waterfalls, teahouses and walks a short drive from town." },
+      { "id": "dushanbe-iskanderkul", "name": "Iskanderkul", "lat": 39.0725, "lon": 68.3664, "category": "nature", "durationHours": 8, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "hiking", "photography"], "neighborhood": "Fann Mountains", "blurb": "Turquoise mountain lake at about 2,200 m in the Fann Mountains, a long day trip through the Anzob tunnel." },
+      { "id": "dushanbe-nurek", "name": "Nurek Dam", "lat": 38.3717, "lon": 69.3481, "category": "viewpoint", "durationHours": 5, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "photography"], "neighborhood": "Nurek", "blurb": "One of the tallest dams in the world, holding back a long blue reservoir in the hills east of the capital." },
+      { "id": "dushanbe-safed-dara", "name": "Safed Dara", "lat": 38.8607, "lon": 68.9948, "category": "experience", "durationHours": 6, "costUSD": 15, "bestTime": "morning", "tags": ["adventure", "nature"], "neighborhood": "Takob", "blurb": "Ski resort in the Takob valley north of the city, for skiing in winter and cool mountain air in summer." }
+    ],
+    "tips": [
+      "The road north to Iskanderkul crosses the Anzob pass tunnel and can close after snow; go with a driver who knows it, from June to October.",
+      "Summers in the valley are hot (above 35 C in July); spring and early autumn suit both the city and the mountains.",
+      "Many museums close one day a week and keep short hours; check the day, and carry cash in somoni, as cards are not taken everywhere."
+    ]
+  }
+]

@@ -2,7 +2,7 @@
 
 **One line:** an offline-first travel planner that renders as a live globe plus a day-by-day
 itinerary inside your AI chat, built on the open MCP Apps standard. No API keys, no accounts,
-160 cities and 2228 sights shipped as JSON.
+165 cities and 2297 sights shipped as JSON.
 
 **Stage:** feature-complete 0.1.0, unreleased. The repository
 (`baytechgenai-max/tripcanvas`) is public since 2026-12-20, and CI is green on `main` on Linux, macOS and Windows; the owner decided the
@@ -10,6 +10,7 @@ open questions on 2026-12-11 (below). Release is blocked on the npm name, the Gi
 organization's name and publishing (Known gaps 2). Not yet run in a real chat host. This file is the single status/progress record — update it in place
 rather than adding new ones.
 
+_Last updated: 2026-12-22 (branch `r19/trip-countries5`: Bhutan's Sustainable Development Fee (100 USD per adult per night, from the Department of Tourism's site) is now in Thimphu's daily cost and trip totals, through a new `nightlyFeeUSD` field, so a budget search no longer ranks Thimphu at $28 a day; and 5 more cities, each the first in its country (Dushanbe (Tajikistan), Victoria (Seychelles), Lagos (Nigeria), Abidjan (Ivory Coast), Paramaribo (Suriname)), 160 -> 165 cities, 111 -> 116 countries, 2228 -> 2297 sights, 2156 -> 2216 checked against an outside source, 26 of the 69 new prices are estimates; Barbados was screened and left out for want of a World Bank price level; see [log](logs/2026-12-22-r19-countries5.md))._
 _Last updated: 2026-12-22 (branch `r19/trip-countries4`: 5 more cities, each the first in its country (Thimphu (Bhutan), Bishkek (Kyrgyzstan), Nassau (Bahamas), Kuwait City (Kuwait), Bandar Seri Begawan (Brunei)), 155 -> 160 cities, 106 -> 111 countries, 2151 -> 2228 sights, 2083 -> 2156 checked against an outside source, 32 of the 77 new prices are estimates; see [log](logs/2026-12-22-r19-countries4.md))._
 _Last updated: 2026-12-22 (branch `r19/trip-countries3`: 15 more cities, each the first in its country (Lahore (Pakistan), Dhaka (Bangladesh), Vientiane (Laos), Kigali (Rwanda), Kampala (Uganda), Windhoek (Namibia), Algiers (Algeria), Manama (Bahrain), Riyadh (Saudi Arabia), Skopje (North Macedonia), Chisinau (Moldova), Belize City (Belize), San Salvador (El Salvador), Asuncion (Paraguay), Port of Spain (Trinidad and Tobago)), 140 -> 155 cities, 91 -> 106 countries, 1929 -> 2151 sights, 1879 -> 2083 checked against an outside source, 94 of the 222 new prices are estimates; see [log](logs/2026-12-22-r19-countries3.md))._
 _Last updated: 2026-12-21 (branch `r18/trip-maps-export`: `export_trip` and the view's buttons gain KML (Google My Maps, Google Earth), GPX 1.1 (Organic Maps, Maps.me, OsmAnd) and GeoJSON: a numbered pin per stop, a route per day, city centres, dataset coordinates, no network; golden files, XML check, 500-case fuzz; see [log](logs/2026-12-21-r18-maps-export.md))._

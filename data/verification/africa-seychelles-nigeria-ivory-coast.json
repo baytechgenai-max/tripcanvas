@@ -1,0 +1,296 @@
+[
+  {
+    "id": "victoria-seychelles-market",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sir_Selwyn_Selwyn-Clarke_Market",
+    "note": "Wikipedia 'Sir Selwyn Selwyn-Clarke Market' gives -4.6213, 55.4513, about 5 m from the file point; Wikidata Q133808980: market hall; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "victoria-seychelles-history-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Seychelles_National_Museum_of_History",
+    "note": "Wikipedia 'Seychelles National Museum of History' gives -4.6234, 55.4526, about 0 m from the file point; Wikidata Q133278751: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "victoria-seychelles-natural-history-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Seychelles_Natural_History_Museum",
+    "note": "Wikipedia 'Seychelles Natural History Museum' gives -4.623, 55.453, about 0 m from the file point; Wikidata Q17560817: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "victoria-seychelles-botanical-garden",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Botanical_Garden_of_Seychelles",
+    "note": "Wikipedia 'National Botanical Garden of Seychelles' gives -4.6307, 55.453, about 5 m from the file point; Wikidata Q1378297: botanical garden; Wikidata P625 is 200 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "victoria-seychelles-beau-vallon",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q7479348",
+    "note": "Wikidata Q7479348 (P625, for Wikipedia 'Beau Vallon, Seychelles') gives -4.6129, 55.431, about 0 m from the file point; Wikidata Q7479348: district of Seychelles; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "victoria-seychelles-morne-seychellois",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Morne_Seychellois",
+    "note": "Wikipedia 'Morne Seychellois' gives -4.6438, 55.4389, about 5 m from the file point; Wikidata Q1579060: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "victoria-seychelles-sainte-anne-marine-park",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q965672",
+    "note": "Wikidata Q965672 (P625, for Wikipedia 'Sainte Anne Marine National Park') gives -4.6211, 55.5003, about 490 m from the file point; Wikidata Q965672: national park; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "victoria-seychelles-moyenne-island",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Moyenne_Island",
+    "note": "Wikipedia 'Moyenne Island' gives -4.6194, 55.5086, about 5 m from the file point; Wikidata Q40411: island; Wikidata P625 is 1.0 km from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "victoria-seychelles-anse-royale",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q3241674",
+    "note": "Wikidata Q3241674 (P625, for Wikipedia 'Anse Royale') gives -4.7417, 55.5167, about 930 m from the file point; Wikidata Q3241674: district of Seychelles; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "victoria-seychelles-anse-intendance",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Anse_Intendance",
+    "note": "Wikipedia 'Anse Intendance' gives -4.7842, 55.5003, about 5 m from the file point; Wikidata Q130553485: beach; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "victoria-seychelles-la-plaine-st-andre",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/La_Plaine_St._Andr%C3%A9",
+    "note": "Wikipedia 'La Plaine St. André' gives -4.7194, 55.5231, about 5 m from the file point; Wikidata Q125330368; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "victoria-seychelles-vallee-de-mai",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Vall%C3%A9e_de_Mai",
+    "note": "Wikipedia 'Vallée de Mai' gives -4.3292, 55.7375, about 5 m from the file point; Wikidata Q573558: protected area, nature reserve; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "victoria-seychelles-anse-lazio",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Anse_Lazio",
+    "note": "Wikipedia 'Anse Lazio' gives -4.2936, 55.7017, about 5 m from the file point; Wikidata Q949218: beach; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "victoria-seychelles-curieuse-island",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Curieuse_Island",
+    "note": "Wikipedia 'Curieuse Island' gives -4.2833, 55.7236, about 5 m from the file point; Wikidata Q581191: island; Wikidata P625 is 110 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "victoria-seychelles-cousin-island",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cousin_Island",
+    "note": "Wikipedia 'Cousin Island' gives -4.33, 55.6633, about 5 m from the file point; Wikidata Q595444: island; Wikidata P625 is 155 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "victoria-seychelles-anse-source-dargent",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Anse_Source_d'Argent",
+    "note": "Wikipedia 'Anse Source d'Argent' gives -4.3715, 55.8272, about 5 m from the file point; Wikidata Q30744625: sand beach; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "lagos-national-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Nigerian_National_Museum",
+    "note": "Wikipedia 'Nigerian National Museum' gives 6.4444, 3.4033, about 5 m from the file point; Wikidata Q1311732: national museum, museum, ethnographic museum; Wikidata P625 is 185 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lagos-tafawa-balewa-square",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tafawa_Balewa_Square",
+    "note": "Wikipedia 'Tafawa Balewa Square' gives 6.4472, 3.4014, about 5 m from the file point; Wikidata Q25042466: monument; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "lagos-freedom-park",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Freedom_Park_(Lagos)",
+    "note": "Wikipedia 'Freedom Park (Lagos)' gives 6.4489, 3.3965, about 0 m from the file point; Wikidata Q25203190: park, leisure park, memorial; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "lagos-cathedral",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cathedral_Church_of_Christ,_Lagos",
+    "note": "Wikipedia 'Cathedral Church of Christ, Lagos' gives 6.4508, 3.3902, about 0 m from the file point; Wikidata Q17003559: Anglican or Episcopal cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lagos-balogun-market",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q25043268",
+    "note": "Wikidata Q25043268 (P625, for Wikipedia 'Balogun Market') gives 6.4559, 3.3851, about 5 m from the file point; Wikidata Q25043268: market; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "lagos-iga-idunganran",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Iga_Idunganran",
+    "note": "Wikipedia 'Iga Idunganran' gives 6.4654, 3.39, about 0 m from the file point; Wikidata Q3456596: official residence, cultural heritage, monument; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lagos-lekki-conservation-centre",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lekki_Conservation_Centre",
+    "note": "Wikipedia 'Lekki Conservation Centre' gives 6.4364, 3.5356, about 0 m from the file point; Wikidata Q25041855: park; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "lagos-nike-art-gallery",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Nike_Art_Gallery",
+    "note": "Wikipedia 'Nike Art Gallery' gives 6.4315, 3.4819, about 0 m from the file point; Wikidata Q25044062: art museum, art gallery, arts center; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lagos-elegushi-beach",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q28232226",
+    "note": "Wikidata Q28232226 (P625, for Wikipedia 'Elegushi Beach') gives 6.4221, 3.4866, about 5 m from the file point; Wikidata Q28232226: beach; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "lagos-tarkwa-bay",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tarkwa_Bay_Beach",
+    "note": "Wikipedia 'Tarkwa Bay Beach' gives 6.4015, 3.3953, about 5 m from the file point; Wikidata Q25042468: beach; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "lagos-national-theatre",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Theatre,_Nigeria",
+    "note": "Wikipedia 'National Theatre, Nigeria' gives 6.4764, 3.3694, about 5 m from the file point; Wikidata Q6970499: theatre building, monument; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lagos-link-bridge",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lekki-Ikoyi_Link_Bridge",
+    "note": "Wikipedia 'Lekki-Ikoyi Link Bridge' gives 6.4502, 3.4558, about 0 m from the file point; Wikidata Q17109144: road bridge; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "lagos-new-afrika-shrine",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q25045334",
+    "note": "Wikidata Q25045334 (P625, for Wikipedia 'New Afrika Shrine') gives 6.6228, 3.3568, about 5 m from the file point; Wikidata Q25045334: performing arts; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lagos-badagry",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Badagry' gives 6.4167, 2.8833, about 5 m from the file point; Wikidata Q798812: local government area of Nigeria, village; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Badagry, Lagos\") found no object that names this sight with a matching kind; turned down: 'Badagry' (boundary=administrative): not a kind of landmark; 'Badagry' (place=city): not a kind of landmark."
+  },
+  {
+    "id": "abidjan-cathedral",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/St._Paul's_Cathedral,_Abidjan",
+    "note": "Wikipedia 'St. Paul's Cathedral, Abidjan' gives 5.3328, -4.02, about 0 m from the file point; Wikidata Q2441417: Catholic cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "abidjan-museum-of-civilisations",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mus%C3%A9e_des_Civilisations_de_C%C3%B4te_d'Ivoire",
+    "note": "Wikipedia 'Musée des Civilisations de Côte d'Ivoire' (matched by a reviewed alias: 'Musée des Civilisations de Côte d'Ivoire') gives 5.3335, -4.0241, about 0 m from the file point; Wikidata Q16888110: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "abidjan-banco",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1858100",
+    "note": "Wikidata Q1858100 (P625, for Wikipedia 'Banco National Park') gives 5.3945, -4.052, about 1.3 km from the file point; Wikidata Q1858100: national park; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "abidjan-plateau",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q960327",
+    "note": "Wikidata Q960327 (P625, for Wikipedia 'Le Plateau, Abidjan') gives 5.3255, -4.0201, about 1.0 km from the file point; Wikidata Q960327: human settlement, commune of Ivory Coast; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "abidjan-la-pyramide",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/La_Pyramide_(building)",
+    "note": "Wikipedia 'La Pyramide (building)' gives 5.3223, -4.0164, about 0 m from the file point; Wikidata Q3212063: tower block; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "abidjan-treichville",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikidata Q493643 (P625, for Wikipedia 'Treichville') gives 5.3, -4, about 0 m from the file point; Wikidata Q493643: human settlement, commune of Ivory Coast; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap relation 3308305 'Treichville' (boundary=administrative) gives 5.306, -4.0081, about 1.1 km from the file point; OSM wikidata tag Q493643; outside the 1.0 km tolerance. Value left unchanged; needs review."
+  },
+  {
+    "id": "abidjan-hkb-bridge",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Henri_Konan_B%C3%A9di%C3%A9_Bridge",
+    "note": "Wikipedia 'Henri Konan Bédié Bridge' gives 5.3113, -3.9796, about 0 m from the file point; Wikidata Q3396565: bridge; Wikidata P625 is 1.2 km from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "abidjan-grand-bassam",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Grand-Bassam' gives 5.2, -3.7333, about 5 m from the file point; Wikidata Q582922: port city, commune of Ivory Coast, city; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Grand-Bassam, Abidjan\") found no object that names this sight with a matching kind; turned down: 'Grand-Bassam' (highway=motorway_junction): not a kind of landmark."
+  },
+  {
+    "id": "abidjan-costume-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mus%C3%A9e_national_du_costume_de_Grand-Bassam",
+    "note": "Wikipedia 'Musée national du costume de Grand-Bassam' (matched by a reviewed alias: 'Musée national du costume de Grand-Bassam') gives 5.1961, -3.7369, about 5 m from the file point; Wikidata Q16885363: museum, history museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "abidjan-bingerville",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Bingerville' gives 5.35, -3.9, about 0 m from the file point; Wikidata Q863795: city, commune of Ivory Coast; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Bingerville, Abidjan\") found no object that names this sight with a matching kind; turned down: 'Bingerville' (boundary=administrative): not a kind of landmark."
+  },
+  {
+    "id": "abidjan-assinie",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Assinie Abidjan\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Assinie-Mafia', 'Ivory Coast', 'Bernard Binlin Dadié', 'Etuessika'. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Assinie, Abidjan\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "abidjan-jacqueville",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Jacqueville' gives 5.2, -4.4167, about 5 m from the file point; Wikidata Q6121011: city, commune of Ivory Coast; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Jacqueville, Abidjan\") found no object that names this sight with a matching kind; turned down: 'Pont de Jacqueville' (man_made=bridge): not a kind of beach; 'Carrefour Jacqueville' (highway=bus_stop): not a kind of beach; 'Carrefour Jacqueville' (junction=yes): not a kind of beach."
+  }
+]

@@ -1,0 +1,894 @@
+{
+ "about": "Where each fact in the 5 cities, each the first in its country, added on 2026-12-22 by branch r19/trip-countries5 came from (logs/2026-12-22-r19-countries5.md), by the same method as data/sources/2026-12-22-r19-countries4.json. Where a city's own article puts its point away from the centre, the centre is the point of the article on the city's central district (Paramaribo: Centrum, Paramaribo) or Wikidata P625 (Dushanbe). Coordinates: the primary coordinates of the English Wikipedia article (looked up 50 titles to a request on the action API), or Wikidata P625 where the article has none or there is no English article; a sight with neither was left out. Climate: Open-Meteo Historical Weather API (ERA5 reanalysis) at the city centre, daily maximum temperature averaged per month over 2015-2024; rainy day = at least 1 mm of precipitation, mean days per month. Daily costs: the tiers of an anchor city already in the dataset, scaled by the World Bank price level of private consumption (PA.NUS.PRVT.PP / PA.NUS.FCRF, 2024) of the two countries (factor 1 within one country); the anchor tiers are themselves planning estimates. Sight costs and closing days: the sight's listing on English Wikivoyage (city, district or nearby-town page, read as wikitext at the stated revision; listedPrice is the listing's price field as written), converted to USD at the exchangerate-api.com open rates of 2026-12-21; a quote is used where the price is in the listing text or the page text rather than its price field; 0 for public places with no admission (free public place); otherwise an editorial estimate (estimate). A closing day is recorded only when the listing's hours apply all year. Many listings are old (listingLastEdit), so prices may have risen. Durations, best times, tags, taglines, blurbs and tips are editorial. Verification status per sight is in data/verification/.",
+ "sources": {
+  "priceLevelNote": "Every country here has a 2024 value of PA.NUS.PRVT.PP and PA.NUS.FCRF in the World Bank series. Anchors: Almaty for Dushanbe, Port Louis for Victoria, Accra for Lagos, Dakar for Abidjan (both CFA franc countries) and Kingston for Paramaribo. Barbados was screened and left out because the series has no value of PA.NUS.PRVT.PP for it.",
+  "climate": "https://open-meteo.com/en/docs/historical-weather-api",
+  "priceLevel": "https://api.worldbank.org/v2/indicator/PA.NUS.PRVT.PP",
+  "exchangeRate": "https://open.er-api.com/v6/latest/USD (exchangerate-api.com, Mon, 21 Dec 2026 00:02:31 +0000)"
+ },
+ "leftOut": {
+  "about": "Candidate Wikipedia titles that were looked up and not used: no article or no coordinates, or too far from the city centre. Candidates not used for other reasons (duplicates, a different place with the same name, a district instead of a sight, or only trimmed to keep 16) are not listed.",
+  "noCoordinates": [
+   "Hisor Fortress (dushanbe): no English Wikipedia article under this title",
+   "Navruz Palace (dushanbe): no English Wikipedia article under this title",
+   "Kokhi Navruz (dushanbe): no English Wikipedia article under this title",
+   "Dushanbe Botanical Garden (dushanbe): no English Wikipedia article under this title",
+   "Mehrgon Market (dushanbe): no English Wikipedia article under this title",
+   "Haji Yakoub Mosque (dushanbe): no English Wikipedia article under this title",
+   "Lake Nurek (dushanbe): no English Wikipedia article under this title",
+   "Museum of Antiquities of Tajikistan (dushanbe): no English Wikipedia article under this title",
+   "Victory Park (Dushanbe) (dushanbe): no English Wikipedia article under this title",
+   "Somoni Monument (dushanbe): no English Wikipedia article under this title",
+   "Statue of Ismoil Somoni (dushanbe): no English Wikipedia article under this title",
+   "Ismoil Somoni Monument (dushanbe): no English Wikipedia article under this title",
+   "Ziddi (dushanbe): the article has no coordinates and Wikidata has none",
+   "Varzob Gorge (dushanbe): no English Wikipedia article under this title",
+   "Romit Nature Reserve (dushanbe): no English Wikipedia article under this title",
+   "Safedorak (dushanbe): no English Wikipedia article under this title",
+   "Kafir Kala (dushanbe): no English Wikipedia article under this title",
+   "Tajik State Music Museum (dushanbe): no English Wikipedia article under this title",
+   "Bekhzod National Museum (dushanbe): no English Wikipedia article under this title",
+   "Dushanbe Mall (dushanbe): no English Wikipedia article under this title",
+   "Ajina Tepa (dushanbe): no English Wikipedia article under this title",
+   "Hissar (dushanbe): the article has no coordinates and Wikidata has none",
+   "Beau Vallon (victoria-seychelles): the article has no coordinates and Wikidata has none",
+   "Victoria Clock Tower (Seychelles) (victoria-seychelles): no English Wikipedia article under this title",
+   "Seychelles National Botanical Gardens (victoria-seychelles): no English Wikipedia article under this title",
+   "Arul Mihu Navasakthi Vinayagar Temple (victoria-seychelles): no English Wikipedia article under this title",
+   "Mission Lodge (victoria-seychelles): no English Wikipedia article under this title",
+   "Anse Takamaka (victoria-seychelles): no English Wikipedia article under this title",
+   "Port Launay Marine National Park (victoria-seychelles): no English Wikipedia article under this title",
+   "Baie Ternay Marine National Park (victoria-seychelles): no English Wikipedia article under this title",
+   "Anse Major (victoria-seychelles): no English Wikipedia article under this title",
+   "Copolia (victoria-seychelles): no English Wikipedia article under this title",
+   "Union Estate (victoria-seychelles): no English Wikipedia article under this title",
+   "Grand Anse (La Digue) (victoria-seychelles): no English Wikipedia article under this title",
+   "Domaine de Val des Prés (victoria-seychelles): no English Wikipedia article under this title",
+   "Immaculate Conception Cathedral, Victoria (victoria-seychelles): no English Wikipedia article under this title",
+   "St. Paul's Cathedral, Victoria (victoria-seychelles): no English Wikipedia article under this title",
+   "National Museum of History (Seychelles) (victoria-seychelles): no English Wikipedia article under this title",
+   "National Museum Lagos (lagos): no English Wikipedia article under this title",
+   "Lekki Market (lagos): no English Wikipedia article under this title",
+   "Tarkwa Bay (lagos): no English Wikipedia article under this title",
+   "Bar Beach (lagos): the article has no coordinates and Wikidata has none",
+   "Kalakuta Republic Museum (lagos): no English Wikipedia article under this title",
+   "Central Mosque, Lagos (lagos): no English Wikipedia article under this title",
+   "Jhalobia Recreation Park (lagos): no English Wikipedia article under this title",
+   "Omu Resort (lagos): no English Wikipedia article under this title",
+   "Brazilian Quarter (lagos): no English Wikipedia article under this title",
+   "Water House, Lagos (lagos): no English Wikipedia article under this title",
+   "Lagos Black Heritage Festival (lagos): the article has no coordinates and Wikidata has none",
+   "Ikogosi (lagos): the article has no coordinates and Wikidata has none",
+   "Ilashe (lagos): no English Wikipedia article under this title",
+   "Lufasi Nature Park (lagos): no English Wikipedia article under this title",
+   "Historic Inner City of Paramaribo (paramaribo): no English Wikipedia article under this title",
+   "Cathedral Basilica of St. Peter and Paul, Paramaribo (paramaribo): no English Wikipedia article under this title",
+   "Independence Square (Paramaribo) (paramaribo): no English Wikipedia article under this title",
+   "Arya Dewaker temple (paramaribo): no English Wikipedia article under this title",
+   "Peperpot Nature Park (paramaribo): no English Wikipedia article under this title",
+   "Plantation Frederiksdorp (paramaribo): no English Wikipedia article under this title",
+   "Ministry of Finance Building, Paramaribo (paramaribo): no English Wikipedia article under this title",
+   "Mungo Park (paramaribo): the article has no coordinates and Wikidata has none",
+   "Hindu temple Paramaribo (paramaribo): no English Wikipedia article under this title",
+   "Saramaccastraat (paramaribo): no English Wikipedia article under this title",
+   "Matapica (paramaribo): no English Wikipedia article under this title",
+   "Domineestraat (paramaribo): no English Wikipedia article under this title",
+   "Historic town of Grand-Bassam (abidjan): no English Wikipedia article under this title",
+   "Ebrié Lagoon (abidjan): no English Wikipedia article under this title",
+   "Abidjan Zoo (abidjan): no English Wikipedia article under this title"
+  ],
+  "tooFar": [
+   "Hulbuk (dushanbe): 114 km from the centre, the limit is 90",
+   "Brownsberg Nature Park (paramaribo): 98 km from the centre, the limit is 90",
+   "Brokopondo Reservoir (paramaribo): 114 km from the centre, the limit is 90",
+   "Afobaka Dam (paramaribo): 96 km from the centre, the limit is 90",
+   "Oostelijke Polders (paramaribo): 191 km from the centre, the limit is 90",
+   "Galibi, Suriname (paramaribo): 126 km from the centre, the limit is 90"
+  ],
+  "notThePlace": [
+   "Green Bazaar (dushanbe): resolves to Green Bazaar, a place 861 km from the city, so not used",
+   "Dushanbe Tea House (dushanbe): resolves to Dushanbe Tea House, a place 11256 km from the city, so not used",
+   "Jardin du Roi (victoria-seychelles): resolves to Jardin des Plantes, a place 7843 km from the city, so not used",
+   "Eden Island (victoria-seychelles): resolves to Eden Island, a place 12071 km from the city, so not used"
+  ],
+  "doubtfulPoint": [
+   "National Museum of Antiquities of Tajikistan (dushanbe): its Wikidata point (P625, no English article) is the same point as the National Museum of Tajikistan, so it was not used.",
+   "Terra Kulture (lagos): its Wikidata point is on the mainland west of Lagos Island, while the arts centre is on Victoria Island, so it was not used.",
+   "Kalakuta Republic (lagos): the article is about Fela Kuti's commune, not the museum in his former house, so it was not used for the museum."
+  ],
+  "notAddedAsCities": [
+   "Countries screened in this round (English Wikipedia titles looked up, places with coordinates within 90 km counted) and not added: Barbados (Bridgetown, 31 places, the most of the round) because the World Bank has no value of PA.NUS.PRVT.PP for Barbados in any year, so its daily costs cannot be scaled by the method; Madagascar (Antananarivo, 13), the Maldives (Malé, 15, most of them islands and resorts) and Zimbabwe (Victoria Falls, 12, several of them across the border in Zambia; and no 2024 price level).",
+   "Switzerland stays out until its rail links are sourced (logs/2026-12-21-r16-countries.md); Nicaragua (Granada) would share its name with Granada in Spain."
+  ]
+ },
+ "cities": {
+  "dushanbe": {
+   "centre": {
+    "source": "https://www.wikidata.org/wiki/Q9365",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=38.5731&longitude=68.7864&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 835
+   },
+   "dailyCost": {
+    "anchor": "almaty",
+    "factor": 0.784
+   },
+   "sights": {
+    "dushanbe-national-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tajikistan_National_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Dushanbe",
+      "revision": 5446813,
+      "listing": "National Museum of Tajikistan",
+      "listingLastEdit": "2023-08-28",
+      "listedPrice": "С35 per person, more if you want to pay for photos",
+      "local": "35 TJS"
+     }
+    },
+    "dushanbe-flagpole": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Dushanbe_Flagpole",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dushanbe-palace-of-the-nation": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Palace_of_the_Nation,_Dushanbe",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dushanbe-dousti-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Dousti_Square",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dushanbe-opera": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ayni_Opera_and_Ballet_Theatre",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "performance ticket"
+     }
+    },
+    "dushanbe-ismaili-centre": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ismaili_Centre,_Dushanbe",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dushanbe-zoo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Dushanbe_Zoo",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "dushanbe-abu-hanifa-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Imam_Abu_Hanifa_Cathedral_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dushanbe-hisor-fortress": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hisor,_Tajikistan",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Dushanbe",
+      "revision": 5446813,
+      "listing": "Fort Hisor",
+      "listingLastEdit": "2024-06-07",
+      "listedPrice": "Entrance fees are С10 (as of 2024).",
+      "local": "10 TJS",
+      "note": "as of 2024"
+     }
+    },
+    "dushanbe-varzob": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Varzob",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dushanbe-iskanderkul": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Iskanderkul",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dushanbe-nurek": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Nurek_Dam",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dushanbe-safed-dara": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q7678461",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "ski lift ticket in winter"
+     }
+    }
+   }
+  },
+  "victoria-seychelles": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Victoria,_Seychelles",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-4.6231&longitude=55.4525&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 7
+   },
+   "dailyCost": {
+    "anchor": "port-louis",
+    "factor": 1.388
+   },
+   "sights": {
+    "victoria-seychelles-market": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sir_Selwyn_Selwyn-Clarke_Market",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "victoria-seychelles-history-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Seychelles_National_Museum_of_History",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "victoria-seychelles-natural-history-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Seychelles_Natural_History_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "victoria-seychelles-botanical-garden": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Botanical_Garden_of_Seychelles",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "entry for foreign visitors"
+     }
+    },
+    "victoria-seychelles-beau-vallon": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q7479348",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "victoria-seychelles-morne-seychellois": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Morne_Seychellois",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "victoria-seychelles-sainte-anne-marine-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sainte_Anne_Marine_National_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "glass-bottom boat or snorkel trip with the marine park fee"
+     }
+    },
+    "victoria-seychelles-moyenne-island": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Moyenne_Island",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "island entry fee; the boat is extra"
+     }
+    },
+    "victoria-seychelles-anse-royale": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Anse_Royale",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "victoria-seychelles-anse-intendance": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Anse_Intendance",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "victoria-seychelles-la-plaine-st-andre": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/La_Plaine_St._Andr%C3%A9",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "distillery tour"
+     }
+    },
+    "victoria-seychelles-vallee-de-mai": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Vall%C3%A9e_de_Mai",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "entry for foreign adults, one of the highest park fees in the islands"
+     }
+    },
+    "victoria-seychelles-anse-lazio": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Anse_Lazio",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "victoria-seychelles-curieuse-island": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Curieuse_Island",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "marine park fee; the boat is extra"
+     }
+    },
+    "victoria-seychelles-cousin-island": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cousin_Island",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "landing fee with the ranger-led walk; the boat is extra"
+     }
+    },
+    "victoria-seychelles-anse-source-dargent": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Anse_Source_d'Argent",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "entry to L'Union Estate, the way to the beach"
+     }
+    }
+   }
+  },
+  "lagos": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Lagos",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=6.4561&longitude=3.3936&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 6
+   },
+   "dailyCost": {
+    "anchor": "accra",
+    "factor": 0.539
+   },
+   "sights": {
+    "lagos-national-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Nigerian_National_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Lagos_City/Lagos_Island",
+      "revision": 5408008,
+      "listing": "National Museum of Nigeria",
+      "listingLastEdit": "2020-12-30",
+      "listedPrice": "₦100 for Nigerians, ₦200 foreigners",
+      "local": "200 NGN",
+      "note": "foreigners"
+     }
+    },
+    "lagos-tafawa-balewa-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tafawa_Balewa_Square",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lagos-freedom-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Freedom_Park_(Lagos)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Lagos_City/Lagos_Island",
+      "revision": 5408008,
+      "listing": "Freedom Park",
+      "listingLastEdit": "2020-08-29",
+      "listedPrice": "₦200",
+      "local": "200 NGN"
+     }
+    },
+    "lagos-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cathedral_Church_of_Christ,_Lagos",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lagos-balogun-market": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q25043268",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lagos-iga-idunganran": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Iga_Idunganran",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "seen from outside; visits inside by arrangement"
+     }
+    },
+    "lagos-lekki-conservation-centre": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lekki_Conservation_Centre",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "entry and the canopy walk"
+     }
+    },
+    "lagos-nike-art-gallery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Nike_Art_Gallery",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "entry is usually free; the art is for sale"
+     }
+    },
+    "lagos-elegushi-beach": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q28232226",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "beach entry"
+     }
+    },
+    "lagos-tarkwa-bay": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tarkwa_Bay_Beach",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "return boat"
+     }
+    },
+    "lagos-national-theatre": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Theatre,_Nigeria",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "outside; shows cost extra"
+     }
+    },
+    "lagos-link-bridge": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lekki-Ikoyi_Link_Bridge",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lagos-new-afrika-shrine": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q25045334",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "show ticket"
+     }
+    },
+    "lagos-badagry": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Badagry",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Badagry",
+      "revision": 5394172,
+      "listing": "Badagry Slave and Black History Museum",
+      "listingLastEdit": "2019-02-07",
+      "listedPrice": "₦1000 admission, and ₦1500 for boat ride through the lagoon",
+      "local": "1000 NGN",
+      "note": "museum admission; the lagoon boat ride is extra"
+     }
+    }
+   }
+  },
+  "paramaribo": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Centrum,_Paramaribo",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=5.825&longitude=-55.1596&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 7
+   },
+   "dailyCost": {
+    "anchor": "kingston",
+    "factor": 0.714
+   },
+   "sights": {
+    "paramaribo-fort-zeelandia": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fort_Zeelandia_(Paramaribo)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "museum entry"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Paramaribo",
+      "revision": 5464383,
+      "listing": "Fort Zeelandia",
+      "listingLastEdit": null,
+      "hours": "Tue-Fri 09:00-14:00, Sun 10:00-14:00 (closed Sat Mon)"
+     }
+    },
+    "paramaribo-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Saint_Peter_and_Paul_Cathedral,_Paramaribo",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "paramaribo-neveh-shalom": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Neveh_Shalom_Synagogue",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "visits by arrangement"
+     }
+    },
+    "paramaribo-keizerstraat-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mosque_Keizerstraat",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "paramaribo-presidential-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Presidential_Palace_of_Suriname",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "paramaribo-independence-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Onafhankelijkheidsplein",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "paramaribo-palm-garden": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Garden_of_Palms",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "paramaribo-waterkant": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Waterkant",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "paramaribo-central-market": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Central_Market_(Paramaribo)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "paramaribo-wijdenbosch-bridge": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Jules_Wijdenbosch_Bridge",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "paramaribo-fort-nieuw-amsterdam": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fort_Nieuw-Amsterdam",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "open-air museum entry"
+     }
+    },
+    "paramaribo-marienburg": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Marienburg,_Suriname",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "guided visit"
+     }
+    },
+    "paramaribo-jodensavanne": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Jodensavanne",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "site entry"
+     }
+    },
+    "paramaribo-colakreek": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cola_Creek",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "park entry"
+     }
+    }
+   }
+  },
+  "abidjan": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Abidjan",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=5.3167&longitude=-4.0333&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 11
+   },
+   "dailyCost": {
+    "anchor": "dakar",
+    "factor": 1.021
+   },
+   "sights": {
+    "abidjan-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/St._Paul's_Cathedral,_Abidjan",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "abidjan-museum-of-civilisations": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mus%C3%A9e_des_Civilisations_de_C%C3%B4te_d'Ivoire",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Abidjan",
+      "revision": 5423492,
+      "listing": "Museum of Civilizations in Côte d'Ivoire",
+      "listingLastEdit": "2023-08-30",
+      "listedPrice": "CFA 2000 for foreign adults, CFA 1000 foreign students",
+      "local": "2000 XOF",
+      "note": "foreign adults"
+     }
+    },
+    "abidjan-banco": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Banco_National_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Abidjan",
+      "revision": 5423492,
+      "listing": "Banco National Park",
+      "listingLastEdit": "2023-08-30",
+      "listedPrice": "CFA 5000 for foreigners",
+      "local": "5000 XOF",
+      "note": "foreigners"
+     }
+    },
+    "abidjan-plateau": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Le_Plateau,_Abidjan",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "abidjan-la-pyramide": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/La_Pyramide_(building)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "abidjan-treichville": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q493643",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "abidjan-hkb-bridge": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Henri_Konan_B%C3%A9di%C3%A9_Bridge",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "abidjan-grand-bassam": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Grand-Bassam",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "abidjan-costume-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mus%C3%A9e_national_du_costume_de_Grand-Bassam",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Grand-Bassam",
+      "revision": 5406348,
+      "listing": "Musée National du Costume",
+      "listingLastEdit": "2021-08-12",
+      "listedPrice": "CFA 1000",
+      "local": "1000 XOF"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Grand-Bassam",
+      "revision": 5406348,
+      "listing": "Musée National du Costume",
+      "listingLastEdit": "2021-08-12",
+      "hours": "Tue - Sun 9:00 - 17:00"
+     }
+    },
+    "abidjan-bingerville": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bingerville",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "abidjan-assinie": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Assinie-Mafia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "abidjan-jacqueville": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Jacqueville",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  }
+ }
+}

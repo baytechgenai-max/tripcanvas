@@ -1,0 +1,100 @@
+[
+  {
+    "id": "paramaribo-fort-zeelandia",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fort_Zeelandia_(Paramaribo)",
+    "note": "Wikipedia 'Fort Zeelandia (Paramaribo)' gives 5.8253, -55.15, about 0 m from the file point; Wikidata Q656587: fort; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "paramaribo-cathedral",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Saint_Peter_and_Paul_Cathedral,_Paramaribo",
+    "note": "Wikipedia 'Saint Peter and Paul Cathedral, Paramaribo' gives 5.8287, -55.1541, about 5 m from the file point; Wikidata Q2736107: cathedral, minor basilica; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "paramaribo-neveh-shalom",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Neveh_Shalom_Synagogue",
+    "note": "Wikipedia 'Neveh Shalom Synagogue' gives 5.8284, -55.1592, about 5 m from the file point; Wikidata Q2488071: synagogue; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "paramaribo-keizerstraat-mosque",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mosque_Keizerstraat",
+    "note": "Wikipedia 'Mosque Keizerstraat' gives 5.8286, -55.1599, about 5 m from the file point; Wikidata Q1948977: mosque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "paramaribo-presidential-palace",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Presidential_Palace_of_Suriname",
+    "note": "Wikipedia 'Presidential Palace of Suriname' gives 5.8268, -55.1512, about 5 m from the file point; Wikidata Q2196027: building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "paramaribo-independence-square",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Onafhankelijkheidsplein",
+    "note": "Wikipedia 'Onafhankelijkheidsplein' (matched by a reviewed alias: 'Onafhankelijkheidsplein') gives 5.8262, -55.1515, about 5 m from the file point; Wikidata Q2033540: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "paramaribo-palm-garden",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Garden_of_Palms",
+    "note": "Wikipedia 'Garden of Palms' gives 5.8282, -55.1502, about 0 m from the file point; Wikidata Q2220000: park; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "paramaribo-waterkant",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Waterkant",
+    "note": "Wikipedia 'Waterkant' gives 5.8252, -55.153, about 5 m from the file point; Wikidata Q2512080: street; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "paramaribo-central-market",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Central_Market_(Paramaribo)",
+    "note": "Wikipedia 'Central Market (Paramaribo)' gives 5.8233, -55.159, about 5 m from the file point; Wikidata Q56641081: market, market hall; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "paramaribo-wijdenbosch-bridge",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jules_Wijdenbosch_Bridge",
+    "note": "Wikipedia 'Jules Wijdenbosch Bridge' gives 5.8056, -55.1625, about 5 m from the file point; Wikidata Q402132: road bridge; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "paramaribo-fort-nieuw-amsterdam",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fort_Nieuw-Amsterdam",
+    "note": "Wikipedia 'Fort Nieuw-Amsterdam' gives 5.8881, -55.0917, about 5 m from the file point; Wikidata Q2476520: fort; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "paramaribo-marienburg",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Marienburg,_Suriname",
+    "note": "Wikipedia 'Marienburg, Suriname' gives 5.8736, -55.0481, about 5 m from the file point; Wikidata Q908006: plantation, village; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "paramaribo-jodensavanne",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jodensavanne",
+    "note": "Wikipedia 'Jodensavanne' gives 5.4292, -54.9843, about 5 m from the file point; Wikidata Q648787: human settlement, plantation; Wikidata P625 is 315 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "paramaribo-colakreek",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cola_Creek",
+    "note": "Wikipedia 'Cola Creek' gives 5.4631, -55.2297, about 5 m from the file point; Wikidata Q2484568: recreation area, river; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  }
+]

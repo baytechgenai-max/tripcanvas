@@ -1,0 +1,149 @@
+[
+  {
+    "id": "victoria-seychelles",
+    "name": "Victoria",
+    "aliases": ["Seychelles", "Mahé", "Mahe", "Praslin", "La Digue"],
+    "country": "Seychelles",
+    "countryCode": "SC",
+    "region": "africa",
+    "lat": -4.6231,
+    "lon": 55.4525,
+    "timezone": "Indian/Mahe",
+    "currency": "SCR",
+    "languages": ["Seychellois Creole", "English", "French"],
+    "airport": "SEZ",
+    "tagline": "Tiny island capital on Mahé, gateway to granite-framed beaches, coral parks and coco de mer forests.",
+    "tags": ["beach", "nature", "wildlife", "hiking", "romance", "luxury"],
+    "bestMonths": [4, 5, 10, 11],
+    "climate": {
+      "avgHighC": [27, 28, 28, 28, 28, 27, 26, 26, 26, 27, 27, 27],
+      "rainyDays": [22, 17, 16, 21, 22, 17, 14, 13, 18, 16, 19, 24]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 57, "food": 28, "transport": 11, "activities": 21 },
+      "mid": { "stay": 155, "food": 64, "transport": 28, "activities": 57 },
+      "luxury": { "stay": 566, "food": 171, "transport": 85, "activities": 171 }
+    },
+    "minDays": 3,
+    "idealDays": 6,
+    "pois": [
+      { "id": "victoria-seychelles-market", "name": "Sir Selwyn Selwyn-Clarke Market", "lat": -4.6213, "lon": 55.4513, "category": "market", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["food", "culture", "shopping"], "neighborhood": "Victoria", "blurb": "The capital's covered market, busiest on Saturday mornings, with the fish catch, fruit, spices and craft stalls." },
+      { "id": "victoria-seychelles-history-museum", "name": "National Museum of History", "lat": -4.6234, "lon": 55.4526, "category": "museum", "durationHours": 1, "costUSD": 7, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Victoria", "blurb": "Museum of the islands from first settlement through slavery and Creole culture to independence, in central Victoria." },
+      { "id": "victoria-seychelles-natural-history-museum", "name": "Natural History Museum", "lat": -4.623, "lon": 55.453, "category": "museum", "durationHours": 0.75, "costUSD": 3, "bestTime": "morning", "tags": ["nature", "family"], "neighborhood": "Victoria", "blurb": "Small museum of the islands' giant tortoises, coco de mer, birds, sea life and granite geology." },
+      { "id": "victoria-seychelles-botanical-garden", "name": "National Botanical Garden", "lat": -4.6307, "lon": 55.453, "category": "nature", "durationHours": 1.5, "costUSD": 7, "bestTime": "morning", "tags": ["nature", "wildlife"], "neighborhood": "Mont Fleuri", "blurb": "Garden of 1901 at the edge of town with the islands' palms, coco de mer trees, giant tortoises and fruit bats." },
+      { "id": "victoria-seychelles-beau-vallon", "name": "Beau Vallon", "lat": -4.6129, "lon": 55.431, "category": "beach", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "family"], "neighborhood": "Beau Vallon", "blurb": "Long sandy bay on the north-west coast of Mahé, calm for swimming much of the year, with sunset views." },
+      { "id": "victoria-seychelles-morne-seychellois", "name": "Morne Seychellois", "lat": -4.6438, "lon": 55.4389, "category": "nature", "durationHours": 4, "costUSD": 0, "bestTime": "morning", "tags": ["hiking", "nature", "photography"], "neighborhood": "Morne Seychellois National Park", "blurb": "Highest peak of the islands at 905 m, in a national park of mist forest crossed by trails above Victoria." },
+      { "id": "victoria-seychelles-sainte-anne-marine-park", "name": "Sainte Anne Marine National Park", "lat": -4.6167, "lon": 55.5, "category": "nature", "durationHours": 5, "costUSD": 50, "bestTime": "morning", "tags": ["beach", "nature", "wildlife"], "neighborhood": "Sainte Anne", "blurb": "Marine park of six islands off Victoria with coral reefs and seagrass, seen on glass-bottom boat and snorkel trips." },
+      { "id": "victoria-seychelles-moyenne-island", "name": "Moyenne Island", "lat": -4.6194, "lon": 55.5086, "category": "nature", "durationHours": 3, "costUSD": 20, "bestTime": "morning", "tags": ["nature", "wildlife", "beach"], "neighborhood": "Sainte Anne", "blurb": "Small island of the marine park kept as a nature reserve, with walking paths and giant tortoises." },
+      { "id": "victoria-seychelles-anse-royale", "name": "Anse Royale", "lat": -4.7333, "lon": 55.5167, "category": "beach", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "nature"], "neighborhood": "Anse Royale", "blurb": "Bay on the south-east coast of Mahé with a reef-sheltered beach and snorkelling around the small island offshore." },
+      { "id": "victoria-seychelles-anse-intendance", "name": "Anse Intendance", "lat": -4.7842, "lon": 55.5003, "category": "beach", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "nature", "photography"], "neighborhood": "Takamaka", "blurb": "Wild beach at the south end of Mahé with big surf in the south-east trade winds, better for walks than swims then." },
+      { "id": "victoria-seychelles-la-plaine-st-andre", "name": "La Plaine St André", "lat": -4.7194, "lon": 55.5231, "category": "experience", "durationHours": 1.5, "costUSD": 15, "bestTime": "afternoon", "tags": ["food", "history"], "neighborhood": "Anse aux Pins", "blurb": "Restored 1790s plantation house that is home to the Takamaka rum distillery, with tours and a restaurant." },
+      { "id": "victoria-seychelles-vallee-de-mai", "name": "Vallée de Mai", "lat": -4.3292, "lon": 55.7375, "category": "nature", "durationHours": 2.5, "costUSD": 37, "bestTime": "morning", "tags": ["nature", "wildlife", "hiking"], "neighborhood": "Praslin", "blurb": "Palm forest on Praslin, a UNESCO site, where the coco de mer grows wild and the black parrot nests." },
+      { "id": "victoria-seychelles-anse-lazio", "name": "Anse Lazio", "lat": -4.2936, "lon": 55.7017, "category": "beach", "durationHours": 4, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "photography"], "neighborhood": "Praslin", "blurb": "Granite-framed beach on the north-west tip of Praslin, often named among the finest beaches in the world." },
+      { "id": "victoria-seychelles-curieuse-island", "name": "Curieuse Island", "lat": -4.2833, "lon": 55.7236, "category": "nature", "durationHours": 5, "costUSD": 30, "bestTime": "morning", "tags": ["wildlife", "nature", "beach"], "neighborhood": "Curieuse", "blurb": "Island off Praslin with free-roaming giant tortoises, a mangrove boardwalk and the ruins of a leper colony." },
+      { "id": "victoria-seychelles-cousin-island", "name": "Cousin Island", "lat": -4.33, "lon": 55.6633, "category": "nature", "durationHours": 3, "costUSD": 50, "bestTime": "morning", "tags": ["wildlife", "nature"], "neighborhood": "Cousin", "blurb": "Bird reserve island off Praslin with nesting seabirds and hawksbill turtles, seen on ranger-led walks." },
+      { "id": "victoria-seychelles-anse-source-dargent", "name": "Anse Source d'Argent", "lat": -4.3715, "lon": 55.8272, "category": "beach", "durationHours": 4, "costUSD": 8, "bestTime": "afternoon", "tags": ["beach", "photography"], "neighborhood": "La Digue", "blurb": "Shallow lagoon beach on La Digue lined with sculpted granite boulders, reached through an old plantation." }
+    ],
+    "tips": [
+      "Praslin and La Digue are an hour or more away by fast ferry (or a short flight to Praslin); give each island a full day, or stay a night.",
+      "The trade winds turn in May and October: April, May, October and November have the calmest seas; beaches on the windward side change with the season.",
+      "Buses on Mahé are cheap but slow; many visitors hire a car, driven on the left, for the island's south and west beaches."
+    ]
+  },
+  {
+    "id": "lagos",
+    "name": "Lagos",
+    "aliases": ["Nigeria", "Eko", "Lagos Island", "Victoria Island", "Lekki", "Ikoyi"],
+    "country": "Nigeria",
+    "countryCode": "NG",
+    "region": "africa",
+    "lat": 6.4561,
+    "lon": 3.3936,
+    "timezone": "Africa/Lagos",
+    "currency": "NGN",
+    "languages": ["English", "Yoruba"],
+    "airport": "LOS",
+    "tagline": "Africa's megacity of lagoon islands, art galleries, Afrobeat stages and Atlantic beaches.",
+    "tags": ["city", "music", "art", "nightlife", "history", "food", "beach"],
+    "bestMonths": [11, 12, 1, 2],
+    "climate": {
+      "avgHighC": [31, 31, 31, 31, 30, 28, 27, 27, 27, 28, 30, 31],
+      "rainyDays": [5, 9, 16, 16, 23, 27, 25, 21, 25, 25, 18, 7]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 25, "food": 11, "transport": 4, "activities": 11 },
+      "mid": { "stay": 78, "food": 25, "transport": 14, "activities": 29 },
+      "luxury": { "stay": 319, "food": 71, "transport": 43, "activities": 71 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "lagos-national-museum", "name": "Nigerian National Museum", "lat": 6.4444, "lon": 3.4033, "category": "museum", "durationHours": 1.5, "costUSD": 1, "bestTime": "morning", "tags": ["history", "art", "culture"], "neighborhood": "Onikan", "blurb": "National museum founded in 1957, with Nok terracottas, Benin bronzes and masks from across the country." },
+      { "id": "lagos-tafawa-balewa-square", "name": "Tafawa Balewa Square", "lat": 6.4472, "lon": 3.4014, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "city"], "neighborhood": "Lagos Island", "blurb": "Ceremonial square on the old racecourse where independence was celebrated in 1960, entered past giant horse statues." },
+      { "id": "lagos-freedom-park", "name": "Freedom Park", "lat": 6.4489, "lon": 3.3965, "category": "landmark", "durationHours": 1.5, "costUSD": 1, "bestTime": "evening", "tags": ["history", "music", "art"], "neighborhood": "Lagos Island", "blurb": "Colonial prison turned into a park and arts venue, with concerts, plays and food stalls in the evenings." },
+      { "id": "lagos-cathedral", "name": "Cathedral Church of Christ", "lat": 6.4508, "lon": 3.3902, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Lagos Island", "blurb": "Gothic Revival Anglican cathedral on the Marina, completed in 1946 for a congregation founded in 1867." },
+      { "id": "lagos-balogun-market", "name": "Balogun Market", "lat": 6.4559, "lon": 3.3851, "category": "market", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["shopping", "culture"], "neighborhood": "Lagos Island", "blurb": "Sprawling street market of fabrics, ankara prints, shoes and electronics in the old commercial heart of the island." },
+      { "id": "lagos-iga-idunganran", "name": "Iga Idunganran", "lat": 6.4654, "lon": 3.39, "category": "landmark", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Isale Eko", "blurb": "Palace of the Oba of Lagos, first built in the 17th century, in the old town of Isale Eko." },
+      { "id": "lagos-lekki-conservation-centre", "name": "Lekki Conservation Centre", "lat": 6.4364, "lon": 3.5356, "category": "nature", "durationHours": 3, "costUSD": 10, "bestTime": "morning", "tags": ["nature", "wildlife", "adventure"], "neighborhood": "Lekki", "blurb": "Wetland reserve with boardwalks, monkeys and a long canopy walkway high above the swamp forest." },
+      { "id": "lagos-nike-art-gallery", "name": "Nike Art Gallery", "lat": 6.4315, "lon": 3.4819, "category": "museum", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["art", "culture", "shopping"], "neighborhood": "Lekki", "blurb": "Five floors of Nigerian paintings, sculpture and textiles gathered by the batik artist Nike Davies-Okundaye." },
+      { "id": "lagos-elegushi-beach", "name": "Elegushi Beach", "lat": 6.4221, "lon": 3.4866, "category": "beach", "durationHours": 3, "costUSD": 5, "bestTime": "afternoon", "tags": ["beach", "nightlife"], "neighborhood": "Lekki", "blurb": "Busy private beach on the Lekki coast with bars, music and horse rides; rip currents make swimming unsafe." },
+      { "id": "lagos-tarkwa-bay", "name": "Tarkwa Bay Beach", "lat": 6.4015, "lon": 3.3953, "category": "beach", "durationHours": 4, "costUSD": 10, "bestTime": "morning", "tags": ["beach", "family"], "neighborhood": "Tarkwa Bay", "blurb": "Sheltered beach by the harbour mouth, reached only by boat from Victoria Island or Lagos Island." },
+      { "id": "lagos-national-theatre", "name": "National Theatre", "lat": 6.4764, "lon": 3.3694, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "art", "culture"], "neighborhood": "Iganmu", "blurb": "Theatre of 1976 shaped like a military cap, built for FESTAC 77, the world festival of Black arts." },
+      { "id": "lagos-link-bridge", "name": "Lekki-Ikoyi Link Bridge", "lat": 6.4502, "lon": 3.4558, "category": "viewpoint", "durationHours": 0.75, "costUSD": 0, "bestTime": "evening", "tags": ["photography", "city"], "neighborhood": "Ikoyi", "blurb": "Cable-stayed toll bridge of 2013 over the lagoon, lit up at night and walked by joggers at dawn." },
+      { "id": "lagos-new-afrika-shrine", "name": "New Afrika Shrine", "lat": 6.6228, "lon": 3.3568, "category": "nightlife", "durationHours": 3, "costUSD": 5, "bestTime": "evening", "tags": ["music", "nightlife", "culture"], "neighborhood": "Ikeja", "blurb": "Open-air hall run by the Kuti family, the home of Afrobeat, with live shows on several nights a week." },
+      { "id": "lagos-badagry", "name": "Badagry", "lat": 6.4167, "lon": 2.8833, "category": "landmark", "durationHours": 6, "costUSD": 1, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Badagry", "blurb": "Old lagoon port of the Atlantic slave trade, with slave relics museums and the Point of No Return on the coast." }
+    ],
+    "tips": [
+      "Traffic (\"go-slow\") decides the day: group sights by island, travel outside rush hours, and use an app taxi rather than hailing one.",
+      "The dry season (November to February) is the easiest time; the rains peak in June, when streets can flood.",
+      "Ocean beaches have strong rip currents: swim only where lifeguards are posted, and keep to the shade of the beach huts otherwise."
+    ]
+  },
+  {
+    "id": "abidjan",
+    "name": "Abidjan",
+    "aliases": ["Ivory Coast", "Côte d'Ivoire", "Cote d'Ivoire", "Grand-Bassam", "Assinie"],
+    "country": "Ivory Coast",
+    "countryCode": "CI",
+    "region": "africa",
+    "lat": 5.3167,
+    "lon": -4.0333,
+    "timezone": "Africa/Abidjan",
+    "currency": "XOF",
+    "languages": ["French"],
+    "airport": "ABJ",
+    "tagline": "Lagoon city of modernist towers and busy markets, near the old colonial capital on the beach.",
+    "tags": ["city", "architecture", "culture", "history", "beach", "food"],
+    "bestMonths": [12, 1, 2],
+    "climate": {
+      "avgHighC": [30, 30, 30, 30, 29, 27, 27, 26, 27, 28, 29, 30],
+      "rainyDays": [16, 18, 21, 23, 27, 29, 25, 22, 26, 30, 27, 19]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 29, "food": 14, "transport": 4, "activities": 9 },
+      "mid": { "stay": 86, "food": 34, "transport": 9, "activities": 23 },
+      "luxury": { "stay": 361, "food": 95, "transport": 38, "activities": 76 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "abidjan-cathedral", "name": "St. Paul's Cathedral", "lat": 5.3328, "lon": -4.02, "category": "temple", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "culture"], "neighborhood": "Plateau", "blurb": "Modernist cathedral of 1985 by Aldo Spirito, its tower a stylised figure of the apostle leaning over the lagoon." },
+      { "id": "abidjan-museum-of-civilisations", "name": "Museum of Civilisations", "lat": 5.3335, "lon": -4.0241, "category": "museum", "durationHours": 1.5, "costUSD": 3, "bestTime": "morning", "tags": ["history", "art", "culture"], "neighborhood": "Plateau", "blurb": "National museum of masks, statues, textiles and jewellery from the many peoples of the country." },
+      { "id": "abidjan-banco", "name": "Banco National Park", "lat": 5.3833, "lon": -4.05, "category": "nature", "durationHours": 3, "costUSD": 8, "bestTime": "morning", "tags": ["nature", "hiking", "wildlife"], "neighborhood": "Banco", "blurb": "Rainforest park inside the city, with trails among tall old trees and the open-air laundry of the fanicos at its edge." },
+      { "id": "abidjan-plateau", "name": "Le Plateau", "lat": 5.3167, "lon": -4.0167, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["city", "architecture"], "neighborhood": "Plateau", "blurb": "Business district of towers on a lagoon peninsula, the skyline behind the nickname Manhattan of the Tropics." },
+      { "id": "abidjan-la-pyramide", "name": "La Pyramide", "lat": 5.3223, "lon": -4.0164, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture"], "neighborhood": "Plateau", "blurb": "Stepped concrete pyramid of 1973 by Rinaldo Olivieri, a landmark of the Plateau's modernist years, seen from outside." },
+      { "id": "abidjan-treichville", "name": "Treichville", "lat": 5.3, "lon": -4, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["food", "shopping", "culture"], "neighborhood": "Treichville", "blurb": "Busy quarter south of the lagoon with a big covered market, street food and the maquis eateries of the city." },
+      { "id": "abidjan-hkb-bridge", "name": "Henri Konan Bédié Bridge", "lat": 5.3113, "lon": -3.9796, "category": "viewpoint", "durationHours": 0.5, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "photography"], "neighborhood": "Cocody", "blurb": "Toll bridge of 2014 across the Ebrié lagoon from Riviera to Marcory, with views of the Plateau skyline." },
+      { "id": "abidjan-grand-bassam", "name": "Grand-Bassam", "lat": 5.2, "lon": -3.7333, "category": "landmark", "durationHours": 5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "beach"], "neighborhood": "Grand-Bassam", "blurb": "First colonial capital, its quarter of faded French colonial buildings a UNESCO site, beside a long Atlantic beach." },
+      { "id": "abidjan-costume-museum", "name": "National Costume Museum", "lat": 5.1961, "lon": -3.7369, "category": "museum", "durationHours": 1, "costUSD": 2, "bestTime": "morning", "tags": ["culture", "history"], "closedDays": [1], "neighborhood": "Grand-Bassam", "blurb": "Museum of traditional dress and jewellery from across the country, in the old colonial governors' palace." },
+      { "id": "abidjan-bingerville", "name": "Bingerville", "lat": 5.35, "lon": -3.9, "category": "landmark", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["history", "nature"], "neighborhood": "Bingerville", "blurb": "Second colonial capital on a hill above the lagoon, with a botanical garden and the old governor's palace." },
+      { "id": "abidjan-assinie", "name": "Assinie", "lat": 5.1333, "lon": -3.3333, "category": "beach", "durationHours": 6, "costUSD": 0, "bestTime": "morning", "tags": ["beach", "nature"], "neighborhood": "Assinie", "blurb": "Strip of sand between lagoon and ocean east of the city, lined with beach resorts popular at weekends." },
+      { "id": "abidjan-jacqueville", "name": "Jacqueville", "lat": 5.2, "lon": -4.4167, "category": "beach", "durationHours": 5, "costUSD": 0, "bestTime": "morning", "tags": ["beach", "nature"], "neighborhood": "Jacqueville", "blurb": "Quiet coastal town west of the city on the strip between the Ebrié lagoon and the ocean, reached by a bridge." }
+    ],
+    "tips": [
+      "French is the language of daily life; English is little spoken outside hotels, so a phrasebook or translation app helps.",
+      "The long rains fall from May to July; December to February is drier, though the harmattan wind can haze the sky.",
+      "Ocean beaches have strong currents and undertow; at Grand-Bassam and Assinie swim only in calm seas and where the locals do."
+    ]
+  }
+]

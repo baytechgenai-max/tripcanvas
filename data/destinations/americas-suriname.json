@@ -1,0 +1,51 @@
+[
+  {
+    "id": "paramaribo",
+    "name": "Paramaribo",
+    "aliases": ["Suriname", "Parbo", "Commewijne"],
+    "country": "Suriname",
+    "countryCode": "SR",
+    "region": "americas",
+    "lat": 5.825,
+    "lon": -55.1596,
+    "timezone": "America/Paramaribo",
+    "currency": "SRD",
+    "languages": ["Dutch", "Sranan Tongo"],
+    "airport": "PBM",
+    "tagline": "Wooden Dutch colonial capital on the Suriname river, where a mosque and a synagogue share a street.",
+    "tags": ["history", "architecture", "culture", "food", "nature"],
+    "bestMonths": [8, 9, 10, 11],
+    "climate": {
+      "avgHighC": [29, 29, 29, 29, 29, 29, 30, 31, 32, 32, 31, 29],
+      "rainyDays": [21, 16, 17, 22, 30, 30, 28, 22, 16, 17, 21, 25]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 41, "food": 17, "transport": 4, "activities": 12 },
+      "mid": { "stay": 129, "food": 47, "transport": 12, "activities": 36 },
+      "luxury": { "stay": 468, "food": 129, "transport": 41, "activities": 94 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "paramaribo-fort-zeelandia", "name": "Fort Zeelandia", "lat": 5.8253, "lon": -55.15, "category": "museum", "durationHours": 1.5, "costUSD": 5, "bestTime": "morning", "tags": ["history", "architecture"], "closedDays": [1, 6], "neighborhood": "Centrum", "blurb": "Star-shaped Dutch fort on the Suriname river, now home to the Suriname Museum and its colonial collections." },
+      { "id": "paramaribo-cathedral", "name": "Saint Peter and Paul Cathedral", "lat": 5.8287, "lon": -55.1541, "category": "temple", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Centrum", "blurb": "Wooden basilica of 1885, among the largest wooden buildings in the Americas, its interior of bare cedar." },
+      { "id": "paramaribo-neveh-shalom", "name": "Neveh Shalom Synagogue", "lat": 5.8284, "lon": -55.1592, "category": "temple", "durationHours": 0.5, "costUSD": 5, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Centrum", "blurb": "Nineteenth-century wooden synagogue with a sand floor on Keizerstraat, beside the Keizerstraat Mosque." },
+      { "id": "paramaribo-keizerstraat-mosque", "name": "Keizerstraat Mosque", "lat": 5.8286, "lon": -55.1599, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "culture"], "neighborhood": "Centrum", "blurb": "Mosque of 1984 with four minarets, the neighbour of the synagogue and a symbol of the city's mixed faiths." },
+      { "id": "paramaribo-presidential-palace", "name": "Presidential Palace", "lat": 5.8268, "lon": -55.1512, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "history"], "neighborhood": "Centrum", "blurb": "White colonial palace of the governors facing Independence Square, seen from outside, with the Palm Garden behind." },
+      { "id": "paramaribo-independence-square", "name": "Independence Square", "lat": 5.8262, "lon": -55.1515, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "evening", "tags": ["history", "city"], "neighborhood": "Centrum", "blurb": "Grass square of colonial ministries and the National Assembly, the ceremonial heart of the old town." },
+      { "id": "paramaribo-palm-garden", "name": "Palm Garden", "lat": 5.8282, "lon": -55.1502, "category": "nature", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "history"], "neighborhood": "Centrum", "blurb": "Shady grove of tall royal palms behind the Presidential Palace, laid out in the colonial era." },
+      { "id": "paramaribo-waterkant", "name": "Waterkant", "lat": 5.8252, "lon": -55.153, "category": "neighborhood", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "food", "history"], "neighborhood": "Centrum", "blurb": "Riverside street of white wooden merchant houses, with food stalls and sunset views over the Suriname river." },
+      { "id": "paramaribo-central-market", "name": "Central Market", "lat": 5.8233, "lon": -55.159, "category": "market", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["food", "shopping", "culture"], "neighborhood": "Centrum", "blurb": "Big covered market on the riverfront, with fish, produce and spices below and clothes and goods upstairs." },
+      { "id": "paramaribo-wijdenbosch-bridge", "name": "Jules Wijdenbosch Bridge", "lat": 5.8056, "lon": -55.1625, "category": "viewpoint", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["photography", "architecture"], "neighborhood": "Meerzorg", "blurb": "High road bridge of 2000 across the Suriname river to Commewijne, with wide views over the city." },
+      { "id": "paramaribo-fort-nieuw-amsterdam", "name": "Fort Nieuw-Amsterdam", "lat": 5.8881, "lon": -55.0917, "category": "museum", "durationHours": 2, "costUSD": 7, "bestTime": "morning", "tags": ["history"], "neighborhood": "Commewijne", "blurb": "Pentagonal 18th-century fort where the Suriname and Commewijne rivers meet, now an open-air museum." },
+      { "id": "paramaribo-marienburg", "name": "Mariënburg", "lat": 5.8736, "lon": -55.0481, "category": "landmark", "durationHours": 1.5, "costUSD": 5, "bestTime": "morning", "tags": ["history"], "neighborhood": "Commewijne", "blurb": "Former sugar plantation and factory, its rusting mill and workers' houses a record of slavery and indentured labour." },
+      { "id": "paramaribo-jodensavanne", "name": "Jodensavanne", "lat": 5.4292, "lon": -54.9843, "category": "landmark", "durationHours": 5, "costUSD": 10, "bestTime": "morning", "tags": ["history", "nature"], "neighborhood": "Jodensavanne", "blurb": "Ruins of a 17th-century Jewish settlement and synagogue on the Suriname river, a UNESCO World Heritage Site since 2023." },
+      { "id": "paramaribo-colakreek", "name": "Cola Creek", "lat": 5.4631, "lon": -55.2297, "category": "nature", "durationHours": 5, "costUSD": 10, "bestTime": "morning", "tags": ["nature", "family"], "neighborhood": "Para", "blurb": "Recreation park on a creek of dark, cola-coloured water in the savanna south of the city, for swimming and picnics." }
+    ],
+    "tips": [
+      "The long dry season runs from about mid-August to November; the heaviest rain falls from April to July.",
+      "The old town is walkable; for Commewijne's forts and plantations take a boat tour across the river or a car over the Wijdenbosch bridge.",
+      "Cars drive on the left. Bring cash in Surinamese dollars for markets and smaller places; US dollars and euros change easily."
+    ]
+  }
+]
