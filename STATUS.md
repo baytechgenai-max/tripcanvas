@@ -2,7 +2,7 @@
 
 **One line:** an offline-first travel planner that renders as a live globe plus a day-by-day
 itinerary inside your AI chat, built on the open MCP Apps standard. No API keys, no accounts,
-106 cities and 1409 sights shipped as JSON.
+111 cities and 1489 sights shipped as JSON.
 
 **Stage:** feature-complete 0.1.0, unreleased. The repository
 (`baytechgenai-max/tripcanvas`) is public since 2026-12-20, and CI is green on `main` on Linux, macOS and Windows; the owner decided the
@@ -10,6 +10,7 @@ open questions on 2026-12-11 (below). Release is blocked on the npm name, the Gi
 organization's name and publishing (Known gaps 2). Not yet run in a real chat host. This file is the single status/progress record — update it in place
 rather than adding new ones.
 
+_Last updated: 2026-12-21 (branch `r16/trip-countries`: 5 cities in countries the dataset did not have (Dublin (Ireland), Brussels (Belgium), Riga (Latvia), Vilnius (Lithuania), Valletta (Malta)), one city per country, 106 -> 111 cities, 1409 -> 1489 sights, 57 -> 62 countries, verified 1381 -> 1460 (79 of the 80 new), 12 of the new prices are estimates; see [log](logs/2026-12-21-r16-countries.md))._
 _Last updated: 2026-12-21 (branch `r15/trip-cities`: 20 more cities for multi-city trips (Hiroshima, Nara, Kanazawa, Hakone, Milan, Naples, Valencia, Granada, Washington, D.C., Boston, New Orleans, Las Vegas, Montreal, Quebec City, Toronto, Cairns, Phuket, Penang, Phnom Penh, Yogyakarta), 86 -> 106 cities, 1139 -> 1409 sights, verified 1118 -> 1381 (263 of the 270 new), 53 new prices are estimates; 12 more sourced rail links (71 of 71, one derived); see [log](logs/2026-12-21-r15-cities.md))._
 _Last updated: 2026-12-21 (branch `r14/trip-data`: all 59 of 59 rail links now sourced (the last four from Seat61's 2027 timetables; Verona-Rome corrected 3 -> 3.4 h; Madrid-Lisbon is a rail trip with changes via Badajoz, timed 10 h against 9 h 9 min in the timetable); Storkyrkan's price sourced, 59 estimates left; sights still 1118 of 1139; see [log](logs/2026-12-21-r13-trip-data.md))._
 _Last updated: 2026-12-21 (branch `r13/trip-refused`: when the chat app refuses a call from the view (DeepSeek Harness's default `deny`, `approve` after the turn, JSON-RPC -32601, "permission denied"-style wordings), the toast says "The chat app did not let this view call TripCanvas, so nothing changed (…). Ask in the chat instead, for example "re-plan with the Budget tier", or allow this app's tool calls in the chat app's settings", the control goes back, and a waiting request or held move is dropped; same wording as FounderKit and Baton; confirmed in dsh under `deny` on both versions (6/6); view 336,167 bytes (+2,965); [log](logs/2026-12-21-r13-refused.md))._

@@ -131,13 +131,13 @@ sight's price and closing days (the Wikivoyage listing and its last edit, `free 
 `estimate`). The first is `2026-12-21-new-cities.json` (see
 `logs/2026-12-21-r11-new-cities.md`). Validators do not read it; it is the citation record.
 `2026-12-21-r15-cities.json` does the same for the twenty cities added later that day (see
-`logs/2026-12-21-r15-cities.md`). `2026-12-21-rail.json` does the same for the train times (see "Rail timetable" below); unlike the
+`logs/2026-12-21-r15-cities.md`). `2026-12-21-r16-countries.json` does the same for the cities, each the first of its country, added after them (see `logs/2026-12-21-r16-countries.md`; it also records why a few sights were left out). `2026-12-21-rail.json` does the same for the train times (see "Rail timetable" below); unlike the
 others, a test (`backend/test/rail.test.ts`) holds the engine's rail graph to it.
 
 ## Rail timetable (in the engine, not in `data/`)
 
 Train times come from a small graph of direct services in `backend/src/engine/rail.ts`:
-`RAIL_NODES` (stations: destinations plus a few hubs that are not destinations, such as Brussels
+`RAIL_NODES` (stations: destinations plus a few hubs that are not destinations, such as Verona
 and Tsuruga) and `RAIL_LINKS` (`[from, to, hours]`, each running both ways). A trip is timed over the
 fastest route, plus 45 min per change and 30 min to reach and leave the stations, and its changes
 are shown as "via London" in the view, the text summary and both exports.

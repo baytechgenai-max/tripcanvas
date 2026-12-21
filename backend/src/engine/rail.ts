@@ -4,9 +4,9 @@
 // that changes trains pays a fixed connection allowance per change. Pure data and logic, no I/O.
 //
 // The durations are approximate fastest typical timetable times, rounded to the tenth of an hour,
-// not live schedules. Hubs that are not destinations (Brussels, Verona, Frankfurt, Hamburg, Vigo,
-// Tsuruga) exist so connections route the way real ones do; Milan was a hub until it became a
-// destination on 2026-12-21.
+// not live schedules. Hubs that are not destinations (Verona, Frankfurt, Hamburg, Vigo, Tsuruga)
+// exist so connections route the way real ones do; Milan and Brussels were hubs until they became
+// destinations on 2026-12-21.
 //
 // SOURCES: on 2026-12-21 every link was compared with a published journey time for its fastest
 // regular direct service (Wikivoyage and Wikipedia, read at a stated page revision); the
@@ -94,8 +94,8 @@ export const RAIL_NODES: Readonly<Record<string, LatLon>> = {
   stockholm: { lat: 59.3294, lon: 18.0686 },
   oslo: { lat: 59.9133, lon: 10.7389 },
   ljubljana: { lat: 46.0514, lon: 14.5061 },
-  // Europe: hubs that are not destinations
   brussels: { lat: 50.8358, lon: 4.336 },
+  // Europe: hubs that are not destinations
   verona: { lat: 45.429, lon: 10.982 },
   frankfurt: { lat: 50.1071, lon: 8.6638 },
   hamburg: { lat: 53.553, lon: 10.0067 },

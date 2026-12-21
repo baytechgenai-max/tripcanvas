@@ -1,0 +1,255 @@
+[
+  {
+    "id": "dublin",
+    "name": "Dublin",
+    "aliases": ["Baile Átha Cliath"],
+    "country": "Ireland",
+    "countryCode": "IE",
+    "region": "europe",
+    "lat": 53.35,
+    "lon": -6.2603,
+    "timezone": "Europe/Dublin",
+    "currency": "EUR",
+    "languages": ["English", "Irish"],
+    "airport": "DUB",
+    "tagline": "Georgian squares, literary pubs and a brewery on the Liffey, with the Wicklow hills an hour away.",
+    "tags": ["culture", "history", "nightlife", "food", "art"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [8, 9, 10, 12, 15, 18, 19, 19, 17, 14, 11, 9],
+      "rainyDays": [13, 13, 15, 12, 13, 13, 15, 13, 13, 14, 13, 15]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 109, "food": 38, "transport": 13, "activities": 16 },
+      "mid": { "stay": 284, "food": 88, "transport": 20, "activities": 44 },
+      "luxury": { "stay": 930, "food": 241, "transport": 66, "activities": 131 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "dublin-trinity-college", "name": "Trinity College and the Book of Kells", "lat": 53.3444, "lon": -6.2577, "category": "museum", "durationHours": 2, "costUSD": 28, "bestTime": "morning", "tags": ["history", "culture", "architecture"], "neighborhood": "City Centre", "blurb": "Ireland's oldest university, with the illuminated Book of Kells and the Long Room library." },
+      { "id": "dublin-guinness-storehouse", "name": "Guinness Storehouse", "lat": 53.3419, "lon": -6.2867, "category": "experience", "durationHours": 2.5, "costUSD": 28, "bestTime": "afternoon", "tags": ["food", "culture"], "neighborhood": "St James's Gate", "blurb": "Seven floors about brewing stout, ending in a pint in the Gravity Bar with a view over the city." },
+      { "id": "dublin-dublin-castle", "name": "Dublin Castle", "lat": 53.3429, "lon": -6.2675, "category": "landmark", "durationHours": 1.5, "costUSD": 9, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "City Centre", "blurb": "Seat of English and British rule for 700 years, now state apartments and the Chester Beatty next door." },
+      { "id": "dublin-st-patricks-cathedral", "name": "St Patrick's Cathedral", "lat": 53.3394, "lon": -6.2714, "category": "landmark", "durationHours": 1, "costUSD": 12, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "The Liberties", "blurb": "Ireland's largest church, where Jonathan Swift was dean, set in a small park." },
+      { "id": "dublin-kilmainham-gaol", "name": "Kilmainham Gaol", "lat": 53.3417, "lon": -6.3094, "category": "museum", "durationHours": 1.5, "costUSD": 9, "bestTime": "morning", "tags": ["history"], "neighborhood": "Kilmainham", "blurb": "Former prison where leaders of the 1916 Rising were held and shot; guided tours only." },
+      { "id": "dublin-national-museum-archaeology", "name": "National Museum of Ireland, Archaeology", "lat": 53.3403, "lon": -6.255, "category": "museum", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "City Centre", "blurb": "Gold hoards, Viking finds and bog bodies, with the Tara Brooch and the Ardagh Chalice." },
+      { "id": "dublin-temple-bar", "name": "Temple Bar", "lat": 53.3456, "lon": -6.2628, "category": "nightlife", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["nightlife", "music"], "neighborhood": "Temple Bar", "blurb": "Cobbled quarter of pubs and live music south of the river, busiest after dark." },
+      { "id": "dublin-phoenix-park", "name": "Phoenix Park", "lat": 53.36, "lon": -6.33, "category": "nature", "durationHours": 2.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "family", "wildlife"], "neighborhood": "Phoenix Park", "blurb": "One of Europe's largest enclosed city parks, with wild fallow deer and Dublin Zoo." },
+      { "id": "dublin-christ-church-cathedral", "name": "Christ Church Cathedral", "lat": 53.3431, "lon": -6.2714, "category": "landmark", "durationHours": 1, "costUSD": 12, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Dublin 8", "blurb": "Medieval cathedral of 1030 with a crypt of 63 m, the longest in Ireland." },
+      { "id": "dublin-ha-penny-bridge", "name": "Ha'penny Bridge", "lat": 53.3461, "lon": -6.263, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "evening", "tags": ["photography", "architecture"], "neighborhood": "Temple Bar", "blurb": "Cast-iron footbridge of 1816 over the Liffey, once a halfpenny toll." },
+      { "id": "dublin-howth", "name": "Howth", "lat": 53.386, "lon": -6.066, "category": "nature", "durationHours": 4, "costUSD": 0, "bestTime": "afternoon", "tags": ["hiking", "food", "nature"], "neighborhood": "Howth", "blurb": "Fishing village on a headland with a cliff path, seafood harbour and Baily lighthouse views." },
+      { "id": "dublin-glendalough", "name": "Glendalough", "lat": 53.0103, "lon": -6.3275, "category": "nature", "durationHours": 5, "costUSD": 5, "bestTime": "morning", "tags": ["hiking", "history", "nature"], "neighborhood": "Wicklow Mountains", "blurb": "Monastic site of the 6th century and round tower beside two lakes in the Wicklow Mountains." },
+      { "id": "dublin-newgrange", "name": "Newgrange", "lat": 53.6947, "lon": -6.4756, "category": "landmark", "durationHours": 3, "costUSD": 20, "bestTime": "morning", "tags": ["history"], "neighborhood": "Boyne Valley", "blurb": "Passage tomb older than Stonehenge, entered by guided tour from the Brú na Bóinne visitor centre." },
+      { "id": "dublin-st-stephens-green", "name": "St Stephen's Green", "lat": 53.3381, "lon": -6.2592, "category": "nature", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["nature", "family"], "neighborhood": "City Centre", "blurb": "Victorian park of ponds and flower beds at the top of Grafton Street." },
+      { "id": "dublin-chester-beatty", "name": "Chester Beatty Library", "lat": 53.342, "lon": -6.267, "category": "museum", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["art", "culture", "history"], "neighborhood": "Dublin Castle", "blurb": "Manuscripts, scrolls and miniatures from across the world, free to enter." },
+      { "id": "dublin-powerscourt", "name": "Powerscourt Estate", "lat": 53.1847, "lon": -6.1869, "category": "nature", "durationHours": 3, "costUSD": 14, "bestTime": "afternoon", "tags": ["nature", "architecture", "romance"], "neighborhood": "Enniskerry", "blurb": "Italianate gardens and Ireland's highest waterfall in the foothills of the Wicklow Mountains." }
+    ],
+    "tips": [
+      "Book the Book of Kells and the Guinness Storehouse online; midday queues are long.",
+      "Temple Bar is lively but pricey; pubs a few streets away pour the same pint for less.",
+      "The DART train runs along the coast to Howth and Dalkey; a Leap Card covers buses, the Luas and the DART."
+    ]
+  },
+  {
+    "id": "brussels",
+    "name": "Brussels",
+    "aliases": ["Bruxelles", "Brussel"],
+    "country": "Belgium",
+    "countryCode": "BE",
+    "region": "europe",
+    "lat": 50.8467,
+    "lon": 4.3525,
+    "timezone": "Europe/Brussels",
+    "currency": "EUR",
+    "languages": ["French", "Dutch"],
+    "airport": "BRU",
+    "tagline": "Grand Place guildhalls, comic-strip murals, Art Nouveau, and serious beer and chocolate.",
+    "tags": ["architecture", "art", "food", "history", "shopping"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [6, 9, 11, 14, 18, 22, 23, 24, 20, 16, 10, 8],
+      "rainyDays": [14, 12, 14, 11, 12, 10, 11, 12, 11, 12, 13, 14]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 101, "food": 35, "transport": 10, "activities": 15 },
+      "mid": { "stay": 223, "food": 71, "transport": 14, "activities": 35 },
+      "luxury": { "stay": 659, "food": 193, "transport": 51, "activities": 101 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "brussels-grand-place", "name": "Grand Place", "lat": 50.8467, "lon": 4.3525, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "history", "photography"], "neighborhood": "Old Town", "blurb": "Cobbled square of gilded guildhalls and the Gothic town hall, lit up after dark." },
+      { "id": "brussels-manneken-pis", "name": "Manneken Pis", "lat": 50.845, "lon": 4.35, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["culture", "family"], "neighborhood": "Old Town", "blurb": "Small bronze fountain of a urinating boy, dressed in hundreds of costumes through the year." },
+      { "id": "brussels-atomium", "name": "Atomium", "lat": 50.8947, "lon": 4.3411, "category": "landmark", "durationHours": 2, "costUSD": 13, "bestTime": "afternoon", "tags": ["architecture", "photography", "family"], "neighborhood": "Heysel", "blurb": "Steel model of an iron crystal from the 1958 World's Fair, with a view from the top sphere." },
+      { "id": "brussels-royal-palace", "name": "Royal Palace", "lat": 50.8417, "lon": 4.3622, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "history"], "neighborhood": "Royal Quarter", "blurb": "Official palace of the king, facing Brussels Park, open to visitors in summer." },
+      { "id": "brussels-st-michael-cathedral", "name": "Cathedral of St Michael and St Gudula", "lat": 50.8478, "lon": 4.3603, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Upper Town", "blurb": "Gothic cathedral of the Belgian state, with twin towers and stained glass." },
+      { "id": "brussels-magritte-museum", "name": "Magritte Museum", "lat": 50.8419, "lon": 4.3586, "category": "museum", "durationHours": 2, "costUSD": 9, "bestTime": "afternoon", "tags": ["art", "culture"], "closedDays": [1], "neighborhood": "Royal Quarter", "blurb": "The world's largest collection of René Magritte's paintings." },
+      { "id": "brussels-royal-museums-fine-arts", "name": "Royal Museums of Fine Arts", "lat": 50.8417, "lon": 4.3582, "category": "museum", "durationHours": 2.5, "costUSD": 9, "bestTime": "morning", "tags": ["art", "culture"], "closedDays": [1], "neighborhood": "Royal Quarter", "blurb": "Flemish masters from Bruegel to Rubens and a 19th-century wing, beside the Magritte Museum." },
+      { "id": "brussels-galeries-saint-hubert", "name": "Royal Galleries of Saint-Hubert", "lat": 50.8475, "lon": 4.355, "category": "market", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["shopping", "architecture", "food"], "neighborhood": "Old Town", "blurb": "Glass-roofed arcade of 1847 with chocolatiers, bookshops and cafés." },
+      { "id": "brussels-comic-strip-center", "name": "Belgian Comic Strip Center", "lat": 50.8511, "lon": 4.36, "category": "museum", "durationHours": 1.5, "costUSD": 11, "bestTime": "afternoon", "tags": ["art", "family", "architecture"], "closedDays": [1], "neighborhood": "Old Town", "blurb": "Tintin, the Smurfs and Lucky Luke in a Victor Horta-designed Art Nouveau warehouse." },
+      { "id": "brussels-cinquantenaire", "name": "Cinquantenaire Park", "lat": 50.8406, "lon": 4.3928, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "nature", "history"], "neighborhood": "European Quarter", "blurb": "Park with a triumphal arch and three museums, near the European institutions." },
+      { "id": "brussels-mini-europe", "name": "Mini-Europe", "lat": 50.8939, "lon": 4.3389, "category": "experience", "durationHours": 2.5, "costUSD": 14, "bestTime": "any", "tags": ["family"], "neighborhood": "Heysel", "blurb": "Landmarks of Europe in 1:25 scale beside the Atomium." },
+      { "id": "brussels-sablon", "name": "Sablon", "lat": 50.84, "lon": 4.3561, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["shopping", "food", "architecture"], "neighborhood": "Sablon", "blurb": "Square of antiques dealers and chocolate shops, with a Saturday and Sunday market." },
+      { "id": "brussels-horta-museum", "name": "Horta Museum", "lat": 50.8242, "lon": 4.3547, "category": "museum", "durationHours": 1, "costUSD": 11, "bestTime": "afternoon", "tags": ["architecture", "art"], "closedDays": [1], "neighborhood": "Saint-Gilles", "blurb": "House and studio of Victor Horta, the pioneer of Art Nouveau, in Saint-Gilles." },
+      { "id": "brussels-musical-instruments-museum", "name": "Musical Instruments Museum", "lat": 50.8428, "lon": 4.3589, "category": "museum", "durationHours": 2, "costUSD": 9, "bestTime": "afternoon", "tags": ["music", "culture"], "closedDays": [1], "neighborhood": "Mont des Arts", "blurb": "Thousands of instruments, heard through headphones, in an Old England Art Nouveau building." },
+      { "id": "brussels-lions-mound", "name": "Lion's Mound, Waterloo", "lat": 50.6783, "lon": 4.4047, "category": "viewpoint", "durationHours": 3, "costUSD": 17, "bestTime": "morning", "tags": ["history", "family"], "neighborhood": "Waterloo", "blurb": "Grass pyramid with a lion on the battlefield where Napoleon lost in 1815, 15 km south." },
+      { "id": "brussels-law-courts", "name": "Palais de Justice", "lat": 50.8367, "lon": 4.3517, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "photography"], "neighborhood": "Marolles", "blurb": "Huge 19th-century courthouse on a hill, with a panorama over the lower town." }
+    ],
+    "tips": [
+      "The Flower Carpet covers the Grand Place for a few days in August every second year.",
+      "Most museums close on Mondays, so put the Royal Museums and the Magritte Museum on other days.",
+      "Fast trains link Brussels to Bruges, Ghent, Antwerp and Paris; Bruges and Ghent make easy day trips."
+    ]
+  },
+  {
+    "id": "riga",
+    "name": "Riga",
+    "aliases": ["Rīga"],
+    "country": "Latvia",
+    "countryCode": "LV",
+    "region": "europe",
+    "lat": 56.9489,
+    "lon": 24.1064,
+    "timezone": "Europe/Riga",
+    "currency": "EUR",
+    "languages": ["Latvian"],
+    "airport": "RIX",
+    "tagline": "A medieval old town, the Baltics' Art Nouveau boulevards and a market in Zeppelin hangars.",
+    "tags": ["architecture", "history", "culture", "food", "nightlife"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [0, 2, 6, 11, 17, 22, 22, 22, 18, 11, 5, 2],
+      "rainyDays": [14, 11, 11, 11, 10, 11, 16, 13, 12, 15, 13, 14]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 45, "food": 21, "transport": 6, "activities": 12 },
+      "mid": { "stay": 111, "food": 45, "transport": 9, "activities": 25 },
+      "luxury": { "stay": 330, "food": 120, "transport": 37, "activities": 66 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "riga-old-riga", "name": "Old Riga", "lat": 56.9485, "lon": 24.1082, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "food"], "neighborhood": "Old Town", "blurb": "Medieval lanes and Hanseatic merchants' houses between the river and the boulevards." },
+      { "id": "riga-riga-cathedral", "name": "Riga Cathedral", "lat": 56.9492, "lon": 24.1044, "category": "landmark", "durationHours": 1, "costUSD": 10, "bestTime": "morning", "tags": ["history", "architecture", "music"], "neighborhood": "Old Town", "blurb": "The largest medieval church in the Baltics, founded in 1211, with a famous organ." },
+      { "id": "riga-house-of-the-blackheads", "name": "House of the Blackheads", "lat": 56.9472, "lon": 24.1069, "category": "landmark", "durationHours": 1, "costUSD": 7, "bestTime": "afternoon", "tags": ["architecture", "history"], "neighborhood": "Old Town", "blurb": "Ornate gabled guildhouse on Town Hall Square, rebuilt in the 1990s after wartime destruction." },
+      { "id": "riga-freedom-monument", "name": "Freedom Monument", "lat": 56.9514, "lon": 24.1131, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "photography"], "neighborhood": "Centre", "blurb": "Obelisk of 1935 topped by Liberty, a symbol of Latvian independence." },
+      { "id": "riga-central-market", "name": "Riga Central Market", "lat": 56.9437, "lon": 24.1149, "category": "market", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["food", "shopping"], "neighborhood": "Moscow Suburb", "blurb": "Five pavilions in former Zeppelin hangars, one of Europe's largest markets." },
+      { "id": "riga-st-peters-church", "name": "St Peter's Church", "lat": 56.9475, "lon": 24.1094, "category": "viewpoint", "durationHours": 1, "costUSD": 3, "bestTime": "afternoon", "tags": ["history", "architecture", "photography"], "neighborhood": "Old Town", "blurb": "Gothic church whose spire has a lift to a viewing platform at 72 m." },
+      { "id": "riga-three-brothers", "name": "Three Brothers", "lat": 56.9503, "lon": 24.1043, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "history"], "neighborhood": "Old Town", "blurb": "Three adjoining houses from the 15th to 17th centuries, the oldest dwellings in the city." },
+      { "id": "riga-powder-tower", "name": "Powder Tower", "lat": 56.9513, "lon": 24.1087, "category": "landmark", "durationHours": 1, "costUSD": 3, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Old Town", "blurb": "Round tower of the medieval wall, home to the Latvian War Museum." },
+      { "id": "riga-alberta-iela", "name": "Alberta iela", "lat": 56.959, "lon": 24.1097, "category": "neighborhood", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "photography"], "neighborhood": "Centre", "blurb": "Street of Mikhail Eisenstein's Art Nouveau facades, among the richest in Europe." },
+      { "id": "riga-national-art-museum", "name": "Latvian National Museum of Art", "lat": 56.9558, "lon": 24.1131, "category": "museum", "durationHours": 1.5, "costUSD": 6, "bestTime": "afternoon", "tags": ["art", "culture"], "neighborhood": "Centre", "blurb": "Latvian painting from the 18th century to the present in an eclectic building of 1905." },
+      { "id": "riga-riga-castle", "name": "Riga Castle", "lat": 56.951, "lon": 24.1006, "category": "landmark", "durationHours": 1, "costUSD": 5, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Old Town", "blurb": "Riverside castle of 1330, the residence of the Latvian president and home to museums." },
+      { "id": "riga-ethnographic-museum", "name": "Ethnographic Open-Air Museum", "lat": 56.9947, "lon": 24.27, "category": "museum", "durationHours": 3, "costUSD": 6, "bestTime": "afternoon", "tags": ["culture", "history", "nature"], "neighborhood": "Jugla", "blurb": "Over 100 wooden farmsteads, churches and windmills of Latvia's regions by Lake Jugla." },
+      { "id": "riga-jurmala", "name": "Jūrmala", "lat": 56.9681, "lon": 23.7703, "category": "beach", "durationHours": 5, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "wellness", "architecture"], "neighborhood": "Jūrmala", "blurb": "Resort town on a 33 km sandy coast with wooden villas, spas and a pedestrian main street." },
+      { "id": "riga-occupation-museum", "name": "Museum of the Occupation of Latvia", "lat": 56.9471, "lon": 24.1064, "category": "museum", "durationHours": 1.5, "costUSD": 9, "bestTime": "afternoon", "tags": ["history"], "neighborhood": "Old Town", "blurb": "The Soviet and Nazi occupations from 1940 to 1991, told with documents and objects." },
+      { "id": "riga-turaida-castle", "name": "Turaida Castle", "lat": 57.1822, "lon": 24.8503, "category": "landmark", "durationHours": 3, "costUSD": 6, "bestTime": "morning", "tags": ["history", "nature"], "neighborhood": "Sigulda", "blurb": "Red-brick castle of 1214 in the Gauja valley near Sigulda, an hour from Riga." },
+      { "id": "riga-academy-of-sciences", "name": "Latvian Academy of Sciences", "lat": 56.9433, "lon": 24.1219, "category": "viewpoint", "durationHours": 1, "costUSD": 6, "bestTime": "afternoon", "tags": ["architecture", "photography"], "neighborhood": "Moscow Suburb", "blurb": "Soviet-era tower of 1961, with an observation deck above the Central Market." }
+    ],
+    "tips": [
+      "The Central Market's pavilions were built from Zeppelin hangars; go on a weekday morning for the best produce.",
+      "Alberta iela and Elizabetes iela hold the most Art Nouveau facades; the Art Nouveau Museum shows an apartment interior.",
+      "Jūrmala's beaches are about 30 minutes by train from Riga Central Station."
+    ]
+  },
+  {
+    "id": "vilnius",
+    "name": "Vilnius",
+    "country": "Lithuania",
+    "countryCode": "LT",
+    "region": "europe",
+    "lat": 54.6872,
+    "lon": 25.28,
+    "timezone": "Europe/Vilnius",
+    "currency": "EUR",
+    "languages": ["Lithuanian"],
+    "airport": "VNO",
+    "tagline": "A baroque old town, a hilltop tower and the self-declared Republic of Užupis.",
+    "tags": ["history", "architecture", "culture", "art", "food"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [-1, 2, 6, 12, 18, 23, 23, 23, 18, 11, 5, 2],
+      "rainyDays": [14, 12, 10, 11, 12, 11, 14, 12, 10, 13, 13, 15]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 45, "food": 20, "transport": 6, "activities": 11 },
+      "mid": { "stay": 110, "food": 45, "transport": 9, "activities": 24 },
+      "luxury": { "stay": 326, "food": 118, "transport": 37, "activities": 65 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "vilnius-old-town", "name": "Vilnius Old Town", "lat": 54.6867, "lon": 25.2931, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture", "food"], "neighborhood": "Old Town", "blurb": "One of Europe's largest surviving medieval old towns, with some 1,500 buildings." },
+      { "id": "vilnius-gediminas-tower", "name": "Gediminas' Tower", "lat": 54.6867, "lon": 25.2907, "category": "viewpoint", "durationHours": 1.5, "costUSD": 9, "bestTime": "afternoon", "tags": ["history", "photography"], "neighborhood": "Castle Hill", "blurb": "Tower of the Upper Castle on a hill, with a view of the old town and the Neris." },
+      { "id": "vilnius-vilnius-cathedral", "name": "Vilnius Cathedral", "lat": 54.6858, "lon": 25.2878, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Cathedral Square", "blurb": "Neoclassical cathedral on the main square with a separate bell tower." },
+      { "id": "vilnius-gate-of-dawn", "name": "Gate of Dawn", "lat": 54.6743, "lon": 25.2895, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "culture", "architecture"], "neighborhood": "Old Town", "blurb": "The last surviving city gate, with a chapel of a revered icon of the Virgin Mary." },
+      { "id": "vilnius-st-annes-church", "name": "St Anne's Church", "lat": 54.6831, "lon": 25.2933, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "photography"], "neighborhood": "Old Town", "blurb": "Flamboyant Gothic church of red brick, said to have impressed Napoleon." },
+      { "id": "vilnius-vilnius-university", "name": "Vilnius University", "lat": 54.6825, "lon": 25.2872, "category": "landmark", "durationHours": 1.5, "costUSD": 2, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Old Town", "blurb": "University founded in 1579, with a dozen courtyards, a baroque church and a frescoed hall." },
+      { "id": "vilnius-uzupis", "name": "Užupis", "lat": 54.6806, "lon": 25.2969, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["art", "culture", "food"], "neighborhood": "Užupis", "blurb": "Artists' quarter across the Vilnia that calls itself a republic, with cafés and galleries." },
+      { "id": "vilnius-trakai-castle", "name": "Trakai Island Castle", "lat": 54.6525, "lon": 24.9331, "category": "landmark", "durationHours": 4, "costUSD": 13, "bestTime": "morning", "tags": ["history", "photography", "nature"], "neighborhood": "Trakai", "blurb": "Gothic red-brick castle on an island in Lake Galvė, 28 km from the capital." },
+      { "id": "vilnius-three-crosses", "name": "Hill of Three Crosses", "lat": 54.6867, "lon": 25.2976, "category": "viewpoint", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "photography"], "neighborhood": "Kalnai Park", "blurb": "White concrete crosses on a hill, a Lithuanian national symbol, with a view of the city." },
+      { "id": "vilnius-grand-dukes-palace", "name": "Palace of the Grand Dukes of Lithuania", "lat": 54.6862, "lon": 25.289, "category": "museum", "durationHours": 1.5, "costUSD": 11, "bestTime": "afternoon", "tags": ["history", "architecture"], "closedDays": [1], "neighborhood": "Castle Hill", "blurb": "Rebuilt Renaissance residence of the rulers of Lithuania, now a museum." },
+      { "id": "vilnius-sts-peter-paul", "name": "Church of Sts Peter and Paul", "lat": 54.6942, "lon": 25.3064, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "art"], "neighborhood": "Antakalnis", "blurb": "Baroque church with over 2,000 white stucco figures inside." },
+      { "id": "vilnius-tv-tower", "name": "Vilnius TV Tower", "lat": 54.6872, "lon": 25.2147, "category": "viewpoint", "durationHours": 1.5, "costUSD": 12, "bestTime": "afternoon", "tags": ["history", "photography"], "neighborhood": "Karoliniškės", "blurb": "Tower of 326 m with a viewing level and revolving restaurant, scene of the 1991 stand-off." },
+      { "id": "vilnius-kernave", "name": "Kernavė", "lat": 54.8833, "lon": 24.85, "category": "nature", "durationHours": 4, "costUSD": 4, "bestTime": "morning", "tags": ["history", "nature"], "neighborhood": "Kernavė", "blurb": "Hillforts and settlement of Lithuania's medieval capital in the Neris valley, 35 km away." },
+      { "id": "vilnius-museum-genocide-victims", "name": "Museum of Occupations and Freedom Fights", "lat": 54.6881, "lon": 25.2711, "category": "museum", "durationHours": 1.5, "costUSD": 6, "bestTime": "afternoon", "tags": ["history"], "closedDays": [1, 2], "neighborhood": "Centre", "blurb": "Former KGB headquarters with preserved cells, on the Soviet occupation and resistance." },
+      { "id": "vilnius-rasos-cemetery", "name": "Rasos Cemetery", "lat": 54.6683, "lon": 25.3044, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "art"], "neighborhood": "Rasos", "blurb": "Hillside cemetery of the 1800s with graves of artists, scientists and national figures." },
+      { "id": "vilnius-pilies-street", "name": "Pilies Street", "lat": 54.6844, "lon": 25.2892, "category": "neighborhood", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["shopping", "food", "history"], "neighborhood": "Old Town", "blurb": "The old town's main street, lined with amber shops, cafés and street musicians." }
+    ],
+    "tips": [
+      "Climb Gediminas Hill at sunset; the path is steep and slippery when icy.",
+      "Užupis declared its independence on 1 April 1997; its constitution is posted on a wall in many languages.",
+      "Trakai Castle is about 30 minutes from Vilnius by train or bus; go early to beat the tour groups."
+    ]
+  },
+  {
+    "id": "valletta",
+    "name": "Valletta",
+    "country": "Malta",
+    "countryCode": "MT",
+    "region": "europe",
+    "lat": 35.8983,
+    "lon": 14.5125,
+    "timezone": "Europe/Malta",
+    "currency": "EUR",
+    "languages": ["Maltese", "English"],
+    "airport": "MLA",
+    "tagline": "A baroque fortress city of the Knights of St John, with bastions and harbour views at every turn.",
+    "tags": ["history", "architecture", "culture", "food", "photography"],
+    "bestMonths": [4, 5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [15, 15, 16, 18, 22, 27, 30, 30, 27, 24, 21, 17],
+      "rainyDays": [8, 6, 7, 3, 3, 1, 0, 1, 5, 7, 11, 8]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 47, "food": 26, "transport": 6, "activities": 10 },
+      "mid": { "stay": 136, "food": 57, "transport": 13, "activities": 26 },
+      "luxury": { "stay": 397, "food": 146, "transport": 47, "activities": 73 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "valletta-st-johns-co-cathedral", "name": "St John's Co-Cathedral", "lat": 35.8978, "lon": 14.5128, "category": "landmark", "durationHours": 1.5, "costUSD": 16, "bestTime": "morning", "tags": ["art", "history", "architecture"], "closedDays": [0], "neighborhood": "City Centre", "blurb": "Baroque church of the Knights, with a floor of marble tombstones and two Caravaggio paintings." },
+      { "id": "valletta-upper-barrakka-gardens", "name": "Upper Barrakka Gardens", "lat": 35.8947, "lon": 14.5122, "category": "viewpoint", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["photography", "history", "nature"], "neighborhood": "City Centre", "blurb": "Arcaded gardens above the bastion with the best view of the Grand Harbour; a gun salute at noon." },
+      { "id": "valletta-grandmasters-palace", "name": "Grandmaster's Palace", "lat": 35.8986, "lon": 14.5142, "category": "landmark", "durationHours": 1.5, "costUSD": 13, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "City Centre", "blurb": "Palace of the Knights' grandmasters, now the president's office, with an armoury and state rooms." },
+      { "id": "valletta-archaeology-museum", "name": "National Museum of Archaeology", "lat": 35.8975, "lon": 14.5113, "category": "museum", "durationHours": 1.5, "costUSD": 5, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "City Centre", "blurb": "The Sleeping Lady and other finds from the temples of Malta, on Republic Street." },
+      { "id": "valletta-fort-st-elmo", "name": "Fort St Elmo", "lat": 35.902, "lon": 14.5188, "category": "landmark", "durationHours": 2, "costUSD": 11, "bestTime": "morning", "tags": ["history", "photography"], "neighborhood": "Fort St Elmo", "blurb": "Star fort at the tip of the peninsula, held in the Great Siege of 1565 and home to the War Museum." },
+      { "id": "valletta-lower-barrakka-gardens", "name": "Lower Barrakka Gardens", "lat": 35.8975, "lon": 14.5178, "category": "nature", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "photography", "history"], "neighborhood": "City Centre", "blurb": "Quieter garden with a neoclassical monument to Sir Alexander Ball and a harbour view." },
+      { "id": "valletta-manoel-theatre", "name": "Manoel Theatre", "lat": 35.8998, "lon": 14.5128, "category": "landmark", "durationHours": 1, "costUSD": 10, "bestTime": "afternoon", "tags": ["culture", "music", "architecture"], "neighborhood": "City Centre", "blurb": "Baroque opera house of 1731, one of Europe's oldest working theatres, with guided tours." },
+      { "id": "valletta-casa-rocca-piccola", "name": "Casa Rocca Piccola", "lat": 35.8999, "lon": 14.5154, "category": "museum", "durationHours": 1, "costUSD": 11, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "City Centre", "blurb": "Noble family's 16th-century palace, still lived in, shown by a guide with its WWII shelter." },
+      { "id": "valletta-three-cities", "name": "The Three Cities", "lat": 35.8769, "lon": 14.5219, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "food", "architecture"], "neighborhood": "Birgu", "blurb": "Birgu, Senglea and Cospicua: fortified towns of narrow streets across the harbour." },
+      { "id": "valletta-mdina", "name": "Mdina", "lat": 35.8858, "lon": 14.4031, "category": "neighborhood", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "architecture", "romance"], "neighborhood": "Mdina", "blurb": "The \"Silent City\": a walled medieval capital on a hill, car-free and best at dusk." },
+      { "id": "valletta-hypogeum", "name": "Ħal Saflieni Hypogeum", "lat": 35.8696, "lon": 14.5068, "category": "landmark", "durationHours": 1, "costUSD": 37, "bestTime": "morning", "tags": ["history"], "neighborhood": "Paola", "blurb": "Underground necropolis of about 3000 BC carved into the rock; timed tickets, booked ahead." },
+      { "id": "valletta-hagar-qim", "name": "Ħaġar Qim and Mnajdra", "lat": 35.8278, "lon": 14.4422, "category": "landmark", "durationHours": 2, "costUSD": 10, "bestTime": "morning", "tags": ["history", "nature"], "neighborhood": "Qrendi", "blurb": "Megalithic temples of 3600 BC on a clifftop, older than the pyramids of Egypt." },
+      { "id": "valletta-blue-grotto", "name": "Blue Grotto", "lat": 35.8167, "lon": 14.45, "category": "nature", "durationHours": 1.5, "costUSD": 10, "bestTime": "morning", "tags": ["nature", "adventure", "photography"], "neighborhood": "Żurrieq", "blurb": "Sea caves lit blue on boat trips from Wied iż-Żurrieq, best on calm mornings." },
+      { "id": "valletta-marsaxlokk", "name": "Marsaxlokk", "lat": 35.8417, "lon": 14.5447, "category": "neighborhood", "durationHours": 2.5, "costUSD": 0, "bestTime": "morning", "tags": ["food", "photography"], "neighborhood": "Marsaxlokk", "blurb": "Fishing village of painted luzzu boats, with a big Sunday fish market." },
+      { "id": "valletta-mosta-rotunda", "name": "Mosta Rotunda", "lat": 35.9101, "lon": 14.4259, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "history"], "neighborhood": "Mosta", "blurb": "Church with one of Europe's largest unsupported domes, which a WWII bomb pierced without exploding." },
+      { "id": "valletta-ggantija", "name": "Ġgantija Temples", "lat": 36.0472, "lon": 14.2692, "category": "landmark", "durationHours": 1.5, "costUSD": 10, "bestTime": "morning", "tags": ["history"], "neighborhood": "Xagħra, Gozo", "blurb": "Neolithic temples on Gozo, among the oldest free-standing structures in the world." }
+    ],
+    "tips": [
+      "Valletta is compact and hilly, with stepped streets; the Barrakka Lift links the Grand Harbour to the Upper Barrakka Gardens.",
+      "Buses to Mdina, Mosta and the beaches leave from the Valletta terminus; ferries cross to Sliema and the Three Cities.",
+      "The Hypogeum and the temples need booking, sometimes weeks ahead in summer."
+    ]
+  }
+]

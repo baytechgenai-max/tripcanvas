@@ -1,0 +1,1109 @@
+{
+ "about": "Where each fact in the twenty cities, each the first in its country, added on 2026-12-21 by branch r16 came from (logs/2026-12-21-r16-countries.md), by the method of data/sources/2026-12-21-new-cities.json. Coordinates: the primary coordinates of the English Wikipedia article (looked up 50 titles to a request on the action API), or Wikidata P625 where the article has none or there is no English article; a sight with neither was left out. Climate: Open-Meteo Historical Weather API (ERA5 reanalysis) at the city centre, daily maximum temperature averaged per month over 2015-2024; rainy day = at least 1 mm of precipitation, mean days per month. Daily costs: the tiers of an anchor city already in the dataset, scaled by the World Bank price level of private consumption (PA.NUS.PRVT.PP / PA.NUS.FCRF, 2024) of the two countries (factor 1 within one country); the anchor tiers are themselves planning estimates. Sight costs and closing days: the sight's listing on English Wikivoyage (city, district or nearby-town page, read as wikitext at the stated revision; listedPrice is the listing's price field as written), converted to USD at the exchangerate-api.com open rates of 2026-12-21; a quote is used where the price is in the listing text or the page text rather than its price field; 0 for public places with no admission (free public place); otherwise an editorial estimate (estimate). A closing day is recorded only when the listing's hours apply all year. Many listings are old (listingLastEdit), so prices may have risen. Durations, best times, tags, taglines, blurbs and tips are editorial. Verification status per sight is in data/verification/.",
+ "sources": {
+  "priceLevelNote": "The World Bank has no 2024 value of PA.NUS.PRVT.PP for Argentina and Nepal, so the anchors of Montevideo (Santiago) and Kandy (Jaipur) were chosen in countries that have one. For Bulgaria the series is in euro while the exchange rate is in lev, so its factor was converted at the peg of 1.95583 lev per euro (price level 0.42; unconverted it would be 0.22).",
+  "climate": "https://open-meteo.com/en/docs/historical-weather-api",
+  "priceLevel": "https://api.worldbank.org/v2/indicator/PA.NUS.PRVT.PP",
+  "exchangeRate": "https://open.er-api.com/v6/latest/USD (exchangerate-api.com, Mon, 21 Dec 2026 00:02:31 +0000)"
+ },
+ "leftOut": {
+  "noCoordinates": [
+   "Riga Art Nouveau Museum (Riga)",
+   "Lara Bay (Paphos): no English Wikipedia article found",
+   "Mutrah Fort (Muscat)",
+   "Riyam Park (Muscat)",
+   "Cerro de la Cruz (Antigua Guatemala)",
+   "Santa Clara Convent (Antigua Guatemala)",
+   "San Jeronimo convent (Antigua Guatemala)",
+   "Plaza de Francia (Panama City)",
+   "Church of San Jose (Panama City)",
+   "Bahirawakanda Vihara Buddha Statue (Kandy)",
+   "Konigil paper mill (Samarkand)",
+   "Rukhobod Mausoleum (Samarkand)",
+   "Afrasiab (Samarkand): the article has no coordinates, so the Afrasiab Museum article stands for the site",
+   "Manila Bay (Manila): the article's point is in the middle of the bay, so Roxas Boulevard stands for the baywalk"
+  ],
+  "closed": [
+   "Tirana: National History Museum (Wikivoyage, edited 2020: closed for renovation until March 2028) and National Gallery of Arts (edited 2023: closed for renovation)",
+   "Bucharest: Curtea Veche museum (Wikivoyage: closed for renovation in 2018, status unknown)",
+   "Brussels: Royal Greenhouses of Laeken (open only a few weeks each spring)"
+  ],
+  "tooFar": [
+   "Muscat: Bimmah Sinkhole is 91 km from the centre, beyond the dataset's 90 km limit"
+  ],
+  "noSource": [
+   "Doha: 3-2-1 Qatar Olympic and Sports Museum (no listing or other source for its admission)"
+  ],
+  "trimmed": "Left out only to keep 12 to 16 sights a city: Marsh's Library (Dublin), Fort St Angelo (Valletta), Ivan Vazov National Theatre (Sofia), Malacanang Palace and the Las Pinas Bamboo Organ (Manila). No country-ranking trim was needed: each city is the only one of its country.",
+  "notStarted": [
+   "Luang Prabang (Laos) was re-checked on 2026-12-21: of 21 Wikipedia titles tried, only Wat Xieng Thong, Wat Mai Suwannaphumaham, Wat Manorom, Pak Ou Caves, Kuang Si Falls, Tat Sae Waterfalls, Mount Phou Si and the Royal Palace have coordinates (8 sights, below the 12 each city needs); Wat Wisunarath, Wat Aham, Haw Pha Bang and others have no article under the titles tried. Laos was not added."
+  ],
+  "pointNotTheSight": [
+   "Paphos Harbour (the only article, 'Paphos', is the town)",
+   "Knuckles Mountain Range (Kandy): Wikipedia's and Wikidata's points are 5.6 km apart"
+  ]
+ },
+ "cities": {
+  "dublin": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Dublin",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=53.35&longitude=-6.2603&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 9
+   },
+   "dailyCost": {
+    "anchor": "london",
+    "factor": 1.094
+   },
+   "sights": {
+    "dublin-trinity-college": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Trinity_College_Dublin",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Dublin",
+      "revision": 5447781,
+      "listing": "Trinity College",
+      "listingLastEdit": "2024-06-05",
+      "listedPrice": "Adults €26, conc €21, child €14-20",
+      "local": "26 EUR",
+      "note": "Book of Kells and Old Library"
+     }
+    },
+    "dublin-guinness-storehouse": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Guinness_Storehouse",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Dublin",
+      "revision": 5447781,
+      "listing": "Guinness Storehouse",
+      "listingLastEdit": "2024-06-06",
+      "listedPrice": "Adult €26, child €10",
+      "local": "26 EUR"
+     }
+    },
+    "dublin-dublin-castle": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Dublin_Castle",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Dublin",
+      "revision": 5447781,
+      "listing": "Dublin Castle",
+      "listingLastEdit": "2024-06-06",
+      "listedPrice": "Guided tour €12, apartments alone €8",
+      "local": "8 EUR",
+      "note": "state apartments; guided tour 12 EUR"
+     }
+    },
+    "dublin-st-patricks-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/St_Patrick's_Cathedral,_Dublin",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Dublin",
+      "revision": 5447781,
+      "listing": "St Patrick's Cathedral",
+      "listingLastEdit": "2024-06-06",
+      "listedPrice": "Adult €11.50, conc €9",
+      "local": "11.5 EUR"
+     }
+    },
+    "dublin-kilmainham-gaol": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kilmainham_Gaol",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Dublin",
+      "revision": 5447781,
+      "listing": "Kilmainham Gaol",
+      "listingLastEdit": "2024-06-06",
+      "listedPrice": "Adult €8, senior €6, child or student €4",
+      "local": "8 EUR"
+     }
+    },
+    "dublin-national-museum-archaeology": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Museum_of_Ireland_%E2%80%93_Archaeology",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Dublin",
+      "revision": 5447781,
+      "listing": "National Museum of Ireland - Archaeology",
+      "listingLastEdit": "2024-06-05",
+      "listedPrice": "Free",
+      "local": "0 EUR"
+     }
+    },
+    "dublin-temple-bar": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Temple_Bar,_Dublin",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dublin-phoenix-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Phoenix_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dublin-christ-church-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Christ_Church_Cathedral,_Dublin",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Dublin",
+      "revision": 5447781,
+      "listing": "Christ Church Cathedral",
+      "listingLastEdit": "2024-06-06",
+      "listedPrice": "Adult €11.50, conc €10, child €4",
+      "local": "11.5 EUR"
+     }
+    },
+    "dublin-ha-penny-bridge": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ha'penny_Bridge",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dublin-howth": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Howth",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dublin-glendalough": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Glendalough",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "visitor centre exhibition; the valley is free"
+     }
+    },
+    "dublin-newgrange": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Newgrange",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "guided tour from the Bru na Boinne visitor centre"
+     }
+    },
+    "dublin-st-stephens-green": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/St_Stephen's_Green",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dublin-chester-beatty": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Chester_Beatty_Library",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Dublin",
+      "revision": 5447781,
+      "listing": "Chester Beatty Library",
+      "listingLastEdit": "2024-06-06",
+      "listedPrice": "Donation €10",
+      "local": "0 EUR",
+      "note": "free; a 10 EUR donation is suggested"
+     }
+    },
+    "dublin-powerscourt": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Powerscourt_Estate",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Enniskerry",
+      "revision": 5401709,
+      "listing": "Powerscourt Gardens",
+      "listingLastEdit": "2024-06-21",
+      "listedPrice": "Adult €13.50, conc €11.50, child €5",
+      "local": "13.5 EUR",
+      "note": "gardens; waterfall 7.50 EUR extra"
+     }
+    }
+   }
+  },
+  "brussels": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Brussels",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=50.8467&longitude=4.3525&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 28
+   },
+   "dailyCost": {
+    "anchor": "amsterdam",
+    "factor": 1.014
+   },
+   "sights": {
+    "brussels-grand-place": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Grand-Place",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "brussels-manneken-pis": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Manneken_Pis",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "brussels-atomium": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Atomium",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Brussels/Heysel",
+      "revision": 5396033,
+      "listing": "Atomium",
+      "listingLastEdit": null,
+      "listedPrice": "Children of less than 6 years, coach drivers, disabled persons: free, children as from 6 years till 11 years: €2, adults: €12, teachers showing their teacher card: €9, children as from 12 till 18 years, students showing their student card and seniors (as from 65 years): €8",
+      "local": "12 EUR"
+     }
+    },
+    "brussels-royal-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Royal_Palace_of_Brussels",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Brussels/Pentagon",
+      "revision": 5466057,
+      "listing": "Royal Palace",
+      "listingLastEdit": "2017-10-04",
+      "listedPrice": "Free when open, from the National Holiday of 21 July until September. Closed otherwise",
+      "local": "0 EUR",
+      "note": "free only while open, 21 July to September"
+     }
+    },
+    "brussels-st-michael-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cathedral_of_St._Michael_and_St._Gudula",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Brussels/Pentagon",
+      "revision": 5466057,
+      "listing": "Cathedral of St. Michael and St. Gudula",
+      "listingLastEdit": "2018-05-17",
+      "listedPrice": "Free",
+      "local": "0 EUR"
+     }
+    },
+    "brussels-magritte-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Magritte_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Brussels/Pentagon",
+      "revision": 5466057,
+      "listing": "Musée Magritte Museum",
+      "listingLastEdit": null,
+      "listedPrice": "Standard rate: €8, Combi with Modern & Ancient Art Museum: €13, Students 18-25 years and school groups min. 12 pers.: €2. Audioguide: €4",
+      "local": "8 EUR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Brussels/Pentagon",
+      "revision": 5466057,
+      "listing": "Musée Magritte Museum",
+      "listingLastEdit": null,
+      "hours": "Tue-Sun 10:00-17:00 Wed until 29:00. Closed Mondays, Jan 1, 2nd Thu of Jan, May 1, Nov 1 and 11, Dec 25"
+     }
+    },
+    "brussels-royal-museums-fine-arts": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Royal_Museums_of_Fine_Arts_of_Belgium",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Brussels/Pentagon",
+      "revision": 5466057,
+      "listing": "Royal Museums of Fine Arts of Belgium",
+      "listingLastEdit": null,
+      "listedPrice": "€8.00 adults per museum or €13 combo ticket, €2.50 students/seniors/disabled visitors, €1.25 children 12-18, under 12 free. Also free on the first Wednesday afternoon of every month",
+      "local": "8 EUR",
+      "note": "one museum; combined ticket 13 EUR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Brussels/Pentagon",
+      "revision": 5466057,
+      "listing": "Royal Museums of Fine Arts of Belgium",
+      "listingLastEdit": null,
+      "hours": "Museum of Historical Art: Tue-Sun 10:00—12:00 and 13:00—17:00; Museum of Modern Art (Magritte Museum) Mar: Tue-Sun 10:00—13:00 and 14:00—17:00"
+     }
+    },
+    "brussels-galeries-saint-hubert": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Royal_Saint-Hubert_Galleries",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "brussels-comic-strip-center": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Belgian_Comic_Strip_Center",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Brussels/Pentagon",
+      "revision": 5466057,
+      "listing": "Belgian Comic Strip Centre",
+      "listingLastEdit": null,
+      "listedPrice": "€10 adults, €6 students/seniors",
+      "local": "10 EUR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Brussels/Pentagon",
+      "revision": 5466057,
+      "listing": "Belgian Comic Strip Centre",
+      "listingLastEdit": null,
+      "hours": "Tue-Sun 10:00—18:00"
+     }
+    },
+    "brussels-cinquantenaire": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cinquantenaire",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "brussels-mini-europe": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mini-Europe",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Brussels/West",
+      "revision": 5368261,
+      "listing": "Mini-Europe",
+      "listingLastEdit": null,
+      "listedPrice": "€12.90 Adults; €9.70 under 12",
+      "local": "12.9 EUR"
+     }
+    },
+    "brussels-sablon": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sablon,_Brussels",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "brussels-horta-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Horta_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Brussels/South",
+      "revision": 5457847,
+      "listing": "Horta Museum",
+      "listingLastEdit": null,
+      "listedPrice": "Adults €10, students/seniors €3.50, guided tours available by appointment",
+      "local": "10 EUR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Brussels/South",
+      "revision": 5457847,
+      "listing": "Horta Museum",
+      "listingLastEdit": null,
+      "hours": "Tue-Sun 14:00-17:30"
+     }
+    },
+    "brussels-musical-instruments-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Musical_Instruments_Museum,_Brussels",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Brussels/Pentagon",
+      "revision": 5466057,
+      "listing": "Musical Instruments Museum",
+      "listingLastEdit": null,
+      "listedPrice": "Adults €8; over 65 €6; under 26 €2",
+      "local": "8 EUR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Brussels/Pentagon",
+      "revision": 5466057,
+      "listing": "Musical Instruments Museum",
+      "listingLastEdit": null,
+      "hours": "Tue-Fri 09:30-16:45, Sat Sun 10:00-16:45"
+     }
+    },
+    "brussels-lions-mound": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lion's_Mound",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Waterloo",
+      "revision": 5237210,
+      "listing": "Waterloo Battlefield, Lion's Mound",
+      "listingLastEdit": "2020-07-05",
+      "listedPrice": "€16/adult, €15/concession, €8/youth, children free, +€2 for activities",
+      "local": "16 EUR",
+      "note": "combined ticket"
+     }
+    },
+    "brussels-law-courts": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Palace_of_Justice,_Brussels",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "riga": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Riga",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=56.9489&longitude=24.1064&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 16
+   },
+   "dailyCost": {
+    "anchor": "tallinn",
+    "factor": 0.825
+   },
+   "sights": {
+    "riga-old-riga": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1026415",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "riga-riga-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Riga_Cathedral",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "cathedral entry"
+     }
+    },
+    "riga-house-of-the-blackheads": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/House_of_the_Blackheads_(Riga)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Vecr%C4%ABga",
+      "revision": 5464978,
+      "listing": "House of the Blackheads",
+      "listingLastEdit": "2017-06-27",
+      "listedPrice": "€7, €1.50 students",
+      "local": "7 EUR"
+     }
+    },
+    "riga-freedom-monument": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Freedom_Monument",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "riga-central-market": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Riga_Central_Market",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "riga-st-peters-church": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/St._Peter's_Church,_Riga",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Vecr%C4%ABga",
+      "revision": 5464978,
+      "listing": "St. Peter's Church",
+      "listingLastEdit": "2017-06-27",
+      "listedPrice": "Adults €3, students €2, students (school age) €1",
+      "local": "3 EUR",
+      "note": "church; the tower lift costs more"
+     }
+    },
+    "riga-three-brothers": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Three_Brothers,_Riga",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "riga-powder-tower": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Powder_Tower,_Riga",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "war museum in the tower"
+     }
+    },
+    "riga-alberta-iela": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Albert_Street,_Riga",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "riga-national-art-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Latvian_National_Museum_of_Art",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Vecr%C4%ABga",
+      "revision": 5464978,
+      "listing": "Latvian National Museum of Art",
+      "listingLastEdit": "2017-06-27",
+      "listedPrice": "Adults €6; students, seniors €3",
+      "local": "6 EUR"
+     }
+    },
+    "riga-riga-castle": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Riga_Castle",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "castle museums"
+     }
+    },
+    "riga-ethnographic-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/The_Ethnographic_Open-Air_Museum_of_Latvia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "riga-jurmala": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/J%C5%ABrmala",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "riga-occupation-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museum_of_the_Occupation_of_Latvia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Vecr%C4%ABga",
+      "revision": 5464978,
+      "listing": "Museum of the Occupation of Latvia",
+      "listingLastEdit": "2025-09-07",
+      "listedPrice": "€8",
+      "local": "8 EUR"
+     }
+    },
+    "riga-turaida-castle": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Turaida_Castle",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Sigulda",
+      "revision": 5418182,
+      "listing": "Turaida Castle",
+      "listingLastEdit": null,
+      "listedPrice": "€6/3.50 (summer/winter)",
+      "local": "6 EUR"
+     }
+    },
+    "riga-academy-of-sciences": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Latvian_Academy_of_Sciences",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Riga_Centrs",
+      "revision": 5464996,
+      "listing": "Latvian Academy of Sciences",
+      "listingLastEdit": null,
+      "listedPrice": "Entry to the 17th-floor terrace: €6 (cash only)",
+      "local": "6 EUR",
+      "note": "terrace on the 17th floor, May to September"
+     }
+    }
+   }
+  },
+  "vilnius": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Vilnius",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=54.6872&longitude=25.28&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 103
+   },
+   "dailyCost": {
+    "anchor": "tallinn",
+    "factor": 0.815
+   },
+   "sights": {
+    "vilnius-old-town": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Vilnius_Old_Town",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "vilnius-gediminas-tower": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Gediminas's_Tower",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Vilnius",
+      "revision": 5461329,
+      "listing": "Gediminas Castle",
+      "listingLastEdit": "2023-02-07",
+      "listedPrice": "Tower adult €8, conc or child €4",
+      "local": "8 EUR"
+     }
+    },
+    "vilnius-vilnius-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Vilnius_Cathedral",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "vilnius-gate-of-dawn": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Gate_of_Dawn",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "vilnius-st-annes-church": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Church_of_St._Anne,_Vilnius",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "vilnius-vilnius-university": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Vilnius_University",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Vilnius",
+      "revision": 5461329,
+      "listing": "Vilnius University",
+      "listingLastEdit": "2023-02-08",
+      "listedPrice": "Adult €2, child or conc €1",
+      "local": "2 EUR",
+      "note": "university museum and courtyards"
+     }
+    },
+    "vilnius-uzupis": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/U%C5%BEupis",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "vilnius-trakai-castle": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Trakai_Island_Castle",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Trakai",
+      "revision": 5420459,
+      "listing": "Trakai Island Castle",
+      "listingLastEdit": "2025-10-24",
+      "listedPrice": "Adult €12, student or senior €6 (Oct-Apr €10/5)",
+      "local": "12 EUR"
+     }
+    },
+    "vilnius-three-crosses": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Three_Crosses",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "vilnius-grand-dukes-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Palace_of_the_Grand_Dukes_of_Lithuania",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Vilnius",
+      "revision": 5461329,
+      "listing": "Palace of the Grand Dukes of Lithuania",
+      "listingLastEdit": "2023-02-07",
+      "listedPrice": "Adults €10.50, conc or child €5.25",
+      "local": "10.5 EUR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Vilnius",
+      "revision": 5461329,
+      "listing": "Palace of the Grand Dukes of Lithuania",
+      "listingLastEdit": "2023-02-07",
+      "hours": "Tue–Sat 10:00–18:00, Sun 10:00-16:00"
+     }
+    },
+    "vilnius-sts-peter-paul": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Church_of_Sts._Peter_and_Paul,_Vilnius",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "vilnius-tv-tower": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Vilnius_TV_Tower",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Vilnius",
+      "revision": 5461329,
+      "listing": "Vilnius TV tower",
+      "listingLastEdit": "2023-02-10",
+      "listedPrice": "Adult €11",
+      "local": "11 EUR"
+     }
+    },
+    "vilnius-kernave": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kernav%C4%97",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "museum; the hillforts are free"
+     }
+    },
+    "vilnius-museum-genocide-victims": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museum_of_Occupations_and_Freedom_Fights",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Vilnius",
+      "revision": 5461329,
+      "listing": "Museum of Occupations and Freedom Fights",
+      "listingLastEdit": "2023-02-09",
+      "listedPrice": "Adult €6, child or conc €3",
+      "local": "6 EUR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Vilnius",
+      "revision": 5461329,
+      "listing": "Museum of Occupations and Freedom Fights",
+      "listingLastEdit": "2023-02-09",
+      "hours": "Wed-Sat 10:00-18:00, Sun 10:00-17:00"
+     }
+    },
+    "vilnius-rasos-cemetery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Rasos_Cemetery",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "vilnius-pilies-street": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Pilies_Street",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "valletta": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Valletta",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=35.8983&longitude=14.5125&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 55
+   },
+   "dailyCost": {
+    "anchor": "lisbon",
+    "factor": 1.045
+   },
+   "sights": {
+    "valletta-st-johns-co-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/St_John's_Co-Cathedral",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Valletta",
+      "revision": 5421062,
+      "listing": "St. John's Co Cathedral",
+      "listingLastEdit": "2025-07-25",
+      "listedPrice": "€15 for adults (includes an audio guide) — buy online to skip the queue for tickets",
+      "local": "15 EUR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Valletta",
+      "revision": 5421062,
+      "listing": "St. John's Co Cathedral",
+      "listingLastEdit": "2025-07-25",
+      "hours": "Mon-Sat 09:00-16:45, last entry 16:15; closed Sun and holidays"
+     }
+    },
+    "valletta-upper-barrakka-gardens": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Upper_Barrakka_Gardens",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "valletta-grandmasters-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Grandmaster's_Palace,_Valletta",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Valletta",
+      "revision": 5421062,
+      "listing": "Palace of the Grand Masters",
+      "listingLastEdit": "2025-02-16",
+      "listedPrice": "Adults €12, senior (60+) or youth (12-17) €10, child (6-11) €8",
+      "local": "12 EUR"
+     }
+    },
+    "valletta-archaeology-museum": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q2898298",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Valletta",
+      "revision": 5421062,
+      "listing": "The National Museum of Archaeology",
+      "listingLastEdit": "2018-03-05",
+      "listedPrice": "€5.00",
+      "local": "5 EUR"
+     }
+    },
+    "valletta-fort-st-elmo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fort_Saint_Elmo",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Valletta",
+      "revision": 5421062,
+      "listing": "Fort St. Elmo",
+      "listingLastEdit": "2018-03-05",
+      "listedPrice": "€10",
+      "local": "10 EUR"
+     }
+    },
+    "valletta-lower-barrakka-gardens": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lower_Barrakka_Gardens",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "valletta-manoel-theatre": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q576800",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "guided visit"
+     }
+    },
+    "valletta-casa-rocca-piccola": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Casa_Rocca_Piccola",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "guided visit"
+     }
+    },
+    "valletta-three-cities": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Three_Cities_(Malta)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "valletta-mdina": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mdina",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "valletta-hypogeum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/%C4%A6al_Saflieni_Hypogeum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Valletta",
+      "revision": 5421062,
+      "listing": "Hal Saflieni Hypogeum",
+      "listingLastEdit": "2024-12-26",
+      "listedPrice": "€35 in advance (€20 for seniors 60+), €50 for \"last minute\" tickets, if available",
+      "local": "35 EUR"
+     }
+    },
+    "valletta-hagar-qim": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/%C4%A6a%C4%A1ar_Qim",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "temples and visitor centre"
+     }
+    },
+    "valletta-blue-grotto": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Blue_Grotto_(Malta)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "boat trip from the quay"
+     }
+    },
+    "valletta-marsaxlokk": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Marsaxlokk",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "valletta-mosta-rotunda": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Rotunda_of_Mosta",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "valletta-ggantija": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/%C4%A0gantija",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  }
+ }
+}

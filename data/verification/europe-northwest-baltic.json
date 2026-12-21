@@ -1,0 +1,562 @@
+[
+  {
+    "id": "dublin-trinity-college",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Trinity_College_Dublin",
+    "note": "Wikipedia 'Trinity College Dublin' gives 53.3444, -6.2577, about 0 m from the file point; Wikidata Q258464: collegiate university, nonprofit organization; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dublin-guinness-storehouse",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Guinness_Storehouse",
+    "note": "Wikipedia 'Guinness Storehouse' gives 53.3419, -6.2867, about 5 m from the file point; Wikidata Q261012: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dublin-dublin-castle",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dublin_Castle",
+    "note": "Wikipedia 'Dublin Castle' gives 53.3429, -6.2675, about 0 m from the file point; Wikidata Q742767: castle; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dublin-st-patricks-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/St_Patrick's_Cathedral,_Dublin",
+    "note": "Wikipedia 'St Patrick's Cathedral, Dublin' gives 53.3394, -6.2714, about 5 m from the file point; Wikidata Q846365: Anglican or Episcopal cathedral, nonprofit organization; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dublin-kilmainham-gaol",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kilmainham_Gaol",
+    "note": "Wikipedia 'Kilmainham Gaol' gives 53.3417, -6.3094, about 5 m from the file point; Wikidata Q1049842: prison, defunct prison, prison museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dublin-national-museum-archaeology",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Museum_of_Ireland_%E2%80%93_Archaeology",
+    "note": "Wikipedia 'National Museum of Ireland – Archaeology' gives 53.3403, -6.255, about 0 m from the file point; Wikidata Q6974473: national museum, military museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dublin-temple-bar",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Temple_Bar,_Dublin",
+    "note": "Wikipedia 'Temple Bar, Dublin' gives 53.3456, -6.2628, about 5 m from the file point; Wikidata Q920229: neighborhood, district, administrative region; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "dublin-phoenix-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q377937",
+    "note": "Wikidata Q377937 (P625, for Wikipedia 'Phoenix Park') gives 53.3558, -6.3298, about 470 m from the file point; Wikidata Q377937: park; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "dublin-christ-church-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Christ_Church_Cathedral,_Dublin",
+    "note": "Wikipedia 'Christ Church Cathedral, Dublin' gives 53.3431, -6.2714, about 5 m from the file point; Wikidata Q1067803: Anglican or Episcopal cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dublin-ha-penny-bridge",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ha'penny_Bridge",
+    "note": "Wikipedia 'Ha'penny Bridge' gives 53.3461, -6.263, about 0 m from the file point; Wikidata Q1034624: footbridge; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dublin-howth",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Howth",
+    "note": "Wikipedia 'Howth' gives 53.386, -6.066, about 0 m from the file point; Wikidata Q434165: suburb; Wikidata P625 is 470 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "dublin-glendalough",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Glendalough",
+    "note": "Wikipedia 'Glendalough' gives 53.0103, -6.3275, about 0 m from the file point; Wikidata Q691153: monastery, U-shaped valley, abbey; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "dublin-newgrange",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Newgrange",
+    "note": "Wikipedia 'Newgrange' gives 53.6947, -6.4756, about 5 m from the file point; Wikidata Q339503: Irish passage tomb, tomb; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dublin-st-stephens-green",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/St_Stephen's_Green",
+    "note": "Wikipedia 'St Stephen's Green' gives 53.3381, -6.2592, about 5 m from the file point; Wikidata Q1432605: urban park; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "dublin-chester-beatty",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Chester_Beatty_Library",
+    "note": "Wikipedia 'Chester Beatty Library' gives 53.342, -6.267, about 0 m from the file point; Wikidata Q391976: library, art museum, nonprofit organization; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "dublin-powerscourt",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Powerscourt_Estate",
+    "note": "Wikipedia 'Powerscourt Estate' gives 53.1847, -6.1869, about 5 m from the file point; Wikidata Q25840: estate; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "brussels-grand-place",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Grand-Place",
+    "note": "Wikipedia 'Grand-Place' gives 50.8467, 4.3525, about 5 m from the file point; Wikidata Q215429: grand place; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "brussels-manneken-pis",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Manneken_Pis",
+    "note": "Wikipedia 'Manneken Pis' gives 50.845, 4.35, about 0 m from the file point; Wikidata Q152072: sculpture, heritage site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "brussels-atomium",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Atomium",
+    "note": "Wikipedia 'Atomium' gives 50.8947, 4.3411, about 5 m from the file point; Wikidata Q180901: architectural landmark; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "brussels-royal-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Royal_Palace_of_Brussels",
+    "note": "Wikipedia 'Royal Palace of Brussels' gives 50.8417, 4.3622, about 5 m from the file point; Wikidata Q635307: royal palace; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "brussels-st-michael-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cathedral_of_St._Michael_and_St._Gudula",
+    "note": "Wikipedia 'Cathedral of St. Michael and St. Gudula' gives 50.8478, 4.3603, about 5 m from the file point; Wikidata Q269654: co-cathedral, church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "brussels-magritte-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Magritte_Museum",
+    "note": "Wikipedia 'Magritte Museum' gives 50.8419, 4.3586, about 5 m from the file point; Wikidata Q943581: biographical museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "brussels-royal-museums-fine-arts",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Royal_Museums_of_Fine_Arts_of_Belgium",
+    "note": "Wikipedia 'Royal Museums of Fine Arts of Belgium' gives 50.8417, 4.3582, about 5 m from the file point; Wikidata Q377500: Federal Scientific Institute, art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "brussels-galeries-saint-hubert",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Royal_Saint-Hubert_Galleries",
+    "note": "Wikipedia 'Royal Saint-Hubert Galleries' gives 50.8475, 4.355, about 0 m from the file point; Wikidata Q1491935: shopping center; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "brussels-comic-strip-center",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Belgian_Comic_Strip_Center",
+    "note": "Wikipedia 'Belgian Comic Strip Center' gives 50.8511, 4.36, about 0 m from the file point; Wikidata Q815542: comics museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "brussels-cinquantenaire",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cinquantenaire",
+    "note": "Wikipedia 'Cinquantenaire' (Wikipedia redirects 'Cinquantenaire Park' here) gives 50.8406, 4.3928, about 5 m from the file point; Wikidata Q1101790: urban park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "brussels-mini-europe",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mini-Europe",
+    "note": "Wikipedia 'Mini-Europe' gives 50.8939, 4.3389, about 0 m from the file point; Wikidata Q1067006: miniature park; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "brussels-sablon",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sablon,_Brussels",
+    "note": "Wikipedia 'Sablon, Brussels' gives 50.84, 4.3561, about 0 m from the file point; Wikidata Q949445: neighborhood; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "brussels-horta-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Horta_Museum",
+    "note": "Wikipedia 'Horta Museum' gives 50.8242, 4.3547, about 5 m from the file point; Wikidata Q1995367: architectural museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "brussels-musical-instruments-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Musical_Instruments_Museum,_Brussels",
+    "note": "Wikipedia 'Musical Instruments Museum, Brussels' gives 50.8428, 4.3589, about 5 m from the file point; Wikidata Q1131318: musical instrument museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "brussels-lions-mound",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lion's_Mound",
+    "note": "Wikipedia 'Lion's Mound' gives 50.6783, 4.4047, about 5 m from the file point; Wikidata Q31985: artificial hill; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "brussels-law-courts",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Palace_of_Justice,_Brussels",
+    "note": "Wikipedia 'Palace of Justice, Brussels' (Wikipedia redirects 'Palais de Justice (Brussels)' here) gives 50.8367, 4.3517, about 5 m from the file point; Wikidata Q850537: courthouse; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "riga-old-riga",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1026415",
+    "note": "Wikidata Q1026415 (P625, for Wikipedia 'Vecrīga') (Wikipedia redirects 'Old Riga' here) gives 56.9485, 24.1082, about 0 m from the file point; Wikidata Q1026415: old town, urban area; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "riga-riga-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Riga_Cathedral",
+    "note": "Wikipedia 'Riga Cathedral' gives 56.9492, 24.1044, about 5 m from the file point; Wikidata Q1133059: cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "riga-house-of-the-blackheads",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/House_of_the_Blackheads_(Riga)",
+    "note": "Wikipedia 'House of the Blackheads (Riga)' gives 56.9472, 24.1069, about 5 m from the file point; Wikidata Q74736: building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "riga-freedom-monument",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Freedom_Monument",
+    "note": "Wikipedia 'Freedom Monument' gives 56.9514, 24.1131, about 5 m from the file point; Wikidata Q337179: monument; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "riga-central-market",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Riga_Central_Market",
+    "note": "Wikipedia 'Riga Central Market' gives 56.9437, 24.1149, about 0 m from the file point; Wikidata Q190670: market hall; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "riga-st-peters-church",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/St._Peter's_Church,_Riga",
+    "note": "Wikipedia 'St. Peter's Church, Riga' gives 56.9475, 24.1094, about 5 m from the file point; Wikidata Q727809: church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "riga-three-brothers",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Three_Brothers,_Riga",
+    "note": "Wikipedia 'Three Brothers, Riga' gives 56.9503, 24.1043, about 0 m from the file point; Wikidata Q282196: building complex; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "riga-powder-tower",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Powder_Tower,_Riga",
+    "note": "Wikipedia 'Powder Tower, Riga' gives 56.9513, 24.1087, about 0 m from the file point; Wikidata Q186097: tower; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "riga-alberta-iela",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Albert_Street,_Riga",
+    "note": "Wikipedia 'Albert Street, Riga' (Wikipedia redirects 'Alberta iela' here) gives 56.959, 24.1097, about 5 m from the file point; Wikidata Q2687278: street; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "riga-national-art-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Latvian_National_Museum_of_Art",
+    "note": "Wikipedia 'Latvian National Museum of Art' gives 56.9558, 24.1131, about 5 m from the file point; Wikidata Q1370465: art museum, national museum; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "riga-riga-castle",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Riga_Castle",
+    "note": "Wikipedia 'Riga Castle' gives 56.951, 24.1006, about 5 m from the file point; Wikidata Q322183: castle; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "riga-ethnographic-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/The_Ethnographic_Open-Air_Museum_of_Latvia",
+    "note": "Wikipedia 'The Ethnographic Open-Air Museum of Latvia' gives 56.9947, 24.27, about 0 m from the file point; Wikidata Q2622671: ethnographic museum; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "riga-jurmala",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/J%C5%ABrmala",
+    "note": "Wikipedia 'Jūrmala' gives 56.9681, 23.7703, about 5 m from the file point; Wikidata Q178382: state city of Latvia, resort town, city under state jurisdiction in Latvia; Wikidata P625 is 1.7 km from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "riga-occupation-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museum_of_the_Occupation_of_Latvia",
+    "note": "Wikipedia 'Museum of the Occupation of Latvia' gives 56.9471, 24.1064, about 0 m from the file point; Wikidata Q1586390: history museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "riga-turaida-castle",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Turaida_Castle",
+    "note": "Wikipedia 'Turaida Castle' gives 57.1822, 24.8503, about 5 m from the file point; Wikidata Q2075107: castle; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "riga-academy-of-sciences",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Latvian_Academy_of_Sciences",
+    "note": "Wikipedia 'Latvian Academy of Sciences' gives 56.9433, 24.1219, about 0 m from the file point; Wikidata Q1615464: academy of sciences; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "vilnius-old-town",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Vilnius_Old_Town",
+    "note": "Wikipedia 'Vilnius Old Town' gives 54.6867, 25.2931, about 5 m from the file point; Wikidata Q445649: old town, neighborhood of Vilnius; Wikidata P625 is 725 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "vilnius-gediminas-tower",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Gediminas's_Tower",
+    "note": "Wikipedia 'Gediminas's Tower' (Wikipedia redirects 'Gediminas' Tower' here) gives 54.6867, 25.2907, about 0 m from the file point; Wikidata Q1497616: castle; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "vilnius-vilnius-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Vilnius_Cathedral",
+    "note": "Wikipedia 'Vilnius Cathedral' gives 54.6858, 25.2878, about 5 m from the file point; Wikidata Q1281237: cathedral, minor basilica; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "vilnius-gate-of-dawn",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Gate_of_Dawn",
+    "note": "Wikipedia 'Gate of Dawn' gives 54.6743, 25.2895, about 5 m from the file point; Wikidata Q937212: city gate; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "vilnius-st-annes-church",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Church_of_St._Anne,_Vilnius",
+    "note": "Wikipedia 'Church of St. Anne, Vilnius' gives 54.6831, 25.2933, about 5 m from the file point; Wikidata Q937290: church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "vilnius-vilnius-university",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Vilnius_University",
+    "note": "Wikipedia 'Vilnius University' gives 54.6825, 25.2872, about 0 m from the file point; Wikidata Q658192: public university, open-access publisher, business; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "vilnius-uzupis",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/U%C5%BEupis",
+    "note": "Wikipedia 'Užupis' gives 54.6806, 25.2969, about 5 m from the file point; Wikidata Q945499: neighborhood of Vilnius, micronation; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "vilnius-trakai-castle",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Trakai_Island_Castle",
+    "note": "Wikipedia 'Trakai Island Castle' gives 54.6525, 24.9331, about 5 m from the file point; Wikidata Q1482013: castle; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "vilnius-three-crosses",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Three_Crosses",
+    "note": "Wikipedia 'Three Crosses' (Wikipedia redirects 'Hill of Three Crosses' here) gives 54.6867, 25.2976, about 0 m from the file point; Wikidata Q83238: monument; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "vilnius-grand-dukes-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Palace_of_the_Grand_Dukes_of_Lithuania",
+    "note": "Wikipedia 'Palace of the Grand Dukes of Lithuania' gives 54.6862, 25.289, about 0 m from the file point; Wikidata Q1284847: palace; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "vilnius-sts-peter-paul",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Church_of_Sts._Peter_and_Paul,_Vilnius",
+    "note": "Wikipedia 'Church of Sts. Peter and Paul, Vilnius' gives 54.6942, 25.3064, about 5 m from the file point; Wikidata Q1283798: church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "vilnius-tv-tower",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Vilnius_TV_Tower",
+    "note": "Wikipedia 'Vilnius TV Tower' gives 54.6872, 25.2147, about 5 m from the file point; Wikidata Q1407353: television tower; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "vilnius-kernave",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Kernavė' gives 54.8833, 24.85, about 5 m from the file point; Wikidata Q215315: castle, town, hillfort; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Kernavė, Vilnius\") found no object that names this sight with a matching kind; turned down: 'Kernavė' (boundary=administrative): not a kind of nature."
+  },
+  {
+    "id": "vilnius-museum-genocide-victims",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museum_of_Occupations_and_Freedom_Fights",
+    "note": "Wikipedia 'Museum of Occupations and Freedom Fights' gives 54.6881, 25.2711, about 5 m from the file point; Wikidata Q323860: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "vilnius-rasos-cemetery",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Rasos_Cemetery",
+    "note": "Wikipedia 'Rasos Cemetery' gives 54.6683, 25.3044, about 5 m from the file point; Wikidata Q340065: cemetery; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "vilnius-pilies-street",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pilies_Street",
+    "note": "Wikipedia 'Pilies Street' gives 54.6844, 25.2892, about 5 m from the file point; Wikidata Q1988894: street; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "valletta-st-johns-co-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/St_John's_Co-Cathedral",
+    "note": "Wikipedia 'St John's Co-Cathedral' gives 35.8978, 14.5128, about 5 m from the file point; Wikidata Q613619: cathedral, church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "valletta-upper-barrakka-gardens",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Upper_Barrakka_Gardens",
+    "note": "Wikipedia 'Upper Barrakka Gardens' gives 35.8947, 14.5122, about 5 m from the file point; Wikidata Q7898477: garden; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "valletta-grandmasters-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Grandmaster's_Palace,_Valletta",
+    "note": "Wikipedia 'Grandmaster's Palace, Valletta' gives 35.8986, 14.5142, about 5 m from the file point; Wikidata Q1368885: palace; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "valletta-archaeology-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2898298",
+    "note": "Wikidata Q2898298 (P625, for Wikipedia 'National Museum of Archaeology, Malta') gives 35.8975, 14.5113, about 5 m from the file point; Wikidata Q2898298: archaeological museum, museum, art exhibition; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "valletta-fort-st-elmo",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fort_Saint_Elmo",
+    "note": "Wikipedia 'Fort Saint Elmo' gives 35.902, 14.5188, about 0 m from the file point; Wikidata Q1438745: star fort, military museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "valletta-lower-barrakka-gardens",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lower_Barrakka_Gardens",
+    "note": "Wikipedia 'Lower Barrakka Gardens' gives 35.8975, 14.5178, about 0 m from the file point; Wikidata Q1297377: park; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "valletta-manoel-theatre",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q576800",
+    "note": "Wikidata Q576800 (P625, for Wikipedia 'Manoel Theatre') gives 35.8998, 14.5128, about 5 m from the file point; Wikidata Q576800: theatre building, opera house, movie theater; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "valletta-casa-rocca-piccola",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Casa_Rocca_Piccola",
+    "note": "Wikipedia 'Casa Rocca Piccola' gives 35.8999, 14.5154, about 5 m from the file point; Wikidata Q2044132: palace, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "valletta-three-cities",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Three_Cities_(Malta)",
+    "note": "Wikipedia 'Three Cities (Malta)' gives 35.8769, 14.5219, about 5 m from the file point; Wikidata Q680230: human settlement; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "valletta-mdina",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mdina",
+    "note": "Wikipedia 'Mdina' gives 35.8858, 14.4031, about 5 m from the file point; Wikidata Q207277: local council of Malta; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "valletta-hypogeum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/%C4%A6al_Saflieni_Hypogeum",
+    "note": "Wikipedia 'Ħal Saflieni Hypogeum' gives 35.8696, 14.5068, about 0 m from the file point; Wikidata Q755514: archaeological site, hypogeum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "valletta-hagar-qim",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/%C4%A6a%C4%A1ar_Qim",
+    "note": "Wikipedia 'Ħaġar Qim' gives 35.8278, 14.4422, about 5 m from the file point; Wikidata Q343053: megalith, archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "valletta-blue-grotto",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q882491",
+    "note": "Wikidata Q882491 (P625, for Wikipedia 'Blue Grotto (Malta)') gives 35.8214, 14.4567, about 795 m from the file point; Wikidata Q882491: sea cave; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "valletta-marsaxlokk",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Marsaxlokk",
+    "note": "Wikipedia 'Marsaxlokk' gives 35.8417, 14.5447, about 5 m from the file point; Wikidata Q781921: village; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "valletta-mosta-rotunda",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Rotunda_of_Mosta",
+    "note": "Wikipedia 'Rotunda of Mosta' gives 35.9101, 14.4259, about 0 m from the file point; Wikidata Q153816: rotunda, church building, minor basilica; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "valletta-ggantija",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/%C4%A0gantija",
+    "note": "Wikipedia 'Ġgantija' (Wikipedia redirects 'Ġgantija Temples' here) gives 36.0472, 14.2692, about 5 m from the file point; Wikidata Q216862: temple, archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  }
+]

@@ -139,7 +139,7 @@ test('an unknown place in a known country is not swapped for another city', () =
 });
 
 test('real places the dataset lacks are not read as typos of covered cities', () => {
-  for (const q of ['Siena', 'Sienna', 'Paros', 'Dublin', 'Zurich', 'Kobe', 'Ibiza', 'Braga', 'Sofia', 'Chinatown', 'Xian', 'Yangon', 'Udaipur']) {
+  for (const q of ['Siena', 'Sienna', 'Paros', 'Bologna', 'Zurich', 'Kobe', 'Ibiza', 'Braga', 'Gdansk', 'Chinatown', 'Xian', 'Yangon', 'Udaipur']) {
     const r = resolveDestination(q, dests);
     assert.equal(r.match, undefined, `${q} resolved to ${r.match?.id} via ${r.via}`);
   }
