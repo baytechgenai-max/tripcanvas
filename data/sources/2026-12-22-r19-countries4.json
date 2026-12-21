@@ -1,0 +1,1082 @@
+{
+ "about": "Where each fact in the 5 cities, each the first in its country, added on 2026-12-22 by branch r19/trip-countries4 came from (logs/2026-12-22-r19-countries4.md), by the same method as data/sources/2026-12-22-r19-countries3.json (and data/sources/2026-12-21-r16-countries2.json). Coordinates: the primary coordinates of the English Wikipedia article (looked up 50 titles to a request on the action API), or Wikidata P625 where the article has none or there is no English article; a sight with neither was left out. Climate: Open-Meteo Historical Weather API (ERA5 reanalysis) at the city centre, daily maximum temperature averaged per month over 2015-2024; rainy day = at least 1 mm of precipitation, mean days per month. Daily costs: the tiers of an anchor city already in the dataset, scaled by the World Bank price level of private consumption (PA.NUS.PRVT.PP / PA.NUS.FCRF, 2024) of the two countries (factor 1 within one country); the anchor tiers are themselves planning estimates. Sight costs and closing days: the sight's listing on English Wikivoyage (city, district or nearby-town page, read as wikitext at the stated revision; listedPrice is the listing's price field as written), converted to USD at the exchangerate-api.com open rates of 2026-12-21; a quote is used where the price is in the listing text or the page text rather than its price field; 0 for public places with no admission (free public place); otherwise an editorial estimate (estimate). A closing day is recorded only when the listing's hours apply all year. Many listings are old (listingLastEdit), so prices may have risen. Durations, best times, tags, taglines, blurbs and tips are editorial. Verification status per sight is in data/verification/.",
+ "sources": {
+  "priceLevelNote": "Every country here has a 2024 value of PA.NUS.PRVT.PP and PA.NUS.FCRF in the World Bank series. Nepal has no 2024 value of PA.NUS.PRVT.PP, so Thimphu was scaled from Jaipur (India) rather than Kathmandu. The tiers for Thimphu do not include the Bhutanese Sustainable Development Fee that most visitors pay per night (see the city tips).",
+  "climate": "https://open-meteo.com/en/docs/historical-weather-api",
+  "priceLevel": "https://api.worldbank.org/v2/indicator/PA.NUS.PRVT.PP",
+  "exchangeRate": "https://open.er-api.com/v6/latest/USD (exchangerate-api.com, Mon, 21 Dec 2026 00:02:31 +0000)"
+ },
+ "leftOut": {
+  "about": "Candidate Wikipedia titles that were looked up and not used: no article or no coordinates, or too far from the city centre. Candidates not used for other reasons (duplicates, a different place with the same name, a district instead of a sight, or only trimmed to keep 16) are not listed.",
+  "noCoordinates": [
+   "National Memorial Chorten (thimphu): no English Wikipedia article under this title",
+   "Chele La (thimphu): no English Wikipedia article under this title",
+   "Centenary Farmers Market (thimphu): no English Wikipedia article under this title",
+   "Pangri Zampa (thimphu): no English Wikipedia article under this title",
+   "Dzongdrakha (thimphu): no English Wikipedia article under this title",
+   "Haa Valley (thimphu): no English Wikipedia article under this title",
+   "National Institute of Zorig Chusum (thimphu): no English Wikipedia article under this title",
+   "Khamsum Yulley Namgyal Chorten (thimphu): the article has no coordinates and Wikidata has none",
+   "Punakha Suspension Bridge (thimphu): no English Wikipedia article under this title",
+   "Ta Dzong (thimphu): no English Wikipedia article under this title",
+   "Dumtse Lhakhang (thimphu): no English Wikipedia article under this title",
+   "Zuri Dzong (thimphu): no English Wikipedia article under this title",
+   "Lungchutse (thimphu): no English Wikipedia article under this title",
+   "Kyrgyz National Historical Museum (bishkek): no English Wikipedia article under this title",
+   "State Historical Museum (Kyrgyzstan) (bishkek): no English Wikipedia article under this title",
+   "Victory Square (Bishkek) (bishkek): no English Wikipedia article under this title",
+   "Panfilov Park (bishkek): no English Wikipedia article under this title",
+   "Oak Park (Bishkek) (bishkek): no English Wikipedia article under this title",
+   "Kyrgyz National Museum of Fine Arts (bishkek): no English Wikipedia article under this title",
+   "Chong-Kemin National Park (bishkek): no English Wikipedia article under this title",
+   "Issyk-Ata (bishkek): no English Wikipedia article under this title",
+   "Frunze House-Museum (bishkek): no English Wikipedia article under this title",
+   "Kyrgyz National Opera and Ballet Theatre (bishkek): no English Wikipedia article under this title",
+   "Erkindik Boulevard (bishkek): no English Wikipedia article under this title",
+   "Holy Resurrection Cathedral, Bishkek (bishkek): no English Wikipedia article under this title",
+   "Imam Sarakhsi Central Mosque (bishkek): no English Wikipedia article under this title",
+   "Chüy Avenue (bishkek): no English Wikipedia article under this title",
+   "Konorchek Canyon (bishkek): no English Wikipedia article under this title",
+   "Krasnaya Rechka (bishkek): the article has no coordinates and Wikidata has none",
+   "Toktogul Satylganov Philharmonic (bishkek): no English Wikipedia article under this title",
+   "Kashka-Suu (bishkek): the article has no coordinates and Wikidata has none",
+   "Chunkurchak (bishkek): no English Wikipedia article under this title",
+   "Ak-Sai Glacier (bishkek): no English Wikipedia article under this title",
+   "Kyrgyz State Museum of Fine Arts (bishkek): no English Wikipedia article under this title",
+   "Bishkek Railway Station (bishkek): no English Wikipedia article under this title",
+   "Manas (statue) (bishkek): no English Wikipedia article under this title",
+   "Eternal Flame (Bishkek) (bishkek): no English Wikipedia article under this title",
+   "Lenin statue (Bishkek) (bishkek): no English Wikipedia article under this title",
+   "Toktogul Square (bishkek): the article has no coordinates and Wikidata has none",
+   "Gapar Aitiev Kyrgyz National Museum of Fine Arts (bishkek): no English Wikipedia article under this title",
+   "Kyrgyz National Museum of Fine Arts named after Gapar Aitiev (bishkek): no English Wikipedia article under this title",
+   "Kyrgyz Opera and Ballet Theater (bishkek): no English Wikipedia article under this title",
+   "Bishkek Holy Resurrection Cathedral (bishkek): no English Wikipedia article under this title",
+   "Alamedin Gorge (bishkek): no English Wikipedia article under this title",
+   "Bishkek Botanical Garden (bishkek): no English Wikipedia article under this title",
+   "Kegeti Gorge (bishkek): no English Wikipedia article under this title",
+   "Fort Charlotte (Bahamas) (nassau): no English Wikipedia article under this title",
+   "Fort Fincastle (nassau): the article has no coordinates and Wikidata has none",
+   "Pirates of Nassau (nassau): no English Wikipedia article under this title",
+   "Christ Church Cathedral, Nassau (nassau): no English Wikipedia article under this title",
+   "Government House (Bahamas) (nassau): no English Wikipedia article under this title",
+   "Parliament Square (Nassau) (nassau): no English Wikipedia article under this title",
+   "Rose Island (Bahamas) (nassau): no English Wikipedia article under this title",
+   "Pompey Museum (nassau): no English Wikipedia article under this title",
+   "John Watling's Distillery (nassau): no English Wikipedia article under this title",
+   "Graycliff Hotel (nassau): no English Wikipedia article under this title",
+   "Versailles Gardens (nassau): no English Wikipedia article under this title",
+   "Fort Nassau (nassau): the article has no coordinates and Wikidata has none",
+   "Allan's Cay (nassau): no English Wikipedia article under this title",
+   "Cabbage Beach (nassau): no English Wikipedia article under this title",
+   "Lake Killarney (nassau): the article has no coordinates and Wikidata has none",
+   "Junkanoo Beach (nassau): no English Wikipedia article under this title",
+   "Love Beach (nassau): the article has no coordinates and Wikidata has none",
+   "Bahamas National Trust (nassau): the article has no coordinates and Wikidata has none",
+   "The Retreat (Nassau) (nassau): no English Wikipedia article under this title",
+   "Bahamas Historical Society (nassau): no English Wikipedia article under this title",
+   "Straw Market (nassau): no English Wikipedia article under this title",
+   "Hog Island Lighthouse (nassau): no English Wikipedia article under this title",
+   "Paradise Island Lighthouse (nassau): no English Wikipedia article under this title",
+   "Junkanoo Museum (nassau): no English Wikipedia article under this title",
+   "Water Tower (Nassau) (nassau): no English Wikipedia article under this title",
+   "Bahamas Parliament (nassau): no English Wikipedia article under this title",
+   "Rawson Square (nassau): no English Wikipedia article under this title",
+   "St. Matthew's Church (Nassau) (nassau): no English Wikipedia article under this title",
+   "St. Francis Xavier Cathedral (Nassau) (nassau): no English Wikipedia article under this title",
+   "Christ Church Cathedral (Nassau) (nassau): no English Wikipedia article under this title",
+   "Potter's Cay (nassau): no English Wikipedia article under this title",
+   "Western Esplanade (nassau): no English Wikipedia article under this title",
+   "Liberation Tower (kuwait-city): the article has no coordinates and Wikidata has none",
+   "Souq Al-Mubarakiya (kuwait-city): the article has no coordinates and Wikidata has none",
+   "Scientific Center of Kuwait (kuwait-city): no English Wikipedia article under this title",
+   "Bait Al-Othman Museum (kuwait-city): the article has no coordinates and Wikidata has none",
+   "Red Fort (Kuwait) (kuwait-city): no English Wikipedia article under this title",
+   "Mirror House (Kuwait) (kuwait-city): no English Wikipedia article under this title",
+   "Al-Qurain Martyrs' Museum (kuwait-city): no English Wikipedia article under this title",
+   "Dickson House Cultural Centre (kuwait-city): no English Wikipedia article under this title",
+   "Kuwait Maritime Museum (kuwait-city): no English Wikipedia article under this title",
+   "Al Kout Mall (kuwait-city): the article has no coordinates and Wikidata has none",
+   "Kuwait National Library (kuwait-city): no English Wikipedia article under this title",
+   "Dasman Palace (kuwait-city): the article has no coordinates and Wikidata has none",
+   "Bayt Lothan (kuwait-city): no English Wikipedia article under this title",
+   "Al-Shuwaikh Port (kuwait-city): no English Wikipedia article under this title",
+   "Ahmadi (kuwait-city): the article has no coordinates and Wikidata has none",
+   "Mubarakiya (kuwait-city): no English Wikipedia article under this title",
+   "Al Anjari Collection (kuwait-city): no English Wikipedia article under this title",
+   "Al Ahmadi Oil Museum (kuwait-city): no English Wikipedia article under this title",
+   "Tasek Lama (bandar-seri-begawan): no English Wikipedia article under this title",
+   "Gadong (bandar-seri-begawan): the article has no coordinates and Wikidata has none",
+   "Kota Batu (bandar-seri-begawan): the article has no coordinates and Wikidata has none",
+   "Sultan Bolkiah Mausoleum (bandar-seri-begawan): no English Wikipedia article under this title",
+   "Labi (bandar-seri-begawan): the article has no coordinates and Wikidata has none",
+   "Bangar (bandar-seri-begawan): the article has no coordinates and Wikidata has none",
+   "Pulau Selirong (bandar-seri-begawan): no English Wikipedia article under this title",
+   "Tutong (bandar-seri-begawan): the article has no coordinates and Wikidata has none",
+   "Sumbiling (bandar-seri-begawan): the article has no coordinates and Wikidata has none",
+   "Batang Duri (bandar-seri-begawan): no English Wikipedia article under this title"
+  ],
+  "tooFar": [
+   "Boom Gorge (bishkek): 102 km from the centre, the limit is 90",
+   "Chong-Kemin Nature Park (bishkek): 170 km from the centre, the limit is 90",
+   "Exuma Cays Land and Sea Park (nassau): 98 km from the centre, the limit is 90"
+  ],
+  "notThePlace": [
+   "Belogorka (bishkek): resolves to Belogorka, a place 1535 km from the city, so not used",
+   "Saunders Beach (nassau): resolves to Saunders Beach, Queensland, a place 15460 km from the city, so not used",
+   "Marina Mall (kuwait-city): resolves to Marina Mall, Abu Dhabi, a place 831 km from the city, so not used"
+  ],
+  "doubtfulPoint": [
+   "Tareq Rajab Museum (kuwait-city): its Wikidata point (P625, the article has none) is the same point as Sadu House on the Gulf Road, while the museum is in Jabriya, so it was not used.",
+   "Souq Sharq (kuwait-city): its Wikidata point is the same point as the Kuwait Zoo article, several kilometres from the seafront mall, so it was not used; Kuwait Zoo was not used either."
+  ],
+  "notAddedAsCities": [
+   "Countries screened in this round (English Wikipedia titles looked up, places with coordinates within 90 km counted) and not added: Fiji (Suva, 17 places, many of them islands, provinces or rivers rather than sights; Nadi and the Coral Coast are beyond 90 km) and Zambia (Livingstone, 9).",
+   "Countries screened in earlier rounds and still not added: Tajikistan (Dushanbe), Nigeria (Lagos), Ivory Coast (Abidjan), Madagascar (Antananarivo), Nicaragua (Granada, whose name is already taken by Granada in Spain). Switzerland stays out until its rail links are sourced (logs/2026-12-21-r16-countries.md).",
+   "No 2024 World Bank price level (PA.NUS.PRVT.PP): Nepal is already in the dataset, so Thimphu was scaled from Jaipur instead of Kathmandu."
+  ]
+ },
+ "cities": {
+  "thimphu": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Thimphu",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=27.4722&longitude=89.6361&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 2343
+   },
+   "dailyCost": {
+    "anchor": "jaipur",
+    "factor": 1.049
+   },
+   "sights": {
+    "thimphu-tashichho-dzong": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tashichho_Dzong",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "entry fee for foreign visitors, as at other dzongs"
+     }
+    },
+    "thimphu-buddha-dordenma": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Buddha_Dordenma_statue",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Thimphu",
+      "revision": 5423180,
+      "listing": "Statue of Dordenna Buddha",
+      "listingLastEdit": "2026-09-09",
+      "listedPrice": "Nu500 for all non-Bhutanese",
+      "local": "500 BTN",
+      "note": "non-Bhutanese"
+     }
+    },
+    "thimphu-memorial-chorten": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Memorial_Chorten,_Thimphu",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Thimphu",
+      "revision": 5423180,
+      "listing": "The National Memorial Chorten",
+      "listingLastEdit": "2026-09-09",
+      "listedPrice": "Nu 500 for all non-Bhutanese. Free after 5PM",
+      "local": "500 BTN",
+      "note": "non-Bhutanese; free after 5 pm"
+     }
+    },
+    "thimphu-tigers-nest": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Paro_Taktsang",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "entry fee for foreign visitors"
+     }
+    },
+    "thimphu-punakha-dzong": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Punakha_Dzong",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "entry fee for foreign visitors"
+     }
+    },
+    "thimphu-dochula-pass": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Dochula_Pass",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "thimphu-rinpung-dzong": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Rinpung_Dzong",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "entry fee for foreign visitors"
+     }
+    },
+    "thimphu-simtokha-dzong": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Simtokha_Dzong",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "entry fee for foreign visitors"
+     }
+    },
+    "thimphu-takin-preserve": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Motithang_Takin_Preserve",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "thimphu-national-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Museum_of_Bhutan",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "thimphu-folk-heritage-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Folk_Heritage_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Thimphu",
+      "revision": 5423180,
+      "listing": "National Folk Heritage Museum",
+      "listingLastEdit": "2018-06-25",
+      "listedPrice": "Nu 150",
+      "local": "150 BTN"
+     }
+    },
+    "thimphu-changangkha": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q109385874",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Thimphu",
+      "revision": 5423180,
+      "listing": "Changangkha Lhakhang",
+      "listingLastEdit": "2018-06-25",
+      "listedPrice": "Nu 500 for all non-Bhutanese",
+      "local": "500 BTN",
+      "note": "non-Bhutanese"
+     }
+    },
+    "thimphu-kyichu-lhakhang": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kyichu_Lhakhang",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "entry fee for foreign visitors"
+     }
+    },
+    "thimphu-tango-monastery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tango_Monastery",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "entry fee for foreign visitors at religious sites"
+     }
+    },
+    "thimphu-chimi-lhakhang": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Chimi_Lhakhang",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "entry fee for foreign visitors"
+     }
+    },
+    "thimphu-textile-academy": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Royal_Textile_Academy_of_Bhutan",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Thimphu",
+      "revision": 5423180,
+      "listing": "The Royal Textile Museum",
+      "listingLastEdit": "2018-06-25",
+      "listedPrice": "Nu 150",
+      "local": "150 BTN"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Thimphu",
+      "revision": 5423180,
+      "listing": "The Royal Textile Museum",
+      "listingLastEdit": "2018-06-25",
+      "hours": "Mon-Sat 09:00-16:00"
+     }
+    }
+   }
+  },
+  "bishkek": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Bishkek",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=42.8747&longitude=74.6122&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 757
+   },
+   "dailyCost": {
+    "anchor": "almaty",
+    "factor": 0.851
+   },
+   "sights": {
+    "bishkek-ala-too-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ala-Too_Square",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bishkek-historical-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kyrgyz_State_Historical_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bishkek",
+      "revision": 5451002,
+      "listing": "National Historical Museum",
+      "listingLastEdit": "2026-05-23",
+      "listedPrice": "200 som",
+      "local": "200 KGS"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Bishkek",
+      "revision": 5451002,
+      "listing": "National Historical Museum",
+      "listingLastEdit": "2026-05-23",
+      "hours": "Tue-Sun 09:00-18:00"
+     }
+    },
+    "bishkek-osh-bazaar": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Osh_Bazaar",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bishkek-ala-archa": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ala-Archa_Nature_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "park entry"
+     }
+    },
+    "bishkek-burana-tower": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Burana_Tower",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "bishkek-ata-beyit": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q20622014",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bishkek-panfilov-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Panfilov_Park_(Bishkek)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bishkek-victory-square": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Victory_Square,_Bishkek",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bishkek-central-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bishkek_Central_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bishkek-frunze-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/M._V._Frunze_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bishkek",
+      "revision": 5451002,
+      "listing": "M V Frunze Museum",
+      "listingLastEdit": "2019-10-28",
+      "listedPrice": "200 som",
+      "local": "200 KGS"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Bishkek",
+      "revision": 5451002,
+      "listing": "M V Frunze Museum",
+      "listingLastEdit": "2019-10-28",
+      "hours": "Tue-Sun 09:30-17:30"
+     }
+    },
+    "bishkek-philharmonic": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kyrgyz_National_Philharmonic",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "concert ticket"
+     }
+    },
+    "bishkek-dordoy-bazaar": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Dordoy_Bazaar",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bishkek-navekat": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Navekat",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bishkek-suyab": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Suyab",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bishkek-ysyk-ata": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ysyk-Ata_Resort",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "hot baths"
+     }
+    }
+   }
+  },
+  "nassau": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Nassau,_Bahamas",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=25.0781&longitude=-77.3386&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 3
+   },
+   "dailyCost": {
+    "anchor": "miami",
+    "factor": 1.107
+   },
+   "sights": {
+    "nassau-queens-staircase": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Queen's_Staircase",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "nassau-fort-fincastle": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fort_Fincastle_(The_Bahamas)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "nassau-fort-charlotte": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fort_Charlotte_(Nassau)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "nassau-paradise-island": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Paradise_Island",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "nassau-atlantis": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Atlantis_Paradise_Island",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "water park day pass"
+     }
+    },
+    "nassau-cable-beach": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cable_Beach,_Bahamas",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "nassau-ardastra-gardens": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ardastra_Gardens,_Zoo_and_Conservation_Centre",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Nassau",
+      "revision": 5412318,
+      "listing": "Ardastra Gardens, Zoo & Conservation Center",
+      "listingLastEdit": null,
+      "listedPrice": "$15",
+      "local": "15 BSD"
+     }
+    },
+    "nassau-national-art-gallery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Art_Gallery_of_the_Bahamas",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Nassau",
+      "revision": 5412318,
+      "listing": "National Art Gallery of the Bahamas",
+      "listingLastEdit": null,
+      "listedPrice": "Adults $5, students/seniors $3",
+      "local": "5 BSD",
+      "note": "adults"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Nassau",
+      "revision": 5412318,
+      "listing": "National Art Gallery of the Bahamas",
+      "listingLastEdit": null,
+      "hours": "Tue-Sat 10AM-4PM"
+     }
+    },
+    "nassau-fort-montagu": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fort_Montagu",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "nassau-clifton-heritage": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Clifton_Heritage_National_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "nassau-blue-lagoon-island": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Blue_Lagoon_Island",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "boat trip with a beach day; animal encounters cost more"
+     }
+    },
+    "nassau-public-library": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Nassau_Public_Library",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "nassau-primeval-forest": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Primeval_Forest_National_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "nassau-arawak-cay": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Arawak_Cay",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "a meal"
+     }
+    },
+    "nassau-bay-street": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bay_Street_(Nassau)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "nassau-versailles-gardens": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/French_Cloister_at_Versailles_Gardens",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "resort grounds; access for visitors who are not guests may be limited"
+     }
+    }
+   }
+  },
+  "kuwait-city": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Kuwait_City",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=29.3697&longitude=47.9783&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 11
+   },
+   "dailyCost": {
+    "anchor": "doha",
+    "factor": 0.792
+   },
+   "sights": {
+    "kuwait-city-kuwait-towers": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kuwait_Towers",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kuwait_City",
+      "revision": 5407774,
+      "listing": "Kuwait Towers",
+      "listingLastEdit": "2026-01-06",
+      "listedPrice": "KD 3",
+      "local": "3 KWD"
+     }
+    },
+    "kuwait-city-grand-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Grand_Mosque_of_Kuwait",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kuwait-city-national-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kuwait_National_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kuwait_City",
+      "revision": 5407774,
+      "listing": "National Museum",
+      "listingLastEdit": null,
+      "listedPrice": "Entrance is free",
+      "local": "0 KWD",
+      "note": "free"
+     }
+    },
+    "kuwait-city-sadu-house": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sadu_House",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "kuwait-city-liberation-tower": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Liberation_Tower_(Kuwait)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kuwait-city-al-shaheed-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Al_Shaheed_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "kuwait-city-jaber-cultural-centre": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sheikh_Jaber_Al-Ahmad_Cultural_Centre",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "show ticket; building tours cost less"
+     }
+    },
+    "kuwait-city-abdullah-salem-centre": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sheikh_Abdullah_Al-Salem_Cultural_Centre",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "kuwait-city-scientific-center": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kuwait_Scientific_Center",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "aquarium"
+     }
+    },
+    "kuwait-city-al-hamra-tower": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Al_Hamra_Tower",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kuwait-city-failaka-island": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Failaka_Island",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "return ferry"
+     }
+    },
+    "kuwait-city-seif-palace": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q3564897",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kuwait-city-green-island": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Green_Island_(Kuwait)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "kuwait-city-the-avenues": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/The_Avenues_(Kuwait)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kuwait-city-national-assembly": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kuwait_National_Assembly_Building",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "bandar-seri-begawan": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Bandar_Seri_Begawan",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=4.8903&longitude=114.9422&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 9
+   },
+   "dailyCost": {
+    "anchor": "kuala-lumpur",
+    "factor": 1.283
+   },
+   "sights": {
+    "bandar-seri-begawan-omar-ali-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Omar_Ali_Saifuddien_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bandar_Seri_Begawan",
+      "revision": 5416038,
+      "listing": "Omar Ali Saifuddien Mosque",
+      "listingLastEdit": "2019-02-13",
+      "listedPrice": "Free entry",
+      "local": "0 BND",
+      "note": "free entry"
+     }
+    },
+    "bandar-seri-begawan-jame-asr-mosque": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Jame'_Asr_Hassanil_Bolkiah_Mosque",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bandar_Seri_Begawan",
+      "revision": 5416038,
+      "listing": "Jame'Asr Hassanal Bolkiah Mosque",
+      "listingLastEdit": "2019-02-12",
+      "listedPrice": null,
+      "local": "0 BND",
+      "note": "no fee in the listing; closed to non-Muslim visitors on Thursday and Friday"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Bandar_Seri_Begawan",
+      "revision": 5416038,
+      "listing": "Jame'Asr Hassanal Bolkiah Mosque",
+      "listingLastEdit": "2019-02-12",
+      "hours": "Mon-Wed Sat 08:00–12:00, 14:00–15:00; Sun 10:30–12:00, 14:00–15:00; Thu Fri closed (for non-Muslim visitors)"
+     }
+    },
+    "bandar-seri-begawan-kampong-ayer": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kampong_Ayer",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bandar_Seri_Begawan",
+      "revision": 5416038,
+      "listing": "Kampong Ayer",
+      "listingLastEdit": "2019-02-12",
+      "listedPrice": "Free entry",
+      "local": "0 BND",
+      "note": "free entry; the water taxi fare is extra"
+     }
+    },
+    "bandar-seri-begawan-royal-regalia-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Royal_Regalia_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bandar_Seri_Begawan",
+      "revision": 5416038,
+      "listing": "Royal Regalia Museum",
+      "listingLastEdit": "2025-05-22",
+      "listedPrice": "Free entrance for local residents, foreigners pay $5 each (cash only).",
+      "local": "5 BND",
+      "note": "foreigners"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Bandar_Seri_Begawan",
+      "revision": 5416038,
+      "listing": "Royal Regalia Museum",
+      "listingLastEdit": "2025-05-22",
+      "hours": "Sat - Thu, 09:00–16:30 (closed Fri)"
+     }
+    },
+    "bandar-seri-begawan-istana-nurul-iman": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Istana_Nurul_Iman",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bandar-seri-begawan-brunei-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Brunei_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "bandar-seri-begawan-ulu-temburong": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ulu_Temburong_National_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "tour with transport and the longboat"
+     }
+    },
+    "bandar-seri-begawan-malay-technology-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Malay_Technology_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bandar_Seri_Begawan",
+      "revision": 5416038,
+      "listing": "Malay Technology Museum",
+      "listingLastEdit": null,
+      "listedPrice": "Free",
+      "local": "0 BND",
+      "note": "free"
+     }
+    },
+    "bandar-seri-begawan-jerudong-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Jerudong_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bandar_Seri_Begawan",
+      "revision": 5416038,
+      "listing": "Jerudong Park",
+      "listingLastEdit": "2016-09-21",
+      "listedPrice": "$20, residents $15",
+      "local": "20 BND"
+     }
+    },
+    "bandar-seri-begawan-empire-brunei": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/The_Empire_Brunei",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "a drink or afternoon tea"
+     }
+    },
+    "bandar-seri-begawan-bukit-shahbandar": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bukit_Shahbandar_Forest_Recreation_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bandar-seri-begawan-muara-beach": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Muara_Beach",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bandar-seri-begawan-tasek-merimbun": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tasek_Merimbun",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bandar-seri-begawan-peradayan": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Peradayan_Forest_Reserve",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "bandar-seri-begawan-tasek-lama": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tasek_Lama_Recreational_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Bandar_Seri_Begawan",
+      "revision": 5416038,
+      "listing": "Tasek Lama Recreational Park",
+      "listingLastEdit": "2016-09-21",
+      "listedPrice": "Free entrance",
+      "local": "0 BND",
+      "note": "free entrance"
+     }
+    }
+   }
+  }
+ }
+}

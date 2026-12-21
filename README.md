@@ -230,7 +230,7 @@ been recorded in a real host yet. [MP4](docs/screenshots/demo-clip.mp4); remake 
 `scripts/record-clip.mjs` and `scripts/cut-clip.sh`._
 
 
-The travel side is honest about its size: 155 cities and 2151 sights, of which 2083 are checked
+The travel side is honest about its size: 160 cities and 2228 sights, of which 2156 are checked
 against a source, and all 71 of its train connections timed from a published journey time; the
 rest are estimates (see [About the data](#about-the-data)).
 
@@ -241,7 +241,7 @@ rest are estimates (see [About the data](#about-the-data)).
   standard, made for hosts that support MCP Apps. So far the view has been tested in the official
   `AppBridge` in headless Chrome (see [the check](#check-your-mcp-app-in-one-command)) and run by a robot in MCP
   Inspector and Open WebUI; not yet in Claude, ChatGPT or VS Code.
-- **Zero setup.** 155 cities and 2151 points of interest ship in the repo as plain JSON. Nothing to
+- **Zero setup.** 160 cities and 2228 points of interest ship in the repo as plain JSON. Nothing to
   sign up for, nothing to rate-limit.
 - **The UI talks back.** Switch budget tier, pace or how you travel between cities (train or the
   quickest way), add or drop a day in a city, remove a stop, or filter destinations, and the view
@@ -541,7 +541,7 @@ Be aware of what this dataset is:
   bookable inventory.
 - The first version of the dataset was drafted with AI assistance. It passes automated checks and
   every coordinate sits on land, but it is **not yet verified line by line by people who know each
-  city**. Coordinates and closing days are being checked against outside sources: **2083 of 2151
+  city**. Coordinates and closing days are being checked against outside sources: **2156 of 2228
   sights (97%)** are checked so far, `npm run verification` prints the current coverage, and
   `data/verification/` holds a source per checked sight. The other sights ship as **estimates**.
 - The 20 cities added on 2026-12-21 (the Balkans, the Nordic and Baltic capitals, Berlin, Krakow,

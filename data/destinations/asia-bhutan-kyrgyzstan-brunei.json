@@ -1,0 +1,153 @@
+[
+  {
+    "id": "thimphu",
+    "name": "Thimphu",
+    "aliases": ["Bhutan", "Paro", "Punakha"],
+    "country": "Bhutan",
+    "countryCode": "BT",
+    "region": "asia",
+    "lat": 27.4722,
+    "lon": 89.6361,
+    "timezone": "Asia/Thimphu",
+    "currency": "BTN",
+    "languages": ["Dzongkha", "English"],
+    "airport": "PBH",
+    "tagline": "Himalayan capital of fortress-monasteries, with Tiger's Nest and Punakha a day's drive away.",
+    "tags": ["culture", "history", "hiking", "nature", "architecture"],
+    "bestMonths": [3, 4, 10, 11],
+    "climate": {
+      "avgHighC": [9, 10, 14, 17, 19, 21, 21, 22, 21, 18, 15, 12],
+      "rainyDays": [15, 20, 26, 26, 30, 30, 31, 31, 29, 24, 17, 15]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 16, "food": 8, "transport": 4, "activities": 8 },
+      "mid": { "stay": 58, "food": 21, "transport": 10, "activities": 19 },
+      "luxury": { "stay": 294, "food": 73, "transport": 31, "activities": 52 }
+    },
+    "minDays": 3,
+    "idealDays": 5,
+    "pois": [
+      { "id": "thimphu-tashichho-dzong", "name": "Tashichho Dzong", "lat": 27.4894, "lon": 89.635, "category": "landmark", "durationHours": 1, "costUSD": 6, "bestTime": "afternoon", "tags": ["architecture", "history", "culture"], "neighborhood": "Thimphu", "blurb": "Whitewashed fortress-monastery of the government and the central monk body, beside the Wang Chhu river." },
+      { "id": "thimphu-buddha-dordenma", "name": "Buddha Dordenma", "lat": 27.4435, "lon": 89.6454, "category": "landmark", "durationHours": 1, "costUSD": 5, "bestTime": "morning", "tags": ["architecture", "photography", "culture"], "neighborhood": "Kuensel Phodrang", "blurb": "Giant gilded bronze Buddha on a hill above the valley, one of the largest seated Buddha statues in the world." },
+      { "id": "thimphu-memorial-chorten", "name": "National Memorial Chorten", "lat": 27.4664, "lon": 89.6378, "category": "temple", "durationHours": 0.75, "costUSD": 5, "bestTime": "morning", "tags": ["culture", "history"], "neighborhood": "Thimphu", "blurb": "White stupa of 1974 built in memory of the third king, circled all day by people turning prayer wheels." },
+      { "id": "thimphu-tigers-nest", "name": "Tiger's Nest Monastery", "lat": 27.4919, "lon": 89.3635, "category": "temple", "durationHours": 6, "costUSD": 12, "bestTime": "morning", "tags": ["hiking", "history", "photography"], "neighborhood": "Paro", "blurb": "Cliffside monastery about 900 m above the Paro valley, reached by a steep hike of two to three hours each way." },
+      { "id": "thimphu-punakha-dzong", "name": "Punakha Dzong", "lat": 27.5819, "lon": 89.8631, "category": "landmark", "durationHours": 1.5, "costUSD": 6, "bestTime": "morning", "tags": ["architecture", "history", "photography"], "neighborhood": "Punakha", "blurb": "Fortress of 1637 where two rivers meet, the winter seat of the central monk body, entered by a covered bridge." },
+      { "id": "thimphu-dochula-pass", "name": "Dochula Pass", "lat": 27.49, "lon": 89.7503, "category": "viewpoint", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["photography", "nature"], "neighborhood": "Dochula", "blurb": "Mountain pass on the Punakha road with 108 memorial chortens and Himalayan views on clear days." },
+      { "id": "thimphu-rinpung-dzong", "name": "Rinpung Dzong", "lat": 27.4267, "lon": 89.4233, "category": "landmark", "durationHours": 1, "costUSD": 6, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Paro", "blurb": "Fortress-monastery above the Paro river, reached by a covered wooden bridge, the stage of the spring festival." },
+      { "id": "thimphu-simtokha-dzong", "name": "Simtokha Dzong", "lat": 27.4381, "lon": 89.6694, "category": "landmark", "durationHours": 0.75, "costUSD": 6, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Simtokha", "blurb": "Small dzong of 1629, among the oldest in the country, guarding the southern entrance to the valley." },
+      { "id": "thimphu-takin-preserve", "name": "Motithang Takin Preserve", "lat": 27.4817, "lon": 89.6111, "category": "nature", "durationHours": 1, "costUSD": 3, "bestTime": "morning", "tags": ["wildlife", "family", "nature"], "neighborhood": "Motithang", "blurb": "Hillside enclosure of takin, the national animal, a goat-antelope of the eastern Himalaya." },
+      { "id": "thimphu-national-museum", "name": "National Museum of Bhutan", "lat": 27.4287, "lon": 89.4256, "category": "museum", "durationHours": 1.5, "costUSD": 4, "bestTime": "morning", "tags": ["history", "culture", "art"], "neighborhood": "Paro", "blurb": "National museum on the hill above Rinpung Dzong, with masks, thangka paintings and natural history." },
+      { "id": "thimphu-folk-heritage-museum", "name": "Folk Heritage Museum", "lat": 27.4826, "lon": 89.632, "category": "museum", "durationHours": 1, "costUSD": 2, "bestTime": "afternoon", "tags": ["culture", "history"], "neighborhood": "Thimphu", "blurb": "Three-storey rammed-earth farmhouse furnished as a rural home of the past, with its tools and kitchen." },
+      { "id": "thimphu-changangkha", "name": "Changangkha Lhakhang", "lat": 27.4733, "lon": 89.6283, "category": "temple", "durationHours": 0.75, "costUSD": 5, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Thimphu", "blurb": "Fortress-like temple of the 12th century on a ridge above the city, where parents bring newborns for blessings." },
+      { "id": "thimphu-kyichu-lhakhang", "name": "Kyichu Lhakhang", "lat": 27.4411, "lon": 89.3756, "category": "temple", "durationHours": 0.75, "costUSD": 6, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Paro", "blurb": "Temple said to date from the 7th century, among the oldest in the country, in the fields of the Paro valley." },
+      { "id": "thimphu-tango-monastery", "name": "Tango Monastery", "lat": 27.5931, "lon": 89.6388, "category": "temple", "durationHours": 3, "costUSD": 6, "bestTime": "morning", "tags": ["hiking", "history"], "neighborhood": "Tango", "blurb": "Monastic college on a hilltop at the north end of the valley, reached by a steep walk up from the road." },
+      { "id": "thimphu-chimi-lhakhang", "name": "Chimi Lhakhang", "lat": 27.527, "lon": 89.8782, "category": "temple", "durationHours": 1.5, "costUSD": 6, "bestTime": "morning", "tags": ["culture", "history", "hiking"], "neighborhood": "Lobesa", "blurb": "Temple of the Divine Madman, a 15th-century saint, reached by a walk through rice fields near Punakha." },
+      { "id": "thimphu-textile-academy", "name": "Royal Textile Academy", "lat": 27.4792, "lon": 89.6359, "category": "museum", "durationHours": 1, "costUSD": 2, "bestTime": "afternoon", "tags": ["art", "culture"], "closedDays": [0], "neighborhood": "Thimphu", "blurb": "Museum and school of Bhutanese weaving, with royal costumes and exhibitions of textiles from each region." }
+    ],
+    "tips": [
+      "Most visitors pay a daily Sustainable Development Fee (100 USD a night for most nationalities in 2024) on top of the costs here; check the rate before booking.",
+      "Paro airport is the only international gateway, about an hour from Thimphu; fit Tiger's Nest and the Paro sights into the first or last day.",
+      "Dzongs and temples ask for long sleeves and long trousers or skirts, and the dzong offices keep set visiting hours, so check them on the day."
+    ]
+  },
+  {
+    "id": "bishkek",
+    "name": "Bishkek",
+    "aliases": ["Kyrgyzstan", "Kyrgyz Republic", "Frunze"],
+    "country": "Kyrgyzstan",
+    "countryCode": "KG",
+    "region": "asia",
+    "lat": 42.8747,
+    "lon": 74.6122,
+    "timezone": "Asia/Bishkek",
+    "currency": "KGS",
+    "languages": ["Kyrgyz", "Russian"],
+    "airport": "FRU",
+    "tagline": "Leafy Soviet-built capital under the Tian Shan, with alpine gorges and Silk Road ruins nearby.",
+    "tags": ["nature", "hiking", "history", "culture", "budget"],
+    "bestMonths": [5, 6, 8, 9],
+    "climate": {
+      "avgHighC": [1, 5, 12, 18, 23, 28, 32, 30, 24, 16, 8, 3],
+      "rainyDays": [7, 9, 13, 13, 12, 7, 4, 5, 5, 8, 9, 8]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 37, "food": 17, "transport": 5, "activities": 17 },
+      "mid": { "stay": 100, "food": 37, "transport": 10, "activities": 42 },
+      "luxury": { "stay": 334, "food": 109, "transport": 37, "activities": 83 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "bishkek-ala-too-square", "name": "Ala-Too Square", "lat": 42.8764, "lon": 74.6039, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["city", "history"], "neighborhood": "Centre", "blurb": "Main square of the capital, with a statue of the epic hero Manas, the national flagpole and its honour guard." },
+      { "id": "bishkek-historical-museum", "name": "Kyrgyz State Historical Museum", "lat": 42.8777, "lon": 74.6038, "category": "museum", "durationHours": 1.5, "costUSD": 2, "bestTime": "morning", "tags": ["history", "culture"], "closedDays": [1], "neighborhood": "Centre", "blurb": "National history museum on Ala-Too Square, from nomad and Silk Road finds to Soviet-era murals." },
+      { "id": "bishkek-osh-bazaar", "name": "Osh Bazaar", "lat": 42.875, "lon": 74.57, "category": "market", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["food", "shopping", "culture"], "neighborhood": "Osh Bazaar", "blurb": "Big central market of spices, dried fruit, felt crafts and household goods, busiest in the morning." },
+      { "id": "bishkek-ala-archa", "name": "Ala Archa National Park", "lat": 42.5833, "lon": 74.4833, "category": "nature", "durationHours": 6, "costUSD": 3, "bestTime": "morning", "tags": ["hiking", "nature", "photography"], "neighborhood": "Ala Archa", "blurb": "Alpine gorge south of the city with juniper forest, glaciers and trails, the classic day hike from the capital." },
+      { "id": "bishkek-burana-tower", "name": "Burana Tower", "lat": 42.7469, "lon": 75.2486, "category": "landmark", "durationHours": 2, "costUSD": 2, "bestTime": "morning", "tags": ["history", "photography"], "neighborhood": "Burana", "blurb": "Minaret of the 11th century on the site of the Karakhanid city of Balasagun, beside a field of balbal stones." },
+      { "id": "bishkek-ata-beyit", "name": "Ata-Beyit", "lat": 42.7231, "lon": 74.5937, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["history"], "neighborhood": "Chong-Tash", "blurb": "Memorial in the foothills to victims of Stalin's purges and of 1916, where the writer Chinghiz Aitmatov is buried." },
+      { "id": "bishkek-panfilov-park", "name": "Panfilov Park", "lat": 42.8796, "lon": 74.6002, "category": "nature", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["family", "city"], "neighborhood": "Centre", "blurb": "Central park with old fairground rides and shady paths, behind the government building." },
+      { "id": "bishkek-victory-square", "name": "Victory Square", "lat": 42.8793, "lon": 74.6162, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "evening", "tags": ["history"], "neighborhood": "Centre", "blurb": "Second World War memorial of 1985, a frame shaped like a yurt roof over an eternal flame." },
+      { "id": "bishkek-central-mosque", "name": "Bishkek Central Mosque", "lat": 42.8836, "lon": 74.6201, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "culture"], "neighborhood": "Centre", "blurb": "Large Ottoman-style mosque with four minarets, opened in 2019 and among the largest in Central Asia." },
+      { "id": "bishkek-frunze-museum", "name": "Frunze Museum", "lat": 42.8805, "lon": 74.6054, "category": "museum", "durationHours": 1, "costUSD": 2, "bestTime": "afternoon", "tags": ["history"], "closedDays": [1], "neighborhood": "Centre", "blurb": "Museum built around the cottage where the Red Army commander Mikhail Frunze was born, with Soviet-era displays." },
+      { "id": "bishkek-philharmonic", "name": "Kyrgyz National Philharmonic", "lat": 42.8783, "lon": 74.5875, "category": "experience", "durationHours": 2, "costUSD": 5, "bestTime": "evening", "tags": ["music", "culture"], "neighborhood": "Centre", "blurb": "Concert hall for Kyrgyz folk music, orchestras and recitals, with a statue of Manas in the square outside." },
+      { "id": "bishkek-dordoy-bazaar", "name": "Dordoy Bazaar", "lat": 42.9333, "lon": 74.6208, "category": "market", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["shopping", "budget"], "neighborhood": "Dordoy", "blurb": "One of the largest wholesale markets in Central Asia, a maze of shipping containers on the northern edge." },
+      { "id": "bishkek-navekat", "name": "Navekat", "lat": 42.9156, "lon": 75.0083, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["history"], "neighborhood": "Krasnaya Rechka", "blurb": "Remains of a Silk Road town of the Chuy valley with a citadel mound, part of a World Heritage listing." },
+      { "id": "bishkek-suyab", "name": "Suyab (Ak-Beshim)", "lat": 42.8052, "lon": 75.1999, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["history"], "neighborhood": "Ak-Beshim", "blurb": "Ruins of a Silk Road city near Tokmok with Buddhist temples and a Chinese fort, on the World Heritage list." },
+      { "id": "bishkek-ysyk-ata", "name": "Ysyk-Ata hot springs", "lat": 42.8178, "lon": 74.9285, "category": "experience", "durationHours": 4, "costUSD": 10, "bestTime": "afternoon", "tags": ["wellness", "nature"], "neighborhood": "Ysyk-Ata", "blurb": "Sanatorium of hot mineral springs in a mountain valley, with baths and an old Buddha carving on a rock nearby." }
+    ],
+    "tips": [
+      "Taxis booked by app are cheap; for Ala Archa or Burana hire a taxi with a waiting driver, as minibuses stop short of the trailheads.",
+      "Summers are hot (32 C in July) and winters cold; June and September suit the mountains, and high trails are snow-free from July.",
+      "Bishkek is the base for Issyk-Kul and the Tian Shan, which need two or more days beyond the sights here."
+    ]
+  },
+  {
+    "id": "bandar-seri-begawan",
+    "name": "Bandar Seri Begawan",
+    "aliases": ["Brunei", "Brunei Darussalam", "BSB"],
+    "country": "Brunei",
+    "countryCode": "BN",
+    "region": "asia",
+    "lat": 4.8903,
+    "lon": 114.9422,
+    "timezone": "Asia/Brunei",
+    "currency": "BND",
+    "languages": ["Malay", "English"],
+    "airport": "BWN",
+    "tagline": "Quiet river capital of golden mosques and a stilt-house water village, with rainforest nearby.",
+    "tags": ["culture", "architecture", "nature", "history", "wildlife"],
+    "bestMonths": [2, 6, 7, 8],
+    "climate": {
+      "avgHighC": [29, 29, 30, 31, 31, 30, 30, 30, 30, 30, 30, 29],
+      "rainyDays": [27, 20, 26, 26, 27, 23, 22, 22, 23, 27, 28, 28]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 23, "food": 15, "transport": 4, "activities": 10 },
+      "mid": { "stay": 71, "food": 36, "transport": 8, "activities": 26 },
+      "luxury": { "stay": 282, "food": 115, "transport": 26, "activities": 64 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "bandar-seri-begawan-omar-ali-mosque", "name": "Omar Ali Saifuddien Mosque", "lat": 4.8894, "lon": 114.9392, "category": "temple", "durationHours": 0.75, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "photography"], "neighborhood": "Bandar", "blurb": "Golden-domed mosque of 1958 on an artificial lagoon with a stone royal barge, the landmark of the capital." },
+      { "id": "bandar-seri-begawan-jame-asr-mosque", "name": "Jame' Asr Hassanil Bolkiah Mosque", "lat": 4.8979, "lon": 114.9218, "category": "temple", "durationHours": 0.75, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture"], "closedDays": [4, 5], "neighborhood": "Kiarong", "blurb": "Largest mosque in the country, of 1994, with 29 golden domes for the reign of the 29th sultan." },
+      { "id": "bandar-seri-begawan-kampong-ayer", "name": "Kampong Ayer", "lat": 4.8825, "lon": 114.9425, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "photography", "history"], "neighborhood": "Kampong Ayer", "blurb": "Water village of stilt houses and boardwalks across the river, reached by water taxi from the waterfront." },
+      { "id": "bandar-seri-begawan-royal-regalia-museum", "name": "Royal Regalia Museum", "lat": 4.8929, "lon": 114.9416, "category": "museum", "durationHours": 1.5, "costUSD": 4, "bestTime": "morning", "tags": ["history", "culture"], "closedDays": [5], "neighborhood": "Bandar", "blurb": "Museum of the sultan's coronation regalia, the royal chariot and gifts from heads of state." },
+      { "id": "bandar-seri-begawan-istana-nurul-iman", "name": "Istana Nurul Iman", "lat": 4.872, "lon": 114.9208, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture"], "neighborhood": "Jalan Tutong", "blurb": "Sultan's palace on the river, said to be the largest residential palace in the world; open only at the end of Ramadan." },
+      { "id": "bandar-seri-begawan-brunei-museum", "name": "Brunei Museum", "lat": 4.8853, "lon": 114.9688, "category": "museum", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "culture", "art"], "neighborhood": "Kota Batu", "blurb": "National museum on a hill above the river, with Islamic art, natural history and oil industry halls." },
+      { "id": "bandar-seri-begawan-ulu-temburong", "name": "Ulu Temburong National Park", "lat": 4.478, "lon": 115.2077, "category": "nature", "durationHours": 8, "costUSD": 100, "bestTime": "morning", "tags": ["nature", "adventure", "wildlife"], "neighborhood": "Temburong", "blurb": "Rainforest park reached by road and longboat, with a canopy walk high above the jungle." },
+      { "id": "bandar-seri-begawan-malay-technology-museum", "name": "Malay Technology Museum", "lat": 4.883, "lon": 114.97, "category": "museum", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "history"], "neighborhood": "Kota Batu", "blurb": "Museum of traditional crafts, boats and stilt houses beside the river, below the Brunei Museum." },
+      { "id": "bandar-seri-begawan-jerudong-park", "name": "Jerudong Park", "lat": 4.9369, "lon": 114.835, "category": "experience", "durationHours": 3, "costUSD": 15, "bestTime": "evening", "tags": ["family"], "neighborhood": "Jerudong", "blurb": "Amusement park built in the 1990s on the coast west of the capital, with rides and play areas." },
+      { "id": "bandar-seri-begawan-empire-brunei", "name": "The Empire Brunei", "lat": 4.9668, "lon": 114.8531, "category": "experience", "durationHours": 2, "costUSD": 10, "bestTime": "afternoon", "tags": ["luxury", "beach"], "neighborhood": "Jerudong", "blurb": "Grand resort hotel with a marble atrium, a beach and a golf course, popular for a drink or afternoon tea." },
+      { "id": "bandar-seri-begawan-bukit-shahbandar", "name": "Bukit Shahbandar Forest Recreation Park", "lat": 4.9525, "lon": 114.855, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["hiking", "nature"], "neighborhood": "Jerudong", "blurb": "Forest park of hill trails and lookout towers, popular with joggers, with views to the South China Sea." },
+      { "id": "bandar-seri-begawan-muara-beach", "name": "Muara Beach", "lat": 5.0379, "lon": 115.0745, "category": "beach", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "family"], "neighborhood": "Muara", "blurb": "Beach shaded by casuarina trees near the port of Muara, a weekend picnic spot for families." },
+      { "id": "bandar-seri-begawan-tasek-merimbun", "name": "Tasek Merimbun", "lat": 4.594, "lon": 114.6771, "category": "nature", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "wildlife"], "neighborhood": "Tutong", "blurb": "Largest natural lake in the country, a black-water lake in peat swamp forest with a footbridge to an island." },
+      { "id": "bandar-seri-begawan-peradayan", "name": "Peradayan Forest Reserve", "lat": 4.75, "lon": 115.1667, "category": "nature", "durationHours": 4, "costUSD": 0, "bestTime": "morning", "tags": ["hiking", "nature"], "neighborhood": "Temburong", "blurb": "Forest reserve in Temburong with a climb to the peaks of Bukit Patoi and Bukit Peradayan." },
+      { "id": "bandar-seri-begawan-tasek-lama", "name": "Tasek Lama Recreational Park", "lat": 4.9029, "lon": 114.9451, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "hiking", "family"], "neighborhood": "Tasek Lama", "blurb": "Forest park on the edge of the town centre with a small waterfall, a reservoir and hill trails." }
+    ],
+    "tips": [
+      "Alcohol is not sold, much of the town closes for Friday midday prayers, and mosques expect modest dress; robes are lent at the door.",
+      "Water taxis to Kampong Ayer leave from the waterfront; agree the price first, and ask for a river trip to see proboscis monkeys at dusk.",
+      "Temburong is about 45 minutes away by the bridge opened in 2020; visit Ulu Temburong on a tour, which includes the longboat ride."
+    ]
+  }
+]

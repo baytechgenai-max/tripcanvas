@@ -1,0 +1,114 @@
+[
+  {
+    "id": "nassau-queens-staircase",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Queen's_Staircase",
+    "note": "Wikipedia 'Queen's Staircase' gives 25.0731, -77.3377, about 5 m from the file point; Wikidata Q43079731: stairs; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "nassau-fort-fincastle",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fort_Fincastle_(The_Bahamas)",
+    "note": "Wikipedia 'Fort Fincastle (The Bahamas)' gives 25.0736, -77.3386, about 0 m from the file point; Wikidata Q5471144: fixed construction; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "nassau-fort-charlotte",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fort_Charlotte_(Nassau)",
+    "note": "Wikipedia 'Fort Charlotte (Nassau)' gives 25.0778, -77.3586, about 5 m from the file point; Wikidata Q5470909: building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "nassau-paradise-island",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Paradise Island' gives 25.0833, -77.3333, about 5 m from the file point; Wikidata Q3181503: island; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Paradise Island, Nassau\") found no object that names this sight with a matching kind; turned down: 'Paradise Island' (place=island): not a kind of beach."
+  },
+  {
+    "id": "nassau-atlantis",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Atlantis_Paradise_Island",
+    "note": "Wikipedia 'Atlantis Paradise Island' gives 25.085, -77.3208, about 5 m from the file point; Wikidata Q2722966: resort; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "nassau-cable-beach",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cable_Beach,_Bahamas",
+    "note": "Wikipedia 'Cable Beach, Bahamas' gives 25.0779, -77.4117, about 0 m from the file point; Wikidata Q21713748: beach, human settlement; Wikidata P625 is 695 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "nassau-ardastra-gardens",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ardastra_Gardens,_Zoo_and_Conservation_Centre",
+    "note": "Wikipedia 'Ardastra Gardens, Zoo and Conservation Centre' gives 25.0759, -77.3617, about 0 m from the file point; Wikidata Q4025978: zoo; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "nassau-national-art-gallery",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Art_Gallery_of_the_Bahamas",
+    "note": "Wikipedia 'National Art Gallery of the Bahamas' gives 25.0754, -77.3473, about 0 m from the file point; Wikidata Q2912593: art museum, national museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "nassau-fort-montagu",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fort_Montagu",
+    "note": "Wikipedia 'Fort Montagu' gives 25.0736, -77.3066, about 0 m from the file point; Wikidata Q5471701: fort; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "nassau-clifton-heritage",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Clifton_Heritage_National_Park",
+    "note": "Wikipedia 'Clifton Heritage National Park' gives 25.013, -77.55, about 0 m from the file point; Wikidata Q108607527: national park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "nassau-blue-lagoon-island",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Blue_Lagoon_Island",
+    "note": "Wikipedia 'Blue Lagoon Island' gives 25.0983, -77.2711, about 5 m from the file point; Wikidata Q4929318: island; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "nassau-public-library",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Nassau_Public_Library",
+    "note": "Wikipedia 'Nassau Public Library' gives 25.0765, -77.3405, about 0 m from the file point; Wikidata Q630745: library, museum, public library; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "nassau-primeval-forest",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Primeval_Forest_National_Park",
+    "note": "Wikipedia 'Primeval Forest National Park' gives 25.0139, -77.5169, about 5 m from the file point; Wikidata Q108695672: national park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "nassau-arawak-cay",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Arawak Cay' gives 25.0833, -77.3667, about 5 m from the file point; Wikidata Q15186654: island; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Earlier note (2026-12-22): Wikipedia/Wikidata search (title lookup, \"Arawak Cay Fish Fry Nassau\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Caribbean', 'Tourism in the Bahamas', 'Bahamian cuisine', 'Arawak Cay'. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Arawak Cay, Nassau\") found no object that names this sight with a matching kind; turned down: 'Arawak Cay' (place=island): not a kind of food."
+  },
+  {
+    "id": "nassau-bay-street",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bay_Street_(Nassau)",
+    "note": "Wikipedia 'Bay Street (Nassau)' gives 25.078, -77.3411, about 0 m from the file point; Wikidata Q18170136: street; Wikidata P625 is 25.6 km from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "nassau-versailles-gardens",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/French_Cloister_at_Versailles_Gardens",
+    "note": "Wikipedia 'French Cloister at Versailles Gardens' gives 25.0803, -77.31, about 0 m from the file point; Wikidata Q24297157: built structure; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  }
+]

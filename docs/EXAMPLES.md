@@ -1,9 +1,9 @@
 # What the text looks like
 
-These are real outputs from the built server, captured through MCP calls on 2026-12-03 (the map-format blocks of `export_trip` added on 2026-12-21, the `explore_destinations` block refreshed on 2026-12-21, when 20 cities were added and again when 14 more were and on 2026-12-22 when 15 more were, and the train block's last lines on 2026-12-21, when the train times were sourced). They are
+These are real outputs from the built server, captured through MCP calls on 2026-12-03 (the map-format blocks of `export_trip` added on 2026-12-21, the `explore_destinations` block refreshed on 2026-12-21, when 20 cities were added and again when 14 more were and on 2026-12-22 when 15 more were and then 5 more, and the train block's last lines on 2026-12-21, when the train times were sourced). They are
 what a host shows when it does no rendering at all; with MCP Apps the same data drives the globe and
 itinerary view. Costs and times are planning estimates, not live prices. Each text result ends with
-a one-line note saying so (2083 of 2151 sights and 71 of 71 train connections checked against a
+a one-line note saying so (2156 of 2228 sights and 71 of 71 train connections checked against a
 published source; the rest unverified estimates); the blocks below leave that line out.
 
 ## `plan_trip`: 4 days in Lisbon, 10 May 2027, two travelers, food lovers, $2,000
@@ -23,7 +23,7 @@ its closing day when dates are known, and the evenings go to viewpoints and food
 ## `explore_destinations`: October, food and history, at most $120 per person per day
 
 ```
-Top 5 of 43 matches for October:
+Top 5 of 45 matches for October:
 1. Lahore, Pakistan. Strong for food, history. October is prime season. About $75/day per person, under your $120 cap. Highlights: Walled City, Badshahi Mosque, Lahore Fort.
 2. Jaipur, India. Strong for food, history. October is prime season. About $76/day per person, under your $120 cap. Highlights: Amber Fort, Hawa Mahal, City Palace.
 3. Hanoi, Vietnam. Strong for food, history. October is prime season. About $81/day per person, under your $120 cap. Highlights: Old Quarter, Temple of Literature, Ho Chi Minh Mausoleum.

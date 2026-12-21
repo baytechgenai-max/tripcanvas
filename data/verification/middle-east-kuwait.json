@@ -1,0 +1,107 @@
+[
+  {
+    "id": "kuwait-city-kuwait-towers",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kuwait_Towers",
+    "note": "Wikipedia 'Kuwait Towers' gives 29.39, 48.0031, about 5 m from the file point; Wikidata Q1335640: building complex, architectural landmark; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kuwait-city-grand-mosque",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Grand_Mosque_of_Kuwait",
+    "note": "Wikipedia 'Grand Mosque of Kuwait' gives 29.3789, 47.9747, about 0 m from the file point; Wikidata Q1432832: mosque; Wikidata P625 is 1.1 km from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kuwait-city-national-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kuwait_National_Museum",
+    "note": "Wikipedia 'Kuwait National Museum' gives 29.3731, 47.9667, about 5 m from the file point; Wikidata Q2498040: national museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kuwait-city-sadu-house",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sadu_House",
+    "note": "Wikipedia 'Sadu House' gives 29.3744, 47.9672, about 5 m from the file point; Wikidata Q7398110: fixed construction, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kuwait-city-liberation-tower",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Liberation_Tower_(Kuwait)",
+    "note": "Wikipedia 'Liberation Tower (Kuwait)' gives 29.3683, 47.975, about 5 m from the file point; Wikidata Q80688: built structure; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kuwait-city-al-shaheed-park",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Al_Shaheed_Park",
+    "note": "Wikipedia 'Al Shaheed Park' gives 29.37, 47.994, about 0 m from the file point; Wikidata Q39049812: park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "kuwait-city-jaber-cultural-centre",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sheikh_Jaber_Al-Ahmad_Cultural_Centre",
+    "note": "Wikipedia 'Sheikh Jaber Al-Ahmad Cultural Centre' gives 29.36, 47.9559, about 5 m from the file point; Wikidata Q28715708: opera house; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kuwait-city-abdullah-salem-centre",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sheikh_Abdullah_Al-Salem_Cultural_Centre",
+    "note": "Wikipedia 'Sheikh Abdullah Al-Salem Cultural Centre' gives 29.3439, 48.0413, about 5 m from the file point; Wikidata Q39049808: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kuwait-city-scientific-center",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kuwait_Scientific_Center",
+    "note": "Wikipedia 'Kuwait Scientific Center' gives 29.3497, 48.0896, about 5 m from the file point; Wikidata Q6448876: research institute; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kuwait-city-al-hamra-tower",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Al_Hamra_Tower",
+    "note": "Wikipedia 'Al Hamra Tower' gives 29.379, 47.9932, about 0 m from the file point; Wikidata Q557933: tower block, skyscraper; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kuwait-city-failaka-island",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Failaka_Island",
+    "note": "Wikipedia 'Failaka Island' gives 29.4389, 48.3333, about 5 m from the file point; Wikidata Q1392962: island; Wikidata P625 is 620 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "kuwait-city-seif-palace",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q3564897",
+    "note": "Wikidata Q3564897 (P625, for Wikipedia 'Seif Palace') gives 29.3808, 47.9711, about 5 m from the file point; Wikidata Q3564897: built structure; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kuwait-city-green-island",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Green_Island_(Kuwait)",
+    "note": "Wikipedia 'Green Island (Kuwait)' gives 29.3646, 48.0302, about 5 m from the file point; Wikidata Q15222108: artificial island; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "kuwait-city-the-avenues",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/The_Avenues_(Kuwait)",
+    "note": "Wikipedia 'The Avenues (Kuwait)' gives 29.3032, 47.9354, about 0 m from the file point; Wikidata Q7715030: business; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kuwait-city-national-assembly",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kuwait_National_Assembly_Building",
+    "note": "Wikipedia 'Kuwait National Assembly Building' gives 29.3703, 47.9642, about 5 m from the file point; Wikidata Q15156679: building of public administration; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  }
+]

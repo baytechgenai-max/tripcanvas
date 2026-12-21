@@ -8,9 +8,9 @@ import type { Leg } from '../types.js';
 import { RAIL_LINKS_TOTAL, RAIL_LINKS_VERIFIED, railRoute } from './rail.js';
 
 /** Sights checked against an outside source (confirmed or corrected), as `npm run verification` counts them. */
-export const VERIFIED_SIGHTS = 2083;
+export const VERIFIED_SIGHTS = 2156;
 /** Sights in the shipped dataset. */
-export const TOTAL_SIGHTS = 2151;
+export const TOTAL_SIGHTS = 2228;
 
 /**
  * Machine-readable form, added to every tool's `structuredContent` as `dataQuality`.

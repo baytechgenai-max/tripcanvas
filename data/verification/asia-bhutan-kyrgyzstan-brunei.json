@@ -1,0 +1,324 @@
+[
+  {
+    "id": "thimphu-tashichho-dzong",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tashichho_Dzong",
+    "note": "Wikipedia 'Tashichho Dzong' gives 27.4894, 89.635, about 5 m from the file point; Wikidata Q1896299: dzong in Tibet, fortress; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "thimphu-buddha-dordenma",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Buddha_Dordenma_statue",
+    "note": "Wikipedia 'Buddha Dordenma statue' (matched by a reviewed alias: 'Buddha Dordenma statue') gives 27.4435, 89.6454, about 0 m from the file point; Wikidata Q4097986: statue; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "thimphu-memorial-chorten",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Memorial_Chorten,_Thimphu",
+    "note": "Wikipedia 'Memorial Chorten, Thimphu' gives 27.4664, 89.6378, about 5 m from the file point; Wikidata Q864865: religious building, stupa; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "thimphu-tigers-nest",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Paro_Taktsang",
+    "note": "Wikipedia 'Paro Taktsang' (Wikipedia redirects 'Tiger's Nest Monastery' here) gives 27.4919, 89.3635, about 0 m from the file point; Wikidata Q2209873: Tibetan Buddhist monastery, Buddhist temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "thimphu-punakha-dzong",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Punakha_Dzong",
+    "note": "Wikipedia 'Punakha Dzong' gives 27.5819, 89.8631, about 5 m from the file point; Wikidata Q4383728: dzong in Tibet, Tibetan Buddhist monastery; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "thimphu-dochula-pass",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dochula_Pass",
+    "note": "Wikipedia 'Dochula Pass' gives 27.49, 89.7503, about 0 m from the file point; Wikidata Q24934773: mountain pass; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "thimphu-rinpung-dzong",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Rinpung_Dzong",
+    "note": "Wikipedia 'Rinpung Dzong' gives 27.4267, 89.4233, about 5 m from the file point; Wikidata Q59330112: monastery; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "thimphu-simtokha-dzong",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Simtokha_Dzong",
+    "note": "Wikipedia 'Simtokha Dzong' gives 27.4381, 89.6694, about 5 m from the file point; Wikidata Q2080429: dzong in Tibet; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "thimphu-takin-preserve",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Motithang_Takin_Preserve",
+    "note": "Wikipedia 'Motithang Takin Preserve' gives 27.4817, 89.6111, about 5 m from the file point; Wikidata Q5459703: protected area; Wikidata P625 is 115 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "thimphu-national-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Museum_of_Bhutan",
+    "note": "Wikipedia 'National Museum of Bhutan' gives 27.4287, 89.4256, about 5 m from the file point; Wikidata Q4315025: national museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "thimphu-folk-heritage-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Folk_Heritage_Museum",
+    "note": "Wikipedia 'Folk Heritage Museum' gives 27.4826, 89.632, about 0 m from the file point; Wikidata Q28197153: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "thimphu-changangkha",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q109385874",
+    "note": "Wikidata Q109385874 (P625, for Wikipedia 'Changangkha Lhakhang') gives 27.4733, 89.6283, about 5 m from the file point; Wikidata Q109385874: Buddhist temple; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "thimphu-kyichu-lhakhang",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kyichu_Lhakhang",
+    "note": "Wikipedia 'Kyichu Lhakhang' gives 27.4411, 89.3756, about 5 m from the file point; Wikidata Q1795009: Buddhist temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "thimphu-tango-monastery",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tango_Monastery",
+    "note": "Wikipedia 'Tango Monastery' gives 27.5931, 89.6388, about 5 m from the file point; Wikidata Q4301538: Tibetan Buddhist monastery; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "thimphu-chimi-lhakhang",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Chimi_Lhakhang",
+    "note": "Wikipedia 'Chimi Lhakhang' gives 27.527, 89.8782, about 0 m from the file point; Wikidata Q5099371: vihāra; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "thimphu-textile-academy",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Royal_Textile_Academy_of_Bhutan",
+    "note": "Wikipedia 'Royal Textile Academy of Bhutan' gives 27.4792, 89.6359, about 5 m from the file point; Wikidata Q15273539: school; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bishkek-ala-too-square",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ala-Too_Square",
+    "note": "Wikipedia 'Ala-Too Square' gives 42.8764, 74.6039, about 0 m from the file point; Wikidata Q2988303: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "bishkek-historical-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kyrgyz_State_Historical_Museum",
+    "note": "Wikipedia 'Kyrgyz State Historical Museum' gives 42.8777, 74.6038, about 0 m from the file point; Wikidata Q4221185: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bishkek-osh-bazaar",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Osh_Bazaar",
+    "note": "Wikipedia 'Osh Bazaar' gives 42.875, 74.57, about 0 m from the file point; Wikidata Q7106560: bazaar; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "bishkek-ala-archa",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikidata Q40544 (P625, for Wikipedia 'Ala-Archa Nature Park') gives 42.5475, 74.4846, about 4.0 km from the file point; Wikidata Q40544: state nature national park of Kyrgyzstan, national park, park; outside the 3.0 km tolerance. Value left unchanged; needs review. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Ala Archa National Park, Bishkek\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "bishkek-burana-tower",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Burana_Tower",
+    "note": "Wikipedia 'Burana Tower' gives 42.7469, 75.2486, about 5 m from the file point; Wikidata Q852032: minaret; Wikidata P625 is 155 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bishkek-ata-beyit",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q20622014",
+    "note": "Wikidata Q20622014 (P625, for Wikipedia 'Ata-Beyit') gives 42.7231, 74.5937, about 5 m from the file point; Wikidata Q20622014: cemetery, memorial; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "bishkek-panfilov-park",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Panfilov_Park_(Bishkek)",
+    "note": "Wikipedia 'Panfilov Park (Bishkek)' gives 42.8796, 74.6002, about 0 m from the file point; Wikidata Q48805246: park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "bishkek-victory-square",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Victory_Square,_Bishkek",
+    "note": "Wikipedia 'Victory Square, Bishkek' gives 42.8793, 74.6162, about 0 m from the file point; Wikidata Q40887751: square, monument; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "bishkek-central-mosque",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bishkek_Central_Mosque",
+    "note": "Wikipedia 'Bishkek Central Mosque' gives 42.8836, 74.6201, about 0 m from the file point; Wikidata Q48945129: mosque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bishkek-frunze-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/M._V._Frunze_Museum",
+    "note": "Wikipedia 'M. V. Frunze Museum' (matched by a reviewed alias: 'M. V. Frunze Museum') gives 42.8805, 74.6054, about 5 m from the file point; Wikidata Q84737699: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bishkek-philharmonic",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kyrgyz_National_Philharmonic",
+    "note": "Wikipedia 'Kyrgyz National Philharmonic' gives 42.8783, 74.5875, about 0 m from the file point; Wikidata Q25578268: philharmonic society; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bishkek-dordoy-bazaar",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Dordoy_Bazaar",
+    "note": "Wikipedia 'Dordoy Bazaar' gives 42.9333, 74.6208, about 5 m from the file point; Wikidata Q5297637: market; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "bishkek-navekat",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Navekat",
+    "note": "Wikipedia 'Navekat' gives 42.9156, 75.0083, about 0 m from the file point; Wikidata Q12555944: city, archaeological site; Wikidata P625 is 265 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bishkek-suyab",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Suyab",
+    "note": "Wikipedia 'Suyab' (matched by a reviewed alias: 'Suyab') gives 42.8052, 75.1999, about 5 m from the file point; Wikidata Q413452: ancient city, archaeological site; Wikidata P625 is 5.5 km from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "bishkek-ysyk-ata",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ysyk-Ata_Resort",
+    "note": "Wikipedia 'Ysyk-Ata Resort' (matched by a reviewed alias: 'Ysyk-Ata Resort') gives 42.8178, 74.9285, about 0 m from the file point; Wikidata Q4204287: resort; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bandar-seri-begawan-omar-ali-mosque",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Omar_Ali_Saifuddien_Mosque",
+    "note": "Wikipedia 'Omar Ali Saifuddien Mosque' gives 4.8894, 114.9392, about 0 m from the file point; Wikidata Q842921: mosque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bandar-seri-begawan-jame-asr-mosque",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jame'_Asr_Hassanil_Bolkiah_Mosque",
+    "note": "Wikipedia 'Jame' Asr Hassanil Bolkiah Mosque' gives 4.8979, 114.9218, about 5 m from the file point; Wikidata Q20410627: mosque; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bandar-seri-begawan-kampong-ayer",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kampong_Ayer",
+    "note": "Wikipedia 'Kampong Ayer' gives 4.8825, 114.9425, about 0 m from the file point; Wikidata Q1990199: human settlement, stilt house; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "bandar-seri-begawan-royal-regalia-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Royal_Regalia_Museum",
+    "note": "Wikipedia 'Royal Regalia Museum' gives 4.8929, 114.9416, about 5 m from the file point; Wikidata Q21787576: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bandar-seri-begawan-istana-nurul-iman",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Istana_Nurul_Iman",
+    "note": "Wikipedia 'Istana Nurul Iman' gives 4.872, 114.9208, about 5 m from the file point; Wikidata Q1323932: palace, official residence; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bandar-seri-begawan-brunei-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Brunei_Museum",
+    "note": "Wikipedia 'Brunei Museum' gives 4.8853, 114.9688, about 5 m from the file point; Wikidata Q2756903: national museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bandar-seri-begawan-ulu-temburong",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ulu_Temburong_National_Park",
+    "note": "Wikipedia 'Ulu Temburong National Park' gives 4.478, 115.2077, about 0 m from the file point; Wikidata Q9055985: national park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "bandar-seri-begawan-malay-technology-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Malay_Technology_Museum",
+    "note": "Wikipedia 'Malay Technology Museum' gives 4.883, 114.97, about 0 m from the file point; Wikidata Q2755110: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bandar-seri-begawan-jerudong-park",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jerudong_Park",
+    "note": "Wikipedia 'Jerudong Park' gives 4.9369, 114.835, about 0 m from the file point; Wikidata Q6185044: amusement park; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "bandar-seri-begawan-empire-brunei",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/The_Empire_Brunei",
+    "note": "Wikipedia 'The Empire Brunei' gives 4.9668, 114.8531, about 5 m from the file point; Wikidata Q2411062: hotel; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bandar-seri-begawan-bukit-shahbandar",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bukit_Shahbandar_Forest_Recreation_Park",
+    "note": "Wikipedia 'Bukit Shahbandar Forest Recreation Park' gives 4.9525, 114.855, about 0 m from the file point; Wikidata Q131463316: forest; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "bandar-seri-begawan-muara-beach",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Muara_Beach",
+    "note": "Wikipedia 'Muara Beach' gives 5.0379, 115.0745, about 5 m from the file point; Wikidata Q112339497: beach; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "bandar-seri-begawan-tasek-merimbun",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tasek_Merimbun",
+    "note": "Wikipedia 'Tasek Merimbun' gives 4.594, 114.6771, about 5 m from the file point; Wikidata Q7687127: geographical feature; Wikidata P625 is 445 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "bandar-seri-begawan-peradayan",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Peradayan Forest Reserve' gives 4.75, 115.1667, about 5 m from the file point; Wikidata Q7166859: protected area, forest; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Peradayan Forest Reserve, Bandar Seri Begawan\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "bandar-seri-begawan-tasek-lama",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tasek_Lama_Recreational_Park",
+    "note": "Wikipedia 'Tasek Lama Recreational Park' gives 4.9029, 114.9451, about 5 m from the file point; Wikidata Q130382923: park; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  }
+]

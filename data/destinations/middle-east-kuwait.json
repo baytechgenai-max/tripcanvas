@@ -1,0 +1,52 @@
+[
+  {
+    "id": "kuwait-city",
+    "name": "Kuwait City",
+    "aliases": ["Kuwait", "Al Kuwait"],
+    "country": "Kuwait",
+    "countryCode": "KW",
+    "region": "middle-east",
+    "lat": 29.3697,
+    "lon": 47.9783,
+    "timezone": "Asia/Kuwait",
+    "currency": "KWD",
+    "languages": ["Arabic"],
+    "airport": "KWI",
+    "tagline": "Gulf capital of landmark towers, a seafront corniche and new museums, with an island of ruins.",
+    "tags": ["architecture", "culture", "history", "shopping", "food"],
+    "bestMonths": [11, 12, 1, 2, 3],
+    "climate": {
+      "avgHighC": [19, 21, 25, 31, 38, 43, 45, 44, 41, 35, 26, 20],
+      "rainyDays": [3, 4, 4, 1, 0, 0, 0, 0, 0, 1, 4, 4]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 60, "food": 21, "transport": 7, "activities": 17 },
+      "mid": { "stay": 154, "food": 51, "transport": 17, "activities": 51 },
+      "luxury": { "stay": 516, "food": 154, "transport": 60, "activities": 129 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "kuwait-city-kuwait-towers", "name": "Kuwait Towers", "lat": 29.39, "lon": 48.0031, "category": "landmark", "durationHours": 1, "costUSD": 10, "bestTime": "evening", "tags": ["architecture", "photography"], "neighborhood": "Sharq", "blurb": "Three needle towers on the seafront, the tallest with blue-tiled spheres and a revolving viewing deck." },
+      { "id": "kuwait-city-grand-mosque", "name": "Grand Mosque", "lat": 29.3789, "lon": 47.9747, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "culture"], "neighborhood": "Qibla", "blurb": "Largest mosque in the country, opened in 1986, with guided tours for visitors outside prayer times." },
+      { "id": "kuwait-city-national-museum", "name": "Kuwait National Museum", "lat": 29.3731, "lon": 47.9667, "category": "museum", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Qibla", "blurb": "National museum on the Gulf Road, rebuilt after the 1990 invasion, with heritage halls and a planetarium." },
+      { "id": "kuwait-city-sadu-house", "name": "Sadu House", "lat": 29.3744, "lon": 47.9672, "category": "museum", "durationHours": 0.75, "costUSD": 0, "bestTime": "morning", "tags": ["art", "culture"], "neighborhood": "Qibla", "blurb": "Museum of Bedouin sadu weaving in an old courtyard house on the Gulf Road, with weavers at work." },
+      { "id": "kuwait-city-liberation-tower", "name": "Liberation Tower", "lat": 29.3683, "lon": 47.975, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture"], "neighborhood": "Sharq", "blurb": "Telecommunications tower of 372 m, finished in 1996 and named for the liberation from the Iraqi occupation." },
+      { "id": "kuwait-city-al-shaheed-park", "name": "Al Shaheed Park", "lat": 29.37, "lon": 47.994, "category": "nature", "durationHours": 2, "costUSD": 2, "bestTime": "afternoon", "tags": ["nature", "family", "history"], "neighborhood": "Sharq", "blurb": "Large landscaped park in the centre with gardens, a lake, and museums of the country's history." },
+      { "id": "kuwait-city-jaber-cultural-centre", "name": "Sheikh Jaber Al-Ahmad Cultural Centre", "lat": 29.36, "lon": 47.9559, "category": "experience", "durationHours": 2, "costUSD": 30, "bestTime": "evening", "tags": ["music", "architecture", "culture"], "neighborhood": "Qibla", "blurb": "Opera house and arts centre of 2016, with concerts and theatre in angular halls clad like cut gems." },
+      { "id": "kuwait-city-abdullah-salem-centre", "name": "Sheikh Abdullah Al-Salem Cultural Centre", "lat": 29.3439, "lon": 48.0413, "category": "museum", "durationHours": 3, "costUSD": 8, "bestTime": "afternoon", "tags": ["family", "history", "nature"], "neighborhood": "Gulf Road", "blurb": "Large museum complex with halls of natural history, science and technology, space, and Arab Islamic science." },
+      { "id": "kuwait-city-scientific-center", "name": "Scientific Center", "lat": 29.3497, "lon": 48.0896, "category": "museum", "durationHours": 2, "costUSD": 12, "bestTime": "afternoon", "tags": ["family", "wildlife"], "neighborhood": "Salmiya", "blurb": "Science centre with a large aquarium of Gulf sea life, an IMAX cinema and a discovery hall." },
+      { "id": "kuwait-city-al-hamra-tower", "name": "Al Hamra Tower", "lat": 29.379, "lon": 47.9932, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "shopping"], "neighborhood": "Sharq", "blurb": "Twisted limestone-clad skyscraper of 413 m, the tallest in the country, with a shopping centre at its base." },
+      { "id": "kuwait-city-failaka-island", "name": "Failaka Island", "lat": 29.4389, "lon": 48.3333, "category": "experience", "durationHours": 6, "costUSD": 20, "bestTime": "morning", "tags": ["history", "beach"], "neighborhood": "Failaka", "blurb": "Island 20 km offshore with Bronze Age and Hellenistic remains and ruins left from 1990, reached by ferry." },
+      { "id": "kuwait-city-seif-palace", "name": "Seif Palace", "lat": 29.3808, "lon": 47.9711, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "history"], "neighborhood": "Qibla", "blurb": "Palace of the emir from 1896 with a blue-tiled clock tower; seen from the seafront, not open to visitors." },
+      { "id": "kuwait-city-green-island", "name": "Green Island", "lat": 29.3646, "lon": 48.0302, "category": "nature", "durationHours": 1.5, "costUSD": 2, "bestTime": "afternoon", "tags": ["family", "nature"], "neighborhood": "Gulf Road", "blurb": "Artificial island off the Gulf Road with gardens, a lookout tower and play areas." },
+      { "id": "kuwait-city-the-avenues", "name": "The Avenues", "lat": 29.3032, "lon": 47.9354, "category": "market", "durationHours": 3, "costUSD": 0, "bestTime": "evening", "tags": ["shopping", "food"], "neighborhood": "Al Rai", "blurb": "One of the largest shopping malls in the region, with themed districts and hundreds of shops and restaurants." },
+      { "id": "kuwait-city-national-assembly", "name": "National Assembly Building", "lat": 29.3703, "lon": 47.9642, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture"], "neighborhood": "Qibla", "blurb": "Parliament building of 1982 by Jørn Utzon, architect of the Sydney Opera House, with a great tent-like canopy." }
+    ],
+    "tips": [
+      "Summers are extreme (45 C in July); visit November to March, and keep outdoor sights for early morning or evening.",
+      "Dress modestly in public; the Grand Mosque lends women a robe and headscarf. Alcohol is banned in the country.",
+      "Taxis and ride-hailing apps are the way around: the sights spread along the Gulf Road and walking between them is long and hot."
+    ]
+  }
+]

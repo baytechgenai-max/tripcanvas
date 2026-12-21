@@ -1,0 +1,53 @@
+[
+  {
+    "id": "nassau",
+    "name": "Nassau",
+    "aliases": ["The Bahamas", "Paradise Island", "New Providence"],
+    "country": "Bahamas",
+    "countryCode": "BS",
+    "region": "americas",
+    "lat": 25.0781,
+    "lon": -77.3386,
+    "timezone": "America/Nassau",
+    "currency": "BSD",
+    "languages": ["English"],
+    "airport": "NAS",
+    "tagline": "Pastel colonial capital of the Bahamas, with forts, white-sand beaches and islands a boat ride away.",
+    "tags": ["beach", "luxury", "history", "family", "food"],
+    "bestMonths": [12, 1, 2, 3, 4],
+    "climate": {
+      "avgHighC": [25, 25, 26, 27, 28, 29, 31, 31, 30, 29, 27, 26],
+      "rainyDays": [10, 9, 8, 12, 16, 19, 18, 19, 17, 19, 11, 10]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 94, "food": 33, "transport": 9, "activities": 17 },
+      "mid": { "stay": 266, "food": 77, "transport": 20, "activities": 50 },
+      "luxury": { "stay": 753, "food": 210, "transport": 55, "activities": 133 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "nassau-queens-staircase", "name": "Queen's Staircase", "lat": 25.0731, "lon": -77.3377, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "photography"], "neighborhood": "Downtown", "blurb": "Limestone steps cut by enslaved people in the late 18th century through a shaded gorge up to Fort Fincastle." },
+      { "id": "nassau-fort-fincastle", "name": "Fort Fincastle", "lat": 25.0736, "lon": -77.3386, "category": "landmark", "durationHours": 0.5, "costUSD": 3, "bestTime": "morning", "tags": ["history", "photography"], "neighborhood": "Bennet's Hill", "blurb": "Fort of 1793 shaped like the bow of a paddle steamer, on the highest point of the town." },
+      { "id": "nassau-fort-charlotte", "name": "Fort Charlotte", "lat": 25.0778, "lon": -77.3586, "category": "landmark", "durationHours": 1, "costUSD": 5, "bestTime": "morning", "tags": ["history"], "neighborhood": "Fort Charlotte", "blurb": "Largest fort on the island, built in the late 18th century, with dungeons and ramparts over the harbour." },
+      { "id": "nassau-paradise-island", "name": "Paradise Island", "lat": 25.0833, "lon": -77.3333, "category": "beach", "durationHours": 4, "costUSD": 0, "bestTime": "any", "tags": ["beach", "luxury"], "neighborhood": "Paradise Island", "blurb": "Resort island over the bridges from downtown, with Cabbage Beach along its north shore." },
+      { "id": "nassau-atlantis", "name": "Atlantis Paradise Island", "lat": 25.085, "lon": -77.3208, "category": "experience", "durationHours": 5, "costUSD": 200, "bestTime": "any", "tags": ["family", "luxury", "beach"], "neighborhood": "Paradise Island", "blurb": "Giant resort with a water park, marine habitat and casino; day passes are sold to visitors who are not guests." },
+      { "id": "nassau-cable-beach", "name": "Cable Beach", "lat": 25.0779, "lon": -77.4117, "category": "beach", "durationHours": 4, "costUSD": 0, "bestTime": "afternoon", "tags": ["beach", "luxury"], "neighborhood": "Cable Beach", "blurb": "Long stretch of white sand west of downtown, lined with large resorts including Baha Mar." },
+      { "id": "nassau-ardastra-gardens", "name": "Ardastra Gardens", "lat": 25.0759, "lon": -77.3617, "category": "nature", "durationHours": 2, "costUSD": 15, "bestTime": "morning", "tags": ["wildlife", "family"], "neighborhood": "Chippingham", "blurb": "Small zoo and gardens known for its marching flamingos, the national bird." },
+      { "id": "nassau-national-art-gallery", "name": "National Art Gallery of the Bahamas", "lat": 25.0754, "lon": -77.3473, "category": "museum", "durationHours": 1.5, "costUSD": 5, "bestTime": "afternoon", "tags": ["art", "culture"], "closedDays": [0, 1], "neighborhood": "Downtown", "blurb": "Bahamian art from the 20th century to today, in the restored Villa Doyle mansion." },
+      { "id": "nassau-fort-montagu", "name": "Fort Montagu", "lat": 25.0736, "lon": -77.3066, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["history"], "neighborhood": "Montagu", "blurb": "Oldest surviving fort on the island, from the 1740s, guarding the eastern entrance to the harbour." },
+      { "id": "nassau-clifton-heritage", "name": "Clifton Heritage National Park", "lat": 25.013, "lon": -77.55, "category": "nature", "durationHours": 3, "costUSD": 10, "bestTime": "morning", "tags": ["history", "nature", "beach"], "neighborhood": "Clifton", "blurb": "Coastal park at the western end of the island with Lucayan sites, plantation ruins and snorkelling offshore." },
+      { "id": "nassau-blue-lagoon-island", "name": "Blue Lagoon Island", "lat": 25.0983, "lon": -77.2711, "category": "beach", "durationHours": 6, "costUSD": 100, "bestTime": "morning", "tags": ["beach", "family", "wildlife"], "neighborhood": "Salt Cay", "blurb": "Private island a boat ride from Nassau, with beaches and dolphin and sea lion encounters." },
+      { "id": "nassau-public-library", "name": "Nassau Public Library", "lat": 25.0765, "lon": -77.3405, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Downtown", "blurb": "Octagonal building of the late 1790s that served as the jail before it became the library." },
+      { "id": "nassau-primeval-forest", "name": "Primeval Forest National Park", "lat": 25.0139, "lon": -77.5169, "category": "nature", "durationHours": 1.5, "costUSD": 10, "bestTime": "morning", "tags": ["nature", "hiking"], "neighborhood": "Southwest", "blurb": "Small old-growth forest with sinkholes and limestone caverns, crossed by boardwalks." },
+      { "id": "nassau-arawak-cay", "name": "Arawak Cay", "lat": 25.0833, "lon": -77.3667, "category": "food", "durationHours": 2, "costUSD": 20, "bestTime": "evening", "tags": ["food", "nightlife"], "neighborhood": "Arawak Cay", "blurb": "Artificial island by the harbour, home of the Fish Fry: a row of colourful shacks for conch salad and fried fish." },
+      { "id": "nassau-bay-street", "name": "Bay Street", "lat": 25.078, "lon": -77.3411, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["shopping", "history"], "neighborhood": "Downtown", "blurb": "Main street of downtown by the cruise port, with colonial buildings, shops and the straw market." },
+      { "id": "nassau-versailles-gardens", "name": "Versailles Gardens and French Cloister", "lat": 25.0803, "lon": -77.31, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "history"], "neighborhood": "Paradise Island", "blurb": "Terraced gardens with a medieval French cloister that was moved stone by stone and rebuilt on the island." }
+    ],
+    "tips": [
+      "Cruise days crowd downtown and Bay Street; go early or late, and use the water taxi or a jitney bus to Paradise Island and Cable Beach.",
+      "The Bahamian dollar is pegged one to one to the US dollar, and both are accepted everywhere.",
+      "Hurricane season runs June to November; December to April is dry and mild, the best time for beaches."
+    ]
+  }
+]
