@@ -23,6 +23,7 @@ import {
   rooFiles,
   serverWords,
   setupText,
+  SETUP_USAGE,
   shellQuote,
   type ClineEditor,
   type Host,
@@ -1886,7 +1887,7 @@ test('qwen: the entry is Gemini CLI\'s; setup prints the qwen mcp add line, the 
     assert.match(text, /Start qwen in a trusted folder:\nin an untrusted one Qwen Code connects no MCP server/);
     assert.match(text, /Its Web Shell \(qwen serve, also the Qwen Code\ndesktop app\) renders MCP Apps views, so the globe should draw there; the qwen terminal answers in text/);
     assert.match(text, /Continue's chat, Goose Desktop and Qwen Code's Web Shell render MCP Apps views/);
-    assert.ok(text.includes(', goose, qwen.'), 'qwen is in the hosts --write takes');
+    assert.ok(text.includes(', goose, qwen, kimi.'), 'qwen is in the hosts --write takes');
     const npxText = setupText(viaNpx, { home: '/h', env: {} });
     assert.ok(npxText.includes('qwen mcp add --scope user tripcanvas npx -- -y github:baytechgenai-max/tripcanvas#5acad2e serve'));
     assert.ok(npxText.includes(`written to ${path.posix.join('/h', '.qwen', 'settings.json')};`));
@@ -1955,6 +1956,139 @@ test('qwen through setupMain: write with --yes, write again, remove; --global qw
     assert.equal(await setupMain(['--remove', 'qwen', '--yes'], s.input.script, io), 0);
     assert.equal(servers('qwen', readFileSync(file, 'utf8')).tripcanvas, undefined);
     assert.equal(await setupMain(['--write', 'qwen', '--global'], s.input.script, io), 2);
+    assert.match(err, /--global is for/);
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
+});
+
+// Kimi CLI (MoonshotAI/kimi-cli tag 1.52.0, read in its source, never run): { command, args } under "mcpServers" in
+// ~/.kimi/mcp.json, or $KIMI_SHARE_DIR/mcp.json; plain JSON (json.loads). Hand-written files only, in the sandbox.
+const KIMI_FILE = '{\n  "mcpServers": {\n    "context7": {\n      "url": "https://mcp.context7.com/mcp",\n      "transport": "http",\n      "headers": {\n        "CONTEXT7_API_KEY": "ctx7sk-test"\n      }\n    },\n    "chrome-devtools": {\n      "command": "npx",\n      "args": [\n        "chrome-devtools-mcp@latest"\n      ],\n      "env": {}\n    }\n  }\n}';
+
+test('kimi: mcp.json in ~/.kimi, or in $KIMI_SHARE_DIR (as given, a relative one from the folder); --global and --editor are not for kimi', () => {
+  const linux = { platform: 'linux' as const, project: '/home/ana/work/shop' };
+  const mac = { platform: 'darwin' as const, project: '/home/ana/shop' };
+  const win = { platform: 'win32' as const, project: 'C:\\work\\shop' };
+  assert.equal(configFile('kimi', linux, { home: '/home/ana', env: {} }), path.posix.join('/home/ana', '.kimi', 'mcp.json'));
+  assert.equal(configFile('kimi', mac, { home: '/home/ana', env: { XDG_CONFIG_HOME: '/x', QWEN_HOME: '/q' } }), path.posix.join('/home/ana', '.kimi', 'mcp.json'), 'XDG and Qwen Code folders are not Kimi CLI\'s');
+  assert.equal(configFile('kimi', linux, { home: '/home/ana', env: { KIMI_SHARE_DIR: '/srv/kimi' } }), path.posix.join('/srv/kimi', 'mcp.json'), 'KIMI_SHARE_DIR replaces ~/.kimi itself');
+  assert.equal(configFile('kimi', linux, { home: '/home/ana', env: { KIMI_SHARE_DIR: 'cfg/kimi' } }), path.posix.join('/home/ana/work/shop', 'cfg', 'kimi', 'mcp.json'), 'a relative one is from the folder');
+  assert.equal(configFile('kimi', linux, { home: '/home/ana', env: { KIMI_SHARE_DIR: '' } }), path.posix.join('/home/ana', '.kimi', 'mcp.json'), 'an empty one is not set');
+  assert.equal(configFile('kimi', win, { home: 'C:\\Users\\Ana Li', env: {} }), path.win32.join('C:\\Users\\Ana Li', '.kimi', 'mcp.json'));
+  assert.equal(configFile('kimi', win, { home: 'C:\\Users\\Ana Li', env: { KIMI_SHARE_DIR: 'D:\\kimi' } }), path.win32.join('D:\\kimi', 'mcp.json'));
+  assert.equal(configFile('kimi', win, { home: 'C:\\Users\\Ana Li', env: { KIMI_SHARE_DIR: 'cfg\\kimi' } }), path.win32.join('C:\\work\\shop', 'cfg', 'kimi', 'mcp.json'));
+  assert.equal(configFile('kimi', linux, { home: '/home/ana', env: {}, global: true }), configFile('kimi', linux, { home: '/home/ana', env: {} }), 'one file either way');
+  assert.deepEqual(parseSetupArgs(['--write', 'kimi']), { action: 'write', host: 'kimi', yes: false, global: false });
+  assert.deepEqual(parseSetupArgs(['--remove', 'kimi', '-y']), { action: 'remove', host: 'kimi', yes: true, global: false });
+  assert.throws(() => parseSetupArgs(['--write', 'kimi', '--global']), /--global is for --write \/ --remove cursor, opencode, roo, kilo, zed or continue only/);
+  assert.throws(() => parseSetupArgs(['--write', 'kimi', '--editor', 'code']), /--editor is for --write \/ --remove cline or roo only/);
+});
+
+test('kimi: the entry is { command, args }; setup prints the kimi mcp add line, the snippet and that the globe does not draw there', () => {
+  const s = sandbox();
+  try {
+    assert.deepEqual(entryFor('kimi', s.input), { command: s.input.node, args: [s.input.script] });
+    const viaNpx: SetupInput = { ...s.input, platform: 'linux', npx: { spec: 'github:baytechgenai-max/tripcanvas#5acad2e', commit: '5acad2e', npx: 'npx', npxAbsolute: '/n/bin/npx' } };
+    assert.deepEqual(entryFor('kimi', viaNpx), { command: 'npx', args: ['-y', 'github:baytechgenai-max/tripcanvas#5acad2e', 'serve'] }, 'no PATH env: kimi is a terminal with the shell\'s');
+    const text = setupText(s.input, { home: s.home, env: s.env });
+    const script = shellQuote(s.input.script, s.input.platform);
+    const line = text.split('\n').find((l) => l.trim().startsWith('kimi mcp add'))!.trim();
+    assert.equal(line, `kimi mcp add --transport stdio tripcanvas -- node ${script}`);
+    assert.ok(text.includes(`Kimi CLI, for every project (written to ${fileOf(s, 'kimi')}; $KIMI_SHARE_DIR/mcp.json when set):`), 'the Kimi CLI file');
+    assert.ok(text.includes(`Kimi CLI, for every project (written to ${fileOf(s, 'kimi')}; $KIMI_SHARE_DIR/mcp.json when set):\n    kimi mcp add`));
+    const snippet = text.slice(text.indexOf('Kimi CLI, for every project'));
+    assert.ok(snippet.includes(`"mcpServers": {\n        "tripcanvas": { "command": ${JSON.stringify(s.input.node)}, "args": [${JSON.stringify(s.input.script)}] }`), 'the Kimi CLI snippet');
+    assert.match(text, /Or merge this into "mcpServers" there \(plain JSON: Kimi CLI reads no comments\)/);
+    assert.match(text, /No Kimi CLI front end\n\(the terminal, kimi web, an editor over ACP\) draws MCP Apps views: the tools answer in text there/);
+    assert.ok(text.includes(', qwen, kimi.'), 'kimi is in the hosts --write takes');
+    assert.ok(!/Kimi CLI[^\n]*render MCP Apps/.test(text), 'Kimi CLI is not named as an MCP Apps host');
+    const npxText = setupText(viaNpx, { home: '/h', env: {} });
+    assert.ok(npxText.includes('kimi mcp add --transport stdio tripcanvas -- npx -y github:baytechgenai-max/tripcanvas#5acad2e serve'));
+    assert.ok(npxText.includes(`written to ${path.posix.join('/h', '.kimi', 'mcp.json')};`));
+    const winText = setupText({ ...viaNpx, platform: 'win32' }, { home: 'C:\\Users\\Ana Li', env: { KIMI_SHARE_DIR: 'D:\\kimi' } });
+    assert.ok(winText.includes('kimi mcp add --transport stdio tripcanvas -- cmd /c npx -y github:baytechgenai-max/tripcanvas#5acad2e serve'));
+    assert.ok(winText.includes(`written to ${path.win32.join('D:\\kimi', 'mcp.json')};`));
+    assert.ok(SETUP_USAGE.includes('kimi (Kimi CLI) adds an entry under "mcpServers" in ~/.kimi/mcp.json'));
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
+});
+
+test('kimi: a Kimi CLI mcp.json keeps its other servers (an HTTP one too) and stays plain JSON; KIMI_SHARE_DIR is followed on disk; --remove gives the file back', async () => {
+  const s = sandbox();
+  try {
+    const env = { ...s.env, KIMI_SHARE_DIR: join(s.root, 'kimi-share') };
+    const file = join(s.root, 'kimi-share', 'mcp.json');
+    put(file, KIMI_FILE);
+    let r = await run(s, 'kimi', 'write', { env });
+    assert.equal(r.code, 0, r.out);
+    assert.ok(!existsSync(join(s.home, '.kimi')), 'nothing in ~/.kimi when KIMI_SHARE_DIR is set');
+    const written = readFileSync(file, 'utf8');
+    const parsed = JSON.parse(written) as { mcpServers: Record<string, unknown> };
+    assert.deepEqual(Object.keys(parsed.mcpServers), ['context7', 'chrome-devtools', 'tripcanvas']);
+    assert.deepEqual(parsed.mcpServers.context7, { url: 'https://mcp.context7.com/mcp', transport: 'http', headers: { CONTEXT7_API_KEY: 'ctx7sk-test' } });
+    assert.deepEqual(parsed.mcpServers['chrome-devtools'], { command: 'npx', args: ['chrome-devtools-mcp@latest'], env: {} });
+    assert.deepEqual(parsed.mcpServers.tripcanvas, entryFor('kimi', s.input));
+    assert.ok(!/\/\/|\/\*/.test(written.replace(/"[^"]*"/g, '""')), 'no comment written');
+    assert.equal(backups(file).length, 1);
+    assert.match((await run(s, 'kimi', 'write', { env })).out, /nothing to change/);
+    r = await run(s, 'kimi', 'remove', { env });
+    assert.equal(r.code, 0, r.out);
+    assert.match(r.out, /Removed TripCanvas from Kimi CLI/);
+    assert.equal(readFileSync(file, 'utf8'), KIMI_FILE, '--remove gives back the file byte for byte');
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
+});
+
+test('kimi: a file with comments or a trailing comma is refused (Kimi CLI reads plain JSON) and left as it was', async () => {
+  const s = sandbox();
+  try {
+    const file = fileOf(s, 'kimi');
+    for (const broken of ['{\n  // my servers\n  "mcpServers": {}\n}\n', '{\n  "mcpServers": {\n    "other": { "command": "x", "args": [] },\n  }\n}\n']) {
+      put(file, broken);
+      for (const action of ['write', 'remove'] as const) {
+        const { code, out } = await run(s, 'kimi', action);
+        assert.equal(code, 1, out);
+        assert.match(out, /Nothing changed/);
+      }
+      assert.equal(readFileSync(file, 'utf8'), broken);
+      assert.deepEqual(backups(file), []);
+    }
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
+});
+
+test('kimi: the reply says it is the user MCP file, how to check, and that the globe and the itinerary do not draw there', async () => {
+  const s = sandbox();
+  try {
+    const r = await run(s, 'kimi', 'write');
+    assert.equal(r.code, 0, r.out);
+    assert.ok(existsSync(join(s.home, '.kimi', 'mcp.json')), 'the file in the sandbox HOME');
+    assert.match(r.out, /Kimi CLI's MCP file: it applies to every project/);
+    assert.match(r.out, /kimi mcp list shows tripcanvas \(kimi mcp test tripcanvas tries it\)/);
+    assert.match(r.out, /No Kimi CLI front end \(the terminal, kimi web, an editor over ACP\) draws MCP Apps views, so the globe and the itinerary do not draw there:\nthe tools answer in text/);
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
+});
+
+test('kimi through setupMain: write with --yes, write again, remove; --global kimi exits 2', async () => {
+  const s = sandbox();
+  try {
+    let out = '';
+    let err = '';
+    const io = { env: s.env, cwd: s.project, out: (t: string) => void (out += t), err: (t: string) => void (err += t), confirm: null, claude: noClaude, input: s.input };
+    const file = fileOf(s, 'kimi');
+    assert.equal(await setupMain(['--write', 'kimi', '--yes'], s.input.script, io), 0, out + err);
+    assert.deepEqual(servers('kimi', readFileSync(file, 'utf8')).tripcanvas, entryFor('kimi', s.input));
+    assert.equal(await setupMain(['--write', 'kimi', '--yes'], s.input.script, io), 0);
+    assert.match(out, /nothing to change/);
+    assert.equal(await setupMain(['--remove', 'kimi', '--yes'], s.input.script, io), 0);
+    assert.equal(servers('kimi', readFileSync(file, 'utf8')).tripcanvas, undefined);
+    assert.equal(await setupMain(['--write', 'kimi', '--global'], s.input.script, io), 2);
     assert.match(err, /--global is for/);
   } finally {
     rmSync(s.root, { recursive: true, force: true });

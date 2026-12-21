@@ -217,6 +217,17 @@
  *   which the desktop app also shows) is a host (packages/web-shell/client/components/messages/McpApp.tsx,
  *   the ext-apps AppBridge; `rendersMcpApps` in packages/core/src/config/config.ts); the `qwen` terminal is
  *   not, so the globe and the itinerary should draw in the Web Shell only.
+ * - Kimi CLI (github.com/MoonshotAI/kimi-cli), read at tag 1.52.0 (commit 9ab1286; ported from Vibe Atlas
+ *   41b94da, where the source was read); Kimi CLI was not run here. MCP servers are `mcpServers` in one
+ *   user file, `<share>/mcp.json` (src/kimi_cli/cli/mcp.py `get_global_mcp_config_file`), `<share>` being
+ *   `$KIMI_SHARE_DIR` taken as given (no `~`; a relative path from the current folder) or `~/.kimi`
+ *   (src/kimi_cli/share.py). There is no project file (`--mcp-config-file` replaces the file for one run),
+ *   so `--global` is refused. `kimi mcp add --transport stdio <name> -- <command> [args...]` writes
+ *   `{ "command", "args", "env"? }`. Kimi CLI reads the file with `json.loads` and writes it back with
+ *   `json.dumps(indent=2)`: plain JSON, so a file with comments or trailing commas is refused, not
+ *   rewritten. A stdio server starts in Kimi CLI's work folder (TripCanvas does not use it). MCP Apps:
+ *   nothing in Kimi CLI renders a `ui://` resource (its terminal, `kimi web`, the ACP server for editors),
+ *   so the tools answer in text there.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -1284,6 +1295,13 @@ function nextStep(host: Host, input: SetupInput, global: boolean, rootFile = fal
         "Start qwen in a trusted folder (Qwen Code connects no MCP server in an untrusted one) and ask it to plan a trip; /mcp or qwen mcp list shows tripcanvas.",
         "Qwen Code's Web Shell (the browser UI of qwen serve, also in the Qwen Code desktop app) renders MCP Apps views (read in its source; not run here), so the globe and the itinerary should draw there;",
         "the qwen terminal does not: the tools answer in text there.",
+      ].join("\n");
+    case "kimi":
+      return [
+        "That is Kimi CLI's MCP file: it applies to every project (TripCanvas is not tied to one).",
+        "Start kimi in any folder and ask it to plan a trip; kimi mcp list shows tripcanvas (kimi mcp test tripcanvas tries it).",
+        "No Kimi CLI front end (the terminal, kimi web, an editor over ACP) draws MCP Apps views, so the globe and the itinerary do not draw there:",
+        "the tools answer in text.",
       ].join("\n");
     case "copilot":
       return [

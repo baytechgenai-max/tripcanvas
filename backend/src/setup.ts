@@ -22,7 +22,7 @@ export const SERVER_NAME = 'tripcanvas';
 export const DEFAULT_SOURCE = 'github:baytechgenai-max/tripcanvas';
 export const SHORT_COMMIT = 7;
 
-export const HOSTS = ['claude-desktop', 'vscode', 'claude-code', 'codex', 'cursor', 'gemini', 'opencode', 'copilot', 'cline', 'roo', 'kilo', 'zed', 'continue', 'goose', 'qwen'] as const;
+export const HOSTS = ['claude-desktop', 'vscode', 'claude-code', 'codex', 'cursor', 'gemini', 'opencode', 'copilot', 'cline', 'roo', 'kilo', 'zed', 'continue', 'goose', 'qwen', 'kimi'] as const;
 export type Host = (typeof HOSTS)[number];
 export const HOST_NAMES: Record<Host, string> = {
   'claude-desktop': 'Claude Desktop',
@@ -40,6 +40,7 @@ export const HOST_NAMES: Record<Host, string> = {
   continue: 'Continue',
   goose: 'Goose',
   qwen: 'Qwen Code',
+  kimi: 'Kimi CLI',
 };
 /** Hosts that render MCP Apps views: the globe and itinerary draw there. Elsewhere the tools answer in text. */
 export const APPS_HOSTS: readonly Host[] = ['claude-desktop', 'vscode'];
@@ -421,7 +422,19 @@ export function configFile(host: Host, input: Pick<SetupInput, 'platform' | 'pro
       return p.join(gooseConfigDir(p, input.platform, home, env), 'config.yaml');
     case 'qwen':
       return p.join(qwenGlobalDir(p, home, env, input.project), 'settings.json');
+    case 'kimi':
+      return p.join(kimiShareDir(p, home, env, input.project), 'mcp.json');
   }
+}
+
+/**
+ * Kimi CLI's share folder (`get_share_dir`, src/kimi_cli/share.py, MoonshotAI/kimi-cli tag 1.52.0):
+ * `$KIMI_SHARE_DIR` taken as given (no `~`; a relative path is from `cwd`), else `~/.kimi`.
+ */
+export function kimiShareDir(p: typeof path.posix, home: string, env: Record<string, string | undefined>, cwd: string): string {
+  const value = env.KIMI_SHARE_DIR;
+  if (!value) return p.join(home, '.kimi');
+  return p.isAbsolute(value) ? value : p.resolve(cwd, value);
 }
 
 /**
@@ -504,6 +517,14 @@ export function setupText(input: SetupInput, options: TargetOptions): string {
     `in an untrusted one Qwen Code connects no MCP server. Its Web Shell (qwen serve, also the Qwen Code`,
     `desktop app) renders MCP Apps views, so the globe should draw there; the qwen terminal answers in text.`,
     indent(jsonSnippet('mcpServers', entryFor('qwen', input))),
+    ``,
+    // `kimi mcp add --transport stdio <name> -- <command> [args...]` (src/kimi_cli/cli/mcp.py,
+    // MoonshotAI/kimi-cli tag 1.52.0): the name first, the command after `--`.
+    `Kimi CLI, for every project (written to ${file('kimi')}; $KIMI_SHARE_DIR/mcp.json when set):`,
+    `    kimi mcp add --transport stdio ${[SERVER_NAME, '--', geminiCommand!, ...geminiArgs].map(q).join(' ')}`,
+    `Or merge this into "mcpServers" there (plain JSON: Kimi CLI reads no comments). No Kimi CLI front end`,
+    `(the terminal, kimi web, an editor over ACP) draws MCP Apps views: the tools answer in text there.`,
+    indent(jsonSnippet('mcpServers', entryFor('kimi', input))),
     ``,
     `OpenCode, for this folder: merge this into ${file('opencode')} (or ${(input.platform === 'win32' ? path.win32 : path.posix).join(openCodeConfigDir(input.platform === 'win32' ? path.win32 : path.posix, options.home, options.env), 'opencode.json')} for every project).`,
     `OpenCode's terminal does not draw the globe or the itinerary: the tools answer in text there.`,
@@ -628,6 +649,8 @@ Hosts: ${HOSTS.join(', ')}.
   qwen (Qwen Code) adds an entry under "mcpServers" in ~/.qwen/settings.json ($QWEN_HOME/settings.json
   when set); comments are kept. Qwen Code connects no MCP server in an untrusted folder. Its Web Shell
   (qwen serve, the desktop app) draws the globe; the qwen terminal answers in text.
+  kimi (Kimi CLI) adds an entry under "mcpServers" in ~/.kimi/mcp.json ($KIMI_SHARE_DIR/mcp.json
+  when set); plain JSON, no comments. Kimi CLI does not draw the globe: its tools answer in text.
 
 Flags:
   --yes, -y    write without asking (needed when not run in a terminal)
