@@ -24,6 +24,7 @@
       "mid": { "stay": 58, "food": 21, "transport": 10, "activities": 19 },
       "luxury": { "stay": 294, "food": 73, "transport": 31, "activities": 52 }
     },
+    "nightlyFeeUSD": 100,
     "minDays": 3,
     "idealDays": 5,
     "pois": [
@@ -45,7 +46,7 @@
       { "id": "thimphu-textile-academy", "name": "Royal Textile Academy", "lat": 27.4792, "lon": 89.6359, "category": "museum", "durationHours": 1, "costUSD": 2, "bestTime": "afternoon", "tags": ["art", "culture"], "closedDays": [0], "neighborhood": "Thimphu", "blurb": "Museum and school of Bhutanese weaving, with royal costumes and exhibitions of textiles from each region." }
     ],
     "tips": [
-      "Most visitors pay a daily Sustainable Development Fee (100 USD a night for most nationalities in 2024) on top of the costs here; check the rate before booking.",
+      "Costs here include the Sustainable Development Fee of 100 USD per adult per night (half for ages 6 to 11; Indians pay Nu 1,200); check it before booking.",
       "Paro airport is the only international gateway, about an hour from Thimphu; fit Tiger's Nest and the Paro sights into the first or last day.",
       "Dzongs and temples ask for long sleeves and long trousers or skirts, and the dzong offices keep set visiting hours, so check them on the day."
     ]

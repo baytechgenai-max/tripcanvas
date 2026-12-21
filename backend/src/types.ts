@@ -49,6 +49,11 @@ export interface Destination extends LatLon {
   bestMonths: number[];
   climate: { avgHighC: number[]; rainyDays: number[] };
   dailyCostUSD: Record<BudgetTier, TierCost>;
+  /**
+   * A fee every visitor must pay per person per night, in USD, beside the room (Bhutan's Sustainable
+   * Development Fee). It is the same in every tier, counts in the per-day cost and in the trip's stay.
+   */
+  nightlyFeeUSD?: number;
   minDays: number;
   idealDays: number;
   pois: Poi[];

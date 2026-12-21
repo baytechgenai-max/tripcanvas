@@ -17,7 +17,7 @@ const show = (label, map, limit = 99) => {
   const rows = [...map.entries()].sort((a, b) => b[1] - a[1]).slice(0, limit);
   console.log(`${label.padEnd(18)} ${rows.map(([k, n]) => `${k} ${n}`).join(', ')}`);
 };
-const perPerson = (d, tier) => d.dailyCostUSD[tier].stay / 2 + d.dailyCostUSD[tier].food + d.dailyCostUSD[tier].transport + d.dailyCostUSD[tier].activities;
+const perPerson = (d, tier) => d.dailyCostUSD[tier].stay / 2 + d.dailyCostUSD[tier].food + d.dailyCostUSD[tier].transport + d.dailyCostUSD[tier].activities + (d.nightlyFeeUSD ?? 0);
 
 console.log(`files      ${readdirSync(dir).filter((f) => f.endsWith('.json')).length}`);
 console.log(`cities     ${all.length}`);

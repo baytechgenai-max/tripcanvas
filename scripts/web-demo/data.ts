@@ -23,7 +23,7 @@ export class NeedData extends Error {
 
 const INDEX_KEYS = new Set([
   'id', 'name', 'aliases', 'country', 'countryCode', 'region', 'lat', 'lon', 'tagline', 'tags',
-  'bestMonths', 'climate', 'dailyCostUSD', 'idealDays',
+  'bestMonths', 'climate', 'dailyCostUSD', 'nightlyFeeUSD', 'idealDays',
 ]);
 
 let index: PackedIndex | undefined;

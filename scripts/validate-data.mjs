@@ -122,6 +122,7 @@ function checkDest(d, where) {
   const m = checkTier(cost.mid, 'mid', err);
   const l = checkTier(cost.luxury, 'luxury', err);
   if (b && m && l && !(b < m && m < l)) err('dailyCostUSD tiers must increase: budget < mid < luxury');
+  if (d.nightlyFeeUSD !== undefined && !(isNum(d.nightlyFeeUSD) && d.nightlyFeeUSD > 0)) err('nightlyFeeUSD must be a positive number');
   if (!isInt(d.minDays) || d.minDays < 1) err('minDays must be an integer >= 1');
   if (!isInt(d.idealDays) || d.idealDays < (d.minDays ?? 1) || d.idealDays > 14) err('idealDays must be an integer between minDays and 14');
   if (!Array.isArray(d.pois) || d.pois.length < 6) err('needs at least 6 pois');

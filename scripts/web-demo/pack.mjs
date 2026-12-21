@@ -15,7 +15,7 @@ import { slug } from './unpack.ts';
 /** The fields that live in the index. Everything else of a record goes into its chunk. */
 export const INDEX_KEYS = [
   'id', 'name', 'aliases', 'country', 'countryCode', 'region', 'lat', 'lon', 'tagline', 'tags',
-  'bestMonths', 'climate', 'dailyCostUSD', 'idealDays',
+  'bestMonths', 'climate', 'dailyCostUSD', 'nightlyFeeUSD', 'idealDays',
 ];
 
 /** Which chunk a city is in: its country (a trip rarely leaves one or two countries, so a chunk is a few cities). */

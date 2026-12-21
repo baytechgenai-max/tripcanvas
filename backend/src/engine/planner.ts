@@ -669,7 +669,8 @@ function costTrip(
     const cost = c.dest.dailyCostUSD[tier];
     // You sleep one night fewer than you spend days in the last city.
     const nights = i === cities.length - 1 ? Math.max(0, c.days - 1) : c.days;
-    const stay = cost.stay * nights * rooms;
+    // A fee charged per visitor per night (Bhutan's) is part of the stay.
+    const stay = cost.stay * nights * rooms + (c.dest.nightlyFeeUSD ?? 0) * nights * travelers;
     const food = cost.food * c.days * travelers;
     const local = cost.transport * c.days * travelers;
     const activities = activityPerPerson[i] * travelers;

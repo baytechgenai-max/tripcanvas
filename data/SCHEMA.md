@@ -34,6 +34,7 @@ real entries need at least 6, ideally 8). Allowed vocabulary lives in `data/voca
 | `climate.avgHighC` | number[12] | Average daily high per month, Jan to Dec, Celsius |
 | `climate.rainyDays` | number[12] | Average days with rain per month, Jan to Dec |
 | `dailyCostUSD` | object | Three tiers: `budget`, `mid`, `luxury` (see below) |
+| `nightlyFeeUSD` | number (optional) | A fee every visitor must pay per person per night, beside the room, such as Bhutan's Sustainable Development Fee. Cite it from the government's own page in the city's source record |
 | `minDays`, `idealDays` | integer | Shortest sensible stay and the stay we would recommend |
 | `pois` | Poi[] | 6 or more, **ordered most iconic first** |
 | `tips` | string[] | 2 to 4 practical, specific tips, 160 characters max each |
@@ -49,6 +50,12 @@ Each tier is `{ stay, food, transport, activities }` in US dollars:
 - `activities`: typical paid activities per person per day.
 
 Tiers must increase: budget total < mid total < luxury total.
+
+`nightlyFeeUSD` is not part of a tier: it is the same in all three. The engine adds it to the per-person
+daily cost (`explore_destinations`, `get_destination`, a `maxDailyUSD` cap) and, per traveller and
+night, to the stay of a trip budget, so a city with a mandatory fee ranks and costs as a trip there
+does. Only Thimphu has one (100 USD, the adult rate for visitors other than Indian nationals,
+`data/sources/2026-12-22-r19-countries4.json` under `cities.thimphu.nightlyFee`).
 
 ## Poi (point of interest)
 

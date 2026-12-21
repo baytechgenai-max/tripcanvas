@@ -1,7 +1,7 @@
 {
  "about": "Where each fact in the 5 cities, each the first in its country, added on 2026-12-22 by branch r19/trip-countries4 came from (logs/2026-12-22-r19-countries4.md), by the same method as data/sources/2026-12-22-r19-countries3.json (and data/sources/2026-12-21-r16-countries2.json). Coordinates: the primary coordinates of the English Wikipedia article (looked up 50 titles to a request on the action API), or Wikidata P625 where the article has none or there is no English article; a sight with neither was left out. Climate: Open-Meteo Historical Weather API (ERA5 reanalysis) at the city centre, daily maximum temperature averaged per month over 2015-2024; rainy day = at least 1 mm of precipitation, mean days per month. Daily costs: the tiers of an anchor city already in the dataset, scaled by the World Bank price level of private consumption (PA.NUS.PRVT.PP / PA.NUS.FCRF, 2024) of the two countries (factor 1 within one country); the anchor tiers are themselves planning estimates. Sight costs and closing days: the sight's listing on English Wikivoyage (city, district or nearby-town page, read as wikitext at the stated revision; listedPrice is the listing's price field as written), converted to USD at the exchangerate-api.com open rates of 2026-12-21; a quote is used where the price is in the listing text or the page text rather than its price field; 0 for public places with no admission (free public place); otherwise an editorial estimate (estimate). A closing day is recorded only when the listing's hours apply all year. Many listings are old (listingLastEdit), so prices may have risen. Durations, best times, tags, taglines, blurbs and tips are editorial. Verification status per sight is in data/verification/.",
  "sources": {
-  "priceLevelNote": "Every country here has a 2024 value of PA.NUS.PRVT.PP and PA.NUS.FCRF in the World Bank series. Nepal has no 2024 value of PA.NUS.PRVT.PP, so Thimphu was scaled from Jaipur (India) rather than Kathmandu. The tiers for Thimphu do not include the Bhutanese Sustainable Development Fee that most visitors pay per night (see the city tips).",
+  "priceLevelNote": "Every country here has a 2024 value of PA.NUS.PRVT.PP and PA.NUS.FCRF in the World Bank series. Nepal has no 2024 value of PA.NUS.PRVT.PP, so Thimphu was scaled from Jaipur (India) rather than Kathmandu. The tiers for Thimphu do not include the Bhutanese Sustainable Development Fee that most visitors pay per night; since 2026-12-22 (branch r19/trip-countries5) the fee is the city's nightlyFeeUSD, cited under cities.thimphu.nightlyFee, and the engine adds it to the per-day cost and to a trip's stay.",
   "climate": "https://open-meteo.com/en/docs/historical-weather-api",
   "priceLevel": "https://api.worldbank.org/v2/indicator/PA.NUS.PRVT.PP",
   "exchangeRate": "https://open.er-api.com/v6/latest/USD (exchangerate-api.com, Mon, 21 Dec 2026 00:02:31 +0000)"
@@ -150,6 +150,22 @@
    "dailyCost": {
     "anchor": "jaipur",
     "factor": 1.049
+   },
+   "nightlyFee": {
+    "field": "nightlyFeeUSD",
+    "valueUSD": 100,
+    "name": "Sustainable Development Fee (SDF)",
+    "source": "https://bhutan.travel/faqs",
+    "publisher": "Department of Tourism, Royal Government of Bhutan (official tourism site)",
+    "retrieved": "2026-12-22",
+    "quote": "The SDF is USD 100 per night for adults from all countries except for India. Children aged between 6 years and who have not yet turned 12 are eligible to pay USD 50 per night. Children who have not yet turned 6 years old do not have to pay any SDF.",
+    "otherRates": "Indian nationals: Nu. 1,200 (or the same in Indian rupees) per person per night, children 6 to 11 Nu. 600; the first 15,000 guests from Bangladesh pay the Indian rate. Tourists who stay within the border towns of Samtse, Phuentsholing, Gelephu and Samdrupjongkhar for 24 hours pay none (2 June 2026 to August 2027). Same page.",
+    "alsoStated": {
+     "source": "https://bhutan.travel/visa",
+     "retrieved": "2026-12-22",
+     "quote": "you will be required to pay the Sustainable Development Fee (SDF) of US$100 per day (per adult; concessionary rates apply for children)"
+    },
+    "modelled": "The adult rate for visitors other than Indian nationals, per person per night, the same in every tier; travellers are counted as adults. Not in the costs: the one-off visa fee (USD 40) and the guide, whose fee the page does not state (same FAQ page: \"It is mandatory to be accompanied by a guide at all times in Bhutan.\")."
    },
    "sights": {
     "thimphu-tashichho-dzong": {

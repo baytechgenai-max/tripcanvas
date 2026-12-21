@@ -162,7 +162,7 @@ function destinationSummary(d: Destination, perDay: Record<'budget' | 'mid' | 'l
   const lines = [
     `${d.name}, ${d.country}: ${d.tagline}`,
     `Best months: ${d.bestMonths.map((m) => monthName(m)).join(', ')}. Recommended stay: ${d.minDays} to ${d.idealDays} days.`,
-    `Per person per day (room shared by two): budget $${Math.round(perDay.budget)}, mid $${Math.round(perDay.mid)}, luxury $${Math.round(perDay.luxury)}.`,
+    `Per person per day (room shared by two${d.nightlyFeeUSD ? `, with the $${d.nightlyFeeUSD} fee each visitor pays per night` : ''}): budget $${Math.round(perDay.budget)}, mid $${Math.round(perDay.mid)}, luxury $${Math.round(perDay.luxury)}.`,
     `Average highs by month (C): ${d.climate.avgHighC.join(', ')}. Rainy days: ${d.climate.rainyDays.join(', ')}.`,
     `Currency ${d.currency}; languages: ${d.languages.join(', ')}; time zone ${d.timezone}${d.airport ? `; airport ${d.airport}` : ''}.`,
     '',

@@ -221,10 +221,10 @@ export function resolveDestination(query: string, dests: Destination[]): Resolut
   return { suggestions: ranked.slice(0, 3).filter((r) => r.dist <= cap).map((r) => r.d.name) };
 }
 
-/** Per person per day, splitting the room between two. */
+/** Per person per day, splitting the room between two, plus any fee each visitor pays per night. */
 export function dailyPerPerson(d: Destination, tier: BudgetTier): number {
   const c = d.dailyCostUSD[tier];
-  return c.stay / 2 + c.food + c.transport + c.activities;
+  return c.stay / 2 + c.food + c.transport + c.activities + (d.nightlyFeeUSD ?? 0);
 }
 
 export function weatherFor(d: Destination, month?: number): { month: number; avgHighC: number; rainyDays: number } | undefined {
