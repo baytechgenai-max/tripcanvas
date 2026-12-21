@@ -244,6 +244,14 @@ First version.
 
 ### Tooling
 
+- `--format sarif` for the MCP App check (round 18, 2026-12-21, the same change as the standalone
+  mcp-app-check): the findings as SARIF 2.1.0 for GitHub code scanning (one rule per check with the
+  fix as its help, one result per warning, failure or skip: `error` / `warning` / `note`, passes are
+  not results; every result at line 1 of the nearest `package.json`, with stable
+  `partialFingerprints`), same exit codes. New `--output <file>` (`.sarif`, `.xml`, `.json`, `.md`
+  by extension), the Action's optional `sarif` input, and a README step with
+  `github/codeql-action/upload-sarif` pinned to a full commit SHA. `scripts/app-check/sarif.mjs`;
+  tests validate against the official OASIS schema.
 - The MCP App check says how much of the App it covered (round 13, 2026-12-21, the same change as
   the standalone mcp-app-check): the totals line ends with the tool coverage, `— all 13 tools
   called` or `— 2 of 13 tools called, 11 not called (destructive: pass --allow-destructive or

@@ -15,7 +15,7 @@ test('the mcp-app-check package is self-contained and runnable without this repo
   const dir = mkdtempSync(join(tmpdir(), 'mcp-app-check-pkg-'));
   try {
     const { pkg } = await buildPackage(dir);
-    for (const f of ['cli.mjs', 'action.yml', 'app-check/args.mjs', 'app-check/checks.mjs', 'app-check/output.mjs', 'app-check/render.mjs', 'app-check/rules.mjs', 'app-check/watch.mjs', 'app-check/host.js', 'README.md', 'LICENSE', 'package.json']) {
+    for (const f of ['cli.mjs', 'action.yml', 'app-check/args.mjs', 'app-check/checks.mjs', 'app-check/output.mjs', 'app-check/render.mjs', 'app-check/rules.mjs', 'app-check/sarif.mjs', 'app-check/watch.mjs', 'app-check/host.js', 'README.md', 'LICENSE', 'package.json']) {
       assert.ok(existsSync(join(dir, f)), `${f} is in the package`);
     }
     assert.equal(pkg.name, 'mcp-app-check');
@@ -62,7 +62,7 @@ test('the GitHub Action is composite, keeps ${{ }} out of its scripts, and its r
   assert.match(text, /^runs:\n {2}using: composite$/m);
   assert.match(text, /NOT published yet/, 'says the npm package is not published');
   const { inputs, steps } = parseAction(text);
-  assert.deepEqual(Object.keys(inputs).sort(), ['args', 'browser', 'calls', 'command', 'package', 'render', 'strict', 'url', 'working-directory']);
+  assert.deepEqual(Object.keys(inputs).sort(), ['args', 'browser', 'calls', 'command', 'package', 'render', 'sarif', 'strict', 'url', 'working-directory']);
   assert.equal(inputs.render, 'true');
   // The npm name is not registered: no default package, or a squatter's code would run (QA B-8).
   assert.equal(inputs.package, '', 'package has no default');
@@ -94,6 +94,19 @@ test('the GitHub Action is composite, keeps ${{ }} out of its scripts, and its r
     const strict = runStep({ command: `"${process.execPath}" "${fixture}"`, render: 'false', strict: 'true', args: '--verbose' });
     assert.equal(strict.status, 1, 'strict: the warning fails the step');
     assert.match(strict.stdout, /^::error title=MCP App check%3A 1 of 1 tool/m);
+    // The sarif input: a file in SARIF 2.1.0 next to the annotations, written even when the step fails (so a
+    // later step can upload it), a clear error for a name the check would not write as SARIF.
+    const sarifFile = join(dir, 'out.sarif');
+    const withSarif = runStep({ command: `"${process.execPath}" "${fixture}"`, render: 'false', strict: 'true', sarif: sarifFile });
+    assert.equal(withSarif.status, 1);
+    assert.match(withSarif.stdout, /^::error title=MCP App check%3A 1 of 1 tool/m, 'the annotations stay');
+    const sarif = JSON.parse(readFileSync(sarifFile, 'utf8'));
+    assert.equal(sarif.version, '2.1.0');
+    assert.deepEqual(sarif.runs[0].results.map((x) => [x.ruleId, x.level]), [['tool-annotations', 'warning']]);
+    const wrongName = runStep({ command: `"${process.execPath}" "${fixture}"`, render: 'false', sarif: join(dir, 'out.json') });
+    assert.equal(wrongName.status, 2);
+    assert.match(wrongName.stdout, /The sarif input must be a file name ending in \.sarif or \.sarif\.json/);
+    assert.ok(!existsSync(join(dir, 'out.json')));
     const neither = runStep({ render: 'false' });
     assert.equal(neither.status, 2);
     assert.match(neither.stdout, /Give exactly one of the inputs command or url/);

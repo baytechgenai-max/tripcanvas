@@ -81,8 +81,9 @@ Playwright's Chromium instead).
 | `--call <tool>=<json>` | Arguments for one tool (repeatable); also how to test a destructive tool |
 | `--calls <file.json>` | Arguments for several tools: `{ "<tool>": { ... } }`. An entry for a tool the server does not list is a warning (`calls-unknown-tool`) |
 | `--allow-destructive` | Also call tools that declare `destructiveHint: true` with generated arguments (and probe them with oversized input) |
-| `--format text\|json\|github\|junit` | Output: plain text (default), JSON, GitHub workflow annotations, or JUnit XML (one `<testcase>` per finding: a failure is a `<failure>`, a skip `<skipped/>`, a warning passes with its text in `<system-out>` unless `--strict`) |
+| `--format text\|json\|github\|junit\|sarif` | Output: plain text (default), JSON, GitHub workflow annotations, SARIF 2.1.0 for GitHub code scanning ([below](#sarif-for-github-code-scanning---format-sarif)), or JUnit XML (one `<testcase>` per finding: a failure is a `<failure>`, a skip `<skipped/>`, a warning passes with its text in `<system-out>` unless `--strict`) |
 | `--json` | Same as `--format json` |
+| `--output <file>` (`-o`) | Also write the report to a file, its format from the extension: `.sarif` / `.sarif.json`, `.xml` (JUnit), `.json`, `.md`, else `--format` |
 | `--strict` | Warnings fail the run too |
 | `--verbose` | Details for passing checks as well |
 | `--connect-timeout <seconds>` | How long to wait for the server to answer `initialize` (default 30; after 5 s a line on stderr says it is still waiting) |
@@ -212,6 +213,76 @@ summary page.
 ::warning title=MCP App check%3A 1 of 1 tool(s) say neither readOnlyHint nor destructiveHint::get-scenario-data%0AFix: Declare `annotations: { readOnlyHint: true }` ...
 ```
 
+## SARIF for GitHub code scanning: `--format sarif`
+
+`--format sarif` (or `--output mcp-app-check.sarif`) writes the report as
+[SARIF 2.1.0](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html), the format
+GitHub code scanning reads ([SARIF support for code scanning](https://docs.github.com/en/code-security/code-scanning/integrating-with-code-scanning/sarif-support-for-code-scanning)),
+so the findings appear in the repository's **Security** tab and in the pull request's code
+scanning check, and in any SARIF viewer. The exit status is the same as in every other format.
+
+- **Rules.** `tool.driver.rules` lists every check once (id as in `--json`, a name, a short and a
+  full description, the fix as the rule's `help`, `defaultConfiguration.level`, tags, precision and
+  `problem.severity`), the same list in every run.
+- **Results.** One per finding that is not a PASS. A pass is a habit that holds, not a problem to
+  track, so passes are not results (the run's `properties.summary` counts them). `level` is
+  `error` for a FAIL, `warning` for a WARN, and `note` for a skip and for the `coverage` finding
+  (tools the check never called: a gap in what was checked, not a defect). `--strict` changes the
+  exit status, not the levels; each result keeps the checker's own level in
+  `properties.checkLevel`. The message is the finding's title, detail and fix.
+- **Location.** The check reads a running server, not source files, so a finding has no line of
+  code. GitHub shows a result only when it has a location, and reads only its file path (relative
+  to the repository root) and line, so every result points at line 1 of one stable file: the
+  nearest `package.json` at or above the folder the check ran in, else the server's entry file,
+  else a `package.json` at the root; the run's `properties.locationNote` says which. A logical
+  location names the server. Alerts therefore sit on that file's first line: you see them in the
+  Security tab and in the check's list of alerts, but not as inline annotations in the pull
+  request diff, unless line 1 of that file is in the diff. For annotations on the run page use
+  `--format github`; both together: `--format github --output mcp-app-check.sarif`.
+- **Fingerprints.** `partialFingerprints.primaryLocationLineHash` (and `mcpAppCheckFinding/v1`) is
+  a hash of the rule id and the finding's title with its measurements (sizes, durations) taken
+  out, plus a counter for titles that repeat, so the same problem in two runs is one alert, a size
+  that moves does not open a new one, and a problem in another tool or view is another alert.
+  GitHub's upload action would otherwise compute the hash from line 1 of the file, which is the
+  same for every result.
+- When the check cannot run (exit 2), stdout has a valid SARIF log with no results and the reason
+  as a `toolExecutionNotification`, and `--output` writes no file: do not upload a run that did not
+  happen, it would close the alerts of the last good one.
+
+`--output <file>` (`-o`) also writes the report to a file, its format from the extension:
+`.sarif` or `.sarif.json` (SARIF), `.xml` (JUnit), `.json`, `.md` (a Markdown table), else
+`--format`; the terminal keeps `--format` (with `--format sarif --output x.sarif` it shows the text
+report).
+
+Upload it with `github/codeql-action/upload-sarif`: set the action's `sarif` input and add one step
+(the `v3` tag of `codeql-action`, resolved to its commit on 2026-12-21; pin a full SHA and update
+it when you update the action):
+
+```yaml
+permissions:
+  contents: read
+  security-events: write      # upload-sarif needs it
+steps:
+  - uses: actions/checkout@v4
+  - id: check
+    uses: baytechgenai-max/tripcanvas/tools/mcp-app-check@<full commit sha>
+    with:
+      command: node dist/server.js
+      sarif: mcp-app-check.sarif        # a file ending in .sarif, relative to working-directory
+  - uses: github/codeql-action/upload-sarif@107d1bed955603d0450c957e04541fd3660ec063 # v3
+    if: ${{ !cancelled() && hashFiles('mcp-app-check.sarif') != '' }}   # also when the check failed
+    with:
+      sarif_file: mcp-app-check.sarif
+      category: mcp-app-check          # one category per server if you check several
+```
+
+Code scanning on a private repository needs GitHub Code Security; a pull request from a fork gets a
+read-only token and cannot upload. The file is validated against the official SARIF 2.1.0 JSON
+schema in the tests (`scripts/test/app-check-sarif.test.mjs`; the schema is kept outside the
+repository, `~/.cache/vibe-r18/sarif-schema-2.1.0.json` or the file named by `SARIF_SCHEMA`, and
+that one test is skipped without it); it has not been uploaded to GitHub from here (nothing in
+this repository has been pushed for it).
+
 ## Exit status
 
 | Code | Meaning |
@@ -279,6 +350,9 @@ jobs:
           # calls: test/app-check.calls.json
           # More command-line options, space-separated (see Options above).
           # args: --verbose --connect-timeout 60
+          # A SARIF file for GitHub code scanning (name ends in .sarif); upload it with
+          # github/codeql-action/upload-sarif, see "SARIF for GitHub code scanning" above.
+          # sarif: mcp-app-check.sarif
           # Where the command runs, for a server in a subfolder (default '.').
           # working-directory: packages/server
           # 'chromium' downloads Playwright's Chromium, for runners without Google Chrome.
@@ -354,6 +428,7 @@ and on the run's summary page:
 | `render` | `'true'` | Also load the view in the official `AppBridge` in headless Chrome (`--render`). |
 | `strict` | `'false'` | Warnings fail the job too (`--strict`). |
 | `calls` | | A JSON file of arguments per tool (`--calls`), relative to `working-directory`. |
+| `sarif` | | A file to write the report to as SARIF 2.1.0 (a name ending in `.sarif` or `.sarif.json`), relative to `working-directory`; the annotations stay. Not written when the check could not run (exit 2). Upload it with `github/codeql-action/upload-sarif`, see above. |
 | `args` | | More options, space-separated (`--verbose`, `--allow-destructive`, `--connect-timeout 60`, ...). |
 | `working-directory` | `'.'` | Where `command` runs. |
 | `browser` | `'chrome'` | `chrome` (the runner's Google Chrome) or `chromium` (downloads Playwright's Chromium first). |

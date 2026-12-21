@@ -13,7 +13,10 @@
 //   --allow-destructive   also call tools that declare destructiveHint: true with generated
 //                         arguments (by default they are called only when --call/--calls names them)
 //   --format <f>          text (default), json, github (workflow annotations for GitHub Actions),
-//                         or junit (JUnit XML: one testcase per finding)
+//                         junit (JUnit XML: one testcase per finding), or sarif (SARIF 2.1.0, for
+//                         GitHub code scanning: scripts/app-check/sarif.mjs)
+//   --output <file>, -o   also write the report to a file, its format from the extension: .sarif or
+//                         .sarif.json (SARIF), .xml (JUnit), .json, .md (Markdown table), else --format
 //   --json                the same as --format json: one JSON object, shape in tools/mcp-app-check/README.md
 //   --verbose             print details for passing checks too
 //   --strict              exit 1 on warnings as well as failures
@@ -32,18 +35,19 @@
 // Exit status: 0 when nothing failed, 1 when a check failed (or warned, with --strict), 2 when the
 // check could not run (bad usage, no connection, no browser for --render, or an internal error);
 // with --json that is an { error } object, never an empty stdout or a stack trace.
-import { appendFileSync, readFileSync, realpathSync } from 'node:fs';
+import { appendFileSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { protocolChecks } from './app-check/checks.mjs';
 import { CONNECT_TIMEOUT_S, connectWithin, explainHttp, explainStdio, watchServer } from './app-check/connect.mjs';
 import { EXIT, escapeData, escapeProperty, exitCodeFor, githubReport, jsonError, jsonReport, junitReport, neutralizeCommands, report, stepSummary } from './app-check/output.mjs';
 import { CHECKER, summarize, uiUriOf } from './app-check/rules.mjs';
+import { artifactFor, sarifError, sarifReport } from './app-check/sarif.mjs';
 import { defaultWatchPaths, readWatchOption, reapProbeSiblings, serverEntry, stopProcessTree, watchLoop } from './app-check/watch.mjs';
 
 export { report };
 
-const FORMATS = ['text', 'json', 'github', 'junit'];
+const FORMATS = ['text', 'json', 'github', 'junit', 'sarif'];
 
 /** Set once a report or an error object is on stdout, so a late failure cannot print a second one. */
 let answered = false;
@@ -53,6 +57,7 @@ function giveUp(format, code, msg) {
   if (answered) return;
   answered = true;
   if (format === 'json') console.log(JSON.stringify(jsonError(code, msg), null, 2));
+  else if (format === 'sarif') console.log(JSON.stringify(sarifError(code, msg), null, 2));
   else if (format === 'github') console.log(`::error title=${escapeProperty('MCP App check could not run')}::${escapeData(msg)}`);
   if (format !== 'json' || code === 'usage') {
     // In a GitHub log a raw message could start a workflow command (the server may have written it).
@@ -63,7 +68,7 @@ function giveUp(format, code, msg) {
   process.exitCode = EXIT.usage;
 }
 
-const USAGE = 'Usage: node scripts/app-check.mjs [--render] [--call tool=json] [--format text|json|github|junit] [--strict] [--connect-timeout s] [--watch [paths]] -- <command> [args...]\n' +
+const USAGE = 'Usage: node scripts/app-check.mjs [--render] [--call tool=json] [--format text|json|github|junit|sarif] [--output file] [--strict] [--connect-timeout s] [--watch [paths]] -- <command> [args...]\n' +
   '       node scripts/app-check.mjs [options] --url http://127.0.0.1:3001/mcp\n' +
   '       node scripts/app-check.mjs --help | --version';
 
@@ -84,7 +89,7 @@ function formatOf(argv) {
 }
 
 export function parseArgs(argv) {
-  const opts = { render: false, format: 'text', verbose: false, strict: false, allowDestructive: false, connectTimeoutMs: CONNECT_TIMEOUT_S * 1000, calls: {}, callSources: {}, url: undefined, command: undefined, args: [] };
+  const opts = { render: false, format: 'text', verbose: false, strict: false, allowDestructive: false, connectTimeoutMs: CONNECT_TIMEOUT_S * 1000, output: undefined, calls: {}, callSources: {}, url: undefined, command: undefined, args: [] };
   const dash = argv.indexOf('--');
   const own = dash >= 0 ? argv.slice(0, dash) : argv;
   if (dash >= 0) [opts.command, ...opts.args] = argv.slice(dash + 1);
@@ -96,6 +101,10 @@ export function parseArgs(argv) {
       const f = own[++i];
       if (!FORMATS.includes(f)) throw new Error(`--format wants one of ${FORMATS.join(', ')}, got "${f ?? ''}"`);
       opts.format = f;
+    }
+    else if (a === '--output' || a === '-o') {
+      opts.output = own[++i];
+      if (!opts.output) throw new Error(`${a} wants a file name`);
     }
     else if (a === '--verbose') opts.verbose = true;
     else if (a === '--strict') opts.strict = true;
@@ -138,7 +147,7 @@ export function parseArgs(argv) {
   }
   if (!opts.url === !opts.command) throw new Error('give either -- <command> [args...] or --url <url>, not both or neither');
   if (opts.watch) {
-    if (opts.format !== 'text') throw new Error('--watch prints text: leave out --format / --json');
+    if (opts.format !== 'text') throw new Error('--watch prints text: leave out --format / --json (--output still writes a file each run)');
     if (opts.url && !opts.watch.length) throw new Error('--watch with --url needs the paths to watch, e.g. --watch src,dist: the check does not start that server');
   }
   return opts;
@@ -202,7 +211,7 @@ async function main() {
   const argv = process.argv.slice(2);
   const info = infoRequest(argv);
   if (info === 'help') {
-    console.log(`${USAGE}\n\nChecks an MCP App server (a tool with an in-chat UI): the protocol, and with --render the view in the\nofficial AppBridge in headless Chrome. Options: --render, --call tool=json, --calls file.json,\n--allow-destructive, --format text|json|github|junit (--json), --strict (warnings fail too), --verbose,\n--connect-timeout <seconds> (how long to wait for the answer to initialize; default ${CONNECT_TIMEOUT_S}),\n--watch [paths] (run again on every change; default: the server entry's folder; Ctrl+C stops).\nExit: 0 nothing failed, 1 a check failed, 2 the check could not run.`);
+    console.log(`${USAGE}\n\nChecks an MCP App server (a tool with an in-chat UI): the protocol, and with --render the view in the\nofficial AppBridge in headless Chrome. Options: --render, --call tool=json, --calls file.json,\n--allow-destructive, --format text|json|github|junit|sarif (--json), --output file, --strict (warnings fail too), --verbose,\n--connect-timeout <seconds> (how long to wait for the answer to initialize; default ${CONNECT_TIMEOUT_S}),\n--watch [paths] (run again on every change; default: the server entry's folder; Ctrl+C stops).\nExit: 0 nothing failed, 1 a check failed, 2 the check could not run.`);
     return;
   }
   if (info === 'version') {
@@ -249,12 +258,28 @@ async function checkAll(opts, client, { browser } = {}) {
   return { findings, server, target, seconds, coverage, exitCode: exitCodeFor(summarize(findings), opts.strict) };
 }
 
-/** The report in --format. `note` is added to the text title (--watch). */
+/** The format of an --output file, from its extension: .sarif or .sarif.json, .xml (JUnit), .json, .md; else the --format given. */
+export function outputFormat(file, fallback = 'text') {
+  if (/\.sarif(\.json)?$/i.test(String(file))) return 'sarif';
+  const ext = String(file).toLowerCase().match(/\.([a-z]+)$/)?.[1];
+  return { xml: 'junit', json: 'json', md: 'markdown', txt: 'text' }[ext] ?? (fallback === 'github' ? 'text' : fallback);
+}
+
+/** The report in --format, and the --output file. `note` is added to the text title (--watch). */
 function printReport(opts, { findings, server, target, seconds, coverage }, { note = '' } = {}) {
-  if (opts.format === 'json') {
-    console.log(JSON.stringify(jsonReport({ target, server, options: opts, findings, seconds, coverage, exitCode: exitCodeFor(summarize(findings), opts.strict) }), null, 2));
-  } else if (opts.format === 'junit') {
-    console.log(junitReport({ findings, server, target, strict: opts.strict, seconds, coverage }));
+  const exitCode = exitCodeFor(summarize(findings), opts.strict);
+  const formatted = (format) => {
+    if (format === 'json') return JSON.stringify(jsonReport({ target, server, options: opts, findings, seconds, coverage, exitCode }), null, 2);
+    if (format === 'junit') return junitReport({ findings, server, target, strict: opts.strict, seconds, coverage });
+    if (format === 'sarif') return JSON.stringify(sarifReport({ findings, server, target, strict: opts.strict, seconds, coverage, exitCode, artifact: artifactFor({ args: [opts.command, ...opts.args].filter(Boolean) }) }), null, 2);
+    if (format === 'markdown') return stepSummary({ findings, server, target, strict: opts.strict, seconds, coverage });
+    return `${report(findings, { ...opts, coverage })}\n${seconds} s`;
+  };
+  // --output: the file's format follows its extension (else --format); the terminal keeps --format.
+  const fileFormat = opts.output && outputFormat(opts.output, opts.format);
+  if (opts.output) writeFileSync(opts.output, `${formatted(fileFormat)}\n`);
+  if (['json', 'junit', 'sarif'].includes(opts.format) && !(opts.output && fileFormat === opts.format)) {
+    console.log(formatted(opts.format));
   } else if (opts.format === 'github') {
     console.log(githubReport(findings, { strict: opts.strict, verbose: opts.verbose, coverage }));
     console.log(`${seconds} s`);
@@ -271,6 +296,7 @@ function printReport(opts, { findings, server, target, seconds, coverage }, { no
     console.log(report(findings, { ...opts, coverage }));
     console.log(`${seconds} s`);
   }
+  if (opts.output) console.error(`${fileFormat} report written to ${opts.output}`);
 }
 
 /** Set while --watch runs: a late error from one run's server must not end the watching. */
@@ -324,6 +350,7 @@ async function watchMode(opts) {
     await watchLoop({
       paths,
       entry,
+      ignore: opts.output ? [opts.output] : [],
       runOnce,
       stop: async () => {
         if (current) await stopServer(current);

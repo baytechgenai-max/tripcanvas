@@ -42,6 +42,10 @@ inputs:
     description: 'More options for the check, space-separated, e.g. "--verbose".'
     required: false
     default: ''
+  sarif:
+    description: 'Optional. A file to write the report to as SARIF 2.1.0 (it must end in .sarif or .sarif.json), relative to working-directory, e.g. mcp-app-check.sarif. The annotations in the log stay. Upload it to GitHub code scanning with github/codeql-action/upload-sarif in a later step; the file is not written when the check could not run (exit status 2).'
+    required: false
+    default: ''
   working-directory:
     description: 'Where to run the command (and where calls is relative to).'
     required: false
@@ -111,6 +115,7 @@ runs:
         MCP_APP_CHECK_STRICT: ${{ inputs.strict }}
         MCP_APP_CHECK_CALLS: ${{ inputs.calls }}
         MCP_APP_CHECK_ARGS: ${{ inputs.args }}
+        MCP_APP_CHECK_SARIF: ${{ inputs.sarif }}
         APP_CHECK_CHANNEL: ${{ inputs.browser }}
       run: |
         set -euo pipefail
@@ -122,6 +127,13 @@ runs:
         if [ "$MCP_APP_CHECK_RENDER" = "true" ]; then args+=(--render); fi
         if [ "$MCP_APP_CHECK_STRICT" = "true" ]; then args+=(--strict); fi
         if [ -n "$MCP_APP_CHECK_CALLS" ]; then args+=(--calls "$MCP_APP_CHECK_CALLS"); fi
+        if [ -n "$MCP_APP_CHECK_SARIF" ]; then
+          # The check picks the file's format from its extension.
+          case "$MCP_APP_CHECK_SARIF" in
+            *.sarif|*.sarif.json) args+=(--output "$MCP_APP_CHECK_SARIF") ;;
+            *) echo "::error title=mcp-app-check::The sarif input must be a file name ending in .sarif or .sarif.json, got: $MCP_APP_CHECK_SARIF"; exit 2 ;;
+          esac
+        fi
         if [ -n "$MCP_APP_CHECK_ARGS" ]; then read -r -a extra <<< "$MCP_APP_CHECK_ARGS"; args+=("${extra[@]}"); fi
         if [ -n "$MCP_APP_CHECK_URL" ]; then
           args+=(--url "$MCP_APP_CHECK_URL")
