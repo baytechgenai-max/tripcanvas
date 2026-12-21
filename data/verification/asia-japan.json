@@ -1,0 +1,380 @@
+[
+  {
+    "id": "hiroshima-peace-memorial-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/1971933",
+    "note": "OpenStreetMap relation 1971933 '広島平和記念公園' (also named 'Hiroshima Peace Memorial Park') (leisure=park) gives 34.3932, 132.4523, about 55 m from the file point; OSM wikidata tag Q1207208; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-21, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Hiroshima Peace Memorial Park Hiroshima\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Hiroshima Peace Memorial Park', 'Hiroshima', 'Hiroshima Peace Memorial', 'Hiroshima University'. Value left unchanged."
+  },
+  {
+    "id": "hiroshima-atomic-bomb-dome",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hiroshima_Peace_Memorial",
+    "note": "Wikipedia 'Hiroshima Peace Memorial' (matched by a reviewed alias: 'Hiroshima Peace Memorial') gives 34.3956, 132.4536, about 5 m from the file point; Wikidata Q231140: A-bombed building, memorial; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hiroshima-peace-memorial-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hiroshima_Peace_Memorial_Museum",
+    "note": "Wikipedia 'Hiroshima Peace Memorial Museum' gives 34.3917, 132.4519, about 5 m from the file point; Wikidata Q1200076: military museum, peace museum; Wikidata P625 is 105 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hiroshima-itsukushima-shrine",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q191763",
+    "note": "Wikidata Q191763 (P625, for Wikipedia 'Itsukushima Shrine') gives 34.2958, 132.3201, about 5 m from the file point; Wikidata Q191763: Itsukushima shrine, Shikinaisha, Shinto shrine; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hiroshima-mount-misen",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mount_Misen",
+    "note": "Wikipedia 'Mount Misen' gives 34.2825, 132.3156, about 5 m from the file point; Wikidata Q3109237: mountain, sacred mountain, highest point; Wikidata P625 is 490 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "hiroshima-daisho-in",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Daish%C5%8D-in",
+    "note": "Wikipedia 'Daishō-in' gives 34.292, 132.3185, about 5 m from the file point; Wikidata Q3012169: Buddhist temple, bettō-ji; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hiroshima-shukkei-en",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Shukkei-en",
+    "note": "Wikipedia 'Shukkei-en' gives 34.3994, 132.4672, about 5 m from the file point; Wikidata Q2576732: daimyō garden, Japanese strolling garden; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "hiroshima-museum-of-art",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hiroshima_Museum_of_Art",
+    "note": "Wikipedia 'Hiroshima Museum of Art' gives 34.3987, 132.4581, about 5 m from the file point; Wikidata Q63828: art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hiroshima-mitaki-dera",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mitaki-dera",
+    "note": "Wikipedia 'Mitaki-dera' gives 34.4203, 132.4376, about 0 m from the file point; Wikidata Q63712: Buddhist temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hiroshima-kintai-bridge",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kintai_Bridge",
+    "note": "Wikipedia 'Kintai Bridge' gives 34.1676, 132.1784, about 5 m from the file point; Wikidata Q1196460: wooden bridge, footbridge, arch bridge; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hiroshima-yamato-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Yamato_Museum",
+    "note": "Wikipedia 'Yamato Museum' gives 34.2411, 132.5558, about 5 m from the file point; Wikidata Q1063071: naval museum, museum, history museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hiroshima-okunoshima",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/%C5%8Ckunoshima",
+    "note": "Wikipedia 'Ōkunoshima' gives 34.3092, 132.9933, about 5 m from the file point; Wikidata Q385313: island, Q11558636; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "hiroshima-childrens-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hiroshima_Children's_Culture_and_Science_Museum",
+    "note": "Wikipedia 'Hiroshima Children's Culture and Science Museum' (Wikipedia redirects 'Hiroshima Children's Museum' here) gives 34.3987, 132.4536, about 5 m from the file point; Wikidata Q5771207: science museum, children's museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "nara-todai-ji",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/T%C5%8Ddai-ji",
+    "note": "Wikipedia 'Tōdai-ji' gives 34.6892, 135.8397, about 5 m from the file point; Wikidata Q460367: Buddhist temple, provincial temple, chokugan-ji; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "nara-nara-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Nara_Park",
+    "note": "Wikipedia 'Nara Park' gives 34.685, 135.85, about 0 m from the file point; Wikidata Q1186358: urban park; Wikidata P625 is 605 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "nara-kasuga-taisha",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kasuga-taisha",
+    "note": "Wikipedia 'Kasuga-taisha' gives 34.6814, 135.8483, about 5 m from the file point; Wikidata Q714559: taisha, chokusaisha, Kasuga shrine (worship); Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "nara-kofuku-ji",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/K%C5%8Dfuku-ji",
+    "note": "Wikipedia 'Kōfuku-ji' gives 34.6833, 135.8312, about 5 m from the file point; Wikidata Q1070863: Buddhist temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "nara-isui-en",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Isui-en",
+    "note": "Wikipedia 'Isui-en' gives 34.6856, 135.8377, about 5 m from the file point; Wikidata Q2745677: Japanese strolling garden; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "nara-national-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Nara_National_Museum",
+    "note": "Wikipedia 'Nara National Museum' gives 34.6837, 135.8364, about 0 m from the file point; Wikidata Q147312: national museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "nara-mount-wakakusa",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mount_Wakakusa",
+    "note": "Wikipedia 'Mount Wakakusa' gives 34.691, 135.8542, about 5 m from the file point; Wikidata Q2428328: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "nara-horyu-ji",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/H%C5%8Dry%C5%AB-ji",
+    "note": "Wikipedia 'Hōryū-ji' gives 34.6144, 135.7342, about 0 m from the file point; Wikidata Q261932: Buddhist temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "nara-yakushi-ji",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Yakushi-ji",
+    "note": "Wikipedia 'Yakushi-ji' gives 34.6684, 135.7843, about 5 m from the file point; Wikidata Q945913: Buddhist temple, chokugan-ji, Hachiman shrine; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "nara-toshodai-ji",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/T%C5%8Dsh%C5%8Ddai-ji",
+    "note": "Wikipedia 'Tōshōdai-ji' gives 34.6756, 135.7848, about 5 m from the file point; Wikidata Q973175: Buddhist temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "nara-heijo-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Heij%C5%8D_Palace",
+    "note": "Wikipedia 'Heijō Palace' gives 34.6911, 135.7956, about 5 m from the file point; Wikidata Q211585: royal palace; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "nara-shin-yakushi-ji",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Shin-Yakushi-ji",
+    "note": "Wikipedia 'Shin-Yakushi-ji' gives 34.6759, 135.8462, about 5 m from the file point; Wikidata Q3080305: Buddhist temple, chokugan-ji; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "nara-gango-ji",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Gang%C5%8D-ji",
+    "note": "Wikipedia 'Gangō-ji' gives 34.6778, 135.8314, about 5 m from the file point; Wikidata Q1203099: Buddhist temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "nara-mount-yoshino",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mount_Yoshino",
+    "note": "Wikipedia 'Mount Yoshino' gives 34.3567, 135.8706, about 5 m from the file point; Wikidata Q1036938: mountain, ōaza, mountain ridge; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "kanazawa-kenroku-en",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kenroku-en",
+    "note": "Wikipedia 'Kenroku-en' gives 36.5619, 136.6625, about 5 m from the file point; Wikidata Q998239: daimyō garden, Japanese strolling garden; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kanazawa-kanazawa-castle",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q511412",
+    "note": "Wikidata Q511412 (P625, for Wikipedia 'Kanazawa Castle') gives 36.5643, 136.6592, about 5 m from the file point; Wikidata Q511412: Japanese castle, hirayamajiro; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kanazawa-21st-century-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/21st_Century_Museum_of_Contemporary_Art,_Kanazawa",
+    "note": "Wikipedia '21st Century Museum of Contemporary Art, Kanazawa' gives 36.5608, 136.6581, about 5 m from the file point; Wikidata Q3242206: contemporary art museum, art gallery; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kanazawa-myoryu-ji",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/My%C5%8Dry%C5%AB-ji",
+    "note": "Wikipedia 'Myōryū-ji' gives 36.5554, 136.649, about 5 m from the file point; Wikidata Q3342007: Buddhist temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kanazawa-dt-suzuki-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/D._T._Suzuki_Museum",
+    "note": "Wikipedia 'D. T. Suzuki Museum' gives 36.5578, 136.6612, about 5 m from the file point; Wikidata Q11648713: biographical museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kanazawa-oyama-shrine",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Oyama_Shrine_(Kanazawa)",
+    "note": "Wikipedia 'Oyama Shrine (Kanazawa)' gives 36.5664, 136.6553, about 0 m from the file point; Wikidata Q998709: Shinto shrine; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kanazawa-station",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kanazawa_Station",
+    "note": "Wikipedia 'Kanazawa Station' gives 36.5783, 136.6478, about 5 m from the file point; Wikidata Q1136378: railway station, elevated station, directly managed station; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kanazawa-prefectural-museum-of-art",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ishikawa_Prefectural_Museum_of_Art",
+    "note": "Wikipedia 'Ishikawa Prefectural Museum of Art' gives 36.56, 136.6614, about 0 m from the file point; Wikidata Q3297759: art museum, prefectural museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kanazawa-seisonkaku",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Seisonkaku",
+    "note": "Wikipedia 'Seisonkaku' gives 36.5611, 136.6631, about 5 m from the file point; Wikidata Q7446985: historic house museum, buke yashiki; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kanazawa-shirakawa-go",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Shirakawa_Village",
+    "note": "Wikipedia 'Shirakawa Village' (Wikipedia redirects 'Shirakawa-gō' here) gives 36.2575, 136.9067, about 5 m from the file point; Wikidata Q1002193: human settlement; Wikidata P625 is 175 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kanazawa-nata-dera",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Nata-dera",
+    "note": "Wikipedia 'Nata-dera' gives 36.3134, 136.4204, about 0 m from the file point; Wikidata Q11642859: Buddhist temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kanazawa-gold-leaf-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kanazawa_Yasue_Gold_Leaf_Museum",
+    "note": "Wikipedia 'Kanazawa Yasue Gold Leaf Museum' gives 36.5737, 136.6659, about 5 m from the file point; Wikidata Q42898428: craft museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kanazawa-higashi-chaya",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Higashi Chaya District Kanazawa\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Ishikawa Prefecture', 'Hanamachi', 'Old town', 'Kanazawa'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Higashi Chaya District, Kanazawa\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "kanazawa-nagamachi",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Nagamachi Samurai District Kanazawa\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Tourism in Japan', 'Old town', 'Kanazawa', 'Ishikawa Prefecture'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Nagamachi Samurai District, Kanazawa\") found no object that names this sight with a matching kind; turned down: 'Nagamachi Samurai District' (tourism=attraction): not a kind of neighborhood; 'Nagamachi Samurai District' (tourism=attraction): not a kind of neighborhood."
+  },
+  {
+    "id": "hakone-lake-ashi",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lake_Ashi",
+    "note": "Wikipedia 'Lake Ashi' gives 35.2097, 139.0044, about 5 m from the file point; Wikidata Q187053: volcanic crater lake; Wikidata P625 is 220 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "hakone-hakone-shrine",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hakone_Shrine",
+    "note": "Wikipedia 'Hakone Shrine' gives 35.2039, 139.0256, about 5 m from the file point; Wikidata Q705310: Shinto shrine; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hakone-owakudani",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/%C5%8Cwakudani",
+    "note": "Wikipedia 'Ōwakudani' gives 35.2419, 139.0207, about 5 m from the file point; Wikidata Q1134429: valley, volcanic landform; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "hakone-open-air-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hakone_Open-Air_Museum",
+    "note": "Wikipedia 'Hakone Open-Air Museum' gives 35.2447, 139.0514, about 5 m from the file point; Wikidata Q1134422: sculpture garden, open-air museum, sculpture museum; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "hakone-ropeway",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hakone_Ropeway",
+    "note": "Wikipedia 'Hakone Ropeway' gives 35.2444, 139.0191, about 5 m from the file point; Wikidata Q1049195: aerial lift, rail network, business; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hakone-pola-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pola_Museum_of_Art",
+    "note": "Wikipedia 'Pola Museum of Art' gives 35.2569, 139.0211, about 5 m from the file point; Wikidata Q1574475: art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hakone-checkpoint",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hakone_Barrier",
+    "note": "Wikipedia 'Hakone Barrier' (matched by a reviewed alias: 'Hakone Barrier') gives 35.1925, 139.0261, about 0 m from the file point; Wikidata Q11603393: sekisho; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hakone-odawara-castle",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Odawara_Castle",
+    "note": "Wikipedia 'Odawara Castle' gives 35.2508, 139.1536, about 5 m from the file point; Wikidata Q1013437: Japanese castle; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hakone-okada-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Okada_Museum_of_Art",
+    "note": "Wikipedia 'Okada Museum of Art' gives 35.2381, 139.0461, about 0 m from the file point; Wikidata Q17224006: art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hakone-mount-kintoki",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2072706",
+    "note": "Wikidata Q2072706 (P625, for Wikipedia 'Mount Ashigara') (Wikipedia redirects 'Mount Kintoki' here) gives 35.2897, 139.0047, about 5 m from the file point; Wikidata Q2072706: mountain; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "hakone-fujiya-hotel",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fujiya_Hotel",
+    "note": "Wikipedia 'Fujiya Hotel' gives 35.2442, 139.0591, about 5 m from the file point; Wikidata Q864344: classic hotel; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hakone-tozan-cable-car",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hakone_Tozan_Cable_Car",
+    "note": "Wikipedia 'Hakone Tozan Cable Car' gives 35.2486, 139.0419, about 5 m from the file point; Wikidata Q1048679: funicular; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hakone-komagatake-ropeway",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hakone_Komagatake_Ropeway",
+    "note": "Wikipedia 'Hakone Komagatake Ropeway' gives 35.2194, 139.0184, about 5 m from the file point; Wikidata Q864350: aerial tramway; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  }
+]

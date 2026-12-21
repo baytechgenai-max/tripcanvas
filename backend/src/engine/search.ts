@@ -190,7 +190,7 @@ export function resolveDestination(query: string, dests: Destination[]): Resolut
   const country = citiesForCountry(q, dests);
   if (country.cities.length) {
     const names = country.cities.slice(0, 4).map((d) => d.name);
-    // 'Naples, Italy' names a place the dataset lacks: offer the country's cities, do not swap one in.
+    // 'Bologna, Italy' names a place the dataset lacks: offer the country's cities, do not swap one in.
     if (!country.whole) return { suggestions: names };
     return { match: country.cities[0], via: 'country', suggestions: names };
   }

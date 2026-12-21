@@ -1,0 +1,195 @@
+[
+  {
+    "id": "milan",
+    "name": "Milan",
+    "aliases": ["Milano"],
+    "country": "Italy",
+    "countryCode": "IT",
+    "region": "europe",
+    "lat": 45.4669,
+    "lon": 9.19,
+    "timezone": "Europe/Rome",
+    "currency": "EUR",
+    "languages": ["Italian"],
+    "airport": "MXP",
+    "tagline": "Italy's capital of fashion and design, with a Gothic cathedral and Leonardo's Last Supper.",
+    "tags": ["art", "architecture", "shopping", "food", "city", "culture"],
+    "bestMonths": [4, 5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [8, 11, 14, 18, 22, 27, 30, 29, 24, 19, 12, 8],
+      "rainyDays": [6, 8, 9, 9, 16, 11, 12, 10, 10, 12, 11, 7]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 85, "food": 30, "transport": 4, "activities": 18 },
+      "mid": { "stay": 200, "food": 65, "transport": 6, "activities": 45 },
+      "luxury": { "stay": 700, "food": 180, "transport": 30, "activities": 110 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "milan-cathedral", "name": "Milan Cathedral", "lat": 45.4642, "lon": 9.1914, "category": "landmark", "durationHours": 1.5, "costUSD": 9, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Centro Storico", "blurb": "Gothic cathedral begun in 1386; walk among the spires on the roof terraces, by stairs or lift." },
+      { "id": "milan-santa-maria-delle-grazie", "name": "Santa Maria delle Grazie (The Last Supper)", "lat": 45.4658, "lon": 9.1711, "category": "museum", "durationHours": 1, "costUSD": 13, "bestTime": "morning", "tags": ["art", "history"], "neighborhood": "Magenta", "blurb": "Convent church whose refectory holds Leonardo's Last Supper; timed visits sell out weeks ahead." },
+      { "id": "milan-galleria", "name": "Galleria Vittorio Emanuele II", "lat": 45.4656, "lon": 9.19, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "shopping"], "neighborhood": "Centro Storico", "blurb": "Glass-roofed shopping arcade of 1877 linking the Duomo square and La Scala." },
+      { "id": "milan-sforza-castle", "name": "Sforza Castle", "lat": 45.47, "lon": 9.1786, "category": "museum", "durationHours": 2, "costUSD": 6, "bestTime": "morning", "tags": ["history", "art"], "neighborhood": "Centro Storico", "blurb": "Castle of the Sforza dukes holding civic museums, among them Michelangelo's unfinished Rondanini Pietà." },
+      { "id": "milan-la-scala", "name": "La Scala", "lat": 45.4675, "lon": 9.1892, "category": "landmark", "durationHours": 1, "costUSD": 13, "bestTime": "afternoon", "tags": ["music", "culture", "architecture"], "neighborhood": "Centro Storico", "blurb": "Opera house of 1778; its theatre museum looks into the auditorium when there is no rehearsal." },
+      { "id": "milan-brera", "name": "Pinacoteca di Brera", "lat": 45.4719, "lon": 9.1881, "category": "museum", "durationHours": 2, "costUSD": 16, "bestTime": "afternoon", "tags": ["art"], "closedDays": [1], "neighborhood": "Brera", "blurb": "Italian painting from Mantegna's Dead Christ to Raphael's Marriage of the Virgin." },
+      { "id": "milan-sempione-park", "name": "Sempione Park", "lat": 45.4733, "lon": 9.1753, "category": "nature", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["nature", "family"], "neighborhood": "Sempione", "blurb": "Large park behind the castle, ending at the Arch of Peace." },
+      { "id": "milan-sant-ambrogio", "name": "Basilica of Sant'Ambrogio", "lat": 45.4624, "lon": 9.1758, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "architecture"], "neighborhood": "Magenta", "blurb": "Romanesque basilica founded by Saint Ambrose in the fourth century, with a colonnaded atrium." },
+      { "id": "milan-bosco-verticale", "name": "Bosco Verticale", "lat": 45.4858, "lon": 9.1903, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "photography"], "neighborhood": "Porta Nuova", "blurb": "Pair of residential towers planted with hundreds of trees, in the new Porta Nuova district." },
+      { "id": "milan-museo-del-novecento", "name": "Museo del Novecento", "lat": 45.4636, "lon": 9.1903, "category": "museum", "durationHours": 1.5, "costUSD": 11, "bestTime": "any", "tags": ["art"], "closedDays": [1], "neighborhood": "Centro Storico", "blurb": "Twentieth-century Italian art, from the Futurists on, with a window over the Duomo square." },
+      { "id": "milan-fondazione-prada", "name": "Fondazione Prada", "lat": 45.444, "lon": 9.2048, "category": "museum", "durationHours": 2, "costUSD": 17, "bestTime": "afternoon", "tags": ["art", "architecture"], "neighborhood": "Porta Romana", "blurb": "Contemporary art centre in a former distillery, rebuilt by OMA with a gold-leaf \"Haunted House\"." },
+      { "id": "milan-monumental-cemetery", "name": "Monumental Cemetery", "lat": 45.4858, "lon": 9.1791, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["history", "art", "architecture"], "neighborhood": "Porta Garibaldi", "blurb": "Cemetery of 1866 filled with elaborate tombs and sculpture, an open-air museum." },
+      { "id": "milan-lake-como", "name": "Lake Como", "lat": 46, "lon": 9.2667, "category": "nature", "durationHours": 7, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "romance", "photography"], "neighborhood": "Como", "blurb": "Alpine lake ringed by villas and villages, about an hour north of Milan by train." },
+      { "id": "milan-san-siro", "name": "San Siro Stadium", "lat": 45.4781, "lon": 9.1239, "category": "experience", "durationHours": 1.5, "costUSD": 32, "bestTime": "afternoon", "tags": ["family"], "neighborhood": "San Siro", "blurb": "Home of AC Milan and Inter; the tour visits the stands, the dressing rooms and a museum." }
+    ],
+    "tips": [
+      "Book The Last Supper weeks ahead on the official site: visits are timed, 15 minutes, in small groups.",
+      "Aperitivo, a drink with a buffet of snacks, runs from about 18:00 to 21:00, busiest along the Navigli canals.",
+      "Lake Como is about an hour by regional train from Milano Centrale or Cadorna."
+    ]
+  },
+  {
+    "id": "naples",
+    "name": "Naples",
+    "aliases": ["Napoli"],
+    "country": "Italy",
+    "countryCode": "IT",
+    "region": "europe",
+    "lat": 40.8358,
+    "lon": 14.2486,
+    "timezone": "Europe/Rome",
+    "currency": "EUR",
+    "languages": ["Italian"],
+    "airport": "NAP",
+    "tagline": "The home of pizza, a crowded old centre, and Pompeii and Vesuvius on the doorstep.",
+    "tags": ["food", "history", "culture", "art", "city"],
+    "bestMonths": [4, 5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [13, 14, 15, 18, 22, 27, 31, 31, 27, 22, 18, 14],
+      "rainyDays": [12, 11, 13, 9, 12, 6, 3, 6, 10, 12, 15, 10]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 85, "food": 30, "transport": 6, "activities": 15 },
+      "mid": { "stay": 200, "food": 65, "transport": 10, "activities": 40 },
+      "luxury": { "stay": 700, "food": 180, "transport": 50, "activities": 110 }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      { "id": "naples-pompeii", "name": "Pompeii", "lat": 40.75, "lon": 14.4861, "category": "landmark", "durationHours": 5, "costUSD": 21, "bestTime": "morning", "tags": ["history"], "neighborhood": "Pompei", "blurb": "Roman town buried by Vesuvius in 79 AD, with streets, houses, frescoes and an amphitheatre." },
+      { "id": "naples-archaeological-museum", "name": "National Archaeological Museum", "lat": 40.8536, "lon": 14.2506, "category": "museum", "durationHours": 2.5, "costUSD": 21, "bestTime": "any", "tags": ["history", "art"], "closedDays": [2], "neighborhood": "Centro Storico", "blurb": "Treasures from Pompeii and Herculaneum, the Farnese sculptures and the Alexander mosaic." },
+      { "id": "naples-spaccanapoli", "name": "Spaccanapoli", "lat": 40.8496, "lon": 14.2587, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["culture", "food", "history"], "neighborhood": "Centro Storico", "blurb": "Straight street through the old centre, lined with churches, shops and pizzerias." },
+      { "id": "naples-cappella-sansevero", "name": "Cappella Sansevero", "lat": 40.8492, "lon": 14.2549, "category": "museum", "durationHours": 1, "costUSD": 13, "bestTime": "any", "tags": ["art"], "neighborhood": "Centro Storico", "blurb": "Baroque chapel holding Giuseppe Sanmartino's marble Veiled Christ of 1753." },
+      { "id": "naples-castel-dell-ovo", "name": "Castel dell'Ovo", "lat": 40.8278, "lon": 14.2481, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "evening", "tags": ["history", "photography"], "neighborhood": "Chiaia", "blurb": "Seaside castle on a small island off the waterfront, with views across the bay to Vesuvius." },
+      { "id": "naples-castel-sant-elmo", "name": "Castel Sant'Elmo", "lat": 40.8436, "lon": 14.2393, "category": "viewpoint", "durationHours": 1, "costUSD": 5, "bestTime": "afternoon", "tags": ["history", "photography"], "neighborhood": "Vomero", "blurb": "Star-shaped fortress on the Vomero hill with the best view over the city and the bay." },
+      { "id": "naples-piazza-del-plebiscito", "name": "Piazza del Plebiscito", "lat": 40.8359, "lon": 14.2488, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture"], "neighborhood": "San Ferdinando", "blurb": "Great square framed by the Royal Palace and the colonnade of San Francesco di Paola." },
+      { "id": "naples-royal-palace", "name": "Royal Palace of Naples", "lat": 40.8362, "lon": 14.2496, "category": "museum", "durationHours": 1.5, "costUSD": 16, "bestTime": "any", "tags": ["history", "architecture"], "neighborhood": "San Ferdinando", "blurb": "Palace of the Bourbon kings with a grand staircase, royal apartments and a court theatre." },
+      { "id": "naples-capodimonte", "name": "Museo di Capodimonte", "lat": 40.867, "lon": 14.2505, "category": "museum", "durationHours": 2.5, "costUSD": 17, "bestTime": "any", "tags": ["art"], "neighborhood": "Capodimonte", "blurb": "Royal palace in a hilltop park holding Caravaggio, Titian and Neapolitan painting." },
+      { "id": "naples-vesuvius", "name": "Mount Vesuvius", "lat": 40.8214, "lon": 14.4261, "category": "nature", "durationHours": 3, "costUSD": 13, "bestTime": "morning", "tags": ["hiking", "nature", "adventure"], "neighborhood": "Vesuvius", "blurb": "The volcano that buried Pompeii; a short steep path leads to the rim of the crater." },
+      { "id": "naples-herculaneum", "name": "Herculaneum", "lat": 40.806, "lon": 14.3482, "category": "landmark", "durationHours": 3, "costUSD": 17, "bestTime": "morning", "tags": ["history"], "neighborhood": "Ercolano", "blurb": "Roman town buried in 79 AD, smaller and better preserved than Pompeii, with wooden beams." },
+      { "id": "naples-catacombs", "name": "Catacombs of San Gennaro", "lat": 40.8642, "lon": 14.2476, "category": "museum", "durationHours": 1, "costUSD": 13, "bestTime": "any", "tags": ["history"], "neighborhood": "Sanità", "blurb": "Early Christian catacombs on two levels, with frescoes; visits are guided." },
+      { "id": "naples-cathedral", "name": "Naples Cathedral", "lat": 40.8525, "lon": 14.2596, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Centro Storico", "blurb": "Cathedral of Saint Januarius, whose blood is said to liquefy three times a year." }
+    ],
+    "tips": [
+      "Pompeii and Herculaneum are on the Circumvesuviana train; start Pompeii early and take water, there is little shade.",
+      "The ArteCard Campania covers transport and the first sights free, then discounts; compare it with the sights you plan.",
+      "Book the Cappella Sansevero online; queues for the Veiled Christ are long."
+    ]
+  },
+  {
+    "id": "granada",
+    "name": "Granada",
+    "country": "Spain",
+    "countryCode": "ES",
+    "region": "europe",
+    "lat": 37.175,
+    "lon": -3.6,
+    "timezone": "Europe/Madrid",
+    "currency": "EUR",
+    "languages": ["Spanish"],
+    "airport": "GRX",
+    "tagline": "The Alhambra above a white Moorish quarter, free tapas with every drink and flamenco caves.",
+    "tags": ["history", "architecture", "culture", "food", "music"],
+    "bestMonths": [3, 4, 5, 10, 11],
+    "climate": {
+      "avgHighC": [13, 15, 17, 20, 25, 30, 35, 35, 29, 24, 17, 15],
+      "rainyDays": [8, 7, 12, 9, 6, 3, 2, 2, 4, 7, 7, 7]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 45, "food": 25, "transport": 6, "activities": 10 },
+      "mid": { "stay": 120, "food": 50, "transport": 10, "activities": 25 },
+      "luxury": { "stay": 320, "food": 120, "transport": 30, "activities": 60 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "granada-alhambra", "name": "Alhambra", "lat": 37.1775, "lon": -3.59, "category": "landmark", "durationHours": 4, "costUSD": 21, "bestTime": "morning", "tags": ["history", "architecture", "photography"], "neighborhood": "Alhambra", "blurb": "Palace and fortress of the Nasrid sultans, with carved halls, courtyards and the Generalife gardens." },
+      { "id": "granada-albaicin", "name": "Albaicín", "lat": 37.1817, "lon": -3.5983, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["history", "photography", "culture"], "neighborhood": "Albaicín", "blurb": "Hillside Moorish quarter of white houses and narrow lanes facing the Alhambra." },
+      { "id": "granada-cathedral", "name": "Granada Cathedral", "lat": 37.176, "lon": -3.599, "category": "landmark", "durationHours": 1, "costUSD": 5, "bestTime": "any", "tags": ["architecture", "history"], "neighborhood": "Centro", "blurb": "Renaissance cathedral begun in 1523 on the site of the great mosque." },
+      { "id": "granada-royal-chapel", "name": "Royal Chapel of Granada", "lat": 37.176, "lon": -3.599, "category": "museum", "durationHours": 1, "costUSD": 5, "bestTime": "any", "tags": ["history", "art"], "neighborhood": "Centro", "blurb": "Burial chapel of Ferdinand and Isabella, with their marble tombs and Isabella's paintings." },
+      { "id": "granada-sacromonte", "name": "Sacromonte", "lat": 37.1808, "lon": -3.5928, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["music", "culture"], "neighborhood": "Sacromonte", "blurb": "Hillside quarter of cave houses, home of Granada's Roma community and its flamenco shows." },
+      { "id": "granada-generalife", "name": "Generalife", "lat": 37.1769, "lon": -3.5853, "category": "nature", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "history"], "neighborhood": "Alhambra", "blurb": "Summer palace and terraced gardens of the Nasrid sultans, on the Alhambra ticket." },
+      { "id": "granada-charterhouse", "name": "Granada Charterhouse", "lat": 37.1919, "lon": -3.5995, "category": "landmark", "durationHours": 1, "costUSD": 4, "bestTime": "afternoon", "tags": ["art", "architecture"], "neighborhood": "Cartuja", "blurb": "Carthusian monastery with an extravagant Baroque sacristy of coloured marble." },
+      { "id": "granada-alcaiceria", "name": "Alcaicería", "lat": 37.1759, "lon": -3.5984, "category": "market", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["shopping"], "neighborhood": "Centro", "blurb": "Narrow lanes of souvenir shops on the site of the old silk market." },
+      { "id": "granada-corral-del-carbon", "name": "Corral del Carbón", "lat": 37.1749, "lon": -3.598, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "architecture"], "neighborhood": "Centro", "blurb": "Fourteenth-century merchants' inn, the only one of its kind left in Spain." },
+      { "id": "granada-el-banuelo", "name": "El Bañuelo", "lat": 37.1784, "lon": -3.593, "category": "landmark", "durationHours": 0.5, "costUSD": 5, "bestTime": "any", "tags": ["history"], "closedDays": [0, 1], "neighborhood": "Albaicín", "blurb": "Arab bathhouse of the eleventh century with star-shaped skylights in its vaults." },
+      { "id": "granada-parque-de-las-ciencias", "name": "Parque de las Ciencias", "lat": 37.1626, "lon": -3.6061, "category": "museum", "durationHours": 3, "costUSD": 6, "bestTime": "any", "tags": ["family"], "closedDays": [1], "neighborhood": "Zaidín", "blurb": "Large interactive science museum with a planetarium and a butterfly house." },
+      { "id": "granada-san-jeronimo", "name": "Monastery of San Jerónimo", "lat": 37.1792, "lon": -3.6039, "category": "landmark", "durationHours": 0.5, "costUSD": 4, "bestTime": "afternoon", "tags": ["architecture", "history"], "neighborhood": "Centro", "blurb": "Renaissance monastery with two cloisters and a richly painted church." },
+      { "id": "granada-sierra-nevada", "name": "Sierra Nevada", "lat": 37.0533, "lon": -3.3114, "category": "nature", "durationHours": 6, "costUSD": 0, "bestTime": "morning", "tags": ["hiking", "adventure", "nature"], "neighborhood": "Sierra Nevada", "blurb": "Mountain range with Spain's highest peaks, skiing in winter and hiking in summer." }
+    ],
+    "tips": [
+      "Alhambra tickets sell out weeks ahead in spring; the Nasrid Palaces entry is timed, be at the gate on time.",
+      "Many bars still serve a free tapa with each drink.",
+      "Summer afternoons pass 35 °C; visit the Alhambra in the morning and the Albaicín at sunset."
+    ]
+  },
+  {
+    "id": "valencia",
+    "name": "Valencia",
+    "aliases": ["València"],
+    "country": "Spain",
+    "countryCode": "ES",
+    "region": "europe",
+    "lat": 39.47,
+    "lon": -0.3764,
+    "timezone": "Europe/Madrid",
+    "currency": "EUR",
+    "languages": ["Spanish", "Valencian"],
+    "airport": "VLC",
+    "tagline": "Paella's home city: a futuristic arts complex, a riverbed park and long sandy beaches.",
+    "tags": ["food", "architecture", "beach", "city", "family"],
+    "bestMonths": [4, 5, 6, 9, 10],
+    "climate": {
+      "avgHighC": [16, 17, 19, 20, 24, 28, 30, 31, 27, 24, 20, 17],
+      "rainyDays": [4, 4, 8, 7, 4, 4, 2, 4, 8, 6, 5, 4]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 55, "food": 28, "transport": 8, "activities": 12 },
+      "mid": { "stay": 150, "food": 60, "transport": 12, "activities": 30 },
+      "luxury": { "stay": 400, "food": 150, "transport": 40, "activities": 80 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "valencia-city-of-arts-and-sciences", "name": "City of Arts and Sciences", "lat": 39.4542, "lon": -0.35, "category": "landmark", "durationHours": 2, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "family", "photography"], "neighborhood": "Quatre Carreres", "blurb": "White futuristic complex by Santiago Calatrava in the old riverbed: science museum, opera house and more." },
+      { "id": "valencia-oceanografic", "name": "L'Oceanogràfic", "lat": 39.4528, "lon": -0.3481, "category": "museum", "durationHours": 3, "costUSD": 45, "bestTime": "any", "tags": ["family", "wildlife"], "neighborhood": "Quatre Carreres", "blurb": "Europe's largest aquarium, with tunnels, belugas and a dolphin show." },
+      { "id": "valencia-cathedral", "name": "Valencia Cathedral", "lat": 39.4758, "lon": -0.375, "category": "landmark", "durationHours": 1, "costUSD": 10, "bestTime": "any", "tags": ["history", "architecture"], "neighborhood": "Ciutat Vella", "blurb": "Cathedral with a chapel holding a cup venerated as the Holy Grail, and the Miguelete bell tower." },
+      { "id": "valencia-llotja", "name": "Llotja de la Seda", "lat": 39.4744, "lon": -0.3784, "category": "landmark", "durationHours": 0.5, "costUSD": 2, "bestTime": "any", "tags": ["history", "architecture"], "neighborhood": "Ciutat Vella", "blurb": "Gothic silk exchange of 1498 with twisting columns in its trading hall; a UNESCO site." },
+      { "id": "valencia-central-market", "name": "Central Market", "lat": 39.4736, "lon": -0.3789, "category": "market", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["food", "shopping"], "closedDays": [0], "neighborhood": "Ciutat Vella", "blurb": "Art Nouveau market hall of 1928 with hundreds of stalls of produce, ham and seafood." },
+      { "id": "valencia-turia-gardens", "name": "Turia Gardens", "lat": 39.4801, "lon": -0.3861, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "any", "tags": ["nature", "family"], "neighborhood": "Turia", "blurb": "Nine-kilometre park in the old bed of the Turia river, made after a flood in 1957." },
+      { "id": "valencia-albufera", "name": "Albufera", "lat": 39.3317, "lon": -0.3522, "category": "nature", "durationHours": 3, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "food", "photography"], "neighborhood": "Albufera", "blurb": "Freshwater lagoon among rice fields, with boat trips at sunset and paella in El Palmar." },
+      { "id": "valencia-serranos-towers", "name": "Serranos Towers", "lat": 39.4793, "lon": -0.3759, "category": "viewpoint", "durationHours": 0.5, "costUSD": 2, "bestTime": "any", "tags": ["history", "photography"], "neighborhood": "Ciutat Vella", "blurb": "Gothic gate of the medieval city walls; climb the towers for a view of the old town." },
+      { "id": "valencia-quart-towers", "name": "Quart Towers", "lat": 39.4757, "lon": -0.384, "category": "viewpoint", "durationHours": 0.5, "costUSD": 2, "bestTime": "any", "tags": ["history"], "neighborhood": "Ciutat Vella", "blurb": "Second surviving gate of the city walls, its stone still pitted by cannonballs." },
+      { "id": "valencia-ivam", "name": "IVAM", "lat": 39.48, "lon": -0.3828, "category": "museum", "durationHours": 1.5, "costUSD": 5, "bestTime": "any", "tags": ["art"], "closedDays": [1], "neighborhood": "Ciutat Vella", "blurb": "Museum of modern art with works by Julio González and changing exhibitions." },
+      { "id": "valencia-fine-arts-museum", "name": "Museum of Fine Arts", "lat": 39.479, "lon": -0.371, "category": "museum", "durationHours": 1.5, "costUSD": 0, "bestTime": "any", "tags": ["art"], "closedDays": [1], "neighborhood": "Pla del Real", "blurb": "Spanish painting from Gothic altarpieces to Sorolla, with a Velázquez self-portrait." },
+      { "id": "valencia-russafa", "name": "Russafa", "lat": 39.4625, "lon": -0.3719, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "evening", "tags": ["food", "nightlife"], "neighborhood": "Russafa", "blurb": "Lively district of bars, cafés and restaurants south of the old town." },
+      { "id": "valencia-bioparc", "name": "Bioparc Valencia", "lat": 39.478, "lon": -0.407, "category": "experience", "durationHours": 3, "costUSD": 31, "bestTime": "morning", "tags": ["family", "wildlife"], "neighborhood": "Campanar", "blurb": "Zoo of African habitats without visible bars, in the west of the Turia park." },
+      { "id": "valencia-ceramics-museum", "name": "National Ceramics Museum", "lat": 39.4733, "lon": -0.3744, "category": "museum", "durationHours": 1, "costUSD": 4, "bestTime": "any", "tags": ["art", "history"], "neighborhood": "Ciutat Vella", "blurb": "Ceramics museum in a palace with an extravagant alabaster Rococo doorway." }
+    ],
+    "tips": [
+      "Paella is a lunch dish; locals eat it at the beach restaurants of Malvarrosa or in the Albufera villages.",
+      "Las Fallas (15 to 19 March) fills the city with giant figures, fireworks and crowds; book far ahead.",
+      "Hire a bike for the 9 km Turia park, which links the old town with the City of Arts and Sciences."
+    ]
+  }
+]

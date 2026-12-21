@@ -109,7 +109,7 @@ try {
   assert.deepEqual(country.structuredContent.request.interests, ['temple', 'food']);
   assert.match(country.content[0].text, /"Vietnam" is a country, so the plan uses Hanoi/, 'country resolution should be explained');
   // An unknown place inside a known country is reported, with that country's cities as suggestions.
-  const nap = await request('tools/call', { name: 'plan_trip', arguments: { destinations: ['Naples, Italy'] } });
+  const nap = await request('tools/call', { name: 'plan_trip', arguments: { destinations: ['Bologna, Italy'] } });
   assert.equal(nap.isError, true);
   assert.match(nap.content[0].text, /Did you mean: .*Rome/, 'suggestions should name the country\'s cities');
   // An interest that matches nothing is said, not dropped.

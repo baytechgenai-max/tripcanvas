@@ -18,5 +18,9 @@
   {
     "id": "split-kastela",
     "why": "The file point was Wikipedia's whole-arc-minute point (43.55, 16.3833); Wikidata's point lies on the shore among the seven Kastel villages, about 3.6 km west, where the castles are."
+  },
+  {
+    "id": "naples-spaccanapoli",
+    "why": "English Wikipedia's 'Spaccanapoli (street)' carries the whole-arc-minute point 40°50'N 14°15'E, about 2 km south-west of the street, by the port; Wikidata Q718973's point lies on the street itself in the old centre (Via San Biagio dei Librai), where the sight is."
   }
 ]

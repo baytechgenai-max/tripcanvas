@@ -1,4 +1,10 @@
 {
+  "kanazawa-higashi-chaya": {
+    "osm": [
+      "node/1305571947"
+    ],
+    "why": "OSM pass 2026-12-21 (r15): a traffic-signal node at a junction named after the district (highway=traffic_signals), not the teahouse district itself, so it cannot place the sight."
+  },
   "rio-de-janeiro-jardim-botanico": {
     "titles": [
       "Jardim Botânico, Rio de Janeiro"

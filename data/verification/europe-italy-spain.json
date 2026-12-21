@@ -1,0 +1,380 @@
+[
+  {
+    "id": "milan-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Milan_Cathedral",
+    "note": "Wikipedia 'Milan Cathedral' gives 45.4642, 9.1914, about 5 m from the file point; Wikidata Q18068: Catholic cathedral, tourist destination, church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "milan-santa-maria-delle-grazie",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Santa_Maria_delle_Grazie,_Milan",
+    "note": "Wikipedia 'Santa Maria delle Grazie, Milan' gives 45.4658, 9.1711, about 5 m from the file point; Wikidata Q244952: minor basilica, church building, abbey church; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "milan-galleria",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Galleria_Vittorio_Emanuele_II",
+    "note": "Wikipedia 'Galleria Vittorio Emanuele II' gives 45.4656, 9.19, about 5 m from the file point; Wikidata Q51112: commercial gallery, architectural ensemble; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "milan-sforza-castle",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sforza_Castle",
+    "note": "Wikipedia 'Sforza Castle' gives 45.47, 9.1786, about 0 m from the file point; Wikidata Q23354: castle; Wikidata P625 is 140 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "milan-la-scala",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/La_Scala",
+    "note": "Wikipedia 'La Scala' gives 45.4675, 9.1892, about 5 m from the file point; Wikidata Q5471: opera house, Italian theater, tourist attraction; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "milan-brera",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pinacoteca_di_Brera",
+    "note": "Wikipedia 'Pinacoteca di Brera' gives 45.4719, 9.1881, about 5 m from the file point; Wikidata Q150066: art museum, educational institution, art gallery; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "milan-sempione-park",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q133963",
+    "note": "Wikidata Q133963 (P625, for Wikipedia 'Parco Sempione') (matched by a reviewed alias: 'Parco Sempione') gives 45.4733, 9.1753, about 5 m from the file point; Wikidata Q133963: urban park; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "milan-sant-ambrogio",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Basilica_of_Sant'Ambrogio",
+    "note": "Wikipedia 'Basilica of Sant'Ambrogio' gives 45.4624, 9.1758, about 5 m from the file point; Wikidata Q1071570: minor basilica, architectural ensemble; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "milan-bosco-verticale",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bosco_Verticale",
+    "note": "Wikipedia 'Bosco Verticale' gives 45.4858, 9.1903, about 5 m from the file point; Wikidata Q2501413: building complex; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "milan-museo-del-novecento",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museo_del_Novecento",
+    "note": "Wikipedia 'Museo del Novecento' gives 45.4636, 9.1903, about 0 m from the file point; Wikidata Q261233: museum of modern art, museum of a public entity; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "milan-fondazione-prada",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q3747208",
+    "note": "Wikidata Q3747208 (P625, for Wikipedia 'Fondazione Prada') gives 45.444, 9.2048, about 5 m from the file point; Wikidata Q3747208: art museum, distillery; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "milan-monumental-cemetery",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cimitero_Monumentale_di_Milano",
+    "note": "Wikipedia 'Cimitero Monumentale di Milano' (matched by a reviewed alias: 'Cimitero Monumentale di Milano') gives 45.4858, 9.1791, about 5 m from the file point; Wikidata Q608405: cemetery, monumental cemetery, collection; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "milan-lake-como",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Lake Como' gives 46, 9.2667, about 5 m from the file point; Wikidata Q15523: glacial lake; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Lake Como, Milan\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "milan-san-siro",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/San_Siro",
+    "note": "Wikipedia 'San Siro' gives 45.4781, 9.1239, about 5 m from the file point; Wikidata Q133566: multi-purpose stadium, Olympic stadium; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "naples-pompeii",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pompeii",
+    "note": "Wikipedia 'Pompeii' gives 40.75, 14.4861, about 0 m from the file point; Wikidata Q43332: archaeological site, ancient city; Wikidata P625 is 310 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "naples-archaeological-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Archaeological_Museum,_Naples",
+    "note": "Wikipedia 'National Archaeological Museum, Naples' gives 40.8536, 14.2506, about 0 m from the file point; Wikidata Q637248: archaeological museum, Italian national museum, heritage site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "naples-spaccanapoli",
+    "checked": "2026-12-21",
+    "status": "corrected",
+    "source": "https://www.wikidata.org/wiki/Q718973",
+    "note": "lat/lon 40.8333, 14.25 -> 40.8496, 14.2587. Wikidata Q718973 (P625, for Wikipedia 'Spaccanapoli (street)') gives 40.8496, 14.2587; the old point was about 2.0 km away. English Wikipedia's 'Spaccanapoli (street)' carries the whole-arc-minute point 40°50'N 14°15'E, about 2 km south-west of the street, by the port; Wikidata Q718973's point lies on the street itself in the old centre (Via San Biagio dei Librai), where the sight is."
+  },
+  {
+    "id": "naples-cappella-sansevero",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cappella_Sansevero",
+    "note": "Wikipedia 'Cappella Sansevero' gives 40.8492, 14.2549, about 0 m from the file point; Wikidata Q897839: former church building, art museum, private museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "naples-castel-dell-ovo",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Castel_dell'Ovo",
+    "note": "Wikipedia 'Castel dell'Ovo' gives 40.8278, 14.2481, about 5 m from the file point; Wikidata Q645041: castle; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "naples-castel-sant-elmo",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1048627",
+    "note": "Wikidata Q1048627 (P625, for Wikipedia 'Castel Sant'Elmo') gives 40.8436, 14.2393, about 5 m from the file point; Wikidata Q1048627: castle; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "naples-piazza-del-plebiscito",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/27182911",
+    "note": "OpenStreetMap way 27182911 'Piazza del Plebiscito' (place=square) gives 40.8359, 14.2486, about 20 m from the file point; OSM wikidata tag Q1047594; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-21, unconfirmed): Wikidata Q1047594 (P625, for Wikipedia 'Piazza del Plebiscito') gives 40.8359, 14.2488, about 0 m from the file point; Wikidata Q1047594: square; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged."
+  },
+  {
+    "id": "naples-royal-palace",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Royal_Palace_of_Naples",
+    "note": "Wikipedia 'Royal Palace of Naples' gives 40.8362, 14.2496, about 0 m from the file point; Wikidata Q426339: royal palace, art collection, art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "naples-capodimonte",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museo_di_Capodimonte",
+    "note": "Wikipedia 'Museo di Capodimonte' gives 40.867, 14.2505, about 5 m from the file point; Wikidata Q290549: national museum, art museum, Italian national museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "naples-vesuvius",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mount_Vesuvius",
+    "note": "Wikipedia 'Mount Vesuvius' gives 40.8214, 14.4261, about 0 m from the file point; Wikidata Q524: active volcano, stratovolcano, mountain; Wikidata P625 is 295 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "naples-herculaneum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Herculaneum",
+    "note": "Wikipedia 'Herculaneum' gives 40.806, 14.3482, about 0 m from the file point; Wikidata Q178813: archaeological site, ancient city, museum; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "naples-catacombs",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Catacombs_of_San_Gennaro",
+    "note": "Wikipedia 'Catacombs of San Gennaro' gives 40.8642, 14.2476, about 5 m from the file point; Wikidata Q3663206: catacombs, archaeological site, religious museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "naples-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Naples_Cathedral",
+    "note": "Wikipedia 'Naples Cathedral' gives 40.8525, 14.2596, about 0 m from the file point; Wikidata Q256486: Catholic cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "granada-alhambra",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Alhambra",
+    "note": "Wikipedia 'Alhambra' gives 37.1775, -3.59, about 0 m from the file point; Wikidata Q47476: architectural ensemble, palace, palace; Wikidata P625 is 205 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "granada-albaicin",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q576339",
+    "note": "Wikidata Q576339 (P625, for Wikipedia 'Albaicín') gives 37.1817, -3.5983, about 0 m from the file point; Wikidata Q576339: neighborhood; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "granada-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Granada_Cathedral",
+    "note": "Wikipedia 'Granada Cathedral' gives 37.176, -3.599, about 0 m from the file point; Wikidata Q5419362: Catholic cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "granada-royal-chapel",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Royal_Chapel_of_Granada",
+    "note": "Wikipedia 'Royal Chapel of Granada' gives 37.176, -3.599, about 5 m from the file point; Wikidata Q429192: Monument (Spain), royal chapel, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "granada-sacromonte",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sacromonte",
+    "note": "Wikipedia 'Sacromonte' gives 37.1808, -3.5928, about 5 m from the file point; Wikidata Q2842387: neighborhood; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "granada-generalife",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Generalife",
+    "note": "Wikipedia 'Generalife' gives 37.1769, -3.5853, about 5 m from the file point; Wikidata Q525811: palace, Historic Garden; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "granada-charterhouse",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2961287",
+    "note": "Wikidata Q2961287 (P625, for Wikipedia 'Granada Charterhouse') gives 37.1919, -3.5995, about 5 m from the file point; Wikidata Q2961287: monastery, monastery; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "granada-alcaiceria",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Alcaicer%C3%ADa_of_Granada",
+    "note": "Wikipedia 'Alcaicería of Granada' gives 37.1759, -3.5984, about 0 m from the file point; Wikidata Q5663883: market; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "granada-corral-del-carbon",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Corral_del_Carb%C3%B3n",
+    "note": "Wikipedia 'Corral del Carbón' gives 37.1749, -3.598, about 0 m from the file point; Wikidata Q954839: agricultural structure, residential building, public building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "granada-el-banuelo",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/El_Ba%C3%B1uelo",
+    "note": "Wikipedia 'El Bañuelo' gives 37.1784, -3.593, about 5 m from the file point; Wikidata Q97603021: hammam; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "granada-parque-de-las-ciencias",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Parque_de_las_Ciencias_(Granada)",
+    "note": "Wikipedia 'Parque de las Ciencias (Granada)' gives 37.1626, -3.6061, about 5 m from the file point; Wikidata Q6062790: science museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "granada-san-jeronimo",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Monasterio_de_San_Jer%C3%B3nimo,_Granada",
+    "note": "Wikipedia 'Monasterio de San Jerónimo, Granada' gives 37.1792, -3.6039, about 5 m from the file point; Wikidata Q1955435: monastery; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "granada-sierra-nevada",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sierra_Nevada_(Spain)",
+    "note": "Wikipedia 'Sierra Nevada (Spain)' gives 37.0533, -3.3114, about 5 m from the file point; Wikidata Q26955: mountain range, non-geologically related mountain range; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "valencia-city-of-arts-and-sciences",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/City_of_Arts_and_Sciences",
+    "note": "Wikipedia 'City of Arts and Sciences' gives 39.4542, -0.35, about 5 m from the file point; Wikidata Q239935: tourist destination, building complex, cultural center; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "valencia-oceanografic",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/L'Oceanogr%C3%A0fic",
+    "note": "Wikipedia 'L'Oceanogràfic' gives 39.4528, -0.3481, about 0 m from the file point; Wikidata Q2447851: public aquarium; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "valencia-cathedral",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Valencia_Cathedral",
+    "note": "Wikipedia 'Valencia Cathedral' gives 39.4758, -0.375, about 5 m from the file point; Wikidata Q1466926: Catholic cathedral, Monument (Spain), minor basilica; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "valencia-llotja",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lonja_de_la_Seda",
+    "note": "Wikipedia 'Lonja de la Seda' (Wikipedia redirects 'Llotja de la Seda' here) gives 39.4744, -0.3784, about 5 m from the file point; Wikidata Q588009: lonja; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "valencia-central-market",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mercado_Central,_Valencia",
+    "note": "Wikipedia 'Mercado Central, Valencia' (matched by a reviewed alias: 'Mercado Central, Valencia') gives 39.4736, -0.3789, about 5 m from the file point; Wikidata Q2197068: market hall; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "valencia-turia-gardens",
+    "checked": "2026-12-21",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikidata Q2713406 (P625, for Wikipedia 'Turia Garden') gives 39.4801, -0.3861, about 0 m from the file point; Wikidata Q2713406: garden; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Turia Gardens, Valencia\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "valencia-albufera",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Albufera_de_Val%C3%A8ncia",
+    "note": "Wikipedia 'Albufera de València' gives 39.3317, -0.3522, about 5 m from the file point; Wikidata Q84165268: shoreline lake; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "valencia-serranos-towers",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Torres_de_Serranos",
+    "note": "Wikipedia 'Torres de Serranos' (matched by a reviewed alias: 'Torres de Serranos') gives 39.4793, -0.3759, about 5 m from the file point; Wikidata Q2455550: fortified tower; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "valencia-quart-towers",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2343754",
+    "note": "Wikidata Q2343754 (P625, for Wikipedia 'Torres de Quart') (matched by a reviewed alias: 'Torres de Quart') gives 39.4757, -0.384, about 5 m from the file point; Wikidata Q2343754: fortified tower; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "valencia-ivam",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Institut_Valenci%C3%A0_d'Art_Modern",
+    "note": "Wikipedia 'Institut Valencià d'Art Modern' (Wikipedia redirects 'IVAM' here) gives 39.48, -0.3828, about 0 m from the file point; Wikidata Q1600831: art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "valencia-fine-arts-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museu_de_Belles_Arts_de_Val%C3%A8ncia",
+    "note": "Wikipedia 'Museu de Belles Arts de València' (Wikipedia redirects 'Museum of Fine Arts (Valencia)' here) gives 39.479, -0.371, about 0 m from the file point; Wikidata Q1748404: art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "valencia-russafa",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/14727511",
+    "note": "OpenStreetMap relation 14727511 'Russafa' (boundary=administrative) gives 39.4623, -0.3721, about 30 m from the file point; OSM wikidata tag Q9071485; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-21, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Russafa Valencia\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Valencia', 'Albufera de València', 'Plaza de Toros de Valencia', 'Eixample, Valencia'. Value left unchanged."
+  },
+  {
+    "id": "valencia-bioparc",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bioparc_Valencia",
+    "note": "Wikipedia 'Bioparc Valencia' gives 39.478, -0.407, about 0 m from the file point; Wikidata Q1954263: zoo, biological park; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "valencia-ceramics-museum",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Palace_of_the_Marqu%C3%A9s_de_Dos_Aguas",
+    "note": "Wikipedia 'Palace of the Marqués de Dos Aguas' (matched by a reviewed alias: 'Palace of the Marqués de Dos Aguas') gives 39.4733, -0.3744, about 0 m from the file point; Wikidata Q1993940: palace; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  }
+]

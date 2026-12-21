@@ -7,11 +7,12 @@
     "A link matches when its hours are within 15 minutes or 10% of the source figure, whichever is larger. Otherwise the source wins: the link is set to the source figure, rounded to the tenth of an hour, and the old value is kept as previousHours.",
     "Wikivoyage is a travel guide and Wikipedia an encyclopedia, not operator timetables, and some statements are years old (see revisionTime, and dated where the text gives a year). A match means the time agrees with a published, citable statement, not that it is today's timetable.",
     "A link with no published time found is unverified, with the reason. Results that use one say so: structuredContent.dataQuality.railTimesVerified is false for them (see data/SCHEMA.md, \"Rail timetable\").",
-    "Second pass (r14): the four links left unverified were read on Seat61 (https://www.seat61.com/), whose pages state that their information is current for 2027, one request per page about 1.3 s apart with a descriptive User-Agent. Seat61 is a travel-advice site, not an operator timetable; where a figure is worked out from its timetable rather than stated, the record says derived. Madrid-Lisbon is a rail trip with changes via Badajoz, not a through train; see its entry."
+    "Second pass (r14): the four links left unverified were read on Seat61 (https://www.seat61.com/), whose pages state that their information is current for 2027, one request per page about 1.3 s apart with a descriptive User-Agent. Seat61 is a travel-advice site, not an operator timetable; where a figure is worked out from its timetable rather than stated, the record says derived. Madrid-Lisbon is a rail trip with changes via Badajoz, not a through train; see its entry.",
+    "Third pass (r15, 2026-12-21): twelve links added with the new cities Hiroshima, Nara, Kanazawa, Hakone, Naples, Valencia and Granada, and the Tsuruga hub (where the Hokuriku Shinkansen from Kanazawa meets the Thunderbird to Kyoto and Osaka). Each is sourced the same way, from the English Wikivoyage page of one of the two cities or English Wikipedia, read as wikitext through the MediaWiki API at the stated revision; Kanazawa-Tsuruga is derived (the difference of two stated Tokyo times on the same line), as the record says. Milan, a hub until then, became a destination; its links are unchanged."
   ],
   "summary": {
-    "links": 59,
-    "matches": 55,
+    "links": 71,
+    "matches": 67,
     "corrected": 4,
     "unverified": 0
   },
@@ -1264,6 +1265,233 @@
           "hours": 8
         }
       ]
+    },
+    {
+      "from": "osaka",
+      "to": "hiroshima",
+      "hours": 1.3,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Hiroshima",
+        "revision": 5462942,
+        "revisionTime": "2026-12-18T00:08:45Z",
+        "retrieved": "2026-12-21",
+        "quote": "On the fastest Nozomi and Mizuho trains, it is 35 minutes from Okayama (¥6350) and 80–85 minutes from Shin-Osaka (¥10630).",
+        "hours": 1.33
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Osaka",
+          "revision": 5437423,
+          "revisionTime": "2026-11-22T10:43:43Z",
+          "retrieved": "2026-12-21",
+          "quote": "Nozomi trains run from Okayama (¥6,660, 45 min), Hiroshima (¥11,150, 80 min)",
+          "hours": 1.33
+        }
+      ]
+    },
+    {
+      "from": "kyoto",
+      "to": "nara",
+      "hours": 0.6,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Nara",
+        "revision": 5412288,
+        "revisionTime": "2026-10-31T17:20:51Z",
+        "retrieved": "2026-12-21",
+        "quote": "all-reserved tokkyū (特急) limited express trains leave Kyoto twice an hour, making the run to Nara in 35 minutes.",
+        "hours": 0.58
+      }
+    },
+    {
+      "from": "osaka",
+      "to": "nara",
+      "hours": 0.8,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Nara",
+        "revision": 5412288,
+        "revisionTime": "2026-10-31T17:20:51Z",
+        "retrieved": "2026-12-21",
+        "quote": "The run to Nara is 45 minutes from Osaka Station and 30 minutes from Tennōji",
+        "hours": 0.75
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Osaka",
+          "revision": 5437423,
+          "revisionTime": "2026-11-22T10:43:43Z",
+          "retrieved": "2026-12-21",
+          "quote": "one-day trips to nearby cities like Kyoto (30 minutes), Kobe (20 minutes), Nara (40 minutes)",
+          "hours": 0.67
+        }
+      ]
+    },
+    {
+      "from": "tokyo",
+      "to": "kanazawa",
+      "hours": 2.5,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Kanazawa",
+        "revision": 5452523,
+        "revisionTime": "2026-12-09T09:21:11Z",
+        "retrieved": "2026-12-21",
+        "quote": "The fastest services, called Kagayaki (かがやき), operate during the morning and evening hours, connecting Tokyo in about 2½ hours.",
+        "hours": 2.5
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Kanazawa",
+          "revision": 5452523,
+          "revisionTime": "2026-12-09T09:21:11Z",
+          "retrieved": "2026-12-21",
+          "quote": "The more frequent Hakutaka (はくたか) makes all stops north of Nagano, taking about 3 hours.",
+          "hours": 3.0,
+          "disagrees": true,
+          "note": "slower stopping service"
+        }
+      ]
+    },
+    {
+      "from": "kanazawa",
+      "to": "tsuruga",
+      "hours": 0.6,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Hokuriku_Shinkansen",
+        "revision": 1389060278,
+        "revisionTime": "2026-12-01T16:03:18Z",
+        "retrieved": "2026-12-21",
+        "quote": "Travel time between Tokyo and Tsuruga is 3 hours 8 minutes",
+        "hours": 0.64,
+        "derived": true,
+        "derivation": "Not a stated time for this section: the fastest Tokyo-Tsuruga time (3 h 8 min, this article) less the fastest Tokyo-Kanazawa time (about 2 h 30 min, Wikivoyage Kanazawa revision 5452523) on the same Hokuriku Shinkansen trains, about 38 minutes."
+      },
+      "note": "Tsuruga is a hub, not a destination: since March 2024 the Hokuriku Shinkansen ends there and passengers for Kyoto and Osaka change to the Thunderbird (Wikivoyage Kanazawa: \"Connect at Tsuruga for the Thunderbird limited express services from Osaka and Kyoto\")"
+    },
+    {
+      "from": "kyoto",
+      "to": "tsuruga",
+      "hours": 1,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Tsuruga",
+        "revision": 4880465,
+        "revisionTime": "2024-05-14T02:40:22Z",
+        "retrieved": "2026-12-21",
+        "quote": "This JR train connects with Kyoto, 1 hr, and Osaka, 1 hr 20 min.",
+        "hours": 1.0
+      }
+    },
+    {
+      "from": "osaka",
+      "to": "tsuruga",
+      "hours": 1.3,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Tsuruga",
+        "revision": 4880465,
+        "revisionTime": "2024-05-14T02:40:22Z",
+        "retrieved": "2026-12-21",
+        "quote": "This JR train connects with Kyoto, 1 hr, and Osaka, 1 hr 20 min.",
+        "hours": 1.33
+      }
+    },
+    {
+      "from": "tokyo",
+      "to": "hakone",
+      "hours": 1.4,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Hakone",
+        "revision": 5403565,
+        "revisionTime": "2026-10-26T12:34:51Z",
+        "retrieved": "2026-12-21",
+        "quote": "The fastest trains on the Odakyu Line are the Hakone (はこね) and Super Hakone (スーパーはこね) Romancecar services, which run twice an hour for most of the day. The 85-90 min journey costs ¥2330.",
+        "hours": 1.42
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Hakone",
+          "revision": 5403565,
+          "revisionTime": "2026-10-26T12:34:51Z",
+          "retrieved": "2026-12-21",
+          "quote": "take a Tokaido Shinkansen all-stop Kodama (こだま) train from Tokyo to Odawara ... then transfer to the Hakone-Tozan Line for the run to Hakone-Yumoto ... With a good connection, the trip takes one hour.",
+          "hours": 1.0,
+          "disagrees": true,
+          "note": "with a change at Odawara, not a direct service"
+        }
+      ],
+      "note": "The Romancecar runs from Shinjuku, in Tokyo, to Hakone-Yumoto."
+    },
+    {
+      "from": "rome",
+      "to": "naples",
+      "hours": 1,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Rome",
+        "revision": 5438158,
+        "revisionTime": "2026-11-23T02:27:32Z",
+        "retrieved": "2026-12-21",
+        "quote": "Naples is 1 hour away by high speed train.",
+        "hours": 1.0
+      }
+    },
+    {
+      "from": "madrid",
+      "to": "valencia",
+      "hours": 1.6,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Valencia",
+        "revision": 5466416,
+        "revisionTime": "2026-12-20T19:15:21Z",
+        "retrieved": "2026-12-21",
+        "quote": "Valencia is connected with Madrid by AVE high-speed trains ... The journey takes approximately 1 hour 35 minutes.",
+        "hours": 1.58
+      },
+      "otherStatements": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Madrid",
+          "revision": 5463840,
+          "revisionTime": "2026-12-18T19:39:15Z",
+          "retrieved": "2026-12-21",
+          "quote": "Frequent long-distance trains connect Madrid and ... Valencia (2 hr)",
+          "hours": 2.0,
+          "disagrees": true
+        }
+      ]
+    },
+    {
+      "from": "barcelona",
+      "to": "valencia",
+      "hours": 3,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Valencia",
+        "revision": 5466416,
+        "revisionTime": "2026-12-20T19:15:21Z",
+        "retrieved": "2026-12-21",
+        "quote": "The journey from Barcelona takes approximately 3 hours.",
+        "hours": 3.0
+      }
+    },
+    {
+      "from": "madrid",
+      "to": "granada",
+      "hours": 3.1,
+      "status": "matches",
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Antequera%E2%80%93Granada_high-speed_rail_line",
+        "revision": 1275177961,
+        "revisionTime": "2025-02-11T14:43:53Z",
+        "retrieved": "2026-12-21",
+        "quote": "The three times per day AVE service between Madrid Atocha and Granada covers the distance of 568 km in 3 h 5 min.",
+        "hours": 3.08
+      }
     }
   ]
 }

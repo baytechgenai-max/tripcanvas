@@ -124,13 +124,13 @@ test('country names and everyday interest words resolve', () => {
 });
 
 test('an unknown place in a known country is not swapped for another city', () => {
-  for (const q of ['Naples, Italy', 'New England', 'Little Italy', 'Nara Japan']) {
+  for (const q of ['Bologna, Italy', 'New England', 'Little Italy', 'Sapporo Japan']) {
     const r = resolveDestination(q, dests);
     assert.equal(r.match, undefined, `${q} resolved to ${r.match?.id}`);
     assert.ok(r.suggestions.length > 0, `${q} should suggest that country's cities`);
   }
-  assert.ok(resolveDestination('Naples, Italy', dests).suggestions.includes('Rome'));
-  assert.throws(() => planTrip({ destinations: ['Naples, Italy'], days: 3 }), PlanError);
+  assert.ok(resolveDestination('Bologna, Italy', dests).suggestions.includes('Rome'));
+  assert.throws(() => planTrip({ destinations: ['Bologna, Italy'], days: 3 }), PlanError);
   // Filler around a country is still fine, and so is a known city with its country.
   for (const q of ['two weeks in Italy', 'Japan trip', '10 days in Spain', 'a week in the USA']) {
     assert.equal(resolveDestination(q, dests).via, 'country', q);

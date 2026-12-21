@@ -1,0 +1,196 @@
+[
+  {
+    "id": "hiroshima",
+    "name": "Hiroshima",
+    "aliases": ["広島"],
+    "country": "Japan",
+    "countryCode": "JP",
+    "region": "asia",
+    "lat": 34.3914,
+    "lon": 132.4519,
+    "timezone": "Asia/Tokyo",
+    "currency": "JPY",
+    "languages": ["Japanese"],
+    "airport": "HIJ",
+    "tagline": "A rebuilt city of peace memorials, okonomiyaki and the floating torii of Miyajima.",
+    "tags": ["history", "culture", "food", "nature", "photography"],
+    "bestMonths": [3, 4, 5, 10, 11],
+    "climate": {
+      "avgHighC": [9, 10, 14, 19, 23, 26, 29, 32, 28, 23, 17, 11],
+      "rainyDays": [7, 8, 10, 10, 10, 14, 16, 13, 14, 8, 7, 7]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 55, "food": 22, "transport": 7, "activities": 10 },
+      "mid": { "stay": 160, "food": 55, "transport": 12, "activities": 25 },
+      "luxury": { "stay": 600, "food": 180, "transport": 45, "activities": 80 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "hiroshima-peace-memorial-park", "name": "Hiroshima Peace Memorial Park", "lat": 34.3927, "lon": 132.4524, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "culture"], "neighborhood": "Naka", "blurb": "Park at the centre of the 1945 bombing, with the cenotaph, the Children's Peace Monument and the Flame of Peace." },
+      { "id": "hiroshima-atomic-bomb-dome", "name": "Atomic Bomb Dome", "lat": 34.3956, "lon": 132.4536, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["history", "architecture", "photography"], "neighborhood": "Naka", "blurb": "Shell of the Industrial Promotion Hall, left as it stood after the bomb; a UNESCO World Heritage Site." },
+      { "id": "hiroshima-peace-memorial-museum", "name": "Hiroshima Peace Memorial Museum", "lat": 34.3917, "lon": 132.4519, "category": "museum", "durationHours": 2, "costUSD": 1, "bestTime": "morning", "tags": ["history"], "neighborhood": "Naka", "blurb": "Museum of the bombing and its victims; come at opening to avoid the longest queues." },
+      { "id": "hiroshima-itsukushima-shrine", "name": "Itsukushima Shrine", "lat": 34.2958, "lon": 132.3201, "category": "temple", "durationHours": 2, "costUSD": 2, "bestTime": "morning", "tags": ["culture", "history", "photography"], "neighborhood": "Miyajima", "blurb": "Shrine on Miyajima built over the tidal flats, its great torii standing in the sea at high tide." },
+      { "id": "hiroshima-mount-misen", "name": "Mount Misen", "lat": 34.2825, "lon": 132.3156, "category": "nature", "durationHours": 3, "costUSD": 14, "bestTime": "morning", "tags": ["hiking", "nature", "photography"], "neighborhood": "Miyajima", "blurb": "Miyajima's highest peak, 535 m, by ropeway and a short climb, with views over the Seto Inland Sea." },
+      { "id": "hiroshima-daisho-in", "name": "Daishō-in", "lat": 34.292, "lon": 132.3185, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["culture"], "neighborhood": "Miyajima", "blurb": "Shingon temple at the foot of Mount Misen, with prayer wheels along its stairs and rows of small statues." },
+      { "id": "hiroshima-shukkei-en", "name": "Shukkei-en", "lat": 34.3994, "lon": 132.4672, "category": "nature", "durationHours": 1, "costUSD": 2, "bestTime": "morning", "tags": ["nature", "culture"], "neighborhood": "Naka", "blurb": "Strolling garden begun in 1620, around a pond with islands, bridges and teahouses." },
+      { "id": "hiroshima-museum-of-art", "name": "Hiroshima Museum of Art", "lat": 34.3987, "lon": 132.4581, "category": "museum", "durationHours": 1.5, "costUSD": 6, "bestTime": "afternoon", "tags": ["art"], "neighborhood": "Naka", "blurb": "French and Japanese modern painting, from Monet to Picasso, in a domed building near the castle." },
+      { "id": "hiroshima-mitaki-dera", "name": "Mitaki-dera", "lat": 34.4203, "lon": 132.4376, "category": "temple", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "culture"], "neighborhood": "Nishi", "blurb": "Hillside temple in the northern suburbs, with three waterfalls, mossy statues and maple trees." },
+      { "id": "hiroshima-kintai-bridge", "name": "Kintai Bridge", "lat": 34.1676, "lon": 132.1784, "category": "landmark", "durationHours": 2, "costUSD": 3, "bestTime": "any", "tags": ["architecture", "history", "photography"], "neighborhood": "Iwakuni", "blurb": "Five-arched wooden bridge, first built in 1673, over the Nishiki River in Iwakuni." },
+      { "id": "hiroshima-yamato-museum", "name": "Yamato Museum", "lat": 34.2411, "lon": 132.5558, "category": "museum", "durationHours": 2, "costUSD": 3, "bestTime": "any", "tags": ["history", "family"], "closedDays": [2], "neighborhood": "Kure", "blurb": "Naval history museum in Kure, centred on a one-tenth scale model of the battleship Yamato." },
+      { "id": "hiroshima-okunoshima", "name": "Ōkunoshima", "lat": 34.3092, "lon": 132.9933, "category": "nature", "durationHours": 5, "costUSD": 0, "bestTime": "morning", "tags": ["wildlife", "nature", "family"], "neighborhood": "Takehara", "blurb": "Small island full of tame wild rabbits, once the site of a secret poison gas factory, now a museum." },
+      { "id": "hiroshima-childrens-museum", "name": "Hiroshima Children's Museum", "lat": 34.3987, "lon": 132.4536, "category": "museum", "durationHours": 1.5, "costUSD": 3, "bestTime": "afternoon", "tags": ["family"], "closedDays": [1], "neighborhood": "Naka", "blurb": "Hands-on science museum with a planetarium, next to the Peace Park." }
+    ],
+    "tips": [
+      "Miyajima is 1 hour away by tram or train plus a 10-minute ferry; check the tide table, the torii stands in water only at high tide.",
+      "Order Hiroshima-style okonomiyaki, layered with noodles, at the counters of Okonomimura near Hondori.",
+      "The JR ferry to Miyajima is covered by the Japan Rail Pass; the island charges a small visitor tax on arrival."
+    ]
+  },
+  {
+    "id": "nara",
+    "name": "Nara",
+    "aliases": ["奈良", "Nara City"],
+    "country": "Japan",
+    "countryCode": "JP",
+    "region": "asia",
+    "lat": 34.6844,
+    "lon": 135.805,
+    "timezone": "Asia/Tokyo",
+    "currency": "JPY",
+    "languages": ["Japanese"],
+    "airport": "KIX",
+    "tagline": "Japan's first capital: giant Buddha, ancient wooden temples and deer roaming the park.",
+    "tags": ["history", "culture", "architecture", "nature", "family"],
+    "bestMonths": [3, 4, 5, 10, 11],
+    "climate": {
+      "avgHighC": [8, 9, 14, 19, 23, 26, 30, 32, 28, 22, 17, 11],
+      "rainyDays": [9, 9, 12, 12, 10, 15, 16, 13, 15, 10, 8, 7]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 55, "food": 22, "transport": 7, "activities": 10 },
+      "mid": { "stay": 160, "food": 55, "transport": 12, "activities": 25 },
+      "luxury": { "stay": 600, "food": 180, "transport": 45, "activities": 80 }
+    },
+    "minDays": 1,
+    "idealDays": 2,
+    "pois": [
+      { "id": "nara-todai-ji", "name": "Tōdai-ji", "lat": 34.6892, "lon": 135.8397, "category": "temple", "durationHours": 1.5, "costUSD": 4, "bestTime": "morning", "tags": ["history", "culture", "architecture"], "neighborhood": "Nara Park", "blurb": "Temple of the eighth century whose Great Buddha Hall shelters a bronze Buddha about 15 m tall." },
+      { "id": "nara-nara-park", "name": "Nara Park", "lat": 34.685, "lon": 135.85, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "any", "tags": ["nature", "wildlife", "family"], "neighborhood": "Nara Park", "blurb": "Wide park at the foot of the hills where over a thousand sika deer roam freely." },
+      { "id": "nara-kasuga-taisha", "name": "Kasuga-taisha", "lat": 34.6814, "lon": 135.8483, "category": "temple", "durationHours": 1, "costUSD": 3, "bestTime": "morning", "tags": ["culture", "history"], "neighborhood": "Nara Park", "blurb": "Shinto shrine founded in 768, with vermilion halls and some 3,000 stone and bronze lanterns." },
+      { "id": "nara-kofuku-ji", "name": "Kōfuku-ji", "lat": 34.6833, "lon": 135.8312, "category": "temple", "durationHours": 1, "costUSD": 3, "bestTime": "any", "tags": ["history", "culture", "architecture"], "neighborhood": "Nara Park", "blurb": "Temple with a five-storey pagoda and a treasure house of Buddhist statues, including the three-faced Ashura." },
+      { "id": "nara-isui-en", "name": "Isui-en", "lat": 34.6856, "lon": 135.8377, "category": "nature", "durationHours": 1, "costUSD": 6, "bestTime": "afternoon", "tags": ["nature", "culture"], "neighborhood": "Nara Park", "blurb": "Meiji-era garden that borrows the roofs of Todai-ji and the hills behind as its backdrop." },
+      { "id": "nara-national-museum", "name": "Nara National Museum", "lat": 34.6837, "lon": 135.8364, "category": "museum", "durationHours": 1.5, "costUSD": 3, "bestTime": "any", "tags": ["art", "history"], "neighborhood": "Nara Park", "blurb": "Buddhist sculpture and painting; each autumn it shows treasures of the Shōsōin storehouse." },
+      { "id": "nara-mount-wakakusa", "name": "Mount Wakakusa", "lat": 34.691, "lon": 135.8542, "category": "viewpoint", "durationHours": 1.5, "costUSD": 1, "bestTime": "afternoon", "tags": ["hiking", "nature", "photography"], "neighborhood": "Nara Park", "blurb": "Grass-covered hill of 342 m behind Nara Park, with a view across the city; open spring to autumn." },
+      { "id": "nara-horyu-ji", "name": "Hōryū-ji", "lat": 34.6144, "lon": 135.7342, "category": "temple", "durationHours": 2.5, "costUSD": 10, "bestTime": "morning", "tags": ["history", "architecture", "culture"], "neighborhood": "Ikaruga", "blurb": "Temple founded in 607 whose halls are among the oldest wooden buildings in the world." },
+      { "id": "nara-yakushi-ji", "name": "Yakushi-ji", "lat": 34.6684, "lon": 135.7843, "category": "temple", "durationHours": 1, "costUSD": 5, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Nishinokyo", "blurb": "Temple with twin pagodas; the East Pagoda survives from the eighth century." },
+      { "id": "nara-toshodai-ji", "name": "Tōshōdai-ji", "lat": 34.6756, "lon": 135.7848, "category": "temple", "durationHours": 1, "costUSD": 4, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Nishinokyo", "blurb": "Temple founded in 759 by the Chinese monk Ganjin; its main hall is an original of the Nara period." },
+      { "id": "nara-heijo-palace", "name": "Heijō Palace", "lat": 34.6911, "lon": 135.7956, "category": "landmark", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["history"], "neighborhood": "Saki", "blurb": "Site of the eighth-century imperial palace, with the rebuilt Daigokuden hall and Suzaku Gate on open grounds." },
+      { "id": "nara-shin-yakushi-ji", "name": "Shin-Yakushi-ji", "lat": 34.6759, "lon": 135.8462, "category": "temple", "durationHours": 0.5, "costUSD": 4, "bestTime": "afternoon", "tags": ["history", "art"], "neighborhood": "Takabatake", "blurb": "Small temple whose main hall holds a seated Buddha ringed by twelve clay guardian generals." },
+      { "id": "nara-gango-ji", "name": "Gangō-ji", "lat": 34.6778, "lon": 135.8314, "category": "temple", "durationHours": 0.5, "costUSD": 2, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Naramachi", "blurb": "Temple in the old merchant quarter whose roofs still carry tiles from the sixth century." },
+      { "id": "nara-mount-yoshino", "name": "Mount Yoshino", "lat": 34.3567, "lon": 135.8706, "category": "nature", "durationHours": 6, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "hiking", "photography"], "neighborhood": "Yoshino", "blurb": "Mountain famous for its tens of thousands of cherry trees and old temples; best in early April." }
+    ],
+    "tips": [
+      "The deer bow for shika senbei crackers but can nip and butt; keep paper maps and snacks out of reach.",
+      "Start at Todai-ji at opening; tour groups from Kyoto and Osaka arrive from about 10:00.",
+      "Horyu-ji is 12 km away: take the JR Yamatoji line to Horyuji station, then a 20-minute walk or a bus."
+    ]
+  },
+  {
+    "id": "kanazawa",
+    "name": "Kanazawa",
+    "aliases": ["金沢"],
+    "country": "Japan",
+    "countryCode": "JP",
+    "region": "asia",
+    "lat": 36.5611,
+    "lon": 136.6564,
+    "timezone": "Asia/Tokyo",
+    "currency": "JPY",
+    "languages": ["Japanese"],
+    "airport": "KMQ",
+    "tagline": "A castle town of samurai lanes, geisha teahouses, gold leaf and one of Japan's great gardens.",
+    "tags": ["culture", "history", "art", "food", "architecture"],
+    "bestMonths": [4, 5, 10, 11],
+    "climate": {
+      "avgHighC": [6, 7, 12, 17, 22, 25, 29, 31, 27, 21, 15, 9],
+      "rainyDays": [24, 19, 17, 13, 12, 15, 17, 16, 17, 15, 17, 25]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 55, "food": 22, "transport": 7, "activities": 10 },
+      "mid": { "stay": 160, "food": 55, "transport": 12, "activities": 25 },
+      "luxury": { "stay": 600, "food": 180, "transport": 45, "activities": 80 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "kanazawa-kenroku-en", "name": "Kenroku-en", "lat": 36.5619, "lon": 136.6625, "category": "nature", "durationHours": 1.5, "costUSD": 2, "bestTime": "morning", "tags": ["nature", "culture", "photography"], "neighborhood": "Kenrokumachi", "blurb": "One of Japan's three great gardens, with ponds, stone lanterns and rope supports on the pines in winter." },
+      { "id": "kanazawa-kanazawa-castle", "name": "Kanazawa Castle", "lat": 36.5643, "lon": 136.6592, "category": "landmark", "durationHours": 1, "costUSD": 2, "bestTime": "any", "tags": ["history", "architecture"], "neighborhood": "Marunouchi", "blurb": "Seat of the Maeda lords; rebuilt turrets and storehouses stand in a castle park next to Kenroku-en." },
+      { "id": "kanazawa-21st-century-museum", "name": "21st Century Museum of Contemporary Art", "lat": 36.5608, "lon": 136.6581, "category": "museum", "durationHours": 2, "costUSD": 8, "bestTime": "afternoon", "tags": ["art", "architecture"], "neighborhood": "Hirosaka", "blurb": "Round glass museum by SANAA, with Leandro Erlich's Swimming Pool among its permanent works." },
+      { "id": "kanazawa-myoryu-ji", "name": "Myōryū-ji", "lat": 36.5554, "lon": 136.649, "category": "temple", "durationHours": 1, "costUSD": 7, "bestTime": "any", "tags": ["history", "culture"], "neighborhood": "Teramachi", "blurb": "The \"ninja temple\", full of hidden stairs, trapdoors and lookouts; visits are by guided tour, booked ahead." },
+      { "id": "kanazawa-dt-suzuki-museum", "name": "D. T. Suzuki Museum", "lat": 36.5578, "lon": 136.6612, "category": "museum", "durationHours": 1, "costUSD": 2, "bestTime": "afternoon", "tags": ["culture", "architecture"], "neighborhood": "Hondamachi", "blurb": "Quiet museum of the Zen writer by Yoshio Taniguchi, with a contemplative water garden." },
+      { "id": "kanazawa-oyama-shrine", "name": "Oyama Shrine", "lat": 36.5664, "lon": 136.6553, "category": "temple", "durationHours": 0.5, "costUSD": 0, "bestTime": "evening", "tags": ["architecture", "history"], "neighborhood": "Oyamachi", "blurb": "Shrine to the first Maeda lord, its gate topped by a stained-glass window lit at night." },
+      { "id": "kanazawa-station", "name": "Kanazawa Station", "lat": 36.5783, "lon": 136.6478, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "any", "tags": ["architecture", "photography"], "neighborhood": "Kinoshinbo", "blurb": "Station forecourt framed by the wooden Tsuzumi gate and a glass dome." },
+      { "id": "kanazawa-prefectural-museum-of-art", "name": "Ishikawa Prefectural Museum of Art", "lat": 36.56, "lon": 136.6614, "category": "museum", "durationHours": 1, "costUSD": 2, "bestTime": "afternoon", "tags": ["art", "culture"], "neighborhood": "Dewamachi", "blurb": "Kutani porcelain, lacquer and the pheasant-shaped incense burner by Nonomura Ninsei." },
+      { "id": "kanazawa-seisonkaku", "name": "Seisonkaku", "lat": 36.5611, "lon": 136.6631, "category": "landmark", "durationHours": 1, "costUSD": 7, "bestTime": "any", "tags": ["history", "architecture"], "neighborhood": "Kenrokumachi", "blurb": "Villa of 1863 built by a Maeda lord for his mother, with painted ceilings and a garden stream." },
+      { "id": "kanazawa-shirakawa-go", "name": "Shirakawa-gō", "lat": 36.2575, "lon": 136.9067, "category": "neighborhood", "durationHours": 5, "costUSD": 0, "bestTime": "morning", "tags": ["history", "culture", "photography"], "neighborhood": "Shirakawa", "blurb": "UNESCO village of steep thatched gassho farmhouses, about 75 minutes from Kanazawa by bus." },
+      { "id": "kanazawa-nata-dera", "name": "Nata-dera", "lat": 36.3134, "lon": 136.4204, "category": "temple", "durationHours": 1.5, "costUSD": 3, "bestTime": "any", "tags": ["nature", "culture"], "neighborhood": "Komatsu", "blurb": "Temple of 717 built into a rock face, with paths among caves, ponds and maples." },
+      { "id": "kanazawa-gold-leaf-museum", "name": "Kanazawa Yasue Gold Leaf Museum", "lat": 36.5737, "lon": 136.6659, "category": "museum", "durationHours": 1, "costUSD": 2, "bestTime": "afternoon", "tags": ["art", "culture"], "neighborhood": "Higashiyama", "blurb": "Small museum of the city's gold-leaf craft, which supplies almost all of Japan's gold leaf." },
+      { "id": "kanazawa-higashi-chaya", "name": "Higashi Chaya District", "lat": 36.5725, "lon": 136.6672, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["culture", "history", "photography"], "neighborhood": "Higashiyama", "blurb": "Geisha quarter of 1820 with wooden teahouses; the Shima teahouse is open to visitors." },
+      { "id": "kanazawa-nagamachi", "name": "Nagamachi Samurai District", "lat": 36.564, "lon": 136.6499, "category": "neighborhood", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["history", "culture"], "neighborhood": "Nagamachi", "blurb": "Former samurai quarter of earthen walls and canals." }
+    ],
+    "tips": [
+      "Kenroku-en opens early and is quiet before 8:00; the castle park next to it is free.",
+      "The Hokuriku Shinkansen runs from Tokyo in about 2.5 hours; buses to Shirakawa-go leave from the station's east exit and should be booked.",
+      "Winter is snowy and grey but brings crab season; summer is hot and humid."
+    ]
+  },
+  {
+    "id": "hakone",
+    "name": "Hakone",
+    "aliases": ["箱根"],
+    "country": "Japan",
+    "countryCode": "JP",
+    "region": "asia",
+    "lat": 35.1894,
+    "lon": 139.0247,
+    "timezone": "Asia/Tokyo",
+    "currency": "JPY",
+    "languages": ["Japanese"],
+    "airport": "HND",
+    "tagline": "Hot springs, a volcanic valley and views of Mount Fuji across Lake Ashi, close to Tokyo.",
+    "tags": ["nature", "wellness", "art", "hiking", "photography"],
+    "bestMonths": [4, 5, 10, 11],
+    "climate": {
+      "avgHighC": [5, 6, 10, 14, 19, 21, 25, 26, 23, 18, 13, 8],
+      "rainyDays": [8, 10, 14, 13, 13, 18, 17, 17, 18, 15, 11, 9]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 60, "food": 25, "transport": 8, "activities": 10 },
+      "mid": { "stay": 170, "food": 60, "transport": 12, "activities": 30 },
+      "luxury": { "stay": 550, "food": 180, "transport": 50, "activities": 90 }
+    },
+    "minDays": 1,
+    "idealDays": 2,
+    "pois": [
+      { "id": "hakone-lake-ashi", "name": "Lake Ashi", "lat": 35.2097, "lon": 139.0044, "category": "nature", "durationHours": 1.5, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "photography"], "neighborhood": "Motohakone", "blurb": "Crater lake crossed by sightseeing boats; on clear days Mount Fuji rises behind it." },
+      { "id": "hakone-hakone-shrine", "name": "Hakone Shrine", "lat": 35.2039, "lon": 139.0256, "category": "temple", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["culture", "photography"], "neighborhood": "Motohakone", "blurb": "Shrine in cedar woods with a red torii standing in the water of Lake Ashi." },
+      { "id": "hakone-owakudani", "name": "Ōwakudani", "lat": 35.2419, "lon": 139.0207, "category": "nature", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["nature", "adventure"], "neighborhood": "Owakudani", "blurb": "Volcanic valley of steaming vents and sulphur, known for black eggs boiled in its hot springs." },
+      { "id": "hakone-open-air-museum", "name": "Hakone Open-Air Museum", "lat": 35.2447, "lon": 139.0514, "category": "museum", "durationHours": 2.5, "costUSD": 10, "bestTime": "any", "tags": ["art", "family", "nature"], "neighborhood": "Ninotaira", "blurb": "Sculpture park on a hillside, with a Picasso pavilion and a footbath." },
+      { "id": "hakone-ropeway", "name": "Hakone Ropeway", "lat": 35.2444, "lon": 139.0191, "category": "experience", "durationHours": 1, "costUSD": 15, "bestTime": "morning", "tags": ["adventure", "photography"], "neighborhood": "Owakudani", "blurb": "Gondola from Sounzan over Owakudani down to Lake Ashi at Togendai." },
+      { "id": "hakone-pola-museum", "name": "Pola Museum of Art", "lat": 35.2569, "lon": 139.0211, "category": "museum", "durationHours": 2, "costUSD": 11, "bestTime": "any", "tags": ["art", "nature"], "neighborhood": "Sengokuhara", "blurb": "Impressionist and Japanese art in a glass building set into beech forest." },
+      { "id": "hakone-checkpoint", "name": "Hakone Checkpoint", "lat": 35.1925, "lon": 139.0261, "category": "landmark", "durationHours": 1, "costUSD": 3, "bestTime": "any", "tags": ["history"], "neighborhood": "Hakone-machi", "blurb": "Rebuilt Edo-period checkpoint on the Tōkaidō road where travellers' papers were inspected." },
+      { "id": "hakone-odawara-castle", "name": "Odawara Castle", "lat": 35.2508, "lon": 139.1536, "category": "landmark", "durationHours": 1.5, "costUSD": 2, "bestTime": "afternoon", "tags": ["history", "architecture"], "neighborhood": "Odawara", "blurb": "Castle keep of the Hōjō clan, rebuilt in 1960, near the gateway station to Hakone." },
+      { "id": "hakone-okada-museum", "name": "Okada Museum of Art", "lat": 35.2381, "lon": 139.0461, "category": "museum", "durationHours": 1.5, "costUSD": 18, "bestTime": "any", "tags": ["art"], "neighborhood": "Kowakudani", "blurb": "Large collection of East Asian ceramics and painting, with a footbath café outside." },
+      { "id": "hakone-mount-kintoki", "name": "Mount Kintoki", "lat": 35.2897, "lon": 139.0047, "category": "nature", "durationHours": 4, "costUSD": 0, "bestTime": "morning", "tags": ["hiking", "nature", "photography"], "neighborhood": "Sengokuhara", "blurb": "Peak of 1,212 m on the caldera rim, a popular half-day hike with a view of Fuji from the top." },
+      { "id": "hakone-fujiya-hotel", "name": "Fujiya Hotel", "lat": 35.2442, "lon": 139.0591, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["architecture", "history"], "neighborhood": "Miyanoshita", "blurb": "Western-style hotel of 1878 with a café and bakery open to non-guests." },
+      { "id": "hakone-tozan-cable-car", "name": "Hakone Tozan Cable Car", "lat": 35.2486, "lon": 139.0419, "category": "experience", "durationHours": 0.5, "costUSD": 3, "bestTime": "any", "tags": ["photography"], "neighborhood": "Gora", "blurb": "Funicular from Gora up to Sounzan, where the ropeway starts." },
+      { "id": "hakone-komagatake-ropeway", "name": "Hakone Komagatake Ropeway", "lat": 35.2194, "lon": 139.0184, "category": "viewpoint", "durationHours": 1.5, "costUSD": 12, "bestTime": "morning", "tags": ["nature", "photography"], "neighborhood": "Motohakone", "blurb": "Cable car from the lakeshore to the top of Mount Komagatake, with a shrine and wide views." }
+    ],
+    "tips": [
+      "The Hakone Free Pass covers the round trip from Shinjuku and the loop of mountain train, cable car, ropeway, lake boat and buses.",
+      "Fuji is most often visible on clear winter mornings; in summer it hides in haze most days.",
+      "Send big luggage ahead with a delivery service; the mountain train and buses are crowded."
+    ]
+  }
+]

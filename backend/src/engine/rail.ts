@@ -4,15 +4,18 @@
 // that changes trains pays a fixed connection allowance per change. Pure data and logic, no I/O.
 //
 // The durations are approximate fastest typical timetable times, rounded to the tenth of an hour,
-// not live schedules. Hubs that are not destinations (Brussels, Milan, Verona, Frankfurt, Hamburg,
-// Vigo) exist so connections route the way real ones do.
+// not live schedules. Hubs that are not destinations (Brussels, Verona, Frankfurt, Hamburg, Vigo,
+// Tsuruga) exist so connections route the way real ones do; Milan was a hub until it became a
+// destination on 2026-12-21.
 //
 // SOURCES: on 2026-12-21 every link was compared with a published journey time for its fastest
 // regular direct service (Wikivoyage and Wikipedia, read at a stated page revision); the
 // record, link by link, is data/sources/2026-12-21-rail.json. 55 matched within 15 minutes or 10%,
 // 4 were corrected to the source (Seoul-Busan 2.7 -> 2.3, Madrid-Seville 2.6 -> 2.3, Munich-Venice
 // 6.7 -> 9, Verona-Rome 3 -> 3.4); the last four links were read on Seat61 (2027 timetables), and
-// none is left in UNVERIFIED_RAIL_LINKS (kept for a future link with no source). A travel guide or an
+// none is left in UNVERIFIED_RAIL_LINKS (kept for a future link with no source). Twelve links
+// were added later that day with the cities of branch r15 (Hiroshima, Nara, Kanazawa, Hakone, Naples,
+// Valencia, Granada, and the Tsuruga hub), each with its source in the same record. A travel guide or an
 // encyclopedia is not an operator timetable and some statements are years old, so read a sourced
 // time as "agrees with a citable statement", not as today's timetable. Change a link only with a
 // source, and update the record (backend/test/rail.test.ts holds the two in step; see
@@ -56,6 +59,11 @@ export const RAIL_NODES: Readonly<Record<string, LatLon>> = {
   tokyo: { lat: 35.6812, lon: 139.7671 },
   kyoto: { lat: 35.0116, lon: 135.7681 },
   osaka: { lat: 34.6937, lon: 135.5023 },
+  hiroshima: { lat: 34.3914, lon: 132.4519 },
+  nara: { lat: 34.6844, lon: 135.805 },
+  kanazawa: { lat: 36.5611, lon: 136.6564 },
+  hakone: { lat: 35.1894, lon: 139.0247 },
+  tsuruga: { lat: 35.6447, lon: 136.0767 }, // hub, not a destination: Hokuriku Shinkansen meets the Thunderbird
   seoul: { lat: 37.5665, lon: 126.978 },
   busan: { lat: 35.1796, lon: 129.0756 },
   beijing: { lat: 39.9042, lon: 116.4074 },
@@ -68,9 +76,13 @@ export const RAIL_NODES: Readonly<Record<string, LatLon>> = {
   madrid: { lat: 40.4168, lon: -3.7038 },
   barcelona: { lat: 41.3874, lon: 2.1686 },
   seville: { lat: 37.3891, lon: -5.9845 },
+  valencia: { lat: 39.47, lon: -0.3764 },
+  granada: { lat: 37.175, lon: -3.6 },
   lisbon: { lat: 38.7223, lon: -9.1393 },
   porto: { lat: 41.1579, lon: -8.6291 },
   rome: { lat: 41.9028, lon: 12.4964 },
+  naples: { lat: 40.8358, lon: 14.2486 },
+  milan: { lat: 45.4864, lon: 9.2041 },
   florence: { lat: 43.7696, lon: 11.2558 },
   venice: { lat: 45.4408, lon: 12.3155 },
   munich: { lat: 48.1351, lon: 11.582 },
@@ -84,7 +96,6 @@ export const RAIL_NODES: Readonly<Record<string, LatLon>> = {
   ljubljana: { lat: 46.0514, lon: 14.5061 },
   // Europe: hubs that are not destinations
   brussels: { lat: 50.8358, lon: 4.336 },
-  milan: { lat: 45.4864, lon: 9.2041 },
   verona: { lat: 45.429, lon: 10.982 },
   frankfurt: { lat: 50.1071, lon: 8.6638 },
   hamburg: { lat: 53.553, lon: 10.0067 },
@@ -100,6 +111,14 @@ export const RAIL_LINKS: ReadonlyArray<readonly [string, string, number]> = [
   ['tokyo', 'kyoto', 2.2],
   ['tokyo', 'osaka', 2.5],
   ['kyoto', 'osaka', 0.5],
+  ['osaka', 'hiroshima', 1.3],
+  ['kyoto', 'nara', 0.6],
+  ['osaka', 'nara', 0.8],
+  ['tokyo', 'kanazawa', 2.5],
+  ['kanazawa', 'tsuruga', 0.6],
+  ['kyoto', 'tsuruga', 1],
+  ['osaka', 'tsuruga', 1.3],
+  ['tokyo', 'hakone', 1.4],
   // Korea: KTX
   ['seoul', 'busan', 2.3],
   // China: Beijing-Shanghai high-speed line
@@ -130,6 +149,9 @@ export const RAIL_LINKS: ReadonlyArray<readonly [string, string, number]> = [
   ['paris', 'barcelona', 6.6],
   ['barcelona', 'madrid', 2.7],
   ['madrid', 'seville', 2.3],
+  ['madrid', 'valencia', 1.6],
+  ['barcelona', 'valencia', 3],
+  ['madrid', 'granada', 3.1],
   ['barcelona', 'seville', 5.5],
   ['madrid', 'lisbon', 10],
   ['madrid', 'vigo', 4.3],
@@ -142,6 +164,7 @@ export const RAIL_LINKS: ReadonlyArray<readonly [string, string, number]> = [
   ['milan', 'rome', 3.2],
   ['milan', 'verona', 1.2],
   ['florence', 'rome', 1.5],
+  ['rome', 'naples', 1],
   ['florence', 'venice', 2.1],
   ['verona', 'venice', 1.2],
   ['verona', 'munich', 5.4],

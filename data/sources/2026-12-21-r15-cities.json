@@ -1,0 +1,1478 @@
+{
+ "about": "Where each fact in the twenty cities added on 2026-12-21 by branch r15 came from (logs/2026-12-21-r15-cities.md), by the method of data/sources/2026-12-21-new-cities.json. Coordinates: the primary coordinates of the English Wikipedia article (looked up 50 titles to a request on the action API), or Wikidata P625 where the article has none or there is no English article; a sight with neither was left out. One sight (Spaccanapoli) was then moved to its Wikidata point by a reviewed correction. Climate: Open-Meteo Historical Weather API (ERA5 reanalysis) at the city centre, daily maximum temperature averaged per month over 2015-2024; rainy day = at least 1 mm of precipitation, mean days per month. Daily costs: the tiers of an anchor city already in the dataset, scaled by the World Bank price level of private consumption (PA.NUS.PRVT.PP / PA.NUS.FCRF, 2024) of the two countries (factor 1 within one country); the anchor tiers are themselves planning estimates. Sight costs and closing days: the sight's listing on English Wikivoyage (city, district or nearby-town page, read as wikitext at the stated revision; listedPrice is the listing's price field as written), converted to USD at the exchangerate-api.com open rates of 2026-12-21; a quote is used where the price is in the listing text or the page text rather than its price field; 0 for public places with no admission (free public place); otherwise an editorial estimate (estimate). A closing day is recorded only when the listing's hours apply all year. Many listings are old (listingLastEdit), so prices may have risen. Durations, best times, tags, taglines, blurbs and tips are editorial. Verification status per sight is in data/verification/.",
+ "sources": {
+  "climate": "https://open-meteo.com/en/docs/historical-weather-api",
+  "priceLevel": "https://api.worldbank.org/v2/indicator/PA.NUS.PRVT.PP",
+  "exchangeRate": "https://open.er-api.com/v6/latest/USD (exchangerate-api.com, Mon, 21 Dec 2026 00:02:31 +0000)"
+ },
+ "leftOut": {
+  "noCoordinates": [
+   "Ōmichō Market (Kanazawa)",
+   "Basilica of San Juan de Dios (Granada)",
+   "Plaza of the Virgin (Valencia)",
+   "Observatoire de la Capitale (Quebec City)",
+   "Babinda Boulders (Cairns)"
+  ],
+  "closed": [
+   "Hiroshima Castle keep: the Wikivoyage Hiroshima listing (edited 2026-05-08) gives its price as 'prior to its 2026 closure'"
+  ],
+  "notStarted": [
+   "Luang Prabang: English Wikipedia has coordinates for only 6 of its sights; Quebec City took its place"
+  ],
+  "trimmed": "19 sourced sights were left out so that the city a country is best known by still leads when someone names only the country (the search ranks a country's cities by number of sights, then recommended stay): Washington D.C. Jefferson Memorial and Library of Congress; Boston Public Library; New Orleans Audubon Zoo; Montreal Atwater Market and Underground City; Toronto Yorkville and Bata Shoe Museum; Quebec City Basilica of Sainte-Anne-de-Beaupré; Nara Yoshiki-en; Naples Galleria Umberto I, Certosa di San Martino and Castel Nuovo; Milan Pirelli Tower; Yogyakarta Fort Vredeburg; Penang State Museum, Little India, St. George's Church and Botanic Gardens."
+ },
+ "cities": {
+  "hiroshima": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Hiroshima",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=34.3914&longitude=132.4519&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 2
+   },
+   "dailyCost": {
+    "anchor": "kyoto",
+    "factor": 1
+   },
+   "sights": {
+    "hiroshima-peace-memorial-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hiroshima_Peace_Memorial_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "hiroshima-atomic-bomb-dome": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hiroshima_Peace_Memorial",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "hiroshima-peace-memorial-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hiroshima_Peace_Memorial_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Hiroshima",
+      "revision": 5462942,
+      "listing": "Peace Memorial Museum",
+      "listingLastEdit": "2018-11-09",
+      "listedPrice": "Adults &yen;200, high school students &yen;100, children free. Audio guide &yen;200",
+      "local": "200 JPY"
+     }
+    },
+    "hiroshima-itsukushima-shrine": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q191763",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Miyajima",
+      "revision": 5411298,
+      "listing": "Itsukushima Shrine",
+      "listingLastEdit": "2023-02-12",
+      "listedPrice": "&yen;300 for temple entry, &yen;500 for entry plus Treasure Hall",
+      "local": "300 JPY"
+     }
+    },
+    "hiroshima-mount-misen": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mount_Misen",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "ropeway return"
+     }
+    },
+    "hiroshima-daisho-in": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Daish%C5%8D-in",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Miyajima",
+      "revision": 5411298,
+      "listing": "Daisho-in",
+      "listingLastEdit": "2023-02-12",
+      "listedPrice": "Free",
+      "local": "0 JPY"
+     }
+    },
+    "hiroshima-shukkei-en": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Shukkei-en",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Hiroshima",
+      "revision": 5462942,
+      "listing": "Shukkeien",
+      "listingLastEdit": "2018-04-09",
+      "listedPrice": "&yen;250",
+      "local": "250 JPY"
+     }
+    },
+    "hiroshima-museum-of-art": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hiroshima_Museum_of_Art",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Hiroshima",
+      "revision": 5462942,
+      "listing": "Hiroshima Museum of Art",
+      "listingLastEdit": null,
+      "listedPrice": "&yen;1000 adults, &yen;500 teens, &yen;200 children",
+      "local": "1000 JPY"
+     }
+    },
+    "hiroshima-mitaki-dera": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mitaki-dera",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Hiroshima",
+      "revision": 5462942,
+      "listing": "Mitaki-dera",
+      "listingLastEdit": null,
+      "listedPrice": "Free",
+      "local": "0 JPY"
+     }
+    },
+    "hiroshima-kintai-bridge": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kintai_Bridge",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "hiroshima-yamato-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Yamato_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kure",
+      "revision": 5441342,
+      "listing": "Kure Maritime Museum (Yamato Museum)",
+      "listingLastEdit": null,
+      "listedPrice": "Adults ¥500, high school students ¥300, elementary and junior high students ¥200",
+      "local": "500 JPY"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Kure",
+      "revision": 5441342,
+      "listing": "Kure Maritime Museum (Yamato Museum)",
+      "listingLastEdit": null,
+      "hours": "Wed-Mon 09:00-18:00"
+     }
+    },
+    "hiroshima-okunoshima": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/%C5%8Ckunoshima",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "hiroshima-childrens-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hiroshima_Children's_Culture_and_Science_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Hiroshima",
+      "revision": 5462942,
+      "listing": "Hiroshima Children's Museum",
+      "listingLastEdit": null,
+      "listedPrice": "&yen;500 adults, &yen;250 children",
+      "local": "500 JPY"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Hiroshima",
+      "revision": 5462942,
+      "listing": "Hiroshima Children's Museum",
+      "listingLastEdit": null,
+      "hours": "Tue-Sun 09:00-17:00"
+     }
+    }
+   }
+  },
+  "nara": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Nara_(city)",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=34.6844&longitude=135.805&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 69
+   },
+   "dailyCost": {
+    "anchor": "kyoto",
+    "factor": 1
+   },
+   "sights": {
+    "nara-todai-ji": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/T%C5%8Ddai-ji",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Nara",
+      "revision": 5412288,
+      "listing": "Tōdai-ji",
+      "listingLastEdit": "2019-03-15",
+      "listedPrice": "&yen;600; &yen;1000 to see the museum as well",
+      "local": "600 JPY"
+     }
+    },
+    "nara-nara-park": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Nara_Park",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "nara-kasuga-taisha": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kasuga-taisha",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Nara",
+      "revision": 5412288,
+      "listing": "Kasuga Taisha",
+      "listingLastEdit": null,
+      "listedPrice": "Grounds free, inside of shrine &yen;500, treasure hall &yen;400",
+      "local": "500 JPY",
+      "note": "inner shrine; grounds free"
+     }
+    },
+    "nara-kofuku-ji": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/K%C5%8Dfuku-ji",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Nara",
+      "revision": 5412288,
+      "listing": "Kōfuku-ji",
+      "listingLastEdit": "2019-03-15",
+      "listedPrice": "Eastern Golden Hall &yen;500",
+      "local": "500 JPY",
+      "note": "Eastern Golden Hall"
+     }
+    },
+    "nara-isui-en": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Isui-en",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Nara",
+      "revision": 5412288,
+      "listing": "Isui-en Garden",
+      "listingLastEdit": "2019-03-15",
+      "listedPrice": "&yen;900",
+      "local": "900 JPY"
+     }
+    },
+    "nara-national-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Nara_National_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Nara",
+      "revision": 5412288,
+      "listing": "Nara National Museum",
+      "listingLastEdit": null,
+      "listedPrice": "&yen;500; special exhibitions up to &yen;2000",
+      "local": "500 JPY"
+     }
+    },
+    "nara-mount-wakakusa": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mount_Wakakusa",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "nara-horyu-ji": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/H%C5%8Dry%C5%AB-ji",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "nara-yakushi-ji": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Yakushi-ji",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Nara",
+      "revision": 5412288,
+      "listing": "Yakushi-ji",
+      "listingLastEdit": null,
+      "listedPrice": "&yen;800",
+      "local": "800 JPY"
+     }
+    },
+    "nara-toshodai-ji": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/T%C5%8Dsh%C5%8Ddai-ji",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Nara",
+      "revision": 5412288,
+      "listing": "Tōshōdai-ji",
+      "listingLastEdit": null,
+      "listedPrice": "&yen;600, &yen;700 with treasure house",
+      "local": "600 JPY"
+     }
+    },
+    "nara-heijo-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Heij%C5%8D_Palace",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "nara-shin-yakushi-ji": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Shin-Yakushi-ji",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Nara",
+      "revision": 5412288,
+      "listing": "Shin-Yakushi-ji",
+      "listingLastEdit": null,
+      "listedPrice": "Adults &yen;600, JHS-HS students &yen;350, children &yen;150",
+      "local": "600 JPY"
+     }
+    },
+    "nara-gango-ji": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Gang%C5%8D-ji",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Nara",
+      "revision": 5412288,
+      "listing": "Gangō-ji",
+      "listingLastEdit": null,
+      "listedPrice": "&yen;400",
+      "local": "400 JPY"
+     }
+    },
+    "nara-mount-yoshino": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mount_Yoshino",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "kanazawa": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Kanazawa",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=36.5611&longitude=136.6564&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 30
+   },
+   "dailyCost": {
+    "anchor": "kyoto",
+    "factor": 1
+   },
+   "sights": {
+    "kanazawa-kenroku-en": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kenroku-en",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kanazawa",
+      "revision": 5452523,
+      "listing": "Kenroku-en Garden",
+      "listingLastEdit": "2023-11-13",
+      "listedPrice": "¥320 (free on Culture Day, Nov 3rd), and ¥100 for children age 6-17; ¥500 when combined with a ticket to one of several nearby museums.",
+      "local": "320 JPY"
+     }
+    },
+    "kanazawa-kanazawa-castle": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q511412",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kanazawa",
+      "revision": 5452523,
+      "listing": "Kanazawa Castle",
+      "listingLastEdit": "2023-11-13",
+      "listedPrice": "¥320",
+      "local": "320 JPY"
+     }
+    },
+    "kanazawa-21st-century-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/21st_Century_Museum_of_Contemporary_Art,_Kanazawa",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "exhibition zone; the public zone is free"
+     }
+    },
+    "kanazawa-myoryu-ji": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/My%C5%8Dry%C5%AB-ji",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kanazawa",
+      "revision": 5452523,
+      "quote": "Ninja Temple listing: ¥1,200 for adults and ¥700 for primary school pupils",
+      "local": "1200 JPY"
+     }
+    },
+    "kanazawa-dt-suzuki-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/D._T._Suzuki_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kanazawa",
+      "revision": 5452523,
+      "listing": "D.T. Suzuki Museum",
+      "listingLastEdit": "2017-12-27",
+      "listedPrice": "¥300",
+      "local": "300 JPY"
+     }
+    },
+    "kanazawa-oyama-shrine": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Oyama_Shrine_(Kanazawa)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kanazawa-station": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kanazawa_Station",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kanazawa-prefectural-museum-of-art": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ishikawa_Prefectural_Museum_of_Art",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Kanazawa",
+      "revision": 5452523,
+      "listing": "Ishikawa Prefectural Museum of Art",
+      "listingLastEdit": "2017-12-27",
+      "listedPrice": "¥360",
+      "local": "360 JPY"
+     }
+    },
+    "kanazawa-seisonkaku": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Seisonkaku",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "kanazawa-shirakawa-go": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Shirakawa_Village",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kanazawa-nata-dera": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Nata-dera",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Komatsu",
+      "revision": 5452630,
+      "listing": "Nata-dera Temple",
+      "listingLastEdit": null,
+      "listedPrice": "Adults ¥500, children ¥300",
+      "local": "500 JPY"
+     }
+    },
+    "kanazawa-gold-leaf-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kanazawa_Yasue_Gold_Leaf_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "kanazawa-higashi-chaya": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q5897562",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "kanazawa-nagamachi": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q11653513",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "hakone": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Hakone",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=35.1894&longitude=139.0247&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 728
+   },
+   "dailyCost": {
+    "anchor": "tokyo",
+    "factor": 1
+   },
+   "sights": {
+    "hakone-lake-ashi": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lake_Ashi",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "hakone-hakone-shrine": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hakone_Shrine",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "hakone-owakudani": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/%C5%8Cwakudani",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "hakone-open-air-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hakone_Open-Air_Museum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Hakone",
+      "revision": 5403565,
+      "listing": "Hakone Open Air Museum",
+      "listingLastEdit": "2019-12-07",
+      "listedPrice": "¥1,600 (¥200 discount for holders of Hakone Free Pass, a ¥100 discount voucher is available on the museum's website)",
+      "local": "1600 JPY"
+     }
+    },
+    "hakone-ropeway": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hakone_Ropeway",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "Sounzan-Togendai one way"
+     }
+    },
+    "hakone-pola-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Pola_Museum_of_Art",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Hakone",
+      "revision": 5403565,
+      "listing": "Pola Museum of Art",
+      "listingLastEdit": "2017-12-31",
+      "listedPrice": "¥1800",
+      "local": "1800 JPY"
+     }
+    },
+    "hakone-checkpoint": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hakone_Barrier",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "hakone-odawara-castle": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Odawara_Castle",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Odawara",
+      "revision": 5413095,
+      "listing": "Odawara Castle",
+      "listingLastEdit": null,
+      "listedPrice": "&yen;300 adults, &yen;100 children",
+      "local": "300 JPY"
+     }
+    },
+    "hakone-okada-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Okada_Museum_of_Art",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "hakone-mount-kintoki": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q2072706",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "hakone-fujiya-hotel": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Fujiya_Hotel",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "hakone-tozan-cable-car": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hakone_Tozan_Cable_Car",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "hakone-komagatake-ropeway": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Hakone_Komagatake_Ropeway",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  },
+  "milan": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Milan",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=45.4669&longitude=9.19&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 139
+   },
+   "dailyCost": {
+    "anchor": "florence",
+    "factor": 1
+   },
+   "sights": {
+    "milan-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Milan_Cathedral",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Milan/Centro_Storico",
+      "revision": 5459657,
+      "listing": "Duomo",
+      "listingLastEdit": "2026-12-14",
+      "listedPrice": "Cathedral: adult €8; with museum €10; roof by stairs €22, by lift €26; Baptistery of St John €3",
+      "local": "8 EUR",
+      "note": "cathedral only; roof by stairs 22 EUR"
+     }
+    },
+    "milan-santa-maria-delle-grazie": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Santa_Maria_delle_Grazie,_Milan",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Milan/West",
+      "revision": 5451455,
+      "listing": "Saint Mary of the Graces",
+      "listingLastEdit": "2019-09-29",
+      "listedPrice": "€10 (+ €2 advance booking fee) [http://www.vivaticket.it/index.php?nvpg&#91;evento&#93;&id_show=63954&idt=744 booking information]",
+      "local": "12 EUR",
+      "note": "10 EUR plus 2 EUR booking fee"
+     }
+    },
+    "milan-galleria": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Galleria_Vittorio_Emanuele_II",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "milan-sforza-castle": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sforza_Castle",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "civic museums; courtyard free"
+     }
+    },
+    "milan-la-scala": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/La_Scala",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "theatre museum"
+     }
+    },
+    "milan-brera": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Pinacoteca_di_Brera",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Milan/Centro_Storico",
+      "revision": 5459657,
+      "listing": "Brera Art Gallery",
+      "listingLastEdit": "2024-02-04",
+      "listedPrice": "15€",
+      "local": "15 EUR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Milan/Centro_Storico",
+      "revision": 5459657,
+      "listing": "Brera Art Gallery",
+      "listingLastEdit": "2024-02-04",
+      "hours": "8:30-19:00 Tue-Sun"
+     }
+    },
+    "milan-sempione-park": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q133963",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "milan-sant-ambrogio": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Basilica_of_Sant'Ambrogio",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "milan-bosco-verticale": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bosco_Verticale",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "milan-museo-del-novecento": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museo_del_Novecento",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Milan/Centro_Storico",
+      "revision": 5459657,
+      "listing": "Museum of the 20th Century",
+      "listingLastEdit": "2024-02-04",
+      "listedPrice": "Full admission €10, reduced admission €5, children 0–12 years free; first Sunday of the month, and first and third Tuesdays of the month from 2PM are also free",
+      "local": "10 EUR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Milan/Centro_Storico",
+      "revision": 5459657,
+      "listing": "Museum of the 20th Century",
+      "listingLastEdit": "2024-02-04",
+      "hours": "Tue Wed Fri Sat Sun 10:00–19:30, Thu 10:00–22:30"
+     }
+    },
+    "milan-fondazione-prada": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q3747208",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "milan-monumental-cemetery": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cimitero_Monumentale_di_Milano",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "milan-lake-como": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lake_Como",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "milan-san-siro": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/San_Siro",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "museum and stadium tour"
+     }
+    }
+   }
+  },
+  "naples": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Naples",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=40.8358&longitude=14.2486&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 21
+   },
+   "dailyCost": {
+    "anchor": "rome",
+    "factor": 1
+   },
+   "sights": {
+    "naples-pompeii": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Pompeii",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "naples-archaeological-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/National_Archaeological_Museum,_Naples",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Naples",
+      "revision": 5455832,
+      "listing": "Naples National Archeological Museum",
+      "listingLastEdit": "2026-03-15",
+      "listedPrice": "€20, free with [[Campania#Artecard|Artecard]] and on the first Sunday of month, for visitors below 18 years of age or with disability.",
+      "local": "20 EUR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Naples",
+      "revision": 5455832,
+      "listing": "Naples National Archeological Museum",
+      "listingLastEdit": "2026-03-15",
+      "hours": "Wed-Mon 09:00-19:30"
+     }
+    },
+    "naples-spaccanapoli": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q718973",
+      "retrieved": "2026-12-21",
+      "previous": "https://en.wikipedia.org/wiki/Spaccanapoli_(street)",
+      "note": "moved by a reviewed correction (scripts/verify/corrections.json): Wikipedia's whole-arc-minute point lies about 2 km from the street"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "naples-cappella-sansevero": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cappella_Sansevero",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Naples",
+      "revision": 5455832,
+      "listing": "Cappella Sansevero",
+      "listingLastEdit": "2026-01-13",
+      "listedPrice": "€12 (reductions available)",
+      "local": "12 EUR"
+     }
+    },
+    "naples-castel-dell-ovo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Castel_dell'Ovo",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Naples",
+      "revision": 5455832,
+      "listing": "Castel dell'Ovo",
+      "listingLastEdit": null,
+      "listedPrice": "Free entry",
+      "local": "0 EUR"
+     }
+    },
+    "naples-castel-sant-elmo": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1048627",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Naples",
+      "revision": 5455832,
+      "listing": "Castel Sant'Elmo",
+      "listingLastEdit": "2026-03-15",
+      "listedPrice": "5€",
+      "local": "5 EUR"
+     }
+    },
+    "naples-piazza-del-plebiscito": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q1047594",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "naples-royal-palace": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Royal_Palace_of_Naples",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "naples-capodimonte": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museo_di_Capodimonte",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "naples-vesuvius": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mount_Vesuvius",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "crater trail ticket"
+     }
+    },
+    "naples-herculaneum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Herculaneum",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Herculaneum",
+      "revision": 5351701,
+      "listing": "The Ruins of Herculaneum",
+      "listingLastEdit": "2026-04-26",
+      "listedPrice": "Admission is €16, EU citizens under 18 €2, free with [[Campania#Artecard|Artecard]] and on the first Sunday of the month.",
+      "local": "16 EUR"
+     }
+    },
+    "naples-catacombs": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Catacombs_of_San_Gennaro",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "naples-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Naples_Cathedral",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "granada": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Granada",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=37.175&longitude=-3.6&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 691
+   },
+   "dailyCost": {
+    "anchor": "seville",
+    "factor": 1
+   },
+   "sights": {
+    "granada-alhambra": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Alhambra",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "general ticket with the Nasrid Palaces and the Generalife"
+     }
+    },
+    "granada-albaicin": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q576339",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "granada-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Granada_Cathedral",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Granada",
+      "revision": 5444304,
+      "listing": "Cathedral of Granada",
+      "listingLastEdit": null,
+      "listedPrice": "€5",
+      "local": "5 EUR"
+     }
+    },
+    "granada-royal-chapel": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Royal_Chapel_of_Granada",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Granada",
+      "revision": 5444304,
+      "listing": "Royal Chapel",
+      "listingLastEdit": "2023-05-21",
+      "listedPrice": "Adults €5, under 12 free, students €3.50",
+      "local": "5 EUR"
+     }
+    },
+    "granada-sacromonte": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sacromonte",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "granada-generalife": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Generalife",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "included in the Alhambra general ticket"
+     }
+    },
+    "granada-charterhouse": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q2961287",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Granada",
+      "revision": 5444304,
+      "listing": "Cartuja Monastery",
+      "listingLastEdit": null,
+      "listedPrice": "€3.50",
+      "local": "3.50 EUR"
+     }
+    },
+    "granada-alcaiceria": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Alcaicer%C3%ADa_of_Granada",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "granada-corral-del-carbon": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Corral_del_Carb%C3%B3n",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Granada",
+      "revision": 5444304,
+      "listing": "Corral del Carbón",
+      "listingLastEdit": null,
+      "listedPrice": "Free",
+      "local": "0 EUR"
+     }
+    },
+    "granada-el-banuelo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/El_Ba%C3%B1uelo",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Granada",
+      "revision": 5444304,
+      "listing": "Hamman El Bañuelo",
+      "listingLastEdit": null,
+      "listedPrice": "€5",
+      "local": "5 EUR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Granada",
+      "revision": 5444304,
+      "listing": "Hamman El Bañuelo",
+      "listingLastEdit": null,
+      "hours": "Tue-Sat 10:00-14:00"
+     }
+    },
+    "granada-parque-de-las-ciencias": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Parque_de_las_Ciencias_(Granada)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Granada",
+      "revision": 5444304,
+      "listing": "Parque de las Ciencias",
+      "listingLastEdit": null,
+      "listedPrice": "{{EUR|6}} general, {{EUR|5}} seniors and children",
+      "local": "6 EUR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Granada",
+      "revision": 5444304,
+      "listing": "Parque de las Ciencias",
+      "listingLastEdit": null,
+      "hours": "Tue-Sat 10:00-19:00, Sun and holidays 10:00-15:00"
+     }
+    },
+    "granada-san-jeronimo": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Monasterio_de_San_Jer%C3%B3nimo,_Granada",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Granada",
+      "revision": 5444304,
+      "listing": "San Jeronimo Monastery",
+      "listingLastEdit": null,
+      "listedPrice": "€4",
+      "local": "4 EUR"
+     }
+    },
+    "granada-sierra-nevada": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sierra_Nevada_(Spain)",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "valencia": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Valencia",
+    "retrieved": "2026-12-21"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=39.47&longitude=-0.3764&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-21",
+    "gridElevationM": 23
+   },
+   "dailyCost": {
+    "anchor": "madrid",
+    "factor": 1
+   },
+   "sights": {
+    "valencia-city-of-arts-and-sciences": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/City_of_Arts_and_Sciences",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "valencia-oceanografic": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/L'Oceanogr%C3%A0fic",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Valencia",
+      "revision": 5466416,
+      "listing": "L’Oceanogràfic",
+      "listingLastEdit": "2025-05-14",
+      "listedPrice": "high season €41.80 (adults), €31.00 (concession)",
+      "local": "41.80 EUR",
+      "note": "high season"
+     }
+    },
+    "valencia-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Valencia_Cathedral",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Valencia",
+      "revision": 5466416,
+      "listing": "Catedral de Santa María de València",
+      "listingLastEdit": "2015-08-09",
+      "listedPrice": "€9 (adults), €6 (reduced)",
+      "local": "9 EUR"
+     }
+    },
+    "valencia-llotja": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lonja_de_la_Seda",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Valencia",
+      "revision": 5466416,
+      "listing": "Llotja de la Seda",
+      "listingLastEdit": "2015-06-29",
+      "listedPrice": "€2 (adults), €1 (concessions), free on Su and holidays",
+      "local": "2 EUR"
+     }
+    },
+    "valencia-central-market": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Mercado_Central,_Valencia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Valencia",
+      "revision": 5466416,
+      "listing": "Mercat Central",
+      "listingLastEdit": "2015-06-04",
+      "listedPrice": null,
+      "local": "0 EUR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Valencia",
+      "revision": 5466416,
+      "listing": "Mercat Central",
+      "listingLastEdit": "2015-06-04",
+      "hours": "Mon-Sat 07:00-15:00"
+     }
+    },
+    "valencia-turia-gardens": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q2713406",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Valencia",
+      "revision": 5466416,
+      "listing": "Jardí del Túria",
+      "listingLastEdit": "2015-07-31",
+      "listedPrice": "Free",
+      "local": "0 EUR"
+     }
+    },
+    "valencia-albufera": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Albufera_de_Val%C3%A8ncia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "valencia-serranos-towers": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Torres_de_Serranos",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Valencia",
+      "revision": 5466416,
+      "listing": "Torres de Serrano",
+      "listingLastEdit": "2015-06-16",
+      "listedPrice": "€2 (adults), €1 (concessions), free on Su and holidays",
+      "local": "2 EUR"
+     }
+    },
+    "valencia-quart-towers": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q2343754",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Valencia",
+      "revision": 5466416,
+      "listing": "Torres de Quart",
+      "listingLastEdit": "2018-01-14",
+      "listedPrice": "€2 (adults), €1 (concessions), free on Su and holidays",
+      "local": "2 EUR"
+     }
+    },
+    "valencia-ivam": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Institut_Valenci%C3%A0_d'Art_Modern",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Valencia",
+      "revision": 5466416,
+      "listing": "Institut Valencià d'Art Modern",
+      "listingLastEdit": "2025-05-14",
+      "listedPrice": "€5 adults; free admission on Sunday & Wednesday 16:00-19:00",
+      "local": "5 EUR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Valencia",
+      "revision": 5466416,
+      "listing": "Institut Valencià d'Art Modern",
+      "listingLastEdit": "2025-05-14",
+      "hours": "Tue-Sun 11:00-19:00; closed on 25 Dec and 1 Jan"
+     }
+    },
+    "valencia-fine-arts-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museu_de_Belles_Arts_de_Val%C3%A8ncia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Valencia",
+      "revision": 5466416,
+      "listing": "Museu de Belles Arts de València",
+      "listingLastEdit": "2025-03-13",
+      "listedPrice": "Free",
+      "local": "0 EUR"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Valencia",
+      "revision": 5466416,
+      "listing": "Museu de Belles Arts de València",
+      "listingLastEdit": "2025-03-13",
+      "hours": "Tue-Sun 10:00-20:00; closed 1 Jan and 25 Dec"
+     }
+    },
+    "valencia-russafa": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q9071485",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "valencia-bioparc": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Bioparc_Valencia",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Valencia",
+      "revision": 5466416,
+      "listing": "Bioparc Valencia",
+      "listingLastEdit": "2025-03-13",
+      "listedPrice": "€28.90-€31.90 adults, reduced prices for 4-12 & 65+, free children under 4. Book through website",
+      "local": "28.90 EUR"
+     }
+    },
+    "valencia-ceramics-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Palace_of_the_Marqu%C3%A9s_de_Dos_Aguas",
+      "retrieved": "2026-12-21"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  }
+ }
+}
