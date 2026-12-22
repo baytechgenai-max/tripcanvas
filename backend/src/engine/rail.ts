@@ -81,7 +81,7 @@ export const RAIL_NODES: Readonly<Record<string, LatLon>> = {
   tainan: { lat: 22.9243, lon: 120.2849 }, // hub: THSR Tainan (Shalun)
   kaohsiung: { lat: 22.6876, lon: 120.3071 }, // hub: THSR and TRA Zuoying
   hualien: { lat: 23.9927, lon: 121.6009 }, // hub: TRA Hualien
-  hong-kong: { lat: 22.3036, lon: 114.165 }, // West Kowloon Station (High Speed Rail)
+  'hong-kong': { lat: 22.3036, lon: 114.165 }, // West Kowloon Station (High Speed Rail)
   beijing: { lat: 39.9042, lon: 116.4074 },
   shanghai: { lat: 31.2304, lon: 121.4737 },
   // Europe: destinations
