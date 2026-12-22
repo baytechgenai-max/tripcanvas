@@ -1,0 +1,107 @@
+[
+  {
+    "id": "managua-plaza-de-la-revolucion",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/38704657",
+    "note": "OpenStreetMap way 38704657 \"Plaza de la Revolución\" (highway=pedestrian; OSM wikidata tag Q20024717) centre 12.156413, -86.272112, about 2 m from the file point; within the 1000 m tolerance for an area (square). Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "managua-antigua-catedral",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/158577436",
+    "note": "OpenStreetMap way 158577436 \"Catedral de Managua\" (historic=yes, amenity=place_of_worship, building=yes; OSM wikidata tag Q1542099) centre 12.156331, -86.271392, about 4 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "managua-palacio-nacional-de-la-cultura",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/2092817578",
+    "note": "OpenStreetMap node 2092817578 \"Palacio Nacional de la Cultura\" (tourism=museum; OSM wikidata tag Q6058291) at 12.155550, -86.272083, about 6 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "managua-teatro-nacional-ruben-dario",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/38704544",
+    "note": "OpenStreetMap way 38704544 \"Teatro Nacional Rubén Darío\" (amenity=theatre, building=yes; OSM wikidata tag Q4315115) centre 12.158314, -86.272737, about 4 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "managua-puerto-salvador-allende",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/14103792048",
+    "note": "OpenStreetMap node 14103792048 \"Puerto Salvador Allende\" (tourism=attraction; OSM wikidata tag Q134697192) at 12.162900, -86.275200, about 0 m from the file point; within the 1000 m tolerance for an area (waterfront). Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "managua-laguna-de-tiscapa",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/14478211",
+    "note": "OpenStreetMap relation 14478211 \"Reserva Natural Laguna de Tiscapa\" (leisure=nature_reserve; OSM wikidata tag Q21054982) centre 12.139755, -86.270859, about 7 m from the file point; within the 3000 m tolerance for a large area (lagoon). Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "managua-loma-de-tiscapa",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/9161217087",
+    "note": "OpenStreetMap node 9161217087 \"Loma de Tiscapa\" (natural=peak; OSM wikidata tag Q1267286) at 12.139923, -86.274188, about 3 m from the file point; within the 1000 m tolerance for an area (hill). Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "managua-monumento-a-sandino",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/2245893858",
+    "note": "OpenStreetMap node 2245893858 \"Monumento a Sandino\" (historic=memorial; OSM wikidata tag Q134864870) at 12.141716, -86.272700, about 2 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "managua-catedral-metropolitana",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/38578694",
+    "note": "OpenStreetMap way 38578694 \"Catedral Metropolitana de la Purísima Concepción\" (amenity=place_of_worship, building=church; OSM wikidata tag Q6825038) centre 12.132704, -86.265993, about 1 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "managua-mercado-oriental",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/1426489906",
+    "note": "OpenStreetMap way 1426489906 \"Mercado Oriental\" (landuse=commercial) centre 12.148379, -86.259359, about 5 m from the file point; within the 1000 m tolerance for an area (market). Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "managua-museo-de-arte-contemporaneo",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/14094099658",
+    "note": "OpenStreetMap node 14094099658 \"Museo de Arte Contemporáneo Julio Cortázar\" (tourism=museum; OSM wikidata tag Q134876114) at 12.156701, -86.274211, about 1 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "managua-parque-las-piedrecitas",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/5844843",
+    "note": "OpenStreetMap relation 5844843 \"Parque Las Piedrecitas\" (leisure=park; OSM wikidata tag Q135187938) centre 12.131899, -86.311747, about 5 m from the file point; within the 1000 m tolerance for an area (park). Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "managua-volcan-masaya",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/2123292734",
+    "note": "OpenStreetMap node 2123292734 \"Volcán Masaya\" (natural=volcano; OSM wikidata tag Q613424) at 11.982160, -86.162124, about 5 m from the file point; within the 3000 m tolerance for a large area (volcano). Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "managua-laguna-de-apoyo",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/5745732",
+    "note": "OpenStreetMap relation 5745732 \"Laguna de Apoyo\" (natural=water; OSM wikidata tag Q620604) centre 11.923923, -86.031774, about 4 m from the file point; within the 3000 m tolerance for a large area (lagoon). Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "managua-granada",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/21816654",
+    "note": "OpenStreetMap relation 21816654 \"Granada\" (place=city) centre 11.933964, -85.960205, about 4 m from the file point; within the 3000 m tolerance for a large area (town). Data (c) OpenStreetMap contributors, ODbL."
+  }
+]

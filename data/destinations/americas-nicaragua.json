@@ -1,0 +1,349 @@
+[
+  {
+    "id": "managua",
+    "name": "Managua",
+    "aliases": [
+      "Nicaragua",
+      "Santiago de Managua"
+    ],
+    "country": "Nicaragua",
+    "countryCode": "NI",
+    "region": "americas",
+    "lat": 12.1547,
+    "lon": -86.2737,
+    "timezone": "America/Managua",
+    "currency": "NIO",
+    "languages": [
+      "Spanish"
+    ],
+    "airport": "MGA",
+    "tagline": "Crater lakes, a ruined cathedral and volcano day trips in Nicaragua's lakeside capital.",
+    "tags": [
+      "history",
+      "culture",
+      "nature",
+      "food",
+      "city",
+      "adventure"
+    ],
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
+    "climate": {
+      "avgHighC": [
+        33,
+        33,
+        34,
+        35,
+        33,
+        31,
+        32,
+        32,
+        32,
+        31,
+        31,
+        32
+      ],
+      "rainyDays": [
+        2,
+        2,
+        2,
+        6,
+        18,
+        24,
+        19,
+        22,
+        25,
+        25,
+        16,
+        7
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 34,
+        "food": 15,
+        "transport": 4,
+        "activities": 10
+      },
+      "mid": {
+        "stay": 108,
+        "food": 39,
+        "transport": 10,
+        "activities": 30
+      },
+      "luxury": {
+        "stay": 393,
+        "food": 108,
+        "transport": 34,
+        "activities": 79
+      }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      {
+        "id": "managua-plaza-de-la-revolucion",
+        "name": "Plaza de la Revolución",
+        "lat": 12.1564,
+        "lon": -86.2721,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "city",
+          "photography"
+        ],
+        "neighborhood": "Centro Histórico",
+        "blurb": "Open square in the old centre, framed by the ruined cathedral, the National Palace and the Rubén Darío park."
+      },
+      {
+        "id": "managua-antigua-catedral",
+        "name": "Antigua Catedral de Managua",
+        "lat": 12.1563,
+        "lon": -86.2714,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "Centro Histórico",
+        "blurb": "Roofless shell of the 1929 cathedral, left unrepaired after the 1972 earthquake and now the city's symbol."
+      },
+      {
+        "id": "managua-palacio-nacional-de-la-cultura",
+        "name": "Palacio Nacional de la Cultura",
+        "lat": 12.1555,
+        "lon": -86.2721,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture",
+          "art"
+        ],
+        "neighborhood": "Plaza 22 de Agosto",
+        "blurb": "Fortress-like 1930s palace on the old plaza, now the national museum with pre-Columbian and colonial rooms."
+      },
+      {
+        "id": "managua-teatro-nacional-ruben-dario",
+        "name": "Teatro Nacional Rubén Darío",
+        "lat": 12.1583,
+        "lon": -86.2727,
+        "category": "experience",
+        "durationHours": 1.5,
+        "costUSD": 10,
+        "bestTime": "evening",
+        "tags": [
+          "music",
+          "culture",
+          "architecture"
+        ],
+        "neighborhood": "Centro Histórico",
+        "blurb": "Modernist 1969 theatre named for the poet, with a marble lobby, murals and a full calendar of concerts."
+      },
+      {
+        "id": "managua-puerto-salvador-allende",
+        "name": "Puerto Salvador Allende",
+        "lat": 12.1629,
+        "lon": -86.2752,
+        "category": "experience",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "food",
+          "nightlife",
+          "family"
+        ],
+        "neighborhood": "Paseo Xolotlán",
+        "blurb": "Lakeside boardwalk on Lake Managua with restaurants, bars and a replica pier, busy on warm evenings."
+      },
+      {
+        "id": "managua-laguna-de-tiscapa",
+        "name": "Reserva Natural Laguna de Tiscapa",
+        "lat": 12.1398,
+        "lon": -86.2709,
+        "category": "nature",
+        "durationHours": 1,
+        "costUSD": 1,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "city",
+          "photography"
+        ],
+        "neighborhood": "Tiscapa",
+        "blurb": "Crater lake in a green reserve beside the city centre, ringed by a walkway and forested slopes."
+      },
+      {
+        "id": "managua-loma-de-tiscapa",
+        "name": "Loma de Tiscapa",
+        "lat": 12.1399,
+        "lon": -86.2742,
+        "category": "viewpoint",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "city",
+          "photography"
+        ],
+        "neighborhood": "Tiscapa",
+        "blurb": "Hilltop park with the best panorama of Managua, Lake Xolotlán and the volcanoes along the horizon."
+      },
+      {
+        "id": "managua-monumento-a-sandino",
+        "name": "Monumento a Sandino",
+        "lat": 12.1417,
+        "lon": -86.2727,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Tiscapa",
+        "blurb": "Huge steel silhouette of General Augusto C. Sandino on Tiscapa hill, a favourite photo stop at sunset."
+      },
+      {
+        "id": "managua-catedral-metropolitana",
+        "name": "Catedral Metropolitana de la Purísima Concepción",
+        "lat": 12.1327,
+        "lon": -86.266,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Catedral",
+        "blurb": "Unusual rounded 1993 cathedral of coloured concrete domes, beside the Plaza de la Fe and the old Catedral district."
+      },
+      {
+        "id": "managua-mercado-oriental",
+        "name": "Mercado Oriental",
+        "lat": 12.1484,
+        "lon": -86.2594,
+        "category": "market",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "shopping",
+          "food",
+          "culture"
+        ],
+        "neighborhood": "Mercado Oriental",
+        "blurb": "Sprawling market of stalls, food counters and hardware lanes said to be the largest in Central America."
+      },
+      {
+        "id": "managua-museo-de-arte-contemporaneo",
+        "name": "Museo de Arte Contemporáneo Julio Cortázar",
+        "lat": 12.1567,
+        "lon": -86.2742,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "art",
+          "culture"
+        ],
+        "neighborhood": "Centro Histórico",
+        "blurb": "Small gallery of Nicaraguan and Latin American contemporary art in a restored house near the old centre."
+      },
+      {
+        "id": "managua-parque-las-piedrecitas",
+        "name": "Parque Las Piedrecitas",
+        "lat": 12.1319,
+        "lon": -86.3117,
+        "category": "viewpoint",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "city",
+          "family",
+          "photography"
+        ],
+        "neighborhood": "Las Piedrecitas",
+        "blurb": "Hillside park with lookouts over the city and Lake Managua, a popular spot for sunset and street food."
+      },
+      {
+        "id": "managua-volcan-masaya",
+        "name": "Volcán Masaya",
+        "lat": 11.9822,
+        "lon": -86.1621,
+        "category": "nature",
+        "durationHours": 3,
+        "costUSD": 10,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "adventure",
+          "hiking"
+        ],
+        "neighborhood": "Parque Nacional Volcán Masaya",
+        "blurb": "Active volcano park with a road to the smoking Santiago crater and trails across black lava fields."
+      },
+      {
+        "id": "managua-laguna-de-apoyo",
+        "name": "Laguna de Apoyo",
+        "lat": 11.9239,
+        "lon": -86.0318,
+        "category": "nature",
+        "durationHours": 4,
+        "costUSD": 3,
+        "bestTime": "afternoon",
+        "tags": [
+          "nature",
+          "beach",
+          "wellness"
+        ],
+        "neighborhood": "Laguna de Apoyo",
+        "blurb": "Clear volcanic crater lake between Managua and Granada, warm for swimming and ringed by forested slopes."
+      },
+      {
+        "id": "managua-granada",
+        "name": "Granada",
+        "lat": 11.934,
+        "lon": -85.9602,
+        "category": "neighborhood",
+        "durationHours": 5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "culture"
+        ],
+        "neighborhood": "Granada",
+        "blurb": "Colonial city on Lake Nicaragua with a pastel plaza, tiled roofs and a boat trip among the Isletas."
+      }
+    ],
+    "tips": [
+      "Tap water is not drinkable and most restaurants are only lightly spiced; bottled water and hot sauce are cheap.",
+      "Take taxis or ride-hailing after dark and keep valuables out of sight in the Mercado Oriental.",
+      "December to April is the dry season; May to October brings heavy afternoon rains and green volcano views.",
+      "Granada, Masaya and Laguna de Apoyo are day trips of 20 to 45 minutes; agree the fare or use an app taxi."
+    ]
+  }
+]

@@ -1,0 +1,357 @@
+{
+  "about": "San Juan (Puerto Rico) and Managua (Nicaragua), the first cities of their countries in the dataset, added 2026-12-23 (round 22). Coordinates from OpenStreetMap objects (Overpass API, out center tags; retrieved 2026-12-23), because www.wikidata.org and en.wikipedia.org did not resolve from this machine at the time. Climate from the Open-Meteo ERA5 archive at the city centre, 2015-2024. Daily costs: an anchor city's tiers scaled by the World Bank 2024 price level PA.NUS.PRVT.PP / PA.NUS.FCRF (Nicaragua 13.6156 / 36.6243 = 0.3718; El Salvador 0.4803 / 1 = 0.4803; factor 0.774, Managua = San Salvador) or, for Puerto Rico, the latest published value (PA.NUS.PRVT.PP 2021 = 0.8969; it uses the US dollar, 1.0 by definition; factor 0.897, San Juan = Miami). Sight costs, durations and closing days are editorial estimates unless stated. Caracas (Venezuela) was screened and left out: the World Bank has no value of PA.NUS.PRVT.PP for Venezuela after 2011 nor PA.NUS.FCRF after 2013, so its daily costs cannot be scaled by the method.",
+  "sources": {
+    "overpass": "https://overpass-api.de/api/interpreter (and mirrors maps.mail.ru/osm/tools/overpass and overpass.openstreetmap.fr; OSM data (c) OpenStreetMap contributors, ODbL)",
+    "openstreetmap": "https://www.openstreetmap.org/",
+    "climate": "https://open-meteo.com/en/docs/historical-weather-api",
+    "priceLevel": "https://api.worldbank.org/v2/indicator/PA.NUS.PRVT.PP",
+    "exchangeRate": "https://api.worldbank.org/v2/indicator/PA.NUS.FCRF"
+  },
+  "leftOut": {
+    "cities": [
+      "Caracas (Venezuela): no World Bank value of PA.NUS.PRVT.PP for Venezuela after 2011 (2019-2025 all null) and no value of PA.NUS.FCRF after 2013, so the daily-cost anchor of round 21 cannot be computed; left out as Venezuela was in round 19. OSM has 15 candidate sights within 12 km of the centre (Plaza Bolívar, Catedral, Casa Natal del Libertador, Panteón Nacional, Museo de los Niños, Teatro Teresa Carreño, UCV, Parque del Este and others), so it is ready if an approved price-level source is chosen."
+    ]
+  },
+  "cities": {
+    "san-juan": {
+      "centre": {
+        "source": "https://www.openstreetmap.org/node/53200527",
+        "retrieved": "2026-12-23",
+        "note": "OpenStreetMap node 53200527 \"San Juan\" (place=city) at 18.465300, -66.116700"
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=18.4653&longitude=-66.1167&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-23",
+        "gridElevationM": 30,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "miami",
+        "factor": 0.897,
+        "note": "Miami's tiers scaled by the World Bank price level of private consumption for Puerto Rico, 0.8969 (PA.NUS.PRVT.PP 2021, the latest year the series has a value for Puerto Rico; it uses the US dollar, whose 2024 value is 1.0). The anchor tiers are themselves planning estimates."
+      },
+      "sights": {
+        "san-juan-viejo-san-juan": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/4304974917",
+            "retrieved": "2026-12-23",
+            "osm": "node/4304974917"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "san-juan-castillo-san-felipe-del-morro": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/561634537",
+            "retrieved": "2026-12-23",
+            "osm": "way/561634537"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "san-juan-castillo-san-cristobal": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/142863669",
+            "retrieved": "2026-12-23",
+            "osm": "way/142863669"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "san-juan-la-fortaleza": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/relation/3501975",
+            "retrieved": "2026-12-23",
+            "osm": "relation/3501975"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "san-juan-catedral-de-san-juan-bautista": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/255583481",
+            "retrieved": "2026-12-23",
+            "osm": "way/255583481"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "san-juan-capilla-del-cristo": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/268171786",
+            "retrieved": "2026-12-23",
+            "osm": "way/268171786"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "san-juan-parque-de-las-palomas": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/196604231",
+            "retrieved": "2026-12-23",
+            "osm": "way/196604231"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "san-juan-casa-blanca": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/269739385",
+            "retrieved": "2026-12-23",
+            "osm": "way/269739385"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "san-juan-cuartel-de-ballaja": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/relation/929959",
+            "retrieved": "2026-12-23",
+            "osm": "relation/929959"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "san-juan-paseo-de-la-princesa": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/561590373",
+            "retrieved": "2026-12-23",
+            "osm": "way/561590373"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "san-juan-capitolio-de-puerto-rico": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/59744985",
+            "retrieved": "2026-12-23",
+            "osm": "way/59744985"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "san-juan-plaza-de-mercado-de-santurce": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/259331270",
+            "retrieved": "2026-12-23",
+            "osm": "way/259331270"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "san-juan-museo-de-arte-de-puerto-rico": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/196598864",
+            "retrieved": "2026-12-23",
+            "osm": "way/196598864"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "san-juan-balneario-el-escambron": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/507680269",
+            "retrieved": "2026-12-23",
+            "osm": "way/507680269"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "san-juan-el-yunque": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/357266263",
+            "retrieved": "2026-12-23",
+            "osm": "node/357266263"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        }
+      }
+    },
+    "managua": {
+      "centre": {
+        "source": "https://www.openstreetmap.org/node/13230029220",
+        "retrieved": "2026-12-23",
+        "note": "OpenStreetMap node 13230029220 \"Managua\" (place=city) at 12.154700, -86.273700"
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=12.1547&longitude=-86.2737&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-23",
+        "gridElevationM": 55,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "san-salvador",
+        "factor": 0.774,
+        "note": "San Salvador's tiers scaled by the World Bank price level of private consumption, 2024: Nicaragua 13.6156 / 36.6243 = 0.3718 against El Salvador 0.4803 / 1 = 0.4803, factor 0.774. The anchor tiers are themselves planning estimates."
+      },
+      "sights": {
+        "managua-plaza-de-la-revolucion": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/38704657",
+            "retrieved": "2026-12-23",
+            "osm": "way/38704657"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "managua-antigua-catedral": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/158577436",
+            "retrieved": "2026-12-23",
+            "osm": "way/158577436"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "managua-palacio-nacional-de-la-cultura": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/2092817578",
+            "retrieved": "2026-12-23",
+            "osm": "node/2092817578"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "managua-teatro-nacional-ruben-dario": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/38704544",
+            "retrieved": "2026-12-23",
+            "osm": "way/38704544"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "managua-puerto-salvador-allende": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/14103792048",
+            "retrieved": "2026-12-23",
+            "osm": "node/14103792048"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "managua-laguna-de-tiscapa": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/relation/14478211",
+            "retrieved": "2026-12-23",
+            "osm": "relation/14478211"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "managua-loma-de-tiscapa": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/9161217087",
+            "retrieved": "2026-12-23",
+            "osm": "node/9161217087"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "managua-monumento-a-sandino": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/2245893858",
+            "retrieved": "2026-12-23",
+            "osm": "node/2245893858"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "managua-catedral-metropolitana": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/38578694",
+            "retrieved": "2026-12-23",
+            "osm": "way/38578694"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "managua-mercado-oriental": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/1426489906",
+            "retrieved": "2026-12-23",
+            "osm": "way/1426489906"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "managua-museo-de-arte-contemporaneo": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/14094099658",
+            "retrieved": "2026-12-23",
+            "osm": "node/14094099658"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "managua-parque-las-piedrecitas": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/relation/5844843",
+            "retrieved": "2026-12-23",
+            "osm": "relation/5844843"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "managua-volcan-masaya": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/2123292734",
+            "retrieved": "2026-12-23",
+            "osm": "node/2123292734"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "managua-laguna-de-apoyo": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/relation/5745732",
+            "retrieved": "2026-12-23",
+            "osm": "relation/5745732"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "managua-granada": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/relation/21816654",
+            "retrieved": "2026-12-23",
+            "osm": "relation/21816654"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        }
+      }
+    }
+  }
+}

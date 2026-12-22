@@ -1,0 +1,352 @@
+[
+  {
+    "id": "san-juan",
+    "name": "San Juan",
+    "aliases": [
+      "Puerto Rico",
+      "Old San Juan",
+      "Viejo San Juan",
+      "San Juan de Puerto Rico"
+    ],
+    "country": "Puerto Rico",
+    "countryCode": "PR",
+    "region": "americas",
+    "lat": 18.4653,
+    "lon": -66.1167,
+    "timezone": "America/Puerto_Rico",
+    "currency": "USD",
+    "languages": [
+      "Spanish",
+      "English"
+    ],
+    "airport": "SJU",
+    "tagline": "Walled Spanish forts, pastel old-town lanes and reef beaches on Puerto Rico's Caribbean coast.",
+    "tags": [
+      "history",
+      "architecture",
+      "beach",
+      "culture",
+      "food",
+      "city"
+    ],
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
+    "climate": {
+      "avgHighC": [
+        28,
+        28,
+        29,
+        30,
+        31,
+        31,
+        31,
+        31,
+        31,
+        30,
+        29,
+        28
+      ],
+      "rainyDays": [
+        14,
+        16,
+        15,
+        17,
+        17,
+        17,
+        19,
+        19,
+        22,
+        22,
+        21,
+        17
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 76,
+        "food": 27,
+        "transport": 7,
+        "activities": 13
+      },
+      "mid": {
+        "stay": 215,
+        "food": 63,
+        "transport": 16,
+        "activities": 40
+      },
+      "luxury": {
+        "stay": 610,
+        "food": 170,
+        "transport": 45,
+        "activities": 108
+      }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      {
+        "id": "san-juan-viejo-san-juan",
+        "name": "Viejo San Juan (Old San Juan)",
+        "lat": 18.4662,
+        "lon": -66.1164,
+        "category": "neighborhood",
+        "durationHours": 3,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "architecture",
+          "city",
+          "photography"
+        ],
+        "neighborhood": "Viejo San Juan",
+        "blurb": "Walled colonial quarter of pastel houses, blue cobblestones and shaded plazas, best explored on foot."
+      },
+      {
+        "id": "san-juan-castillo-san-felipe-del-morro",
+        "name": "Castillo San Felipe del Morro",
+        "lat": 18.4708,
+        "lon": -66.1241,
+        "category": "landmark",
+        "durationHours": 2,
+        "costUSD": 10,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "Viejo San Juan",
+        "blurb": "16th-century fortress at the mouth of the bay, with ramparts, a lighthouse and lawns for flying kites."
+      },
+      {
+        "id": "san-juan-castillo-san-cristobal",
+        "name": "Castillo San Cristóbal",
+        "lat": 18.4674,
+        "lon": -66.1107,
+        "category": "landmark",
+        "durationHours": 1.5,
+        "costUSD": 10,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Viejo San Juan",
+        "blurb": "Vast Spanish fort guarding the land approach to the old city, with tunnels and a panoramic rampart."
+      },
+      {
+        "id": "san-juan-la-fortaleza",
+        "name": "La Fortaleza",
+        "lat": 18.4642,
+        "lon": -66.1193,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Viejo San Juan",
+        "blurb": "Fortified 1540s governor's palace at the foot of Calle Fortaleza, a UNESCO site; seen from the street or on a weekday tour."
+      },
+      {
+        "id": "san-juan-catedral-de-san-juan-bautista",
+        "name": "Catedral de San Juan Bautista",
+        "lat": 18.4657,
+        "lon": -66.1177,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Viejo San Juan",
+        "blurb": "One of the oldest cathedrals in the Americas, holding the tomb of Ponce de León and a quiet cloistered nave."
+      },
+      {
+        "id": "san-juan-capilla-del-cristo",
+        "name": "Capilla del Santo Cristo de la Salud",
+        "lat": 18.464,
+        "lon": -66.1177,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "architecture",
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Viejo San Juan",
+        "blurb": "Small 1753 chapel at the foot of Calle del Cristo, built after a rider was said to survive a plunge down the street."
+      },
+      {
+        "id": "san-juan-parque-de-las-palomas",
+        "name": "Parque de las Palomas",
+        "lat": 18.464,
+        "lon": -66.1181,
+        "category": "viewpoint",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "city",
+          "family",
+          "photography"
+        ],
+        "neighborhood": "Viejo San Juan",
+        "blurb": "Hillside pigeon park on the old city wall, with tiled benches and views over the bay and La Fortaleza."
+      },
+      {
+        "id": "san-juan-casa-blanca",
+        "name": "Museo Casa Blanca",
+        "lat": 18.4665,
+        "lon": -66.1203,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "culture"
+        ],
+        "neighborhood": "Viejo San Juan",
+        "blurb": "Whitewashed 1521 house built for Juan Ponce de León's family, with period rooms, gardens and harbour views."
+      },
+      {
+        "id": "san-juan-cuartel-de-ballaja",
+        "name": "Cuartel de Ballajá",
+        "lat": 18.4678,
+        "lon": -66.1198,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "art",
+          "culture"
+        ],
+        "neighborhood": "Viejo San Juan",
+        "blurb": "Sprawling Spanish barracks of 1854, now home to the Museo de las Américas and a courtyard of craft stalls."
+      },
+      {
+        "id": "san-juan-paseo-de-la-princesa",
+        "name": "Paseo de la Princesa",
+        "lat": 18.4644,
+        "lon": -66.1193,
+        "category": "neighborhood",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "city",
+          "nature",
+          "photography"
+        ],
+        "neighborhood": "Viejo San Juan",
+        "blurb": "Tree-lined promenade along the old city wall, passing the Raíces fountain and ending at the San Juan gate."
+      },
+      {
+        "id": "san-juan-capitolio-de-puerto-rico",
+        "name": "Capitolio de Puerto Rico",
+        "lat": 18.4668,
+        "lon": -66.1059,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history",
+          "city"
+        ],
+        "neighborhood": "Puerta de Tierra",
+        "blurb": "White marble capitol with a domed rotunda and mosaic panels, set in gardens above the Atlantic."
+      },
+      {
+        "id": "san-juan-plaza-de-mercado-de-santurce",
+        "name": "Plaza de Mercado de Santurce (La Placita)",
+        "lat": 18.4505,
+        "lon": -66.0705,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "food",
+          "nightlife",
+          "culture"
+        ],
+        "neighborhood": "Santurce",
+        "blurb": "Neighbourhood market where produce stalls give way to a lively street party of bars and music at night."
+      },
+      {
+        "id": "san-juan-museo-de-arte-de-puerto-rico",
+        "name": "Museo de Arte de Puerto Rico",
+        "lat": 18.4484,
+        "lon": -66.0662,
+        "category": "museum",
+        "durationHours": 2,
+        "costUSD": 10,
+        "bestTime": "afternoon",
+        "tags": [
+          "art",
+          "culture"
+        ],
+        "neighborhood": "Santurce",
+        "blurb": "Island art from colonial painting to contemporary work in a converted hospital with a sculpture garden."
+      },
+      {
+        "id": "san-juan-balneario-el-escambron",
+        "name": "Balneario El Escambrón",
+        "lat": 18.4671,
+        "lon": -66.0901,
+        "category": "beach",
+        "durationHours": 2.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "beach",
+          "nature",
+          "family"
+        ],
+        "neighborhood": "Puerta de Tierra",
+        "blurb": "Crescent sandy beach with sheltered swimming and reef snorkelling, a short walk east of the old city."
+      },
+      {
+        "id": "san-juan-el-yunque",
+        "name": "El Yunque",
+        "lat": 18.3107,
+        "lon": -65.7914,
+        "category": "nature",
+        "durationHours": 5,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "hiking",
+          "wildlife"
+        ],
+        "neighborhood": "Sierra de Luquillo",
+        "blurb": "Rainforest peak in El Yunque National Forest, with waterfall trails, tree ferns and a cloud-wrapped summit."
+      }
+    ],
+    "tips": [
+      "Old San Juan is compact and walkable; wear shoes with grip for the blue cobblestones and ride the free trolley uphill.",
+      "El Yunque trails need a US Forest Service reservation and the mountain is often in cloud by midday; go early.",
+      "US dollars, US phone plans and English all work; Uber and taxis are easy, but parking in Old San Juan is scarce.",
+      "December to April is drier and the high season; summer is hot and humid with afternoon showers, so plan museums for then."
+    ]
+  }
+]

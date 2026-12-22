@@ -1,0 +1,107 @@
+[
+  {
+    "id": "san-juan-viejo-san-juan",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/4304974917",
+    "note": "OpenStreetMap node 4304974917 \"Viejo San Juan\" (place=quarter; OSM wikidata tag Q1136674) at 18.466181, -66.116429, about 4 m from the file point; within the 1000 m tolerance for an area (quarter). Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-juan-castillo-san-felipe-del-morro",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/561634537",
+    "note": "OpenStreetMap way 561634537 \"Castillo San Felipe del Morro\" (tourism=attraction, historic=castle, building=yes; OSM wikidata tag Q550502) centre 18.470839, -66.124062, about 6 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-juan-castillo-san-cristobal",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/142863669",
+    "note": "OpenStreetMap way 142863669 \"Castillo San Cristóbal\" (tourism=attraction, historic=castle, building=castle; OSM wikidata tag Q3748608) centre 18.467352, -66.110728, about 6 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-juan-la-fortaleza",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/3501975",
+    "note": "OpenStreetMap relation 3501975 \"La Fortaleza\" (building=yes, office=government; OSM wikidata tag Q1638733) centre 18.464182, -66.119254, about 5 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-juan-catedral-de-san-juan-bautista",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/255583481",
+    "note": "OpenStreetMap way 255583481 \"Catedral de San Juan Bautista\" (amenity=place_of_worship, building=cathedral; OSM wikidata tag Q5052384) centre 18.465731, -66.117700, about 3 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-juan-capilla-del-cristo",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/268171786",
+    "note": "OpenStreetMap way 268171786 \"Capilla del Santo Cristo de la Salud\" (amenity=place_of_worship, building=yes; OSM wikidata tag Q66025840) centre 18.463963, -66.117728, about 5 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-juan-parque-de-las-palomas",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/196604231",
+    "note": "OpenStreetMap way 196604231 \"Parque de las Palomas\" (leisure=park; OSM wikidata tag Q49539753) centre 18.463986, -66.118120, about 3 m from the file point; within the 1000 m tolerance for an area (park). Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-juan-casa-blanca",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/269739385",
+    "note": "OpenStreetMap way 269739385 \"Museo Casa Blanca\" (tourism=museum, building=yes) centre 18.466495, -66.120306, about 1 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-juan-cuartel-de-ballaja",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/929959",
+    "note": "OpenStreetMap relation 929959 \"Cuartel de Ballajá\" (tourism=museum, building=yes; OSM wikidata tag Q4851414) centre 18.467802, -66.119774, about 3 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-juan-paseo-de-la-princesa",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/561590373",
+    "note": "OpenStreetMap way 561590373 \"Paseo de la Princesa\" (highway=footway) centre 18.464376, -66.119281, about 3 m from the file point; within the 1000 m tolerance for an area (promenade). Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-juan-capitolio-de-puerto-rico",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/59744985",
+    "note": "OpenStreetMap way 59744985 \"Capitolio de Puerto Rico\" (tourism=attraction, building=yes; OSM wikidata tag Q4212987) centre 18.466778, -66.105936, about 4 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-juan-plaza-de-mercado-de-santurce",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/259331270",
+    "note": "OpenStreetMap way 259331270 \"Plaza de Mercado\" (amenity=marketplace, building=yes; OSM wikidata tag Q108809465) centre 18.450499, -66.070457, about 5 m from the file point; within the 1000 m tolerance for an area (market). Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-juan-museo-de-arte-de-puerto-rico",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/196598864",
+    "note": "OpenStreetMap way 196598864 \"Museo de Arte de Puerto Rico\" (tourism=museum, building=yes; OSM wikidata tag Q6940766) centre 18.448441, -66.066182, about 5 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-juan-balneario-el-escambron",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/507680269",
+    "note": "OpenStreetMap way 507680269 \"Balneario El Escambrón\" (natural=beach; OSM wikidata tag Q49320657) centre 18.467055, -66.090116, about 5 m from the file point; within the 1000 m tolerance for an area (beach). Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-juan-el-yunque",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/357266263",
+    "note": "OpenStreetMap node 357266263 \"El Yunque\" (leisure=park) at 18.310690, -65.791384, about 2 m from the file point; within the 1000 m tolerance for an area (park). The node lies inside El Yunque National Forest (OSM relation 14175177, leisure=nature_reserve, Wikidata Q2375961); found with the Photon OSM search index (photon.komoot.io). Data (c) OpenStreetMap contributors, ODbL."
+  }
+]
