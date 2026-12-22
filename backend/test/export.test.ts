@@ -27,19 +27,20 @@ test('both exports mention the alternative on a leg that has one', () => {
   assert.ok(ics.includes('door to door via Barcelona'), 'the calendar event should name the change');
 });
 
-test('calendar export is well-formed iCalendar', () => {
+test('calendar export is well-formed iCalendar: one all-day event per day', () => {
   const ics = tripToIcs(trip);
   assert.ok(ics.endsWith('END:VCALENDAR\r\n'));
   const lines = ics.split('\r\n');
   assert.equal(lines[0], 'BEGIN:VCALENDAR');
   const count = (prefix: string): number => lines.filter((l) => l.startsWith(prefix)).length;
-  const expected = trip.totals.stops + trip.legs.length;
-  assert.equal(count('BEGIN:VEVENT'), expected);
-  assert.equal(count('END:VEVENT'), expected);
-  assert.equal(count('UID:'), expected);
-  assert.equal(new Set(lines.filter((l) => l.startsWith('UID:'))).size, expected, 'UIDs must be unique');
-  assert.match(ics, /DTSTART:20270405T\d{6}\r\n/);
-  assert.match(ics, /DTSTART;VALUE=DATE:\d{8}\r\n/);
+  assert.equal(count('BEGIN:VEVENT'), trip.days.length);
+  assert.equal(count('END:VEVENT'), trip.days.length);
+  assert.equal(count('UID:'), trip.days.length);
+  assert.equal(new Set(lines.filter((l) => l.startsWith('UID:'))).size, trip.days.length, 'UIDs must be unique');
+  assert.equal(count('DTSTART;VALUE=DATE:'), trip.days.length);
+  assert.ok(!/^DTSTART:/m.test(ics), 'no clock-time events: the plan only knows days');
+  assert.match(ics, /DTSTART;VALUE=DATE:20270405\r\n/);
+  assert.match(ics, /DTEND;VALUE=DATE:20270406\r\n/);
   for (const l of lines) assert.ok(Buffer.byteLength(l) <= 75, `line too long: ${l}`);
   assert.ok(!/[^\r]\n/.test(ics), 'every line break must be CRLF');
 });
@@ -47,19 +48,18 @@ test('calendar export is well-formed iCalendar', () => {
 test('iCalendar escapes commas, semicolons, backslashes and newlines', () => {
   const tricky = structuredClone(trip);
   tricky.title = 'A; B, C \\ D';
+  tricky.days[0].title = 'Name, with; punctuation \\ and a break\nline';
   tricky.days[0].stops[0].name = 'Name, with; punctuation \\ and a break\nline';
   tricky.days[0].stops[0].blurb = 'Blurb, with; punctuation \\ and a break\nline';
   const ics = tripToIcs(tricky);
-  const summary = ics.split('\r\n').find((l) => l.startsWith('SUMMARY:Name'))!;
-  assert.equal(summary, 'SUMMARY:Name\\, with\\; punctuation \\\\ and a break\\nline');
+  const summary = ics.split('\r\n').find((l) => l.startsWith('SUMMARY:'))!;
+  assert.equal(summary, `SUMMARY:${tricky.days[0].city}\\, day 1: Name\\, with\\; punctuation \\\\ and a break\\nline`);
   assert.ok(ics.includes('X-WR-CALNAME:A\\; B\\, C \\\\ D'));
-  const desc = ics.split('\r\n').find((l) => l.startsWith('DESCRIPTION:Blurb'))!;
-  assert.ok(desc.startsWith('DESCRIPTION:Blurb\\, with\\; punctuation \\\\ and a break\\nline'));
+  const unfolded = ics.replace(/\r\n /g, '');
+  const desc = unfolded.split('\r\n').find((l) => l.startsWith('DESCRIPTION:'))!;
+  assert.ok(desc.includes('Blurb\\, with\\; punctuation \\\\ and a break\\nline'), desc);
   // Escaped values must still fill the 75-byte line limit.
   for (const line of ics.split('\r\n')) assert.ok(Buffer.byteLength(line) <= 75, `line too long: ${line}`);
-  // Parsing the folded content back gives the original characters.
-  const unfolded = ics.replace(/\r\n /g, '');
-  assert.ok(unfolded.includes('SUMMARY:Name\\, with\\; punctuation \\\\ and a break\\nline'));
 });
 
 test('single ticket prices keep their cents in both exports', () => {

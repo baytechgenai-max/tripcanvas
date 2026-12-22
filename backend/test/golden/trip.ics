@@ -4,113 +4,60 @@ PRODID:-//TripCanvas//Trip export//EN
 CALSCALE:GREGORIAN
 X-WR-CALNAME:Lisbon\, Madrid & Paris in 5 days
 BEGIN:VEVENT
-UID:fixture-lisbon-madrid-paris-belem-tower@tripcanvas
+UID:fixture-lisbon-madrid-paris-day-1@tripcanvas
 DTSTAMP:20270510T000000Z
-DTSTART:20270510T090000
-DTEND:20270510T103000
-SUMMARY:Belem Tower
-LOCATION:Belem Tower\, Lisbon
-GEO:38.6916;-9.216
-DESCRIPTION:Belem Tower: go early. About $8 per person.
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270511
+SUMMARY:Lisbon\, day 1: Alfama & Belem
+LOCATION:Lisbon
+DESCRIPTION:09:00-10:30 Belem Tower: Belem Tower: go early. About $8 per pe
+ rson.\n11:00-13:00 Jeronimos Monastery: Jeronimos Monastery: go early. Abo
+ ut $12 per person.\n19:30-21:30 Tasca "Zé" & Sons <fado>: Fado\, tapas\; 
+ book ahead - it's small. Free.
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-lisbon-madrid-paris-jeronimos@tripcanvas
-DTSTAMP:20270510T000000Z
-DTSTART:20270510T110000
-DTEND:20270510T130000
-SUMMARY:Jeronimos Monastery
-LOCATION:Jeronimos Monastery\, Lisbon
-GEO:38.6979;-9.2068
-DESCRIPTION:Jeronimos Monastery: go early. About $12 per person.
-END:VEVENT
-BEGIN:VEVENT
-UID:fixture-lisbon-madrid-paris-tasca@tripcanvas
-DTSTAMP:20270510T000000Z
-DTSTART:20270510T193000
-DTEND:20270510T213000
-SUMMARY:Tasca "Zé" & Sons <fado>
-LOCATION:Tasca "Zé" & Sons <fado>\, Alfama\, Lisbon
-GEO:38.711;-9.13
-DESCRIPTION:Fado\, tapas\; book ahead - it's small. Free.
-END:VEVENT
-BEGIN:VEVENT
-UID:fixture-lisbon-madrid-paris-travel-2@tripcanvas
+UID:fixture-lisbon-madrid-paris-day-2@tripcanvas
 DTSTAMP:20270510T000000Z
 DTSTART;VALUE=DATE:20270511
 DTEND;VALUE=DATE:20270512
-SUMMARY:Train: Lisbon to Madrid
-DESCRIPTION:About 10.5 h door to door via Badajoz\, 502 km. Estimate only: 
- no ticket is booked.
-TRANSP:TRANSPARENT
+SUMMARY:Madrid\, day 2: Arrive in Madrid
+LOCATION:Madrid
+DESCRIPTION:Train: Lisbon to Madrid. About 10.5 h door to door via Badajoz\
+ , 502 km. Estimate only: no ticket is booked.\nTravel day: ease in with on
+ e sight.\n17:00-19:00 Retiro Park: Retiro Park: go early. About $3.50 per 
+ person.
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-lisbon-madrid-paris-retiro@tripcanvas
+UID:fixture-lisbon-madrid-paris-day-3@tripcanvas
 DTSTAMP:20270510T000000Z
-DTSTART:20270511T170000
-DTEND:20270511T190000
-SUMMARY:Retiro Park
-LOCATION:Retiro Park\, Madrid
-GEO:40.4153;-3.6845
-DESCRIPTION:Retiro Park: go early. About $3.50 per person.
+DTSTART;VALUE=DATE:20270512
+DTEND;VALUE=DATE:20270513
+SUMMARY:Madrid\, day 3: Museums
+LOCATION:Madrid
+DESCRIPTION:09:30-12:30 Prado Museum: Prado Museum: go early. About $15 per
+  person.\n14:30-17:00 Reina Sofia: Reina Sofia: go early. About $15 per pe
+ rson.
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-lisbon-madrid-paris-prado@tripcanvas
-DTSTAMP:20270510T000000Z
-DTSTART:20270512T093000
-DTEND:20270512T123000
-SUMMARY:Prado Museum
-LOCATION:Prado Museum\, Madrid
-GEO:40.4138;-3.6921
-DESCRIPTION:Prado Museum: go early. About $15 per person.
-END:VEVENT
-BEGIN:VEVENT
-UID:fixture-lisbon-madrid-paris-reina-sofia@tripcanvas
-DTSTAMP:20270510T000000Z
-DTSTART:20270512T143000
-DTEND:20270512T170000
-SUMMARY:Reina Sofia
-LOCATION:Reina Sofia\, Madrid
-GEO:40.4082;-3.6945
-DESCRIPTION:Reina Sofia: go early. About $15 per person.
-END:VEVENT
-BEGIN:VEVENT
-UID:fixture-lisbon-madrid-paris-travel-4@tripcanvas
+UID:fixture-lisbon-madrid-paris-day-4@tripcanvas
 DTSTAMP:20270510T000000Z
 DTSTART;VALUE=DATE:20270513
 DTEND;VALUE=DATE:20270514
-SUMMARY:Flight: Madrid to Paris
-DESCRIPTION:About 3.8 h door to door\, 1054 km. Estimate only: no ticket is
-  booked.
-TRANSP:TRANSPARENT
+SUMMARY:Paris\, day 4: Travel day to Paris
+LOCATION:Paris
+DESCRIPTION:Flight: Madrid to Paris. About 3.8 h door to door\, 1054 km. Es
+ timate only: no ticket is booked.\nTravel day: no sights planned.
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-lisbon-madrid-paris-louvre@tripcanvas
+UID:fixture-lisbon-madrid-paris-day-5@tripcanvas
 DTSTAMP:20270510T000000Z
-DTSTART:20270514T090000
-DTEND:20270514T120000
-SUMMARY:Louvre Museum
-LOCATION:Louvre Museum\, Paris
-GEO:48.8606;2.3376
-DESCRIPTION:Louvre Museum: go early. About $22 per person.
-END:VEVENT
-BEGIN:VEVENT
-UID:fixture-lisbon-madrid-paris-sainte-chapelle@tripcanvas
-DTSTAMP:20270510T000000Z
-DTSTART:20270514T130000
-DTEND:20270514T140000
-SUMMARY:Sainte-Chapelle
-LOCATION:Sainte-Chapelle\, Paris
-GEO:48.8554;2.345
-DESCRIPTION:Sainte-Chapelle: go early. About $5 per person.
-END:VEVENT
-BEGIN:VEVENT
-UID:fixture-lisbon-madrid-paris-eiffel@tripcanvas
-DTSTAMP:20270510T000000Z
-DTSTART:20270514T170000
-DTEND:20270514T190000
-SUMMARY:Eiffel Tower
-LOCATION:Eiffel Tower\, Paris
-GEO:48.8584;2.2945
-DESCRIPTION:Summit tickets sell out: book ahead. Free.
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270515
+SUMMARY:Paris\, day 5: Left Bank
+LOCATION:Paris
+DESCRIPTION:09:00-12:00 Louvre Museum: Louvre Museum: go early. About $22 p
+ er person.\n13:00-14:00 Sainte-Chapelle: Sainte-Chapelle: go early. About 
+ $5 per person.\n17:00-19:00 Eiffel Tower: Summit tickets sell out: book ah
+ ead. Free.
 END:VEVENT
 END:VCALENDAR

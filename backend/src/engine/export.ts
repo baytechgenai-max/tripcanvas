@@ -1,4 +1,4 @@
-import type { Trip } from '../types.js';
+import type { DayPlan, Trip } from '../types.js';
 import { PlanError } from './planner.js';
 import { tripToGeoJson, tripToGpx, tripToKml } from './maps.js';
 import { DISCLAIMER, trainTimesNote } from './provenance.js';
@@ -130,56 +130,60 @@ function fold(line: string): string[] {
 }
 
 const compactDate = (isoDate: string): string => isoDate.replace(/-/g, '');
-const compactTime = (hhmm: string): string => `${hhmm.replace(':', '')}00`;
 
-function nextDay(isoDate: string): string {
+/** Add days to a YYYY-MM-DD date in UTC, so local time zones never shift it. */
+function addDays(isoDate: string, days: number): string {
   const d = new Date(`${isoDate}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + 1);
+  d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
 }
 
+/** The one event title for a day: "Rome, day 2: Ancient Rome". */
+export function icsDayTitle(d: Pick<DayPlan, 'city' | 'day' | 'title'>): string {
+  const head = `${d.city}, day ${d.day}`;
+  return d.title ? `${head}: ${d.title}` : head;
+}
+
 /**
- * One event per stop, plus an all-day event per journey between cities. Times are floating
- * local times, so 09:00 in Kyoto shows as 09:00 wherever the calendar is opened.
+ * One all-day event per day of the trip (RFC 5545): the date comes from the trip's start date
+ * (the day's own date when set), the title names the city, the day number and the day's theme
+ * ("Rome, day 2: Ancient Rome"), and the description carries the plan's own times, sights, travel,
+ * costs and notes. The plan only knows days, so no clock-time DTSTART is invented: all-day events
+ * use DATE values. UIDs are stable across exports (`<trip id>-day-<n>@tripcanvas`). There is no
+ * clock read either: DTSTAMP is the start date at 00:00:00Z (or 1970-01-01 when undated).
  */
 export function tripToIcs(t: Trip): string {
   const stamp = `${compactDate(t.startDate ?? '1970-01-01')}T000000Z`;
   const lines: string[] = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//TripCanvas//Trip export//EN', 'CALSCALE:GREGORIAN', `X-WR-CALNAME:${esc(t.title)}`];
   for (const d of t.days) {
-    if (!d.date) continue;
-    const date = compactDate(d.date);
+    const date = d.date ?? (t.startDate ? addDays(t.startDate, d.day - 1) : undefined);
+    if (!date) continue;
+    const desc: string[] = [];
     if (d.travel) {
-      lines.push(
-        'BEGIN:VEVENT',
-        `UID:${t.id}-travel-${d.day}@tripcanvas`,
-        `DTSTAMP:${stamp}`,
-        `DTSTART;VALUE=DATE:${date}`,
-        `DTEND;VALUE=DATE:${compactDate(nextDay(d.date))}`,
-        `SUMMARY:${esc(`${MODE[d.travel.mode]}: ${d.travel.from} to ${d.travel.to}`)}`,
-        `DESCRIPTION:${esc(
-          `About ${d.travel.hours} h door to door${d.travel.via?.length ? ` via ${d.travel.via.join(', ')}` : ''}, ${d.travel.distanceKm} km.${
-            d.travel.alternatives?.[0] ? ` Alternative: ${MODE[d.travel.alternatives[0].mode].toLowerCase()}, ${d.travel.alternatives[0].hours} h.` : ''
-          } Estimate only: no ticket is booked.`,
-        )}`,
-        'TRANSP:TRANSPARENT',
-        'END:VEVENT',
+      const alt = d.travel.alternatives?.[0];
+      const via = d.travel.via?.length ? ` via ${d.travel.via.join(', ')}` : '';
+      desc.push(
+        `${MODE[d.travel.mode]}: ${d.travel.from} to ${d.travel.to}. About ${d.travel.hours} h door to door${via}, ${d.travel.distanceKm} km.${
+          alt ? ` Alternative: ${MODE[alt.mode].toLowerCase()}, ${alt.hours} h.` : ''
+        } Estimate only: no ticket is booked.`,
       );
     }
+    if (d.note) desc.push(d.note);
     for (const s of d.stops) {
       const cost = s.costUSD > 0 ? `About ${price(s.costUSD)} per person.` : 'Free.';
-      lines.push(
-        'BEGIN:VEVENT',
-        `UID:${t.id}-${s.poiId}@tripcanvas`,
-        `DTSTAMP:${stamp}`,
-        `DTSTART:${date}T${compactTime(s.start)}`,
-        `DTEND:${date}T${compactTime(s.end)}`,
-        `SUMMARY:${esc(s.name)}`,
-        `LOCATION:${esc([s.name, s.neighborhood, d.city].filter(Boolean).join(', '))}`,
-        `GEO:${s.lat};${s.lon}`,
-        `DESCRIPTION:${esc(`${s.blurb} ${cost}`)}`,
-        'END:VEVENT',
-      );
+      desc.push(`${s.start}-${s.end} ${s.name}: ${s.blurb} ${cost}`);
     }
+    lines.push(
+      'BEGIN:VEVENT',
+      `UID:${t.id}-day-${d.day}@tripcanvas`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${compactDate(date)}`,
+      `DTEND;VALUE=DATE:${compactDate(addDays(date, 1))}`,
+      `SUMMARY:${esc(icsDayTitle(d))}`,
+      `LOCATION:${esc(d.city)}`,
+    );
+    if (desc.length) lines.push(`DESCRIPTION:${esc(desc.join('\n'))}`);
+    lines.push('END:VEVENT');
   }
   lines.push('END:VCALENDAR');
   return `${lines.flatMap(fold).join('\r\n')}\r\n`;

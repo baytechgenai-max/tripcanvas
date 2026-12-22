@@ -163,7 +163,7 @@ export function themePicker(actions: ThemeActions): HTMLElement {
  * GeoJSON for GIS tools). Each goes through `actions.exportTrip`, the one download path.
  */
 export const EXPORT_BUTTONS: ReadonlyArray<{ format: ExportFormat; label: string; title: string }> = [
-  { format: 'ics', label: 'Calendar (.ics)', title: 'A calendar file with one event per stop' },
+  { format: 'ics', label: 'Calendar (.ics)', title: 'A calendar file with one all-day event per day' },
   { format: 'markdown', label: 'Markdown', title: 'A readable document' },
   { format: 'kml', label: 'Map (.kml)', title: 'For Google My Maps and Google Earth' },
   { format: 'gpx', label: 'Route (.gpx)', title: 'For Organic Maps, Maps.me and OsmAnd' },

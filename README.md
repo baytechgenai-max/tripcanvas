@@ -260,7 +260,7 @@ rest are estimates (see [About the data](#about-the-data)).
 - **Works from the keyboard.** Switches are radio groups (arrows, Home, End), focus survives every
   re-plan, and the globe turns with the arrow keys, zooms with plus and minus, and steps through the
   cities with N and P. Reduced motion stops the spin and the animations.
-- **Take it with you.** Export to your calendar (.ics), as Markdown, or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons or by asking. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet.
+- **Take it with you.** Export to your calendar (.ics: one all-day event per day, with that day's sights, times and travel in the description), as Markdown, or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons or by asking. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet.
 - **It thinks about time.** With a start date, days are reordered so museums are not planned on the
   day they are closed; day trips start on arrival; sunrise treks and night shows keep their hour.
 - **Small and testable.** The view is one 358 kB HTML file (105 kB gzipped), the server bundle is
@@ -454,7 +454,7 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 | `plan_trip` | Day-by-day itinerary, route between cities and a budget in three tiers | Globe, itinerary, budget |
 | `explore_destinations` | Ranks destinations by month, interests, region and daily cost | Globe with pins, cards and filters |
 | `get_destination` | Full details for one city: climate, costs, sights, tips | Text only |
-| `export_trip` | The itinerary as Markdown, an iCalendar file with one event per stop, or a map file (KML, GPX 1.1 or GeoJSON) with a pin per stop and a route per day | Text only; also behind the view's buttons |
+| `export_trip` | The itinerary as Markdown, an iCalendar file with one all-day event per day (the day's sights in the description), or a map file (KML, GPX 1.1 or GeoJSON) with a pin per stop and a route per day | Text only; also behind the view's buttons |
 
 Every tool also returns a plain-text summary, so hosts without MCP Apps support still get a useful
 answer. See [docs/EXAMPLES.md](docs/EXAMPLES.md) for real tool output.

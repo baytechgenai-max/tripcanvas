@@ -90,8 +90,10 @@ timed as a rail trip with changes via Badajoz from Seat61's 2027 timetable).
 - **09:00-11:30** Fushimi Inari Taisha (free): Thousands of vermilion torii gates climbing Mt Inari; start before 8am, the full loop takes about two hours.
 ```
 
-The same tool with `format: "ics"` returns a calendar with one event per stop and an all-day event
-for each journey between cities, with floating local times.
+The same tool with `format: "ics"` returns a calendar with one all-day event per day of the trip,
+dated from the start date and titled like "Kyoto, day 1: Fushimi & Higashiyama". Each description
+lists that day's sights with the plan's own times and costs, the journey between cities and any
+notes; all-day DATE events, so no clock time is invented.
 
 The map formats take the same call with `format: "kml"`, `"gpx"` or `"geojson"`. They need no start
 date, and every coordinate is the dataset's own, as `longitude,latitude` (KML, GeoJSON) or as

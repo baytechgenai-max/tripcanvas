@@ -315,7 +315,7 @@ export function createServer(options: ServerOptions = {}): McpServer {
     {
       title: 'Export a trip',
       description:
-        'Export an itinerary as Markdown, an iCalendar (.ics) file, or a map file: KML (Google My Maps, Google Earth), GPX (Organic Maps, Maps.me, OsmAnd) or GeoJSON (GIS tools). Takes the same arguments as plan_trip plus a format. The calendar needs a startDate; the map files do not. A map file has a numbered pin for every stop, a route line per day in visit order, and the city centres, with coordinates from the offline dataset.',
+        'Export an itinerary as Markdown, an iCalendar (.ics) file (one all-day event per day), or a map file: KML (Google My Maps, Google Earth), GPX (Organic Maps, Maps.me, OsmAnd) or GeoJSON (GIS tools). Takes the same arguments as plan_trip plus a format. The calendar needs a startDate; the map files do not. A map file has a numbered pin for every stop, a route line per day in visit order, and the city centres, with coordinates from the offline dataset.',
       inputSchema: planSchema.extend({
         format: z
           .enum(EXPORT_FORMATS)

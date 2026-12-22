@@ -123,7 +123,9 @@ test('iCalendar: hostile names stay inside their value (independent parser)', ()
   const names = ['A\rB', 'A\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nSUMMARY:evil', 'nul\u0000x\u0007y', 'semi;comma,back\\slash', '😀'.repeat(40)];
   for (const name of names) {
     const t = structuredClone(trip);
+    t.days[0].title = name;
     t.days[0].stops[0].name = name;
+    t.days[0].stops[0].blurb = name;
     t.title = name;
     const ics = tripToIcs(t);
     // RFC 5545: no control characters in TEXT (a bare CR or NUL went out raw), lines of 75 bytes at most.
@@ -131,10 +133,11 @@ test('iCalendar: hostile names stay inside their value (independent parser)', ()
     for (const line of ics.split('\r\n')) assert.ok(Buffer.byteLength(line) <= 75);
     const cal = new ICAL.Component(ICAL.parse(ics));
     const events = cal.getAllSubcomponents('vevent').map((c) => new ICAL.Event(c));
-    assert.equal(events.length, t.totals.stops + t.legs.length, `${JSON.stringify(name)}: no event added or lost`);
-    const ev = events.find((e) => e.uid === `${t.id}-${t.days[0].stops[0].poiId}@tripcanvas`)!;
+    assert.equal(events.length, t.days.length, `${JSON.stringify(name)}: no event added or lost`);
+    const ev = events.find((e) => e.uid === `${t.id}-day-1@tripcanvas`)!;
     const expected = name.replace(/\r\n|\r|\n/g, '\n').replace(/[\x00-\x08\x0b-\x1f\x7f]/g, '');
-    assert.equal(ev.summary, expected);
+    assert.equal(ev.summary, `${t.days[0].city}, day 1: ${expected}`);
+    assert.equal(ev.component.getFirstPropertyValue('uid'), `${t.id}-day-1@tripcanvas`);
   }
   assert.equal(exportTrip(trip, 'ics').mimeType, 'text/calendar');
 });
