@@ -128,7 +128,7 @@
           "family"
         ],
         "neighborhood": "Waigani",
-        "blurb": "Rainforest park and botanical garden at Waigani with tree kangaroos, birds of paradise, cassowaries and a walk-through aviary."
+        "blurb": "Rainforest park and botanical garden at Waigani with tree kangaroos, birds of paradise, cassowaries and native plants."
       },
       {
         "id": "port-moresby-st-marys-cathedral",
@@ -160,7 +160,7 @@
           "history"
         ],
         "neighborhood": "Town Centre",
-        "blurb": "Green-roofed Anglican cathedral on Douglas Street, a landmark by Ela Beach and the seat of the Anglican Church of PNG."
+        "blurb": "Green-roofed Anglican cathedral on Douglas Street, a landmark by Ela Beach and the seat of the Diocese of Port Moresby."
       },
       {
         "id": "port-moresby-war-memorial",
@@ -686,7 +686,7 @@
           "culture"
         ],
         "neighborhood": "Apia South",
-        "blurb": "Private gallery of Samoan and Pacific contemporary art, a quiet stop on the road out of the town centre."
+        "blurb": "Gallery of Samoan and Pacific contemporary art, a quiet stop on the road out of the town centre."
       }
     ]
   }
