@@ -1,5 +1,5 @@
 {
-  "about": "Lusaka (Zambia), Harare (Zimbabwe) and Maputo (Mozambique), the first cities of their countries in the dataset, added 2026-12-23 (round 22). Centres and the coordinates of every sight that has a Wikidata item come from Wikidata P625: 37 sights, 32 from the item linked to the English Wikipedia article and 5 from the item itself (Munda Wanga Environmental Park in Lusaka, and the three Maputo museums and Praça dos Heróis Moçambicanos, which have no English article); 8 sights whose Wikidata item has no P625 take the point of their OpenStreetMap object (Overpass API). www.wikidata.org and en.wikipedia.org did not resolve from this machine on 2026-12-23 (DNS gave wrong addresses and the TLS handshake to the real Wikimedia address stalled), so the Wikidata values were read from the QLever Wikidata index (https://qlever.cs.uni-freiburg.de/api/wikidata, P625, labels, descriptions and enwiki sitelinks), and the Overpass API (overpass.openstreetmap.fr) served the OpenStreetMap objects. Climate: Open-Meteo ERA5 archive at the city centre, 2015-2024. Daily costs: the tiers of an anchor city already in the dataset, scaled by the World Bank 2024 price level PA.NUS.PRVT.PP / PA.NUS.FCRF (the method of round 19; round 21 scaled by the raw PA.NUS.PRVT.PP ratio, which cannot be compared across currencies such as the metical and the rand). Zimbabwe has no 2024 price level, so Harare takes the tiers of Lusaka (factor 1.0). Sight costs, durations and closed days are editorial estimates unless stated; no closed days are set.",
+  "about": "Lusaka (Zambia), Harare (Zimbabwe) and Maputo (Mozambique), the first cities of their countries in the dataset, added 2026-12-23 (round 22). Centres and the coordinates of 35 of the 45 sights come from Wikidata P625: 30 from the item linked to the English Wikipedia article and 5 from the item itself (Munda Wanga Environmental Park in Lusaka, and the three Maputo museums and Praça dos Heróis Moçambicanos, which have no English article). The other 10 sights take the point of their OpenStreetMap object (Overpass API): 8 whose Wikidata item has no P625, and 2 where the OpenStreetMap object is the better point (Lusaka National Park, the mapped park relation that carries wikidata=Q22080882; and the National Archives of Zimbabwe, whose OpenStreetMap node on Ruth Taylor Road with the archive website is 4.5 km from the Wikidata P625 point). www.wikidata.org and en.wikipedia.org did not resolve from this machine on 2026-12-23 (DNS gave wrong addresses and the TLS handshake to the real Wikimedia address stalled), so the Wikidata values were read from the QLever Wikidata index (https://qlever.cs.uni-freiburg.de/api/wikidata, P625, labels, descriptions and enwiki sitelinks), and the Overpass API (overpass.openstreetmap.fr) served the OpenStreetMap objects. Climate: Open-Meteo ERA5 archive at the city centre, 2015-2024. Daily costs: the tiers of an anchor city already in the dataset, scaled by the World Bank 2024 price level PA.NUS.PRVT.PP / PA.NUS.FCRF (the method of round 19; round 21 scaled by the raw PA.NUS.PRVT.PP ratio, which cannot be compared across currencies such as the metical and the rand). Zimbabwe has no 2024 price level, so Harare takes the tiers of Lusaka (factor 1.0). Sight costs, durations and closed days are editorial estimates unless stated; no closed days are set.",
   "sources": {
     "wikidataIndex": {
       "endpoint": "https://qlever.cs.uni-freiburg.de/api/wikidata",
@@ -166,7 +166,7 @@
         },
         "lusaka-lusaka-national-park": {
           "coordinates": {
-            "source": "https://www.wikidata.org/wiki/Q22080882",
+            "source": "https://www.openstreetmap.org/relation/9465845",
             "retrieved": "2026-12-23"
           },
           "cost": {
@@ -311,7 +311,7 @@
         },
         "harare-national-archives-of-zimbabwe": {
           "coordinates": {
-            "source": "https://www.wikidata.org/wiki/Q2860554",
+            "source": "https://www.openstreetmap.org/node/5397707516",
             "retrieved": "2026-12-23"
           },
           "cost": {

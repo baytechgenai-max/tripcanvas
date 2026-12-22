@@ -322,8 +322,8 @@
       {
         "id": "lusaka-lusaka-national-park",
         "name": "Lusaka National Park",
-        "lat": -15.5,
-        "lon": 28.3833,
+        "lat": -15.5401,
+        "lon": 28.3891,
         "category": "nature",
         "durationHours": 4,
         "costUSD": 15,
@@ -652,8 +652,8 @@
       {
         "id": "harare-national-archives-of-zimbabwe",
         "name": "National Archives of Zimbabwe",
-        "lat": -17.7599,
-        "lon": 31.0872,
+        "lat": -17.7949,
+        "lon": 31.0639,
         "category": "museum",
         "durationHours": 1,
         "costUSD": 0,

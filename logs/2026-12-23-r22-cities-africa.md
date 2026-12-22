@@ -41,21 +41,26 @@ source record); the other 20 carry editorial estimates (`estimate`).
   descriptions and the enwiki sitelinks), the **Overpass API** (`overpass.openstreetmap.fr`;
   overpass-api.de was at capacity and kumi.systems had no database), Open-Meteo and the World
   Bank API. This is the round-21 method (Wikidata P625 of the English Wikipedia item) read
-  through the mirror; the 8 sights whose Wikidata item has no P625 take the point of their
-  OpenStreetMap object instead (the task's "or OSM when reachable").
+  through the mirror; 10 sights take the point of their OpenStreetMap object instead (the 8
+  whose Wikidata item has no P625, and 2 where the OSM object is the better point; see below).
 - **Centres:** Wikidata Q3881 Lusaka (-15.4167, 28.2833), Q3921 Harare (-17.8292, 31.0522),
   Q3889 Maputo (-25.9689, 32.5733).
-- **Sight coordinates:** 37 sights from Wikidata P625: 32 of the item linked to the English
+- **Sight coordinates:** 35 sights from Wikidata P625: 30 of the item linked to the English
   Wikipedia article, and 5 of the item itself (Munda Wanga Environmental Park in Lusaka; the
   Museu de História Natural, Museu da Revolução, Museu Nacional de Arte and Praça dos Heróis
-  Moçambicanos in Maputo have a Wikidata item and P625 but no English article); 8 from their
-  OpenStreetMap object: Lusaka
-  National Museum (way/288801150), Freedom Statue (node/1150426134), Kabwata Cultural Village
-  (way/551772102), Soweto Market (way/101226136), Kalimba Reptile Park
-  (way/157390183), Lilayi Elephant Nursery (way/591706234), Harare Gardens (node/10795058908),
-  Africa Unity Square (way/25821085). Each file point is its source point rounded to 4 decimals
-  (0 m); the verification note gives the source, the P625 or OSM point and the tolerance class
-  (400 m single site, 1 km area, 3 km large area).
+  Moçambicanos in Maputo have a Wikidata item and P625 but no English article). 10 from their
+  OpenStreetMap object: Lusaka National Museum (way/288801150), Freedom Statue
+  (node/1150426134), Kabwata Cultural Village (way/551772102), Soweto Market (way/101226136),
+  Kalimba Reptile Park (way/157390183), Lilayi Elephant Nursery (way/591706234), Harare Gardens
+  (node/10795058908), Africa Unity Square (way/25821085) — the 8 whose Wikidata item has no
+  P625 — plus Lusaka National Park (relation/9465845, the mapped park that carries
+  wikidata=Q22080882; its centre is 4.5 km from the item's P625 point, and the park is about
+  10 km across) and the National Archives of Zimbabwe (node/5397707516, on Ruth Taylor Road
+  with the archive website; the item's P625 point is 4.5 km away in Borrowdale). A cross-check
+  of every Wikidata point against the nearest similarly named OSM object found the rest within
+  830 m (the big parks and reserves) or 120 m (the rest). Each file point is its source point
+  rounded to 4 decimals (0 m); the verification note gives the source, the P625 or OSM point
+  and the tolerance class (400 m single site, 1 km area, 3 km large area).
 - **Climate:** Open-Meteo ERA5 archive at the centre, 2015-2024, the same query as round 21:
   mean daily maximum per month and mean days with at least 1 mm (count scaled to a 30.4375-day
   month). Grid elevation 1280 m (Lusaka), 1481 m (Harare), 23 m (Maputo).

@@ -101,8 +101,8 @@
     "id": "lusaka-lusaka-national-park",
     "checked": "2026-12-23",
     "status": "confirmed",
-    "source": "https://www.wikidata.org/wiki/Q22080882",
-    "note": "Wikidata Q22080882 (\"Lusaka National Park\": national park in Zambia) P625 gives -15.50000, 28.38333, about 0 m from the file point; within the 3000 m tolerance for a national park."
+    "source": "https://www.openstreetmap.org/relation/9465845",
+    "note": "OpenStreetMap relation 9465845 \"Lusaka National Park\" (leisure=nature_reserve, boundary=national_park; tagged wikidata=Q22080882) at -15.54008, 28.38914, about 0 m from the file point; within the 3000 m tolerance for a national park. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
   },
   {
     "id": "harare-national-heroes-acre",
@@ -199,8 +199,8 @@
     "id": "harare-national-archives-of-zimbabwe",
     "checked": "2026-12-23",
     "status": "confirmed",
-    "source": "https://www.wikidata.org/wiki/Q2860554",
-    "note": "Wikidata Q2860554 (\"National Archives of Zimbabwe\": Governmental historical archive in Zimbabwe) P625 gives -17.75985, 31.08724, about 0 m from the file point; within the 400 m tolerance for a single site."
+    "source": "https://www.openstreetmap.org/node/5397707516",
+    "note": "OpenStreetMap node 5397707516 \"National Archives of Zimbabwe\" (tourism=museum) at -17.79490, 31.06393, about 0 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's position. Data (c) OpenStreetMap contributors, ODbL."
   },
   {
     "id": "harare-lake-chivero-recreational-park",
