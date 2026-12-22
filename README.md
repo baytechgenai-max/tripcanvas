@@ -230,7 +230,7 @@ been recorded in a real host yet. [MP4](docs/screenshots/demo-clip.mp4); remake 
 `scripts/record-clip.mjs` and `scripts/cut-clip.sh`._
 
 
-The travel side is honest about its size: 181 cities and 2528 sights, of which 2450 are checked
+The travel side is honest about its size: 183 cities and 2558 sights, of which 2480 are checked
 against a source, and all 120 of its train connections timed from a published journey time; the
 rest are estimates (see [About the data](#about-the-data)).
 
@@ -241,7 +241,7 @@ rest are estimates (see [About the data](#about-the-data)).
   standard, made for hosts that support MCP Apps. So far the view has been tested in the official
   `AppBridge` in headless Chrome (see [the check](#check-your-mcp-app-in-one-command)) and run by a robot in MCP
   Inspector and Open WebUI; not yet in Claude, ChatGPT or VS Code.
-- **Zero setup.** 181 cities and 2528 points of interest ship in the repo as plain JSON. Nothing to
+- **Zero setup.** 183 cities and 2558 points of interest ship in the repo as plain JSON. Nothing to
   sign up for, nothing to rate-limit.
 - **The UI talks back.** Switch budget tier, pace or how you travel between cities (train or the
   quickest way), add or drop a day in a city, remove a stop, or filter destinations, and the view
@@ -543,7 +543,7 @@ Be aware of what this dataset is:
   bookable inventory.
 - The first version of the dataset was drafted with AI assistance. It passes automated checks and
   every coordinate sits on land, but it is **not yet verified line by line by people who know each
-  city**. Coordinates and closing days are being checked against outside sources: **2450 of 2528
+  city**. Coordinates and closing days are being checked against outside sources: **2480 of 2558
   sights (97%)** are checked so far, `npm run verification` prints the current coverage, and
   `data/verification/` holds a source per checked sight. The other sights ship as **estimates**.
 - The 20 cities added on 2026-12-21 (the Balkans, the Nordic and Baltic capitals, Berlin, Krakow,
@@ -567,8 +567,7 @@ Be aware of what this dataset is:
 - Moscow, the first city of Russia, was added on 2026-12-22 ([data/sources/](data/sources/2026-12-22-r21-cities.json), [log](logs/2026-12-22-r21-cities.md)): its centre and every sight's coordinates come from Wikidata P625 of the item linked to the English Wikipedia article, its climate from Open-Meteo ERA5, and its daily costs are Belgrade's tiers scaled by the World Bank 2024 price level; all 16 sight prices are estimates or free public places.
 - Tehran and Isfahan (Iran) and Baghdad (Iraq), the first cities of their countries, were added on 2026-12-23 ([data/sources/](data/sources/2026-12-23-r22-cities-asia.json), [log](logs/2026-12-23-r22-cities-asia.md)): 45 sights, each with its centre and coordinates from Wikidata P625 of the item linked to the English Wikipedia article, climate from Open-Meteo ERA5, and daily costs anchored to Belgrade's tiers scaled by the World Bank 2024 price level (for Iraq, price level 0.430 against Serbia's 0.467, factor 0.92; for Iran the official exchange rate makes that ratio unusable, so Tehran and Isfahan use an editorial factor of 0.70, stated in the source record). All 45 sight prices are estimates or free public places.
 - Lusaka (Zambia), Harare (Zimbabwe) and Maputo (Mozambique), the first cities of their countries, were added on 2026-12-23 ([data/sources/](data/sources/2026-12-23-r22-cities-africa.json), [log](logs/2026-12-23-r22-cities-africa.md)): 15 sights each; 35 sights' coordinates come from Wikidata P625 and 10 from their OpenStreetMap object (8 whose Wikidata item has no P625, plus Lusaka National Park and the National Archives of Zimbabwe), its climate from Open-Meteo ERA5, and its daily costs are an anchor city's tiers scaled by the World Bank 2024 price level (Harare takes Lusaka's tiers, as Zimbabwe has no 2024 value); all 45 sight prices are estimates or free public places.
-- Train times come from a small graph of direct services. All 120 of its links take the fastest
-- Train times come from a small graph of direct services. All 120 of its links take the fastest
+- San Juan, Puerto Rico and Managua, Nicaragua were added on 2026-12-23, each the first city of its country ([data/sources/](data/sources/2026-12-23-r22-cities-americas.json), [log](logs/2026-12-23-r22-cities-americas.md)): their centres and every sight's coordinates come from OpenStreetMap objects (Overpass API), their climate from Open-Meteo ERA5, and their daily costs are anchor-city tiers scaled by the World Bank price level (San Juan from Miami at 0.897, Puerto Rico's latest published value, 2021; Managua from San Salvador at 0.774, 2024); all 30 sight prices are estimates or free public places. Caracas, Venezuela was screened and left out because the World Bank has no Venezuelan price level.
 - Train times come from a small graph of direct services. All 120 of its links take the fastest
   regular service's time from a published source (Wikivoyage, Wikipedia or Seat61, at a recorded
   page revision or date, or, for the Swiss links no guide times, the official Swiss timetable
