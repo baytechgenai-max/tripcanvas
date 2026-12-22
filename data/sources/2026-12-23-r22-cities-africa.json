@@ -1,0 +1,487 @@
+{
+  "about": "Lusaka (Zambia), Harare (Zimbabwe) and Maputo (Mozambique), the first cities of their countries in the dataset, added 2026-12-23 (round 22). Centres and the coordinates of every sight that has a Wikidata item come from Wikidata P625 of the English Wikipedia item (or of the item itself where it has no English article); 8 sights whose Wikidata item has no P625 take the point of their OpenStreetMap object (Overpass API). www.wikidata.org and en.wikipedia.org did not resolve from this machine on 2026-12-23 (DNS gave wrong addresses and the TLS handshake to the real Wikimedia address stalled), so the Wikidata values were read from the QLever Wikidata index (https://qlever.cs.uni-freiburg.de/api/wikidata, P625, labels, descriptions and enwiki sitelinks), and the Overpass API (overpass.openstreetmap.fr) served the OpenStreetMap objects. Climate: Open-Meteo ERA5 archive at the city centre, 2015-2024. Daily costs: the tiers of an anchor city already in the dataset, scaled by the World Bank 2024 price level PA.NUS.PRVT.PP / PA.NUS.FCRF (the method of round 19; round 21 scaled by the raw PA.NUS.PRVT.PP ratio, which cannot be compared across currencies such as the metical and the rand). Zimbabwe has no 2024 price level, so Harare takes the tiers of Lusaka (factor 1.0). Sight costs, durations and closed days are editorial estimates unless stated; no closed days are set.",
+  "sources": {
+    "wikidataIndex": {
+      "endpoint": "https://qlever.cs.uni-freiburg.de/api/wikidata",
+      "retrieved": "2026-12-23",
+      "note": "Mirror of Wikidata; P625, rdfs:label, schema:description and the enwiki sitelinks were read here."
+    },
+    "openstreetmap": {
+      "endpoint": "https://overpass.openstreetmap.fr/api/interpreter",
+      "retrieved": "2026-12-23",
+      "note": "OpenStreetMap data (c) OpenStreetMap contributors, ODbL. Used for the point of sights whose Wikidata item has no P625."
+    },
+    "worldBank": {
+      "endpoint": "https://api.worldbank.org/v2/country/ZMB;ZWE;MOZ;ZAF;NAM/indicator/PA.NUS.PRVT.PP?format=json&date=2024",
+      "retrieved": "2026-12-23"
+    }
+  },
+  "leftOut": [
+    "Livingstone, Luanda and Gaborone: screened as candidates, not added this round (Livingstone has few sights with Wikipedia articles; the round added three capitals instead).",
+    "Sights with neither a Wikidata P625 nor an OpenStreetMap object were left out, e.g. the Playhouse in Lusaka."
+  ],
+  "cities": {
+    "lusaka": {
+      "centre": {
+        "source": "https://www.wikidata.org/wiki/Q3881",
+        "retrieved": "2026-12-23"
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-15.4167&longitude=28.2833&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-23",
+        "gridElevationM": 1280,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "windhoek",
+        "factor": 0.724,
+        "note": "Windhoek tiers scaled by the World Bank 2024 price level (PA.NUS.PRVT.PP / PA.NUS.FCRF): Zambia 0.28917 / Namibia 0.39944 = 0.724."
+      },
+      "sights": {
+        "lusaka-lusaka-national-museum": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/288801150",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "lusaka-freedom-statue": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/1150426134",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "lusaka-embassy-park-presidential-burial-site": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q107337223",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "lusaka-chilenje-house-394": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q17007582",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "lusaka-cathedral-of-the-holy-cross": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q8342874",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "lusaka-child-jesus-cathedral": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q16565887",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "lusaka-cairo-road": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q5017786",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "lusaka-national-archives-of-zambia": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q16918871",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "lusaka-oliver-tambo-heritage-house": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q125217099",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "lusaka-kabwata-cultural-village": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/551772102",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "lusaka-soweto-market": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/101226136",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "lusaka-kalimba-reptile-park": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/157390183",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "lusaka-munda-wanga-botanical-gardens": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q59551749",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "lusaka-lilayi-elephant-nursery": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/591706234",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "lusaka-lusaka-national-park": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q22080882",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        }
+      }
+    },
+    "harare": {
+      "centre": {
+        "source": "https://www.wikidata.org/wiki/Q3921",
+        "retrieved": "2026-12-23"
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-17.8292&longitude=31.0522&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-23",
+        "gridElevationM": 1481,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "lusaka",
+        "factor": 1,
+        "note": "Zimbabwe has no 2024 World Bank price level (PA.NUS.PRVT.PP stops in 2021, at the height of hyperinflation), so Harare takes the tiers of Lusaka, the nearest city in the dataset (factor 1.0)."
+      },
+      "sights": {
+        "harare-national-heroes-acre": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q6973056",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "harare-national-gallery-of-zimbabwe": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q4113712",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "harare-zimbabwe-museum-of-human-sciences": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q8071996",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "harare-eastgate-centre": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q1278256",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "harare-sacred-heart-cathedral": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q23754273",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "harare-cathedral-of-st-mary-and-all-saints": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q28147101",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "harare-africa-unity-square": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/25821085",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "harare-harare-gardens": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/10795058908",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "harare-national-botanic-garden": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q6971101",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "harare-mukuvisi-woodlands": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q31960760",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "harare-chapungu-sculpture-park": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q507403",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "harare-balancing-rocks": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q4850004",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "harare-mbare-musika": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q6799631",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "harare-national-archives-of-zimbabwe": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q2860554",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "harare-lake-chivero-recreational-park": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q6475323",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        }
+      }
+    },
+    "maputo": {
+      "centre": {
+        "source": "https://www.wikidata.org/wiki/Q3889",
+        "retrieved": "2026-12-23"
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-25.9689&longitude=32.5733&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-23",
+        "gridElevationM": 23,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "cape-town",
+        "factor": 0.934,
+        "note": "Cape Town tiers scaled by the World Bank 2024 price level (PA.NUS.PRVT.PP / PA.NUS.FCRF): Mozambique 0.39263 / South Africa 0.42021 = 0.934."
+      },
+      "sights": {
+        "maputo-maputo-central-railway-station": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q2672929",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "maputo-fort-nossa-senhora-da-conceicao": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q10283622",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "maputo-cathedral-of-our-lady-of-the-immaculate-conception": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q127722",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "maputo-casa-de-ferro": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q9698289",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "maputo-praca-da-independencia": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q18638923",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "maputo-maputo-city-hall": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q10270271",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "maputo-maputo-central-market": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q18070776",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "maputo-museu-de-historia-natural": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q2944171",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "maputo-tunduru-gardens": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q7852917",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "maputo-museu-da-revolucao": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q27941743",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "maputo-museu-nacional-de-arte": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q27941729",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "maputo-vila-algarve": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q17276617",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "maputo-maputo-katembe-bridge": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q19275941",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "maputo-praca-dos-herois-mocambicanos": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q21222207",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "maputo-inhaca-island": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q2306773",
+            "retrieved": "2026-12-23"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        }
+      }
+    }
+  }
+}

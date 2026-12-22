@@ -1,0 +1,317 @@
+[
+  {
+    "id": "lusaka-lusaka-national-museum",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/288801150",
+    "note": "OpenStreetMap way 288801150 \"Lusaka National Museum\" (tourism=museum; tagged wikidata=Q3267774) at -15.42189, 28.29133, about 0 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "lusaka-freedom-statue",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/1150426134",
+    "note": "OpenStreetMap node 1150426134 \"Freedom Statue\" (historic=memorial) at -15.42293, 28.29043, about 0 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's position. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "lusaka-embassy-park-presidential-burial-site",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q107337223",
+    "note": "Wikidata Q107337223 (\"Embassy Park\": The first official burial and memorial site for Zambian Presidents) P625 gives -15.42161, 28.30951, about 0 m from the file point; within the 1000 m tolerance for a memorial park."
+  },
+  {
+    "id": "lusaka-chilenje-house-394",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q17007582",
+    "note": "Wikidata Q17007582 (\"Chilenje House 394\": historic house museum in Lusaka, Zambia) P625 gives -15.44397, 28.33229, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lusaka-cathedral-of-the-holy-cross",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q8342874",
+    "note": "Wikidata Q8342874 (\"Cathedral of the Holy Cross, Lusaka\": anglican cathedral in Lusaka, Zambia) P625 gives -15.41880, 28.30370, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lusaka-child-jesus-cathedral",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q16565887",
+    "note": "Wikidata Q16565887 (\"Child Jesus Cathedral\": building in Zambia) P625 gives -15.41391, 28.31520, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lusaka-cairo-road",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q5017786",
+    "note": "Wikidata Q5017786 (\"Cairo Road\": main thoroughfare of Lusaka, Zambia and the principal business, retail and services centre of the city) P625 gives -15.41661, 28.28168, about 0 m from the file point; within the 1000 m tolerance for a street."
+  },
+  {
+    "id": "lusaka-national-archives-of-zambia",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q16918871",
+    "note": "Wikidata Q16918871 (\"National Archives of Zambia\": Archival Institution in Zambia) P625 gives -15.42661, 28.31021, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lusaka-oliver-tambo-heritage-house",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q125217099",
+    "note": "Wikidata Q125217099 (\"Oliver Tambo Heritage House\": national monument and museum in Lusaka, Zambia) P625 gives -15.37355, 28.39173, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lusaka-kabwata-cultural-village",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/551772102",
+    "note": "OpenStreetMap way 551772102 \"Kabwata Cultural Village\" (tourism=attraction, amenity=arts_centre) at -15.43288, 28.30491, about 0 m from the file point; within the 1000 m tolerance for a village complex. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "lusaka-soweto-market",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/101226136",
+    "note": "OpenStreetMap way 101226136 \"New Soweto Market\" (amenity=marketplace) at -15.42128, 28.27286, about 0 m from the file point; within the 1000 m tolerance for a market. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "lusaka-kalimba-reptile-park",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/157390183",
+    "note": "OpenStreetMap way 157390183 \"Kalimba Reptile Park\" (tourism=zoo) at -15.30251, 28.36307, about 0 m from the file point; within the 1000 m tolerance for a park. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "lusaka-munda-wanga-botanical-gardens",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q59551749",
+    "note": "Wikidata Q59551749 (\"Munda Wanga Environmental Park\": animal park & a wildlife sanctuary) P625 gives -15.56129, 28.27184, about 0 m from the file point; within the 1000 m tolerance for a park."
+  },
+  {
+    "id": "lusaka-lilayi-elephant-nursery",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/591706234",
+    "note": "OpenStreetMap way 591706234 \"Lilayi Elephant Sanctuary\" (tourism=zoo) at -15.52951, 28.31117, about 0 m from the file point; within the 1000 m tolerance for a sanctuary. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "lusaka-lusaka-national-park",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q22080882",
+    "note": "Wikidata Q22080882 (\"Lusaka National Park\": national park in Zambia) P625 gives -15.50000, 28.38333, about 0 m from the file point; within the 3000 m tolerance for a national park."
+  },
+  {
+    "id": "harare-national-heroes-acre",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q6973056",
+    "note": "Wikidata Q6973056 (\"National Heroes Acre\": cemetery in Zimbabwe) P625 gives -17.83444, 30.98722, about 0 m from the file point; within the 1000 m tolerance for a memorial cemetery."
+  },
+  {
+    "id": "harare-national-gallery-of-zimbabwe",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q4113712",
+    "note": "Wikidata Q4113712 (\"National Gallery of Zimbabwe\": contemporary art museum) P625 gives -17.82530, 31.04890, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "harare-zimbabwe-museum-of-human-sciences",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q8071996",
+    "note": "Wikidata Q8071996 (\"Zimbabwe Museum of Human Sciences\": anthropology and archaeology museum in Harare, Zimbabwe) P625 gives -17.83250, 31.03890, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "harare-eastgate-centre",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1278256",
+    "note": "Wikidata Q1278256 (\"Eastgate Centre, Harare\": Zimbabwean shopping and office building) P625 gives -17.83150, 31.05258, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "harare-sacred-heart-cathedral",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q23754273",
+    "note": "Wikidata Q23754273 (\"Sacred Heart Cathedral, Harare\": church in Harare, Zimbabwe) P625 gives -17.82100, 31.05320, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "harare-cathedral-of-st-mary-and-all-saints",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q28147101",
+    "note": "Wikidata Q28147101 (\"cathedral of St Mary and All Saints, Harare\": church in Harare, Zimbabwe) P625 gives -17.82800, 31.05120, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "harare-africa-unity-square",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/25821085",
+    "note": "OpenStreetMap way 25821085 \"Africa Unity Square\" (leisure=park) at -17.82932, 31.05203, about 0 m from the file point; within the 1000 m tolerance for a square. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "harare-harare-gardens",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/10795058908",
+    "note": "OpenStreetMap node 10795058908 \"Harare Gardens\" (leisure=garden) at -17.82406, 31.04676, about 0 m from the file point; within the 1000 m tolerance for a park. The point is the OSM object's position. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "harare-national-botanic-garden",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q6971101",
+    "note": "Wikidata Q6971101 (\"National Botanic Garden\": botanical garden in Harare, Zimbabwe) P625 gives -17.80167, 31.05083, about 0 m from the file point; within the 1000 m tolerance for a botanic garden."
+  },
+  {
+    "id": "harare-mukuvisi-woodlands",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q31960760",
+    "note": "Wikidata Q31960760 (\"Mukuvisi Woodlands\": nature reserve in Harare, Zimbabwe) P625 gives -17.84306, 31.09500, about 0 m from the file point; within the 1000 m tolerance for a nature reserve."
+  },
+  {
+    "id": "harare-chapungu-sculpture-park",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q507403",
+    "note": "Wikidata Q507403 (\"Chapungu Sculpture Park\": sculpture garden) P625 gives -17.84369, 31.12084, about 0 m from the file point; within the 1000 m tolerance for a sculpture park."
+  },
+  {
+    "id": "harare-balancing-rocks",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q4850004",
+    "note": "Wikidata Q4850004 (\"Balancing Rocks\": Prominent igneous rock features in various parts of Zimbabwe) P625 gives -17.88700, 31.13090, about 0 m from the file point; within the 1000 m tolerance for a rock formation site."
+  },
+  {
+    "id": "harare-mbare-musika",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q6799631",
+    "note": "Wikidata Q6799631 (\"Mbare Musika\") P625 gives -17.85778, 31.03861, about 0 m from the file point; within the 1000 m tolerance for a market."
+  },
+  {
+    "id": "harare-national-archives-of-zimbabwe",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2860554",
+    "note": "Wikidata Q2860554 (\"National Archives of Zimbabwe\": Governmental historical archive in Zimbabwe) P625 gives -17.75985, 31.08724, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "harare-lake-chivero-recreational-park",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q6475323",
+    "note": "Wikidata Q6475323 (\"Lake Chivero Recreational Park\": protected area in Zimbabwe) P625 gives -17.91167, 30.78750, about 0 m from the file point; within the 3000 m tolerance for a recreational park on a lake."
+  },
+  {
+    "id": "maputo-maputo-central-railway-station",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2672929",
+    "note": "Wikidata Q2672929 (\"Maputo Railway Station\": railway station in Mozambique) P625 gives -25.97100, 32.56440, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "maputo-fort-nossa-senhora-da-conceicao",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q10283622",
+    "note": "Wikidata Q10283622 (\"Maputo Fortress\": fortress in Maputo, Mozambique) P625 gives -25.97493, 32.57066, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "maputo-cathedral-of-our-lady-of-the-immaculate-conception",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q127722",
+    "note": "Wikidata Q127722 (\"Cathedral of Our Lady of the Immaculate Conception\": cathedral in Maputo, Mozambique) P625 gives -25.96900, 32.57500, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "maputo-casa-de-ferro",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q9698289",
+    "note": "Wikidata Q9698289 (\"Casa de Ferro\": building in Maputo) P625 gives -25.97049, 32.57289, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "maputo-praca-da-independencia",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q18638923",
+    "note": "Wikidata Q18638923 (\"Praça da Independência (Maputo)\": square in Maputo, Mozambique) P625 gives -25.96932, 32.57334, about 0 m from the file point; within the 1000 m tolerance for a square."
+  },
+  {
+    "id": "maputo-maputo-city-hall",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q10270271",
+    "note": "Wikidata Q10270271 (\"Maputo City Hall\": building in Mozambique) P625 gives -25.96817, 32.57380, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "maputo-maputo-central-market",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q18070776",
+    "note": "Wikidata Q18070776 (\"Mercado Municipal (Maputo)\": market in Maputo, Mozambique) P625 gives -25.97079, 32.56886, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "maputo-museu-de-historia-natural",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2944171",
+    "note": "Wikidata Q2944171 (\"Natural History Museum of Mozambique\": natural history museum in Maputo, Mozambique) P625 gives -25.97731, 32.58689, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "maputo-tunduru-gardens",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q7852917",
+    "note": "Wikidata Q7852917 (\"Tunduru Gardens\": park in Maputo, Mozambique) P625 gives -25.97160, 32.57390, about 0 m from the file point; within the 1000 m tolerance for a park."
+  },
+  {
+    "id": "maputo-museu-da-revolucao",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q27941743",
+    "note": "Wikidata Q27941743 (\"Revolution Museum\": museum in Maputo) P625 gives -25.96276, 32.56767, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "maputo-museu-nacional-de-arte",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q27941729",
+    "note": "Wikidata Q27941729 (\"National Museum of Art of Mozambique\": museum in Maputo) P625 gives -25.96677, 32.57178, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "maputo-vila-algarve",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q17276617",
+    "note": "Wikidata Q17276617 (\"Vila Algarve\": building in Maputo, Mozambique) P625 gives -25.97389, 32.59100, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "maputo-maputo-katembe-bridge",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q19275941",
+    "note": "Wikidata Q19275941 (\"Maputo–Catembe Bridge\": bridge in Mozambique) P625 gives -25.97301, 32.55708, about 0 m from the file point; within the 3000 m tolerance for a bridge across the bay."
+  },
+  {
+    "id": "maputo-praca-dos-herois-mocambicanos",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q21222207",
+    "note": "Wikidata Q21222207 (\"Praça dos Heróis Moçambicanos\") P625 gives -25.93364, 32.57939, about 0 m from the file point; within the 1000 m tolerance for a square."
+  },
+  {
+    "id": "maputo-inhaca-island",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2306773",
+    "note": "Wikidata Q2306773 (\"Inhaca\": island in Mozambique) P625 gives -26.01667, 32.95000, about 0 m from the file point; within the 3000 m tolerance for an island."
+  }
+]

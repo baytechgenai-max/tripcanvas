@@ -1,0 +1,1039 @@
+[
+  {
+    "id": "lusaka",
+    "name": "Lusaka",
+    "aliases": [
+      "Zambia"
+    ],
+    "country": "Zambia",
+    "countryCode": "ZM",
+    "region": "africa",
+    "lat": -15.4167,
+    "lon": 28.2833,
+    "timezone": "Africa/Lusaka",
+    "currency": "ZMW",
+    "languages": [
+      "English",
+      "Nyanja",
+      "Bemba"
+    ],
+    "airport": "LUN",
+    "tagline": "Zambia's capital and gateway to the bush: museums, markets and leafy avenues near the parks.",
+    "tags": [
+      "city",
+      "culture",
+      "history",
+      "nature",
+      "wildlife",
+      "food"
+    ],
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "climate": {
+      "avgHighC": [
+        25,
+        26,
+        26,
+        25,
+        24,
+        22,
+        22,
+        26,
+        29,
+        31,
+        30,
+        28
+      ],
+      "rainyDays": [
+        24,
+        23,
+        15,
+        7,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        13,
+        19
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 28,
+        "food": 14,
+        "transport": 6,
+        "activities": 10
+      },
+      "mid": {
+        "stay": 76,
+        "food": 31,
+        "transport": 14,
+        "activities": 28
+      },
+      "luxury": {
+        "stay": 275,
+        "food": 83,
+        "transport": 41,
+        "activities": 83
+      }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      {
+        "id": "lusaka-lusaka-national-museum",
+        "name": "Lusaka National Museum",
+        "lat": -15.4219,
+        "lon": 28.2913,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture",
+          "art"
+        ],
+        "neighborhood": "Cathedral Hill",
+        "blurb": "National museum with exhibits on Zambia's history, ethnography and contemporary art."
+      },
+      {
+        "id": "lusaka-freedom-statue",
+        "name": "Freedom Statue",
+        "lat": -15.4229,
+        "lon": 28.2904,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "city",
+          "photography"
+        ],
+        "neighborhood": "City Centre",
+        "blurb": "Bronze statue of a man breaking his chains, unveiled in 1974 as a symbol of Zambia's independence."
+      },
+      {
+        "id": "lusaka-embassy-park-presidential-burial-site",
+        "name": "Embassy Park Presidential Burial Site",
+        "lat": -15.4216,
+        "lon": 28.3095,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "city"
+        ],
+        "neighborhood": "Cathedral Hill",
+        "blurb": "Memorial park holding the mausoleums of presidents Kenneth Kaunda, Levy Mwanawasa, Michael Sata and Frederick Chiluba."
+      },
+      {
+        "id": "lusaka-chilenje-house-394",
+        "name": "Chilenje House 394",
+        "lat": -15.444,
+        "lon": 28.3323,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 1,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Chilenje",
+        "blurb": "Small house where Kenneth Kaunda lived in the early 1960s while leading the independence campaign; now a museum."
+      },
+      {
+        "id": "lusaka-cathedral-of-the-holy-cross",
+        "name": "Cathedral of the Holy Cross",
+        "lat": -15.4188,
+        "lon": 28.3037,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Cathedral Hill",
+        "blurb": "Anglican cathedral on Cathedral Hill, with a tall concrete cross and a quiet garden."
+      },
+      {
+        "id": "lusaka-child-jesus-cathedral",
+        "name": "Child Jesus Cathedral",
+        "lat": -15.4139,
+        "lon": 28.3152,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Ridgeway",
+        "blurb": "Catholic cathedral on the Ridgeway, the seat of the Archdiocese of Lusaka."
+      },
+      {
+        "id": "lusaka-cairo-road",
+        "name": "Cairo Road",
+        "lat": -15.4166,
+        "lon": 28.2817,
+        "category": "neighborhood",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "city",
+          "shopping"
+        ],
+        "neighborhood": "City Centre",
+        "blurb": "The city's main commercial street, lined with shops, banks and high-rises and busy from dawn to dusk."
+      },
+      {
+        "id": "lusaka-national-archives-of-zambia",
+        "name": "National Archives of Zambia",
+        "lat": -15.4266,
+        "lon": 28.3102,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Ridgeway",
+        "blurb": "Government archive with colonial-era records, newspapers and maps on Zambia's path to independence."
+      },
+      {
+        "id": "lusaka-oliver-tambo-heritage-house",
+        "name": "Oliver Tambo Heritage House",
+        "lat": -15.3736,
+        "lon": 28.3917,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 1,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Chelston",
+        "blurb": "Former home of the ANC president in exile, a national monument with a small museum on the anti-apartheid struggle."
+      },
+      {
+        "id": "lusaka-kabwata-cultural-village",
+        "name": "Kabwata Cultural Village",
+        "lat": -15.4329,
+        "lon": 28.3049,
+        "category": "experience",
+        "durationHours": 1.5,
+        "costUSD": 2,
+        "bestTime": "afternoon",
+        "tags": [
+          "culture",
+          "art",
+          "shopping"
+        ],
+        "neighborhood": "Kabwata",
+        "blurb": "Cluster of thatched huts where craftspeople carve, weave and sell woodwork, drums and textiles."
+      },
+      {
+        "id": "lusaka-soweto-market",
+        "name": "Soweto Market",
+        "lat": -15.4213,
+        "lon": 28.2729,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "shopping",
+          "culture"
+        ],
+        "neighborhood": "City Centre",
+        "blurb": "Sprawling produce market west of the centre: vegetables, dried fish, second-hand clothes and street food."
+      },
+      {
+        "id": "lusaka-kalimba-reptile-park",
+        "name": "Kalimba Reptile Park",
+        "lat": -15.3025,
+        "lon": 28.3631,
+        "category": "nature",
+        "durationHours": 2,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "wildlife",
+          "family",
+          "nature"
+        ],
+        "neighborhood": "Ngwerere",
+        "blurb": "Family park north of the city with crocodiles, snakes and tortoises, and a chance to feed the crocodiles."
+      },
+      {
+        "id": "lusaka-munda-wanga-botanical-gardens",
+        "name": "Munda Wanga Botanical Gardens",
+        "lat": -15.5613,
+        "lon": 28.2718,
+        "category": "nature",
+        "durationHours": 2.5,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "wildlife",
+          "family"
+        ],
+        "neighborhood": "Chilanga",
+        "blurb": "Botanical garden and wildlife park south of town, with shaded lawns, a small zoo and rescued animals."
+      },
+      {
+        "id": "lusaka-lilayi-elephant-nursery",
+        "name": "Lilayi Elephant Nursery",
+        "lat": -15.5295,
+        "lon": 28.3112,
+        "category": "nature",
+        "durationHours": 2,
+        "costUSD": 10,
+        "bestTime": "morning",
+        "tags": [
+          "wildlife",
+          "family",
+          "nature"
+        ],
+        "neighborhood": "Lilayi",
+        "blurb": "Sanctuary for orphaned elephant calves on a game ranch south of Lusaka; visits are by booked tour."
+      },
+      {
+        "id": "lusaka-lusaka-national-park",
+        "name": "Lusaka National Park",
+        "lat": -15.5,
+        "lon": 28.3833,
+        "category": "nature",
+        "durationHours": 4,
+        "costUSD": 15,
+        "bestTime": "morning",
+        "tags": [
+          "wildlife",
+          "nature",
+          "adventure"
+        ],
+        "neighborhood": "Lusaka National Park",
+        "blurb": "Quiet national park on the city's edge with giraffes, zebras, antelopes and birdlife on open miombo woodland."
+      }
+    ],
+    "tips": [
+      "The airport is 25 km east of the centre; taxis and ride-hailing apps are the usual way in, and traffic peaks around 07:00-09:00 and 16:00-18:00.",
+      "The dry season from May to October is coolest from June to August; the rains from November to April turn dirt roads to mud.",
+      "Bring small kwacha notes for markets and minibuses; cards work in malls and most hotels.",
+      "Malaria is present year-round: take prophylaxis and repellent, especially on trips out to the parks."
+    ]
+  },
+  {
+    "id": "harare",
+    "name": "Harare",
+    "aliases": [
+      "Zimbabwe",
+      "Salisbury"
+    ],
+    "country": "Zimbabwe",
+    "countryCode": "ZW",
+    "region": "africa",
+    "lat": -17.8292,
+    "lon": 31.0522,
+    "timezone": "Africa/Harare",
+    "currency": "ZWG",
+    "languages": [
+      "English",
+      "Shona",
+      "Ndebele"
+    ],
+    "airport": "HRE",
+    "tagline": "Zimbabwe's jacaranda-shaded capital of galleries, gardens and wide colonial-era avenues.",
+    "tags": [
+      "city",
+      "culture",
+      "art",
+      "history",
+      "nature"
+    ],
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "climate": {
+      "avgHighC": [
+        25,
+        25,
+        25,
+        24,
+        23,
+        21,
+        21,
+        24,
+        27,
+        29,
+        28,
+        27
+      ],
+      "rainyDays": [
+        21,
+        18,
+        11,
+        7,
+        1,
+        0,
+        1,
+        0,
+        1,
+        3,
+        13,
+        16
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 28,
+        "food": 14,
+        "transport": 6,
+        "activities": 10
+      },
+      "mid": {
+        "stay": 76,
+        "food": 31,
+        "transport": 14,
+        "activities": 28
+      },
+      "luxury": {
+        "stay": 275,
+        "food": 83,
+        "transport": 41,
+        "activities": 83
+      }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      {
+        "id": "harare-national-heroes-acre",
+        "name": "National Heroes' Acre",
+        "lat": -17.8344,
+        "lon": 30.9872,
+        "category": "landmark",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "city"
+        ],
+        "neighborhood": "Westlea",
+        "blurb": "Hilltop memorial and cemetery for Zimbabwe's national heroes, with a towering monument and broad city views."
+      },
+      {
+        "id": "harare-national-gallery-of-zimbabwe",
+        "name": "National Gallery of Zimbabwe",
+        "lat": -17.8253,
+        "lon": 31.0489,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 1,
+        "bestTime": "morning",
+        "tags": [
+          "art",
+          "culture"
+        ],
+        "neighborhood": "City Centre",
+        "blurb": "Contemporary art gallery in Harare Gardens showing Zimbabwean painting, sculpture and travelling exhibitions."
+      },
+      {
+        "id": "harare-zimbabwe-museum-of-human-sciences",
+        "name": "Zimbabwe Museum of Human Sciences",
+        "lat": -17.8325,
+        "lon": 31.0389,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 1,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture",
+          "family"
+        ],
+        "neighborhood": "City Centre",
+        "blurb": "Museum of archaeology, ethnography and natural history, with a walk-through of Zimbabwe's past."
+      },
+      {
+        "id": "harare-eastgate-centre",
+        "name": "Eastgate Centre",
+        "lat": -17.8315,
+        "lon": 31.0526,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "architecture",
+          "shopping",
+          "city"
+        ],
+        "neighborhood": "City Centre",
+        "blurb": "Office and shopping complex of 1996 that cools itself with natural ventilation, a landmark of green architecture."
+      },
+      {
+        "id": "harare-sacred-heart-cathedral",
+        "name": "Sacred Heart Cathedral",
+        "lat": -17.821,
+        "lon": 31.0532,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "City Centre",
+        "blurb": "Catholic cathedral on Fourth Street, a quiet red-brick landmark with a tall bell tower and cool interior."
+      },
+      {
+        "id": "harare-cathedral-of-st-mary-and-all-saints",
+        "name": "Cathedral of St Mary and All Saints",
+        "lat": -17.828,
+        "lon": 31.0512,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "City Centre",
+        "blurb": "Anglican cathedral beside Africa Unity Square, with stained glass and a tall tower."
+      },
+      {
+        "id": "harare-africa-unity-square",
+        "name": "Africa Unity Square",
+        "lat": -17.8293,
+        "lon": 31.052,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "city",
+          "photography",
+          "history"
+        ],
+        "neighborhood": "City Centre",
+        "blurb": "Shaded public square at the heart of the city, with jacarandas, lawns and the cathedral at its edge."
+      },
+      {
+        "id": "harare-harare-gardens",
+        "name": "Harare Gardens",
+        "lat": -17.8241,
+        "lon": 31.0468,
+        "category": "nature",
+        "durationHours": 1,
+        "costUSD": 1,
+        "bestTime": "afternoon",
+        "tags": [
+          "nature",
+          "city",
+          "family"
+        ],
+        "neighborhood": "City Centre",
+        "blurb": "Old city gardens beside the National Gallery, with lawns, a pond, a playground and shaded paths."
+      },
+      {
+        "id": "harare-national-botanic-garden",
+        "name": "National Botanic Garden",
+        "lat": -17.8017,
+        "lon": 31.0508,
+        "category": "nature",
+        "durationHours": 1.5,
+        "costUSD": 1,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "family",
+          "photography"
+        ],
+        "neighborhood": "Avondale",
+        "blurb": "Botanic garden of indigenous woodland and cycads, a quiet green space north of the centre."
+      },
+      {
+        "id": "harare-mukuvisi-woodlands",
+        "name": "Mukuvisi Woodlands",
+        "lat": -17.8431,
+        "lon": 31.095,
+        "category": "nature",
+        "durationHours": 2.5,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "wildlife",
+          "family"
+        ],
+        "neighborhood": "Eastlea",
+        "blurb": "Nature reserve within the city with walking trails, birdlife, giraffes and zebras; guided walks are offered."
+      },
+      {
+        "id": "harare-chapungu-sculpture-park",
+        "name": "Chapungu Sculpture Park",
+        "lat": -17.8437,
+        "lon": 31.1208,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "art",
+          "culture"
+        ],
+        "neighborhood": "Msasa Park",
+        "blurb": "Open-air gallery of large Shona stone sculptures set among lawns and trees on the city's eastern edge."
+      },
+      {
+        "id": "harare-balancing-rocks",
+        "name": "Balancing Rocks",
+        "lat": -17.887,
+        "lon": 31.1309,
+        "category": "nature",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "photography"
+        ],
+        "neighborhood": "Epworth",
+        "blurb": "Pile of huge granite boulders balanced on one another, a national symbol and the design on the banknotes."
+      },
+      {
+        "id": "harare-mbare-musika",
+        "name": "Mbare Musika",
+        "lat": -17.8578,
+        "lon": 31.0386,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "shopping",
+          "culture"
+        ],
+        "neighborhood": "Mbare",
+        "blurb": "Busy market in Mbare where farmers sell fruit, vegetables and dried foods; a good place for people-watching."
+      },
+      {
+        "id": "harare-national-archives-of-zimbabwe",
+        "name": "National Archives of Zimbabwe",
+        "lat": -17.7599,
+        "lon": 31.0872,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Alexandra Park",
+        "blurb": "National archive holding colonial-era records, photographs and newspapers, with a reading room open to visitors."
+      },
+      {
+        "id": "harare-lake-chivero-recreational-park",
+        "name": "Lake Chivero Recreational Park",
+        "lat": -17.9117,
+        "lon": 30.7875,
+        "category": "nature",
+        "durationHours": 3,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "wildlife",
+          "family"
+        ],
+        "neighborhood": "Lake Chivero",
+        "blurb": "Recreational park on Lake Chivero's shore west of the city, with picnic spots, boat trips and birdwatching."
+      }
+    ],
+    "tips": [
+      "Most sights sit in the city centre and the northern suburbs; taxis are easy to find but agree the fare or use an app before you set off.",
+      "The dry months from May to October are sunny and cool at night; the rainy season from November to April brings afternoon storms.",
+      "US dollars in small notes are accepted almost everywhere alongside local currency; keep coins for parking and tips.",
+      "Harare is a good base for day trips: Balancing Rocks, Domboshawa and Lake Chivero are all within an hour's drive."
+    ]
+  },
+  {
+    "id": "maputo",
+    "name": "Maputo",
+    "aliases": [
+      "Mozambique",
+      "Lourenço Marques",
+      "Lourenco Marques"
+    ],
+    "country": "Mozambique",
+    "countryCode": "MZ",
+    "region": "africa",
+    "lat": -25.9689,
+    "lon": 32.5733,
+    "timezone": "Africa/Maputo",
+    "currency": "MZN",
+    "languages": [
+      "Portuguese",
+      "Changana",
+      "Ronga"
+    ],
+    "airport": "MPM",
+    "tagline": "Mozambique's port capital: Art Deco and colonial architecture, seafood markets and a bay of islands.",
+    "tags": [
+      "city",
+      "architecture",
+      "history",
+      "culture",
+      "food",
+      "beach"
+    ],
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "climate": {
+      "avgHighC": [
+        29,
+        30,
+        29,
+        28,
+        27,
+        25,
+        25,
+        26,
+        27,
+        27,
+        29,
+        30
+      ],
+      "rainyDays": [
+        14,
+        16,
+        11,
+        8,
+        4,
+        2,
+        2,
+        3,
+        5,
+        7,
+        9,
+        12
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 37,
+        "food": 19,
+        "transport": 7,
+        "activities": 14
+      },
+      "mid": {
+        "stay": 103,
+        "food": 42,
+        "transport": 19,
+        "activities": 37
+      },
+      "luxury": {
+        "stay": 374,
+        "food": 112,
+        "transport": 56,
+        "activities": 112
+      }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      {
+        "id": "maputo-maputo-central-railway-station",
+        "name": "Maputo Central Railway Station",
+        "lat": -25.971,
+        "lon": 32.5644,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Baixa",
+        "blurb": "Ornate 1910s station with a lattice dome and wrought-iron pillars, often called one of the world's most beautiful."
+      },
+      {
+        "id": "maputo-fort-nossa-senhora-da-conceicao",
+        "name": "Fort Nossa Senhora da Conceição",
+        "lat": -25.9749,
+        "lon": 32.5707,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 3,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "city"
+        ],
+        "neighborhood": "Baixa",
+        "blurb": "Stone fortress of the 18th century guarding the harbour, with old cannons, a chapel and views over the bay."
+      },
+      {
+        "id": "maputo-cathedral-of-our-lady-of-the-immaculate-conception",
+        "name": "Cathedral of Our Lady of the Immaculate Conception",
+        "lat": -25.969,
+        "lon": 32.575,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Baixa",
+        "blurb": "White modernist cathedral of the 1940s with a tall, plain tower, facing Praça da Independência."
+      },
+      {
+        "id": "maputo-casa-de-ferro",
+        "name": "Casa de Ferro",
+        "lat": -25.9705,
+        "lon": 32.5729,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Baixa",
+        "blurb": "House of 1892 prefabricated from cast iron in Belgium and shipped to Maputo, now a cultural venue."
+      },
+      {
+        "id": "maputo-praca-da-independencia",
+        "name": "Praça da Independência",
+        "lat": -25.9693,
+        "lon": 32.5733,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "city",
+          "photography"
+        ],
+        "neighborhood": "Baixa",
+        "blurb": "Central square framed by the cathedral and City Hall, with the statue of Samora Machel in the middle."
+      },
+      {
+        "id": "maputo-maputo-city-hall",
+        "name": "Maputo City Hall",
+        "lat": -25.9682,
+        "lon": 32.5738,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "city"
+        ],
+        "neighborhood": "Baixa",
+        "blurb": "Neoclassical municipal building with a grand staircase and dome, at the head of the central square."
+      },
+      {
+        "id": "maputo-maputo-central-market",
+        "name": "Maputo Central Market",
+        "lat": -25.9708,
+        "lon": 32.5689,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "shopping",
+          "culture"
+        ],
+        "neighborhood": "Baixa",
+        "blurb": "Covered market of 1901 where vendors sell fish, prawns, spices, cashews and produce under a tiled roof."
+      },
+      {
+        "id": "maputo-museu-de-historia-natural",
+        "name": "Museu de História Natural",
+        "lat": -25.9773,
+        "lon": 32.5869,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "family",
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Polana",
+        "blurb": "Natural history museum in a Manueline-style building, famous for its collection of elephant foetuses in jars."
+      },
+      {
+        "id": "maputo-tunduru-gardens",
+        "name": "Tunduru Gardens",
+        "lat": -25.9716,
+        "lon": 32.5739,
+        "category": "nature",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "nature",
+          "city"
+        ],
+        "neighborhood": "Baixa",
+        "blurb": "Shaded city garden with a small aviary, a pond and paths between the railway station and the cathedral."
+      },
+      {
+        "id": "maputo-museu-da-revolucao",
+        "name": "Museu da Revolução",
+        "lat": -25.9628,
+        "lon": 32.5677,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Alto Maé",
+        "blurb": "Museum of Mozambique's liberation struggle, with photographs, weapons and documents from the war for independence."
+      },
+      {
+        "id": "maputo-museu-nacional-de-arte",
+        "name": "Museu Nacional de Arte",
+        "lat": -25.9668,
+        "lon": 32.5718,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 1,
+        "bestTime": "morning",
+        "tags": [
+          "art",
+          "culture"
+        ],
+        "neighborhood": "Baixa",
+        "blurb": "National art museum showing Mozambican painting and sculpture, from the country's first modernists to today."
+      },
+      {
+        "id": "maputo-vila-algarve",
+        "name": "Vila Algarve",
+        "lat": -25.9739,
+        "lon": 32.591,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Polana",
+        "blurb": "Villa of 1932 that was the headquarters of the colonial secret police, now a memorial to the victims of the PIDE."
+      },
+      {
+        "id": "maputo-maputo-katembe-bridge",
+        "name": "Maputo–Katembe Bridge",
+        "lat": -25.973,
+        "lon": 32.5571,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "architecture",
+          "photography",
+          "city"
+        ],
+        "neighborhood": "Maputo Bay",
+        "blurb": "Suspension bridge of 2018 across the bay, Africa's longest, linking the city to Katembe and the south coast."
+      },
+      {
+        "id": "maputo-praca-dos-herois-mocambicanos",
+        "name": "Praça dos Heróis Moçambicanos",
+        "lat": -25.9336,
+        "lon": 32.5794,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "KaMaxaquene",
+        "blurb": "Memorial square with a star-shaped monument and the tomb of Samora Machel and other national heroes."
+      },
+      {
+        "id": "maputo-inhaca-island",
+        "name": "Inhaca Island",
+        "lat": -26.0167,
+        "lon": 32.95,
+        "category": "beach",
+        "durationHours": 6,
+        "costUSD": 25,
+        "bestTime": "morning",
+        "tags": [
+          "beach",
+          "nature",
+          "wildlife"
+        ],
+        "neighborhood": "Maputo Bay",
+        "blurb": "Island across the bay with coral reefs, a marine research station and long sandy beaches; reachable by ferry."
+      }
+    ],
+    "tips": [
+      "The city centre (Baixa) is walkable by day; take a taxi at night and agree the fare or use a ride-hailing app first.",
+      "The dry season from May to October is cooler and drier; December to March is hot and humid with heavy rain.",
+      "Try prawns and matapa at the waterfront restaurants, and pick up cashews and crafts at the Polana craft market.",
+      "The Maputo–Katembe bridge of 2018 cut the trip south to Ponta do Ouro and Maputo National Park to under an hour."
+    ]
+  }
+]
