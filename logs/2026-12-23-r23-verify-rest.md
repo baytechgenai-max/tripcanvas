@@ -141,4 +141,25 @@ Each record carries a dated `Re-check (2026-12-23)` note. By reason:
 
 ## Gates
 
-(filled in below after the cache-copy run)
+Run from a copy under `~/.cache/vibe-r13/r23-trip-verify-rest/repo` (`node_modules` symlinked from the main
+checkout). The machine load was 110-152 throughout, so the shared queue (`heavy.sh`, which starts a job only
+while the 1-minute load is under 80) was blocked; the build, tests and headless web check were run at
+`nice -n 19` directly in the cache copy, as the brief allows. The headless browser ran under
+`lockf -t 600 /tmp/headless-browser.lock` with the script's own `--use-mock-keychain --password-store=basic`.
+
+- `npm run build`: OK; view `dist/index.html` 336.28 kB (101.40 kB gzip), unchanged; server `dist/index.js`
+  220.6 kB.
+- `npm run typecheck`: clean.
+- `npm run validate:data`: OK, 181 destinations, 2528 points of interest in 50 files.
+- `node scripts/verification-status.mjs --strict`: **2465 / 2528 (98%), 29 corrected**, no malformed-log
+  problems.
+- `npm test`: backend 319/319, view (ui) 125/125, scripts 136/136, Worker 5/5.
+- `npm run examples`: OK. `npm run smoke`: OK.
+- `UPDATE_SNAPSHOTS=1 node --import tsx --test backend/test/live-off.test.ts`: snapshot refreshed; the diff is
+  only the sight counts (18 lines) and the data note (2450 -> 2465 of 2528), no plan changed.
+- `npm run web:build && npm run web:check`: OK (local static copy with its `_headers`; no outside requests,
+  no CSP violations, no page errors; model panel shows "2465 of 2528 sights").
+- Counts updated: `backend/src/engine/provenance.ts` (`VERIFIED_SIGHTS` 2465), `backend/test/snapshots/live-off.json`,
+  README, `backend/README.md`, `docs/EXAMPLES.md`, `scripts/web-demo-check.mjs`, STATUS.md.
+- `beirut-raouche` moved in `data/destinations/middle-east-lebanon.json` from 33.8833, 35.4667 to 33.8899,
+  35.4703; listed in `scripts/verify/corrections.json`.
