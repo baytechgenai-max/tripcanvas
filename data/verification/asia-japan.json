@@ -275,9 +275,9 @@
   {
     "id": "kanazawa-higashi-chaya",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Higashi Chaya District Kanazawa\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Ishikawa Prefecture', 'Hanamachi', 'Old town', 'Kanazawa'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Higashi Chaya District, Kanazawa\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Wikidata search finds Q5897562 'Higashiyama-Higashi' (neighborhood in Kanazawa) P625 36.572453, 136.667164 at precision 0.000001 deg, 6 m from the file point, but its label names the wider Higashiyama-Higashi neighbourhood, not the Higashi Chaya district (name rule), so it does not stand in; the English Wikipedia title lookup found no article."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/2146147848",
+    "note": "OpenStreetMap node 2146147848 'Higashi-chaya street (Geisha district)' (tourism=attraction) gives 36.5726, 136.6667, about 47 m from the file point; within the 1.0 km tolerance for an area (district). Found by a location-biased Photon/OpenStreetMap search on 2026-12-23. Reviewed by hand: the name matches the sight under the name rules ('Higashi Chaya District' vs 'Higashi-chaya street (Geisha district)'); the OSM kind tourism=attraction is not in the neighbourhood kind table (place, highway, historic=district, boundary=administrative, landuse=residential). Node 1305571947 'ひがし茶屋街' (highway=traffic_signals) is 198 m away; Wikidata Q5897562 'Higashiyama-Higashi' (6 m) names the wider neighbourhood. Data (c) OpenStreetMap contributors, ODbL."
   },
   {
     "id": "kanazawa-nagamachi",

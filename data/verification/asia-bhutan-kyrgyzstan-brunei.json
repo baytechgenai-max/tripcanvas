@@ -135,9 +135,9 @@
   {
     "id": "bishkek-ala-archa",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikidata Q40544 (P625, for Wikipedia 'Ala-Archa Nature Park') gives 42.5475, 74.4846, about 4.0 km from the file point; Wikidata Q40544: state nature national park of Kyrgyzstan, national park, park; outside the 3.0 km tolerance. Value left unchanged; needs review. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Ala Archa National Park, Bishkek\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object for the park; Wikidata Q40544 P625 (42.5475, 74.4846) is 4.0 km from the file point, outside the 3 km tolerance; the Wikipedia point 42.5833, 74.4833 is whole-arc-minute."
+    "status": "corrected",
+    "source": "https://www.wikidata.org/wiki/Q40544",
+    "note": "lat/lon 42.5833, 74.4833 -> 42.5475, 74.4846. Wikidata Q40544 'Ala-Archa National Park' (alpine national park in the Tian Shan mountains) P625 gives 42.547516, 74.484558 at precision 1e-6 deg, about 3.98 km from the old point, which is English Wikipedia's whole-arc-minute point (42°35′N 74°29′E). OpenStreetMap relation 15580081 'Ala-Archa Nature Park' (boundary=national_park) centre 42.5431, 74.4792 is about 659 m from the Wikidata point and 4.48 km from the old one. The two sources agree the park is centred about 4 km south of the old point. Read from the Wikidata entity cache retrieved 2026-12-23; moved by hand on 2026-12-23 (r25); listed in scripts/verify/corrections.json."
   },
   {
     "id": "bishkek-burana-tower",
@@ -312,7 +312,7 @@
     "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Peradayan Forest Reserve' gives 4.75, 115.1667, about 5 m from the file point; Wikidata Q7166859: protected area, forest; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Peradayan Forest Reserve, Bandar Seri Begawan\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object; Wikidata Q7166859 P625 (4.75, 115.167) has precision 0.009 deg (about 1 km), too coarse."
+    "note": "Wikipedia 'Peradayan Forest Reserve' gives 4.75, 115.1667, about 5 m from the file point; Wikidata Q7166859: protected area, forest; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Peradayan Forest Reserve, Bandar Seri Begawan\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object; Wikidata Q7166859 P625 (4.75, 115.167) has precision 0.009 deg (about 1 km), too coarse. Photon/OSM pass (2026-12-23): no reserve object named Peradayan (nearest: 'Peradayan Paddy Field' landuse=farmland 1.9 km, 'Bukit Peradayan' natural=peak 2.7 km, 'Peradayan River' 1.0-1.1 km); Wikidata Q7166859 'Peradayan Forest Recreation Park' P625 4.75, 115.167 has precision 0.009 deg (coarse)."
   },
   {
     "id": "bandar-seri-begawan-tasek-lama",

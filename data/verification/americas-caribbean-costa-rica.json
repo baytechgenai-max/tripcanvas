@@ -109,7 +109,7 @@
     "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Cerro de la Muerte' gives 9.5667, -83.75, about 5 m from the file point; Wikidata Q4391501: mountain; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Cerro de la Muerte, San José\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object; Wikipedia and Wikidata Q4391501 P625 (9.5667, -83.75) are whole-arc-minute points."
+    "note": "Wikipedia 'Cerro de la Muerte' gives 9.5667, -83.75, about 5 m from the file point; Wikidata Q4391501: mountain; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Cerro de la Muerte, San José\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object; Wikipedia and Wikidata Q4391501 P625 (9.5667, -83.75) are whole-arc-minute points. Photon/OSM pass (2026-12-23): no natural=peak or other fitting object named Cerro de la Muerte within 12 km (only a charging station 9.4 km and relation 10323073 'Parque Nacional Tapantí - Macizo Cerro de la Muerte' boundary=national_park 12.6 km away, outside 3 km); Wikipedia and Wikidata Q4391501 P625 are the whole-arc-minute 9.5667, -83.75."
   },
   {
     "id": "santo-domingo-zona-colonial",
@@ -305,7 +305,7 @@
     "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Blue Mountains (Jamaica)' gives 18.1, -76.6667, about 5 m from the file point; Wikidata Q885808: mountain range; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Blue Mountains, Kingston\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object named Blue Mountains; the English Wikipedia title is a disambiguation page."
+    "note": "Wikipedia 'Blue Mountains (Jamaica)' gives 18.1, -76.6667, about 5 m from the file point; Wikidata Q885808: mountain range; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Blue Mountains, Kingston\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object named Blue Mountains; the English Wikipedia title is a disambiguation page. Photon/OSM pass (2026-12-23): no fitting object named Blue Mountains within 12 km (nearest natural=peak is 'Wakefield Mountains' 7.8 km); the English Wikipedia title is a disambiguation page."
   },
   {
     "id": "kingston-blue-mountain-peak",

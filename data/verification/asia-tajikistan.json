@@ -58,16 +58,16 @@
   {
     "id": "dushanbe-hisor-fortress",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Hisor Fortress Dushanbe\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Dushanbe', 'Isfara', 'Khujand', 'Districts under Central Government Jurisdiction'. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Hisor Fortress, Dushanbe\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search finds way 42488771 'Қалъаии Хисор' (tourism=attraction) 6.6 km away; Wikidata Q20614705 'Gissar Fortress' P625 (38.484061, 68.593416, precision 1e-6) is 6.7 km from the file point and the name 'Gissar' does not match 'Hisor' under the name rules; the file point is the Hisor town centre."
+    "status": "corrected",
+    "source": "https://www.wikidata.org/wiki/Q20614705",
+    "note": "lat/lon 38.5264, 68.5381 -> 38.4841, 68.5934. Wikidata Q20614705 'Gissar Fortress' (fortress in Tajikistan) P625 gives 38.484061, 68.593416 at precision 1e-6 deg, about 6.7 km from the old point, which is the Hisor town centre. OpenStreetMap way 42488771 'Hisar Fortress' (tourism=attraction) 38.4849, 68.5926 is about 118 m from the Wikidata point and 6.6 km from the old one; OSM way 253653643 'Hisor Fortress Museum' (tourism=museum) 38.4821, 68.5942 is nearby. Hisor, Hisar and Gissar are transliterations of the same name. Two independent sources agree on the fortress's location. Read from the Wikidata entity cache retrieved 2026-12-23; moved by hand on 2026-12-23 (r25); listed in scripts/verify/corrections.json."
   },
   {
     "id": "dushanbe-varzob",
     "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Varzob Gorge Dushanbe\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Dushanbe', 'Varzob', 'Yaghnobis', 'Varzob District'. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Varzob Gorge, Dushanbe\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object for the gorge; Wikidata Q2997247 'Varzob' P625 (38.7736, 68.8178, precision 0.000278 deg) is 2 m away but is the village (P31 human settlement), which cannot stand in for a gorge."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Varzob Gorge Dushanbe\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Dushanbe', 'Varzob', 'Yaghnobis', 'Varzob District'. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Varzob Gorge, Dushanbe\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object for the gorge; Wikidata Q2997247 'Varzob' P625 (38.7736, 68.8178, precision 0.000278 deg) is 2 m away but is the village (P31 human settlement), which cannot stand in for a gorge. Photon/OSM pass (2026-12-23): node 2503858409 'Varzob' (place=village) 195 m, a settlement not a gorge; way 1390295641 'Varzob climbing area' (natural=rock) 6.0 km; 'Varzob Lake' 11.0 km; no object named Varzob Gorge; Wikidata Q2997247 is the village at the file point (P31 human settlement)."
   },
   {
     "id": "dushanbe-iskanderkul",
@@ -86,8 +86,8 @@
   {
     "id": "dushanbe-safed-dara",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikidata Q7678461 (P625, for Wikipedia 'Safed Dara') gives 38.8607, 68.9948, about 5 m from the file point; Wikidata Q7678461: geographical feature; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Safed Dara, Dushanbe\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search finds way 782511316 'Сафед Дара' (also named 'Safed Dara', leisure=ski_resort) centre 38.8536, 69.0026, 1.0 km from the file point, outside the 400 m tolerance for a point sight; Wikidata Q7678461 P625 has precision 0.115 deg (coarse)."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/7745694578",
+    "note": "OpenStreetMap node 7745694578 'Safed Dara Ski Resort' (leisure=sports_centre) gives 38.8594, 68.9953, about 150 m from the file point; within the 400 m tolerance for a single site. Found by a location-biased Photon/OpenStreetMap search on 2026-12-23. Reviewed by hand: the sight is the Safed Dara ski resort (the blurb says so); the OSM node adds the kind words 'Ski Resort' to the sight's name, which the matcher refuses as two extra distinctive words. The resort polygon way 782511316 'Safed Dara' (leisure=ski_resort) centre 38.8536, 69.0026 is 1.0 km away; node 9733428517 'safeddara' (tourism=alpine_hut) is 75 m away. Wikidata Q7678461 P625 has precision 0.115 deg (coarse). Data (c) OpenStreetMap contributors, ODbL."
   }
 ]

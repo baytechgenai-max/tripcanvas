@@ -352,9 +352,9 @@
   {
     "id": "paphos-palaepaphos",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Palaepaphos Paphos\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Paphos (ancient city-state)', 'Paphos', 'Nicocles of Paphos', 'Paphos Archaeological Museum'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Palaepaphos, Paphos\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object for the sanctuary; Wikidata search finds no item with coordinates for Palaepaphos."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/29372351",
+    "note": "OpenStreetMap way 29372351 'Sanctuary of the paphian Aphrodite' (tourism=museum, leisure=common) centre 34.7068, 32.5736, about 117 m from the file point; within the 400 m tolerance for a single site. Found by a location-biased Photon/OpenStreetMap search on 2026-12-23. Reviewed by hand: the sight Palaepaphos is the Sanctuary of Aphrodite at Old Paphos (the blurb says so), and this is the sanctuary and its museum; the OSM name does not share words with 'Palaepaphos', so the matcher refuses it. The village relation 8421354 'Kouklia' is 171 m away; Wikidata Q55339028 'Paphos' (ancient city-state) P625 34.7078, 32.5735 (precision 0.0109 deg, coarse) sits at the file point. Data (c) OpenStreetMap contributors, ODbL."
   },
   {
     "id": "paphos-agia-kyriaki",
@@ -375,7 +375,7 @@
     "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Akamas' gives 35.04, 32.32, about 0 m from the file point; Wikidata Q2087483: cape; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap relation 14980373 'Χερσόνησος Ακάμα' (also named 'Akamas Peninsula') (leisure=nature_reserve) gives 35.0014, 32.3227, about 4.3 km from the file point; outside the 3.0 km tolerance. Value left unchanged; needs review. Re-check (2026-12-23): Plain-name Nominatim search finds relation 14980373 'Χερσόνησος Ακάμα' (also named 'Akamas Peninsula', leisure=nature_reserve) centre 35.0014, 32.3227, 4.3 km from the file point, outside the 3 km tolerance; Wikidata Q2087483 'Akamas' P625 is the same 35.04, 32.32 as the file point but published to 2 decimals at precision 0.000278 deg."
+    "note": "Wikipedia 'Akamas' gives 35.04, 32.32, about 0 m from the file point; Wikidata Q2087483: cape; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap relation 14980373 'Χερσόνησος Ακάμα' (also named 'Akamas Peninsula') (leisure=nature_reserve) gives 35.0014, 32.3227, about 4.3 km from the file point; outside the 3.0 km tolerance. Value left unchanged; needs review. Re-check (2026-12-23): Plain-name Nominatim search finds relation 14980373 'Χερσόνησος Ακάμα' (also named 'Akamas Peninsula', leisure=nature_reserve) centre 35.0014, 32.3227, 4.3 km from the file point, outside the 3 km tolerance; Wikidata Q2087483 'Akamas' P625 is the same 35.04, 32.32 as the file point but published to 2 decimals at precision 0.000278 deg. Photon/OSM pass (2026-12-23): relation 14980373 'Akamas Peninsula' (leisure=nature_reserve) centre 35.0014, 32.3227 is 4.3 km from the file point, outside the 3.0 km tolerance; relation 2540221 'Akamas Forest' (landuse=forest) 1.2 km (name adds 'Forest', no match under the name rules); node 243880520 'Akamas' (place=locality) 545 m; Wikidata Q2087483 P625 35.04, 32.32 is published to two decimals (coarse)."
   },
   {
     "id": "paphos-kykkos-monastery",

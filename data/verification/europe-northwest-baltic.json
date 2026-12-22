@@ -422,9 +422,9 @@
   {
     "id": "vilnius-kernave",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Kernavė' gives 54.8833, 24.85, about 5 m from the file point; Wikidata Q215315: castle, town, hillfort; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Kernavė, Vilnius\") found no object that names this sight with a matching kind; turned down: 'Kernavė' (boundary=administrative): not a kind of nature. Re-check (2026-12-23): Plain-name Nominatim search finds relation 3683570 'Kernavė' (boundary=administrative) 420 m away, a kind the nature table does not take; Wikipedia and Wikidata Q215315 P625 (54.8833, 24.85) are whole-arc-minute."
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q16456278",
+    "note": "Wikidata Q16456278 'Kernavė Mounds' (hillforts in Lithuania; P31 hillfort) P625 gives 54.8825, 24.85139 at precision 0.000278 deg, about 125 m from the file point; within the 1.0 km tolerance for an area. Read from the Wikidata entity cache retrieved 2026-12-23. OpenStreetMap has the hillforts as tourism=attraction nodes 'Pilies kalnas' 1715016458 (54.8834, 24.8512, 75 m), 'Mindaugo sostas' 1715016466 (155 m) and 'Lizdeikos kalnas' 1690273903 (225 m); the town relation 3683570 'Kernavė' (place=town) is 420 m away. The sight's blurb names the hillforts and settlement."
   },
   {
     "id": "vilnius-museum-genocide-victims",

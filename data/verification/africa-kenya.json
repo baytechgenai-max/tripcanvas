@@ -79,9 +79,9 @@
   {
     "id": "nairobi-ngong-hills",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Ngong Hills' gives -1.4, 36.6333, about 5 m from the file point; Wikidata Q1861057: mountain range; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Ngong Hills, Nairobi\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Nominatim plain-name search 'Ngong Hills' returned no natural=ridge or peak (nearest: 'Ngong Hills Gate' ranger_station 3.0 km, a church, a school); Wikipedia and Wikidata Q1861057 keep the whole-arc-minute -1.4, 36.6333."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/1239947039",
+    "note": "OpenStreetMap node 1239947039 'Ngong Hill' (natural=peak) gives -1.4051, 36.6381, about 775 m from the file point; within the 3.0 km tolerance for a large area (hill range). Found by a location-biased Photon/OpenStreetMap search for 'ngong' on 2026-12-23 (the Nominatim search missed it). The second peak node 1239946649 'Ngong Hill' is 1.8 km away. The file point is Wikipedia's and Wikidata Q1861057's whole-arc-minute point -1.4, 36.6333. Data (c) OpenStreetMap contributors, ODbL."
   },
   {
     "id": "nairobi-mount-longonot",

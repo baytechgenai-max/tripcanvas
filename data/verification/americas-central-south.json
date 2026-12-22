@@ -16,9 +16,9 @@
   {
     "id": "antigua-guatemala-plaza-mayor",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Parque Central Antigua Guatemala\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Parque Central', 'Guatemala City', 'History of Guatemala', 'Antigua Guatemala'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Parque Central, Antigua Guatemala\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search finds only way 25906510 'Parque Central' (place=square) 25.3 km away in Guatemala City; no object named for Antigua's central square was returned."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/1116324166",
+    "note": "OpenStreetMap way 1116324166 'Plaza Mayor' (leisure=park) centre 14.5568, -90.7337, about 386 m from the file point; within the 1.0 km tolerance for an area (neighbourhood). Found by a location-biased Photon/OpenStreetMap search on 2026-12-23. Reviewed by hand: this is Antigua's central square, next to the Palacio del Ayuntamiento and the cathedral ruins (Museo de Santiago), matching the blurb; the file point is 380 m north by the Iglesia de Santa Teresa; the OSM name 'Plaza Mayor' differs from 'Parque Central', so the matcher refuses it. Wikidata 'Parque Central' is a disambiguation page. Data (c) OpenStreetMap contributors, ODbL."
   },
   {
     "id": "antigua-guatemala-cathedral-ruins",

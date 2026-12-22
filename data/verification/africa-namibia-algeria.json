@@ -72,16 +72,16 @@
   {
     "id": "windhoek-daan-viljoen",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Daan Viljoen Game Reserve' gives -22.5333, 16.9667, about 5 m from the file point; Wikidata Q1156470: protected area; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Daan Viljoen Game Reserve, Windhoek\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object; Wikipedia and Wikidata Q1156470 P625 (-22.5333, 16.9667) are whole-arc-minute points."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/161961177",
+    "note": "OpenStreetMap way 161961177 'Daan Viljoen Game Park' (leisure=nature_reserve) centre -22.5283, 16.9714, about 740 m from the file point; within the 3.0 km tolerance for a large area (a reserve). Found by a location-biased Photon/OpenStreetMap search on 2026-12-23. Reviewed by hand: the sight is 'Daan Viljoen Game Reserve' and the OSM object is the reserve itself under its other common name (Game Park); the matcher refuses only because 'reserve' is not among its kind words while 'park' is. Wikipedia and Wikidata Q1156470 P625 give the whole-arc-minute -22.5333, 16.9667. Data (c) OpenStreetMap contributors, ODbL."
   },
   {
     "id": "windhoek-gross-barmen",
     "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikidata Q1351026 (P625, for Wikipedia 'Gross Barmen') gives -22.1, 16.75, about 0 m from the file point; Wikidata Q1351026: protected area of Namibia; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Gross Barmen, Windhoek\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search finds node 5535443253 'Gross Barmen' (place=hamlet) 1.4 km away, a settlement not the hot-spring resort; Wikidata Q1351026 P625 (-22.1, 16.75) is coarse."
+    "note": "Wikidata Q1351026 (P625, for Wikipedia 'Gross Barmen') gives -22.1, 16.75, about 0 m from the file point; Wikidata Q1351026: protected area of Namibia; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Gross Barmen, Windhoek\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search finds node 5535443253 'Gross Barmen' (place=hamlet) 1.4 km away, a settlement not the hot-spring resort; Wikidata Q1351026 P625 (-22.1, 16.75) is coarse. Photon/OSM pass (2026-12-23): the resort cluster sits 1.36-1.49 km north-east of the file point: way 520064047 'Gross Barmen Hot Spring' (natural=hot_spring / leisure=swimming_pool) 1.39 km, node 175438465 'Gross Barmen Resort' (tourism=hotel) 1.36 km, node 5535443253 'Gross Barmen' (place=hamlet) 1.41 km, way 918407915 'Gross Barmen Camp' 1.49 km. All lie outside the 1.0 km tolerance for an area (nature, no large-area word in the name) and the file point is the coarse arc-minute -22.1, 16.75 (Wikidata Q1351026); no two fine sources place the sight, so it is left for a person."
   },
   {
     "id": "windhoek-okahandja",
@@ -184,9 +184,9 @@
   {
     "id": "algiers-villa-abd-el-tif",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikidata Q3558439 (P625, for Wikipedia 'Villa Abd-el-Tif') gives 36.745, 3.0733, about 5 m from the file point; Wikidata Q3558439: villa; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Villa Abd-el-Tif, Algiers\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object; Wikidata Q3558439 P625 (36.745, 3.0733, precision 0.0112 deg, about 1.2 km) is too coarse."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/273321488",
+    "note": "OpenStreetMap way 273321488 'Villa Abdelatif' (historic=castle) centre 36.7448, 3.0731, about 28 m from the file point; its extent (lon 3.0724 to 3.0738, lat 36.7443 to 36.7452) contains the file point. Found by a location-biased Photon/OpenStreetMap search on 2026-12-23. Reviewed by hand: 'Abdelatif' is the same Arabic name (Abd al-Latif) as 'Abd-el-Tif', which the matcher tokenizes differently so the names do not match; Wikidata Q3558439 'Villa Abd-el-Tif' P625 36.7450387, 3.0733039 (precision 0.0112 deg, coarse) is 4 m from the file point. Data (c) OpenStreetMap contributors, ODbL."
   },
   {
     "id": "algiers-tipaza",

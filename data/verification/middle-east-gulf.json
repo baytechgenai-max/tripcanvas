@@ -172,7 +172,7 @@
     "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Muttrah' gives 23.6167, 58.5667, about 5 m from the file point; Wikidata Q1166791: city, province of Oman; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Re-check (2026-12-23): Plain-name Nominatim search finds relation 19169124 'مطرح' (boundary=administrative) 1.1 km away, whose names carry no English form to match 'Muttrah' and which is 1.1 km away (outside 1 km); Wikipedia and Wikidata Q1166791 P625 are whole-arc-minute."
+    "note": "Wikipedia 'Muttrah' gives 23.6167, 58.5667, about 5 m from the file point; Wikidata Q1166791: city, province of Oman; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Re-check (2026-12-23): Plain-name Nominatim search finds relation 19169124 'مطرح' (boundary=administrative) 1.1 km away, whose names carry no English form to match 'Muttrah' and which is 1.1 km away (outside 1 km); Wikipedia and Wikidata Q1166791 P625 are whole-arc-minute. Photon/OSM pass (2026-12-23): node 1719830511 'Mutayrah' (place=neighbourhood) 498 m (spelling differs, no name match); way 35683628 'Mutrah Souq' (highway=pedestrian) 423 m; relation 'Muttrah' (boundary=administrative) 1.1 km (r23); no fitting name match within the 1.0 km tolerance."
   },
   {
     "id": "muscat-qurum",

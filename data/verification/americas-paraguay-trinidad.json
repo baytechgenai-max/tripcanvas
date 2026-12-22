@@ -74,7 +74,7 @@
     "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Itauguá' gives -25.3833, -57.3333, about 5 m from the file point; Wikidata Q1093634: municipality of Paraguay; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Itauguá, Asunción\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search finds relation 3710875 'Distrito de Itauguá' (boundary=administrative) centre -25.3947, -57.3533, 2.4 km from the file point, outside the 1 km tolerance; Wikipedia and Wikidata Q1093634 give the whole-arc-minute -25.3833, -57.3333."
+    "note": "Wikipedia 'Itauguá' gives -25.3833, -57.3333, about 5 m from the file point; Wikidata Q1093634: municipality of Paraguay; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Itauguá, Asunción\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search finds relation 3710875 'Distrito de Itauguá' (boundary=administrative) centre -25.3947, -57.3533, 2.4 km from the file point, outside the 1 km tolerance; Wikipedia and Wikidata Q1093634 give the whole-arc-minute -25.3833, -57.3333. Photon/OSM pass (2026-12-23): relation 3710875 'District of Itauguá' (place=town) 2.4 km, outside the 1.0 km tolerance; no neighbourhood object named Itauguá within 1 km; the file point is the whole-arc-minute -25.3833, -57.3333."
   },
   {
     "id": "asuncion-luque",
@@ -207,6 +207,6 @@
     "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikidata Q7680675 (P625, for Wikipedia 'Tamana Caves') gives 10.35, -61.1833, about 5 m from the file point; Wikidata Q7680675: cave; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Tamana Caves, Port of Spain\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object; Wikidata Q7680675 P625 (10.35, -61.1833) is a whole-arc-minute point."
+    "note": "Wikidata Q7680675 (P625, for Wikipedia 'Tamana Caves') gives 10.35, -61.1833, about 5 m from the file point; Wikidata Q7680675: cave; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Tamana Caves, Port of Spain\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object; Wikidata Q7680675 P625 (10.35, -61.1833) is a whole-arc-minute point. Photon/OSM pass (2026-12-23): no object named Tamana Caves of a fitting kind; Wikidata Q7680675 P625 is the whole-arc-minute 10.35, -61.1833."
   }
 ]

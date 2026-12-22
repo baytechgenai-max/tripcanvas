@@ -191,9 +191,9 @@
   {
     "id": "bern-bear-park",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Bear Park Bern\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Bear Park', 'Bear', 'Bern', 'Bear pit'. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Bear Park, Bern\") found no object that names this sight with a matching kind; turned down: 'Bear park' (tourism=zoo): not a kind of nature. Re-check (2026-12-23): Plain-name Nominatim search returned no object; the English Wikipedia title 'Bear Park' is a disambiguation page and Wikidata search found no matching item."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/313876050",
+    "note": "OpenStreetMap way 313876050 'Bärenpark' (name:en 'Bear park', tourism=zoo, wikidata=Q20850350, website tierpark-bern.ch) centre 46.9477, 7.4591, about 45 m from the file point; within the 400 m tolerance for a single site. Read from the Swiss Overpass mirror on 2026-12-23 and found by a location-biased Photon search. Reviewed by hand: the name:en 'Bear park' is the sight's name exactly; the OSM kind is tourism=zoo, which the nature kind table does not list (it lists tourism=attraction and viewpoint). The old bear pit way 523340227 'Bear pit' (historic=bear_pit) is 5 m away. Data (c) OpenStreetMap contributors, ODbL."
   },
   {
     "id": "bern-paul-klee",

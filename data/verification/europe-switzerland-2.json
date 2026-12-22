@@ -191,9 +191,9 @@
   {
     "id": "lausanne-lousonna",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Roman Museum Lausanne-Vidy Lausanne\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Lausanne', 'Lake Geneva', 'Measuring rod', 'List of cultural property of national significance in Switzerland: Vaud'. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Roman Museum Lausanne-Vidy, Lausanne\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object for the museum; Wikidata Q3264025 'Lousonna' (archaeological site, enwiki Lousonna) P625 46.517, 6.601 at precision 0.000278 deg is 0 m from the file point, but its label 'Lousonna' does not match 'Roman Museum Lausanne-Vidy' under the name rules; it names the Roman town, the museum's site."
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q3330776",
+    "note": "Wikidata Q3330776 'Lausanne-Vidy Roman Museum' (archaeological museum in Lausanne; P31 Q3329412, Q1497649, Q1081138) P625 gives 46.51891, 6.59879 at precision 0.000278 deg, about 270 m from the file point; within the 400 m tolerance for a single site. Read from the Wikidata entity cache retrieved 2026-12-23. OpenStreetMap node 13550918809 'Musée romain de Lausanne-Vidy' (tourism=museum, wikidata=Q3330776, website lausanne.ch) centre 46.51896, 6.59867 is about 15 m from the Wikidata point. The English Wikipedia title 'Lousonna' (Q3264025, 0 m) names the Roman town, not the museum."
   },
   {
     "id": "lugano-cathedral",
@@ -261,9 +261,9 @@
   {
     "id": "lugano-lake-lugano",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Lake Lugano' gives 45.9833, 8.9667, about 5 m from the file point; Wikidata Q14418: lake, area not part of a municipality of Switzerland; Wikidata P625 is 3.2 km from the Wikipedia point; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Lake Lugano, Lugano\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object for the lake; Wikipedia 'Lake Lugano' gives the whole-arc-minute 45.9833, 8.9667 and Wikidata Q14418 P625 (46, 9, precision 1 deg) is 3.2 km away and coarse."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/1342576",
+    "note": "OpenStreetMap relation 1342576 'Lago di Lugano' (water=lake, wikidata=Q14418) gives 45.9697, 8.9598 (centroid) or 45.9696, 8.9920 (bounding-box centre, Swiss Overpass mirror), about 1.6 to 2.5 km from the file point; within the 3.0 km tolerance for a large area (lake). Read on 2026-12-23 (Photon and the Swiss Overpass mirror). Reviewed by hand: 'Lago di Lugano' is the Italian name of Lake Lugano; OSM carries no name:en (also Lac de Lugano, Luganersee, Ceresio), and the matcher's kind words lack 'lago'. Wikidata Q14418 P625 46, 9 has precision 1 deg (coarse). Data (c) OpenStreetMap contributors, ODbL."
   },
   {
     "id": "lugano-masi",
@@ -340,7 +340,7 @@
     "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Sunnegga Paradise ski area' (Wikipedia redirects 'Sunnegga' here) gives 45.9833, 7.75, about 5 m from the file point; Wikidata Q7640544: ski resort; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap node 8404986452 'Sunnegga' (aerialway=station) gives 46.0169, 7.7709, about 4.1 km from the file point; outside the 400 m tolerance. Value left unchanged; needs review. Re-check (2026-12-23): Plain-name Nominatim search finds node 8404986452 'Sunnegga' (aerialway=station) and the restaurant and locality nodes, all 4.1 km from the file point, outside the 400 m tolerance for a viewpoint; the file point 45.9833, 7.75 is a whole-arc-minute point."
+    "note": "Wikipedia 'Sunnegga Paradise ski area' (Wikipedia redirects 'Sunnegga' here) gives 45.9833, 7.75, about 5 m from the file point; Wikidata Q7640544: ski resort; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap node 8404986452 'Sunnegga' (aerialway=station) gives 46.0169, 7.7709, about 4.1 km from the file point; outside the 400 m tolerance. Value left unchanged; needs review. Re-check (2026-12-23): Plain-name Nominatim search finds node 8404986452 'Sunnegga' (aerialway=station) and the restaurant and locality nodes, all 4.1 km from the file point, outside the 400 m tolerance for a viewpoint; the file point 45.9833, 7.75 is a whole-arc-minute point. Photon/OSM pass (2026-12-23): node 8404986452 'Sunnegga' (aerialway=station) 46.0169, 7.7709 is 4.1 km from the file point, outside the 400 m tolerance; node 4338405329 'Sunnegga' (place=locality, wikidata Q1771753) 4.1 km, way 22330086 'Zermatt–Sunnegga funicular' 4.1 km; the file point 45.9833, 7.75 is the coarse P625 (precision 0.0129 deg) of Wikidata Q7640544 'Sunnegga Paradise ski area'; no second fine source places the sight, so it is left for a person."
   },
   {
     "id": "zermatt-unterrothorn",

@@ -317,9 +317,9 @@
   {
     "id": "valencia-turia-gardens",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikidata Q2713406 (P625, for Wikipedia 'Turia Garden') gives 39.4801, -0.3861, about 0 m from the file point; Wikidata Q2713406: garden; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Turia Gardens, Valencia\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object; Wikidata Q2713406 'Turia Garden' (enwiki Turia Garden) P625 39.4801, -0.386109 has precision 0.01 deg (about 1.1 km), too coarse."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/151433474",
+    "note": "OpenStreetMap way 151433474 'Jardí del Túria - Tram IV' (leisure=park) centre 39.4797, -0.3862, about 41 m from the file point; within the 1.0 km tolerance for an area (gardens). Found by a plain-name Photon/OpenStreetMap search on 2026-12-23. Reviewed by hand: 'Jardí del Túria' is the Valencian name of Turia Gardens; OSM maps the 9 km garden in segments (Tram I to VI) named 'Jardí del Túria - Tram ...', the nearest (Tram IV) 41 m from the file point, Tram V 389 m and Tram III 728 m. Wikidata Q2713406 'Turia Garden' P625 39.4801, -0.386109 (precision 0.01 deg, coarse) sits at the file point. Data (c) OpenStreetMap contributors, ODbL."
   },
   {
     "id": "valencia-albufera",

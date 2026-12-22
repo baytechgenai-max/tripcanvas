@@ -142,9 +142,9 @@
   {
     "id": "san-salvador-lake-coatepeque",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Coatepeque Caldera' (Wikipedia redirects 'Lake Coatepeque' here) gives 13.87, -89.55, about 0 m from the file point; Wikidata Q3045228: lake, mountain; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Lake Coatepeque, San Salvador\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object for the lake; Wikipedia and Wikidata have no page with coordinates for it."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/6501443",
+    "note": "OpenStreetMap relation 6501443 'Lago de Coatepeque' (water=lake) centre 13.8633, -89.5473, about 795 m from the file point; within the 3.0 km tolerance for a large area (lake). Found by a location-biased Photon/OpenStreetMap search on 2026-12-23. Reviewed by hand: 'Lago de Coatepeque' is the Spanish name of Lake Coatepeque (the matcher's kind words lack 'lago'); the lake's extent -89.574 to -89.522, 13.834 to 13.892 surrounds the file point. Wikidata Q3045228 'Coatepeque Caldera' (lake in El Salvador) P625 13.87, -89.55 sits at the file point, precision 0.000278 deg, but published to two decimals, which the matcher treats as coarse. Data (c) OpenStreetMap contributors, ODbL."
   },
   {
     "id": "san-salvador-metropolitan-cathedral",
