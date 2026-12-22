@@ -20,15 +20,17 @@ for (const file of readdirSync(join(root, 'data', 'verification')).filter((f) =>
 }
 
 test('every corrected sight in a source record cites the source the correction came from', () => {
-  const wanted = new Set(corrections.map((c) => c.id));
+  // Every hand correction in corrections.json has its corrected verification record; every sight whose
+  // verification record says corrected (the hand corrections and the reviewed batch corrections alike)
+  // and that appears in a source record must cite the corrected source, retrieved on or after the check.
+  for (const c of corrections) assert.ok(corrected.has(c.id), `${c.id} is in corrections.json but has no corrected verification record`);
   let checked = 0;
   for (const file of readdirSync(join(root, 'data', 'sources')).filter((f) => f.endsWith('.json'))) {
     const record = readJson(join('data', 'sources', file));
     for (const [city, c] of Object.entries(record.cities ?? {})) {
       for (const [id, sight] of Object.entries(c.sights ?? {})) {
-        if (!wanted.has(id)) continue;
         const log = corrected.get(id);
-        assert.ok(log, `${id} is in corrections.json and ${file} but has no corrected verification record`);
+        if (!log) continue;
         const coords = sight.coordinates;
         assert.ok(coords, `${file}: ${city} ${id} has no coordinates citation`);
         assert.equal(coords.source, log.source, `${file}: ${city} ${id} cites ${coords.source}, but it was corrected from ${log.source}`);
@@ -37,5 +39,5 @@ test('every corrected sight in a source record cites the source the correction c
       }
     }
   }
-  assert.ok(checked >= 6, `expected the corrected sights of the sourced cities (6), saw ${checked}`);
+  assert.ok(checked >= 10, `expected the corrected sights of the sourced cities (10), saw ${checked}`);
 });

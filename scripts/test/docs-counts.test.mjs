@@ -18,6 +18,7 @@ function dataCounts() {
   let cities = 0;
   let sights = 0;
   let verified = 0;
+  let corrected = 0;
   let unconfirmed = 0;
   const countries = new Set();
   for (const file of readdirSync(dataDir).filter((f) => f.endsWith('.json'))) {
@@ -37,9 +38,15 @@ function dataCounts() {
       const prev = best.get(e.id);
       if (!prev || rank(e) > rank(prev) || (rank(e) === rank(prev) && String(e.checked) > String(prev.checked))) best.set(e.id, e);
     }
-    for (const e of best.values()) e.status === 'unconfirmed' ? unconfirmed++ : verified++;
+    for (const e of best.values()) {
+      if (e.status === 'unconfirmed') unconfirmed++;
+      else {
+        verified++;
+        if (e.status === 'corrected') corrected++;
+      }
+    }
   }
-  return { cities, sights, verified, unconfirmed, countries: countries.size };
+  return { cities, sights, verified, corrected, unconfirmed, countries: countries.size };
 }
 
 /** Total and sourced links, read from the rail graph the way provenance.ts computes them. */
@@ -54,7 +61,7 @@ function railCounts() {
   return { total, verified: total - open };
 }
 
-const { cities, sights, verified, unconfirmed, countries } = dataCounts();
+const { cities, sights, verified, corrected, unconfirmed, countries } = dataCounts();
 const rail = railCounts();
 const verifiedPct = Math.round((100 * verified) / sights);
 
@@ -64,6 +71,7 @@ test('the dataset and rail graph give the counts the docs quote', () => {
   // Every sight has a verification record: a sight with no log entry would count as neither
   // verified nor unconfirmed, and the docs' "the rest are estimates" would quietly be wrong.
   assert.equal(verified + unconfirmed, sights, 'every sight has a verification record');
+  assert.ok(corrected > 0 && corrected < verified, `corrected ${corrected} of verified ${verified}`);
 });
 
 test('README quotes the current dataset and rail counts', () => {
@@ -94,6 +102,9 @@ test('the STATUS Data row quotes the current counts', () => {
   assert.deepEqual(row.slice(1).map(Number), [cities, sights, verified, sights]);
   assert.match(status, new RegExp(`rail times: ${rail.verified} of ${rail.total} links sourced`));
   assert.match(status, new RegExp(`${unconfirmed} sights still ship labelled as estimates`));
+  // The Data row's own corrected and unconfirmed figures are the data's, not a stale round's.
+  assert.match(status, new RegExp(`, ${corrected} corrected;`), 'the Data row quotes the corrected count');
+  assert.match(status, new RegExp(`, ${unconfirmed} still unconfirmed with the reason in each record`), 'the Data row quotes the unconfirmed count');
 });
 
 test('web-demo-check waits for the current data note', () => {
