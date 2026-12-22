@@ -65,6 +65,12 @@ test('time on the rails matches approximate timetables for direct and connecting
     ['mumbai', 'jaipur', 16.9, []], // 12955/12956 Superfast Express, 16 h 55 min (Wikipedia)
     ['mumbai', 'delhi', 15.5, []], // 12951/12952 Tejas Rajdhani, 15 h 32 min (Wikipedia)
     ['delhi', 'jaipur', 3.5, []], // 20977 Vande Bharat, 3 h 32 min (Wikipedia, New Delhi-Jaipur main line)
+    ['casablanca', 'rabat', 0.8, []], // Al Boraq 50 min (Wikipedia, Rail transport in Morocco); TNR and Al Atlas about 1 h
+    ['casablanca', 'fez', 3.5, []], // 3.5 h from Casablanca (Wikivoyage, Fez)
+    ['rabat', 'fez', 2.8, []], // 2 h 45 min (Wikivoyage, Fez)
+    ['casablanca', 'marrakech', 2.7, []], // 2 h 39 min (Wikivoyage, Morocco)
+    ['rabat', 'marrakech', 4, []], // about 4 h (Wikivoyage, Rabat)
+    ['fez', 'marrakech', 7, ['Casablanca']], // 7 h direct trains via Casablanca Voyageurs (Wikivoyage, Fez); the graph changes there
   ];
   for (const [a, b, hours, via] of reference) {
     const r = railRoute(a, b)!;
@@ -308,6 +314,48 @@ test('India is on the rail graph: Rajdhani and Vande Bharat links from Mumbai an
   assert.ok(md.hours + STATION_HOURS > TRAIN_MAX_HOURS, `Mumbai-New Delhi ${md.hours + STATION_HOURS} h door to door`);
   // India is its own network: no train to China or anywhere else.
   assert.equal(trainTrip({ id: 'mumbai', countryCode: 'IN' }, { id: 'shanghai', countryCode: 'CN' }, 4500), undefined);
+});
+
+test('Morocco is on the rail graph: four ONCF destinations, five sourced links from Casablanca and Rabat', () => {
+  // All four Moroccan destinations are on ONCF's network, so all four are nodes of the morocco network.
+  assert.equal(RAIL_NETWORK.MA, 'morocco');
+  const cr = railRoute('casablanca', 'rabat')!;
+  assert.equal(cr.hours, 0.8);
+  assert.equal(cr.verified, true);
+  assert.deepEqual(cr.via, []);
+  assert.equal(railRoute('casablanca', 'fez')!.hours, 3.5);
+  assert.equal(railRoute('rabat', 'fez')!.hours, 2.8);
+  assert.equal(railRoute('casablanca', 'marrakech')!.hours, 2.7);
+  assert.equal(railRoute('rabat', 'marrakech')!.hours, 4);
+  // Fez-Marrakech: the direct trains run via Casablanca Voyageurs, and the graph changes there too:
+  // 3.5 h + a change + 2.7 h = 6.95 h, 7.0 h, the 7 h the guides state.
+  const fm = railRoute('fez', 'marrakech')!;
+  assert.equal(fm.hours, 7);
+  assert.equal(fm.verified, true);
+  assert.deepEqual(fm.via, ['Casablanca']);
+  // Every pair is a train inside the 12-hour limit, and five of the six lead by train (1.3 to 4.5 h door to
+  // door); Fez-Marrakech at 7.5 h door to door is past the 7-hour train-leads threshold, so it flies by
+  // default and the train is offered beside the flight.
+  const casa = planTrip({ destinations: ['Casablanca', 'Fez'], days: 4 }).legs[0];
+  assert.equal(casa.mode, 'train');
+  assert.equal(casa.hours, 4);
+  const cm = planTrip({ destinations: ['Casablanca', 'Marrakech'], days: 4 }).legs[0];
+  assert.equal(cm.mode, 'train');
+  assert.equal(cm.hours, 3.2);
+  const rf = planTrip({ destinations: ['Rabat', 'Fez'], days: 4 }).legs[0];
+  assert.equal(rf.mode, 'train');
+  assert.equal(rf.hours, 3.3);
+  const rm = planTrip({ destinations: ['Rabat', 'Marrakech'], days: 4 }).legs[0];
+  assert.equal(rm.mode, 'train');
+  assert.equal(rm.hours, 4.5);
+  const fmTrip = planTrip({ destinations: ['Fez', 'Marrakech'], days: 4 }).legs[0];
+  assert.equal(fmTrip.mode, 'flight', '7.5 h door to door is past the 7-hour threshold');
+  assert.equal(fmTrip.alternatives?.[0]?.mode, 'train');
+  assert.equal(fmTrip.alternatives?.[0]?.hours, 7.5);
+  assert.deepEqual(fmTrip.alternatives?.[0]?.via, ['Casablanca']);
+  // Morocco is its own network: no train across the Strait of Gibraltar to Lisbon or Madrid.
+  assert.equal(trainTrip({ id: 'casablanca', countryCode: 'MA' }, { id: 'lisbon', countryCode: 'PT' }, 560), undefined);
+  assert.equal(trainTrip({ id: 'rabat', countryCode: 'MA' }, { id: 'madrid', countryCode: 'ES' }, 760), undefined);
 });
 
 test('a route is verified only when every service on it has a source', () => {

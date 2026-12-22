@@ -26,7 +26,12 @@
 // Seat61, and Hong Kong's High Speed Rail to Beijing and Shanghai from Wikivoyage (Hong Kong). Three
 // more came on 2026-12-23 with India (the first links there): Mumbai-Jaipur on the 12955/12956
 // Superfast Express, Mumbai-New Delhi on the 12951/12952 Tejas Rajdhani and New Delhi-Jaipur on the
-// 20977 Vande Bharat, from English Wikipedia; New Delhi is a hub until Delhi is a destination. A travel guide or an
+// 20977 Vande Bharat, from English Wikipedia; New Delhi is a hub until Delhi is a destination. Five more
+// came on 2026-12-23 with Morocco (Casablanca, Rabat, Fez and Marrakech, all destinations): the ONCF
+// links Casablanca-Rabat (Al Boraq, 50 min), Casablanca-Fez, Rabat-Fez, Casablanca-Marrakech and
+// Rabat-Marrakech, from English Wikipedia and Wikivoyage at recorded revisions; Morocco is its own
+// network, and the direct Fez-Marrakech trains run via Casablanca Voyageurs (the graph routes that way
+// in 7.0 h, against the 7 h the guides state). A travel guide or an
 // encyclopedia is not an operator timetable and some statements are years old, so read a sourced
 // time as "agrees with a citable statement", not as today's timetable. Change a link only with a
 // source, and update the record (backend/test/rail.test.ts holds the two in step; see
@@ -49,6 +54,7 @@ export const RAIL_NETWORK: Readonly<Record<string, string>> = {
   HK: 'china', // West Kowloon High Speed Rail runs through to the mainland network
   TW: 'taiwan',
   IN: 'india',
+  MA: 'morocco',
   ...Object.fromEntries(['FR', 'GB', 'NL', 'BE', 'DE', 'CH', 'ES', 'PT', 'IT', 'CZ', 'AT', 'HU', 'DK', 'SE', 'NO', 'SI'].map((c) => [c, 'europe'])),
 };
 
@@ -92,6 +98,11 @@ export const RAIL_NODES: Readonly<Record<string, LatLon>> = {
   mumbai: { lat: 18.9696, lon: 72.8194 }, // Mumbai Central (MMCT)
   jaipur: { lat: 26.9196, lon: 75.7878 }, // Jaipur Junction (JP)
   delhi: { lat: 28.643, lon: 77.2197 }, // hub: New Delhi (NDLS)
+  // Morocco (r23): all four Moroccan destinations are on the ONCF network
+  casablanca: { lat: 33.5895, lon: -7.5922 }, // Casa Voyageurs
+  rabat: { lat: 34.016, lon: -6.8367 }, // Rabat-Ville (Al Boraq stops at Rabat Agdal, 3 km south)
+  fez: { lat: 34.0474, lon: -5.0057 }, // Fes-Ville
+  marrakech: { lat: 31.6305, lon: -8.0175 }, // Marrakech
   // Europe: destinations
   london: { lat: 51.5074, lon: -0.1278 },
   edinburgh: { lat: 55.9533, lon: -3.1883 },
@@ -171,6 +182,12 @@ export const RAIL_LINKS: ReadonlyArray<readonly [string, string, number]> = [
   ['mumbai', 'jaipur', 16.9], // 12955/12956 Superfast Express, 16 h 55 min (Wikipedia)
   ['mumbai', 'delhi', 15.5], // 12951/12952 Tejas Rajdhani, 15 h 32 min (Wikipedia)
   ['delhi', 'jaipur', 3.5], // 20977 Vande Bharat, 3 h 32 min (Wikipedia, New Delhi-Jaipur main line)
+  // Morocco (r23): ONCF's Al Boraq (Rabat-Casablanca) and Al Atlas long-distance trains
+  ['casablanca', 'rabat', 0.8], // Al Boraq, 50 min (Wikipedia, Rail transport in Morocco)
+  ['casablanca', 'fez', 3.5], // Al Atlas, 3.5 h (Wikivoyage, Fez)
+  ['rabat', 'fez', 2.8], // Al Atlas, 2 h 45 min (Wikivoyage, Fez)
+  ['casablanca', 'marrakech', 2.7], // Al Atlas, 2 h 39 min (Wikivoyage, Morocco)
+  ['rabat', 'marrakech', 4], // Al Atlas, about 4 h (Wikivoyage, Rabat)
   // Britain and the Channel Tunnel
   ['edinburgh', 'london', 4.4],
   ['london', 'paris', 2.3],

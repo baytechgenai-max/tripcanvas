@@ -13,11 +13,12 @@
   "Fifth pass (r19, 2026-12-22): twenty-five links added with the second Swiss cities Basel, Lausanne, Lugano and Zermatt and the Visp hub. The Swiss domestic and cross-border links (Basle hub links to Zurich, Bern, Lucerne, Interlaken, Lausanne and Lugano; Lausanne-Geneva and Lausanne-Bern; Zurich-Lausanne; Zurich-Interlaken and Geneva-Lucerne direct; Zurich-Lugano and Lucerne-Lugano; Lugano-Milan; Zermatt-Visp and Visp to Bern, Basel, Zurich and Geneva) are timed from the 2027 Swiss timetable as before: the fastest direct train on Tuesday 12 January 2027 via transport.opendata.ch (kind: timetable query, exact request cited). Paris-Basel, Paris-Lausanne, Frankfurt-Basel, Milan-Basel and Milan-Geneva are from Seat61's pages current for 2027 (Milan-Geneva derived from the stated 17:09 departure and 21:31 arrival); Milan-Bern from English Wikivoyage (Switzerland, revision 5449851). For Milan-Geneva and Milan-Bern the timetable query on 12 January, 19 January and 9 February 2027 found no direct train; the guide statements are kept and the disagreement is recorded. Zurich-Interlaken (direct IC 81) and Geneva-Lucerne (direct IR 15) were added so those trips no longer route through Bern with the 45-minute change allowance.",
   "Sixth pass (r21, 2026-12-22): the four links that the Seat61 pass of 2026-12-21 had timed (Hamburg-Amsterdam, Madrid-Lisbon, Verona-Florence, Verona-Rome) were checked against the operators' own websites, read with curl on 2026-12-22. NS International states Amsterdam-Hamburg 5.15 hours (5 h 15 min), Trenitalia's Frecciarossa pages state minimum travel times of 1 h 31 min from Verona to Florence and 3 h 18 min from Verona to Rome, and Italo's route pages state 1 h 32 min and 3 h 10 min. These are listed per link under operatorStatements (operator: true). Every one is within the 15-minute-or-10% match tolerance of the link's hours, so no link changed. Madrid-Lisbon: Renfe's site returned HTTP 403 (Akamai access denied) and cp.pt did not resolve or connect from this machine on 2026-12-22; no operator timetable could be read, so the Seat61 2027 derived figure stands and the attempt is recorded under operatorCheck. All 109 links remain sourced.",
   "Seventh pass (r21, 2026-12-22): eight links added with Taiwan and Hong Kong. Taiwan: Taipei to Kaohsiung, Taichung, Tainan and Hualien and Tainan-Kaohsiung, from the English Wikivoyage pages of Taiwan, Kaohsiung, Taichung, Tainan, Hualien and Rail travel in Taiwan at the stated revisions, with Seat61's Taiwan page (last updated 18 April 2026) as a cross-check on Taipei-Kaohsiung (1h40 limited-stop). Only Taipei is a Taiwan destination in the dataset so far, so Taichung, Tainan, Kaohsiung and Hualien are hubs on the graph (like Tsuruga and Visp) until cities there are added. Hong Kong: Hong Kong (West Kowloon) to Beijing and Shanghai, the daytime High Speed Rail trains, from the English Wikivoyage Hong Kong page (8 hr 10 min and 8½ hr) and the Shanghai page (about 8 hours, G99/G100); Hong Kong joins the mainland China network in RAIL_NETWORK. The English Wikipedia API was unreachable from the build machine on 2026-12-22, so these eight rest on Wikivoyage and Seat61 only.",
-  "Eighth pass (r22, 2026-12-23): three links added with India, the first rail graph there (Mumbai and Jaipur are the destinations; New Delhi is a hub until Delhi is a destination). Sourced from English Wikipedia read as wikitext through the MediaWiki API on 2026-12-23, at the stated revisions: Mumbai-Jaipur on the 12955/12956 Mumbai Central-Jaipur Superfast Express (16 h 55 min), Mumbai-New Delhi on the 12951/12952 Tejas Rajdhani Express (15 h 32 min), and New Delhi-Jaipur on the 20977 Ajmer-Chandigarh Vande Bharat (3 h 32 min, from the New Delhi-Jaipur main line article; the article marks that sentence citation needed, so it is cross-checked against Wikivoyage Jaipur's Shatabdi 06:05-10:30, 4 h 25 min, and Wikivoyage Delhi's 'about 4 hours', both recorded as slower statements). Indian Railways' long-distance trains are slow next to flights, so Mumbai-Jaipur (17.4 h door to door) and Mumbai-New Delhi (16 h) are beyond the 12-hour train limit and are not offered beside the flight; only Delhi-Jaipur is a same-day train."
+  "Eighth pass (r22, 2026-12-23): three links added with India, the first rail graph there (Mumbai and Jaipur are the destinations; New Delhi is a hub until Delhi is a destination). Sourced from English Wikipedia read as wikitext through the MediaWiki API on 2026-12-23, at the stated revisions: Mumbai-Jaipur on the 12955/12956 Mumbai Central-Jaipur Superfast Express (16 h 55 min), Mumbai-New Delhi on the 12951/12952 Tejas Rajdhani Express (15 h 32 min), and New Delhi-Jaipur on the 20977 Ajmer-Chandigarh Vande Bharat (3 h 32 min, from the New Delhi-Jaipur main line article; the article marks that sentence citation needed, so it is cross-checked against Wikivoyage Jaipur's Shatabdi 06:05-10:30, 4 h 25 min, and Wikivoyage Delhi's 'about 4 hours', both recorded as slower statements). Indian Railways' long-distance trains are slow next to flights, so Mumbai-Jaipur (17.4 h door to door) and Mumbai-New Delhi (16 h) are beyond the 12-hour train limit and are not offered beside the flight; only Delhi-Jaipur is a same-day train.",
+  "Ninth pass (r23, 2026-12-23): five links added with Morocco, its rail graph (Casablanca, Rabat, Fez and Marrakech are all destinations, as ONCF's network has all four, and Morocco is its own network). Sourced from English Wikipedia and English Wikivoyage read as wikitext through the MediaWiki API on 2026-12-23, at the stated revisions: Casablanca-Rabat 0.8 h (50 min) from Wikipedia's Rail transport in Morocco table (the 2018 Al Boraq column; its 2020 column's 30 min is a target for the high-speed track into Casablanca still under construction, recorded as disagreeing), also 'under an hour' on the TNR (Wikipedia) and 1 hr (Wikivoyage Rabat); Casablanca-Fez 3.5 h from Wikivoyage Fez; Rabat-Fez 2.8 h (2 h 45 min) from Wikivoyage Fez; Casablanca-Marrakech 2.7 h (2 h 39 min) from Wikivoyage Morocco; Rabat-Marrakech 4.0 h from Wikivoyage Rabat. Wikivoyage Fez and Marrakech time the direct Fez-Marrakech trains at 7 h via Casablanca Voyageurs, and the graph routes that way (Casablanca-Fez 3.5 + 0.75 change + Casablanca-Marrakech 2.7 = 6.95, 7.0 h) rather than carrying a direct Fez-Marrakech link that no route could beat. Every Moroccan pair is a same-day train (1.3 to 7.5 h door to door); Fez-Marrakech at 7.5 h is the only one over the 7-hour train-leads threshold."
  ],
  "summary": {
-  "links": 120,
-  "matches": 116,
+  "links": 125,
+  "matches": 121,
   "corrected": 4,
   "unverified": 0
  },
@@ -2680,6 +2681,217 @@
     }
    ],
    "note": "20977/20978 Ajmer-Chandigarh Vande Bharat (CDG-AII) over Delhi: 3 h 32 min, the fastest of about 30 Delhi-Jaipur trains per the source article (whose sentence is marked citation needed); New Delhi is a hub, not a destination yet. 4.0 h door to door by train, inside the 7-hour train-leads threshold"
+  },
+  {
+   "from": "casablanca",
+   "to": "rabat",
+   "hours": 0.8,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/Rail_transport_in_Morocco",
+    "revision": 1384023840,
+    "revisionTime": "2026-11-06T05:27:41Z",
+    "retrieved": "2026-12-23",
+    "quote": "| [[Rabat]]–[[Casablanca]] || 0h55m || 0h50m || 0h30m",
+    "hours": 0.83
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Rail_transport_in_Morocco",
+     "revision": 1384023840,
+     "revisionTime": "2026-11-06T05:27:41Z",
+     "retrieved": "2026-12-23",
+     "quote": "The completion of dedicated high-speed track into Casablanca would further reduce the end-to-end travel time to 1 hour and 30 minutes.",
+     "hours": 1.5,
+     "disagrees": false,
+     "note": "Tangier-Casablanca end to end once the high-speed track into Casablanca is built; the 2020 column of the table above (30 min for Rabat-Casablanca) is that plan, not a service today: construction of the Kenitra-Marrakech extension began in April 2025 and is slated for completion by 2029 (same article)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Rail_transport_in_Morocco",
+     "revision": 1384023840,
+     "revisionTime": "2026-11-06T05:27:41Z",
+     "retrieved": "2026-12-23",
+     "quote": "| [[Rabat]]–[[Casablanca]] || 0h55m || 0h50m || 0h30m",
+     "hours": 0.5,
+     "disagrees": true,
+     "note": "the 0h30m 2020 column of the same table, from an AfDB report: a target for the dedicated high-speed track into Casablanca, still under construction (the Kenitra-Marrakech extension began in April 2025 and is slated for completion by 2029), not a service today"
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/Rabat",
+     "revision": 5458653,
+     "revisionTime": "2026-12-13T17:29:26Z",
+     "retrieved": "2026-12-23",
+     "quote": "* [[Casablanca]] 1 hr, 45 dirham 2nd class (May 25)",
+     "hours": 1,
+     "disagrees": false,
+     "note": "about 1 hr, the TNR and Al Atlas trains; within 15 min of 50 min"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Train_Navette_Rapide",
+     "revision": 1336377442,
+     "revisionTime": "2026-02-03T12:57:03Z",
+     "retrieved": "2026-12-23",
+     "quote": "It connected the two cities with 14 trains a day in each direction, journeys taking under an hour.",
+     "hours": 1,
+     "disagrees": false,
+     "note": "the TNR (1984, Casa-Port to Rabat-Ville): under an hour"
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/Casablanca",
+     "revision": 5467880,
+     "revisionTime": "2026-12-21T14:57:42Z",
+     "retrieved": "2026-12-23",
+     "quote": "Trains for Casablanca leave from [[Rabat]] half-hourly.",
+     "disagrees": false,
+     "note": "frequency: half-hourly, no duration"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Al_Boraq",
+     "revision": 1385637494,
+     "revisionTime": "2026-11-14T11:22:14Z",
+     "retrieved": "2026-12-23",
+     "quote": "At service launch in 2018, travel time between Casablanca and Tangier dropped from 4 hours and 45 minutes to 2 hours and 10 minutes.",
+     "hours": 2.17,
+     "disagrees": false,
+     "note": "Tangier-Casablanca 2 h 10 min; with the same table's Tangier-Rabat 1 h 20 min, Rabat-Casablanca is 50 min"
+    }
+   ],
+   "note": "Al Boraq (Casa Voyageurs-Rabat Agdal) 50 min, the fastest regular direct service; the TNR and Al Atlas trains also run Casa Port/Voyageurs-Rabat Ville in about an hour. 1.3 h door to door. The table's 0h55m column is the old classic railway (pre-2018) and 0h30m the 2020 projection for the high-speed line into Casablanca that is not built yet."
+  },
+  {
+   "from": "casablanca",
+   "to": "fez",
+   "hours": 3.5,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Fez",
+    "revision": 5458654,
+    "revisionTime": "2026-12-13T17:32:19Z",
+    "retrieved": "2026-12-23",
+    "quote": "Travel time from Marrakech is 7 hours (295/195 dirham first class/second class), from Casblanca is 3.5 hours (165/110 dirham 1st class/2nd class),  from Rabat is 2.75 hours 115 dirham adult 2nd class (May 2025), and from Meknes is about 50 minutes 35 dirham adult 2nd class (May 2025).",
+    "hours": 3.5
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Rail_transport_in_Morocco",
+     "revision": 1384023840,
+     "revisionTime": "2026-11-06T05:27:41Z",
+     "retrieved": "2026-12-23",
+     "quote": "| [[Casablanca]] || [[Fes]] || – ||  3h20m ||  18 x",
+     "hours": 3.33,
+     "disagrees": false,
+     "note": "3 h 20 min in the main-connections table, whose travel-time column cites ONCF's 2011 timetable; within 15 min of 3.5 h"
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/Fez",
+     "revision": 5458654,
+     "revisionTime": "2026-12-13T17:32:19Z",
+     "retrieved": "2026-12-23",
+     "quote": "Trains operate almost hourly for much of the day on a line that travel between [[Marrakech]] and Fez via [[Casablanca]], [[Rabat]], Kenitra, and [[Meknes]].",
+     "disagrees": false,
+     "note": "frequency: almost hourly"
+    }
+   ],
+   "note": "ONCF Al Atlas long-distance trains, Casa Voyageurs-Fes-Ville; Wikivoyage Fez (updated May 2025) gives 3.5 h from Casablanca. 4.0 h door to door, inside the 7-hour threshold that leads by train."
+  },
+  {
+   "from": "rabat",
+   "to": "fez",
+   "hours": 2.8,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Fez",
+    "revision": 5458654,
+    "revisionTime": "2026-12-13T17:32:19Z",
+    "retrieved": "2026-12-23",
+    "quote": "from Rabat is 2.75 hours 115 dirham adult 2nd class (May 2025)",
+    "hours": 2.75
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Rabat",
+     "revision": 5458653,
+     "revisionTime": "2026-12-13T17:29:26Z",
+     "retrieved": "2026-12-23",
+     "quote": "* [[Fez]] 2½ hr, 115 dirham 2nd class (May 25)",
+     "hours": 2.5,
+     "disagrees": true,
+     "note": "rounded to 2½ hr; the Fez page's 2 h 45 min (May 2025) is the more specific figure, 18 min slower than 2.8 h"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Rail_transport_in_Morocco",
+     "revision": 1384023840,
+     "revisionTime": "2026-11-06T05:27:41Z",
+     "retrieved": "2026-12-23",
+     "quote": "In addition, it envisions a new east-west high-speed rail line connecting Rabat to Fes,",
+     "disagrees": false,
+     "note": "a planned high-speed line Rabat-Fes: not a service"
+    }
+   ],
+   "note": "ONCF Al Atlas direct trains, Rabat Ville/Rabat Agdal-Fes-Ville, 2 h 45 min (Wikivoyage Fez, May 2025). 3.3 h door to door, inside the 7-hour threshold that leads by train."
+  },
+  {
+   "from": "casablanca",
+   "to": "marrakech",
+   "hours": 2.7,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Morocco",
+    "revision": 5459400,
+    "revisionTime": "2026-12-14T10:05:11Z",
+    "retrieved": "2026-12-23",
+    "quote": "For examples, Casablanca to Marrakech: 146 dirham for second class, 180 first, 2 hours 39 minutes.",
+    "hours": 2.65
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Marrakech",
+     "revision": 5468643,
+     "revisionTime": "2026-12-22T11:40:15Z",
+     "retrieved": "2026-12-23",
+     "quote": "Trains from [[Casablanca]] (2nd class 84 dirham, 1st class 150 dirham, 3 hr), [[Rabat]] and [[Tangier]] connect with most domestic rail destinations in the country, with Marrakech as the southernmost stop.",
+     "hours": 3,
+     "disagrees": true,
+     "note": "rounded to 3 hr; 2 h 39 min is the specific figure (18 min slower than 2.7 h)"
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/Casablanca",
+     "revision": 5467880,
+     "revisionTime": "2026-12-21T14:57:42Z",
+     "retrieved": "2026-12-23",
+     "quote": "* [[Marrakech]] &ndash; 3 hr away by train which leave regularly (about 90 dirham).",
+     "hours": 3,
+     "disagrees": true,
+     "note": "rounded to 3 hr; the same round figure as Wikivoyage Marrakech"
+    }
+   ],
+   "note": "ONCF Al Atlas direct trains, Casa Voyageurs-Marrakech; Wikivoyage Morocco gives 2 h 39 min. 3.2 h door to door, inside the 7-hour threshold that leads by train."
+  },
+  {
+   "from": "rabat",
+   "to": "marrakech",
+   "hours": 4,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Rabat",
+    "revision": 5458653,
+    "revisionTime": "2026-12-13T17:29:26Z",
+    "retrieved": "2026-12-23",
+    "quote": "* [[Marrakesh]] is a pleasant 4 hr journey",
+    "hours": 4
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Marrakech",
+     "revision": 5468643,
+     "revisionTime": "2026-12-22T11:40:15Z",
+     "retrieved": "2026-12-23",
+     "quote": "They arrive around every two hours and regularly from other destinations like Rabat.",
+     "disagrees": false,
+     "note": "direct trains from Rabat run, no duration"
+    }
+   ],
+   "note": "ONCF Al Atlas direct trains, Rabat Ville/Rabat Agdal-Marrakech, about 4 h (Wikivoyage Rabat). 4.5 h door to door, inside the 7-hour threshold that leads by train. The graph takes the direct link (4.0 h) over Rabat-Casablanca 0.8 + a change + Casablanca-Marrakech 2.7 = 4.25 h."
   }
  ]
 }
