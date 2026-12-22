@@ -825,8 +825,10 @@
     },
     "belgrade-zemun": {
      "coordinates": {
-      "source": "https://en.wikipedia.org/wiki/Zemun",
-      "retrieved": "2026-12-20"
+      "source": "https://sr.wikipedia.org/wiki/%D0%97%D0%B5%D0%BC%D1%83%D0%BD",
+      "retrieved": "2026-12-22",
+      "previous": "https://en.wikipedia.org/wiki/Zemun",
+      "note": "moved by a reviewed correction (scripts/verify/corrections.json, applied by hand on 2026-12-22): the old point was English Wikipedia's and Wikidata Q189419's whole-arc-minute point (44.85, 20.4, precision 0.0167 deg); sr.wikipedia 'Земун' gives 44.84181, 20.40889, about 1.15 km east-south-east"
      },
      "cost": {
       "source": "free public place"

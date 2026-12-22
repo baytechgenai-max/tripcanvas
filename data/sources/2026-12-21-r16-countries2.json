@@ -1256,8 +1256,10 @@
    "sights": {
     "beirut-raouche": {
      "coordinates": {
-      "source": "https://en.wikipedia.org/wiki/Raouch%C3%A9",
-      "retrieved": "2026-12-21"
+      "source": "https://www.wikidata.org/wiki/Q12219879",
+      "retrieved": "2026-12-23",
+      "previous": "https://en.wikipedia.org/wiki/Raouch%C3%A9",
+      "note": "moved by a reviewed correction (scripts/verify/corrections.json) on 2026-12-23: the old point was English Wikipedia's whole-arc-minute point (33.8833, 35.4667); Wikidata Q12219879 'Raouche Rocks' P625 gives 33.889861, 35.470333 (precision 0.0000278 deg, about 803 m north-east), and OpenStreetMap relation 7041296 agrees within 40 m"
      },
      "cost": {
       "source": "free public place"
