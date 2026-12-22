@@ -188,7 +188,14 @@ the page states no total; the faster eastbound 8 h 47 min needs a connection the
 guaranteed"). A travel guide or an encyclopedia is not an operator timetable, and some statements are
 years old: a sourced time agrees with a citable statement, it is not today's timetable, so read
 the times like the dataset's costs, good enough to choose between a train and a flight, not to
-catch a train. Night trains, seasonal engineering works and cross-border fares are not modelled,
+catch a train. On 2026-12-22 the four Seat61-timed links were also checked on the operators'
+own websites (`operatorStatements` in the record): NS International states Amsterdam-Hamburg
+5 h 15 min (5.3 h in the graph), Trenitalia states minimum Frecciarossa times of 1 h 31 min
+Verona-Florence (1.5 h) and 3 h 18 min Verona-Rome (3.4 h), and Italo states 1 h 32 min and
+3 h 10 min; all agree with the graph within the match tolerance, so no link changed. Madrid-Lisbon
+has no operator figure: Renfe's site returned HTTP 403 and cp.pt was unreachable from this machine
+(`operatorCheck` in the record), so its Seat61 2027 derived figure stands. Night trains, seasonal
+engineering works and cross-border fares are not modelled,
 and Taiwan, Hong Kong and India have no rail graph.
 
 What the tools say about it: every result's `structuredContent.dataQuality` carries

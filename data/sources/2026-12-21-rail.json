@@ -10,7 +10,8 @@
   "Second pass (r14): the four links left unverified were read on Seat61 (https://www.seat61.com/), whose pages state that their information is current for 2027, one request per page about 1.3 s apart with a descriptive User-Agent. Seat61 is a travel-advice site, not an operator timetable; where a figure is worked out from its timetable rather than stated, the record says derived. Madrid-Lisbon is a rail trip with changes via Badajoz, not a through train; see its entry.",
   "Third pass (r15, 2026-12-21): twelve links added with the new cities Hiroshima, Nara, Kanazawa, Hakone, Naples, Valencia and Granada, and the Tsuruga hub (where the Hokuriku Shinkansen from Kanazawa meets the Thunderbird to Kyoto and Osaka). Each is sourced the same way, from the English Wikivoyage page of one of the two cities or English Wikipedia, read as wikitext through the MediaWiki API at the stated revision; Kanazawa-Tsuruga is derived (the difference of two stated Tokyo times on the same line), as the record says. Milan, a hub until then, became a destination; its links are unchanged.",
   "Fourth pass (r19, 2026-12-22): thirteen links added with the first Swiss cities, Zurich, Lucerne, Bern, Interlaken and Geneva. The six international ones (Paris-Zurich, Paris-Geneva, Milan-Zurich, Munich-Zurich, Frankfurt-Zurich, Vienna-Zurich) and Zurich-Geneva and Bern-Interlaken are sourced as before, from Seat61 (pages current for 2027) or English Wikivoyage at the stated revision. For the other five Swiss links (Zurich-Bern, Zurich-Lucerne, Bern-Geneva, Bern-Lucerne, Lucerne-Interlaken) no guide or encyclopedia states a time, so the source is the timetable itself: the fastest direct train in the official Swiss timetable for Tuesday 12 January 2027, as returned by transport.opendata.ch (Opendata.ch), a public API that serves that timetable through search.ch (kind: timetable query; the URL is the exact request, the quote the train, departure and arrival it returned). It is a timetable, not SBB's own page; a weekday in January can carry engineering works (see Milan-Zurich), so the same query is listed beside the guide figures as a cross-check where it returned a direct train.",
-  "Fifth pass (r19, 2026-12-22): twenty-five links added with the second Swiss cities Basel, Lausanne, Lugano and Zermatt and the Visp hub. The Swiss domestic and cross-border links (Basle hub links to Zurich, Bern, Lucerne, Interlaken, Lausanne and Lugano; Lausanne-Geneva and Lausanne-Bern; Zurich-Lausanne; Zurich-Interlaken and Geneva-Lucerne direct; Zurich-Lugano and Lucerne-Lugano; Lugano-Milan; Zermatt-Visp and Visp to Bern, Basel, Zurich and Geneva) are timed from the 2027 Swiss timetable as before: the fastest direct train on Tuesday 12 January 2027 via transport.opendata.ch (kind: timetable query, exact request cited). Paris-Basel, Paris-Lausanne, Frankfurt-Basel, Milan-Basel and Milan-Geneva are from Seat61's pages current for 2027 (Milan-Geneva derived from the stated 17:09 departure and 21:31 arrival); Milan-Bern from English Wikivoyage (Switzerland, revision 5449851). For Milan-Geneva and Milan-Bern the timetable query on 12 January, 19 January and 9 February 2027 found no direct train; the guide statements are kept and the disagreement is recorded. Zurich-Interlaken (direct IC 81) and Geneva-Lucerne (direct IR 15) were added so those trips no longer route through Bern with the 45-minute change allowance."
+  "Fifth pass (r19, 2026-12-22): twenty-five links added with the second Swiss cities Basel, Lausanne, Lugano and Zermatt and the Visp hub. The Swiss domestic and cross-border links (Basle hub links to Zurich, Bern, Lucerne, Interlaken, Lausanne and Lugano; Lausanne-Geneva and Lausanne-Bern; Zurich-Lausanne; Zurich-Interlaken and Geneva-Lucerne direct; Zurich-Lugano and Lucerne-Lugano; Lugano-Milan; Zermatt-Visp and Visp to Bern, Basel, Zurich and Geneva) are timed from the 2027 Swiss timetable as before: the fastest direct train on Tuesday 12 January 2027 via transport.opendata.ch (kind: timetable query, exact request cited). Paris-Basel, Paris-Lausanne, Frankfurt-Basel, Milan-Basel and Milan-Geneva are from Seat61's pages current for 2027 (Milan-Geneva derived from the stated 17:09 departure and 21:31 arrival); Milan-Bern from English Wikivoyage (Switzerland, revision 5449851). For Milan-Geneva and Milan-Bern the timetable query on 12 January, 19 January and 9 February 2027 found no direct train; the guide statements are kept and the disagreement is recorded. Zurich-Interlaken (direct IC 81) and Geneva-Lucerne (direct IR 15) were added so those trips no longer route through Bern with the 45-minute change allowance.",
+  "Sixth pass (r21, 2026-12-22): the four links that the Seat61 pass of 2026-12-21 had timed (Hamburg-Amsterdam, Madrid-Lisbon, Verona-Florence, Verona-Rome) were checked against the operators' own websites, read with curl on 2026-12-22. NS International states Amsterdam-Hamburg 5.15 hours (5 h 15 min), Trenitalia's Frecciarossa pages state minimum travel times of 1 h 31 min from Verona to Florence and 3 h 18 min from Verona to Rome, and Italo's route pages state 1 h 32 min and 3 h 10 min. These are listed per link under operatorStatements (operator: true). Every one is within the 15-minute-or-10% match tolerance of the link's hours, so no link changed. Madrid-Lisbon: Renfe's site returned HTTP 403 (Akamai access denied) and cp.pt did not resolve or connect from this machine on 2026-12-22; no operator timetable could be read, so the Seat61 2027 derived figure stands and the attempt is recorded under operatorCheck. All 109 links remain sourced."
  ],
  "summary": {
   "links": 109,
@@ -466,6 +467,17 @@
      "disagrees": true,
      "note": "The same diverted 2027 direct trains, read in the other direction (\"throughout 2027\")."
     }
+   ],
+   "operatorStatements": [
+    {
+     "url": "https://www.nsinternational.com/en/germany/train-hamburg",
+     "retrieved": "2026-12-22",
+     "operator": true,
+     "pageStated": "NS International (operator), Train to Hamburg: travel time Amsterdam - Hamburg, 5.15 hrs",
+     "quote": "Travel time Amsterdam – Hamburg: 5.15 hrs ... Amsterdam - Hamburg 5.15 hours 1",
+     "hours": 5.25,
+     "note": "5.15 hours on the page is 5 h 15 min; the same figure Seat61 states (as little as 5h15)."
+    }
    ]
   },
   {
@@ -708,7 +720,11 @@
      "note": "Confirms there is no through train: the link is a rail trip with two changes (Badajoz, Entroncamento; Merida on one service), and no bus is involved."
     }
    ],
-   "note": "The Sud Express stopped in March 2020 and no through Madrid-Lisbon train has replaced it; the link stands for the Badajoz route as a rail trip with changes, so the 45 minutes per change the planner adds elsewhere is not added again."
+   "note": "The Sud Express stopped in March 2020 and no through Madrid-Lisbon train has replaced it; the link stands for the Badajoz route as a rail trip with changes, so the 45 minutes per change the planner adds elsewhere is not added again.",
+   "operatorCheck": {
+    "retrieved": "2026-12-22",
+    "note": "Operator timetables tried on 2026-12-22: Renfe (renfe.com, horarios.renfe.com) returned HTTP 403 (Akamai access denied) and cp.pt (Comboios de Portugal) did not resolve or connect from this machine. No operator figure was read; the Seat61 2027 derived timetable figure stands."
+   }
   },
   {
    "from": "madrid",
@@ -930,6 +946,26 @@
      "quote": "Leave Verona Porta Nuova at 07:53, arriving Florence SMN 09:24 & Rome Termini 11:14.",
      "hours": 1.52
     }
+   ],
+   "operatorStatements": [
+    {
+     "url": "https://www.trenitalia.com/en/connections/to-florence-with-frecciarossa.html",
+     "retrieved": "2026-12-22",
+     "operator": true,
+     "pageStated": "Trenitalia (operator), Trains to Florence with Frecciarossa: main connections and minimum travel times",
+     "quote": "Verona 16 1h 31 min",
+     "hours": 1.52,
+     "note": "Minimum journey time from Verona, 16 daily Frecciarossa connections."
+    },
+    {
+     "url": "https://www.italotreno.com/en/destinations-timetable/verona-florence-tickets",
+     "retrieved": "2026-12-22",
+     "operator": true,
+     "pageStated": "Italo (operator), Verona - Florence tickets: trip duration",
+     "quote": "Trip duration 1 hour and 32 minutes ... The non-stop train takes roughly 1 hour and 32 minutes to make the distance between Florence and Verona.",
+     "hours": 1.53,
+     "note": "Direct Italo service, 5 daily trains."
+    }
    ]
   },
   {
@@ -958,6 +994,26 @@
      "retrieved": "2026-12-21",
      "quote": "Leave Verona Porta Nuova at 06:52, arriving Florence SMN 08:24 & Rome Termini 10:21.",
      "hours": 3.48
+    }
+   ],
+   "operatorStatements": [
+    {
+     "url": "https://www.trenitalia.com/en/connections/to-rome-with-frecciarossa.html",
+     "retrieved": "2026-12-22",
+     "operator": true,
+     "pageStated": "Trenitalia (operator), Trains to Rome with Frecciarossa: main routes and minimum travel times",
+     "quote": "Verona 16 3 hr 18 min",
+     "hours": 3.3,
+     "note": "Minimum journey time from Verona, 16 daily Frecciarossa connections."
+    },
+    {
+     "url": "https://www.italotreno.com/en/destinations-timetable/rome-verona-tickets",
+     "retrieved": "2026-12-22",
+     "operator": true,
+     "pageStated": "Italo (operator), Rome - Verona tickets: trip duration",
+     "quote": "Trip duration 3 hours and 10 minutes ... Daily trains 5 ... The non-stop train takes roughly 3 hours and 10 minutes",
+     "hours": 3.17,
+     "note": "Direct Italo service, 5 daily trains. The link stays 3.4 h: within the 10% tolerance of both operator figures (3 h 10 min is 14 min away) and of Seat61's 3 h 21 min sample, and the 2027 Seat61 timetable is kept as the primary source."
     }
    ]
   },
