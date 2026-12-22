@@ -230,7 +230,7 @@ been recorded in a real host yet. [MP4](docs/screenshots/demo-clip.mp4); remake 
 `scripts/record-clip.mjs` and `scripts/cut-clip.sh`._
 
 
-The travel side is honest about its size: 186 cities and 2603 sights, of which 2540 are checked
+The travel side is honest about its size: 186 cities and 2603 sights, of which 2561 are checked
 against a source, and all 130 of its train connections timed from a published journey time; the
 rest are estimates (see [About the data](#about-the-data)).
 
@@ -543,7 +543,7 @@ Be aware of what this dataset is:
   bookable inventory.
 - The first version of the dataset was drafted with AI assistance. It passes automated checks and
   every coordinate sits on land, but it is **not yet verified line by line by people who know each
-  city**. Coordinates and closing days are being checked against outside sources: **2540 of 2603
+  city**. Coordinates and closing days are being checked against outside sources: **2561 of 2603
   sights (98%)** are checked so far, `npm run verification` prints the current coverage, and
   `data/verification/` holds a source per checked sight. The other sights ship as **estimates**.
 - The 20 cities added on 2026-12-21 (the Balkans, the Nordic and Baltic capitals, Berlin, Krakow,
