@@ -81,7 +81,19 @@ The shared heavy queue (`heavy.sh trip`) starts only under load 80; machine load
 copy `~/.cache/vibe-r13/r26-trip-rail-next2/work/` and logged to
 `/tmp/r26-trip-rail-next2-gates.log`.
 
-GATES_PLACEHOLDER
+- `node --import tsx --test backend/test/rail.test.ts backend/test/provenance.test.ts`: 18/18 pass
+  (16 rail incl. the new Europe test + 2 provenance).
+- `node --test scripts/test/docs-counts.test.mjs`: 6/6 pass; `node --test
+  scripts/test/source-citations.test.mjs`: 1/1 pass (7/7 together).
+- `npm run typecheck`: clean (backend and frontend).
+- `npm run build`: OK (`backend/dist/index.js` 223.6 kB).
+- `npm test`: backend 322/322, view (test:ui) 125/125, scripts 143/143, worker 5/5.
+- `npm run validate:data`: OK, 186 destinations, 2603 points of interest in 54 files.
+- `npm run examples`: EXAMPLES OK.
+- `npm run smoke`: SMOKE OK.
+- The live-off snapshot was re-recorded with `UPDATE_SNAPSHOTS=1 node --import tsx --test
+  backend/test/live-off.test.ts` (2/2 pass); `/usr/bin/diff` against the previous snapshot shows
+  54 changed lines, all of them the 130 -> 135 counts and the data note, no plan.
 
 ## Not done
 
