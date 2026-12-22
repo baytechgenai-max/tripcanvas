@@ -112,10 +112,10 @@ copy, as the brief allows.
 
 ## Not done
 
-- Livingstone (Zambia), Luanda (Angola) and Gaborone (Botswana) were screened but not added: the
-  round preferred three fully verified capitals to more partial ones. Livingstone has few
-  sights with Wikipedia articles (the falls themselves sit on the Zimbabwe side of the border in
-  the articles' coordinates); Luanda and Gaborone have thinner OSM/Wikidata coverage for sights.
+- Livingstone (Zambia), Luanda (Angola) and Gaborone (Botswana) were not added: the round
+  preferred three fully verified capitals to more partial ones. Livingstone and Gaborone were
+  screened by listing the Wikipedia-linked items with coordinates near them (33 within 0.3° of
+  Livingstone, about a dozen real sights around Gaborone); Luanda was not screened in detail.
 - No closing days for any of the 45 sights (same gap as round 21).
 - No rail links: none of the three cities has a link in the engine's rail graph (none were
   sourced this round).
