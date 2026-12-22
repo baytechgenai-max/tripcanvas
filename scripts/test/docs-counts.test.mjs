@@ -56,32 +56,39 @@ function railCounts() {
 
 const { cities, sights, verified, unconfirmed, countries } = dataCounts();
 const rail = railCounts();
+const verifiedPct = Math.round((100 * verified) / sights);
 
 test('the dataset and rail graph give the counts the docs quote', () => {
   assert.ok(cities > 0 && sights > 0 && verified > 0 && countries > 0);
   assert.ok(rail.total > 0 && rail.verified <= rail.total);
-  assert.ok(verified + unconfirmed <= sights);
+  // Every sight has a verification record: a sight with no log entry would count as neither
+  // verified nor unconfirmed, and the docs' "the rest are estimates" would quietly be wrong.
+  assert.equal(verified + unconfirmed, sights, 'every sight has a verification record');
 });
 
 test('README quotes the current dataset and rail counts', () => {
   const md = read('README.md');
   assert.match(md, new RegExp(`${cities} cities and ${sights} sights, of which ${verified} are checked`));
   assert.match(md, new RegExp(`${cities} cities and ${sights} points of interest ship`));
-  assert.match(md, new RegExp(`\\*\\*${verified} of ${sights}\\s+sights \\(\\d+%\\)\\*\\*`));
+  assert.match(md, new RegExp(`\\*\\*${verified} of ${sights}\\s+sights \\(${verifiedPct}%\\)\\*\\*`));
   assert.match(md, new RegExp(`All ${rail.total} of its links take the fastest`));
 });
 
-test('backend/README, docs/ARCHITECTURE and docs/EXAMPLES quote the current counts', () => {
+test('backend/README, docs/ARCHITECTURE, docs/EXAMPLES and data/SCHEMA quote the current counts', () => {
   assert.match(read('backend/README.md'), new RegExp(`${verified} of ${sights} sights\\s+and ${rail.verified} of ${rail.total} train connections`));
   assert.match(read('docs/ARCHITECTURE.md'), new RegExp(`across all ${cities} cities`));
   const examples = read('docs/EXAMPLES.md');
   assert.match(examples, new RegExp(`${verified} of ${sights} sights and ${rail.verified} of ${rail.total} train connections`));
   assert.match(examples, new RegExp(`published source states \\(all ${rail.total};`));
   assert.match(examples, new RegExp(`none of the ${rail.total} links is in that state`));
+  const schema = read('data/SCHEMA.md');
+  assert.match(schema, new RegExp(`${rail.total} links in all\\.`));
+  assert.match(schema, new RegExp(`\`railLinksVerified\` and \`railLinksTotal\` \\(${rail.verified} of ${rail.total}\\)`));
 });
 
 test('the STATUS Data row quotes the current counts', () => {
   const status = read('STATUS.md');
+  assert.match(status, new RegExp(`${cities} cities and ${sights} sights shipped as JSON`));
   const row = status.match(/\| Data \| amber \| (\d+) cities \/ (\d+) sights validate; verified (\d+)\/(\d+)/);
   assert.ok(row, 'the Data row has the counts');
   assert.deepEqual(row.slice(1).map(Number), [cities, sights, verified, sights]);
@@ -110,6 +117,7 @@ test('both live-off snapshots carry the current dataQuality and explore total', 
   };
   walk(backend);
   assert.ok(checked >= 5, `expected dataQuality in the snapshot calls, saw ${checked}`);
+  assert.match(JSON.stringify(backend), new RegExp(`${verified} of ${sights} sights and ${rail.verified} of ${rail.total} train connections`), 'the snapshot text note carries the counts');
   const explore = backend.calls.find((c) => c.name === 'explore_destinations');
   assert.ok(explore, 'explore_destinations call in the backend snapshot');
   assert.match(explore.result.content[0].text, new RegExp(`Top 5 of ${cities} matches`));
