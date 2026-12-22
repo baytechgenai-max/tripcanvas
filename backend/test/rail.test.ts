@@ -276,6 +276,65 @@ test('every link has its source in the rail record, and the record matches the g
   assert.equal(UNVERIFIED_RAIL_LINKS.length, record.summary.unverified);
 });
 
+test('the rail record keeps every other statement with its revision, and the not-carried Hanoi-Saigon SE1', () => {
+  const record = JSON.parse(readFileSync(join(root, 'data', 'sources', '2026-12-21-rail.json'), 'utf8')) as {
+    notCarried?: Array<{
+      from: string;
+      to: string;
+      hours: number;
+      status: string;
+      reason: string;
+      source: { url: string; quote: string; hours: number };
+      otherStatements?: Array<{ url: string; quote: string; revision?: number; revisionTime?: string }>;
+    }>;
+    links: Array<{
+      from: string;
+      to: string;
+      source?: { url: string };
+      otherStatements?: Array<{ url: string; quote: string; revision?: number; revisionTime?: string }>;
+    }>;
+  };
+  // Every other statement, on a link or on a service that was not carried, says where it came from: a URL
+  // and the quoted statement, and for a wiki page the revision and its timestamp, so a quote can be re-read.
+  for (const entry of [...record.links, ...(record.notCarried ?? [])]) {
+    for (const s of entry.otherStatements ?? []) {
+      assert.ok(s.url.startsWith('https://') && s.quote.length > 10, `${entry.from}-${entry.to}: other statement without a url or quote`);
+      if (/wikivoyage\.org|wikipedia\.org/.test(s.url)) {
+        assert.ok(Number.isInteger(s.revision) && s.revision! > 0, `${entry.from}-${entry.to}: ${s.url} has no revision`);
+        assert.match(s.revisionTime ?? '', /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/, `${entry.from}-${entry.to}: ${s.url} has no revisionTime`);
+      }
+    }
+  }
+  // Hanoi-Ho Chi Minh City: the direct SE1 is 32 h 45 min, slower than the graph's route via Hoi An (Da Nang),
+  // so it is not a link. The record keeps its Seat61 row and the older cross-checks the r25 pass read (the r25
+  // log says they are recorded; an r26 QA pass found the record did not hold them).
+  const direct = record.notCarried?.find((n) => n.from === 'hanoi' && n.to === 'ho-chi-minh-city');
+  assert.ok(direct, 'the direct Hanoi-Ho Chi Minh City SE1 is recorded under notCarried');
+  assert.equal(direct.status, 'not carried');
+  assert.equal(direct.hours, 32.75, 'SE1 Hanoi 21:45 day 1 to Saigon 06:30 day 3 is 32 h 45 min');
+  assert.equal(direct.source.url, 'https://www.seat61.com/vietnam.htm');
+  assert.match(direct.source.quote, /SE1 Hanoi depart 21:45 day 1; Saigon arrive 06:30 day 3/);
+  const via = railRoute('hanoi', 'ho-chi-minh-city')!;
+  assert.deepEqual(via.via, ['Hoi An']);
+  assert.ok(direct.hours > via.hours, `the not-carried direct SE1 (${direct.hours} h) should be slower than the route via Hoi An (${via.hours} h)`);
+  const statements = direct.otherStatements ?? [];
+  for (const [page, revision] of [
+    ['Ho Chi Minh City', 5468515],
+    ['Hanoi', 5451557],
+    ['Vietnam', 5466157],
+    ['North%E2%80%93South_railway_(Vietnam)', 1392689414],
+  ] as const) {
+    const s = statements.find((x) => x.url.includes(page));
+    assert.ok(s, `the record holds the ${page} cross-check`);
+    assert.equal(s.revision, revision, `${page}: revision`);
+    assert.ok(s.quote.length > 20, `${page}: quote`);
+  }
+  // The five carried Vietnamese links are the Seat61-derived Reunification Express times.
+  const vn = record.links.filter((l) => ['hanoi', 'hue', 'hoi-an', 'ho-chi-minh-city'].includes(l.from) && ['hanoi', 'hue', 'hoi-an', 'ho-chi-minh-city'].includes(l.to));
+  assert.equal(vn.length, 5);
+  for (const l of vn) assert.equal(l.source?.url, 'https://www.seat61.com/vietnam.htm', `${l.from}-${l.to}: source`);
+});
+
 test('Taiwan and Hong Kong are on the rail graph: THSR and TRA from Taipei, High Speed Rail from West Kowloon', () => {
   // Only Taipei is a Taiwan destination so far, so the other Taiwanese cities are hubs on the graph
   // (not destinations) and a route from Taipei runs over the sourced links to them.
