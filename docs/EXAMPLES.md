@@ -23,7 +23,7 @@ its closing day when dates are known, and the evenings go to viewpoints and food
 ## `explore_destinations`: October, food and history, at most $120 per person per day
 
 ```
-Top 5 of 50 matches for October:
+Top 5 of 52 matches for October:
 1. Lahore, Pakistan. Strong for food, history. October is prime season. About $75/day per person, under your $120 cap. Highlights: Walled City, Badshahi Mosque, Lahore Fort.
 2. Jaipur, India. Strong for food, history. October is prime season. About $76/day per person, under your $120 cap. Highlights: Amber Fort, Hawa Mahal, City Palace.
 3. Tehran, Iran. Strong for food, history. October is prime season. About $80/day per person, under your $120 cap. Highlights: Grand Bazaar, Golestan Palace, National Museum of Iran.
