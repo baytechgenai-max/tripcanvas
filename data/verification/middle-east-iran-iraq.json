@@ -1,0 +1,317 @@
+[
+  {
+    "id": "tehran-golestan-palace",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q210610",
+    "note": "Wikidata Q210610 (\"Golestan Palace\": palace in Tehran, Iranian national heritage site) P625 gives 35.67972, 51.42028, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tehran-azadi-tower",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1140026",
+    "note": "Wikidata Q1140026 (\"Azadi Tower\": tower in Tehran, Iranian national heritage site) P625 gives 35.69972, 51.33806, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tehran-national-museum-of-iran",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1631008",
+    "note": "Wikidata Q1631008 (\"National Museum of Iran\": museum in Tehran, Iran) P625 gives 35.68704, 51.41461, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tehran-grand-bazaar",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1548608",
+    "note": "Wikidata Q1548608 (\"Tehran Grand Bazaar\": The historic and grand bazaar in Tehran, Iran's national heritage) P625 gives 35.67690, 51.42383, about 5 m from the file point; within the 1000 m tolerance for an area."
+  },
+  {
+    "id": "tehran-milad-tower",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q622796",
+    "note": "Wikidata Q622796 (\"Milad Tower\": tower in Tehran, Iran) P625 gives 35.74461, 51.37533, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tehran-tabiat-bridge",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q5691633",
+    "note": "Wikidata Q5691633 (\"Tabiat Bridge\": bridge in Tehran, Iran) P625 gives 35.75442, 51.42050, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tehran-treasury-of-national-jewels",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q5949273",
+    "note": "Wikidata Q5949273 (\"Treasury of National Jewels\": museum in Tehran, Iran) P625 gives 35.69319, 51.41931, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tehran-sadabad-complex",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1969012",
+    "note": "Wikidata Q1969012 (\"Sa'dabad Palace\": Iranian national heritage site) P625 gives 35.81722, 51.42361, about 5 m from the file point; within the 1000 m tolerance for an area."
+  },
+  {
+    "id": "tehran-niavaran-complex",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1984633",
+    "note": "Wikidata Q1984633 (\"Niavaran Complex\": Iranian national heritage site) P625 gives 35.81083, 51.47167, about 5 m from the file point; within the 1000 m tolerance for an area."
+  },
+  {
+    "id": "tehran-tehran-museum-of-contemporary-art",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1756399",
+    "note": "Wikidata Q1756399 (\"Tehran Museum of Contemporary Art\": art museum in Tehran, Iran) P625 gives 35.71139, 51.39056, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tehran-carpet-museum",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q970335",
+    "note": "Wikidata Q970335 (\"Carpet Museum of Iran\": art museum in Tehran, Iran) P625 gives 35.71414, 51.39092, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tehran-abgineh-museum",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1479500",
+    "note": "Wikidata Q1479500 (\"Abgineh Museum of Tehran\": museum in Tehran, Iranian national heritage site) P625 gives 35.69342, 51.41508, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "tehran-darband",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1019128",
+    "note": "Wikidata Q1019128 (\"Darband\": neighborhood in Tehran, Iran) P625 gives 35.81333, 51.43028, about 5 m from the file point; within the 1000 m tolerance for an area."
+  },
+  {
+    "id": "tehran-tajrish",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1019120",
+    "note": "Wikidata Q1019120 (\"Tajrish\": city in Shemiranat County, absorbed into Tehran) P625 gives 35.80472, 51.43000, about 0 m from the file point; within the 1000 m tolerance for an area."
+  },
+  {
+    "id": "tehran-tochal",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1516096",
+    "note": "Wikidata Q1516096 (\"Tochal\": mountain in Iran) P625 gives 35.88417, 51.41972, about 5 m from the file point; within the 3000 m tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "isfahan-naqsh-e-jahan-square",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q4519",
+    "note": "Wikidata Q4519 (\"Naqsh-e Jahan Square\": square in Isfahan, Iranian national heritage site) P625 gives 32.65822, 51.67733, about 5 m from the file point; within the 1000 m tolerance for an area."
+  },
+  {
+    "id": "isfahan-shah-mosque",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q643098",
+    "note": "Wikidata Q643098 (\"Shah Mosque\": mosque in Isfahan, Iranian national heritage site) P625 gives 32.65481, 51.67778, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "isfahan-sheikh-lotfollah-mosque",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q856356",
+    "note": "Wikidata Q856356 (\"Sheikh Lotfollah Mosque\": mosque in Isfahan, Iranian national heritage site) P625 gives 32.65745, 51.67853, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "isfahan-ali-qapu",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2429287",
+    "note": "Wikidata Q2429287 (\"Ali Qapu\": palace in Isfahan, Iranian national heritage site) P625 gives 32.65714, 51.67667, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "isfahan-chehel-sotoun",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q16566",
+    "note": "Wikidata Q16566 (\"Chehel Sotun\": palace in Isfahan, Iranian national heritage site) P625 gives 32.65736, 51.67181, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "isfahan-si-o-se-pol",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q667674",
+    "note": "Wikidata Q667674 (\"Si-o-se Pol\": bridge in Isfahan, Iranian national heritage site) P625 gives 32.64487, 51.66759, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "isfahan-khaju-bridge",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1740490",
+    "note": "Wikidata Q1740490 (\"Khaju Bridge\": bridge in Isfahan, Iranian national heritage site) P625 gives 32.63667, 51.68333, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "isfahan-vank-cathedral",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1398856",
+    "note": "Wikidata Q1398856 (\"Vank Cathedral\": cathedral in Isfahan, Iranian national heritage site) P625 gives 32.63489, 51.65575, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "isfahan-jameh-mosque",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1256501",
+    "note": "Wikidata Q1256501 (\"Jameh Mosque of Isfahan\": mosque in Isfahan, Iranian national heritage site) P625 gives 32.66972, 51.68528, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "isfahan-hasht-behesht",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1314130",
+    "note": "Wikidata Q1314130 (\"Hasht Behesht Palace\": palace in Isfahan, Iranian national heritage site) P625 gives 32.65336, 51.67014, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "isfahan-qeysarie-gate",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q5871275",
+    "note": "Wikidata Q5871275 (\"Qeysariyeh Gate\": gate in Isfahan, Iranian national heritage site) P625 gives 32.66036, 51.67681, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "isfahan-chaharbagh-boulevard",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q746410",
+    "note": "Wikidata Q746410 (\"Chaharbagh\": boulevard in Isfahan, Iranian national heritage site) P625 gives 32.65697, 51.66914, about 5 m from the file point; within the 1000 m tolerance for an area."
+  },
+  {
+    "id": "isfahan-monar-jonban",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q959459",
+    "note": "Wikidata Q959459 (\"Monar Jonban\": mausoleum with minarets in Isfahan, Iranian national heritage site) P625 gives 32.65045, 51.59415, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "isfahan-fire-temple-of-isfahan",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q5451665",
+    "note": "Wikidata Q5451665 (\"Marbin Fortress\": fortress in Isfahan, Iranian national heritage site) P625 gives 32.64806, 51.57028, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "isfahan-mount-soffeh",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q18639970",
+    "note": "Wikidata Q18639970 (\"Mount Soffeh\": mountain in Isfahan, Iran) P625 gives 32.59222, 51.63694, about 5 m from the file point; within the 3000 m tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "baghdad-iraq-museum",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q521251",
+    "note": "Wikidata Q521251 (\"National Museum of Iraq\": historical museum in Baghdad) P625 gives 33.32861, 44.38583, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "baghdad-mutanabbi-street",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2562384",
+    "note": "Wikidata Q2562384 (\"Mutanabbi Street\": ancient book market and street in Baghdad, Iraq) P625 gives 33.34095, 44.38884, about 5 m from the file point; within the 1000 m tolerance for an area."
+  },
+  {
+    "id": "baghdad-al-kadhimiya-mosque",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q154116",
+    "note": "Wikidata Q154116 (\"Al-Kadhimiya Mosque\": shrine mosque of Imams Musa al-Kadhim and Muhammad al-Jawad in Kadhimiya, Baghdad) P625 gives 33.37997, 44.33796, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "baghdad-al-shaheed-monument",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q310023",
+    "note": "Wikidata Q310023 (\"Al-Shaheed Monument\": monument commemorating martyrs in Iraq) P625 gives 33.34330, 44.44590, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "baghdad-taq-kasra",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1486703",
+    "note": "Wikidata Q1486703 (\"Taq-i Kisra\": Sassanid-era Persian monument in modern Iraq) P625 gives 33.09372, 44.58072, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "baghdad-abbasid-palace",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q20669819",
+    "note": "Wikidata Q20669819 (\"Abbasid Palace\": ancient Abbasid complex in Baghdad, Iraq) P625 gives 33.34307, 44.38352, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "baghdad-mustansiriyya-madrasah",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q15260416",
+    "note": "Wikidata Q15260416 (\"Mustansiriyya Madrasa\": madrasa in Baghdad) P625 gives 33.33850, 44.38960, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "baghdad-victory-arch",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1340523",
+    "note": "Wikidata Q1340523 (\"Victory Arch\": pair of triumphal arches in central Baghdad, Iraq) P625 gives 33.30517, 44.38646, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "baghdad-firdos-square",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q138150",
+    "note": "Wikidata Q138150 (\"Firdos Square\": square in Bagdad, Iraq) P625 gives 33.31463, 44.42068, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "baghdad-abu-hanifa-mosque",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q334716",
+    "note": "Wikidata Q334716 (\"Abu Hanifa Mosque\": mosque) P625 gives 33.37198, 44.35841, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "baghdad-freedom-monument",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q12248479",
+    "note": "Wikidata Q12248479 (\"Freedom Monument\": monument in Baghdad) P625 gives 33.32825, 44.40921, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "baghdad-umm-al-qura-mosque",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1325641",
+    "note": "Wikidata Q1325641 (\"Umm al-Qura Mosque\": mosque in Baghdad, Iraq) P625 gives 33.33771, 44.29606, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "baghdad-baghdad-tower",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1407266",
+    "note": "Wikidata Q1407266 (\"Baghdad Tower\": tower located in central Baghdad) P625 gives 33.30333, 44.35417, about 5 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "baghdad-baghdad-zoo",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2349688",
+    "note": "Wikidata Q2349688 (\"Baghdad Zoo\": zoo in Baghdad, Iraq) P625 gives 33.31484, 44.37642, about 5 m from the file point; within the 1000 m tolerance for an area."
+  },
+  {
+    "id": "baghdad-dur-kurigalzu",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q622719",
+    "note": "Wikidata Q622719 (\"Dur-Kurigalzu\": Archaeological site in Iraq) P625 gives 33.35372, 44.20229, about 0 m from the file point; within the 3000 m tolerance for a large area (town, island, park, mountain)."
+  }
+]

@@ -1,0 +1,1039 @@
+[
+  {
+    "id": "tehran",
+    "name": "Tehran",
+    "aliases": [
+      "Iran",
+      "Tehrān"
+    ],
+    "country": "Iran",
+    "countryCode": "IR",
+    "region": "middle-east",
+    "lat": 35.6889,
+    "lon": 51.3897,
+    "timezone": "Asia/Tehran",
+    "currency": "IRR",
+    "languages": [
+      "Persian"
+    ],
+    "airport": "IKA",
+    "tagline": "A sprawling capital under the Alborz mountains: Qajar palaces, vaulted bazaars and mountain trails.",
+    "tags": [
+      "history",
+      "culture",
+      "architecture",
+      "city",
+      "food",
+      "art"
+    ],
+    "bestMonths": [
+      4,
+      5,
+      9,
+      10
+    ],
+    "climate": {
+      "avgHighC": [
+        9,
+        11,
+        16,
+        22,
+        29,
+        35,
+        37,
+        36,
+        32,
+        24,
+        15,
+        10
+      ],
+      "rainyDays": [
+        7,
+        8,
+        9,
+        6,
+        4,
+        1,
+        0,
+        0,
+        1,
+        3,
+        6,
+        6
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 28,
+        "food": 12,
+        "transport": 4,
+        "activities": 6
+      },
+      "mid": {
+        "stay": 63,
+        "food": 28,
+        "transport": 6,
+        "activities": 14
+      },
+      "luxury": {
+        "stay": 182,
+        "food": 70,
+        "transport": 21,
+        "activities": 39
+      }
+    },
+    "minDays": 3,
+    "idealDays": 5,
+    "pois": [
+      {
+        "id": "tehran-golestan-palace",
+        "name": "Golestan Palace",
+        "lat": 35.6797,
+        "lon": 51.4203,
+        "category": "landmark",
+        "durationHours": 2,
+        "costUSD": 8,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "culture",
+          "art"
+        ],
+        "neighborhood": "Golestan",
+        "blurb": "Qajar royal palace and UNESCO site: the Mirror Hall, the Sun Building tower and tiled walls around a garden."
+      },
+      {
+        "id": "tehran-azadi-tower",
+        "name": "Azadi Tower",
+        "lat": 35.6997,
+        "lon": 51.3381,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "architecture",
+          "city",
+          "photography"
+        ],
+        "neighborhood": "Azadi Square",
+        "blurb": "White marble tower of 1971 by Hossein Amanat, the symbol of Tehran at the western gate of the city."
+      },
+      {
+        "id": "tehran-national-museum-of-iran",
+        "name": "National Museum of Iran",
+        "lat": 35.687,
+        "lon": 51.4146,
+        "category": "museum",
+        "durationHours": 2,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture",
+          "art"
+        ],
+        "neighborhood": "Baharestan",
+        "blurb": "Iran's oldest museum: prehistoric pottery, Achaemenid and Sassanian finds, and the Salt Man from a salt mine."
+      },
+      {
+        "id": "tehran-grand-bazaar",
+        "name": "Grand Bazaar",
+        "lat": 35.6769,
+        "lon": 51.4238,
+        "category": "market",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "shopping",
+          "culture",
+          "food",
+          "history"
+        ],
+        "neighborhood": "Grand Bazaar",
+        "blurb": "Vast covered bazaar of vaulted lanes, carpet and spice traders, and the 19th-century Timcheh Amin al-Dowleh."
+      },
+      {
+        "id": "tehran-milad-tower",
+        "name": "Milad Tower",
+        "lat": 35.7446,
+        "lon": 51.3753,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 6,
+        "bestTime": "evening",
+        "tags": [
+          "architecture",
+          "city",
+          "photography"
+        ],
+        "neighborhood": "Shahrak-e Gharb",
+        "blurb": "Telecom tower of 2007, one of the tallest freestanding towers in the world, with an observation deck."
+      },
+      {
+        "id": "tehran-tabiat-bridge",
+        "name": "Tabiat Bridge",
+        "lat": 35.7544,
+        "lon": 51.4205,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "architecture",
+          "city",
+          "photography"
+        ],
+        "neighborhood": "Abbasabad",
+        "blurb": "Three-level pedestrian bridge of 2014 by Leila Araghian over a highway, a favourite evening promenade with city views."
+      },
+      {
+        "id": "tehran-treasury-of-national-jewels",
+        "name": "Treasury of National Jewels",
+        "lat": 35.6932,
+        "lon": 51.4193,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 3,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "art",
+          "culture"
+        ],
+        "neighborhood": "Ferdowsi",
+        "blurb": "Iran's crown jewels in the Central Bank vault: the pink Darya-ye Noor diamond, the Peacock Throne and the Jewel Globe."
+      },
+      {
+        "id": "tehran-sadabad-complex",
+        "name": "Sa'dabad Complex",
+        "lat": 35.8172,
+        "lon": 51.4236,
+        "category": "museum",
+        "durationHours": 2.5,
+        "costUSD": 6,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "culture",
+          "nature"
+        ],
+        "neighborhood": "Shemiran",
+        "blurb": "Qajar and Pahlavi palace estate in the northern foothills: the White and Green palaces, museums and gardens."
+      },
+      {
+        "id": "tehran-niavaran-complex",
+        "name": "Niavaran Complex",
+        "lat": 35.8108,
+        "lon": 51.4717,
+        "category": "museum",
+        "durationHours": 2,
+        "costUSD": 6,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "culture"
+        ],
+        "neighborhood": "Niavaran",
+        "blurb": "Pahlavi-era palace compound with the Niavaran Palace, the Ahmad Shahi Pavilion and the blue-tiled Fountain House."
+      },
+      {
+        "id": "tehran-tehran-museum-of-contemporary-art",
+        "name": "Tehran Museum of Contemporary Art",
+        "lat": 35.7114,
+        "lon": 51.3906,
+        "category": "museum",
+        "durationHours": 2,
+        "costUSD": 4,
+        "bestTime": "morning",
+        "tags": [
+          "art",
+          "culture"
+        ],
+        "neighborhood": "Park-e Laleh",
+        "blurb": "Modern art collection with Warhol, Pollock and Monet beside Iranian modernists, in a 1970s building with a sculpture garden."
+      },
+      {
+        "id": "tehran-carpet-museum",
+        "name": "Carpet Museum of Iran",
+        "lat": 35.7141,
+        "lon": 51.3909,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 3,
+        "bestTime": "morning",
+        "tags": [
+          "art",
+          "culture",
+          "shopping"
+        ],
+        "neighborhood": "Park-e Laleh",
+        "blurb": "Persian carpets from the 16th century onward in a building shaped like a carpet loom, beside Laleh Park."
+      },
+      {
+        "id": "tehran-abgineh-museum",
+        "name": "Abgineh Museum",
+        "lat": 35.6934,
+        "lon": 51.4151,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 3,
+        "bestTime": "morning",
+        "tags": [
+          "art",
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Si Tir",
+        "blurb": "Glassware and ceramics in the Qajar-era Qavam House: enamelware, crystal and 19th-century glass."
+      },
+      {
+        "id": "tehran-darband",
+        "name": "Darband",
+        "lat": 35.8133,
+        "lon": 51.4303,
+        "category": "neighborhood",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "food",
+          "nature",
+          "city"
+        ],
+        "neighborhood": "Darband",
+        "blurb": "Mountain village at the foot of Tochal, with a stream, tea houses and kebab restaurants along the trail."
+      },
+      {
+        "id": "tehran-tajrish",
+        "name": "Tajrish",
+        "lat": 35.8047,
+        "lon": 51.43,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "shopping",
+          "food",
+          "culture"
+        ],
+        "neighborhood": "Tajrish",
+        "blurb": "Busy north Tehran market around the Tajrish bazaar and the shrine of Imamzadeh Saleh, a stop before or after Darband."
+      },
+      {
+        "id": "tehran-tochal",
+        "name": "Tochal",
+        "lat": 35.8842,
+        "lon": 51.4197,
+        "category": "viewpoint",
+        "durationHours": 3,
+        "costUSD": 8,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "adventure",
+          "photography"
+        ],
+        "neighborhood": "Tochal",
+        "blurb": "Mountain of 3,964 m above the city; the Tochal cable car climbs to a ridge with views and a walk to the summit."
+      }
+    ],
+    "tips": [
+      "Foreigners pay higher entry fees at state sights and cards rarely work; carry rials in cash and keep small notes.",
+      "The metro is cheap and fast; buy a rechargeable card and use the women-only or family carriages where they are marked.",
+      "The National Jewels Treasury opens only on Saturday to Tuesday mornings; go early, and cameras and bags stay at the door.",
+      "Traffic is heavy all day; plan north-south trips off-peak and ride the Tochal cable car on a clear morning."
+    ]
+  },
+  {
+    "id": "isfahan",
+    "name": "Isfahan",
+    "aliases": [
+      "Iran",
+      "Esfahan",
+      "Isfahan Province"
+    ],
+    "country": "Iran",
+    "countryCode": "IR",
+    "region": "middle-east",
+    "lat": 32.6525,
+    "lon": 51.6747,
+    "timezone": "Asia/Tehran",
+    "currency": "IRR",
+    "languages": [
+      "Persian"
+    ],
+    "airport": "IFN",
+    "tagline": "The Safavid capital: a royal square, blue-tiled mosques, palaces and arched bridges.",
+    "tags": [
+      "history",
+      "architecture",
+      "culture",
+      "art",
+      "city"
+    ],
+    "bestMonths": [
+      4,
+      5,
+      10,
+      11
+    ],
+    "climate": {
+      "avgHighC": [
+        10,
+        14,
+        19,
+        24,
+        30,
+        36,
+        37,
+        36,
+        32,
+        25,
+        16,
+        11
+      ],
+      "rainyDays": [
+        3,
+        5,
+        5,
+        5,
+        3,
+        0,
+        0,
+        0,
+        0,
+        1,
+        4,
+        3
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 28,
+        "food": 12,
+        "transport": 4,
+        "activities": 6
+      },
+      "mid": {
+        "stay": 63,
+        "food": 28,
+        "transport": 6,
+        "activities": 14
+      },
+      "luxury": {
+        "stay": 182,
+        "food": 70,
+        "transport": 21,
+        "activities": 39
+      }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      {
+        "id": "isfahan-naqsh-e-jahan-square",
+        "name": "Naqsh-e Jahan Square",
+        "lat": 32.6582,
+        "lon": 51.6773,
+        "category": "landmark",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "architecture",
+          "culture",
+          "photography"
+        ],
+        "neighborhood": "Naqsh-e Jahan",
+        "blurb": "UNESCO-listed Safavid royal square, one of the largest in the world, ringed by the Shah Mosque, Ali Qapu and the bazaar."
+      },
+      {
+        "id": "isfahan-shah-mosque",
+        "name": "Shah Mosque",
+        "lat": 32.6548,
+        "lon": 51.6778,
+        "category": "temple",
+        "durationHours": 1,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history",
+          "art"
+        ],
+        "neighborhood": "Naqsh-e Jahan",
+        "blurb": "Also called the Imam Mosque: its blue-tiled dome, iwan and muqarnas portal are a masterpiece of Safavid architecture."
+      },
+      {
+        "id": "isfahan-sheikh-lotfollah-mosque",
+        "name": "Sheikh Lotfollah Mosque",
+        "lat": 32.6575,
+        "lon": 51.6785,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 4,
+        "bestTime": "afternoon",
+        "tags": [
+          "architecture",
+          "history",
+          "art"
+        ],
+        "neighborhood": "Naqsh-e Jahan",
+        "blurb": "Royal mosque of the Safavid court with a cream-tiled dome and no minarets; its interior turns gold in the afternoon light."
+      },
+      {
+        "id": "isfahan-ali-qapu",
+        "name": "Ali Qapu",
+        "lat": 32.6571,
+        "lon": 51.6767,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 4,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "architecture",
+          "art"
+        ],
+        "neighborhood": "Naqsh-e Jahan",
+        "blurb": "Six-storey Safavid palace gate with a columned music terrace and a raised porch overlooking Naqsh-e Jahan Square."
+      },
+      {
+        "id": "isfahan-chehel-sotoun",
+        "name": "Chehel Sotoun",
+        "lat": 32.6574,
+        "lon": 51.6718,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 4,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "architecture",
+          "art"
+        ],
+        "neighborhood": "Chehel Sotoun",
+        "blurb": "The Forty Columns palace of Shah Abbas II: a mirror hall of frescoes and royal banquets behind a long reflecting pool."
+      },
+      {
+        "id": "isfahan-si-o-se-pol",
+        "name": "Si-o-se-pol",
+        "lat": 32.6449,
+        "lon": 51.6676,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "architecture",
+          "city",
+          "photography"
+        ],
+        "neighborhood": "Zayandeh",
+        "blurb": "Bridge of 33 Arches of 1602, the longest Safavid bridge and a favourite evening gathering place over the river."
+      },
+      {
+        "id": "isfahan-khaju-bridge",
+        "name": "Khaju Bridge",
+        "lat": 32.6367,
+        "lon": 51.6833,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "architecture",
+          "city",
+          "photography"
+        ],
+        "neighborhood": "Khaju",
+        "blurb": "Pol-e Khaju of 1650, with two levels of arches, stone seats and a pavilion in the middle where people still sing at dusk."
+      },
+      {
+        "id": "isfahan-vank-cathedral",
+        "name": "Vank Cathedral",
+        "lat": 32.6349,
+        "lon": 51.6558,
+        "category": "temple",
+        "durationHours": 1,
+        "costUSD": 3,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "art",
+          "culture"
+        ],
+        "neighborhood": "New Julfa",
+        "blurb": "Armenian cathedral of the New Julfa quarter, with frescoed walls and a museum of Armenian printing and manuscripts."
+      },
+      {
+        "id": "isfahan-jameh-mosque",
+        "name": "Jameh Mosque of Isfahan",
+        "lat": 32.6697,
+        "lon": 51.6853,
+        "category": "temple",
+        "durationHours": 1,
+        "costUSD": 3,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Old Town",
+        "blurb": "UNESCO-listed Friday mosque and museum of Islamic architecture built from the 11th to the 18th century, with four iwans."
+      },
+      {
+        "id": "isfahan-hasht-behesht",
+        "name": "Hasht Behesht",
+        "lat": 32.6534,
+        "lon": 51.6701,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 3,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Hasht Behesht",
+        "blurb": "Eight Paradises pavilion of 1669 in a garden, with gilded vaults, stalactite ceilings and painted chambers."
+      },
+      {
+        "id": "isfahan-qeysarie-gate",
+        "name": "Qeysarie Gate",
+        "lat": 32.6604,
+        "lon": 51.6768,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "architecture",
+          "shopping"
+        ],
+        "neighborhood": "Grand Bazaar",
+        "blurb": "Painted entrance portal to the Grand Bazaar at the north edge of Naqsh-e Jahan Square, once a Safavid royal gateway."
+      },
+      {
+        "id": "isfahan-chaharbagh-boulevard",
+        "name": "Chaharbagh Boulevard",
+        "lat": 32.657,
+        "lon": 51.6691,
+        "category": "neighborhood",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "city",
+          "architecture",
+          "shopping"
+        ],
+        "neighborhood": "Chaharbagh",
+        "blurb": "Safavid avenue of the 1650s, once lined with gardens and now the city's main shopping street."
+      },
+      {
+        "id": "isfahan-monar-jonban",
+        "name": "Monar Jonban",
+        "lat": 32.6504,
+        "lon": 51.5941,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Atashgah",
+        "blurb": "The shaking minarets: a 14th-century tomb whose two towers sway when one is shaken; a short ride west of the centre."
+      },
+      {
+        "id": "isfahan-fire-temple-of-isfahan",
+        "name": "Fire Temple of Isfahan",
+        "lat": 32.6481,
+        "lon": 51.5703,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "nature"
+        ],
+        "neighborhood": "Atashgah",
+        "blurb": "Marbin Fortress: a Sassanian fire temple on a hill with a round stone dome, one of the oldest structures near the city."
+      },
+      {
+        "id": "isfahan-mount-soffeh",
+        "name": "Mount Soffeh",
+        "lat": 32.5922,
+        "lon": 51.6369,
+        "category": "viewpoint",
+        "durationHours": 2,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "nature",
+          "photography",
+          "city"
+        ],
+        "neighborhood": "Soffeh",
+        "blurb": "Rocky hill south of the city with a park and a stairway to viewpoints over the domes and minarets at sunset."
+      }
+    ],
+    "tips": [
+      "See Naqsh-e Jahan Square twice: in the morning for the mosques' tiles and at dusk when the square fills with families.",
+      "Isfahan sits at about 1,600 m, so summer afternoons are hot and winter nights cold; spring and autumn are the best seasons.",
+      "Foreigners pay higher ticket prices and cards are rarely accepted; bring rials in cash and small notes.",
+      "Try the local food: gaz nougat, berian lamb near the bazaar, and saffron ice cream with rosewater."
+    ]
+  },
+  {
+    "id": "baghdad",
+    "name": "Baghdad",
+    "aliases": [
+      "Iraq",
+      "Bagdad"
+    ],
+    "country": "Iraq",
+    "countryCode": "IQ",
+    "region": "middle-east",
+    "lat": 33.3153,
+    "lon": 44.3661,
+    "timezone": "Asia/Baghdad",
+    "currency": "IQD",
+    "languages": [
+      "Arabic",
+      "Kurdish"
+    ],
+    "airport": "BGW",
+    "tagline": "The City of Peace: Abbasid madrasas, book stalls on the Tigris and shrines with gilded domes.",
+    "tags": [
+      "history",
+      "culture",
+      "architecture",
+      "city",
+      "food"
+    ],
+    "bestMonths": [
+      3,
+      4,
+      11,
+      12
+    ],
+    "climate": {
+      "avgHighC": [
+        17,
+        19,
+        24,
+        31,
+        37,
+        43,
+        45,
+        45,
+        42,
+        35,
+        24,
+        18
+      ],
+      "rainyDays": [
+        4,
+        5,
+        5,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        4,
+        4
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 37,
+        "food": 16,
+        "transport": 5,
+        "activities": 8
+      },
+      "mid": {
+        "stay": 83,
+        "food": 37,
+        "transport": 7,
+        "activities": 18
+      },
+      "luxury": {
+        "stay": 239,
+        "food": 92,
+        "transport": 28,
+        "activities": 51
+      }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "pois": [
+      {
+        "id": "baghdad-iraq-museum",
+        "name": "National Museum of Iraq",
+        "lat": 33.3286,
+        "lon": 44.3858,
+        "category": "museum",
+        "durationHours": 2.5,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture",
+          "art"
+        ],
+        "neighborhood": "Karkh",
+        "blurb": "The Iraq Museum: the Warka Vase and Lady of Uruk, Assyrian reliefs and Islamic art, looted in 2003 and reopened in 2015."
+      },
+      {
+        "id": "baghdad-mutanabbi-street",
+        "name": "Mutanabbi Street",
+        "lat": 33.341,
+        "lon": 44.3888,
+        "category": "neighborhood",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "culture",
+          "shopping",
+          "city"
+        ],
+        "neighborhood": "Rusafa",
+        "blurb": "Baghdad's historic book street along the Tigris, lined with book stalls and cafes and busiest on Friday mornings."
+      },
+      {
+        "id": "baghdad-al-kadhimiya-mosque",
+        "name": "Al-Kadhimiya Mosque",
+        "lat": 33.38,
+        "lon": 44.338,
+        "category": "temple",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "culture"
+        ],
+        "neighborhood": "Kadhimiya",
+        "blurb": "Shrine of Imams Musa al-Kadhim and Muhammad al-Jawad, with a gilded dome and a mirror-tiled interior."
+      },
+      {
+        "id": "baghdad-al-shaheed-monument",
+        "name": "Al-Shaheed Monument",
+        "lat": 33.3433,
+        "lon": 44.4459,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Rusafa",
+        "blurb": "The Martyr's Monument: a split turquoise dome of 1983 on an island in the Tigris, a memorial to soldiers of the Iran-Iraq war."
+      },
+      {
+        "id": "baghdad-taq-kasra",
+        "name": "Taq Kasra",
+        "lat": 33.0937,
+        "lon": 44.5807,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Ctesiphon",
+        "blurb": "The Arch of Ctesiphon, a 6th-century Sassanian vault, the largest single-span brick arch, about 35 km south of the city."
+      },
+      {
+        "id": "baghdad-abbasid-palace",
+        "name": "Abbasid Palace",
+        "lat": 33.3431,
+        "lon": 44.3835,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Rusafa",
+        "blurb": "12th-century Abbasid palace beside the Tigris, with a central courtyard, brick vaults and muqarnas, now a museum."
+      },
+      {
+        "id": "baghdad-mustansiriyya-madrasah",
+        "name": "Mustansiriyya Madrasah",
+        "lat": 33.3385,
+        "lon": 44.3896,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Rusafa",
+        "blurb": "Abbasid madrasa of the 1230s on the Tigris, one of the oldest surviving schools of its kind, with a carved brick portal."
+      },
+      {
+        "id": "baghdad-victory-arch",
+        "name": "Victory Arch",
+        "lat": 33.3052,
+        "lon": 44.3865,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Zawra Park",
+        "blurb": "Hands of Victory: pairs of bronze arms rising from the ground and crossing swords at a parade ground of the 1980s."
+      },
+      {
+        "id": "baghdad-firdos-square",
+        "name": "Firdos Square",
+        "lat": 33.3146,
+        "lon": 44.4207,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "city",
+          "history"
+        ],
+        "neighborhood": "Rusafa",
+        "blurb": "Central roundabout where Saddam Hussein's statue was toppled in April 2003, now a plaza near the city hall and the Tigris."
+      },
+      {
+        "id": "baghdad-abu-hanifa-mosque",
+        "name": "Abu Hanifa Mosque",
+        "lat": 33.372,
+        "lon": 44.3584,
+        "category": "temple",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "culture"
+        ],
+        "neighborhood": "Adhamiya",
+        "blurb": "Mosque and tomb of Abu Hanifa, founder of the Hanafi school of law, with a large dome and two minarets."
+      },
+      {
+        "id": "baghdad-freedom-monument",
+        "name": "Freedom Monument",
+        "lat": 33.3282,
+        "lon": 44.4092,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "art",
+          "architecture"
+        ],
+        "neighborhood": "Tahrir Square",
+        "blurb": "Jawad Saleem's bronze frieze of 1961 in Tahrir Square, a sweeping relief of Abbasid and modern Iraqi history."
+      },
+      {
+        "id": "baghdad-umm-al-qura-mosque",
+        "name": "Umm al-Qura Mosque",
+        "lat": 33.3377,
+        "lon": 44.2961,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Mansour",
+        "blurb": "The Mother of All Battles mosque of 2001, with a huge central dome and four minarets ringed by smaller domes."
+      },
+      {
+        "id": "baghdad-baghdad-tower",
+        "name": "Baghdad Tower",
+        "lat": 33.3033,
+        "lon": 44.3542,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 3,
+        "bestTime": "evening",
+        "tags": [
+          "city",
+          "photography",
+          "architecture"
+        ],
+        "neighborhood": "Yarmouk",
+        "blurb": "Television tower of the 1990s, about 205 m tall, with a revolving restaurant and a viewing deck over the city."
+      },
+      {
+        "id": "baghdad-baghdad-zoo",
+        "name": "Baghdad Zoo",
+        "lat": 33.3148,
+        "lon": 44.3764,
+        "category": "nature",
+        "durationHours": 2,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "family",
+          "nature"
+        ],
+        "neighborhood": "Zawra Park",
+        "blurb": "Iraq's largest zoo in Zawra Park, home to lions, bears and birds; a favourite family outing in the evenings."
+      },
+      {
+        "id": "baghdad-dur-kurigalzu",
+        "name": "Dur-Kurigalzu",
+        "lat": 33.3537,
+        "lon": 44.2023,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Abu Ghraib",
+        "blurb": "Aqar Quf: a Kassite ziggurat and palace ruins of the 14th century BC on the western edge of Baghdad."
+      }
+    ],
+    "tips": [
+      "Baghdad is hot from June to September, with highs near 45 C; sightsee early in the morning and rest at midday.",
+      "Check your government's travel advice before booking: parts of Iraq are not safe for visitors and rules change.",
+      "Carry dollars or dinars in cash; international cards rarely work and ATMs are few. Book hotels ahead.",
+      "Taq Kasra and Dur-Kurigalzu are about 30-35 km out; agree a return fare with a driver or go with a guide."
+    ]
+  }
+]

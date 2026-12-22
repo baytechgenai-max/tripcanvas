@@ -1,0 +1,588 @@
+{
+  "about": "Tehran and Isfahan (Iran) and Baghdad (Iraq), the first cities of their countries in the dataset, added 2026-12-23 (round 22). Coordinates from Wikidata P625 of the item linked to the English Wikipedia article (www.wikidata.org action API through the local proxy; en.wikipedia.org and nominatim.openstreetmap.org did not resolve from this machine), retrieved 2026-12-23. Climate from the Open-Meteo ERA5 archive at the city centre, 2015-2024. Daily costs: Belgrade's tiers scaled by the World Bank 2024 price level PA.NUS.PRVT.PP / PA.NUS.FCRF (Iraq 0.430 / Serbia 0.467 = 0.92); Iran's official rate makes that ratio unusable, so Tehran and Isfahan use an editorial factor 0.70 of Belgrade, stated in each city's dailyCost.note. Sight costs, durations and closed days are editorial estimates unless stated.",
+  "sources": {
+    "wikidata": "https://www.wikidata.org/w/api.php (action=wbgetentities, sites=enwiki&titles=..., and ids=..., props=claims|labels|descriptions|sitelinks), retrieved 2026-12-23",
+    "climate": "https://archive-api.open-meteo.com/v1/archive (ERA5), retrieved 2026-12-23",
+    "worldBank": "https://api.worldbank.org/v2/country/{IRN,IRQ,SRB}/indicator/{PA.NUS.PRVT.PP,PA.NUS.FCRF}?format=json&date=2024 (and 2020:2024 for Iran), retrieved 2026-12-23",
+    "exchangeRate": "https://open.er-api.com/v6/latest/USD (exchangerate-api.com, Tue, 22 Dec 2026 00:02:31 +0000), used only to show why Iran's official-rate price level is unusable"
+  },
+  "priceLevelNote": "World Bank 2024: Iraq PA.NUS.PRVT.PP 559.02, PA.NUS.FCRF 1300.00 -> price level 0.430; Serbia 50.58 / 108.21 = 0.467; factor 0.92. Iran PA.NUS.PRVT.PP 113,984.9 (2020: 32,272.2) with PA.NUS.FCRF fixed at 42,000 (no 2024 value) gives a price level of 2.7 that ignores the market rate (1,875,838 rial per USD on open.er-api.com); the market-rate level 0.061 would price a foreign visitor's dollar hotels and higher foreigner entry fees far too low. Tehran and Isfahan therefore use Belgrade's tiers at an editorial factor of 0.70. The raw PA.NUS.PRVT.PP ratio used for Moscow in round 21 is not comparable across currencies and is not used here.",
+  "leftOut": [
+    "Yangon (Myanmar): the World Bank has no value of PA.NUS.PRVT.PP for Myanmar (noted in 2026-12-21-r16-countries2.json), so its daily costs cannot be anchored the same way; not screened further this round.",
+    "Tehran: Masoudieh Palace, the Glassware and Ceramic Museum (listed as Abgineh Museum of Tehran, Q1479500, included) and the Imam Khomeini/Shah Mosque of Tehran have no English Wikipedia item with P625; the City Theater of Tehran (Q2276437), Laleh Park (Q1518503) and Mellat Park (Q1539858) have coordinates but were left out to keep 15 sights.",
+    "Isfahan: Fin Garden (Q1415856) is the garden in Yazd, 200 km away, and was rejected; Seyyed Mosque (Q5721611), Darb-e Imam (Q1165662), Isfahan Grand Bazaar (Q2754230) and New Julfa (Q1711781) have coordinates but were left out to keep 15 sights.",
+    "Baghdad: Al-Khilani Mosque (Q6756164), Al-Sarai Mosque (Q12204245), Al-Wazeer Mosque (Q22686775), Mirjan Mosque (Q12204368) and Liberation Square (Q6541016) have coordinates but were left out to keep 15 sights; Al-Askari Shrine (Samarra) is 125 km away and Babylon about 90 km, outside the 90 km limit."
+  ],
+  "cities": {
+    "tehran": {
+      "centre": {
+        "source": "https://www.wikidata.org/wiki/Q3616",
+        "retrieved": "2026-12-23",
+        "qid": "Q3616",
+        "label": "Tehran",
+        "p625": [
+          35.68888888888889,
+          51.389722222222225
+        ]
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=35.6889&longitude=51.3897&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-23",
+        "gridElevationM": 1169,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "belgrade",
+        "factor": 0.7,
+        "note": "Belgrade's tiers scaled by 0.70, an editorial factor: Iran's World Bank PA.NUS.PRVT.PP (113,984.9 in 2024) divided by the official exchange rate (42,000 rial per USD) gives a price level of 2.7 that ignores the market rate (~1,878,000 rial per USD on open.er-api.com, 2026-12-22), while the market-rate level (0.061) understates what a foreign visitor pays (hotels in dollars, higher foreigner entry fees). Serbia's 2024 price level is 50.58 / 108.21 = 0.467."
+      },
+      "sights": {
+        "tehran-golestan-palace": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q210610",
+            "retrieved": "2026-12-23",
+            "qid": "Q210610",
+            "label": "Golestan Palace"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "tehran-azadi-tower": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q1140026",
+            "retrieved": "2026-12-23",
+            "qid": "Q1140026",
+            "label": "Azadi Tower"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "tehran-national-museum-of-iran": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q1631008",
+            "retrieved": "2026-12-23",
+            "qid": "Q1631008",
+            "label": "National Museum of Iran"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "tehran-grand-bazaar": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q1548608",
+            "retrieved": "2026-12-23",
+            "qid": "Q1548608",
+            "label": "Tehran Grand Bazaar"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "tehran-milad-tower": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q622796",
+            "retrieved": "2026-12-23",
+            "qid": "Q622796",
+            "label": "Milad Tower"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "tehran-tabiat-bridge": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q5691633",
+            "retrieved": "2026-12-23",
+            "qid": "Q5691633",
+            "label": "Tabiat Bridge"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "tehran-treasury-of-national-jewels": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q5949273",
+            "retrieved": "2026-12-23",
+            "qid": "Q5949273",
+            "label": "Treasury of National Jewels"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "tehran-sadabad-complex": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q1969012",
+            "retrieved": "2026-12-23",
+            "qid": "Q1969012",
+            "label": "Sa'dabad Palace"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "tehran-niavaran-complex": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q1984633",
+            "retrieved": "2026-12-23",
+            "qid": "Q1984633",
+            "label": "Niavaran Complex"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "tehran-tehran-museum-of-contemporary-art": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q1756399",
+            "retrieved": "2026-12-23",
+            "qid": "Q1756399",
+            "label": "Tehran Museum of Contemporary Art"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "tehran-carpet-museum": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q970335",
+            "retrieved": "2026-12-23",
+            "qid": "Q970335",
+            "label": "Carpet Museum of Iran"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "tehran-abgineh-museum": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q1479500",
+            "retrieved": "2026-12-23",
+            "qid": "Q1479500",
+            "label": "Abgineh Museum of Tehran"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "tehran-darband": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q1019128",
+            "retrieved": "2026-12-23",
+            "qid": "Q1019128",
+            "label": "Darband"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "tehran-tajrish": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q1019120",
+            "retrieved": "2026-12-23",
+            "qid": "Q1019120",
+            "label": "Tajrish"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "tehran-tochal": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q1516096",
+            "retrieved": "2026-12-23",
+            "qid": "Q1516096",
+            "label": "Tochal"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        }
+      }
+    },
+    "isfahan": {
+      "centre": {
+        "source": "https://www.wikidata.org/wiki/Q42053",
+        "retrieved": "2026-12-23",
+        "qid": "Q42053",
+        "label": "Isfahan",
+        "p625": [
+          32.6525,
+          51.67472222222222
+        ]
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=32.6525&longitude=51.6747&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-23",
+        "gridElevationM": 1579,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "belgrade",
+        "factor": 0.7,
+        "note": "Same tiers as Tehran: Belgrade's tiers scaled by 0.70, an editorial factor (Iran's World Bank PPP and official exchange rate give an unusable price level; see Tehran)."
+      },
+      "sights": {
+        "isfahan-naqsh-e-jahan-square": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q4519",
+            "retrieved": "2026-12-23",
+            "qid": "Q4519",
+            "label": "Naqsh-e Jahan Square"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "isfahan-shah-mosque": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q643098",
+            "retrieved": "2026-12-23",
+            "qid": "Q643098",
+            "label": "Shah Mosque"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "isfahan-sheikh-lotfollah-mosque": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q856356",
+            "retrieved": "2026-12-23",
+            "qid": "Q856356",
+            "label": "Sheikh Lotfollah Mosque"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "isfahan-ali-qapu": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q2429287",
+            "retrieved": "2026-12-23",
+            "qid": "Q2429287",
+            "label": "Ali Qapu"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "isfahan-chehel-sotoun": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q16566",
+            "retrieved": "2026-12-23",
+            "qid": "Q16566",
+            "label": "Chehel Sotun"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "isfahan-si-o-se-pol": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q667674",
+            "retrieved": "2026-12-23",
+            "qid": "Q667674",
+            "label": "Si-o-se Pol"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "isfahan-khaju-bridge": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q1740490",
+            "retrieved": "2026-12-23",
+            "qid": "Q1740490",
+            "label": "Khaju Bridge"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "isfahan-vank-cathedral": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q1398856",
+            "retrieved": "2026-12-23",
+            "qid": "Q1398856",
+            "label": "Vank Cathedral"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "isfahan-jameh-mosque": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q1256501",
+            "retrieved": "2026-12-23",
+            "qid": "Q1256501",
+            "label": "Jameh Mosque of Isfahan"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "isfahan-hasht-behesht": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q1314130",
+            "retrieved": "2026-12-23",
+            "qid": "Q1314130",
+            "label": "Hasht Behesht Palace"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "isfahan-qeysarie-gate": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q5871275",
+            "retrieved": "2026-12-23",
+            "qid": "Q5871275",
+            "label": "Qeysariyeh Gate"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "isfahan-chaharbagh-boulevard": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q746410",
+            "retrieved": "2026-12-23",
+            "qid": "Q746410",
+            "label": "Chaharbagh"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "isfahan-monar-jonban": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q959459",
+            "retrieved": "2026-12-23",
+            "qid": "Q959459",
+            "label": "Monar Jonban"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "isfahan-fire-temple-of-isfahan": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q5451665",
+            "retrieved": "2026-12-23",
+            "qid": "Q5451665",
+            "label": "Marbin Fortress"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "isfahan-mount-soffeh": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q18639970",
+            "retrieved": "2026-12-23",
+            "qid": "Q18639970",
+            "label": "Mount Soffeh"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        }
+      }
+    },
+    "baghdad": {
+      "centre": {
+        "source": "https://www.wikidata.org/wiki/Q1530",
+        "retrieved": "2026-12-23",
+        "qid": "Q1530",
+        "label": "Baghdad",
+        "p625": [
+          33.31527777777778,
+          44.36611111111111
+        ]
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=33.3153&longitude=44.3661&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-23",
+        "gridElevationM": 35,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "belgrade",
+        "factor": 0.92,
+        "note": "Belgrade's tiers scaled by the World Bank 2024 price level ratio: Iraq PA.NUS.PRVT.PP 559.02 / PA.NUS.FCRF 1300 = 0.430; Serbia 50.58 / 108.21 = 0.467; 0.430 / 0.467 = 0.92."
+      },
+      "sights": {
+        "baghdad-iraq-museum": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q521251",
+            "retrieved": "2026-12-23",
+            "qid": "Q521251",
+            "label": "National Museum of Iraq"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "baghdad-mutanabbi-street": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q2562384",
+            "retrieved": "2026-12-23",
+            "qid": "Q2562384",
+            "label": "Mutanabbi Street"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "baghdad-al-kadhimiya-mosque": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q154116",
+            "retrieved": "2026-12-23",
+            "qid": "Q154116",
+            "label": "Al-Kadhimiya Mosque"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "baghdad-al-shaheed-monument": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q310023",
+            "retrieved": "2026-12-23",
+            "qid": "Q310023",
+            "label": "Al-Shaheed Monument"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "baghdad-taq-kasra": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q1486703",
+            "retrieved": "2026-12-23",
+            "qid": "Q1486703",
+            "label": "Taq-i Kisra"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "baghdad-abbasid-palace": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q20669819",
+            "retrieved": "2026-12-23",
+            "qid": "Q20669819",
+            "label": "Abbasid Palace"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "baghdad-mustansiriyya-madrasah": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q15260416",
+            "retrieved": "2026-12-23",
+            "qid": "Q15260416",
+            "label": "Mustansiriyya Madrasa"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "baghdad-victory-arch": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q1340523",
+            "retrieved": "2026-12-23",
+            "qid": "Q1340523",
+            "label": "Victory Arch"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "baghdad-firdos-square": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q138150",
+            "retrieved": "2026-12-23",
+            "qid": "Q138150",
+            "label": "Firdos Square"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "baghdad-abu-hanifa-mosque": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q334716",
+            "retrieved": "2026-12-23",
+            "qid": "Q334716",
+            "label": "Abu Hanifa Mosque"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "baghdad-freedom-monument": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q12248479",
+            "retrieved": "2026-12-23",
+            "qid": "Q12248479",
+            "label": "Freedom Monument"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "baghdad-umm-al-qura-mosque": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q1325641",
+            "retrieved": "2026-12-23",
+            "qid": "Q1325641",
+            "label": "Umm al-Qura Mosque"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "baghdad-baghdad-tower": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q1407266",
+            "retrieved": "2026-12-23",
+            "qid": "Q1407266",
+            "label": "Baghdad Tower"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "baghdad-baghdad-zoo": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q2349688",
+            "retrieved": "2026-12-23",
+            "qid": "Q2349688",
+            "label": "Baghdad Zoo"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "baghdad-dur-kurigalzu": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q622719",
+            "retrieved": "2026-12-23",
+            "qid": "Q622719",
+            "label": "Dur-Kurigalzu"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        }
+      }
+    }
+  }
+}
