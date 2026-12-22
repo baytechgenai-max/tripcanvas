@@ -195,8 +195,8 @@ Verona-Florence (1.5 h) and 3 h 18 min Verona-Rome (3.4 h), and Italo states 1 h
 3 h 10 min; all agree with the graph within the match tolerance, so no link changed. Madrid-Lisbon
 has no operator figure: Renfe's site returned HTTP 403 and cp.pt was unreachable from this machine
 (`operatorCheck` in the record), so its Seat61 2027 derived figure stands. Night trains, seasonal
-engineering works and cross-border fares are not modelled,
-and India's Indian Railways network was added on 2026-12-23 (branch `r22/rail-india`, [log](logs/2026-12-23-r22-rail-india.md)): three sourced links, Mumbai-Jaipur 16.9 h, Mumbai-New Delhi 15.5 h and New Delhi-Jaipur 3.5 h; only Mumbai and Jaipur are destinations, so New Delhi is a hub, and the long Mumbai links are not offered beside a flight. Taiwan and Hong Kong were added on 2026-12-22 (Taiwan's local MRT lines are not modelled, only intercity THSR and TRA).
+engineering works and cross-border fares are not modelled.
+India's Indian Railways network was added on 2026-12-23 (branch `r22/rail-india`, [log](logs/2026-12-23-r22-rail-india.md)): three sourced links, Mumbai-Jaipur 16.9 h, Mumbai-New Delhi 15.5 h and New Delhi-Jaipur 3.5 h; only Mumbai and Jaipur are destinations, so New Delhi is a hub, and the long Mumbai links are not offered beside a flight. Taiwan and Hong Kong were added on 2026-12-22 (Taiwan's local MRT lines are not modelled, only intercity THSR and TRA).
 
 What the tools say about it: every result's `structuredContent.dataQuality` carries
 `railLinksVerified` and `railLinksTotal` (120 of 120), and its text ends with the same counts. A
