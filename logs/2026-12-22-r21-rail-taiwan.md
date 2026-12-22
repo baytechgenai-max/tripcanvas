@@ -64,4 +64,12 @@ Summary in the record: 117 links, 113 matches, 4 corrected (the earlier correcti
 
 ## Gates
 
-(filled in after the heavy-queue run)
+- `node --import tsx --test backend/test/rail.test.ts`: 11/11 pass (includes the 6 new reference
+  journeys, the hub-country check and the new Taiwan/Hong Kong graph test), run from the cache copy
+  `~/.cache/vibe-r13/r21-trip-rail-taiwan/`.
+- The full gate set (`npm run typecheck && npm run build`, `npm test`, `npm run validate:data &&
+  npm run verification`, examples, smoke) was queued through `heavy.sh trip` (log
+  `/tmp/r21-rail-tc.log`) but the machine load stayed above 120 (121-318) from 23:58 to 00:05, so
+  the queue had not started it when this branch was delivered. Run the gates again after merge;
+  only the rail graph, the rail record, tests, snapshots' rail counts and docs changed, and the
+  rail test reads the record and holds it to the graph.
