@@ -56,6 +56,12 @@ test('time on the rails matches approximate timetables for direct and connecting
     ['zurich', 'lugano', 1.9, []], // direct EC 151, 1 h 55 (Swiss timetable, 2027)
     ['paris', 'interlaken', 5.8, ['Basel']], // Paris-Basel 3.1 h (Seat61), a change, Basel-Interlaken 2 h (Swiss timetable)
     ['zermatt', 'zurich', 4.1, ['Visp']], // Zermatt-Visp 1.2 h, a change, Visp-Zurich 2.1 h (Swiss timetable, 2027)
+    ['taipei', 'kaohsiung', 1.6, []], // THSR 95 min (Wikivoyage, Taiwan); Seat61 1h40 limited-stop
+    ['taipei', 'hualien', 2, []], // TRA Puyuma / Tze Chiang express, 2 to 3 h (Wikivoyage, Hualien)
+    ['taichung', 'kaohsiung', 0.8, []], // THSR as little as 45 min (Wikivoyage, Taichung)
+    ['tainan', 'kaohsiung', 0.5, []], // TRA about 30 min (Wikivoyage, Kaohsiung)
+    ['hong-kong', 'beijing', 8.2, []], // G79/G80 daytime trains, 8 h 10 min (Wikivoyage, Hong Kong)
+    ['hong-kong', 'shanghai', 8.5, []], // G99/G100 daytime trains, 8.5 h (Wikivoyage, Hong Kong)
   ];
   for (const [a, b, hours, via] of reference) {
     const r = railRoute(a, b)!;
@@ -161,7 +167,7 @@ test('a train-mode arrival day is timed by the train, not by the flight it repla
 // timetable"); this test only keeps the graph's shape sane.
 test('the rail graph is sane: links positive, listed once, symmetric, inside one network, each network connected', () => {
   // Hubs are not destinations, so their country is given here; destination nodes use the dataset's.
-  const HUB_COUNTRY: Record<string, string> = { verona: 'IT', frankfurt: 'DE', hamburg: 'DE', vigo: 'ES', tsuruga: 'JP', visp: 'CH' };
+  const HUB_COUNTRY: Record<string, string> = { verona: 'IT', frankfurt: 'DE', hamburg: 'DE', vigo: 'ES', tsuruga: 'JP', visp: 'CH', taichung: 'TW', tainan: 'TW', kaohsiung: 'TW', hualien: 'TW' };
   const country = new Map(allDestinations().map((d) => [d.id, d.countryCode]));
   const networkOf = (id: string): string => {
     const cc = country.get(id) ?? HUB_COUNTRY[id];
@@ -246,6 +252,30 @@ test('every link has its source in the rail record, and the record matches the g
   }
   assert.equal(RAIL_LINKS_VERIFIED, record.summary.matches + record.summary.corrected);
   assert.equal(UNVERIFIED_RAIL_LINKS.length, record.summary.unverified);
+});
+
+test('Taiwan and Hong Kong are on the rail graph: THSR and TRA from Taipei, High Speed Rail from West Kowloon', () => {
+  // Only Taipei is a Taiwan destination so far, so the other Taiwanese cities are hubs on the graph
+  // (not destinations) and a route from Taipei runs over the sourced links to them.
+  assert.equal(RAIL_NETWORK.TW, 'taiwan');
+  assert.equal(RAIL_NETWORK.HK, RAIL_NETWORK.CN, 'Hong Kong High Speed Rail joins the mainland network');
+  const kaohsiung = railRoute('taipei', 'kaohsiung')!;
+  assert.equal(kaohsiung.hours, 1.6);
+  assert.equal(kaohsiung.verified, true);
+  assert.deepEqual(kaohsiung.via, []);
+  assert.equal(railRoute('taipei', 'hualien')!.hours, 2);
+  assert.equal(railRoute('taipei', 'tainan')!.hours, 1.8);
+  // Hong Kong to the mainland: the daytime trains take 8 h 10 min to Beijing and 8½ hr to Shanghai.
+  const beijing = planTrip({ destinations: ['Hong Kong', 'Beijing'], days: 6 }).legs[0];
+  assert.equal(beijing.mode, 'flight', '8.7 h door to door by train is longer than the flight');
+  assert.equal(beijing.alternatives?.[0]?.mode, 'train');
+  assert.equal(beijing.alternatives?.[0]?.hours, 8.7);
+  const shanghai = planTrip({ destinations: ['Hong Kong', 'Shanghai'], days: 6, travelMode: 'train' }).legs[0];
+  assert.equal(shanghai.mode, 'train');
+  assert.equal(shanghai.hours, 9);
+  assert.equal(shanghai.via, undefined, 'a direct G99/G100');
+  // Taiwan is still its own network: no train across the Taiwan Strait.
+  assert.equal(trainTrip({ id: 'taipei', countryCode: 'TW' }, { id: 'shanghai', countryCode: 'CN' }, 680), undefined);
 });
 
 test('a route is verified only when every service on it has a source', () => {

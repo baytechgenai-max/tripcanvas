@@ -231,7 +231,7 @@ been recorded in a real host yet. [MP4](docs/screenshots/demo-clip.mp4); remake 
 
 
 The travel side is honest about its size: 174 cities and 2422 sights, of which 2344 are checked
-against a source, and all 109 of its train connections timed from a published journey time; the
+against a source, and all 117 of its train connections timed from a published journey time; the
 rest are estimates (see [About the data](#about-the-data)).
 
 ### Why plan a trip with it
@@ -564,10 +564,11 @@ Be aware of what this dataset is:
   93 of their 222 sight prices are estimates, because Wikivoyage lists few prices for these cities.
 - The Swiss cities added on 2026-12-22 (Zurich, Lucerne, Bern, Interlaken, Geneva) and the four that followed (Basel, Lausanne, Lugano, Zermatt) are sourced the same way
   ([data/sources/](data/sources/2026-12-22-r19-swiss.json), [log](logs/2026-12-22-r19-swiss.md); [data/sources/](data/sources/2026-12-22-r19-swiss2.json), [log](logs/2026-12-22-r19-swiss2.md)); 42 of their 125 sight prices are estimates.
-- Train times come from a small graph of direct services. All 109 of its links take the fastest
+- Train times come from a small graph of direct services. All 117 of its links take the fastest
   regular service's time from a published source (Wikivoyage, Wikipedia or Seat61, at a recorded
   page revision or date, or, for the Swiss links no guide times, the official Swiss timetable
-  for a weekday in 2027: [data/sources/](data/sources/2026-12-21-rail.json)); Madrid-Lisbon has no
+  for a weekday in 2027, and for Taiwan and Hong Kong the English Wikivoyage pages and Seat61:
+  [data/sources/](data/sources/2026-12-21-rail.json)); Madrid-Lisbon has no
   through train, so it is a rail trip with changes via Badajoz. A guide or an encyclopedia is not an operator's timetable: the times are good
   enough to choose between a train and a flight, not to catch a train.
 - Every tool result says this too: its text ends with a one-line note, and its `structuredContent`

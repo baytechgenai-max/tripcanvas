@@ -12,10 +12,11 @@
   "Fourth pass (r19, 2026-12-22): thirteen links added with the first Swiss cities, Zurich, Lucerne, Bern, Interlaken and Geneva. The six international ones (Paris-Zurich, Paris-Geneva, Milan-Zurich, Munich-Zurich, Frankfurt-Zurich, Vienna-Zurich) and Zurich-Geneva and Bern-Interlaken are sourced as before, from Seat61 (pages current for 2027) or English Wikivoyage at the stated revision. For the other five Swiss links (Zurich-Bern, Zurich-Lucerne, Bern-Geneva, Bern-Lucerne, Lucerne-Interlaken) no guide or encyclopedia states a time, so the source is the timetable itself: the fastest direct train in the official Swiss timetable for Tuesday 12 January 2027, as returned by transport.opendata.ch (Opendata.ch), a public API that serves that timetable through search.ch (kind: timetable query; the URL is the exact request, the quote the train, departure and arrival it returned). It is a timetable, not SBB's own page; a weekday in January can carry engineering works (see Milan-Zurich), so the same query is listed beside the guide figures as a cross-check where it returned a direct train.",
   "Fifth pass (r19, 2026-12-22): twenty-five links added with the second Swiss cities Basel, Lausanne, Lugano and Zermatt and the Visp hub. The Swiss domestic and cross-border links (Basle hub links to Zurich, Bern, Lucerne, Interlaken, Lausanne and Lugano; Lausanne-Geneva and Lausanne-Bern; Zurich-Lausanne; Zurich-Interlaken and Geneva-Lucerne direct; Zurich-Lugano and Lucerne-Lugano; Lugano-Milan; Zermatt-Visp and Visp to Bern, Basel, Zurich and Geneva) are timed from the 2027 Swiss timetable as before: the fastest direct train on Tuesday 12 January 2027 via transport.opendata.ch (kind: timetable query, exact request cited). Paris-Basel, Paris-Lausanne, Frankfurt-Basel, Milan-Basel and Milan-Geneva are from Seat61's pages current for 2027 (Milan-Geneva derived from the stated 17:09 departure and 21:31 arrival); Milan-Bern from English Wikivoyage (Switzerland, revision 5449851). For Milan-Geneva and Milan-Bern the timetable query on 12 January, 19 January and 9 February 2027 found no direct train; the guide statements are kept and the disagreement is recorded. Zurich-Interlaken (direct IC 81) and Geneva-Lucerne (direct IR 15) were added so those trips no longer route through Bern with the 45-minute change allowance.",
   "Sixth pass (r21, 2026-12-22): the four links that the Seat61 pass of 2026-12-21 had timed (Hamburg-Amsterdam, Madrid-Lisbon, Verona-Florence, Verona-Rome) were checked against the operators' own websites, read with curl on 2026-12-22. NS International states Amsterdam-Hamburg 5.15 hours (5 h 15 min), Trenitalia's Frecciarossa pages state minimum travel times of 1 h 31 min from Verona to Florence and 3 h 18 min from Verona to Rome, and Italo's route pages state 1 h 32 min and 3 h 10 min. These are listed per link under operatorStatements (operator: true). Every one is within the 15-minute-or-10% match tolerance of the link's hours, so no link changed. Madrid-Lisbon: Renfe's site returned HTTP 403 (Akamai access denied) and cp.pt did not resolve or connect from this machine on 2026-12-22; no operator timetable could be read, so the Seat61 2027 derived figure stands and the attempt is recorded under operatorCheck. All 109 links remain sourced."
+  "Seventh pass (r21, 2026-12-22): eight links added with Taiwan and Hong Kong. Taiwan: Taipei to Kaohsiung, Taichung, Tainan and Hualien and Tainan-Kaohsiung, from the English Wikivoyage pages of Taiwan, Kaohsiung, Taichung, Tainan, Hualien and Rail travel in Taiwan at the stated revisions, with Seat61's Taiwan page (last updated 18 April 2026) as a cross-check on Taipei-Kaohsiung (1h40 limited-stop). Only Taipei is a Taiwan destination in the dataset so far, so Taichung, Tainan, Kaohsiung and Hualien are hubs on the graph (like Tsuruga and Visp) until cities there are added. Hong Kong: Hong Kong (West Kowloon) to Beijing and Shanghai, the daytime High Speed Rail trains, from the English Wikivoyage Hong Kong page (8 hr 10 min and 8½ hr) and the Shanghai page (about 8 hours, G99/G100); Hong Kong joins the mainland China network in RAIL_NETWORK. The English Wikipedia API was unreachable from the build machine on 2026-12-22, so these eight rest on Wikivoyage and Seat61 only."
  ],
  "summary": {
-  "links": 109,
-  "matches": 105,
+  "links": 117,
+  "matches": 113,
   "corrected": 4,
   "unverified": 0
  },
@@ -2346,6 +2347,247 @@
      "note": "Seat61 lists the direct Eurocity; the timetable queried carries works on those days"
     }
    ]
+  },
+  {
+   "from": "hong-kong",
+   "to": "beijing",
+   "hours": 8.2,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Hong_Kong",
+    "revision": 5468307,
+    "revisionTime": "2026-12-22T04:53:28Z",
+    "retrieved": "2026-12-22",
+    "quote": "It takes 23 min from Shenzhen, 48 min from Guangzhou, 8½ hr from Shanghai and 8 hr 10 min from Beijing on the daytime trains.",
+    "hours": 8.17
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Hong_Kong",
+     "revision": 5468307,
+     "revisionTime": "2026-12-22T04:53:28Z",
+     "retrieved": "2026-12-22",
+     "quote": "Overnight high-speed sleeper services from Shanghai and Beijing run four times a week, taking 10 hr 55 min and 11 hr 27 min respectively.",
+     "hours": 11.45,
+     "disagrees": true,
+     "note": "overnight high-speed sleeper, not the fastest daytime service"
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/China",
+     "revision": 5449813,
+     "revisionTime": "2026-12-06T09:56:52Z",
+     "retrieved": "2026-12-22",
+     "quote": "frequent daily high-speed rail services link West Kowloon Station in Hong Kong with Shenzhen and Guangzhou, with long-distance services continuing on to major cities across China such as Shanghai, Beijing, Chengdu, Chongqing, Kunming and Xi'an.",
+     "hours": null,
+     "disagrees": false,
+     "note": "states the direct service, no time"
+    }
+   ]
+  },
+  {
+   "from": "hong-kong",
+   "to": "shanghai",
+   "hours": 8.5,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Hong_Kong",
+    "revision": 5468307,
+    "revisionTime": "2026-12-22T04:53:28Z",
+    "retrieved": "2026-12-22",
+    "quote": "It takes 23 min from Shenzhen, 48 min from Guangzhou, 8½ hr from Shanghai and 8 hr 10 min from Beijing on the daytime trains.",
+    "hours": 8.5
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Shanghai",
+     "revision": 5467232,
+     "revisionTime": "2026-12-21T03:32:44Z",
+     "retrieved": "2026-12-22",
+     "quote": "The high-speed G99/G100 day trains run daily between West Kowloon Station in Hong Kong and Shanghai Hongqiao station, taking about 8 hours to complete the journey.",
+     "hours": 8.0,
+     "disagrees": false,
+     "note": "the same G99/G100 day trains, rounded to about 8 hours"
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/Hong_Kong",
+     "revision": 5468307,
+     "revisionTime": "2026-12-22T04:53:28Z",
+     "retrieved": "2026-12-22",
+     "quote": "Overnight high-speed sleeper services from Shanghai and Beijing run four times a week, taking 10 hr 55 min and 11 hr 27 min respectively.",
+     "hours": 10.92,
+     "disagrees": true,
+     "note": "overnight high-speed sleeper, not the fastest daytime service"
+    }
+   ]
+  },
+  {
+   "from": "taipei",
+   "to": "kaohsiung",
+   "hours": 1.6,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Taiwan",
+    "revision": 5466139,
+    "revisionTime": "2026-12-20T10:19:22Z",
+    "retrieved": "2026-12-22",
+    "quote": "It runs between Taipei and Kaohsiung, taking as little as 95 minutes between the two cities.",
+    "hours": 1.58
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Kaohsiung",
+     "revision": 5457968,
+     "revisionTime": "2026-12-13T07:08:54Z",
+     "retrieved": "2026-12-22",
+     "quote": "the fastest high speed trains from Taipei cover the distance in just 1½ hr on the Taiwan High Speed Rail line (THSR)",
+     "hours": 1.5,
+     "disagrees": false,
+     "note": "1½ hr"
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/Rail_travel_in_Taiwan",
+     "revision": 5443678,
+     "revisionTime": "2026-11-29T04:19:31Z",
+     "retrieved": "2026-12-22",
+     "quote": "The train backbone is Taiwan High Speed Rail (THSR, 高鐵 gāotiě), a high speed train based on Japanese Shinkansen technology that covers the 345 km route on the West Coast from Taipei to Zuoying (Kaohsiung) in 90 min.",
+     "hours": 1.5,
+     "disagrees": false,
+     "note": "90 min over the 345 km route"
+    },
+    {
+     "url": "https://www.seat61.com/Taiwan.htm",
+     "retrieved": "2026-12-22",
+     "pageStated": "Train travel in Taiwan; \"Page last updated: 18 April 2026\"",
+     "quote": "300km/h trains link Taipei and Kaohsiung (Zuoying) every 15 minutes throughout the day, at times more frequently; journey time 1h40 on the limited-stop trains, 1h55 on other services;",
+     "hours": 1.67,
+     "disagrees": false,
+     "note": "limited-stop trains 1h40; stopping services 1h55"
+    }
+   ]
+  },
+  {
+   "from": "taipei",
+   "to": "taichung",
+   "hours": 0.8,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Taichung",
+    "revision": 5439104,
+    "revisionTime": "2026-11-24T02:54:24Z",
+    "retrieved": "2026-12-22",
+    "quote": "The Taiwan High Speed Rail (HSR) is now in operation, and as it will run at up to 300 km/h, travel time to Taipei and Kaohsiung is as little as 45 minutes.",
+    "hours": 0.75
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Taichung",
+     "revision": 5439104,
+     "revisionTime": "2026-11-24T02:54:24Z",
+     "retrieved": "2026-12-22",
+     "quote": "All Taiwan High Speed Rail (HSR) trains between Taipei and Kaohsiung stop at Taichung.",
+     "hours": null,
+     "disagrees": false,
+     "note": "states that every THSR train stops at Taichung, no time"
+    }
+   ],
+   "note": "Taichung is a hub, not a destination yet: THSR Taichung (Wuri)"
+  },
+  {
+   "from": "taichung",
+   "to": "kaohsiung",
+   "hours": 0.8,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Taichung",
+    "revision": 5439104,
+    "revisionTime": "2026-11-24T02:54:24Z",
+    "retrieved": "2026-12-22",
+    "quote": "The Taiwan High Speed Rail (HSR) is now in operation, and as it will run at up to 300 km/h, travel time to Taipei and Kaohsiung is as little as 45 minutes.",
+    "hours": 0.75
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Taichung",
+     "revision": 5439104,
+     "revisionTime": "2026-11-24T02:54:24Z",
+     "retrieved": "2026-12-22",
+     "quote": "All Taiwan High Speed Rail (HSR) trains between Taipei and Kaohsiung stop at Taichung.",
+     "hours": null,
+     "disagrees": false,
+     "note": "states that every THSR train stops at Taichung, no time"
+    }
+   ],
+   "note": "Taichung is a hub, not a destination yet: THSR Taichung (Wuri)"
+  },
+  {
+   "from": "taipei",
+   "to": "tainan",
+   "hours": 1.8,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Tainan",
+    "revision": 5466256,
+    "revisionTime": "2026-12-20T13:09:50Z",
+    "retrieved": "2026-12-22",
+    "quote": "Tainan HSR Station is a major stop on the Taipei - Kaohsiung High Speed Rail. Travel time is about 1 hr 45 min from Taipei, and about NT$1500 one way.",
+    "hours": 1.75
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Tainan",
+     "revision": 5466256,
+     "revisionTime": "2026-12-20T13:09:50Z",
+     "retrieved": "2026-12-22",
+     "quote": "Trains from Taipei can take 3½-6 hours depending on the type of the train.",
+     "hours": 4.0,
+     "disagrees": true,
+     "note": "conventional TRA trains; the fastest class 1 takes 4 hours, slower than the THSR"
+    }
+   ],
+   "note": "Tainan is a hub, not a destination yet: THSR Tainan (Shalun)"
+  },
+  {
+   "from": "taipei",
+   "to": "hualien",
+   "hours": 2.0,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Hualien",
+    "revision": 5440940,
+    "revisionTime": "2026-11-25T16:32:44Z",
+    "retrieved": "2026-12-22",
+    "quote": "There are frequent trains from Taipei, and depending on the type of train, the journey can take from two to three and a half hours. Express trains (Puyuma Express or Tze Chiang Limited Express) take 2 to 3 hours and cost NT$583 adult fare or NT$292 for child or senior discounts.",
+    "hours": 2.0
+   },
+   "otherStatements": [],
+   "note": "Hualien is a hub, not a destination yet: TRA Hualien; the TRA east line (Puyuma / Tze Chiang express)"
+  },
+  {
+   "from": "tainan",
+   "to": "kaohsiung",
+   "hours": 0.5,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Kaohsiung",
+    "revision": 5457968,
+    "revisionTime": "2026-12-13T07:08:54Z",
+    "retrieved": "2026-12-22",
+    "quote": "There is a regular train service from Kaohsiung Central Train Station. The journey takes around 30 minutes, which makes Tainan an attractive day-trip or even half-day destination.",
+    "hours": 0.5
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Tainan",
+     "revision": 5466256,
+     "revisionTime": "2026-12-20T13:09:50Z",
+     "retrieved": "2026-12-22",
+     "quote": "On the Southern line, trains run frequently to Kaohsiung (1 hour and NT$70-100)",
+     "hours": 1.0,
+     "disagrees": true,
+     "note": "the slower TRA figure on the Tainan page; the Kaohsiung page gives around 30 minutes"
+    }
+   ],
+   "note": "Tainan is a hub, not a destination yet: TRA Tainan to Kaohsiung"
   }
  ]
 }

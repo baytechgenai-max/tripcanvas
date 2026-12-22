@@ -173,7 +173,7 @@ request and the train it returned, `kind: "timetable query"`). Twenty-five more 
 with Basel, Lausanne, Lugano and Zermatt and the Visp hub: the Swiss links from the same 2027 timetable
 query (including Zurich-Interlaken, Geneva-Lucerne and Zurich-Lausanne direct, so those trips no longer
 change at Bern and pay the 45-minute allowance), Paris-Basel, Paris-Lausanne, Frankfurt-Basel,
-Milan-Basel and Milan-Geneva from Seat61's 2027 pages, and Milan-Bern from Wikivoyage. 109 links in all.
+Milan-Basel and Milan-Geneva from Seat61's 2027 pages, and Milan-Bern from Wikivoyage. Eight more came on 2026-12-22 with Taiwan and Hong Kong: Taipei to Kaohsiung (THSR, 95 min; Seat61 1h40 limited-stop), Taichung and Tainan and Tainan-Kaohsiung, and Taipei to Hualien (TRA express, 2 h), from English Wikivoyage; and Hong Kong (West Kowloon) to Beijing (8.2 h) and Shanghai (8.5 h), the daytime High Speed Rail trains, from Wikivoyage. Only Taipei is a Taiwan destination so far, so Taichung, Tainan, Kaohsiung and Hualien are hubs on the graph (like Tsuruga and Visp) until cities there are added; Hong Kong is on the mainland China network. 117 links in all.
 The change time is still a flat 45 minutes per change (`CHANGE_HOURS`): no published source gives a
 typical wait per station, and a timetable query's layover belongs to one departure, so no per-station or
 per-link change time is stored. Direct links are the sourced way to keep a through train off the
@@ -196,10 +196,10 @@ Verona-Florence (1.5 h) and 3 h 18 min Verona-Rome (3.4 h), and Italo states 1 h
 has no operator figure: Renfe's site returned HTTP 403 and cp.pt was unreachable from this machine
 (`operatorCheck` in the record), so its Seat61 2027 derived figure stands. Night trains, seasonal
 engineering works and cross-border fares are not modelled,
-and Taiwan, Hong Kong and India have no rail graph.
+and India has no rail graph. Taiwan and Hong Kong were added on 2026-12-22 (Taiwan's local MRT lines are not modelled, only intercity THSR and TRA).
 
 What the tools say about it: every result's `structuredContent.dataQuality` carries
-`railLinksVerified` and `railLinksTotal` (109 of 109), and its text ends with the same counts. A
+`railLinksVerified` and `railLinksTotal` (117 of 117), and its text ends with the same counts. A
 result with a trip (`plan_trip`, `export_trip`) also carries `trainTimes: { total, verified }`,
 counting each leg that quotes a train time (by train, or a train offered beside a flight), and
 `railTimesVerified` is `true` only when there is at least one and every one runs over sourced links;

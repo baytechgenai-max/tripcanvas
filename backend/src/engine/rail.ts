@@ -21,7 +21,9 @@
 // for a weekday in January 2027 (via transport.opendata.ch), each in the same record. Twenty-five more
 // came later that day with Basel, Lausanne, Lugano and Zermatt (and the Visp hub): Swiss domestic and
 // cross-border links from the 2027 timetable, Paris/Frankfurt/Milan links from Seat61 (2027) and the
-// Milan-Bern link from Wikivoyage (Switzerland). A travel guide or an
+// Milan-Bern link from Wikivoyage (Switzerland). Eight more came on 2026-12-22 with Taiwan and
+// Hong Kong: Taipei to Kaohsiung, Taichung, Tainan and Hualien (THSR and TRA) from Wikivoyage and
+// Seat61, and Hong Kong's High Speed Rail to Beijing and Shanghai from Wikivoyage (Hong Kong). A travel guide or an
 // encyclopedia is not an operator timetable and some statements are years old, so read a sourced
 // time as "agrees with a citable statement", not as today's timetable. Change a link only with a
 // source, and update the record (backend/test/rail.test.ts holds the two in step; see
@@ -35,12 +37,13 @@ import { haversineKm } from './geo.js';
  * Countries where a fast intercity rail network makes the train an obvious choice, keyed to the
  * network they belong to. Trains only run inside one network: there is no rail across the Korea
  * Strait, the Yellow Sea or the Taiwan Strait, while the Channel Tunnel joins Britain to the rest
- * of Europe.
+ * of Europe and Hong Kong's High Speed Rail (West Kowloon) joins mainland China's.
  */
 export const RAIL_NETWORK: Readonly<Record<string, string>> = {
   JP: 'japan',
   KR: 'korea',
   CN: 'china',
+  HK: 'china', // West Kowloon High Speed Rail runs through to the mainland network
   TW: 'taiwan',
   ...Object.fromEntries(['FR', 'GB', 'NL', 'BE', 'DE', 'CH', 'ES', 'PT', 'IT', 'CZ', 'AT', 'HU', 'DK', 'SE', 'NO', 'SI'].map((c) => [c, 'europe'])),
 };
@@ -72,6 +75,13 @@ export const RAIL_NODES: Readonly<Record<string, LatLon>> = {
   tsuruga: { lat: 35.6447, lon: 136.0767 }, // hub, not a destination: Hokuriku Shinkansen meets the Thunderbird
   seoul: { lat: 37.5665, lon: 126.978 },
   busan: { lat: 35.1796, lon: 129.0756 },
+  // Taiwan: Taipei is a destination; the other four are hubs (not destinations yet) on the THSR and TRA
+  taipei: { lat: 25.0478, lon: 121.5171 }, // Taipei Main Station (THSR and TRA)
+  taichung: { lat: 24.1117, lon: 120.616 }, // hub: THSR Taichung (Wuri)
+  tainan: { lat: 22.9243, lon: 120.2849 }, // hub: THSR Tainan (Shalun)
+  kaohsiung: { lat: 22.6876, lon: 120.3071 }, // hub: THSR and TRA Zuoying
+  hualien: { lat: 23.9927, lon: 121.6009 }, // hub: TRA Hualien
+  hong-kong: { lat: 22.3036, lon: 114.165 }, // West Kowloon Station (High Speed Rail)
   beijing: { lat: 39.9042, lon: 116.4074 },
   shanghai: { lat: 31.2304, lon: 121.4737 },
   // Europe: destinations
@@ -139,6 +149,16 @@ export const RAIL_LINKS: ReadonlyArray<readonly [string, string, number]> = [
   ['seoul', 'busan', 2.3],
   // China: Beijing-Shanghai high-speed line
   ['beijing', 'shanghai', 4.5],
+  // Hong Kong: High Speed Rail from West Kowloon to the mainland (r21), daytime G trains
+  ['hong-kong', 'beijing', 8.2],
+  ['hong-kong', 'shanghai', 8.5],
+  // Taiwan (r21): THSR on the west coast, TRA to Hualien and Tainan-Kaohsiung
+  ['taipei', 'kaohsiung', 1.6],
+  ['taipei', 'taichung', 0.8],
+  ['taichung', 'kaohsiung', 0.8],
+  ['taipei', 'tainan', 1.8],
+  ['taipei', 'hualien', 2],
+  ['tainan', 'kaohsiung', 0.5],
   // Britain and the Channel Tunnel
   ['edinburgh', 'london', 4.4],
   ['london', 'paris', 2.3],

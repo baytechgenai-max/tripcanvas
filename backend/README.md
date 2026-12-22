@@ -49,7 +49,7 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`. Environment: `PORT`
 | `export_trip` | Markdown, iCalendar, KML, GPX or GeoJSON output |
 
 Costs and times are planning estimates from an offline dataset, not live prices. 2344 of 2422 sights
-and 109 of 109 train connections are checked against a published source; the rest are unverified
+and 117 of 117 train connections are checked against a published source; the rest are unverified
 estimates. Every result says so in its text and in `structuredContent.dataQuality`; a planned trip
 also says which of its own train times are sourced (`trainTimes`, `railTimesVerified`).
 
