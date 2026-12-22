@@ -106,10 +106,10 @@
   },
   {
     "id": "san-jose-cr-cerro-de-la-muerte",
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Cerro de la Muerte' gives 9.5667, -83.75, about 5 m from the file point; Wikidata Q4391501: mountain; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Cerro de la Muerte, San José\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia 'Cerro de la Muerte' gives 9.5667, -83.75, about 5 m from the file point; Wikidata Q4391501: mountain; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Cerro de la Muerte, San José\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object; Wikipedia and Wikidata Q4391501 P625 (9.5667, -83.75) are whole-arc-minute points."
   },
   {
     "id": "santo-domingo-zona-colonial",
@@ -302,10 +302,10 @@
   },
   {
     "id": "kingston-blue-mountains",
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Blue Mountains (Jamaica)' gives 18.1, -76.6667, about 5 m from the file point; Wikidata Q885808: mountain range; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Blue Mountains, Kingston\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia 'Blue Mountains (Jamaica)' gives 18.1, -76.6667, about 5 m from the file point; Wikidata Q885808: mountain range; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Blue Mountains, Kingston\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object named Blue Mountains; the English Wikipedia title is a disambiguation page."
   },
   {
     "id": "kingston-blue-mountain-peak",

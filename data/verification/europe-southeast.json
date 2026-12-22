@@ -134,10 +134,10 @@
   },
   {
     "id": "sofia-vitosha",
-    "checked": "2026-12-21",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikidata Q378943 (P625, for Wikipedia 'Vitosha') gives 42.5667, 23.2833, about 5 m from the file point; Wikidata Q378943: mountain; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap relation 1407626 'Витоша' (also named 'Vitosha') (boundary=protected_area) gives 42.5438, 23.2535, about 3.5 km from the file point; OSM wikidata tag Q12275358; outside the 3.0 km tolerance. Value left unchanged; needs review."
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/4938045021",
+    "note": "OpenStreetMap node 4938045021 'Витоша' (also named 'Vitosha') (natural=mountain_range) gives 42.56, 23.28, about 795 m from the file point; OSM wikidata tag Q378943; within the 3.0 km tolerance for a large area (town, island, park, mountain). Data (c) OpenStreetMap contributors, ODbL. Found on 2026-12-23 by a Nominatim search on the plain sight name (the city-suffixed query had returned nothing); reviewed by hand. Earlier record (2026-12-21, unconfirmed): Wikidata Q378943 (P625, for Wikipedia 'Vitosha') gives 42.5667, 23.2833, about 5 m from the file point; Wikidata Q378943: mountain; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap relation 1407626 'Витоша' (also named 'Vitosha') (boundary=protected_area) gives 42.5438, 23.2535, about 3.5 km from the file point; OSM wikidata tag Q12275358; outside the 3.0 km tolerance. Value left unchanged; needs review."
   },
   {
     "id": "sofia-serdica",
@@ -351,10 +351,10 @@
   },
   {
     "id": "paphos-palaepaphos",
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Palaepaphos Paphos\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Paphos (ancient city-state)', 'Paphos', 'Nicocles of Paphos', 'Paphos Archaeological Museum'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Palaepaphos, Paphos\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Palaepaphos Paphos\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Paphos (ancient city-state)', 'Paphos', 'Nicocles of Paphos', 'Paphos Archaeological Museum'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Palaepaphos, Paphos\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object for the sanctuary; Wikidata search finds no item with coordinates for Palaepaphos."
   },
   {
     "id": "paphos-agia-kyriaki",
@@ -365,17 +365,17 @@
   },
   {
     "id": "paphos-baths-of-aphrodite",
-    "checked": "2026-12-21",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Baths of Aphrodite Paphos\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Ares', 'Astarte', 'Polis, Cyprus', 'Roman Cyprus'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Baths of Aphrodite, Paphos\") found no object that names this sight with a matching kind; turned down: 'Baths of Aphrodite' (waterway=waterfall): not a kind of nature."
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q22991984",
+    "note": "Wikidata Q22991984 'Baths of Aphrodite' (P31 spring) P625 gives 35.05661, 32.34411 at precision 0.00001 deg, about 1 m from the file point; within the 1.0 km tolerance for an area. Read from the Wikidata API on 2026-12-23 (found by a Wikidata search on the sight name). OpenStreetMap node 669029730 'Baths of Aphrodite' (waterway=waterfall) is 35 m away. Earlier record (2026-12-21, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Baths of Aphrodite Paphos\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Ares', 'Astarte', 'Polis, Cyprus', 'Roman Cyprus'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Baths of Aphrodite, Paphos\") found no object that names this sight with a matching kind; turned down: 'Baths of Aphrodite' (waterway=waterfall): not a kind of nature."
   },
   {
     "id": "paphos-akamas-peninsula",
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Akamas' gives 35.04, 32.32, about 0 m from the file point; Wikidata Q2087483: cape; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap relation 14980373 'Χερσόνησος Ακάμα' (also named 'Akamas Peninsula') (leisure=nature_reserve) gives 35.0014, 32.3227, about 4.3 km from the file point; outside the 3.0 km tolerance. Value left unchanged; needs review."
+    "note": "Wikipedia 'Akamas' gives 35.04, 32.32, about 0 m from the file point; Wikidata Q2087483: cape; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap relation 14980373 'Χερσόνησος Ακάμα' (also named 'Akamas Peninsula') (leisure=nature_reserve) gives 35.0014, 32.3227, about 4.3 km from the file point; outside the 3.0 km tolerance. Value left unchanged; needs review. Re-check (2026-12-23): Plain-name Nominatim search finds relation 14980373 'Χερσόνησος Ακάμα' (also named 'Akamas Peninsula', leisure=nature_reserve) centre 35.0014, 32.3227, 4.3 km from the file point, outside the 3 km tolerance; Wikidata Q2087483 'Akamas' P625 is the same 35.04, 32.32 as the file point but published to 2 decimals at precision 0.000278 deg."
   },
   {
     "id": "paphos-kykkos-monastery",

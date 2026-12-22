@@ -1,114 +1,786 @@
 [
-  { "id": "bangkok-grand-palace", "checked": "2026-12-03", "status": "confirmed", "source": "https://www.geonames.org/6946120", "note": "GeoNames 13.7501, 100.4910 and Wikipedia 13.7501, 100.4920; file point within 100 m" },
-  { "id": "bangkok-wat-pho", "checked": "2026-12-03", "status": "confirmed", "source": "https://latitude.to/map/th/thailand/cities/bangkok/articles/5550/wat-pho", "note": "Sources agree on 13.7465, 100.4933; file point within 50 m" },
-  { "id": "bangkok-wat-arun", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Wat_Arun", "note": "Wikipedia 13.7436, 100.4889; file point within 50 m" },
-  { "id": "bangkok-chatuchak-market", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Chatuchak_Weekend_Market", "note": "Wikipedia 13.8008, 100.5514; file point about 150 m away, inside the market" },
-  { "id": "bangkok-yaowarat", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Yaowarat_Road", "note": "Wikipedia 13.7411, 100.5083; matches file" },
-  { "id": "bangkok-jim-thompson-house", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Jim_Thompson_House", "note": "Wikipedia 13.7492, 100.5283; matches file" },
-  { "id": "bangkok-lumphini-park", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Lumphini_Park", "note": "Wikipedia 13.7306, 100.5417; matches file" },
-  { "id": "bangkok-khao-san-road", "checked": "2026-12-03", "status": "confirmed", "source": "https://www.latlong.net/place/khao-san-road-bangkok-thailand-29017.html", "note": "Sources agree on 13.7589, 100.4972; matches file" },
-  { "id": "bangkok-wat-saket", "checked": "2026-12-03", "status": "confirmed", "source": "https://www.sacred-destinations.com/thailand/bangkok-wat-saket-golden-mount", "note": "Sources give 13.7539 to 13.7541, 100.5074 to 100.5083; file point within about 180 m" },
-  { "id": "bangkok-ayutthaya", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Ayutthaya_Historical_Park", "note": "Area POI. Wikipedia/UNESCO point 14.3478, 100.5606 is about 1.3 km from the file point, other sources give 14.3522, 100.5766; file point lies inside the historic island, left unchanged" },
-  { "id": "bangkok-national-museum", "checked": "2026-12-03", "status": "confirmed", "source": "https://travel.sygic.com/cs/poi/bangkok-national-museum-poi:20241", "note": "Sygic and Tripomatic 13.7582, 100.4916; file point within 100 m" },
-  { "id": "bangkok-wat-traimit", "checked": "2026-12-03", "status": "confirmed", "source": "https://www.sacred-destinations.com/thailand/bangkok-wat-traimit-golden-buddha", "note": "Sources agree on about 13.7381, 100.5140; file point within 70 m" },
-  { "id": "bangkok-benjakitti-park", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Benjakitti_Park", "note": "Wikipedia 13.7294, 100.5586; file point within 100 m" },
-  { "id": "bangkok-pak-khlong-talat", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Pak_Khlong_Talat", "note": "Market area. Central reference 13.7418, 100.4934 is about 340 m from the file point; sources range 100.490 to 100.496 across the market, left unchanged" },
-  { "id": "chiang-mai-doi-suthep", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Wat_Phra_That_Doi_Suthep", "note": "Wikidata Q1517698 / Wikipedia 18.8050, 98.9216 (Mapcarta 18.8049, 98.9221); matches file to about 10 m" },
-  { "id": "chiang-mai-wat-chedi-luang", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Wat_Chedi_Luang", "note": "Wikipedia infobox 18.7869, 98.9864; file point within about 25 m" },
-  { "id": "chiang-mai-wat-phra-singh", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Wat_Phra_Singh", "note": "Wikipedia 18.7888, 98.9812; other listings 18.7886, 98.9813; file point within about 30 m" },
-  { "id": "chiang-mai-sunday-walking-street", "checked": "2026-12-03", "status": "confirmed", "source": "https://www.thailandee.com/en/visit-thailand/sunday-walking-street-chiang-mai-262", "note": "Street market on Ratchadamnoen Rd; thailandee 18.7880, 98.9905 and Chiang Mai Locator 18.7879, 98.9913; file point within about 60 m, inside the market stretch" },
-  { "id": "chiang-mai-elephant-nature-park", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Elephant_Nature_Park", "note": "Wikipedia/Wikidata and latitude.to agree on 19.2141, 98.8584; file point within about 170 m. The 18.7850, 98.9928 pin in some listings is the booking office in central Chiang Mai, not the park" },
-  { "id": "chiang-mai-doi-inthanon", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Doi_Inthanon", "note": "Summit 18.5883, 98.4875 and park polygon 18.5922, 98.4867 (Wikipedia); file point within about 50 m of the summit value" },
-  { "id": "chiang-mai-warorot-market", "checked": "2026-12-03", "status": "confirmed", "source": "https://mapcarta.com/W89039067", "note": "OSM/Mapcarta 18.7902, 99.0005 and Chiang Mai Locator 18.7903, 99.0005; file point within about 30 m" },
-  { "id": "chiang-mai-nimman", "checked": "2026-12-03", "status": "confirmed", "source": "https://www.google.com/maps/search/?api=1&query=18.796488,98.964698", "note": "Road area running roughly 18.794-18.800, 98.965; central cafe/One Nimman stretch 18.7965, 98.9647; file point at the northern end within about 450 m, inside the Nimman district" },
-  { "id": "chiang-mai-wat-umong", "checked": "2026-12-03", "status": "confirmed", "source": "https://www.chiangmailocator.com/chiang-mai-hangouts-497:wat-umong", "note": "Chiang Mai Locator 18.7831, 98.9513 and ThailandExplorer 18.7828, 98.9511; file point within about 20 m" },
-  { "id": "chiang-mai-wat-pha-lat", "checked": "2026-12-03", "status": "confirmed", "source": "https://www.wikidata.org/wiki/Q20642064", "note": "Wikidata/Mapcarta 18.7991-18.8008, 98.9339; 2markers gives 18.7984, 98.9380, about 480 m east; file point matches the Wikidata value within about 80 m. The 18.7975, 98.9422 pin often quoted is the Monk's Trail trailhead, not the temple" },
-  { "id": "chiang-mai-wat-chiang-man", "checked": "2026-12-03", "status": "confirmed", "source": "https://www.thailandee.com/en/visit-thailand/wat-chiang-man-chiang-mai-18", "note": "thailandee 18.7938, 98.9893 and Travelfish 18.7937, 98.9896; file point within about 20 m" },
-  { "id": "chiang-mai-city-arts-cultural-centre", "checked": "2026-12-03", "status": "confirmed", "source": "https://www.wikidata.org/wiki/Q18808485", "note": "Wikidata 18.7902, 98.9870 and Chiang Mai Locator 18.7904, 98.9868; file point within about 35 m" },
-  { "id": "chiang-mai-royal-park-rajapruek", "checked": "2026-12-03", "status": "confirmed", "source": "https://us.trip.com/travel-guide/attraction/chiang-mai/royal-park-rajapruek-10547114/", "note": "Park area: aggregator and photo geotags give a centre near 18.7504, 98.9239 with the Grand Pavilion at 18.7525, 98.9225; file point lies inside the park grounds, about 280 m south of the centre" },
-  { "id": "chiang-mai-night-bazaar", "checked": "2026-12-03", "status": "confirmed", "source": "https://mapcarta.com/N4506413091", "note": "Mapcarta/OSM 18.7853, 99.0011 and a geotagged blog pin 18.7853, 99.0003; file point within about 90 m along the Chang Khlan Road strip" },
-  { "id": "singapore-gardens-by-the-bay", "checked": "2026-12-03", "status": "confirmed", "source": "https://www.latlong.net/place/gardens-by-the-bay-singapore-2143.html", "note": "latlong.net 1.2824, 103.8643 and Wikipedia 1.2847, 103.8650; file point within about 120 m of the latlong.net pin, inside Bay South" },
-  { "id": "singapore-marina-bay-sands-skypark", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Marina_Bay_Sands", "note": "Wikipedia complex 1.2825, 103.8600 and latlong.net hotel 1.2823, 103.8585; file point within about 130 m. The observation deck sits at the north end of Tower 3, close to the file point" },
-  { "id": "singapore-merlion-park", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Merlion_Park", "note": "Wikipedia/Wikidata 1.2868, 103.8545 and GeoNames 1.2869, 103.8550; matches file" },
-  { "id": "singapore-botanic-gardens", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Singapore_Botanic_Gardens", "note": "Wikipedia and UNESCO listing give 1.3151, 103.8162; file point within about 150 m, inside the gardens. The 1.3225, 103.8154 pin is Botanic Gardens MRT, not the park" },
-  { "id": "singapore-maxwell-food-centre", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Maxwell_Food_Centre", "note": "Wikipedia infobox 1.2803, 103.8447; matches file" },
-  { "id": "singapore-buddha-tooth-relic-temple", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Buddha_Tooth_Relic_Temple_and_Museum", "note": "Temple at 1.2815, 103.8444 (288 South Bridge Rd); file point within about 25 m" },
-  { "id": "singapore-little-india", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Little_India,_Singapore", "note": "Wikipedia district centroid 1.3065, 103.8518 (Wikidata 1.3078, 103.8525); file point within about 20 m" },
-  { "id": "singapore-night-safari", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Night_Safari,_Singapore", "note": "Wikipedia/Wikidata 1.4023, 103.7879 and OneMap gate 1.4041, 103.7884; file point within about 30 m" },
-  { "id": "singapore-national-gallery", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/National_Gallery_Singapore", "note": "Wikipedia 1.2905, 103.8519, OSM/Mapcarta 1.2903, 103.8515 and OneMap 1.2898, 103.8514; file point within about 45 m" },
-  { "id": "singapore-kampong-glam", "checked": "2026-12-03", "status": "confirmed", "source": "https://mapcarta.com/16109718", "note": "Mapcarta neighbourhood 1.3023, 103.8597; Sultan Mosque 1.3022, 103.8590; file point within about 70 m, at the mosque/Bussorah St heart of the district" },
-  { "id": "singapore-sentosa", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Sentosa", "note": "Island area. Centre points range 1.2480-1.2501, 103.8300-103.8309 (latitude.to 1.2480, 103.8300; Wikipedia 1.2494, 103.8303); file point lies on the island near Siloso/RWS about 900 m west of the centroid, inside the island extent" },
-  { "id": "singapore-fort-canning-park", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Fort_Canning_Hill", "note": "Wikipedia 1.2944, 103.8469 and OneMap 1.2931, 103.8463; file point within about 100 m" },
-  { "id": "singapore-joo-chiat-katong", "checked": "2026-12-03", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Joo_Chiat_Road", "note": "District area. Joo Chiat Rd reference 1.309, 103.902 and the Peranakan shophouse stretch 1.3104, 103.9025; file point sits on the road's northern stretch, about 420 m from the district centre" },
-  { "id": "singapore-macritchie-treetop-walk", "checked": "2026-12-03", "status": "confirmed", "source": "https://www.metrotrekker.com/photos/singapore/singapore/macritchie-reservoir-singapore-030", "note": "Geotagged TreeTop Walk photos give 1.3609, 103.8120 (bridge) and 1.3604, 103.8126 (approach steps); file point within about 60 m. No official NParks coordinate is published" },
-  { "id": "bali-tegallalang-rice-terraces", "checked": "2026-12-15", "status": "confirmed", "source": "https://www.openstreetmap.org/way/123203251", "note": "OpenStreetMap way 123203251 'Tegallalang Rice Terraces' (tourism=attraction) gives -8.4336, 115.2795, about 265 m from the file point; OSM wikidata tag Q123510179; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Tegallalang Rice Terraces Bali\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'List of Hindu temples in Indonesia', 'Tegallalang', 'Gunung Kawi', 'Tampaksiring'. Value left unchanged." },
-  { "id": "bali-uluwatu-temple", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Uluwatu_Temple", "note": "Wikipedia 'Uluwatu Temple' gives -8.8289, 115.0853, about 50 m from the file point; Wikidata Q1381933: Balinese temple, Hindu temple; Wikidata P625 is 110 m from the Wikipedia point; within the 400 m tolerance for a single site." },
-  { "id": "bali-tanah-lot", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Tanah_Lot", "note": "Wikipedia 'Tanah Lot' gives -8.6211, 115.0872, about 40 m from the file point; Wikidata Q515253: Balinese temple, Hindu temple; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "bali-sacred-monkey-forest", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Ubud_Monkey_Forest", "note": "Wikipedia 'Ubud Monkey Forest' (Wikipedia redirects 'Sacred Monkey Forest Sanctuary' here) gives -8.5188, 115.2584, about 15 m from the file point; Wikidata Q3025956: park, sanctuary, tourist destination; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)." },
-  { "id": "bali-tirta-empul", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Tirta_Empul", "note": "Wikipedia 'Tirta Empul' gives -8.4164, 115.3147, about 110 m from the file point; Wikidata Q7809287: Balinese temple; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "bali-mount-batur", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Mount_Batur", "note": "Wikipedia 'Mount Batur' gives -8.2389, 115.3775, about 440 m from the file point; Wikidata Q43876: volcano, mountain; Wikidata P625 is 435 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)." },
-  { "id": "bali-ubud-art-market", "checked": "2026-12-21", "status": "confirmed", "source": "https://www.openstreetmap.org/way/238194819", "note": "OpenStreetMap way 238194819 \"Pasar Ubud\" / \"Ubud Market\" (amenity=marketplace) at -8.5078, 115.2635, about 140 m from the file point; also OpenStreetMap node 5633924622 \"Art market\" (shop=variety_store) at -8.5065, 115.2617, about 110 m from the file point; within the 1.0 km tolerance for an area. The art market is the stalls of Ubud Market opposite the palace. Found by a bounded Nominatim search with the local name, reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Ubud Art Market Bali\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Bali', 'Denpasar', 'Ubud', 'Marketplace'. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Ubud Art Market, Bali\") found no object that names this sight with a matching kind; turned down: 'Prianka Ubud art market' (tourism=attraction): not a kind of market." },
-  { "id": "bali-seminyak-beach", "checked": "2026-12-15", "status": "confirmed", "source": "https://www.openstreetmap.org/relation/17822273", "note": "OpenStreetMap relation 17822273 'Pantai Seminyak' (also named 'Seminyak Beach') (natural=beach) gives -8.6849, 115.1528, about 795 m from the file point; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Seminyak Beach Bali\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Bali', 'Seminyak', 'Kuta, Bali', 'Dreamland Beach'. Value left unchanged." },
-  { "id": "bali-ulun-danu-beratan", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Pura_Ulun_Danu_Bratan", "note": "Wikipedia 'Pura Ulun Danu Bratan' (matched by a reviewed alias: 'Pura Ulun Danu Bratan') gives -8.2753, 115.1664, about 45 m from the file point; Wikidata Q2220851: Balinese temple, Hindu temple; Wikidata P625 is 520 m from the Wikipedia point; within the 400 m tolerance for a single site." },
-  { "id": "bali-jatiluwih-rice-terraces", "checked": "2026-12-22", "status": "confirmed", "source": "https://www.wikidata.org/wiki/Q116266189", "note": "Wikidata Q116266189 'Jatiluwih Rice Terraces' (tourist attraction in Bali; P31: Subak, geographical feature, group of physical objects) P625 gives -8.3670247, 115.1305008 at precision 1e-7 deg, about 380 m from the file point; within the 1.0 km tolerance for an area (terraces). Read from the Wikidata API on 2026-12-22. OpenStreetMap node 12969144602 'Jatiluwih Rice Terraces' is 35 m away but tagged amenity=events_venue, a kind that does not fit a nature sight, and the village relation 20447390 is 1.88 km away. Earlier record (2026-12-21, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Jatiluwih Rice Terraces Bali\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Bali', 'Terrace (earthworks)', 'Subak (irrigation)', 'Tabanan Regency'. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Jatiluwih Rice Terraces, Bali\") found no object that names this sight with a matching kind; turned down: 'Jatiluwih Rice Terraces' (amenity=events_venue): not a kind of nature. OpenStreetMap review (2026-12-21): OpenStreetMap has only the village of Jatiluwih (relation 20447390), 2.0 km away." },
-  { "id": "bali-tirta-gangga", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Tirta_Gangga", "note": "Wikipedia 'Tirta Gangga' (matched by a reviewed alias: 'Tirta Gangga') gives -8.4119, 115.5875, about 25 m from the file point; Wikidata Q7809285: built structure; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "bali-campuhan-ridge-walk", "checked": "2026-12-15", "status": "confirmed", "source": "https://www.openstreetmap.org/way/827349577", "note": "OpenStreetMap way 827349577 'Campuhan Ridge Walk' (highway=path) gives -8.499, 115.2552, about 535 m from the file point; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Campuhan Ridge Walk Bali\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Ubud', 'Museum Rudana', 'Tjampuhan Hotel', 'Ubud Monkey Forest'. Value left unchanged." },
-  { "id": "bali-goa-gajah", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Goa_Gajah", "note": "Wikipedia 'Goa Gajah' gives -8.5234, 115.2864, about 80 m from the file point; Wikidata Q2037360: archaeological site, sanctuary; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "bali-sanur-beach", "checked": "2026-12-22", "status": "unconfirmed", "source": "", "note": "Wikipedia 'Sanur, Bali' (Wikipedia redirects 'Sanur Beach' here) gives -8.6833, 115.2667, about 130 m from the file point; Wikidata Q1789991: beach; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Sanur Beach, Bali\") found no object that names this sight with a matching kind. OpenStreetMap review (2026-12-21): OpenStreetMap has no object named Sanur Beach; the nearest named \"pantai sanur\" is a marina 1.1 km north. Review (2026-12-22): OpenStreetMap has an unnamed natural=beach relation 9811086 whose centre -8.6919, 115.2652 is 931 m south of the file point (inside the 1 km area tolerance, but it has no name to match the sight) and no named beach (node 'pantai sanur' is a leisure=marina 1.12 km north); Wikipedia 'Sanur, Bali' and Wikidata Q1789991 (-8.6833, 115.2667) are coarse (whole arc-minutes); de.wikipedia (-8.6928, 115.2647) is 1.04 km away; stays unconfirmed. Re-check (2026-12-22, r21): Overpass within 1.5 km finds no named beach: the unnamed natural=beach relation 9811086 (centre -8.6919, 115.2652, 931 m) is the only beach polygon and 'pantai sanur' is a marina; id/en Wikipedia and Wikidata Q1789991 repeat the whole-arc-minute -8.6833, 115.2667; the name rule blocks the unnamed beach; stays unconfirmed." },
-  { "id": "hanoi-hoan-kiem-lake", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Ho%C3%A0n_Ki%E1%BA%BFm_Lake", "note": "Wikipedia 'Hoàn Kiếm Lake' gives 21.0289, 105.8525, about 10 m from the file point; Wikidata Q1151254: lake; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)." },
-  { "id": "hanoi-old-quarter", "checked": "2026-12-15", "status": "confirmed", "source": "https://www.openstreetmap.org/node/11090978626", "note": "OpenStreetMap node 11090978626 'Khu phố cổ' (also named 'Old Quarter') (place=quarter) gives 21.0353, 105.85, about 145 m from the file point; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Old Quarter Hanoi\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Old Quarter, Hanoi', 'Old Quarter', 'Hanoi', 'Hoàn Kiếm district'. Value left unchanged." },
-  { "id": "hanoi-temple-of-literature", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Temple_of_Literature,_Hanoi", "note": "Wikipedia 'Temple of Literature, Hanoi' gives 21.0286, 105.8356, about 60 m from the file point; Wikidata Q1202019: monument, heritage site; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "hanoi-ho-chi-minh-mausoleum", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Ho_Chi_Minh_Mausoleum", "note": "Wikipedia 'Ho Chi Minh Mausoleum' gives 21.0367, 105.8347, about 20 m from the file point; Wikidata Q874234: mausoleum, monument, memorial; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "hanoi-hoa-lo-prison", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/H%E1%BB%8Fa_L%C3%B2_Prison", "note": "Wikipedia 'Hỏa Lò Prison' gives 21.0257, 105.8461, about 70 m from the file point; Wikidata Q1359941: prison, prisoner-of-war camp, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "hanoi-water-puppet-theatre", "checked": "2026-12-15", "status": "confirmed", "source": "https://www.openstreetmap.org/way/1190941789", "note": "OpenStreetMap way 1190941789 'Nhà hát Múa rối nước Thăng Long' (also named 'Thang Long Water Puppet Theatre') (amenity=theatre) gives 21.0317, 105.8535, about 5 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Thang Long Water Puppet Theatre Hanoi\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Hoàn Kiếm district', 'The Amazing Race Vietnam 2013', 'Water puppetry', 'List of Vietnamese inventions and discoveries'. Value left unchanged." },
-  { "id": "hanoi-dong-xuan-market", "checked": "2026-12-15", "status": "confirmed", "source": "https://www.wikidata.org/wiki/Q1094375", "note": "Wikidata Q1094375 (P625, for Wikipedia 'Đồng Xuân Market') gives 21.0382, 105.85, about 45 m from the file point; Wikidata Q1094375: built structure, market; within the 1.0 km tolerance for an area." },
-  { "id": "hanoi-museum-of-ethnology", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Vietnam_Museum_of_Ethnology", "note": "Wikipedia 'Vietnam Museum of Ethnology' gives 21.0406, 105.7987, about 0 m from the file point; Wikidata Q1048345: museum, ethnographic museum; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "hanoi-imperial-citadel", "checked": "2026-12-15", "status": "confirmed", "source": "https://www.openstreetmap.org/way/1582902152", "note": "OpenStreetMap way 1582902152 'Hoàng thành Thăng Long' (also named 'Imperial Citadel of Thang Long') (historic=castle) gives 21.0363, 105.8403, about 120 m from the file point; OSM wikidata tag Q206219; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia 'Imperial Citadel of Thăng Long' gives 21.0394, 105.8372, about 570 m from the file point; Wikidata Q206219: citadel, historic site, archaeological site; Wikidata P625 is 815 m from the Wikipedia point; outside the 400 m tolerance. Value left unchanged; needs review." },
-  { "id": "hanoi-tran-quoc-pagoda", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Tr%E1%BA%A5n_Qu%E1%BB%91c_Pagoda", "note": "Wikipedia 'Trấn Quốc Pagoda' gives 21.0478, 105.8367, about 15 m from the file point; Wikidata Q864770: Buddhist temple; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "hanoi-womens-museum", "checked": "2026-12-15", "status": "confirmed", "source": "https://www.wikidata.org/wiki/Q10743287", "note": "Wikidata Q10743287 (P625, for Wikipedia 'Vietnamese Women's Museum') gives 21.0235, 105.8516, about 35 m from the file point; Wikidata Q10743287: museum; within the 400 m tolerance for a single site." },
-  { "id": "hanoi-st-josephs-cathedral", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/St._Joseph's_Cathedral,_Hanoi", "note": "Wikipedia 'St. Joseph's Cathedral, Hanoi' gives 21.0286, 105.8489, about 25 m from the file point; Wikidata Q1923783: cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "hanoi-fine-arts-museum", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Vietnam_National_Museum_of_Fine_Arts", "note": "Wikipedia 'Vietnam National Museum of Fine Arts' gives 21.0306, 105.837, about 0 m from the file point; Wikidata Q3654706: art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "hanoi-bat-trang", "checked": "2026-12-21", "status": "confirmed", "source": "https://www.openstreetmap.org/node/10250731035", "note": "OpenStreetMap node 10250731035 \"Bát Tràng\" (place=neighbourhood) at 20.9796, 105.9146, about 490 m from the file point; within the 1.0 km tolerance for an area. Found by a bounded Nominatim search with the local name, reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikidata Q1094370 (P625, for Wikipedia 'Bát Tràng') gives 20.9833, 105.9167, about 955 m from the file point; Wikidata Q1094370: commune of Vietnam; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Bat Trang Ceramics Village, Hanoi\") found no object that names this sight with a matching kind." },
-  { "id": "siem-reap-angkor-wat", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Angkor_Wat", "note": "Wikipedia 'Angkor Wat' gives 13.4125, 103.8667, about 35 m from the file point; Wikidata Q43473: Buddhist temple, archaeological site, temple complex; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "siem-reap-bayon", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Bayon", "note": "Wikipedia 'Bayon' gives 13.4411, 103.8586, about 45 m from the file point; Wikidata Q654024: temple, archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "siem-reap-ta-prohm", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Ta_Prohm", "note": "Wikipedia 'Ta Prohm' gives 13.435, 103.8892, about 15 m from the file point; Wikidata Q592846: archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "siem-reap-banteay-srei", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Banteay_Srei", "note": "Wikipedia 'Banteay Srei' gives 13.5989, 103.9628, about 5 m from the file point; Wikidata Q790099: temple, archaeological site, geographical feature; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "siem-reap-phnom-bakheng", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Phnom_Bakheng", "note": "Wikipedia 'Phnom Bakheng' gives 13.4242, 103.856, about 40 m from the file point; Wikidata Q578075: archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "siem-reap-old-market", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Old_Market_(Siem_Reap)", "note": "Wikipedia 'Old Market (Siem Reap)' (matched by a reviewed alias: 'Old Market (Siem Reap)') gives 13.3538, 103.8551, about 50 m from the file point; Wikidata Q7253895: market; Wikidata P625 agrees; within the 1.0 km tolerance for an area." },
-  { "id": "siem-reap-pub-street", "checked": "2026-12-15", "status": "confirmed", "source": "https://www.openstreetmap.org/node/4279278591", "note": "OpenStreetMap node 4279278591 'Pub Street' (tourism=attraction) gives 13.3548, 103.8548, about 20 m from the file point; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Pub Street Siem Reap\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Cambodia', 'Angkor Thom', 'Battambang', 'Siem Reap'. Value left unchanged." },
-  { "id": "siem-reap-kampong-phluk", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Kampong_Phluk", "note": "Wikipedia 'Kampong Phluk' gives 13.209, 103.9736, about 220 m from the file point; Wikidata Q6359305: quarter/commune of Cambodia, human settlement; Wikidata P625 is 255 m from the Wikipedia point; within the 1.0 km tolerance for an area." },
-  { "id": "siem-reap-preah-khan", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Preah_Khan", "note": "Wikipedia 'Preah Khan' gives 13.462, 103.8716, about 10 m from the file point; Wikidata Q944217: archaeological site, geographical feature; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "siem-reap-terrace-of-the-elephants", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Terrace_of_the_Elephants", "note": "Wikipedia 'Terrace of the Elephants' gives 13.4458, 103.8586, about 10 m from the file point; Wikidata Q767080: archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "siem-reap-banteay-kdei", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Banteay_Kdei", "note": "Wikipedia 'Banteay Kdei' gives 13.4297, 103.8983, about 20 m from the file point; Wikidata Q601605: temple, archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "siem-reap-beng-mealea", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Beng_Mealea", "note": "Wikipedia 'Beng Mealea' gives 13.4764, 104.2383, about 55 m from the file point; Wikidata Q817162: archaeological site, geographical feature; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "siem-reap-angkor-national-museum", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Angkor_National_Museum", "note": "Wikipedia 'Angkor National Museum' gives 13.3666, 103.8599, about 25 m from the file point; Wikidata Q15961573: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "siem-reap-royal-independence-gardens", "checked": "2026-12-21", "status": "confirmed", "source": "https://www.openstreetmap.org/way/457433263", "note": "OpenStreetMap way 457433263 \"Royal Gardens\" (leisure=park) at 13.3632, 103.8591, about 70 m from the file point; within the 1.0 km tolerance for an area. Found by a bounded Nominatim search with the local name, reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Royal Independence Gardens Siem Reap\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Norodom Sihamoni', 'Grand Hotel d'Angkor', 'The Royal Residence', 'Preah Ang Chek Preah Ang Chorm shrine'. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Royal Independence Gardens, Siem Reap\") found no object that names this sight with a matching kind." },
-  { "id": "kathmandu-boudhanath", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Boudha_Stupa", "note": "Wikipedia 'Boudha Stupa' (Wikipedia redirects 'Boudhanath Stupa' here) gives 27.7214, 85.3619, about 15 m from the file point; Wikidata Q889902: human settlement, stupa; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "kathmandu-swayambhunath", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Swayambhunath", "note": "Wikipedia 'Swayambhunath' (matched by a reviewed alias: 'Swayambhunath') gives 27.715, 85.29, about 30 m from the file point; Wikidata Q12946982: structure of worship, Buddhist temple; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "kathmandu-durbar-square", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Kathmandu_Durbar_Square", "note": "Wikipedia 'Kathmandu Durbar Square' gives 27.7042, 85.3065, about 40 m from the file point; Wikidata Q6122177: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area." },
-  { "id": "kathmandu-pashupatinath", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Pashupatinath_Temple", "note": "Wikipedia 'Pashupatinath Temple' gives 27.7097, 85.3486, about 80 m from the file point; Wikidata Q380384: temple; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "kathmandu-bhaktapur-durbar-square", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Bhaktapur_Durbar_Square", "note": "Wikipedia 'Bhaktapur Durbar Square' gives 27.672, 85.4281, about 25 m from the file point; Wikidata Q4900869: square, Durbar Square; Wikidata P625 agrees; within the 1.0 km tolerance for an area." },
-  { "id": "kathmandu-patan-durbar-square", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Patan_Durbar_Square", "note": "Wikipedia 'Patan Durbar Square' gives 27.6734, 85.325, about 85 m from the file point; Wikidata Q7144236: Durbar Square; Wikidata P625 agrees; within the 1.0 km tolerance for an area." },
-  { "id": "kathmandu-thamel", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Thamel", "note": "Wikipedia 'Thamel' gives 27.7152, 85.3102, about 205 m from the file point; Wikidata Q2467967: neighborhood; Wikidata P625 agrees; within the 1.0 km tolerance for an area." },
-  { "id": "kathmandu-asan-bazaar", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Asan,_Kathmandu", "note": "Wikipedia 'Asan, Kathmandu' (matched by a reviewed alias: 'Asan, Kathmandu') gives 27.7074, 85.3122, about 25 m from the file point; Wikidata Q2913841: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area." },
-  { "id": "kathmandu-garden-of-dreams", "checked": "2026-12-15", "status": "confirmed", "source": "https://www.wikidata.org/wiki/Q5522383", "note": "Wikidata Q5522383 (P625, for Wikipedia 'Garden of Dreams') gives 27.7142, 85.3147, about 25 m from the file point; Wikidata Q5522383: built structure; within the 1.0 km tolerance for an area." },
-  { "id": "kathmandu-changu-narayan", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Changu_Narayan_Temple", "note": "Wikipedia 'Changu Narayan Temple' gives 27.7163, 85.4279, about 5 m from the file point; Wikidata Q1062150: Hindu temple; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "kathmandu-nagarkot", "checked": "2026-12-22", "status": "unconfirmed", "source": "", "note": "Wikipedia/Wikidata search (title lookup, \"Nagarkot Viewpoint Kathmandu\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Nagarkot', 'Bageshwari, Bhaktapur', 'Suntol', 'Nayagaun Deupur'. Value left unchanged. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run confirmed the viewpoint against the village article 'Nagarkot' (1.1 km away) with a village's 3 km tolerance through an alias; the alias was withdrawn. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Nagarkot Viewpoint, Kathmandu\") found no object that names this sight with a matching kind. OpenStreetMap review (2026-12-21): OpenStreetMap has the hamlet of Nagarkot (node 316984476, 390 m) and a peak named Nagarkot 2.6 km away, but no named viewpoint. Review (2026-12-22): OpenStreetMap has tourism=viewpoint 'Nagarkot Tower' (node 1398437048, 2.54 km south at the 2,150 m summit) and the peak 'Nagarkot' (2.55 km); the hamlet node 316984476 (390 m) is a place=hamlet and cannot stand for a viewpoint; English Wikipedia 'Nagarkot' (village, 27.7236, 85.5247) is 1.06 km away, German Wikipedia (27.6923, 85.5204) 2.52 km, Wikivoyage Nagarkot (27.7187, 85.5186) 435 m, just outside the 400 m tolerance for a viewpoint; stays unconfirmed. Re-check (2026-12-22, r21): Overpass within 1.2 km finds the hamlet node 316984476 (391 m), a bus stop, hotels and two named viewpoints at 1.02 km, none within the 400 m point tolerance or named for the sight; en.wikivoyage Nagarkot has no coordinate for the tower; stays unconfirmed." },
-  { "id": "kathmandu-narayanhiti-palace-museum", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Narayanhiti_Palace_Museum", "note": "Wikipedia 'Narayanhiti Palace Museum' gives 27.7156, 85.32, about 210 m from the file point; Wikidata Q1050042: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "kathmandu-kopan-monastery", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Kopan_Monastery", "note": "Wikipedia 'Kopan Monastery' gives 27.7422, 85.3642, about 115 m from the file point; Wikidata Q2352212: Tibetan Buddhist monastery; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "kathmandu-patan-golden-temple", "checked": "2026-12-21", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Hiranya_Varna_Mahavihar", "note": "Wikipedia 'Hiranya Varna Mahavihar' (matched by a reviewed alias: 'Hiranya Varna Mahavihar') gives 27.6753, 85.3247, about 15 m from the file point; Wikidata Q5769439: temple; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "jaipur-amber-fort", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Amber_Fort", "note": "Wikipedia 'Amber Fort' gives 26.9859, 75.8507, about 75 m from the file point; Wikidata Q456817: palace, fortress; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "jaipur-hawa-mahal", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Hawa_Mahal", "note": "Wikipedia 'Hawa Mahal' gives 26.9239, 75.8267, about 0 m from the file point; Wikidata Q836531: palace; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "jaipur-city-palace", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/City_Palace,_Jaipur", "note": "Wikipedia 'City Palace, Jaipur' gives 26.9257, 75.8236, about 15 m from the file point; Wikidata Q2723395: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "jaipur-jantar-mantar", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Jantar_Mantar", "note": "Wikipedia 'Jantar Mantar' gives 26.9244, 75.8249, about 45 m from the file point; Wikidata Q12816495; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "jaipur-nahargarh-fort", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Nahargarh_Fort", "note": "Wikipedia 'Nahargarh Fort' gives 26.9373, 75.8155, about 5 m from the file point; Wikidata Q2723401: fort; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "jaipur-johari-bazaar", "checked": "2026-12-21", "status": "confirmed", "source": "https://www.openstreetmap.org/way/170101078", "note": "OpenStreetMap way 170101078 \"Johari Bazar\" (highway=tertiary) at 26.9193, 75.8258, about 215 m from the file point; within the 1.0 km tolerance for an area. The bazaar is the street. Found by a bounded Nominatim search with the local name, reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Johari Bazaar Jaipur\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'List of shopping streets and districts by city', 'LMB Hotel', 'Rajni Bakshi', 'Rajasthani Muslims'. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Johari Bazaar, Jaipur\") found no object that names this sight with a matching kind." },
-  { "id": "jaipur-jal-mahal", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Jal_Mahal", "note": "Wikipedia 'Jal Mahal' gives 26.9537, 75.8463, about 25 m from the file point; Wikidata Q2757538: palace, artificial island; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)." },
-  { "id": "jaipur-albert-hall-museum", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Albert_Hall_Museum", "note": "Wikipedia 'Albert Hall Museum' gives 26.9118, 75.8195, about 10 m from the file point; Wikidata Q4710411: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "jaipur-jaigarh-fort", "checked": "2026-12-21", "status": "confirmed", "source": "https://www.openstreetmap.org/node/542960968", "note": "OpenStreetMap node 542960968 \"Jaighar Fort\" (tourism=attraction, Wikidata Q2722759) at 26.9847, 75.8454, about 55 m from the file point; within the 400 m tolerance for a single site. The OSM object carries the fort's Wikidata id (Q2722759). Found by a bounded Nominatim search with the local name, reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia 'Jaigarh Fort' gives 26.9859, 75.8507, about 505 m from the file point; Wikidata Q2722759: fort; Wikidata P625 is 685 m from the Wikipedia point; outside the 400 m tolerance. Value left unchanged; needs review. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Jaigarh Fort, Jaipur\") found no object that names this sight with a matching kind; turned down: 'to Jaigarh Fort' (highway=service): not a kind of landmark; 'to Jaigarh Fort' (highway=service): not a kind of landmark." },
-  { "id": "jaipur-chand-baori", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Chand_Baori", "note": "Wikipedia 'Chand Baori' gives 27.0073, 76.6065, about 25 m from the file point; Wikidata Q2273412: stepwell; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "jaipur-galta-ji", "checked": "2026-12-15", "status": "confirmed", "source": "https://www.openstreetmap.org/node/566816025", "note": "OpenStreetMap node 566816025 'Galtaji' (also named 'Monkey Temple') (amenity=place_of_worship) gives 26.9171, 75.8582, about 80 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia 'Galtaji' (matched by a reviewed alias: 'Galtaji') gives 26.8761, 76.1242, about 26.7 km from the file point; Wikidata Q3635211: Hindu temple; Wikidata P625 is 26.8 km from the Wikipedia point; outside the 400 m tolerance. Value left unchanged; needs review." },
-  { "id": "jaipur-panna-meena-ka-kund", "checked": "2026-12-15", "status": "confirmed", "source": "https://www.wikidata.org/wiki/Q97119522", "note": "Wikidata Q97119522 (P625, for Wikipedia 'Panna Meena ka Kund') gives 26.9912, 75.8512, about 375 m from the file point; Wikidata Q97119522: stepwell; within the 400 m tolerance for a single site." },
-  { "id": "jaipur-birla-mandir", "checked": "2026-12-15", "status": "confirmed", "source": "https://en.wikipedia.org/wiki/Birla_Mandir,_Jaipur", "note": "Wikipedia 'Birla Mandir, Jaipur' gives 26.8921, 75.8155, about 10 m from the file point; Wikidata Q4916529: Birla Mandir; Wikidata P625 agrees; within the 400 m tolerance for a single site." },
-  { "id": "jaipur-gaitore-ki-chhatriyan", "checked": "2026-12-21", "status": "confirmed", "source": "https://www.openstreetmap.org/way/263783904", "note": "OpenStreetMap way 263783904 \"Royal Gaitor\" (historic=monument, Wikidata Q12424215) at 26.9430, 75.8247, about 250 m from the file point; within the 400 m tolerance for a single site. Found by a bounded Nominatim search with the local name, reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Gaitore Ki Chhatriyan (Royal Cenotaphs) Jaipur\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Chhatri', 'Jaipur', 'Hawa Mahal', 'Dhundhar'. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Gaitore Ki Chhatriyan (Royal Cenotaphs), Jaipur\", \"Gaitore Ki Chhatriyan, Jaipur\", \"Royal Cenotaphs, Jaipur\") found no object that names this sight with a matching kind." }
+  {
+    "id": "bangkok-grand-palace",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.geonames.org/6946120",
+    "note": "GeoNames 13.7501, 100.4910 and Wikipedia 13.7501, 100.4920; file point within 100 m"
+  },
+  {
+    "id": "bangkok-wat-pho",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://latitude.to/map/th/thailand/cities/bangkok/articles/5550/wat-pho",
+    "note": "Sources agree on 13.7465, 100.4933; file point within 50 m"
+  },
+  {
+    "id": "bangkok-wat-arun",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Wat_Arun",
+    "note": "Wikipedia 13.7436, 100.4889; file point within 50 m"
+  },
+  {
+    "id": "bangkok-chatuchak-market",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Chatuchak_Weekend_Market",
+    "note": "Wikipedia 13.8008, 100.5514; file point about 150 m away, inside the market"
+  },
+  {
+    "id": "bangkok-yaowarat",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Yaowarat_Road",
+    "note": "Wikipedia 13.7411, 100.5083; matches file"
+  },
+  {
+    "id": "bangkok-jim-thompson-house",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jim_Thompson_House",
+    "note": "Wikipedia 13.7492, 100.5283; matches file"
+  },
+  {
+    "id": "bangkok-lumphini-park",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lumphini_Park",
+    "note": "Wikipedia 13.7306, 100.5417; matches file"
+  },
+  {
+    "id": "bangkok-khao-san-road",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/khao-san-road-bangkok-thailand-29017.html",
+    "note": "Sources agree on 13.7589, 100.4972; matches file"
+  },
+  {
+    "id": "bangkok-wat-saket",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.sacred-destinations.com/thailand/bangkok-wat-saket-golden-mount",
+    "note": "Sources give 13.7539 to 13.7541, 100.5074 to 100.5083; file point within about 180 m"
+  },
+  {
+    "id": "bangkok-ayutthaya",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ayutthaya_Historical_Park",
+    "note": "Area POI. Wikipedia/UNESCO point 14.3478, 100.5606 is about 1.3 km from the file point, other sources give 14.3522, 100.5766; file point lies inside the historic island, left unchanged"
+  },
+  {
+    "id": "bangkok-national-museum",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://travel.sygic.com/cs/poi/bangkok-national-museum-poi:20241",
+    "note": "Sygic and Tripomatic 13.7582, 100.4916; file point within 100 m"
+  },
+  {
+    "id": "bangkok-wat-traimit",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.sacred-destinations.com/thailand/bangkok-wat-traimit-golden-buddha",
+    "note": "Sources agree on about 13.7381, 100.5140; file point within 70 m"
+  },
+  {
+    "id": "bangkok-benjakitti-park",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Benjakitti_Park",
+    "note": "Wikipedia 13.7294, 100.5586; file point within 100 m"
+  },
+  {
+    "id": "bangkok-pak-khlong-talat",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pak_Khlong_Talat",
+    "note": "Market area. Central reference 13.7418, 100.4934 is about 340 m from the file point; sources range 100.490 to 100.496 across the market, left unchanged"
+  },
+  {
+    "id": "chiang-mai-doi-suthep",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Wat_Phra_That_Doi_Suthep",
+    "note": "Wikidata Q1517698 / Wikipedia 18.8050, 98.9216 (Mapcarta 18.8049, 98.9221); matches file to about 10 m"
+  },
+  {
+    "id": "chiang-mai-wat-chedi-luang",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Wat_Chedi_Luang",
+    "note": "Wikipedia infobox 18.7869, 98.9864; file point within about 25 m"
+  },
+  {
+    "id": "chiang-mai-wat-phra-singh",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Wat_Phra_Singh",
+    "note": "Wikipedia 18.7888, 98.9812; other listings 18.7886, 98.9813; file point within about 30 m"
+  },
+  {
+    "id": "chiang-mai-sunday-walking-street",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.thailandee.com/en/visit-thailand/sunday-walking-street-chiang-mai-262",
+    "note": "Street market on Ratchadamnoen Rd; thailandee 18.7880, 98.9905 and Chiang Mai Locator 18.7879, 98.9913; file point within about 60 m, inside the market stretch"
+  },
+  {
+    "id": "chiang-mai-elephant-nature-park",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Elephant_Nature_Park",
+    "note": "Wikipedia/Wikidata and latitude.to agree on 19.2141, 98.8584; file point within about 170 m. The 18.7850, 98.9928 pin in some listings is the booking office in central Chiang Mai, not the park"
+  },
+  {
+    "id": "chiang-mai-doi-inthanon",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Doi_Inthanon",
+    "note": "Summit 18.5883, 98.4875 and park polygon 18.5922, 98.4867 (Wikipedia); file point within about 50 m of the summit value"
+  },
+  {
+    "id": "chiang-mai-warorot-market",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://mapcarta.com/W89039067",
+    "note": "OSM/Mapcarta 18.7902, 99.0005 and Chiang Mai Locator 18.7903, 99.0005; file point within about 30 m"
+  },
+  {
+    "id": "chiang-mai-nimman",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.google.com/maps/search/?api=1&query=18.796488,98.964698",
+    "note": "Road area running roughly 18.794-18.800, 98.965; central cafe/One Nimman stretch 18.7965, 98.9647; file point at the northern end within about 450 m, inside the Nimman district"
+  },
+  {
+    "id": "chiang-mai-wat-umong",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.chiangmailocator.com/chiang-mai-hangouts-497:wat-umong",
+    "note": "Chiang Mai Locator 18.7831, 98.9513 and ThailandExplorer 18.7828, 98.9511; file point within about 20 m"
+  },
+  {
+    "id": "chiang-mai-wat-pha-lat",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q20642064",
+    "note": "Wikidata/Mapcarta 18.7991-18.8008, 98.9339; 2markers gives 18.7984, 98.9380, about 480 m east; file point matches the Wikidata value within about 80 m. The 18.7975, 98.9422 pin often quoted is the Monk's Trail trailhead, not the temple"
+  },
+  {
+    "id": "chiang-mai-wat-chiang-man",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.thailandee.com/en/visit-thailand/wat-chiang-man-chiang-mai-18",
+    "note": "thailandee 18.7938, 98.9893 and Travelfish 18.7937, 98.9896; file point within about 20 m"
+  },
+  {
+    "id": "chiang-mai-city-arts-cultural-centre",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q18808485",
+    "note": "Wikidata 18.7902, 98.9870 and Chiang Mai Locator 18.7904, 98.9868; file point within about 35 m"
+  },
+  {
+    "id": "chiang-mai-royal-park-rajapruek",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://us.trip.com/travel-guide/attraction/chiang-mai/royal-park-rajapruek-10547114/",
+    "note": "Park area: aggregator and photo geotags give a centre near 18.7504, 98.9239 with the Grand Pavilion at 18.7525, 98.9225; file point lies inside the park grounds, about 280 m south of the centre"
+  },
+  {
+    "id": "chiang-mai-night-bazaar",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://mapcarta.com/N4506413091",
+    "note": "Mapcarta/OSM 18.7853, 99.0011 and a geotagged blog pin 18.7853, 99.0003; file point within about 90 m along the Chang Khlan Road strip"
+  },
+  {
+    "id": "singapore-gardens-by-the-bay",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.latlong.net/place/gardens-by-the-bay-singapore-2143.html",
+    "note": "latlong.net 1.2824, 103.8643 and Wikipedia 1.2847, 103.8650; file point within about 120 m of the latlong.net pin, inside Bay South"
+  },
+  {
+    "id": "singapore-marina-bay-sands-skypark",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Marina_Bay_Sands",
+    "note": "Wikipedia complex 1.2825, 103.8600 and latlong.net hotel 1.2823, 103.8585; file point within about 130 m. The observation deck sits at the north end of Tower 3, close to the file point"
+  },
+  {
+    "id": "singapore-merlion-park",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Merlion_Park",
+    "note": "Wikipedia/Wikidata 1.2868, 103.8545 and GeoNames 1.2869, 103.8550; matches file"
+  },
+  {
+    "id": "singapore-botanic-gardens",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Singapore_Botanic_Gardens",
+    "note": "Wikipedia and UNESCO listing give 1.3151, 103.8162; file point within about 150 m, inside the gardens. The 1.3225, 103.8154 pin is Botanic Gardens MRT, not the park"
+  },
+  {
+    "id": "singapore-maxwell-food-centre",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Maxwell_Food_Centre",
+    "note": "Wikipedia infobox 1.2803, 103.8447; matches file"
+  },
+  {
+    "id": "singapore-buddha-tooth-relic-temple",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Buddha_Tooth_Relic_Temple_and_Museum",
+    "note": "Temple at 1.2815, 103.8444 (288 South Bridge Rd); file point within about 25 m"
+  },
+  {
+    "id": "singapore-little-india",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Little_India,_Singapore",
+    "note": "Wikipedia district centroid 1.3065, 103.8518 (Wikidata 1.3078, 103.8525); file point within about 20 m"
+  },
+  {
+    "id": "singapore-night-safari",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Night_Safari,_Singapore",
+    "note": "Wikipedia/Wikidata 1.4023, 103.7879 and OneMap gate 1.4041, 103.7884; file point within about 30 m"
+  },
+  {
+    "id": "singapore-national-gallery",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/National_Gallery_Singapore",
+    "note": "Wikipedia 1.2905, 103.8519, OSM/Mapcarta 1.2903, 103.8515 and OneMap 1.2898, 103.8514; file point within about 45 m"
+  },
+  {
+    "id": "singapore-kampong-glam",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://mapcarta.com/16109718",
+    "note": "Mapcarta neighbourhood 1.3023, 103.8597; Sultan Mosque 1.3022, 103.8590; file point within about 70 m, at the mosque/Bussorah St heart of the district"
+  },
+  {
+    "id": "singapore-sentosa",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Sentosa",
+    "note": "Island area. Centre points range 1.2480-1.2501, 103.8300-103.8309 (latitude.to 1.2480, 103.8300; Wikipedia 1.2494, 103.8303); file point lies on the island near Siloso/RWS about 900 m west of the centroid, inside the island extent"
+  },
+  {
+    "id": "singapore-fort-canning-park",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Fort_Canning_Hill",
+    "note": "Wikipedia 1.2944, 103.8469 and OneMap 1.2931, 103.8463; file point within about 100 m"
+  },
+  {
+    "id": "singapore-joo-chiat-katong",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Joo_Chiat_Road",
+    "note": "District area. Joo Chiat Rd reference 1.309, 103.902 and the Peranakan shophouse stretch 1.3104, 103.9025; file point sits on the road's northern stretch, about 420 m from the district centre"
+  },
+  {
+    "id": "singapore-macritchie-treetop-walk",
+    "checked": "2026-12-03",
+    "status": "confirmed",
+    "source": "https://www.metrotrekker.com/photos/singapore/singapore/macritchie-reservoir-singapore-030",
+    "note": "Geotagged TreeTop Walk photos give 1.3609, 103.8120 (bridge) and 1.3604, 103.8126 (approach steps); file point within about 60 m. No official NParks coordinate is published"
+  },
+  {
+    "id": "bali-tegallalang-rice-terraces",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/123203251",
+    "note": "OpenStreetMap way 123203251 'Tegallalang Rice Terraces' (tourism=attraction) gives -8.4336, 115.2795, about 265 m from the file point; OSM wikidata tag Q123510179; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Tegallalang Rice Terraces Bali\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'List of Hindu temples in Indonesia', 'Tegallalang', 'Gunung Kawi', 'Tampaksiring'. Value left unchanged."
+  },
+  {
+    "id": "bali-uluwatu-temple",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Uluwatu_Temple",
+    "note": "Wikipedia 'Uluwatu Temple' gives -8.8289, 115.0853, about 50 m from the file point; Wikidata Q1381933: Balinese temple, Hindu temple; Wikidata P625 is 110 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bali-tanah-lot",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tanah_Lot",
+    "note": "Wikipedia 'Tanah Lot' gives -8.6211, 115.0872, about 40 m from the file point; Wikidata Q515253: Balinese temple, Hindu temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bali-sacred-monkey-forest",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ubud_Monkey_Forest",
+    "note": "Wikipedia 'Ubud Monkey Forest' (Wikipedia redirects 'Sacred Monkey Forest Sanctuary' here) gives -8.5188, 115.2584, about 15 m from the file point; Wikidata Q3025956: park, sanctuary, tourist destination; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "bali-tirta-empul",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tirta_Empul",
+    "note": "Wikipedia 'Tirta Empul' gives -8.4164, 115.3147, about 110 m from the file point; Wikidata Q7809287: Balinese temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bali-mount-batur",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Mount_Batur",
+    "note": "Wikipedia 'Mount Batur' gives -8.2389, 115.3775, about 440 m from the file point; Wikidata Q43876: volcano, mountain; Wikidata P625 is 435 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "bali-ubud-art-market",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/238194819",
+    "note": "OpenStreetMap way 238194819 \"Pasar Ubud\" / \"Ubud Market\" (amenity=marketplace) at -8.5078, 115.2635, about 140 m from the file point; also OpenStreetMap node 5633924622 \"Art market\" (shop=variety_store) at -8.5065, 115.2617, about 110 m from the file point; within the 1.0 km tolerance for an area. The art market is the stalls of Ubud Market opposite the palace. Found by a bounded Nominatim search with the local name, reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Ubud Art Market Bali\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Bali', 'Denpasar', 'Ubud', 'Marketplace'. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Ubud Art Market, Bali\") found no object that names this sight with a matching kind; turned down: 'Prianka Ubud art market' (tourism=attraction): not a kind of market."
+  },
+  {
+    "id": "bali-seminyak-beach",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/17822273",
+    "note": "OpenStreetMap relation 17822273 'Pantai Seminyak' (also named 'Seminyak Beach') (natural=beach) gives -8.6849, 115.1528, about 795 m from the file point; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Seminyak Beach Bali\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Bali', 'Seminyak', 'Kuta, Bali', 'Dreamland Beach'. Value left unchanged."
+  },
+  {
+    "id": "bali-ulun-danu-beratan",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pura_Ulun_Danu_Bratan",
+    "note": "Wikipedia 'Pura Ulun Danu Bratan' (matched by a reviewed alias: 'Pura Ulun Danu Bratan') gives -8.2753, 115.1664, about 45 m from the file point; Wikidata Q2220851: Balinese temple, Hindu temple; Wikidata P625 is 520 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bali-jatiluwih-rice-terraces",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q116266189",
+    "note": "Wikidata Q116266189 'Jatiluwih Rice Terraces' (tourist attraction in Bali; P31: Subak, geographical feature, group of physical objects) P625 gives -8.3670247, 115.1305008 at precision 1e-7 deg, about 380 m from the file point; within the 1.0 km tolerance for an area (terraces). Read from the Wikidata API on 2026-12-22. OpenStreetMap node 12969144602 'Jatiluwih Rice Terraces' is 35 m away but tagged amenity=events_venue, a kind that does not fit a nature sight, and the village relation 20447390 is 1.88 km away. Earlier record (2026-12-21, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Jatiluwih Rice Terraces Bali\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Bali', 'Terrace (earthworks)', 'Subak (irrigation)', 'Tabanan Regency'. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Jatiluwih Rice Terraces, Bali\") found no object that names this sight with a matching kind; turned down: 'Jatiluwih Rice Terraces' (amenity=events_venue): not a kind of nature. OpenStreetMap review (2026-12-21): OpenStreetMap has only the village of Jatiluwih (relation 20447390), 2.0 km away."
+  },
+  {
+    "id": "bali-tirta-gangga",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tirta_Gangga",
+    "note": "Wikipedia 'Tirta Gangga' (matched by a reviewed alias: 'Tirta Gangga') gives -8.4119, 115.5875, about 25 m from the file point; Wikidata Q7809285: built structure; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bali-campuhan-ridge-walk",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/827349577",
+    "note": "OpenStreetMap way 827349577 'Campuhan Ridge Walk' (highway=path) gives -8.499, 115.2552, about 535 m from the file point; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Campuhan Ridge Walk Bali\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Ubud', 'Museum Rudana', 'Tjampuhan Hotel', 'Ubud Monkey Forest'. Value left unchanged."
+  },
+  {
+    "id": "bali-goa-gajah",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Goa_Gajah",
+    "note": "Wikipedia 'Goa Gajah' gives -8.5234, 115.2864, about 80 m from the file point; Wikidata Q2037360: archaeological site, sanctuary; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "bali-sanur-beach",
+    "checked": "2026-12-23",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Sanur, Bali' (Wikipedia redirects 'Sanur Beach' here) gives -8.6833, 115.2667, about 130 m from the file point; Wikidata Q1789991: beach; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Sanur Beach, Bali\") found no object that names this sight with a matching kind. OpenStreetMap review (2026-12-21): OpenStreetMap has no object named Sanur Beach; the nearest named \"pantai sanur\" is a marina 1.1 km north. Review (2026-12-22): OpenStreetMap has an unnamed natural=beach relation 9811086 whose centre -8.6919, 115.2652 is 931 m south of the file point (inside the 1 km area tolerance, but it has no name to match the sight) and no named beach (node 'pantai sanur' is a leisure=marina 1.12 km north); Wikipedia 'Sanur, Bali' and Wikidata Q1789991 (-8.6833, 115.2667) are coarse (whole arc-minutes); de.wikipedia (-8.6928, 115.2647) is 1.04 km away; stays unconfirmed. Re-check (2026-12-22, r21): Overpass within 1.5 km finds no named beach: the unnamed natural=beach relation 9811086 (centre -8.6919, 115.2652, 931 m) is the only beach polygon and 'pantai sanur' is a marina; id/en Wikipedia and Wikidata Q1789991 repeat the whole-arc-minute -8.6833, 115.2667; the name rule blocks the unnamed beach; stays unconfirmed. Re-check (2026-12-23): Plain-name Nominatim search finds no named beach (only an unnamed natural=beach node 2.3 km south and a resort 505 m away); as on 2026-12-22 the unnamed beach polygon is blocked by the name rule."
+  },
+  {
+    "id": "hanoi-hoan-kiem-lake",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ho%C3%A0n_Ki%E1%BA%BFm_Lake",
+    "note": "Wikipedia 'Hoàn Kiếm Lake' gives 21.0289, 105.8525, about 10 m from the file point; Wikidata Q1151254: lake; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "hanoi-old-quarter",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/11090978626",
+    "note": "OpenStreetMap node 11090978626 'Khu phố cổ' (also named 'Old Quarter') (place=quarter) gives 21.0353, 105.85, about 145 m from the file point; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Old Quarter Hanoi\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Old Quarter, Hanoi', 'Old Quarter', 'Hanoi', 'Hoàn Kiếm district'. Value left unchanged."
+  },
+  {
+    "id": "hanoi-temple-of-literature",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Temple_of_Literature,_Hanoi",
+    "note": "Wikipedia 'Temple of Literature, Hanoi' gives 21.0286, 105.8356, about 60 m from the file point; Wikidata Q1202019: monument, heritage site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hanoi-ho-chi-minh-mausoleum",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ho_Chi_Minh_Mausoleum",
+    "note": "Wikipedia 'Ho Chi Minh Mausoleum' gives 21.0367, 105.8347, about 20 m from the file point; Wikidata Q874234: mausoleum, monument, memorial; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hanoi-hoa-lo-prison",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/H%E1%BB%8Fa_L%C3%B2_Prison",
+    "note": "Wikipedia 'Hỏa Lò Prison' gives 21.0257, 105.8461, about 70 m from the file point; Wikidata Q1359941: prison, prisoner-of-war camp, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hanoi-water-puppet-theatre",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/1190941789",
+    "note": "OpenStreetMap way 1190941789 'Nhà hát Múa rối nước Thăng Long' (also named 'Thang Long Water Puppet Theatre') (amenity=theatre) gives 21.0317, 105.8535, about 5 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Thang Long Water Puppet Theatre Hanoi\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Hoàn Kiếm district', 'The Amazing Race Vietnam 2013', 'Water puppetry', 'List of Vietnamese inventions and discoveries'. Value left unchanged."
+  },
+  {
+    "id": "hanoi-dong-xuan-market",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1094375",
+    "note": "Wikidata Q1094375 (P625, for Wikipedia 'Đồng Xuân Market') gives 21.0382, 105.85, about 45 m from the file point; Wikidata Q1094375: built structure, market; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "hanoi-museum-of-ethnology",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Vietnam_Museum_of_Ethnology",
+    "note": "Wikipedia 'Vietnam Museum of Ethnology' gives 21.0406, 105.7987, about 0 m from the file point; Wikidata Q1048345: museum, ethnographic museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hanoi-imperial-citadel",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/1582902152",
+    "note": "OpenStreetMap way 1582902152 'Hoàng thành Thăng Long' (also named 'Imperial Citadel of Thang Long') (historic=castle) gives 21.0363, 105.8403, about 120 m from the file point; OSM wikidata tag Q206219; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia 'Imperial Citadel of Thăng Long' gives 21.0394, 105.8372, about 570 m from the file point; Wikidata Q206219: citadel, historic site, archaeological site; Wikidata P625 is 815 m from the Wikipedia point; outside the 400 m tolerance. Value left unchanged; needs review."
+  },
+  {
+    "id": "hanoi-tran-quoc-pagoda",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tr%E1%BA%A5n_Qu%E1%BB%91c_Pagoda",
+    "note": "Wikipedia 'Trấn Quốc Pagoda' gives 21.0478, 105.8367, about 15 m from the file point; Wikidata Q864770: Buddhist temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hanoi-womens-museum",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q10743287",
+    "note": "Wikidata Q10743287 (P625, for Wikipedia 'Vietnamese Women's Museum') gives 21.0235, 105.8516, about 35 m from the file point; Wikidata Q10743287: museum; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hanoi-st-josephs-cathedral",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/St._Joseph's_Cathedral,_Hanoi",
+    "note": "Wikipedia 'St. Joseph's Cathedral, Hanoi' gives 21.0286, 105.8489, about 25 m from the file point; Wikidata Q1923783: cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hanoi-fine-arts-museum",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Vietnam_National_Museum_of_Fine_Arts",
+    "note": "Wikipedia 'Vietnam National Museum of Fine Arts' gives 21.0306, 105.837, about 0 m from the file point; Wikidata Q3654706: art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "hanoi-bat-trang",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/10250731035",
+    "note": "OpenStreetMap node 10250731035 \"Bát Tràng\" (place=neighbourhood) at 20.9796, 105.9146, about 490 m from the file point; within the 1.0 km tolerance for an area. Found by a bounded Nominatim search with the local name, reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikidata Q1094370 (P625, for Wikipedia 'Bát Tràng') gives 20.9833, 105.9167, about 955 m from the file point; Wikidata Q1094370: commune of Vietnam; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Bat Trang Ceramics Village, Hanoi\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "siem-reap-angkor-wat",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Angkor_Wat",
+    "note": "Wikipedia 'Angkor Wat' gives 13.4125, 103.8667, about 35 m from the file point; Wikidata Q43473: Buddhist temple, archaeological site, temple complex; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "siem-reap-bayon",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bayon",
+    "note": "Wikipedia 'Bayon' gives 13.4411, 103.8586, about 45 m from the file point; Wikidata Q654024: temple, archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "siem-reap-ta-prohm",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ta_Prohm",
+    "note": "Wikipedia 'Ta Prohm' gives 13.435, 103.8892, about 15 m from the file point; Wikidata Q592846: archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "siem-reap-banteay-srei",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Banteay_Srei",
+    "note": "Wikipedia 'Banteay Srei' gives 13.5989, 103.9628, about 5 m from the file point; Wikidata Q790099: temple, archaeological site, geographical feature; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "siem-reap-phnom-bakheng",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Phnom_Bakheng",
+    "note": "Wikipedia 'Phnom Bakheng' gives 13.4242, 103.856, about 40 m from the file point; Wikidata Q578075: archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "siem-reap-old-market",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Old_Market_(Siem_Reap)",
+    "note": "Wikipedia 'Old Market (Siem Reap)' (matched by a reviewed alias: 'Old Market (Siem Reap)') gives 13.3538, 103.8551, about 50 m from the file point; Wikidata Q7253895: market; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "siem-reap-pub-street",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/4279278591",
+    "note": "OpenStreetMap node 4279278591 'Pub Street' (tourism=attraction) gives 13.3548, 103.8548, about 20 m from the file point; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Pub Street Siem Reap\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Cambodia', 'Angkor Thom', 'Battambang', 'Siem Reap'. Value left unchanged."
+  },
+  {
+    "id": "siem-reap-kampong-phluk",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kampong_Phluk",
+    "note": "Wikipedia 'Kampong Phluk' gives 13.209, 103.9736, about 220 m from the file point; Wikidata Q6359305: quarter/commune of Cambodia, human settlement; Wikidata P625 is 255 m from the Wikipedia point; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "siem-reap-preah-khan",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Preah_Khan",
+    "note": "Wikipedia 'Preah Khan' gives 13.462, 103.8716, about 10 m from the file point; Wikidata Q944217: archaeological site, geographical feature; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "siem-reap-terrace-of-the-elephants",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Terrace_of_the_Elephants",
+    "note": "Wikipedia 'Terrace of the Elephants' gives 13.4458, 103.8586, about 10 m from the file point; Wikidata Q767080: archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "siem-reap-banteay-kdei",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Banteay_Kdei",
+    "note": "Wikipedia 'Banteay Kdei' gives 13.4297, 103.8983, about 20 m from the file point; Wikidata Q601605: temple, archaeological site; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "siem-reap-beng-mealea",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Beng_Mealea",
+    "note": "Wikipedia 'Beng Mealea' gives 13.4764, 104.2383, about 55 m from the file point; Wikidata Q817162: archaeological site, geographical feature; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "siem-reap-angkor-national-museum",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Angkor_National_Museum",
+    "note": "Wikipedia 'Angkor National Museum' gives 13.3666, 103.8599, about 25 m from the file point; Wikidata Q15961573: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "siem-reap-royal-independence-gardens",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/457433263",
+    "note": "OpenStreetMap way 457433263 \"Royal Gardens\" (leisure=park) at 13.3632, 103.8591, about 70 m from the file point; within the 1.0 km tolerance for an area. Found by a bounded Nominatim search with the local name, reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Royal Independence Gardens Siem Reap\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Norodom Sihamoni', 'Grand Hotel d'Angkor', 'The Royal Residence', 'Preah Ang Chek Preah Ang Chorm shrine'. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Royal Independence Gardens, Siem Reap\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "kathmandu-boudhanath",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Boudha_Stupa",
+    "note": "Wikipedia 'Boudha Stupa' (Wikipedia redirects 'Boudhanath Stupa' here) gives 27.7214, 85.3619, about 15 m from the file point; Wikidata Q889902: human settlement, stupa; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kathmandu-swayambhunath",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Swayambhunath",
+    "note": "Wikipedia 'Swayambhunath' (matched by a reviewed alias: 'Swayambhunath') gives 27.715, 85.29, about 30 m from the file point; Wikidata Q12946982: structure of worship, Buddhist temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kathmandu-durbar-square",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kathmandu_Durbar_Square",
+    "note": "Wikipedia 'Kathmandu Durbar Square' gives 27.7042, 85.3065, about 40 m from the file point; Wikidata Q6122177: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kathmandu-pashupatinath",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Pashupatinath_Temple",
+    "note": "Wikipedia 'Pashupatinath Temple' gives 27.7097, 85.3486, about 80 m from the file point; Wikidata Q380384: temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kathmandu-bhaktapur-durbar-square",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Bhaktapur_Durbar_Square",
+    "note": "Wikipedia 'Bhaktapur Durbar Square' gives 27.672, 85.4281, about 25 m from the file point; Wikidata Q4900869: square, Durbar Square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kathmandu-patan-durbar-square",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Patan_Durbar_Square",
+    "note": "Wikipedia 'Patan Durbar Square' gives 27.6734, 85.325, about 85 m from the file point; Wikidata Q7144236: Durbar Square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kathmandu-thamel",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Thamel",
+    "note": "Wikipedia 'Thamel' gives 27.7152, 85.3102, about 205 m from the file point; Wikidata Q2467967: neighborhood; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kathmandu-asan-bazaar",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Asan,_Kathmandu",
+    "note": "Wikipedia 'Asan, Kathmandu' (matched by a reviewed alias: 'Asan, Kathmandu') gives 27.7074, 85.3122, about 25 m from the file point; Wikidata Q2913841: square; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kathmandu-garden-of-dreams",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q5522383",
+    "note": "Wikidata Q5522383 (P625, for Wikipedia 'Garden of Dreams') gives 27.7142, 85.3147, about 25 m from the file point; Wikidata Q5522383: built structure; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "kathmandu-changu-narayan",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Changu_Narayan_Temple",
+    "note": "Wikipedia 'Changu Narayan Temple' gives 27.7163, 85.4279, about 5 m from the file point; Wikidata Q1062150: Hindu temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kathmandu-nagarkot",
+    "checked": "2026-12-23",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Nagarkot Viewpoint Kathmandu\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Nagarkot', 'Bageshwari, Bhaktapur', 'Suntol', 'Nayagaun Deupur'. Value left unchanged. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run confirmed the viewpoint against the village article 'Nagarkot' (1.1 km away) with a village's 3 km tolerance through an alias; the alias was withdrawn. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Nagarkot Viewpoint, Kathmandu\") found no object that names this sight with a matching kind. OpenStreetMap review (2026-12-21): OpenStreetMap has the hamlet of Nagarkot (node 316984476, 390 m) and a peak named Nagarkot 2.6 km away, but no named viewpoint. Review (2026-12-22): OpenStreetMap has tourism=viewpoint 'Nagarkot Tower' (node 1398437048, 2.54 km south at the 2,150 m summit) and the peak 'Nagarkot' (2.55 km); the hamlet node 316984476 (390 m) is a place=hamlet and cannot stand for a viewpoint; English Wikipedia 'Nagarkot' (village, 27.7236, 85.5247) is 1.06 km away, German Wikipedia (27.6923, 85.5204) 2.52 km, Wikivoyage Nagarkot (27.7187, 85.5186) 435 m, just outside the 400 m tolerance for a viewpoint; stays unconfirmed. Re-check (2026-12-22, r21): Overpass within 1.2 km finds the hamlet node 316984476 (391 m), a bus stop, hotels and two named viewpoints at 1.02 km, none within the 400 m point tolerance or named for the sight; en.wikivoyage Nagarkot has no coordinate for the tower; stays unconfirmed. Re-check (2026-12-23): Plain-name Nominatim search finds two viewpoints: \"End of Nagarkot Panoramic hiking trail\" 1.0 km away and \"Nagarkot Tower\" 2.5 km away, neither named for the sight and both outside 400 m."
+  },
+  {
+    "id": "kathmandu-narayanhiti-palace-museum",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Narayanhiti_Palace_Museum",
+    "note": "Wikipedia 'Narayanhiti Palace Museum' gives 27.7156, 85.32, about 210 m from the file point; Wikidata Q1050042: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kathmandu-kopan-monastery",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kopan_Monastery",
+    "note": "Wikipedia 'Kopan Monastery' gives 27.7422, 85.3642, about 115 m from the file point; Wikidata Q2352212: Tibetan Buddhist monastery; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "kathmandu-patan-golden-temple",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hiranya_Varna_Mahavihar",
+    "note": "Wikipedia 'Hiranya Varna Mahavihar' (matched by a reviewed alias: 'Hiranya Varna Mahavihar') gives 27.6753, 85.3247, about 15 m from the file point; Wikidata Q5769439: temple; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "jaipur-amber-fort",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Amber_Fort",
+    "note": "Wikipedia 'Amber Fort' gives 26.9859, 75.8507, about 75 m from the file point; Wikidata Q456817: palace, fortress; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "jaipur-hawa-mahal",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Hawa_Mahal",
+    "note": "Wikipedia 'Hawa Mahal' gives 26.9239, 75.8267, about 0 m from the file point; Wikidata Q836531: palace; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "jaipur-city-palace",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/City_Palace,_Jaipur",
+    "note": "Wikipedia 'City Palace, Jaipur' gives 26.9257, 75.8236, about 15 m from the file point; Wikidata Q2723395: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "jaipur-jantar-mantar",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jantar_Mantar",
+    "note": "Wikipedia 'Jantar Mantar' gives 26.9244, 75.8249, about 45 m from the file point; Wikidata Q12816495; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "jaipur-nahargarh-fort",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Nahargarh_Fort",
+    "note": "Wikipedia 'Nahargarh Fort' gives 26.9373, 75.8155, about 5 m from the file point; Wikidata Q2723401: fort; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "jaipur-johari-bazaar",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/170101078",
+    "note": "OpenStreetMap way 170101078 \"Johari Bazar\" (highway=tertiary) at 26.9193, 75.8258, about 215 m from the file point; within the 1.0 km tolerance for an area. The bazaar is the street. Found by a bounded Nominatim search with the local name, reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Johari Bazaar Jaipur\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'List of shopping streets and districts by city', 'LMB Hotel', 'Rajni Bakshi', 'Rajasthani Muslims'. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Johari Bazaar, Jaipur\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "jaipur-jal-mahal",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Jal_Mahal",
+    "note": "Wikipedia 'Jal Mahal' gives 26.9537, 75.8463, about 25 m from the file point; Wikidata Q2757538: palace, artificial island; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "jaipur-albert-hall-museum",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Albert_Hall_Museum",
+    "note": "Wikipedia 'Albert Hall Museum' gives 26.9118, 75.8195, about 10 m from the file point; Wikidata Q4710411: museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "jaipur-jaigarh-fort",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/542960968",
+    "note": "OpenStreetMap node 542960968 \"Jaighar Fort\" (tourism=attraction, Wikidata Q2722759) at 26.9847, 75.8454, about 55 m from the file point; within the 400 m tolerance for a single site. The OSM object carries the fort's Wikidata id (Q2722759). Found by a bounded Nominatim search with the local name, reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia 'Jaigarh Fort' gives 26.9859, 75.8507, about 505 m from the file point; Wikidata Q2722759: fort; Wikidata P625 is 685 m from the Wikipedia point; outside the 400 m tolerance. Value left unchanged; needs review. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Jaigarh Fort, Jaipur\") found no object that names this sight with a matching kind; turned down: 'to Jaigarh Fort' (highway=service): not a kind of landmark; 'to Jaigarh Fort' (highway=service): not a kind of landmark."
+  },
+  {
+    "id": "jaipur-chand-baori",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Chand_Baori",
+    "note": "Wikipedia 'Chand Baori' gives 27.0073, 76.6065, about 25 m from the file point; Wikidata Q2273412: stepwell; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "jaipur-galta-ji",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/566816025",
+    "note": "OpenStreetMap node 566816025 'Galtaji' (also named 'Monkey Temple') (amenity=place_of_worship) gives 26.9171, 75.8582, about 80 m from the file point; within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia 'Galtaji' (matched by a reviewed alias: 'Galtaji') gives 26.8761, 76.1242, about 26.7 km from the file point; Wikidata Q3635211: Hindu temple; Wikidata P625 is 26.8 km from the Wikipedia point; outside the 400 m tolerance. Value left unchanged; needs review."
+  },
+  {
+    "id": "jaipur-panna-meena-ka-kund",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q97119522",
+    "note": "Wikidata Q97119522 (P625, for Wikipedia 'Panna Meena ka Kund') gives 26.9912, 75.8512, about 375 m from the file point; Wikidata Q97119522: stepwell; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "jaipur-birla-mandir",
+    "checked": "2026-12-15",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Birla_Mandir,_Jaipur",
+    "note": "Wikipedia 'Birla Mandir, Jaipur' gives 26.8921, 75.8155, about 10 m from the file point; Wikidata Q4916529: Birla Mandir; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "jaipur-gaitore-ki-chhatriyan",
+    "checked": "2026-12-21",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/263783904",
+    "note": "OpenStreetMap way 263783904 \"Royal Gaitor\" (historic=monument, Wikidata Q12424215) at 26.9430, 75.8247, about 250 m from the file point; within the 400 m tolerance for a single site. Found by a bounded Nominatim search with the local name, reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-15, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Gaitore Ki Chhatriyan (Royal Cenotaphs) Jaipur\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Chhatri', 'Jaipur', 'Hawa Mahal', 'Dhundhar'. Value left unchanged. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Gaitore Ki Chhatriyan (Royal Cenotaphs), Jaipur\", \"Gaitore Ki Chhatriyan, Jaipur\", \"Royal Cenotaphs, Jaipur\") found no object that names this sight with a matching kind."
+  }
 ]

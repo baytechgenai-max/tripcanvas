@@ -190,10 +190,10 @@
   },
   {
     "id": "lausanne-lousonna",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Roman Museum Lausanne-Vidy Lausanne\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Lausanne', 'Lake Geneva', 'Measuring rod', 'List of cultural property of national significance in Switzerland: Vaud'. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Roman Museum Lausanne-Vidy, Lausanne\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Roman Museum Lausanne-Vidy Lausanne\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Lausanne', 'Lake Geneva', 'Measuring rod', 'List of cultural property of national significance in Switzerland: Vaud'. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Roman Museum Lausanne-Vidy, Lausanne\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object for the museum; Wikidata Q3264025 'Lousonna' (archaeological site, enwiki Lousonna) P625 46.517, 6.601 at precision 0.000278 deg is 0 m from the file point, but its label 'Lousonna' does not match 'Roman Museum Lausanne-Vidy' under the name rules; it names the Roman town, the museum's site."
   },
   {
     "id": "lugano-cathedral",
@@ -260,10 +260,10 @@
   },
   {
     "id": "lugano-lake-lugano",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Lake Lugano' gives 45.9833, 8.9667, about 5 m from the file point; Wikidata Q14418: lake, area not part of a municipality of Switzerland; Wikidata P625 is 3.2 km from the Wikipedia point; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Lake Lugano, Lugano\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia 'Lake Lugano' gives 45.9833, 8.9667, about 5 m from the file point; Wikidata Q14418: lake, area not part of a municipality of Switzerland; Wikidata P625 is 3.2 km from the Wikipedia point; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Lake Lugano, Lugano\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object for the lake; Wikipedia 'Lake Lugano' gives the whole-arc-minute 45.9833, 8.9667 and Wikidata Q14418 P625 (46, 9, precision 1 deg) is 3.2 km away and coarse."
   },
   {
     "id": "lugano-masi",
@@ -337,10 +337,10 @@
   },
   {
     "id": "zermatt-sunnegga",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Sunnegga Paradise ski area' (Wikipedia redirects 'Sunnegga' here) gives 45.9833, 7.75, about 5 m from the file point; Wikidata Q7640544: ski resort; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap node 8404986452 'Sunnegga' (aerialway=station) gives 46.0169, 7.7709, about 4.1 km from the file point; outside the 400 m tolerance. Value left unchanged; needs review."
+    "note": "Wikipedia 'Sunnegga Paradise ski area' (Wikipedia redirects 'Sunnegga' here) gives 45.9833, 7.75, about 5 m from the file point; Wikidata Q7640544: ski resort; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap node 8404986452 'Sunnegga' (aerialway=station) gives 46.0169, 7.7709, about 4.1 km from the file point; outside the 400 m tolerance. Value left unchanged; needs review. Re-check (2026-12-23): Plain-name Nominatim search finds node 8404986452 'Sunnegga' (aerialway=station) and the restaurant and locality nodes, all 4.1 km from the file point, outside the 400 m tolerance for a viewpoint; the file point 45.9833, 7.75 is a whole-arc-minute point."
   },
   {
     "id": "zermatt-unterrothorn",
@@ -358,10 +358,10 @@
   },
   {
     "id": "zermatt-taesch",
-    "checked": "2026-12-22",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Täsch' gives 46.0667, 7.7667, about 5 m from the file point; Wikidata Q69305: municipality of Switzerland; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Täsch, Zermatt\") found no object that names this sight with a matching kind."
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/1685386",
+    "note": "OpenStreetMap relation 1685386 'Täsch' (boundary=administrative) gives 46.0677, 7.777, about 805 m from the file point; OSM wikidata tag Q69305; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Found on 2026-12-23 by a Nominatim search on the plain sight name (the city-suffixed query had returned nothing); reviewed by hand. Earlier record (2026-12-22, unconfirmed): Wikipedia 'Täsch' gives 46.0667, 7.7667, about 5 m from the file point; Wikidata Q69305: municipality of Switzerland; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Täsch, Zermatt\") found no object that names this sight with a matching kind."
   },
   {
     "id": "zermatt-riffelalp",

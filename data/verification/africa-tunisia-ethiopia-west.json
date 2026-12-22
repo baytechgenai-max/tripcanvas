@@ -85,10 +85,10 @@
   },
   {
     "id": "tunis-tophet",
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikidata Q3108571 (P625, for Wikipedia 'Carthage tophet') (matched by a reviewed alias: 'Carthage tophet') gives 36.8415, 10.3231, about 0 m from the file point; Wikidata Q3108571: Punic necropolis, sanctuary; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Earlier note (2026-12-21): Wikipedia/Wikidata search (title lookup, \"Tophet of Salammbô Tunis\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Carthage', 'Tanit', 'Bardo National Museum (Tunis)', 'Carthage tophet'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Tophet of Salammbô, Tunis\") found no object that names this sight with a matching kind."
+    "note": "Wikidata Q3108571 (P625, for Wikipedia 'Carthage tophet') (matched by a reviewed alias: 'Carthage tophet') gives 36.8415, 10.3231, about 0 m from the file point; Wikidata Q3108571: Punic necropolis, sanctuary; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Earlier note (2026-12-21): Wikipedia/Wikidata search (title lookup, \"Tophet of Salammbô Tunis\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Carthage', 'Tanit', 'Bardo National Museum (Tunis)', 'Carthage tophet'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Tophet of Salammbô, Tunis\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object for the Tophet; Wikidata search returns only the Tophet of Carthage as an article, with no fine coordinate."
   },
   {
     "id": "tunis-sidi-bou-said",
@@ -197,10 +197,10 @@
   },
   {
     "id": "addis-ababa-bishoftu",
-    "checked": "2026-12-21",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Bishoftu' gives 8.75, 38.9833, about 5 m from the file point; Wikidata Q740499: city, district of Ethiopia; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Earlier note (2026-12-21): Wikipedia/Wikidata search (title lookup, \"Bishoftu crater lakes Addis Ababa\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'List of accidents and incidents involving commercial aircraft', 'Bishoftu', 'Mount Zuqualla', 'Harar Meda Airport'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Bishoftu, Addis Ababa\") found no object that names this sight with a matching kind."
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/291079798",
+    "note": "OpenStreetMap node 291079798 'Bishooftuu' (also named 'Bishoftu') (place=town) gives 8.75, 38.9817, about 170 m from the file point; OSM wikidata tag Q740499; within the 3.0 km tolerance for a large area (town, island, park, mountain). Data (c) OpenStreetMap contributors, ODbL. Found on 2026-12-23 by a Nominatim search on the plain sight name (the city-suffixed query had returned nothing); reviewed by hand. Earlier record (2026-12-21, unconfirmed): Wikipedia 'Bishoftu' gives 8.75, 38.9833, about 5 m from the file point; Wikidata Q740499: city, district of Ethiopia; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Earlier note (2026-12-21): Wikipedia/Wikidata search (title lookup, \"Bishoftu crater lakes Addis Ababa\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'List of accidents and incidents involving commercial aircraft', 'Bishoftu', 'Mount Zuqualla', 'Harar Meda Airport'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Bishoftu, Addis Ababa\") found no object that names this sight with a matching kind."
   },
   {
     "id": "addis-ababa-adadi-mariam",
@@ -302,17 +302,17 @@
   },
   {
     "id": "port-louis-black-river-gorges",
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Black River Gorges National Park' gives -20.4167, 57.4167, about 5 m from the file point; Wikidata Q2421766: national park; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Black River Gorges National Park, Port Louis\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia 'Black River Gorges National Park' gives -20.4167, 57.4167, about 5 m from the file point; Wikidata Q2421766: national park; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Black River Gorges National Park, Port Louis\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search finds relation 7419511 'Parc national des gorges de Rivière Noire' (boundary=national_park) 1.4 km away, whose French name does not match the sight under the name rules; Wikipedia and Wikidata Q2421766 give the whole-arc-minute -20.4167, 57.4167."
   },
   {
     "id": "port-louis-blue-bay",
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikidata Q107094318 (P625, for Wikipedia 'Blue Bay Marine Park') gives -20.4448, 57.7098, about 0 m from the file point; Wikidata Q107094318: marine park; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Blue Bay Marine Park, Port Louis\") found no object that names this sight with a matching kind."
+    "note": "Wikidata Q107094318 (P625, for Wikipedia 'Blue Bay Marine Park') gives -20.4448, 57.7098, about 0 m from the file point; Wikidata Q107094318: marine park; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Blue Bay Marine Park, Port Louis\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search finds node 6352890485 'Blue Bay Marine Park' (tourism=attraction) 40 m away, a kind the beach table does not take; Wikidata Q107094318 P625 (-20.4448, 57.7098) has precision 0.0096 deg (about 1 km), too coarse."
   },
   {
     "id": "port-louis-ile-aux-cerfs",
@@ -330,10 +330,10 @@
   },
   {
     "id": "port-louis-mahebourg",
-    "checked": "2026-12-21",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Mahébourg' gives -20.4, 57.7, about 0 m from the file point; Wikidata Q1291379: human settlement; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Mahébourg, Port Louis\") found no object that names this sight with a matching kind."
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/247166946",
+    "note": "OpenStreetMap node 247166946 'Mahébourg' (place=town) gives -20.4111, 57.7061, about 1.4 km from the file point; OSM wikidata tag Q1291379; within the 3.0 km tolerance for a large area (town, island, park, mountain). Data (c) OpenStreetMap contributors, ODbL. Found on 2026-12-23 by a Nominatim search on the plain sight name (the city-suffixed query had returned nothing); reviewed by hand. Earlier record (2026-12-21, unconfirmed): Wikipedia 'Mahébourg' gives -20.4, 57.7, about 0 m from the file point; Wikidata Q1291379: human settlement; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Mahébourg, Port Louis\") found no object that names this sight with a matching kind."
   },
   {
     "id": "accra-nkrumah-memorial-park",
@@ -386,10 +386,10 @@
   },
   {
     "id": "accra-ussher-fort",
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikidata Q2424003 (P625, for Wikipedia 'Ussher Fort') gives 5.5385, -0.2082, about 0 m from the file point; Wikidata Q2424003: fort, factory; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Ussher Fort, Accra\") found no object that names this sight with a matching kind; turned down: 'Ussher Fort' (highway=bus_stop): not a kind of landmark."
+    "note": "Wikidata Q2424003 (P625, for Wikipedia 'Ussher Fort') gives 5.5385, -0.2082, about 0 m from the file point; Wikidata Q2424003: fort, factory; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Ussher Fort, Accra\") found no object that names this sight with a matching kind; turned down: 'Ussher Fort' (highway=bus_stop): not a kind of landmark. Re-check (2026-12-23): Plain-name Nominatim search finds only node 5024303419 'Ussher Fort' (highway=bus_stop) 80 m away, a bus stop; Wikidata Q2424003 P625 (5.5385, -0.2082) has precision 0.009 deg (about 1 km), too coarse."
   },
   {
     "id": "accra-jamestown-lighthouse",
@@ -421,10 +421,10 @@
   },
   {
     "id": "accra-kokrobite",
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikidata Q6426863 (P625, for Wikipedia 'Kokrobite') gives 5.5, -0.3667, about 5 m from the file point; Wikidata Q6426863: human settlement; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Kokrobite, Accra\") found no object that names this sight with a matching kind; turned down: 'Kokrobite' (place=village): not a kind of beach; 'Kokrobite' (amenity=taxi): not a kind of beach; 'Kokrobite' (highway=bus_stop): not a kind of beach."
+    "note": "Wikidata Q6426863 (P625, for Wikipedia 'Kokrobite') gives 5.5, -0.3667, about 5 m from the file point; Wikidata Q6426863: human settlement; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Kokrobite, Accra\") found no object that names this sight with a matching kind; turned down: 'Kokrobite' (place=village): not a kind of beach; 'Kokrobite' (amenity=taxi): not a kind of beach; 'Kokrobite' (highway=bus_stop): not a kind of beach. Re-check (2026-12-23): Plain-name Nominatim search finds node 132104571 'Kokrobite' (place=village) 325 m, a bus stop and a taxi rank, none a beach; Wikidata Q6426863 P625 (5.5, -0.3667) is coarse."
   },
   {
     "id": "accra-shai-hills",

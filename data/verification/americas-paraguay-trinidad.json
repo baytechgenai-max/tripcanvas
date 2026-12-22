@@ -71,10 +71,10 @@
   },
   {
     "id": "asuncion-itaugua",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Itauguá' gives -25.3833, -57.3333, about 5 m from the file point; Wikidata Q1093634: municipality of Paraguay; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Itauguá, Asunción\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia 'Itauguá' gives -25.3833, -57.3333, about 5 m from the file point; Wikidata Q1093634: municipality of Paraguay; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Itauguá, Asunción\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search finds relation 3710875 'Distrito de Itauguá' (boundary=administrative) centre -25.3947, -57.3533, 2.4 km from the file point, outside the 1 km tolerance; Wikipedia and Wikidata Q1093634 give the whole-arc-minute -25.3833, -57.3333."
   },
   {
     "id": "asuncion-luque",
@@ -148,10 +148,10 @@
   },
   {
     "id": "port-of-spain-lopinot",
-    "checked": "2026-12-22",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Lopinot' gives 10.6833, -61.3167, about 5 m from the file point; Wikidata Q6678625: town; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Lopinot, Port of Spain\") found no object that names this sight with a matching kind."
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/2384685772",
+    "note": "OpenStreetMap node 2384685772 'Lopinot' (place=village) gives 10.692, -61.3255, about 1.4 km from the file point; OSM wikidata tag Q6678625; within the 3.0 km tolerance for a large area (town, island, park, mountain). Data (c) OpenStreetMap contributors, ODbL. Found on 2026-12-23 by a Nominatim search on the plain sight name (the city-suffixed query had returned nothing); reviewed by hand. Earlier record (2026-12-22, unconfirmed): Wikipedia 'Lopinot' gives 10.6833, -61.3167, about 5 m from the file point; Wikidata Q6678625: town; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Lopinot, Port of Spain\") found no object that names this sight with a matching kind."
   },
   {
     "id": "port-of-spain-temple-in-the-sea",
@@ -169,10 +169,10 @@
   },
   {
     "id": "port-of-spain-asa-wright",
-    "checked": "2026-12-22",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikidata Q4803181 (P625, for Wikipedia 'Asa Wright Nature Centre') gives 10.7179, -61.2985, about 2.0 km from the file point; Wikidata Q4803181: park; outside the 1.0 km tolerance. Value left unchanged; needs review. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Asa Wright Nature Centre, Port of Spain\") found no object that names this sight with a matching kind."
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/1443089293",
+    "note": "OpenStreetMap way 1443089293 'Asa Wright Nature Centre' (leisure=nature_reserve) gives 10.7177, -61.298, about 2.0 km from the file point; within the 3.0 km tolerance for a large area (town, island, park, mountain). Data (c) OpenStreetMap contributors, ODbL. Found on 2026-12-23 by a Nominatim search on the plain sight name (the city-suffixed query had returned nothing); reviewed by hand. Earlier record (2026-12-22, unconfirmed): Wikidata Q4803181 (P625, for Wikipedia 'Asa Wright Nature Centre') gives 10.7179, -61.2985, about 2.0 km from the file point; Wikidata Q4803181: park; outside the 1.0 km tolerance. Value left unchanged; needs review. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Asa Wright Nature Centre, Port of Spain\") found no object that names this sight with a matching kind."
   },
   {
     "id": "port-of-spain-cathedral-immaculate-conception",
@@ -190,10 +190,10 @@
   },
   {
     "id": "port-of-spain-chacachacare",
-    "checked": "2026-12-22",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Chacachacare' gives 10.6833, -61.75, about 5 m from the file point; Wikidata Q77021: island; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Chacachacare, Port of Spain\") found no object that names this sight with a matching kind."
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/12175904",
+    "note": "OpenStreetMap way 12175904 'Chacachacare' (place=island) gives 10.6861, -61.7386, about 1.3 km from the file point; OSM wikidata tag Q77021; within the 3.0 km tolerance for a large area (town, island, park, mountain). Data (c) OpenStreetMap contributors, ODbL. Found on 2026-12-23 by a Nominatim search on the plain sight name (the city-suffixed query had returned nothing); reviewed by hand. Earlier record (2026-12-22, unconfirmed): Wikipedia 'Chacachacare' gives 10.6833, -61.75, about 5 m from the file point; Wikidata Q77021: island; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Chacachacare, Port of Spain\") found no object that names this sight with a matching kind."
   },
   {
     "id": "port-of-spain-paramin",
@@ -204,9 +204,9 @@
   },
   {
     "id": "port-of-spain-tamana-caves",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikidata Q7680675 (P625, for Wikipedia 'Tamana Caves') gives 10.35, -61.1833, about 5 m from the file point; Wikidata Q7680675: cave; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Tamana Caves, Port of Spain\") found no object that names this sight with a matching kind."
+    "note": "Wikidata Q7680675 (P625, for Wikipedia 'Tamana Caves') gives 10.35, -61.1833, about 5 m from the file point; Wikidata Q7680675: cave; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Tamana Caves, Port of Spain\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object; Wikidata Q7680675 P625 (10.35, -61.1833) is a whole-arc-minute point."
   }
 ]

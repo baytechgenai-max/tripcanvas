@@ -141,10 +141,10 @@
   },
   {
     "id": "san-salvador-lake-coatepeque",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Coatepeque Caldera' (Wikipedia redirects 'Lake Coatepeque' here) gives 13.87, -89.55, about 0 m from the file point; Wikidata Q3045228: lake, mountain; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Lake Coatepeque, San Salvador\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia 'Coatepeque Caldera' (Wikipedia redirects 'Lake Coatepeque' here) gives 13.87, -89.55, about 0 m from the file point; Wikidata Q3045228: lake, mountain; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Lake Coatepeque, San Salvador\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object for the lake; Wikipedia and Wikidata have no page with coordinates for it."
   },
   {
     "id": "san-salvador-metropolitan-cathedral",

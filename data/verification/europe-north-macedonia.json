@@ -36,10 +36,10 @@
   },
   {
     "id": "skopje-matka-canyon",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Matka Canyon' gives 41.94, 21.3, about 0 m from the file point; Wikidata Q2278990: canyon; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Matka Canyon, Skopje\") found no object that names this sight with a matching kind; turned down: 'Matka Canyon' (junction=yes): not a kind of nature."
+    "note": "Wikipedia 'Matka Canyon' gives 41.94, 21.3, about 0 m from the file point; Wikidata Q2278990: canyon; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Matka Canyon, Skopje\") found no object that names this sight with a matching kind; turned down: 'Matka Canyon' (junction=yes): not a kind of nature. Re-check (2026-12-23): Plain-name Nominatim search finds only junction=yes 'Кањон Матка' 6.1 km away; Wikipedia and Wikidata Q2278990 P625 (41.94, 21.3) are the same point but published to 2 decimals (41.94, 21.3) at precision 0.000278 deg, which the matcher treats as too coarse to confirm."
   },
   {
     "id": "skopje-millennium-cross",

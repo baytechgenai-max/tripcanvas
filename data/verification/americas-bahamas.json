@@ -22,10 +22,10 @@
   },
   {
     "id": "nassau-paradise-island",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Paradise Island' gives 25.0833, -77.3333, about 5 m from the file point; Wikidata Q3181503: island; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Paradise Island, Nassau\") found no object that names this sight with a matching kind; turned down: 'Paradise Island' (place=island): not a kind of beach."
+    "note": "Wikipedia 'Paradise Island' gives 25.0833, -77.3333, about 5 m from the file point; Wikidata Q3181503: island; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Paradise Island, Nassau\") found no object that names this sight with a matching kind; turned down: 'Paradise Island' (place=island): not a kind of beach. Re-check (2026-12-23): Plain-name Nominatim search finds way 32897843 'Paradise Island' (place=island) 2.7 km away, a kind the beach table does not take; Wikipedia and Wikidata Q3181503 give the whole-arc-minute 25.0833, -77.3333."
   },
   {
     "id": "nassau-atlantis",
@@ -92,10 +92,10 @@
   },
   {
     "id": "nassau-arawak-cay",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Arawak Cay' gives 25.0833, -77.3667, about 5 m from the file point; Wikidata Q15186654: island; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Earlier note (2026-12-22): Wikipedia/Wikidata search (title lookup, \"Arawak Cay Fish Fry Nassau\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Caribbean', 'Tourism in the Bahamas', 'Bahamian cuisine', 'Arawak Cay'. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Arawak Cay, Nassau\") found no object that names this sight with a matching kind; turned down: 'Arawak Cay' (place=island): not a kind of food."
+    "note": "Wikipedia 'Arawak Cay' gives 25.0833, -77.3667, about 5 m from the file point; Wikidata Q15186654: island; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Earlier note (2026-12-22): Wikipedia/Wikidata search (title lookup, \"Arawak Cay Fish Fry Nassau\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Caribbean', 'Tourism in the Bahamas', 'Bahamian cuisine', 'Arawak Cay'. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Arawak Cay, Nassau\") found no object that names this sight with a matching kind; turned down: 'Arawak Cay' (place=island): not a kind of food. Re-check (2026-12-23): Plain-name Nominatim search finds way 191817556 'Arawak Cay' (place=island) 435 m away, a kind the food table does not take; Wikipedia and Wikidata Q15186654 give the whole-arc-minute 25.0833, -77.3667."
   },
   {
     "id": "nassau-bay-street",

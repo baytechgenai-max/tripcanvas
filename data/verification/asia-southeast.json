@@ -43,17 +43,17 @@
   },
   {
     "id": "phuket-phang-nga-bay",
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Phang Nga Bay' gives 8.2833, 98.6, about 5 m from the file point; Wikidata Q717765: bay, sound; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Phang Nga Bay, Phuket\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia 'Phang Nga Bay' gives 8.2833, 98.6, about 5 m from the file point; Wikidata Q717765: bay, sound; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Phang Nga Bay, Phuket\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search finds node 2463498683 'Phang Nga Bay' (natural=bay) centre 8.2917, 98.5528, 5.3 km from the file point, outside the 1 km tolerance; Wikipedia and Wikidata Q717765 give the whole-arc-minute 8.2833, 98.6."
   },
   {
     "id": "phuket-phi-phi-islands",
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Phi Phi Islands' gives 7.7333, 98.7667, about 5 m from the file point; Wikidata Q511957: archipelago; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Phi Phi Islands, Phuket\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia 'Phi Phi Islands' gives 7.7333, 98.7667, about 5 m from the file point; Wikidata Q511957: archipelago; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Phi Phi Islands, Phuket\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search finds relation 6099530 'หมู่เกาะพีพี' (place=archipelago) 2.4 km away, a kind the beach table does not take; Wikipedia and Wikidata Q511957 give the whole-arc-minute 7.7333, 98.7667."
   },
   {
     "id": "phuket-kamala-beach",
@@ -316,10 +316,10 @@
   },
   {
     "id": "yogyakarta-parangtritis",
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Parangtritis Beach Yogyakarta\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Parangtritis'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap way 364274285 'Pantai Parangtritis' (also named 'Parangtritis beach') (natural=beach) gives -8.0273, 110.337, about 1.9 km from the file point; OSM wikidata tag Q105624140; outside the 1.0 km tolerance. Value left unchanged; needs review."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Parangtritis Beach Yogyakarta\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Parangtritis'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap way 364274285 'Pantai Parangtritis' (also named 'Parangtritis beach') (natural=beach) gives -8.0273, 110.337, about 1.9 km from the file point; OSM wikidata tag Q105624140; outside the 1.0 km tolerance. Value left unchanged; needs review. Re-check (2026-12-23): Plain-name Nominatim search finds way 364274285 'Pantai Parangtritis' (natural=beach, also named 'Parangtritis beach') centre -8.0273, 110.3370, 1.9 km from the file point, outside the 1 km tolerance; Wikidata Q105624140 P625 is the whole-arc-minute -8.0167, 110.35."
   },
   {
     "id": "yogyakarta-mendut",

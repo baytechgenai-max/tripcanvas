@@ -26,5 +26,9 @@
   {
     "id": "belgrade-zemun",
     "why": "Applied by hand on 2026-12-22 (r20) from Serbian Wikipedia, not by verify-wikidata.mjs: the old point is English Wikipedia's and Wikidata Q189419's whole-arc-minute P625 (44°51′N 20°24′E, precision 0.0167 deg) in the northern part of Zemun; sr.wikipedia 'Земун' gives 44.84181, 20.40889 (about 1.15 km away, at the old town centre), and OpenStreetMap node 158636400 (place=suburb, 44.8444, 20.4124) is 400 m from that point. Moved to the sr.wikipedia point."
+  },
+  {
+    "id": "beirut-raouche",
+    "why": "Applied by hand on 2026-12-23 (r23) from Wikidata: the old point is English Wikipedia's whole-arc-minute point (33.8833, 35.4667 = 33°53′N 35°28′E); Wikidata Q12219879 'Raouche Rocks' P625 gives 33.889861, 35.470333 (precision 0.0000278 deg, about 803 m north-east), and OpenStreetMap relation 7041296 'صخرة الروشة' (historic=monument) centre 33.8902, 35.4700 is about 40 m from that point and 830 m from the old one. Moved to the Wikidata point."
   }
 ]

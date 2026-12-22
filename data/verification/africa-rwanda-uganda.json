@@ -85,17 +85,17 @@
   },
   {
     "id": "kigali-nyanza",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikidata Q528679 (P625, for Wikipedia 'Nyanza, Rwanda') gives -2.3517, 29.7508, about 2.0 km from the file point; Wikidata Q528679: city; outside the 1.0 km tolerance. Value left unchanged; needs review. OpenStreetMap check (2026-12-22): OpenStreetMap node 1567015362 'Nyanza' (place=suburb) gives -2.0004, 30.0946, about 55.9 km from the file point; outside the 3.0 km tolerance. Value left unchanged; needs review."
+    "note": "Wikidata Q528679 (P625, for Wikipedia 'Nyanza, Rwanda') gives -2.3517, 29.7508, about 2.0 km from the file point; Wikidata Q528679: city; outside the 1.0 km tolerance. Value left unchanged; needs review. OpenStreetMap check (2026-12-22): OpenStreetMap node 1567015362 'Nyanza' (place=suburb) gives -2.0004, 30.0946, about 55.9 km from the file point; outside the 3.0 km tolerance. Value left unchanged; needs review. Re-check (2026-12-23): Plain-name Nominatim search finds node 281680652 'Nyanza' (place=city) 1.9 km away, a kind a neighbourhood does not accept, and relation 1707126 'Nyanza District' 4.2 km away (outside 1 km); Wikidata Q2632821 'Nyanza District' P625 is 6.9 km and coarse (0.009 deg)."
   },
   {
     "id": "kigali-akagera",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Akagera National Park' gives -1.6333, 30.7833, about 5 m from the file point; Wikidata Q116715: national park, park, Important Bird Area; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Akagera National Park, Kigali\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia 'Akagera National Park' gives -1.6333, 30.7833, about 5 m from the file point; Wikidata Q116715: national park, park, Important Bird Area; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Akagera National Park, Kigali\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search finds relation 20127015 'Akagera National Park' (leisure=nature_reserve) centre -1.6463, 30.7448, 4.5 km from the file point, outside the 3 km tolerance; Wikipedia and Wikidata Q116715 P625 (-1.6333, 30.7833) are whole-arc-minute."
   },
   {
     "id": "kampala-kasubi-tombs",

@@ -134,10 +134,10 @@
   },
   {
     "id": "bishkek-ala-archa",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikidata Q40544 (P625, for Wikipedia 'Ala-Archa Nature Park') gives 42.5475, 74.4846, about 4.0 km from the file point; Wikidata Q40544: state nature national park of Kyrgyzstan, national park, park; outside the 3.0 km tolerance. Value left unchanged; needs review. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Ala Archa National Park, Bishkek\") found no object that names this sight with a matching kind."
+    "note": "Wikidata Q40544 (P625, for Wikipedia 'Ala-Archa Nature Park') gives 42.5475, 74.4846, about 4.0 km from the file point; Wikidata Q40544: state nature national park of Kyrgyzstan, national park, park; outside the 3.0 km tolerance. Value left unchanged; needs review. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Ala Archa National Park, Bishkek\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object for the park; Wikidata Q40544 P625 (42.5475, 74.4846) is 4.0 km from the file point, outside the 3 km tolerance; the Wikipedia point 42.5833, 74.4833 is whole-arc-minute."
   },
   {
     "id": "bishkek-burana-tower",
@@ -309,10 +309,10 @@
   },
   {
     "id": "bandar-seri-begawan-peradayan",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Peradayan Forest Reserve' gives 4.75, 115.1667, about 5 m from the file point; Wikidata Q7166859: protected area, forest; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Peradayan Forest Reserve, Bandar Seri Begawan\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia 'Peradayan Forest Reserve' gives 4.75, 115.1667, about 5 m from the file point; Wikidata Q7166859: protected area, forest; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Peradayan Forest Reserve, Bandar Seri Begawan\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object; Wikidata Q7166859 P625 (4.75, 115.167) has precision 0.009 deg (about 1 km), too coarse."
   },
   {
     "id": "bandar-seri-begawan-tasek-lama",

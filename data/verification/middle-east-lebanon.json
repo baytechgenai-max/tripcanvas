@@ -1,10 +1,10 @@
 [
   {
     "id": "beirut-raouche",
-    "checked": "2026-12-21",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikidata Q7293719 (P625, for Wikipedia 'Raouché') (matched by a reviewed alias: 'Raouché') gives 33.8875, 35.475, about 895 m from the file point; Wikidata Q7293719: sector; outside the 400 m tolerance. Value left unchanged; needs review. Earlier note (2026-12-21): Wikipedia/Wikidata search (title lookup, \"Pigeon Rocks (Raouché) Beirut\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Beirut', 'Natural arch', 'List of rock formations', 'Raouché'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Pigeon Rocks (Raouché), Beirut\", \"Pigeon Rocks, Beirut\", \"Raouché, Beirut\") found no object that names this sight with a matching kind; turned down: 'Pigeon Rocks' (historic=monument): not a kind of viewpoint."
+    "checked": "2026-12-23",
+    "status": "corrected",
+    "source": "https://www.wikidata.org/wiki/Q12219879",
+    "note": "lat/lon 33.8833, 35.4667 -> 33.8899, 35.4703. Wikidata Q12219879 'Raouche Rocks' (rocky islets in the Mediterranean near Raouché; P31 rock) P625 gives 33.889861, 35.470333 at precision 0.0000278 deg, about 803 m from the old point; the old point is English Wikipedia's whole-arc-minute point (33°53′N 35°28′E). OpenStreetMap relation 7041296 'صخرة الروشة' (historic=monument) centre 33.8902, 35.4700 is about 40 m from the new point and 830 m from the old one. Moved by hand on 2026-12-23 (r23); listed in scripts/verify/corrections.json. Earlier record (2026-12-21, unconfirmed): Wikidata Q7293719 (P625, for Wikipedia 'Raouché') (matched by a reviewed alias: 'Raouché') gives 33.8875, 35.475, about 895 m from the file point; Wikidata Q7293719: sector; outside the 400 m tolerance. Value left unchanged; needs review. Earlier note (2026-12-21): Wikipedia/Wikidata search (title lookup, \"Pigeon Rocks (Raouché) Beirut\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Beirut', 'Natural arch', 'List of rock formations', 'Raouché'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Pigeon Rocks (Raouché), Beirut\", \"Pigeon Rocks, Beirut\", \"Raouché, Beirut\") found no object that names this sight with a matching kind; turned down: 'Pigeon Rocks' (historic=monument): not a kind of viewpoint."
   },
   {
     "id": "beirut-corniche",

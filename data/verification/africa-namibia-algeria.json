@@ -71,24 +71,24 @@
   },
   {
     "id": "windhoek-daan-viljoen",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Daan Viljoen Game Reserve' gives -22.5333, 16.9667, about 5 m from the file point; Wikidata Q1156470: protected area; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Daan Viljoen Game Reserve, Windhoek\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia 'Daan Viljoen Game Reserve' gives -22.5333, 16.9667, about 5 m from the file point; Wikidata Q1156470: protected area; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Daan Viljoen Game Reserve, Windhoek\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object; Wikipedia and Wikidata Q1156470 P625 (-22.5333, 16.9667) are whole-arc-minute points."
   },
   {
     "id": "windhoek-gross-barmen",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikidata Q1351026 (P625, for Wikipedia 'Gross Barmen') gives -22.1, 16.75, about 0 m from the file point; Wikidata Q1351026: protected area of Namibia; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Gross Barmen, Windhoek\") found no object that names this sight with a matching kind."
+    "note": "Wikidata Q1351026 (P625, for Wikipedia 'Gross Barmen') gives -22.1, 16.75, about 0 m from the file point; Wikidata Q1351026: protected area of Namibia; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Gross Barmen, Windhoek\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search finds node 5535443253 'Gross Barmen' (place=hamlet) 1.4 km away, a settlement not the hot-spring resort; Wikidata Q1351026 P625 (-22.1, 16.75) is coarse."
   },
   {
     "id": "windhoek-okahandja",
-    "checked": "2026-12-22",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Okahandja' gives -21.9833, 16.9167, about 5 m from the file point; Wikidata Q597491: human settlement; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Okahandja, Windhoek\") found no object that names this sight with a matching kind."
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/6160499",
+    "note": "OpenStreetMap relation 6160499 'Okahandja' (boundary=administrative) gives -21.9792, 16.9128, about 605 m from the file point; OSM wikidata tag Q597491; within the 1.0 km tolerance for an area. Data (c) OpenStreetMap contributors, ODbL. Found on 2026-12-23 by a Nominatim search on the plain sight name (the city-suffixed query had returned nothing); reviewed by hand. Earlier record (2026-12-22, unconfirmed): Wikipedia 'Okahandja' gives -21.9833, 16.9167, about 5 m from the file point; Wikidata Q597491: human settlement; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Okahandja, Windhoek\") found no object that names this sight with a matching kind."
   },
   {
     "id": "windhoek-avis-dam",
@@ -183,10 +183,10 @@
   },
   {
     "id": "algiers-villa-abd-el-tif",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikidata Q3558439 (P625, for Wikipedia 'Villa Abd-el-Tif') gives 36.745, 3.0733, about 5 m from the file point; Wikidata Q3558439: villa; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Villa Abd-el-Tif, Algiers\") found no object that names this sight with a matching kind."
+    "note": "Wikidata Q3558439 (P625, for Wikipedia 'Villa Abd-el-Tif') gives 36.745, 3.0733, about 5 m from the file point; Wikidata Q3558439: villa; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Villa Abd-el-Tif, Algiers\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object; Wikidata Q3558439 P625 (36.745, 3.0733, precision 0.0112 deg, about 1.2 km) is too coarse."
   },
   {
     "id": "algiers-tipaza",

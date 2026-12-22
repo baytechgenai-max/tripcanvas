@@ -274,17 +274,17 @@
   },
   {
     "id": "kanazawa-higashi-chaya",
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Higashi Chaya District Kanazawa\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Ishikawa Prefecture', 'Hanamachi', 'Old town', 'Kanazawa'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Higashi Chaya District, Kanazawa\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Higashi Chaya District Kanazawa\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Ishikawa Prefecture', 'Hanamachi', 'Old town', 'Kanazawa'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Higashi Chaya District, Kanazawa\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Wikidata search finds Q5897562 'Higashiyama-Higashi' (neighborhood in Kanazawa) P625 36.572453, 136.667164 at precision 0.000001 deg, 6 m from the file point, but its label names the wider Higashiyama-Higashi neighbourhood, not the Higashi Chaya district (name rule), so it does not stand in; the English Wikipedia title lookup found no article."
   },
   {
     "id": "kanazawa-nagamachi",
-    "checked": "2026-12-21",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Nagamachi Samurai District Kanazawa\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Tourism in Japan', 'Old town', 'Kanazawa', 'Ishikawa Prefecture'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Nagamachi Samurai District, Kanazawa\") found no object that names this sight with a matching kind; turned down: 'Nagamachi Samurai District' (tourism=attraction): not a kind of neighborhood; 'Nagamachi Samurai District' (tourism=attraction): not a kind of neighborhood."
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q11653513",
+    "note": "Wikidata Q11653513 'Nagamachi Samurai District' (neighborhood in Kanazawa, Japan; P31 neighborhood) P625 gives 36.564, 136.6499 at precision 0.0001 deg, about 0 m from the file point; within the 1.0 km tolerance for an area. Read from the Wikidata API on 2026-12-23 (found by a Wikidata search on the sight name; English Wikipedia has no article with coordinates for it). Earlier record (2026-12-21, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Nagamachi Samurai District Kanazawa\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Tourism in Japan', 'Old town', 'Kanazawa', 'Ishikawa Prefecture'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Nagamachi Samurai District, Kanazawa\") found no object that names this sight with a matching kind; turned down: 'Nagamachi Samurai District' (tourism=attraction): not a kind of neighborhood; 'Nagamachi Samurai District' (tourism=attraction): not a kind of neighborhood."
   },
   {
     "id": "hakone-lake-ashi",

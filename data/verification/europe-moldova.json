@@ -43,24 +43,24 @@
   },
   {
     "id": "chisinau-cricova",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Cricova (winery)' gives 47.133, 28.85, about 1.3 km from the file point; Wikidata Q15212003: winery; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Cricova Winery, Chișinău\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia 'Cricova (winery)' gives 47.133, 28.85, about 1.3 km from the file point; Wikidata Q15212003: winery; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Cricova Winery, Chișinău\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object for the winery; Wikidata Q15212003 'Cricova' (winery in Moldova) P625 47.133, 28.85 at precision 0.0000278 deg is 1.3 km from the file point (the file point 47.1333, 28.8667 is a whole-arc-minute point), outside the 400 m tolerance; no second source places the winery within tolerance, so the sight is left unchanged."
   },
   {
     "id": "chisinau-milestii-mici",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikidata Q15625039 (P625, for Wikipedia 'Mileștii Mici (winery)') gives 46.9193, 28.8226, about 2.8 km from the file point; Wikidata Q15625039: winery; outside the 400 m tolerance. Value left unchanged; needs review. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Mileștii Mici Winery, Chișinău\") found no object that names this sight with a matching kind."
+    "note": "Wikidata Q15625039 (P625, for Wikipedia 'Mileștii Mici (winery)') gives 46.9193, 28.8226, about 2.8 km from the file point; Wikidata Q15625039: winery; outside the 400 m tolerance. Value left unchanged; needs review. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Mileștii Mici Winery, Chișinău\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search finds node 9132252839 'Vinăria Mileștii Mici' (tourism=attraction) 2.8 km away, outside the 400 m tolerance; Wikidata Q2167130 'Mileștii Mici' (village, 328 m away) cannot stand in for the winery."
   },
   {
     "id": "chisinau-orheiul-vechi",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikidata Q2382751 (P625, for Wikipedia 'Old Orhei') (Wikipedia redirects 'Orheiul Vechi' here) gives 47.3014, 28.9725, about 1.8 km from the file point; Wikidata Q2382751: archaeological site; outside the 400 m tolerance. Value left unchanged; needs review. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Orheiul Vechi, Chișinău\") found no object that names this sight with a matching kind."
+    "note": "Wikidata Q2382751 (P625, for Wikipedia 'Old Orhei') (Wikipedia redirects 'Orheiul Vechi' here) gives 47.3014, 28.9725, about 1.8 km from the file point; Wikidata Q2382751: archaeological site; outside the 400 m tolerance. Value left unchanged; needs review. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Orheiul Vechi, Chișinău\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search finds node 394553269 'Orheiul Vechi' (tourism=attraction, wikidata Q2382751) 1.4 km away, outside the 400 m tolerance for an experience."
   },
   {
     "id": "chisinau-capriana",
@@ -85,9 +85,9 @@
   },
   {
     "id": "chisinau-saharna",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Saharna Chișinău\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Saharna Nouă', 'Ofatinți', 'Echimăuți', 'Saharna Monastery'. Value left unchanged. Earlier note (2026-12-22): Wikipedia/Wikidata search (title lookup, \"Saharna Chișinău\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Saharna Nouă', 'Ofatinți', 'Echimăuți', 'Saharna Monastery'. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Saharna, Chișinău\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Saharna Chișinău\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Saharna Nouă', 'Ofatinți', 'Echimăuți', 'Saharna Monastery'. Value left unchanged. Earlier note (2026-12-22): Wikipedia/Wikidata search (title lookup, \"Saharna Chișinău\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Saharna Nouă', 'Ofatinți', 'Echimăuți', 'Saharna Monastery'. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Saharna, Chișinău\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search finds relation 18967258 'Saharna' (boundary=administrative) 2.0 km away, a kind the nature table does not take; Wikipedia 'Saharna Nouă' and Wikidata Q20858822 P625 are whole-arc-minute."
   }
 ]

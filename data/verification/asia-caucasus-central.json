@@ -295,10 +295,10 @@
   },
   {
     "id": "samarkand-shakhrisabz-historic-centre",
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Historic Centre of Shakhrisabz Samarkand\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Shahrisabz', 'Culture of Uzbekistan', 'Tourism in Uzbekistan', 'Shahrisabz Museum of History and Material Culture'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Historic Centre of Shakhrisabz, Samarkand\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Historic Centre of Shakhrisabz Samarkand\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Shahrisabz', 'Culture of Uzbekistan', 'Tourism in Uzbekistan', 'Shahrisabz Museum of History and Material Culture'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Historic Centre of Shakhrisabz, Samarkand\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object; no English Wikipedia page with coordinates."
   },
   {
     "id": "samarkand-ishrat-khana",

@@ -15,10 +15,10 @@
   },
   {
     "id": "antigua-guatemala-plaza-mayor",
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Parque Central Antigua Guatemala\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Parque Central', 'Guatemala City', 'History of Guatemala', 'Antigua Guatemala'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Parque Central, Antigua Guatemala\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Parque Central Antigua Guatemala\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Parque Central', 'Guatemala City', 'History of Guatemala', 'Antigua Guatemala'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Parque Central, Antigua Guatemala\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search finds only way 25906510 'Parque Central' (place=square) 25.3 km away in Guatemala City; no object named for Antigua's central square was returned."
   },
   {
     "id": "antigua-guatemala-cathedral-ruins",
@@ -85,10 +85,10 @@
   },
   {
     "id": "antigua-guatemala-lake-atitlan",
-    "checked": "2026-12-21",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Lake Atitlán' gives 14.7, -91.2, about 0 m from the file point; Wikidata Q273276: volcanic crater lake; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Lake Atitlán, Antigua Guatemala\") found no object that names this sight with a matching kind."
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/5781818",
+    "note": "OpenStreetMap relation 5781818 'Lago de Atitlán' (also named 'Lake Atitlán') (water=lake) gives 14.6801, -91.1862, about 2.7 km from the file point; OSM wikidata tag Q273276; within the 3.0 km tolerance for a large area (town, island, park, mountain). Data (c) OpenStreetMap contributors, ODbL. Found on 2026-12-23 by a Nominatim search on the plain sight name (the city-suffixed query had returned nothing); reviewed by hand. Earlier record (2026-12-21, unconfirmed): Wikipedia 'Lake Atitlán' gives 14.7, -91.2, about 0 m from the file point; Wikidata Q273276: volcanic crater lake; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Lake Atitlán, Antigua Guatemala\") found no object that names this sight with a matching kind."
   },
   {
     "id": "panama-city-casco-viejo",
@@ -162,10 +162,10 @@
   },
   {
     "id": "panama-city-gatun-locks",
-    "checked": "2026-12-21",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Gatún Locks Panama City\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Panama Canal', 'Gatun Lake', 'Gatun Dam', 'Panama Canal locks'. Value left unchanged. Earlier note (2026-12-21): Wikipedia/Wikidata search (title lookup, \"Gatún Locks Panama City\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Panama Canal locks', 'Panama Canal', 'Gatun Lake', 'Gatun Dam'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Gatún Locks, Panama City\") found no object that names this sight with a matching kind."
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q42884122",
+    "note": "Wikidata Q42884122 'Gatun Locks' (cultural monument of Panama; P31 cultural property, lock) P625 gives 9.272191, -79.922901 at precision 0.0001 deg, about 1 m from the file point; within the 400 m tolerance for a single site. Read from the Wikidata API on 2026-12-23 (found by a Wikidata search on the sight name). OpenStreetMap relation 12228857 'Esclusas de Gatún' (water=lock) centre is 195 m away, a kind the landmark table does not take. Earlier record (2026-12-21, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Gatún Locks Panama City\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Panama Canal', 'Gatun Lake', 'Gatun Dam', 'Panama Canal locks'. Value left unchanged. Earlier note (2026-12-21): Wikipedia/Wikidata search (title lookup, \"Gatún Locks Panama City\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Panama Canal locks', 'Panama Canal', 'Gatun Lake', 'Gatun Dam'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Gatún Locks, Panama City\") found no object that names this sight with a matching kind."
   },
   {
     "id": "panama-city-taboga-island",

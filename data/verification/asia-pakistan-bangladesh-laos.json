@@ -148,10 +148,10 @@
   },
   {
     "id": "dhaka-sadarghat",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Port of Dhaka' (Wikipedia redirects 'Sadarghat' here) gives 23.7, 90.41, about 0 m from the file point; Wikidata Q7397575: port; Wikidata P625 is 545 m from the Wikipedia point; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Sadarghat, Dhaka\") found no object that names this sight with a matching kind."
+    "note": "Wikipedia 'Port of Dhaka' (Wikipedia redirects 'Sadarghat' here) gives 23.7, 90.41, about 0 m from the file point; Wikidata Q7397575: port; Wikidata P625 is 545 m from the Wikipedia point; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Sadarghat, Dhaka\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object; Wikidata Q99429850 'Sadarghat' (river port) has no coordinate, Q7397575 'Port of Dhaka' P625 (23.7048, 90.4111) is 545 m away at precision 0.0098 deg (coarse) and names the port, not the ghat."
   },
   {
     "id": "dhaka-national-museum",

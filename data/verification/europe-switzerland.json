@@ -190,10 +190,10 @@
   },
   {
     "id": "bern-bear-park",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Bear Park Bern\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Bear Park', 'Bear', 'Bern', 'Bear pit'. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Bear Park, Bern\") found no object that names this sight with a matching kind; turned down: 'Bear park' (tourism=zoo): not a kind of nature."
+    "note": "Wikipedia/Wikidata search (title lookup, \"Bear Park Bern\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Bear Park', 'Bear', 'Bern', 'Bear pit'. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Bear Park, Bern\") found no object that names this sight with a matching kind; turned down: 'Bear park' (tourism=zoo): not a kind of nature. Re-check (2026-12-23): Plain-name Nominatim search returned no object; the English Wikipedia title 'Bear Park' is a disambiguation page and Wikidata search found no matching item."
   },
   {
     "id": "bern-paul-klee",

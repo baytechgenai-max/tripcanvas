@@ -155,10 +155,10 @@
   },
   {
     "id": "doha-al-wakrah",
-    "checked": "2026-12-21",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Al Wakrah' gives 25.18, 51.61, about 0 m from the file point; Wikidata Q310893: city; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Al Wakrah, Doha\") found no object that names this sight with a matching kind."
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/1363470272",
+    "note": "OpenStreetMap node 1363470272 'الوكرة' (also named 'Al Wakrah') (place=town) gives 25.1567, 51.6013, about 2.7 km from the file point; OSM wikidata tag Q310893; within the 3.0 km tolerance for a large area (town, island, park, mountain). Data (c) OpenStreetMap contributors, ODbL. Found on 2026-12-23 by a Nominatim search on the plain sight name (the city-suffixed query had returned nothing); reviewed by hand. Earlier record (2026-12-21, unconfirmed): Wikipedia 'Al Wakrah' gives 25.18, 51.61, about 0 m from the file point; Wikidata Q310893: city; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Al Wakrah, Doha\") found no object that names this sight with a matching kind."
   },
   {
     "id": "doha-imam-abdul-wahhab-mosque",
@@ -169,10 +169,10 @@
   },
   {
     "id": "muscat-muttrah",
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Muttrah' gives 23.6167, 58.5667, about 5 m from the file point; Wikidata Q1166791: city, province of Oman; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged."
+    "note": "Wikipedia 'Muttrah' gives 23.6167, 58.5667, about 5 m from the file point; Wikidata Q1166791: city, province of Oman; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Re-check (2026-12-23): Plain-name Nominatim search finds relation 19169124 'مطرح' (boundary=administrative) 1.1 km away, whose names carry no English form to match 'Muttrah' and which is 1.1 km away (outside 1 km); Wikipedia and Wikidata Q1166791 P625 are whole-arc-minute."
   },
   {
     "id": "muscat-qurum",

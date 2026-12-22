@@ -85,10 +85,10 @@
   },
   {
     "id": "milan-lake-como",
-    "checked": "2026-12-21",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Lake Como' gives 46, 9.2667, about 5 m from the file point; Wikidata Q15523: glacial lake; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Lake Como, Milan\") found no object that names this sight with a matching kind."
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/541757",
+    "note": "OpenStreetMap relation 541757 'Lago di Como' (also named 'Lake Como') (water=lake) gives 45.9918, 9.2649, about 925 m from the file point; OSM wikidata tag Q15523; within the 3.0 km tolerance for a large area (town, island, park, mountain). Data (c) OpenStreetMap contributors, ODbL. Found on 2026-12-23 by a Nominatim search on the plain sight name (the city-suffixed query had returned nothing); reviewed by hand. Earlier record (2026-12-21, unconfirmed): Wikipedia 'Lake Como' gives 46, 9.2667, about 5 m from the file point; Wikidata Q15523: glacial lake; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Lake Como, Milan\") found no object that names this sight with a matching kind."
   },
   {
     "id": "milan-san-siro",
@@ -316,10 +316,10 @@
   },
   {
     "id": "valencia-turia-gardens",
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikidata Q2713406 (P625, for Wikipedia 'Turia Garden') gives 39.4801, -0.3861, about 0 m from the file point; Wikidata Q2713406: garden; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Turia Gardens, Valencia\") found no object that names this sight with a matching kind."
+    "note": "Wikidata Q2713406 (P625, for Wikipedia 'Turia Garden') gives 39.4801, -0.3861, about 0 m from the file point; Wikidata Q2713406: garden; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Turia Gardens, Valencia\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object; Wikidata Q2713406 'Turia Garden' (enwiki Turia Garden) P625 39.4801, -0.386109 has precision 0.01 deg (about 1.1 km), too coarse."
   },
   {
     "id": "valencia-albufera",

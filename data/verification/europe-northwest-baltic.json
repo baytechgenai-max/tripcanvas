@@ -421,10 +421,10 @@
   },
   {
     "id": "vilnius-kernave",
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Kernavė' gives 54.8833, 24.85, about 5 m from the file point; Wikidata Q215315: castle, town, hillfort; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Kernavė, Vilnius\") found no object that names this sight with a matching kind; turned down: 'Kernavė' (boundary=administrative): not a kind of nature."
+    "note": "Wikipedia 'Kernavė' gives 54.8833, 24.85, about 5 m from the file point; Wikidata Q215315: castle, town, hillfort; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Kernavė, Vilnius\") found no object that names this sight with a matching kind; turned down: 'Kernavė' (boundary=administrative): not a kind of nature. Re-check (2026-12-23): Plain-name Nominatim search finds relation 3683570 'Kernavė' (boundary=administrative) 420 m away, a kind the nature table does not take; Wikipedia and Wikidata Q215315 P625 (54.8833, 24.85) are whole-arc-minute."
   },
   {
     "id": "vilnius-museum-genocide-victims",
