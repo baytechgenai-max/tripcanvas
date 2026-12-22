@@ -45,9 +45,11 @@ source record); the other 20 carry editorial estimates (`estimate`).
   OpenStreetMap object instead (the task's "or OSM when reachable").
 - **Centres:** Wikidata Q3881 Lusaka (-15.4167, 28.2833), Q3921 Harare (-17.8292, 31.0522),
   Q3889 Maputo (-25.9689, 32.5733).
-- **Sight coordinates:** 37 sights from Wikidata P625 of the item linked to the English Wikipedia
-  article (or of the item itself for the five Maputo museums and Praça dos Heróis, which have a
-  Wikidata item and P625 but no English article); 8 from their OpenStreetMap object: Lusaka
+- **Sight coordinates:** 37 sights from Wikidata P625: 32 of the item linked to the English
+  Wikipedia article, and 5 of the item itself (Munda Wanga Environmental Park in Lusaka; the
+  Museu de História Natural, Museu da Revolução, Museu Nacional de Arte and Praça dos Heróis
+  Moçambicanos in Maputo have a Wikidata item and P625 but no English article); 8 from their
+  OpenStreetMap object: Lusaka
   National Museum (way/288801150), Freedom Statue (node/1150426134), Kabwata Cultural Village
   (way/551772102), Soweto Market (way/101226136), Kalimba Reptile Park
   (way/157390183), Lilayi Elephant Nursery (way/591706234), Harare Gardens (node/10795058908),
