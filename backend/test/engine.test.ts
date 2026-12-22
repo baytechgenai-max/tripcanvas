@@ -143,6 +143,8 @@ test('Switzerland is covered: its cities, their local names and its country sear
   const cases: [string, string][] = [
     ['Zurich', 'zurich'], ['Zürich', 'zurich'], ['Luzern', 'lucerne'], ['Berne', 'bern'],
     ['Jungfraujoch', 'interlaken'], ['Genève', 'geneva'], ['Genf', 'geneva'],
+    ['Basel', 'basel'], ['Basle', 'basel'], ['Bâle', 'basel'], ['Lausanne', 'lausanne'],
+    ['Lugano', 'lugano'], ['Zermatt', 'zermatt'],
   ];
   for (const [q, id] of cases) assert.equal(resolveDestination(q, dests).match?.id, id, q);
   const ch = resolveDestination('Switzerland', dests);
@@ -150,11 +152,11 @@ test('Switzerland is covered: its cities, their local names and its country sear
   // The country's cities, most sights first (Interlaken leads on its longer ideal stay), four at most.
   assert.equal(ch.match?.countryCode, 'CH');
   assert.equal(ch.suggestions.length, 4);
-  for (const name of ch.suggestions) assert.ok(['Bern', 'Geneva', 'Interlaken', 'Lucerne', 'Zurich'].includes(name), name);
+  for (const name of ch.suggestions) assert.ok(['Basel', 'Bern', 'Geneva', 'Interlaken', 'Lausanne', 'Lucerne', 'Lugano', 'Zermatt', 'Zurich'].includes(name), name);
 });
 
 test('real places the dataset lacks are not read as typos of covered cities', () => {
-  for (const q of ['Siena', 'Sienna', 'Paros', 'Bologna', 'Basel', 'Kobe', 'Ibiza', 'Braga', 'Gdansk', 'Chinatown', 'Xian', 'Yangon', 'Udaipur']) {
+  for (const q of ['Siena', 'Sienna', 'Paros', 'Bologna', 'Salzburg', 'Kobe', 'Ibiza', 'Braga', 'Gdansk', 'Chinatown', 'Xian', 'Yangon', 'Udaipur']) {
     const r = resolveDestination(q, dests);
     assert.equal(r.match, undefined, `${q} resolved to ${r.match?.id} via ${r.via}`);
   }

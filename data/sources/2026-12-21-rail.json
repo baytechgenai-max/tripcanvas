@@ -1,1856 +1,2295 @@
 {
-  "description": "Where each train time in backend/src/engine/rail.ts (RAIL_LINKS) was checked: for each direct service, the published journey time it was compared with. Not read by the validators; it is the citation record.",
-  "retrieved": "2026-12-21",
-  "method": [
-    "Sources: the English Wikivoyage pages of both cities (their \"Get in / By train\" sections) and of the country rail-travel guides, English Wikipedia articles on the lines and services, and, for the links those left open, the German, Italian, French, Dutch and Spanish Wikivoyage city pages, read as wikitext through the MediaWiki API, one request at a time. revision is the page revision read; quote is the statement as it appears there, with link and flag markup removed.",
-    "The figure compared (source) is the most specific published statement of the fastest regular direct service: a stated minimum or fastest time first, then a single figure, then the fast end of a range. Other statements found are listed under otherStatements, including those that disagree (disagrees: true), which are usually slower stopping services or older timetables.",
-    "A link matches when its hours are within 15 minutes or 10% of the source figure, whichever is larger. Otherwise the source wins: the link is set to the source figure, rounded to the tenth of an hour, and the old value is kept as previousHours.",
-    "Wikivoyage is a travel guide and Wikipedia an encyclopedia, not operator timetables, and some statements are years old (see revisionTime, and dated where the text gives a year). A match means the time agrees with a published, citable statement, not that it is today's timetable.",
-    "A link with no published time found is unverified, with the reason. Results that use one say so: structuredContent.dataQuality.railTimesVerified is false for them (see data/SCHEMA.md, \"Rail timetable\").",
-    "Second pass (r14): the four links left unverified were read on Seat61 (https://www.seat61.com/), whose pages state that their information is current for 2027, one request per page about 1.3 s apart with a descriptive User-Agent. Seat61 is a travel-advice site, not an operator timetable; where a figure is worked out from its timetable rather than stated, the record says derived. Madrid-Lisbon is a rail trip with changes via Badajoz, not a through train; see its entry.",
-    "Third pass (r15, 2026-12-21): twelve links added with the new cities Hiroshima, Nara, Kanazawa, Hakone, Naples, Valencia and Granada, and the Tsuruga hub (where the Hokuriku Shinkansen from Kanazawa meets the Thunderbird to Kyoto and Osaka). Each is sourced the same way, from the English Wikivoyage page of one of the two cities or English Wikipedia, read as wikitext through the MediaWiki API at the stated revision; Kanazawa-Tsuruga is derived (the difference of two stated Tokyo times on the same line), as the record says. Milan, a hub until then, became a destination; its links are unchanged.",
-    "Fourth pass (r19, 2026-12-22): thirteen links added with the first Swiss cities, Zurich, Lucerne, Bern, Interlaken and Geneva. The six international ones (Paris-Zurich, Paris-Geneva, Milan-Zurich, Munich-Zurich, Frankfurt-Zurich, Vienna-Zurich) and Zurich-Geneva and Bern-Interlaken are sourced as before, from Seat61 (pages current for 2027) or English Wikivoyage at the stated revision. For the other five Swiss links (Zurich-Bern, Zurich-Lucerne, Bern-Geneva, Bern-Lucerne, Lucerne-Interlaken) no guide or encyclopedia states a time, so the source is the timetable itself: the fastest direct train in the official Swiss timetable for Tuesday 12 January 2027, as returned by transport.opendata.ch (Opendata.ch), a public API that serves that timetable through search.ch (kind: timetable query; the URL is the exact request, the quote the train, departure and arrival it returned). It is a timetable, not SBB's own page; a weekday in January can carry engineering works (see Milan-Zurich), so the same query is listed beside the guide figures as a cross-check where it returned a direct train."
-  ],
-  "summary": {
-    "links": 84,
-    "matches": 80,
-    "corrected": 4,
-    "unverified": 0
-  },
-  "links": [
-    {
-      "from": "tokyo",
-      "to": "kyoto",
-      "hours": 2.2,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Kyoto",
-        "revision": 5463478,
-        "revisionTime": "2026-12-18T12:17:31Z",
-        "retrieved": "2026-12-21",
-        "quote": "Nozomi trains take approximately 2 hr 15 min to Kyoto",
-        "hours": 2.25
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Kyoto",
-          "revision": 5463478,
-          "revisionTime": "2026-12-18T12:17:31Z",
-          "retrieved": "2026-12-21",
-          "quote": "the more popular Tokaido Shinkansen (2 hr 10 min)",
-          "hours": 2.17
-        }
-      ]
-    },
-    {
-      "from": "tokyo",
-      "to": "osaka",
-      "hours": 2.5,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Osaka",
-        "revision": 5437423,
-        "revisionTime": "2026-11-22T10:43:43Z",
-        "retrieved": "2026-12-21",
-        "quote": "From Tokyo, Nozomi (のぞみ) trains cover the one way ride in about 2 hr 15 min",
-        "hours": 2.25
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Osaka",
-          "revision": 5437423,
-          "revisionTime": "2026-11-22T10:43:43Z",
-          "retrieved": "2026-12-21",
-          "quote": "compared to the more popular Tokaido Shinkansen (2 hr 30 min)",
-          "hours": 2.5
-        },
-        {
-          "url": "https://en.wikivoyage.org/wiki/Tokyo",
-          "revision": 5450104,
-          "revisionTime": "2026-12-06T16:29:58Z",
-          "retrieved": "2026-12-21",
-          "quote": "2½ hours from Osaka",
-          "hours": 2.5
-        }
-      ]
-    },
-    {
-      "from": "kyoto",
-      "to": "osaka",
-      "hours": 0.5,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Osaka",
-        "revision": 5437423,
-        "revisionTime": "2026-11-22T10:43:43Z",
-        "retrieved": "2026-12-21",
-        "quote": "Kyoto (30 minutes)",
-        "hours": 0.5
-      }
-    },
-    {
-      "from": "seoul",
-      "to": "busan",
-      "hours": 2.3,
-      "status": "corrected",
-      "previousHours": 2.7,
-      "source": {
-        "url": "https://en.wikipedia.org/wiki/KTX",
-        "revision": 1392239986,
-        "revisionTime": "2026-12-18T14:54:03Z",
-        "retrieved": "2026-12-21",
-        "quote": "the minimum Seoul–Busan travel time reduced to 2 hours 18 minutes",
-        "hours": 2.3,
-        "dated": "from 1 November 2010"
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Busan",
-          "revision": 5450839,
-          "revisionTime": "2026-12-07T13:34:28Z",
-          "retrieved": "2026-12-21",
-          "quote": "The journey takes 120–150 min",
-          "hours": 2,
-          "range": [
-            2,
-            2.5
-          ]
-        }
-      ]
-    },
-    {
-      "from": "beijing",
-      "to": "shanghai",
-      "hours": 4.5,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikipedia.org/wiki/Beijing%E2%80%93Shanghai_high-speed_railway",
-        "revision": 1389836336,
-        "revisionTime": "2026-12-06T00:20:04Z",
-        "retrieved": "2026-12-21",
-        "quote": "about 4 hours 28 minutes on the fastest scheduled trains",
-        "hours": 4.47
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Beijing",
-          "revision": 5433792,
-          "revisionTime": "2026-11-18T11:24:36Z",
-          "retrieved": "2026-12-21",
-          "quote": "by high-speed train in approximately 4.5 hours",
-          "hours": 4.5
-        }
-      ]
-    },
-    {
-      "from": "edinburgh",
-      "to": "london",
-      "hours": 4.4,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Edinburgh",
-        "revision": 5462525,
-        "revisionTime": "2026-12-17T12:32:30Z",
-        "retrieved": "2026-12-21",
-        "quote": "the fastest taking 4 hr 20 min",
-        "hours": 4.33
-      }
-    },
-    {
-      "from": "london",
-      "to": "paris",
-      "hours": 2.3,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikipedia.org/wiki/Eurostar",
-        "revision": 1386173053,
-        "revisionTime": "2026-11-17T02:49:18Z",
-        "retrieved": "2026-12-21",
-        "quote": "the journey to Paris Nord reached its current travel time of 2 hours and 15 minutes",
-        "hours": 2.25
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/London",
-          "revision": 5451756,
-          "revisionTime": "2026-12-08T16:05:03Z",
-          "retrieved": "2026-12-21",
-          "quote": "Paris Nord (around 2 hr 15 min)",
-          "hours": 2.25
-        }
-      ]
-    },
-    {
-      "from": "london",
-      "to": "brussels",
-      "hours": 2,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Brussels",
-        "revision": 5396029,
-        "revisionTime": "2026-10-19T22:33:38Z",
-        "retrieved": "2026-12-21",
-        "quote": "London St. Pancras (1 hr 51 min)",
-        "hours": 1.85
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/London",
-          "revision": 5451756,
-          "revisionTime": "2026-12-08T16:05:03Z",
-          "retrieved": "2026-12-21",
-          "quote": "(around 1 hr 55 min)",
-          "hours": 1.92
-        }
-      ]
-    },
-    {
-      "from": "london",
-      "to": "amsterdam",
-      "hours": 4,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikipedia.org/wiki/Eurostar",
-        "revision": 1386173053,
-        "revisionTime": "2026-11-17T02:49:18Z",
-        "retrieved": "2026-12-21",
-        "quote": "direct services from London to Amsterdam (3h41)",
-        "hours": 3.68
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/London",
-          "revision": 5451756,
-          "revisionTime": "2026-12-08T16:05:03Z",
-          "retrieved": "2026-12-21",
-          "quote": "Amsterdam – 3 hr 40 min",
-          "hours": 3.67
-        },
-        {
-          "url": "https://en.wikivoyage.org/wiki/London",
-          "revision": 5451756,
-          "revisionTime": "2026-12-08T16:05:03Z",
-          "retrieved": "2026-12-21",
-          "quote": "Amsterdam Centraal (around 4 hr)",
-          "hours": 4
-        }
-      ]
-    },
-    {
-      "from": "paris",
-      "to": "brussels",
-      "hours": 1.4,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikipedia.org/wiki/Thalys",
-        "revision": 1361756507,
-        "revisionTime": "2026-06-29T22:09:28Z",
-        "retrieved": "2026-12-21",
-        "quote": "were normally 1 hour and 22 minutes",
-        "hours": 1.37
-      }
-    },
-    {
-      "from": "paris",
-      "to": "amsterdam",
-      "hours": 3.3,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Rail_travel_in_France",
-        "revision": 5437608,
-        "revisionTime": "2026-11-22T14:16:39Z",
-        "retrieved": "2026-12-21",
-        "quote": "Amsterdam Centraal (3.5 hours",
-        "hours": 3.5
-      }
-    },
-    {
-      "from": "brussels",
-      "to": "amsterdam",
-      "hours": 1.9,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Brussels",
-        "revision": 5396029,
-        "revisionTime": "2026-10-19T22:33:38Z",
-        "retrieved": "2026-12-21",
-        "quote": "Amsterdam Centraal (2 hr)",
-        "hours": 2
-      }
-    },
-    {
-      "from": "brussels",
-      "to": "frankfurt",
-      "hours": 3,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Brussels",
-        "revision": 5396029,
-        "revisionTime": "2026-10-19T22:33:38Z",
-        "retrieved": "2026-12-21",
-        "quote": "German ICE trains connect Brussels seven times a day to Cologne (2 hr) and Frankfurt (3 hr)",
-        "hours": 3
-      }
-    },
-    {
-      "from": "paris",
-      "to": "frankfurt",
-      "hours": 3.8,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikipedia.org/wiki/LGV_Est",
-        "revision": 1386068222,
-        "revisionTime": "2026-11-16T19:06:32Z",
-        "retrieved": "2026-12-21",
-        "quote": "| Paris || Frankfurt || 6h 15 || 3h 50 || 3h 40",
-        "hours": 3.67,
-        "note": "journey-time table, second phase"
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Rail_travel_in_Germany",
-          "revision": 5458459,
-          "revisionTime": "2026-12-13T14:28:42Z",
-          "retrieved": "2026-12-21",
-          "quote": "The train journey from Frankfurt to Paris (320 km/h) using the ICE will take about four hours",
-          "hours": 4
-        }
-      ]
-    },
-    {
-      "from": "paris",
-      "to": "munich",
-      "hours": 5.7,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Munich",
-        "revision": 5443379,
-        "revisionTime": "2026-11-28T19:02:37Z",
-        "retrieved": "2026-12-21",
-        "quote": "Paris (6 hr) daily via Strasbourg, Karlsruhe, Stuttgart and Ulm",
-        "hours": 6
-      }
-    },
-    {
-      "from": "frankfurt",
-      "to": "amsterdam",
-      "hours": 4,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Amsterdam",
-        "revision": 5456129,
-        "revisionTime": "2026-12-12T09:25:01Z",
-        "retrieved": "2026-12-21",
-        "quote": "Frankfurt (3 hr 46 min)",
-        "hours": 3.77
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Rail_travel_in_Germany",
-          "revision": 5458459,
-          "revisionTime": "2026-12-13T14:28:42Z",
-          "retrieved": "2026-12-21",
-          "quote": "The ICE brings you at 300 km/h top speed from Frankfurt (3.25 hr)",
-          "hours": 3.25,
-          "disagrees": true
-        }
-      ]
-    },
-    {
-      "from": "frankfurt",
-      "to": "munich",
-      "hours": 3.2,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Munich",
-        "revision": 5443379,
-        "revisionTime": "2026-11-28T19:02:37Z",
-        "retrieved": "2026-12-21",
-        "quote": "From Frankfurt city (3 hr 30 min) they run hourly",
-        "hours": 3.5
-      }
-    },
-    {
-      "from": "frankfurt",
-      "to": "hamburg",
-      "hours": 3.7,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Hamburg",
-        "revision": 5410580,
-        "revisionTime": "2026-10-30T14:27:02Z",
-        "retrieved": "2026-12-21",
-        "quote": "Frankfurt (4 hr by train)",
-        "hours": 4
-      }
-    },
-    {
-      "from": "frankfurt",
-      "to": "berlin",
-      "hours": 4.1,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikipedia.org/wiki/Intercity_Express",
-        "revision": 1386108598,
-        "revisionTime": "2026-11-17T00:06:40Z",
-        "retrieved": "2026-12-21",
-        "quote": "3:56<br />3:53",
-        "hours": 3.88,
-        "note": "ICE Sprinter table, Frankfurt (Main) Hbf to Berlin Hbf via Erfurt and Halle; the return runs are 3:52 and 3:54"
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikipedia.org/wiki/Hanover%E2%80%93Berlin_high-speed_railway",
-          "revision": 1360922029,
-          "revisionTime": "2026-06-24T13:56:14Z",
-          "retrieved": "2026-12-21",
-          "quote": "the Berlin-Frankfurt time was reduced to an even four hours",
-          "hours": 4,
-          "dated": "1998"
-        }
-      ]
-    },
-    {
-      "from": "hamburg",
-      "to": "berlin",
-      "hours": 1.8,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Berlin",
-        "revision": 5461771,
-        "revisionTime": "2026-12-16T15:55:23Z",
-        "retrieved": "2026-12-21",
-        "quote": "is less than 2 hours away by ICE",
-        "hours": 2,
-        "upperBound": true
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Hamburg",
-          "revision": 5410580,
-          "revisionTime": "2026-10-30T14:27:02Z",
-          "retrieved": "2026-12-21",
-          "quote": "Berlin (3 hr 30 min by train)",
-          "hours": 3.5,
-          "disagrees": true
-        }
-      ]
-    },
-    {
-      "from": "hamburg",
-      "to": "amsterdam",
-      "hours": 5.3,
-      "status": "matches",
-      "source": {
-        "url": "https://www.seat61.com/international-trains/trains-from-Amsterdam.htm",
-        "retrieved": "2026-12-21",
-        "pageStated": "Trains from Amsterdam to other European cities, 2027 times & tickets; \"Information current for 2027\"",
-        "quote": "You can travel from Amsterdam Centraal to Hamburg Hbf by train in as little as 5h15.",
-        "hours": 5.25
-      },
-      "otherStatements": [
-        {
-          "url": "https://www.seat61.com/international-trains/trains-from-Amsterdam.htm",
-          "retrieved": "2026-12-21",
-          "quote": "Leave Amsterdam Centraal 06:00, direct, arrive Hamburg Hbf 10:49.",
-          "hours": 4.8,
-          "disagrees": true,
-          "note": "A 2027 timetable of direct ICE trains that exist only because trackwork closes the Hannover-Berlin line and a handful of Amsterdam-Berlin trains are diverted via Hamburg throughout 2027, so not the regular service the link stands for. The page's own text says \"as little as 5h15\", which is the figure used; its sample timetable is faster than that (4 h 49 min direct) and the same trips with a change take 4 h 53 min to 6 h 38 min, so the 5h15 is the page's regular-service statement, not its fastest listed train."
-        },
-        {
-          "url": "https://www.seat61.com/international-trains/trains-from-Hamburg.htm",
-          "retrieved": "2026-12-21",
-          "quote": "Leave Hamburg Hbf 07:11, direct, arriving Amsterdam Centraal 11:58.",
-          "hours": 4.78,
-          "disagrees": true,
-          "note": "The same diverted 2027 direct trains, read in the other direction (\"throughout 2027\")."
-        }
-      ]
-    },
-    {
-      "from": "berlin",
-      "to": "amsterdam",
-      "hours": 6.2,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Amsterdam",
-        "revision": 5456129,
-        "revisionTime": "2026-12-12T09:25:01Z",
-        "retrieved": "2026-12-21",
-        "quote": "Berlin (5 hr 51 min)",
-        "hours": 5.85
-      }
-    },
-    {
-      "from": "hamburg",
-      "to": "copenhagen",
-      "hours": 4.8,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikipedia.org/wiki/Fehmarnbelt_tunnel",
-        "revision": 1392364345,
-        "revisionTime": "2026-12-19T09:09:23Z",
-        "retrieved": "2026-12-21",
-        "quote": "will shorten the rail journey from Hamburg to Copenhagen from four hours and 40 minutes",
-        "hours": 4.67
-      }
-    },
-    {
-      "from": "munich",
-      "to": "berlin",
-      "hours": 4,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikipedia.org/wiki/Berlin%E2%80%93Munich_high-speed_railway",
-        "revision": 1386101787,
-        "revisionTime": "2026-11-16T23:15:16Z",
-        "retrieved": "2026-12-21",
-        "quote": "currently 3 hours and 45 minutes",
-        "hours": 3.75
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Rail_travel_in_Germany",
-          "revision": 5458459,
-          "revisionTime": "2026-12-13T14:28:42Z",
-          "retrieved": "2026-12-21",
-          "quote": "an ICE Sprinter trip between Berlin and Munich takes just about 4 hours",
-          "hours": 4
-        },
-        {
-          "url": "https://en.wikivoyage.org/wiki/Munich",
-          "revision": 5443379,
-          "revisionTime": "2026-11-28T19:02:37Z",
-          "retrieved": "2026-12-21",
-          "quote": "Trains from Berlin (4 hr 30 min) run hourly",
-          "hours": 4.5
-        }
-      ]
-    },
-    {
-      "from": "munich",
-      "to": "hamburg",
-      "hours": 5.6,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikipedia.org/wiki/Hanover%E2%80%93W%C3%BCrzburg_high-speed_railway",
-        "revision": 1384856030,
-        "revisionTime": "2026-11-10T11:51:03Z",
-        "retrieved": "2026-12-21",
-        "quote": "the travel time was just over 5:30 hours",
-        "hours": 5.5,
-        "note": "Hamburg–Munich, after the Nuremberg–Ingolstadt line opened"
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Rail_travel_in_Germany",
-          "revision": 5458459,
-          "revisionTime": "2026-12-13T14:28:42Z",
-          "retrieved": "2026-12-21",
-          "quote": "A train journey from Hamburg in the north to Munich in the south usually takes less than six hours",
-          "hours": 6,
-          "upperBound": true
-        },
-        {
-          "url": "https://en.wikivoyage.org/wiki/Munich",
-          "revision": 5443379,
-          "revisionTime": "2026-11-28T19:02:37Z",
-          "retrieved": "2026-12-21",
-          "quote": "From Hamburg (6 hr 30 min) they run hourly",
-          "hours": 6.5,
-          "disagrees": true
-        }
-      ]
-    },
-    {
-      "from": "paris",
-      "to": "barcelona",
-      "hours": 6.6,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikipedia.org/wiki/Perpignan%E2%80%93Barcelona_high-speed_rail_line",
-        "revision": 1342423876,
-        "revisionTime": "2026-03-08T22:02:22Z",
-        "retrieved": "2026-12-21",
-        "quote": "Since December 2013, the journey time for the TGV Paris–Barcelona service has been 6 hours 25 minutes",
-        "hours": 6.42
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Barcelona",
-          "revision": 5459571,
-          "revisionTime": "2026-12-14T12:45:08Z",
-          "retrieved": "2026-12-21",
-          "quote": "two daily TGV services from Paris (travel time ~7 hr to Barcelona)",
-          "hours": 7
-        }
-      ]
-    },
-    {
-      "from": "barcelona",
-      "to": "madrid",
-      "hours": 2.7,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikipedia.org/wiki/Madrid%E2%80%93Barcelona_high-speed_rail_line",
-        "revision": 1368780546,
-        "revisionTime": "2026-08-11T02:05:57Z",
-        "retrieved": "2026-12-21",
-        "quote": "it connects the cities of Madrid and Barcelona in 2 hours 30 minutes",
-        "hours": 2.5
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Madrid",
-          "revision": 5463840,
-          "revisionTime": "2026-12-18T19:39:15Z",
-          "retrieved": "2026-12-21",
-          "quote": "Barcelona (2 hr 40 min)",
-          "hours": 2.67
-        }
-      ]
-    },
-    {
-      "from": "madrid",
-      "to": "seville",
-      "hours": 2.3,
-      "status": "corrected",
-      "previousHours": 2.6,
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Madrid",
-        "revision": 5463840,
-        "revisionTime": "2026-12-18T19:39:15Z",
-        "retrieved": "2026-12-21",
-        "quote": "Seville (2 hr 20 min)",
-        "hours": 2.33
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Seville",
-          "revision": 5446561,
-          "revisionTime": "2026-12-02T11:46:57Z",
-          "retrieved": "2026-12-21",
-          "quote": "taking 2 hr 40 min to Seville via Ciudad Real, Puertollano and Córdoba",
-          "hours": 2.67
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Madrid%E2%80%93Seville_high-speed_rail_line",
-          "revision": 1391734015,
-          "revisionTime": "2026-12-15T19:53:24Z",
-          "retrieved": "2026-12-21",
-          "quote": "travel time between Madrid and Seville was reduced down to 2 hours and 20 minutes",
-          "hours": 2.33,
-          "dated": "1994"
-        }
-      ]
-    },
-    {
-      "from": "barcelona",
-      "to": "seville",
-      "hours": 5.5,
-      "status": "matches",
-      "source": {
-        "url": "https://de.wikivoyage.org/wiki/Sevilla",
-        "revision": 1810137,
-        "revisionTime": "2026-10-12T08:59:29Z",
-        "retrieved": "2026-12-21",
-        "quote": "Zweimal pro Tag gibt es auch eine direkte AVE-Verbindung von Barcelona nach Sevilla (5½ Std.)",
-        "hours": 5.5,
-        "note": "German Wikivoyage; the English pages give no time"
-      },
-      "otherStatements": [
-        {
-          "url": "https://de.wikivoyage.org/wiki/Barcelona",
-          "revision": 1807272,
-          "revisionTime": "2026-10-02T13:07:30Z",
-          "retrieved": "2026-12-21",
-          "quote": "Von Sevilla (5½ Std.)",
-          "hours": 5.5
-        }
-      ]
-    },
-    {
-      "from": "madrid",
-      "to": "lisbon",
-      "hours": 10,
-      "status": "matches",
-      "source": {
-        "url": "https://www.seat61.com/trains-and-routes/madrid-to-lisbon-by-train.htm",
-        "retrieved": "2026-12-21",
-        "pageStated": "Madrid to Lisbon by train, \"Timetable 2027\"",
-        "quote": "Spanish time is 1 hour ahead of Portuguese time, all times shown above are local time.",
-        "hours": 9.15,
-        "derived": true,
-        "derivation": "Not a stated total: worked out from the page's timetable. Westbound, the 08:51 Madrid Atocha (Intercity to Badajoz, 13:38; Portuguese regional train Badajoz 14:09 to Entroncamento 15:55; Intercity Entroncamento 15:57 to Lisbon Santa Apolonia 17:00) takes 9 h 9 min once the one-hour difference is allowed for (17:00 Lisbon is 18:00 in Spain). Every connection on it is one the page calls recognised or comfortable."
-      },
-      "otherStatements": [
-        {
-          "url": "https://www.seat61.com/trains-and-routes/madrid-to-lisbon-by-train.htm",
-          "retrieved": "2026-12-21",
-          "quote": "Lisbon Santa Apolonia depart 12:30; Badajoz depart 17:38 (eastbound Intercity); Madrid Atocha Cercanias arrive 22:17",
-          "hours": 8.78,
-          "derived": true,
-          "note": "Eastbound, the 12:30 from Lisbon reaches Madrid Atocha at 22:17 (8 h 47 min, same allowance for the time difference), but only through an 8-minute connection at Badajoz that the page says is \"not guaranteed\"; so the link follows the westbound figure."
-        },
-        {
-          "url": "https://www.seat61.com/trains-and-routes/madrid-to-lisbon-by-train.htm",
-          "retrieved": "2026-12-21",
-          "quote": "Madrid Atocha Cercanias depart 10:55; Lisbon Santa Apolonia arrive 22:50",
-          "hours": 12.92,
-          "derived": true,
-          "note": "The slower westbound service (a Media Distancia and regional express train to Badajoz, then a wait there)."
-        },
-        {
-          "url": "https://www.seat61.com/Portugal.htm",
-          "retrieved": "2026-12-21",
-          "quote": "A fast Madrid-Lisbon daytime train may appear in 2027 or 2028 using new & rebuilt high-speed lines, but in the meantime there are just two cross-border routes between Spain & Portugal",
-          "note": "Confirms there is no through train: the link is a rail trip with two changes (Badajoz, Entroncamento; Merida on one service), and no bus is involved."
-        }
-      ],
-      "note": "The Sud Express stopped in March 2020 and no through Madrid-Lisbon train has replaced it; the link stands for the Badajoz route as a rail trip with changes, so the 45 minutes per change the planner adds elsewhere is not added again."
-    },
-    {
-      "from": "madrid",
-      "to": "vigo",
-      "hours": 4.3,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikipedia.org/wiki/Madrid%E2%80%93Galicia_high-speed_rail_line",
-        "revision": 1359824645,
-        "revisionTime": "2026-06-17T12:50:36Z",
-        "retrieved": "2026-12-21",
-        "quote": "journey times between Madrid and Vigo below 4 hours at 3h 57min",
-        "hours": 3.95,
-        "dated": "since 5 November 2024"
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Vigo",
-          "revision": 5434750,
-          "revisionTime": "2026-11-19T09:26:26Z",
-          "retrieved": "2026-12-21",
-          "quote": "Four trains a day are direct from Madrid Chamartin, taking 4 hours",
-          "hours": 4
-        }
-      ]
-    },
-    {
-      "from": "vigo",
-      "to": "porto",
-      "hours": 2.4,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Porto",
-        "revision": 5459377,
-        "revisionTime": "2026-12-14T09:41:45Z",
-        "retrieved": "2026-12-21",
-        "quote": "There are two daily trains that take about 2 hr 15 min",
-        "hours": 2.25
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Vigo",
-          "revision": 5434750,
-          "revisionTime": "2026-11-19T09:26:26Z",
-          "retrieved": "2026-12-21",
-          "quote": "These run twice a day, taking 2 hours 20 min",
-          "hours": 2.33
-        }
-      ]
-    },
-    {
-      "from": "lisbon",
-      "to": "porto",
-      "hours": 2.9,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Porto",
-        "revision": 5459377,
-        "revisionTime": "2026-12-14T09:41:45Z",
-        "retrieved": "2026-12-21",
-        "quote": "Lisbon to Porto - 2 hr 46 min (AP)",
-        "hours": 2.77
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Lisbon",
-          "revision": 5463699,
-          "revisionTime": "2026-12-18T16:18:04Z",
-          "retrieved": "2026-12-21",
-          "quote": "2 hr 45 min to Porto",
-          "hours": 2.75
-        }
-      ]
-    },
-    {
-      "from": "paris",
-      "to": "milan",
-      "hours": 7.2,
-      "status": "matches",
-      "source": {
-        "url": "https://it.wikivoyage.org/wiki/Parigi",
-        "revision": 940853,
-        "revisionTime": "2026-08-12T15:08:43Z",
-        "retrieved": "2026-12-21",
-        "quote": "Treni ad alta velocità TGV collegano Milano e Torino con Parigi con arrivo alla Gare de Lyon in circa 7 ore e mezza.",
-        "hours": 7.5,
-        "note": "Italian Wikivoyage; the English, German and French pages give no time (the German Paris page's 9 hours from Milan is by car)"
-      }
-    },
-    {
-      "from": "milan",
-      "to": "florence",
-      "hours": 1.9,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Florence",
-        "revision": 5447890,
-        "revisionTime": "2026-12-04T08:08:26Z",
-        "retrieved": "2026-12-21",
-        "quote": "Milan (1 hr 40 min)",
-        "hours": 1.67
-      }
-    },
-    {
-      "from": "milan",
-      "to": "venice",
-      "hours": 2.4,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Venice",
-        "revision": 5421501,
-        "revisionTime": "2026-11-06T10:56:47Z",
-        "retrieved": "2026-12-21",
-        "quote": "Freccia Bianca (White Arrow) trains to Milan leave Santa Lucia station frequently, duration of the trip is about 2 hr 35 min",
-        "hours": 2.58
-      }
-    },
-    {
-      "from": "milan",
-      "to": "rome",
-      "hours": 3.2,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikipedia.org/wiki/Rail_transport_in_Italy",
-        "revision": 1384023334,
-        "revisionTime": "2026-11-06T05:24:05Z",
-        "retrieved": "2026-12-21",
-        "quote": "(2h 55' without intermediate stops)",
-        "hours": 2.92
-      }
-    },
-    {
-      "from": "milan",
-      "to": "verona",
-      "hours": 1.2,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Verona",
-        "revision": 5421317,
-        "revisionTime": "2026-11-06T08:04:00Z",
-        "retrieved": "2026-12-21",
-        "quote": "The journey from Milan takes approx. 1:15 / 1:50",
-        "hours": 1.25
-      }
-    },
-    {
-      "from": "florence",
-      "to": "rome",
-      "hours": 1.5,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Florence",
-        "revision": 5447890,
-        "revisionTime": "2026-12-04T08:08:26Z",
-        "retrieved": "2026-12-21",
-        "quote": "Rome (90 min)",
-        "hours": 1.5
-      }
-    },
-    {
-      "from": "florence",
-      "to": "venice",
-      "hours": 2.1,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Florence",
-        "revision": 5447890,
-        "revisionTime": "2026-12-04T08:08:26Z",
-        "retrieved": "2026-12-21",
-        "quote": "Venice (2 hr)",
-        "hours": 2
-      }
-    },
-    {
-      "from": "verona",
-      "to": "venice",
-      "hours": 1.2,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Verona",
-        "revision": 5421317,
-        "revisionTime": "2026-11-06T08:04:00Z",
-        "retrieved": "2026-12-21",
-        "quote": "from Venice its 1:10 / 1:20",
-        "hours": 1.17
-      }
-    },
-    {
-      "from": "verona",
-      "to": "munich",
-      "hours": 5.4,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Verona",
-        "revision": 5421317,
-        "revisionTime": "2026-11-06T08:04:00Z",
-        "retrieved": "2026-12-21",
-        "quote": "The frequent international connection from Munich (every two hours) takes 5:30",
-        "hours": 5.5
-      }
-    },
-    {
-      "from": "verona",
-      "to": "florence",
-      "hours": 1.5,
-      "status": "matches",
-      "source": {
-        "url": "https://www.seat61.com/international-trains/trains-from-Florence.htm",
-        "retrieved": "2026-12-21",
-        "pageStated": "Trains from Florence to other European cities, 2027 times & tickets; \"Information current for 2027\"",
-        "quote": "Leave Florence SMN 08:36, arriving Verona Porta Nuova 10:08.",
-        "hours": 1.53,
-        "note": "Frecciarossa."
-      },
-      "otherStatements": [
-        {
-          "url": "https://www.seat61.com/international-trains/trains-from-Munich.htm",
-          "retrieved": "2026-12-21",
-          "quote": "Leave Verona Porta Nuova at 07:53, arriving Florence SMN 09:24 & Rome Termini 11:14.",
-          "hours": 1.52
-        }
-      ]
-    },
-    {
-      "from": "verona",
-      "to": "rome",
-      "hours": 3.4,
-      "status": "corrected",
-      "previousHours": 3,
-      "source": {
-        "url": "https://www.seat61.com/international-trains/trains-from-Munich.htm",
-        "retrieved": "2026-12-21",
-        "pageStated": "Trains from Munich to other European cities, 2027 times & tickets; \"Information current for 2027\"",
-        "quote": "Leave Verona Porta Nuova at 07:53, arriving Florence SMN 09:24 & Rome Termini 11:14.",
-        "hours": 3.35,
-        "note": "Frecciarossa, no change; 07:53 to 11:14 is 3 h 21 min."
-      },
-      "otherStatements": [
-        {
-          "url": "https://www.seat61.com/international-trains/trains-from-Munich.htm",
-          "retrieved": "2026-12-21",
-          "quote": "Leave Verona Porta Nuova at 08:52, arriving Florence SMN 10:24 & Rome Termini 12:13.",
-          "hours": 3.35
-        },
-        {
-          "url": "https://www.seat61.com/international-trains/trains-from-Munich.htm",
-          "retrieved": "2026-12-21",
-          "quote": "Leave Verona Porta Nuova at 06:52, arriving Florence SMN 08:24 & Rome Termini 10:21.",
-          "hours": 3.48
-        }
-      ]
-    },
-    {
-      "from": "rome",
-      "to": "venice",
-      "hours": 3.8,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Venice",
-        "revision": 5421501,
-        "revisionTime": "2026-11-06T10:56:47Z",
-        "retrieved": "2026-12-21",
-        "quote": "arriving in Rome 3 hr 50 min later",
-        "hours": 3.83
-      }
-    },
-    {
-      "from": "munich",
-      "to": "venice",
-      "hours": 9,
-      "status": "corrected",
-      "previousHours": 6.7,
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Munich",
-        "revision": 5443379,
-        "revisionTime": "2026-11-28T19:02:37Z",
-        "retrieved": "2026-12-21",
-        "quote": "Venice (9 hr) daily via Treviso, Udine, Villach and Salzburg",
-        "hours": 9,
-        "note": "listed under \"International direct trains run to Munich from\""
-      }
-    },
-    {
-      "from": "munich",
-      "to": "vienna",
-      "hours": 4,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Munich",
-        "revision": 5443379,
-        "revisionTime": "2026-11-28T19:02:37Z",
-        "retrieved": "2026-12-21",
-        "quote": "via Vienna (4 hr)",
-        "hours": 4
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Vienna",
-          "revision": 5450282,
-          "revisionTime": "2026-12-06T22:33:00Z",
-          "retrieved": "2026-12-21",
-          "quote": "Munich (4.5 hr) - every two hours",
-          "hours": 4.5
-        }
-      ]
-    },
-    {
-      "from": "munich",
-      "to": "prague",
-      "hours": 5.8,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Munich",
-        "revision": 5443379,
-        "revisionTime": "2026-11-28T19:02:37Z",
-        "retrieved": "2026-12-21",
-        "quote": "Prague (5 hr 30 min) every two hours via Plzen and Regensburg",
-        "hours": 5.5
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Prague",
-          "revision": 5464645,
-          "revisionTime": "2026-12-19T17:24:29Z",
-          "retrieved": "2026-12-21",
-          "quote": "Munich – 6 hr, 3 EC a day from each city",
-          "hours": 6
-        }
-      ]
-    },
-    {
-      "from": "munich",
-      "to": "budapest",
-      "hours": 7,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Budapest",
-        "revision": 5443464,
-        "revisionTime": "2026-11-28T21:58:36Z",
-        "retrieved": "2026-12-21",
-        "quote": "Munich: five direct trains (7 hr) from Budapest Keleti",
-        "hours": 7
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Munich",
-          "revision": 5443379,
-          "revisionTime": "2026-11-28T19:02:37Z",
-          "retrieved": "2026-12-21",
-          "quote": "Budapest (7 hr) every two hours",
-          "hours": 7
-        }
-      ]
-    },
-    {
-      "from": "vienna",
-      "to": "prague",
-      "hours": 4,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Prague",
-        "revision": 5464645,
-        "revisionTime": "2026-12-19T17:24:29Z",
-        "retrieved": "2026-12-21",
-        "quote": "Vienna – 4 hr, Railjet train every 2 hours",
-        "hours": 4
-      }
-    },
-    {
-      "from": "vienna",
-      "to": "budapest",
-      "hours": 2.7,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Budapest",
-        "revision": 5443464,
-        "revisionTime": "2026-11-28T21:58:36Z",
-        "retrieved": "2026-12-21",
-        "quote": "Vienna: direct trains every 1-2 hours (2:37 hr)",
-        "hours": 2.62
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Vienna",
-          "revision": 5450282,
-          "revisionTime": "2026-12-06T22:33:00Z",
-          "retrieved": "2026-12-21",
-          "quote": "Budapest (around 2 hr 40",
-          "hours": 2.67
-        }
-      ]
-    },
-    {
-      "from": "vienna",
-      "to": "venice",
-      "hours": 7,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Vienna",
-        "revision": 5450282,
-        "revisionTime": "2026-12-06T22:33:00Z",
-        "retrieved": "2026-12-21",
-        "quote": "(Railjet day train, twice daily, 7 hr 10 min)",
-        "hours": 7.17
-      }
-    },
-    {
-      "from": "prague",
-      "to": "budapest",
-      "hours": 6.7,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Budapest",
-        "revision": 5443464,
-        "revisionTime": "2026-11-28T21:58:36Z",
-        "retrieved": "2026-12-21",
-        "quote": "Prague: five direct daytime trains (6½ hr)",
-        "hours": 6.5
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Prague",
-          "revision": 5464645,
-          "revisionTime": "2026-12-19T17:24:29Z",
-          "retrieved": "2026-12-21",
-          "quote": "Budapest – 7 hr, 5 EC trains a day",
-          "hours": 7
-        }
-      ]
-    },
-    {
-      "from": "prague",
-      "to": "berlin",
-      "hours": 4.3,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Prague",
-        "revision": 5464645,
-        "revisionTime": "2026-12-19T17:24:29Z",
-        "retrieved": "2026-12-21",
-        "quote": "Berlin – 4½ hr, EC trains every 2 hours",
-        "hours": 4.5
-      }
-    },
-    {
-      "from": "copenhagen",
-      "to": "stockholm",
-      "hours": 5,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Stockholm",
-        "revision": 5466158,
-        "revisionTime": "2026-12-20T10:38:04Z",
-        "retrieved": "2026-12-21",
-        "quote": "Copenhagen (Denmark) (5 hr)",
-        "hours": 5
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Copenhagen",
-          "revision": 5462198,
-          "revisionTime": "2026-12-17T06:03:31Z",
-          "retrieved": "2026-12-21",
-          "quote": "operates up to seven X2000 express trains from Stockholm every day (five and a half hours)",
-          "hours": 5.5
-        }
-      ]
-    },
-    {
-      "from": "stockholm",
-      "to": "oslo",
-      "hours": 5.5,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Oslo",
-        "revision": 5462757,
-        "revisionTime": "2026-12-17T17:56:42Z",
-        "retrieved": "2026-12-21",
-        "quote": "From Stockholm there are up to five daily services, taking 5½ hours",
-        "hours": 5.5
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Stockholm",
-          "revision": 5466158,
-          "revisionTime": "2026-12-20T10:38:04Z",
-          "retrieved": "2026-12-21",
-          "quote": "Oslo (Norway) (4½-5 hr)",
-          "hours": 4.5,
-          "range": [
-            4.5,
-            5
-          ],
-          "disagrees": true
-        }
-      ]
-    },
-    {
-      "from": "ljubljana",
-      "to": "munich",
-      "hours": 6.3,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Ljubljana",
-        "revision": 5452821,
-        "revisionTime": "2026-12-09T20:02:06Z",
-        "retrieved": "2026-12-21",
-        "quote": "Trains from Munich take 6 hr 15 min",
-        "hours": 6.25
-      }
-    },
-    {
-      "from": "ljubljana",
-      "to": "vienna",
-      "hours": 6,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Vienna",
-        "revision": 5450282,
-        "revisionTime": "2026-12-06T22:33:00Z",
-        "retrieved": "2026-12-21",
-        "quote": "(EuroCity day train, once daily, 6 hr)",
-        "hours": 6
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Ljubljana",
-          "revision": 5452821,
-          "revisionTime": "2026-12-09T20:02:06Z",
-          "retrieved": "2026-12-21",
-          "quote": "Trains from Vienna take 6 or 7 hours",
-          "hours": 6
-        }
-      ]
-    },
-    {
-      "from": "ljubljana",
-      "to": "budapest",
-      "hours": 7.5,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Ljubljana",
-        "revision": 5452821,
-        "revisionTime": "2026-12-09T20:02:06Z",
-        "retrieved": "2026-12-21",
-        "quote": "Trains from Budapest run daily, taking 7 hr 30 min via Zidani Most",
-        "hours": 7.5
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Budapest",
-          "revision": 5443464,
-          "revisionTime": "2026-11-28T21:58:36Z",
-          "retrieved": "2026-12-21",
-          "quote": "Ljubljana: one direct train (8 hr) from Budapest Déli",
-          "hours": 8
-        }
-      ]
-    },
-    {
-      "from": "osaka",
-      "to": "hiroshima",
-      "hours": 1.3,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Hiroshima",
-        "revision": 5462942,
-        "revisionTime": "2026-12-18T00:08:45Z",
-        "retrieved": "2026-12-21",
-        "quote": "On the fastest Nozomi and Mizuho trains, it is 35 minutes from Okayama (¥6350) and 80–85 minutes from Shin-Osaka (¥10630).",
-        "hours": 1.33
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Osaka",
-          "revision": 5437423,
-          "revisionTime": "2026-11-22T10:43:43Z",
-          "retrieved": "2026-12-21",
-          "quote": "Nozomi trains run from Okayama (¥6,660, 45 min), Hiroshima (¥11,150, 80 min)",
-          "hours": 1.33
-        }
-      ]
-    },
-    {
-      "from": "kyoto",
-      "to": "nara",
-      "hours": 0.6,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Nara",
-        "revision": 5412288,
-        "revisionTime": "2026-10-31T17:20:51Z",
-        "retrieved": "2026-12-21",
-        "quote": "all-reserved tokkyū (特急) limited express trains leave Kyoto twice an hour, making the run to Nara in 35 minutes.",
-        "hours": 0.58
-      }
-    },
-    {
-      "from": "osaka",
-      "to": "nara",
-      "hours": 0.8,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Nara",
-        "revision": 5412288,
-        "revisionTime": "2026-10-31T17:20:51Z",
-        "retrieved": "2026-12-21",
-        "quote": "The run to Nara is 45 minutes from Osaka Station and 30 minutes from Tennōji",
-        "hours": 0.75
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Osaka",
-          "revision": 5437423,
-          "revisionTime": "2026-11-22T10:43:43Z",
-          "retrieved": "2026-12-21",
-          "quote": "one-day trips to nearby cities like Kyoto (30 minutes), Kobe (20 minutes), Nara (40 minutes)",
-          "hours": 0.67
-        }
-      ]
-    },
-    {
-      "from": "tokyo",
-      "to": "kanazawa",
-      "hours": 2.5,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Kanazawa",
-        "revision": 5452523,
-        "revisionTime": "2026-12-09T09:21:11Z",
-        "retrieved": "2026-12-21",
-        "quote": "The fastest services, called Kagayaki (かがやき), operate during the morning and evening hours, connecting Tokyo in about 2½ hours.",
-        "hours": 2.5
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Kanazawa",
-          "revision": 5452523,
-          "revisionTime": "2026-12-09T09:21:11Z",
-          "retrieved": "2026-12-21",
-          "quote": "The more frequent Hakutaka (はくたか) makes all stops north of Nagano, taking about 3 hours.",
-          "hours": 3.0,
-          "disagrees": true,
-          "note": "slower stopping service"
-        }
-      ]
-    },
-    {
-      "from": "kanazawa",
-      "to": "tsuruga",
-      "hours": 0.6,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikipedia.org/wiki/Hokuriku_Shinkansen",
-        "revision": 1389060278,
-        "revisionTime": "2026-12-01T16:03:18Z",
-        "retrieved": "2026-12-21",
-        "quote": "Travel time between Tokyo and Tsuruga is 3 hours 8 minutes",
-        "hours": 0.64,
-        "derived": true,
-        "derivation": "Not a stated time for this section: the fastest Tokyo-Tsuruga time (3 h 8 min, this article) less the fastest Tokyo-Kanazawa time (about 2 h 30 min, Wikivoyage Kanazawa revision 5452523) on the same Hokuriku Shinkansen trains, about 38 minutes."
-      },
-      "note": "Tsuruga is a hub, not a destination: since March 2024 the Hokuriku Shinkansen ends there and passengers for Kyoto and Osaka change to the Thunderbird (Wikivoyage Kanazawa: \"Connect at Tsuruga for the Thunderbird limited express services from Osaka and Kyoto\")"
-    },
-    {
-      "from": "kyoto",
-      "to": "tsuruga",
-      "hours": 1,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Tsuruga",
-        "revision": 4880465,
-        "revisionTime": "2024-05-14T02:40:22Z",
-        "retrieved": "2026-12-21",
-        "quote": "This JR train connects with Kyoto, 1 hr, and Osaka, 1 hr 20 min.",
-        "hours": 1.0
-      }
-    },
-    {
-      "from": "osaka",
-      "to": "tsuruga",
-      "hours": 1.3,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Tsuruga",
-        "revision": 4880465,
-        "revisionTime": "2024-05-14T02:40:22Z",
-        "retrieved": "2026-12-21",
-        "quote": "This JR train connects with Kyoto, 1 hr, and Osaka, 1 hr 20 min.",
-        "hours": 1.33
-      }
-    },
-    {
-      "from": "tokyo",
-      "to": "hakone",
-      "hours": 1.4,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Hakone",
-        "revision": 5403565,
-        "revisionTime": "2026-10-26T12:34:51Z",
-        "retrieved": "2026-12-21",
-        "quote": "The fastest trains on the Odakyu Line are the Hakone (はこね) and Super Hakone (スーパーはこね) Romancecar services, which run twice an hour for most of the day. The 85-90 min journey costs ¥2330.",
-        "hours": 1.42
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Hakone",
-          "revision": 5403565,
-          "revisionTime": "2026-10-26T12:34:51Z",
-          "retrieved": "2026-12-21",
-          "quote": "take a Tokaido Shinkansen all-stop Kodama (こだま) train from Tokyo to Odawara ... then transfer to the Hakone-Tozan Line for the run to Hakone-Yumoto ... With a good connection, the trip takes one hour.",
-          "hours": 1.0,
-          "disagrees": true,
-          "note": "with a change at Odawara, not a direct service"
-        }
-      ],
-      "note": "The Romancecar runs from Shinjuku, in Tokyo, to Hakone-Yumoto."
-    },
-    {
-      "from": "rome",
-      "to": "naples",
-      "hours": 1,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Rome",
-        "revision": 5438158,
-        "revisionTime": "2026-11-23T02:27:32Z",
-        "retrieved": "2026-12-21",
-        "quote": "Naples is 1 hour away by high speed train.",
-        "hours": 1.0
-      }
-    },
-    {
-      "from": "madrid",
-      "to": "valencia",
-      "hours": 1.6,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Valencia",
-        "revision": 5466416,
-        "revisionTime": "2026-12-20T19:15:21Z",
-        "retrieved": "2026-12-21",
-        "quote": "Valencia is connected with Madrid by AVE high-speed trains ... The journey takes approximately 1 hour 35 minutes.",
-        "hours": 1.58
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Madrid",
-          "revision": 5463840,
-          "revisionTime": "2026-12-18T19:39:15Z",
-          "retrieved": "2026-12-21",
-          "quote": "Frequent long-distance trains connect Madrid and ... Valencia (2 hr)",
-          "hours": 2.0,
-          "disagrees": true
-        }
-      ]
-    },
-    {
-      "from": "barcelona",
-      "to": "valencia",
-      "hours": 3,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Valencia",
-        "revision": 5466416,
-        "revisionTime": "2026-12-20T19:15:21Z",
-        "retrieved": "2026-12-21",
-        "quote": "The journey from Barcelona takes approximately 3 hours.",
-        "hours": 3.0
-      }
-    },
-    {
-      "from": "madrid",
-      "to": "granada",
-      "hours": 3.1,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikipedia.org/wiki/Antequera%E2%80%93Granada_high-speed_rail_line",
-        "revision": 1275177961,
-        "revisionTime": "2025-02-11T14:43:53Z",
-        "retrieved": "2026-12-21",
-        "quote": "The three times per day AVE service between Madrid Atocha and Granada covers the distance of 568 km in 3 h 5 min.",
-        "hours": 3.08
-      }
-    },
-    {
-      "from": "zurich",
-      "to": "bern",
-      "hours": 0.9,
-      "status": "matches",
-      "source": {
-        "url": "https://transport.opendata.ch/v1/connections?from=Z%C3%BCrich%20HB&to=Bern&date=2027-01-12&time=07:00&direct=1&limit=6",
-        "retrieved": "2026-12-21",
-        "kind": "timetable query",
-        "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
-        "quote": "IC 81 (SBB), Zürich HB dep 2027-01-12T07:02:00+0100, Bern arr 2027-01-12T07:58:00+0100, direct",
-        "hours": 0.93
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikipedia.org/wiki/Mattstetten%E2%80%93Rothrist_new_line",
-          "revision": 1284771351,
-          "revisionTime": "2025-04-09T16:39:40Z",
-          "retrieved": "2026-12-21",
-          "quote": "The line has a maximum speed of 200 km/h and has reduced the travel time between major Swiss hubs of Bern, Basel and Zurich to under an hour",
-          "hours": 1,
-          "bound": "under an hour"
-        }
-      ]
-    },
-    {
-      "from": "zurich",
-      "to": "lucerne",
-      "hours": 0.7,
-      "status": "matches",
-      "source": {
-        "url": "https://transport.opendata.ch/v1/connections?from=Z%C3%BCrich%20HB&to=Luzern&date=2027-01-12&time=07:00&direct=1&limit=6",
-        "retrieved": "2026-12-21",
-        "kind": "timetable query",
-        "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
-        "quote": "IR 70 (SBB), Zürich HB dep 2027-01-12T07:10:00+0100, Luzern arr 2027-01-12T07:51:00+0100, direct",
-        "hours": 0.68
-      }
-    },
-    {
-      "from": "zurich",
-      "to": "geneva",
-      "hours": 2.9,
-      "status": "matches",
-      "source": {
-        "url": "https://www.seat61.com/international-trains/trains-from-Vienna.htm",
-        "retrieved": "2026-12-21",
-        "pageStated": "Trains from Vienna to other European cities, 2027 times & tickets; \"Information current for 2027\"",
-        "quote": "Step 2, travel from Zurich to Geneva by Swiss Intercity train, leaving Zurich HB at 09:32, arriving Geneva 12:25.",
-        "hours": 2.88
-      },
-      "otherStatements": [
-        {
-          "url": "https://transport.opendata.ch/v1/connections?from=Z%C3%BCrich%20HB&to=Gen%C3%A8ve&date=2027-01-12&time=07:00&direct=1&limit=6",
-          "retrieved": "2026-12-21",
-          "kind": "timetable query",
-          "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
-          "quote": "IC 1 (SBB), Zürich HB dep 2027-01-12T07:32:00+0100, Genève arr 2027-01-12T10:25:00+0100, direct",
-          "hours": 2.88
-        },
-        {
-          "url": "https://de.wikivoyage.org/wiki/Genf",
-          "revision": 1803061,
-          "revisionTime": "2026-09-08T19:43:35Z",
-          "retrieved": "2026-12-21",
-          "quote": "Ein Flug innerhalb der Schweiz nach Genf wird nur ab Zürich (mit SWISS) angeboten, wobei die Verbindung mit dem Zug nur ca. 2:40 Stunden dauert.",
-          "hours": 2.67
-        }
-      ]
-    },
-    {
-      "from": "bern",
-      "to": "geneva",
-      "hours": 1.9,
-      "status": "matches",
-      "source": {
-        "url": "https://transport.opendata.ch/v1/connections?from=Bern&to=Gen%C3%A8ve&date=2027-01-12&time=07:00&direct=1&limit=6",
-        "retrieved": "2026-12-21",
-        "kind": "timetable query",
-        "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
-        "quote": "IC 1 (SBB), Bern dep 2027-01-12T07:34:00+0100, Genève arr 2027-01-12T09:25:00+0100, direct",
-        "hours": 1.85
-      }
-    },
-    {
-      "from": "bern",
-      "to": "interlaken",
-      "hours": 0.9,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Switzerland",
-        "revision": 5449851,
-        "revisionTime": "2026-12-06T12:04:51Z",
-        "retrieved": "2026-12-21",
-        "quote": "or Interlaken Ost-Bern 52 min",
-        "hours": 0.87
-      },
-      "otherStatements": [
-        {
-          "url": "https://transport.opendata.ch/v1/connections?from=Bern&to=Interlaken%20Ost&date=2027-01-12&time=07:00&direct=1&limit=6",
-          "retrieved": "2026-12-21",
-          "kind": "timetable query",
-          "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
-          "quote": "IC 61 (SBB), Bern dep 2027-01-12T08:34:00+0100, Interlaken Ost arr 2027-01-12T09:28:00+0100, direct",
-          "hours": 0.9
-        },
-        {
-          "url": "https://en.wikivoyage.org/wiki/Interlaken",
-          "revision": 5436070,
-          "revisionTime": "2026-11-20T15:51:21Z",
-          "retrieved": "2026-12-21",
-          "quote": "Trains run every 30 min from Bern, taking just under an hour via Thun and Spiez to Interlaken West and Ost (east).",
-          "hours": 1,
-          "bound": "just under an hour"
-        },
-        {
-          "url": "https://de.wikivoyage.org/wiki/Bern",
-          "revision": 1806850,
-          "revisionTime": "2026-09-29T14:24:17Z",
-          "retrieved": "2026-12-21",
-          "quote": "Als Ausflüge von Bern aus bieten sich die zweisprachige Stadt Biel (30 min) oder der Bergort Interlaken (60 min), Thun (20 min) an.",
-          "hours": 1
-        }
-      ]
-    },
-    {
-      "from": "bern",
-      "to": "lucerne",
-      "hours": 1,
-      "status": "matches",
-      "source": {
-        "url": "https://transport.opendata.ch/v1/connections?from=Bern&to=Luzern&date=2027-01-12&time=07:00&direct=1&limit=6",
-        "retrieved": "2026-12-21",
-        "kind": "timetable query",
-        "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
-        "quote": "IR 15 (SBB), Bern dep 2027-01-12T07:00:00+0100, Luzern arr 2027-01-12T08:01:00+0100, direct",
-        "hours": 1.02
-      }
-    },
-    {
-      "from": "lucerne",
-      "to": "interlaken",
-      "hours": 1.8,
-      "status": "matches",
-      "source": {
-        "url": "https://transport.opendata.ch/v1/connections?from=Luzern&to=Interlaken%20Ost&date=2027-01-12&time=07:00&direct=1&limit=6",
-        "retrieved": "2026-12-21",
-        "kind": "timetable query",
-        "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
-        "quote": "PE 82 (ZB), Luzern dep 2027-01-12T07:06:00+0100, Interlaken Ost arr 2027-01-12T08:54:00+0100, direct",
-        "hours": 1.8,
-        "note": "PE: the Luzern-Interlaken Express of the Zentralbahn over the Brünig pass, a metre-gauge line with rack sections"
-      }
-    },
-    {
-      "from": "paris",
-      "to": "zurich",
-      "hours": 4.1,
-      "status": "matches",
-      "source": {
-        "url": "https://www.seat61.com/international-trains/trains-from-Paris.htm",
-        "retrieved": "2026-12-21",
-        "pageStated": "Trains from Paris to other European cities, 2027 times & tickets; \"Information current for 2027\"",
-        "quote": "TGV-Lyria high-speed trains link Paris Gare de Lyon with Geneva (3h11), Lausanne (3h45), Basel SBB (3h05) & Zurich HB (4h04).",
-        "hours": 4.07
-      },
-      "otherStatements": [
-        {
-          "url": "https://transport.opendata.ch/v1/connections?from=Z%C3%BCrich%20HB&to=Paris%20Gare%20de%20Lyon&date=2027-01-12&time=07:00&direct=1&limit=6",
-          "retrieved": "2026-12-21",
-          "kind": "timetable query",
-          "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
-          "quote": "TGV 9210 (SBB), Zürich HB dep 2027-01-12T09:34:00+0100, Paris Gare de Lyon arr 2027-01-12T13:38:00+0100, direct",
-          "hours": 4.07
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/TGV_Lyria",
-          "revision": 1390844444,
-          "revisionTime": "2026-12-11T05:19:33Z",
-          "retrieved": "2026-12-21",
-          "quote": "6 round trips per day; travel time 4 h 4 min from Zürich and 3 h 4 min from Basel",
-          "hours": 4.07
-        },
-        {
-          "url": "https://www.seat61.com/Switzerland.htm",
-          "retrieved": "2026-12-21",
-          "pageStated": "London to Switzerland by train, 2027 times & tickets",
-          "quote": "take a TGV-Lyria high-speed train from Paris to Geneva in 3h05, Lausanne in 3h39, Basel in 3h03 or Zurich in 4h03",
-          "hours": 4.05
-        }
-      ]
-    },
-    {
-      "from": "paris",
-      "to": "geneva",
-      "hours": 3.2,
-      "status": "matches",
-      "source": {
-        "url": "https://www.seat61.com/international-trains/trains-from-Paris.htm",
-        "retrieved": "2026-12-21",
-        "pageStated": "Trains from Paris to other European cities, 2027 times & tickets; \"Information current for 2027\"",
-        "quote": "TGV-Lyria high-speed trains link Paris Gare de Lyon with Geneva (3h11), Lausanne (3h45), Basel SBB (3h05) & Zurich HB (4h04).",
-        "hours": 3.18
-      },
-      "otherStatements": [
-        {
-          "url": "https://transport.opendata.ch/v1/connections?from=Gen%C3%A8ve&to=Paris%20Gare%20de%20Lyon&date=2027-01-12&time=07:00&direct=1&limit=6",
-          "retrieved": "2026-12-21",
-          "kind": "timetable query",
-          "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
-          "quote": "TGV 9768 (SBB), Genève dep 2027-01-12T10:27:00+0100, Paris Gare de Lyon arr 2027-01-12T13:42:00+0100, direct",
-          "hours": 3.25
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/TGV_Lyria",
-          "revision": 1390844444,
-          "revisionTime": "2026-12-11T05:19:33Z",
-          "retrieved": "2026-12-21",
-          "quote": "Travel time between Paris and Geneva reduced by 30 minutes, to 3 hours and 5 minutes",
-          "hours": 3.08
-        },
-        {
-          "url": "https://www.seat61.com/Switzerland.htm",
-          "retrieved": "2026-12-21",
-          "pageStated": "London to Switzerland by train, 2027 times & tickets",
-          "quote": "take a TGV-Lyria high-speed train from Paris to Geneva in 3h05, Lausanne in 3h39, Basel in 3h03 or Zurich in 4h03",
-          "hours": 3.08
-        }
-      ]
-    },
-    {
-      "from": "milan",
-      "to": "zurich",
-      "hours": 3.3,
-      "status": "matches",
-      "source": {
-        "url": "https://www.seat61.com/international-trains/trains-from-Milan.htm",
-        "retrieved": "2026-12-21",
-        "pageStated": "Trains from Milan to other European cities, 2027 times & tickets; \"Information current for 2027\"",
-        "quote": "Milan to Zurich takes just 3h17.",
-        "hours": 3.28
-      },
-      "otherStatements": [
-        {
-          "url": "https://www.seat61.com/international-trains/trains-from-Milan.htm",
-          "retrieved": "2026-12-21",
-          "pageStated": "Trains from Milan to other European cities, 2027 times & tickets; \"Information current for 2027\"",
-          "quote": "travel from Milan to Zurich by Eurocity train, leaving Milan Centrale at 19:09, arriving Zurich HB 22:27.",
-          "hours": 3.3
-        },
-        {
-          "url": "https://en.wikivoyage.org/wiki/Switzerland",
-          "revision": 5449851,
-          "revisionTime": "2026-12-06T12:04:51Z",
-          "retrieved": "2026-12-21",
-          "quote": "Examples of travel time: Milan-Bern 3 hr 12 min, -Basel 4 hr, -Geneva 4 hr, -Zurich 3 hr 36 min",
-          "hours": 3.6
-        },
-        {
-          "url": "https://transport.opendata.ch/v1/connections?from=Z%C3%BCrich%20HB&to=Milano%20Centrale&date=2027-01-12&time=10:00&direct=1&limit=6",
-          "retrieved": "2026-12-21",
-          "kind": "timetable query",
-          "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
-          "quote": "EC 23 (SBB), Zürich HB dep 2027-01-12T10:33:00+0100, Milano Centrale arr 2027-01-12T14:51:00+0100, direct",
-          "hours": 4.3,
-          "disagrees": true,
-          "note": "On that day the other Eurocity trains end at Lugano and the timetable offers a change there (4 h 11 min to 4 h 43 min), so trackwork appears to slow the Gotthard route that day; not the regular service the link stands for."
-        }
-      ]
-    },
-    {
-      "from": "munich",
-      "to": "zurich",
-      "hours": 3.5,
-      "status": "matches",
-      "source": {
-        "url": "https://en.wikivoyage.org/wiki/Munich",
-        "revision": 5443379,
-        "revisionTime": "2026-11-28T19:02:37Z",
-        "retrieved": "2026-12-21",
-        "quote": "Zürich (3 hr 30 min) four a day via Winterthur, St Gallen, Bregenz and Memmingen.",
-        "hours": 3.5,
-        "note": "listed under \"International direct trains run to Munich from\""
-      },
-      "otherStatements": [
-        {
-          "url": "https://www.seat61.com/international-trains/trains-from-Munich.htm",
-          "retrieved": "2026-12-21",
-          "pageStated": "Trains from Munich to other European cities, 2027 times & tickets; \"Information current for 2027\"",
-          "quote": "Munich-Zurich frequency was doubled in 2020 to 6 trains a day each way & journey time cut to 4 hours. In 2021, journey time was further cut to 3h30.",
-          "hours": 3.5
-        },
-        {
-          "url": "https://en.wikivoyage.org/wiki/Switzerland",
-          "revision": 5449851,
-          "revisionTime": "2026-12-06T12:04:51Z",
-          "retrieved": "2026-12-21",
-          "quote": "Regular EuroCity (EC) trains between Zurich and Munich, travel time 4 hr",
-          "hours": 4,
-          "disagrees": true,
-          "note": "the time before 2021 (Seat61, above)"
-        }
-      ]
-    },
-    {
-      "from": "frankfurt",
-      "to": "zurich",
-      "hours": 3.9,
-      "status": "matches",
-      "source": {
-        "url": "https://www.seat61.com/international-trains/trains-from-Frankfurt.htm",
-        "retrieved": "2026-12-21",
-        "pageStated": "Trains from Frankfurt to other European cities, 2027 times & tickets; \"Information current for 2027\"",
-        "quote": "Superb German ICE trains link Frankfurt (Main) Hbf with Basel SBB (2h58) at least every hour through the day, some go beyond Basel to Zurich HB (3h55), Bern (4h06) or Interlaken Ost (5h07).",
-        "hours": 3.92
-      },
-      "otherStatements": [
-        {
-          "url": "https://www.seat61.com/international-trains/trains-from-Frankfurt.htm",
-          "retrieved": "2026-12-21",
-          "pageStated": "Trains from Frankfurt to other European cities, 2027 times & tickets; \"Information current for 2027\"",
-          "quote": "travel from Frankfurt to Zurich by ICE, leaving Frankfurt (Main) Hbf at 14:50, arriving Zurich HB 19:00. This is the last direct train",
-          "hours": 4.17
-        },
-        {
-          "url": "https://en.wikivoyage.org/wiki/Switzerland",
-          "revision": 5449851,
-          "revisionTime": "2026-12-06T12:04:51Z",
-          "retrieved": "2026-12-21",
-          "quote": "Frankfurt a.M. Hbf-Berne 4 hr, -Interlaken 5 hr, -Zurich 4 hr",
-          "hours": 4
-        }
-      ]
-    },
-    {
-      "from": "vienna",
-      "to": "zurich",
-      "hours": 7.9,
-      "status": "matches",
-      "source": {
-        "url": "https://www.seat61.com/international-trains/trains-from-Vienna.htm",
-        "retrieved": "2026-12-21",
-        "pageStated": "Trains from Vienna to other European cities, 2027 times & tickets; \"Information current for 2027\"",
-        "quote": "Railjets leave Vienna Hbf for Zurich HB at 05:28, 07:28, 09:28, 13:28 & 15:28, journey time 7h52",
-        "hours": 7.87,
-        "note": "The page adds that departures from 8 February to 9 July take 9h52 because of trackwork (that sentence says 2026; the page is current for 2027 and elsewhere gives the same dates as 2027); not modelled."
-      },
-      "otherStatements": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Switzerland",
-          "revision": 5449851,
-          "revisionTime": "2026-12-06T12:04:51Z",
-          "retrieved": "2026-12-21",
-          "quote": "Regular RailJet (RJ) trains between Zurich and Innsbruck (3½ hr), Salzburg (5½ hr), Vienna (8 hr) in Austria",
-          "hours": 8
-        }
-      ]
+ "description": "Where each train time in backend/src/engine/rail.ts (RAIL_LINKS) was checked: for each direct service, the published journey time it was compared with. Not read by the validators; it is the citation record.",
+ "retrieved": "2026-12-21",
+ "method": [
+  "Sources: the English Wikivoyage pages of both cities (their \"Get in / By train\" sections) and of the country rail-travel guides, English Wikipedia articles on the lines and services, and, for the links those left open, the German, Italian, French, Dutch and Spanish Wikivoyage city pages, read as wikitext through the MediaWiki API, one request at a time. revision is the page revision read; quote is the statement as it appears there, with link and flag markup removed.",
+  "The figure compared (source) is the most specific published statement of the fastest regular direct service: a stated minimum or fastest time first, then a single figure, then the fast end of a range. Other statements found are listed under otherStatements, including those that disagree (disagrees: true), which are usually slower stopping services or older timetables.",
+  "A link matches when its hours are within 15 minutes or 10% of the source figure, whichever is larger. Otherwise the source wins: the link is set to the source figure, rounded to the tenth of an hour, and the old value is kept as previousHours.",
+  "Wikivoyage is a travel guide and Wikipedia an encyclopedia, not operator timetables, and some statements are years old (see revisionTime, and dated where the text gives a year). A match means the time agrees with a published, citable statement, not that it is today's timetable.",
+  "A link with no published time found is unverified, with the reason. Results that use one say so: structuredContent.dataQuality.railTimesVerified is false for them (see data/SCHEMA.md, \"Rail timetable\").",
+  "Second pass (r14): the four links left unverified were read on Seat61 (https://www.seat61.com/), whose pages state that their information is current for 2027, one request per page about 1.3 s apart with a descriptive User-Agent. Seat61 is a travel-advice site, not an operator timetable; where a figure is worked out from its timetable rather than stated, the record says derived. Madrid-Lisbon is a rail trip with changes via Badajoz, not a through train; see its entry.",
+  "Third pass (r15, 2026-12-21): twelve links added with the new cities Hiroshima, Nara, Kanazawa, Hakone, Naples, Valencia and Granada, and the Tsuruga hub (where the Hokuriku Shinkansen from Kanazawa meets the Thunderbird to Kyoto and Osaka). Each is sourced the same way, from the English Wikivoyage page of one of the two cities or English Wikipedia, read as wikitext through the MediaWiki API at the stated revision; Kanazawa-Tsuruga is derived (the difference of two stated Tokyo times on the same line), as the record says. Milan, a hub until then, became a destination; its links are unchanged.",
+  "Fourth pass (r19, 2026-12-22): thirteen links added with the first Swiss cities, Zurich, Lucerne, Bern, Interlaken and Geneva. The six international ones (Paris-Zurich, Paris-Geneva, Milan-Zurich, Munich-Zurich, Frankfurt-Zurich, Vienna-Zurich) and Zurich-Geneva and Bern-Interlaken are sourced as before, from Seat61 (pages current for 2027) or English Wikivoyage at the stated revision. For the other five Swiss links (Zurich-Bern, Zurich-Lucerne, Bern-Geneva, Bern-Lucerne, Lucerne-Interlaken) no guide or encyclopedia states a time, so the source is the timetable itself: the fastest direct train in the official Swiss timetable for Tuesday 12 January 2027, as returned by transport.opendata.ch (Opendata.ch), a public API that serves that timetable through search.ch (kind: timetable query; the URL is the exact request, the quote the train, departure and arrival it returned). It is a timetable, not SBB's own page; a weekday in January can carry engineering works (see Milan-Zurich), so the same query is listed beside the guide figures as a cross-check where it returned a direct train.",
+  "Fifth pass (r19, 2026-12-22): twenty-five links added with the second Swiss cities Basel, Lausanne, Lugano and Zermatt and the Visp hub. The Swiss domestic and cross-border links (Basle hub links to Zurich, Bern, Lucerne, Interlaken, Lausanne and Lugano; Lausanne-Geneva and Lausanne-Bern; Zurich-Lausanne; Zurich-Interlaken and Geneva-Lucerne direct; Zurich-Lugano and Lucerne-Lugano; Lugano-Milan; Zermatt-Visp and Visp to Bern, Basel, Zurich and Geneva) are timed from the 2027 Swiss timetable as before: the fastest direct train on Tuesday 12 January 2027 via transport.opendata.ch (kind: timetable query, exact request cited). Paris-Basel, Paris-Lausanne, Frankfurt-Basel, Milan-Basel and Milan-Geneva are from Seat61's pages current for 2027 (Milan-Geneva derived from the stated 17:09 departure and 21:31 arrival); Milan-Bern from English Wikivoyage (Switzerland, revision 5449851). For Milan-Geneva and Milan-Bern the timetable query on 12 January, 19 January and 9 February 2027 found no direct train; the guide statements are kept and the disagreement is recorded. Zurich-Interlaken (direct IC 81) and Geneva-Lucerne (direct IR 15) were added so those trips no longer route through Bern with the 45-minute change allowance."
+ ],
+ "summary": {
+  "links": 109,
+  "matches": 105,
+  "corrected": 4,
+  "unverified": 0
+ },
+ "links": [
+  {
+   "from": "tokyo",
+   "to": "kyoto",
+   "hours": 2.2,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Kyoto",
+    "revision": 5463478,
+    "revisionTime": "2026-12-18T12:17:31Z",
+    "retrieved": "2026-12-21",
+    "quote": "Nozomi trains take approximately 2 hr 15 min to Kyoto",
+    "hours": 2.25
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Kyoto",
+     "revision": 5463478,
+     "revisionTime": "2026-12-18T12:17:31Z",
+     "retrieved": "2026-12-21",
+     "quote": "the more popular Tokaido Shinkansen (2 hr 10 min)",
+     "hours": 2.17
     }
-  ]
+   ]
+  },
+  {
+   "from": "tokyo",
+   "to": "osaka",
+   "hours": 2.5,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Osaka",
+    "revision": 5437423,
+    "revisionTime": "2026-11-22T10:43:43Z",
+    "retrieved": "2026-12-21",
+    "quote": "From Tokyo, Nozomi (のぞみ) trains cover the one way ride in about 2 hr 15 min",
+    "hours": 2.25
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Osaka",
+     "revision": 5437423,
+     "revisionTime": "2026-11-22T10:43:43Z",
+     "retrieved": "2026-12-21",
+     "quote": "compared to the more popular Tokaido Shinkansen (2 hr 30 min)",
+     "hours": 2.5
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/Tokyo",
+     "revision": 5450104,
+     "revisionTime": "2026-12-06T16:29:58Z",
+     "retrieved": "2026-12-21",
+     "quote": "2½ hours from Osaka",
+     "hours": 2.5
+    }
+   ]
+  },
+  {
+   "from": "kyoto",
+   "to": "osaka",
+   "hours": 0.5,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Osaka",
+    "revision": 5437423,
+    "revisionTime": "2026-11-22T10:43:43Z",
+    "retrieved": "2026-12-21",
+    "quote": "Kyoto (30 minutes)",
+    "hours": 0.5
+   }
+  },
+  {
+   "from": "seoul",
+   "to": "busan",
+   "hours": 2.3,
+   "status": "corrected",
+   "previousHours": 2.7,
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/KTX",
+    "revision": 1392239986,
+    "revisionTime": "2026-12-18T14:54:03Z",
+    "retrieved": "2026-12-21",
+    "quote": "the minimum Seoul–Busan travel time reduced to 2 hours 18 minutes",
+    "hours": 2.3,
+    "dated": "from 1 November 2010"
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Busan",
+     "revision": 5450839,
+     "revisionTime": "2026-12-07T13:34:28Z",
+     "retrieved": "2026-12-21",
+     "quote": "The journey takes 120–150 min",
+     "hours": 2,
+     "range": [
+      2,
+      2.5
+     ]
+    }
+   ]
+  },
+  {
+   "from": "beijing",
+   "to": "shanghai",
+   "hours": 4.5,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/Beijing%E2%80%93Shanghai_high-speed_railway",
+    "revision": 1389836336,
+    "revisionTime": "2026-12-06T00:20:04Z",
+    "retrieved": "2026-12-21",
+    "quote": "about 4 hours 28 minutes on the fastest scheduled trains",
+    "hours": 4.47
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Beijing",
+     "revision": 5433792,
+     "revisionTime": "2026-11-18T11:24:36Z",
+     "retrieved": "2026-12-21",
+     "quote": "by high-speed train in approximately 4.5 hours",
+     "hours": 4.5
+    }
+   ]
+  },
+  {
+   "from": "edinburgh",
+   "to": "london",
+   "hours": 4.4,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Edinburgh",
+    "revision": 5462525,
+    "revisionTime": "2026-12-17T12:32:30Z",
+    "retrieved": "2026-12-21",
+    "quote": "the fastest taking 4 hr 20 min",
+    "hours": 4.33
+   }
+  },
+  {
+   "from": "london",
+   "to": "paris",
+   "hours": 2.3,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/Eurostar",
+    "revision": 1386173053,
+    "revisionTime": "2026-11-17T02:49:18Z",
+    "retrieved": "2026-12-21",
+    "quote": "the journey to Paris Nord reached its current travel time of 2 hours and 15 minutes",
+    "hours": 2.25
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/London",
+     "revision": 5451756,
+     "revisionTime": "2026-12-08T16:05:03Z",
+     "retrieved": "2026-12-21",
+     "quote": "Paris Nord (around 2 hr 15 min)",
+     "hours": 2.25
+    }
+   ]
+  },
+  {
+   "from": "london",
+   "to": "brussels",
+   "hours": 2,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Brussels",
+    "revision": 5396029,
+    "revisionTime": "2026-10-19T22:33:38Z",
+    "retrieved": "2026-12-21",
+    "quote": "London St. Pancras (1 hr 51 min)",
+    "hours": 1.85
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/London",
+     "revision": 5451756,
+     "revisionTime": "2026-12-08T16:05:03Z",
+     "retrieved": "2026-12-21",
+     "quote": "(around 1 hr 55 min)",
+     "hours": 1.92
+    }
+   ]
+  },
+  {
+   "from": "london",
+   "to": "amsterdam",
+   "hours": 4,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/Eurostar",
+    "revision": 1386173053,
+    "revisionTime": "2026-11-17T02:49:18Z",
+    "retrieved": "2026-12-21",
+    "quote": "direct services from London to Amsterdam (3h41)",
+    "hours": 3.68
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/London",
+     "revision": 5451756,
+     "revisionTime": "2026-12-08T16:05:03Z",
+     "retrieved": "2026-12-21",
+     "quote": "Amsterdam – 3 hr 40 min",
+     "hours": 3.67
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/London",
+     "revision": 5451756,
+     "revisionTime": "2026-12-08T16:05:03Z",
+     "retrieved": "2026-12-21",
+     "quote": "Amsterdam Centraal (around 4 hr)",
+     "hours": 4
+    }
+   ]
+  },
+  {
+   "from": "paris",
+   "to": "brussels",
+   "hours": 1.4,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/Thalys",
+    "revision": 1361756507,
+    "revisionTime": "2026-06-29T22:09:28Z",
+    "retrieved": "2026-12-21",
+    "quote": "were normally 1 hour and 22 minutes",
+    "hours": 1.37
+   }
+  },
+  {
+   "from": "paris",
+   "to": "amsterdam",
+   "hours": 3.3,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Rail_travel_in_France",
+    "revision": 5437608,
+    "revisionTime": "2026-11-22T14:16:39Z",
+    "retrieved": "2026-12-21",
+    "quote": "Amsterdam Centraal (3.5 hours",
+    "hours": 3.5
+   }
+  },
+  {
+   "from": "brussels",
+   "to": "amsterdam",
+   "hours": 1.9,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Brussels",
+    "revision": 5396029,
+    "revisionTime": "2026-10-19T22:33:38Z",
+    "retrieved": "2026-12-21",
+    "quote": "Amsterdam Centraal (2 hr)",
+    "hours": 2
+   }
+  },
+  {
+   "from": "brussels",
+   "to": "frankfurt",
+   "hours": 3,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Brussels",
+    "revision": 5396029,
+    "revisionTime": "2026-10-19T22:33:38Z",
+    "retrieved": "2026-12-21",
+    "quote": "German ICE trains connect Brussels seven times a day to Cologne (2 hr) and Frankfurt (3 hr)",
+    "hours": 3
+   }
+  },
+  {
+   "from": "paris",
+   "to": "frankfurt",
+   "hours": 3.8,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/LGV_Est",
+    "revision": 1386068222,
+    "revisionTime": "2026-11-16T19:06:32Z",
+    "retrieved": "2026-12-21",
+    "quote": "| Paris || Frankfurt || 6h 15 || 3h 50 || 3h 40",
+    "hours": 3.67,
+    "note": "journey-time table, second phase"
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Rail_travel_in_Germany",
+     "revision": 5458459,
+     "revisionTime": "2026-12-13T14:28:42Z",
+     "retrieved": "2026-12-21",
+     "quote": "The train journey from Frankfurt to Paris (320 km/h) using the ICE will take about four hours",
+     "hours": 4
+    }
+   ]
+  },
+  {
+   "from": "paris",
+   "to": "munich",
+   "hours": 5.7,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Munich",
+    "revision": 5443379,
+    "revisionTime": "2026-11-28T19:02:37Z",
+    "retrieved": "2026-12-21",
+    "quote": "Paris (6 hr) daily via Strasbourg, Karlsruhe, Stuttgart and Ulm",
+    "hours": 6
+   }
+  },
+  {
+   "from": "frankfurt",
+   "to": "amsterdam",
+   "hours": 4,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Amsterdam",
+    "revision": 5456129,
+    "revisionTime": "2026-12-12T09:25:01Z",
+    "retrieved": "2026-12-21",
+    "quote": "Frankfurt (3 hr 46 min)",
+    "hours": 3.77
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Rail_travel_in_Germany",
+     "revision": 5458459,
+     "revisionTime": "2026-12-13T14:28:42Z",
+     "retrieved": "2026-12-21",
+     "quote": "The ICE brings you at 300 km/h top speed from Frankfurt (3.25 hr)",
+     "hours": 3.25,
+     "disagrees": true
+    }
+   ]
+  },
+  {
+   "from": "frankfurt",
+   "to": "munich",
+   "hours": 3.2,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Munich",
+    "revision": 5443379,
+    "revisionTime": "2026-11-28T19:02:37Z",
+    "retrieved": "2026-12-21",
+    "quote": "From Frankfurt city (3 hr 30 min) they run hourly",
+    "hours": 3.5
+   }
+  },
+  {
+   "from": "frankfurt",
+   "to": "hamburg",
+   "hours": 3.7,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Hamburg",
+    "revision": 5410580,
+    "revisionTime": "2026-10-30T14:27:02Z",
+    "retrieved": "2026-12-21",
+    "quote": "Frankfurt (4 hr by train)",
+    "hours": 4
+   }
+  },
+  {
+   "from": "frankfurt",
+   "to": "berlin",
+   "hours": 4.1,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/Intercity_Express",
+    "revision": 1386108598,
+    "revisionTime": "2026-11-17T00:06:40Z",
+    "retrieved": "2026-12-21",
+    "quote": "3:56<br />3:53",
+    "hours": 3.88,
+    "note": "ICE Sprinter table, Frankfurt (Main) Hbf to Berlin Hbf via Erfurt and Halle; the return runs are 3:52 and 3:54"
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Hanover%E2%80%93Berlin_high-speed_railway",
+     "revision": 1360922029,
+     "revisionTime": "2026-06-24T13:56:14Z",
+     "retrieved": "2026-12-21",
+     "quote": "the Berlin-Frankfurt time was reduced to an even four hours",
+     "hours": 4,
+     "dated": "1998"
+    }
+   ]
+  },
+  {
+   "from": "hamburg",
+   "to": "berlin",
+   "hours": 1.8,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Berlin",
+    "revision": 5461771,
+    "revisionTime": "2026-12-16T15:55:23Z",
+    "retrieved": "2026-12-21",
+    "quote": "is less than 2 hours away by ICE",
+    "hours": 2,
+    "upperBound": true
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Hamburg",
+     "revision": 5410580,
+     "revisionTime": "2026-10-30T14:27:02Z",
+     "retrieved": "2026-12-21",
+     "quote": "Berlin (3 hr 30 min by train)",
+     "hours": 3.5,
+     "disagrees": true
+    }
+   ]
+  },
+  {
+   "from": "hamburg",
+   "to": "amsterdam",
+   "hours": 5.3,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/international-trains/trains-from-Amsterdam.htm",
+    "retrieved": "2026-12-21",
+    "pageStated": "Trains from Amsterdam to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+    "quote": "You can travel from Amsterdam Centraal to Hamburg Hbf by train in as little as 5h15.",
+    "hours": 5.25
+   },
+   "otherStatements": [
+    {
+     "url": "https://www.seat61.com/international-trains/trains-from-Amsterdam.htm",
+     "retrieved": "2026-12-21",
+     "quote": "Leave Amsterdam Centraal 06:00, direct, arrive Hamburg Hbf 10:49.",
+     "hours": 4.8,
+     "disagrees": true,
+     "note": "A 2027 timetable of direct ICE trains that exist only because trackwork closes the Hannover-Berlin line and a handful of Amsterdam-Berlin trains are diverted via Hamburg throughout 2027, so not the regular service the link stands for. The page's own text says \"as little as 5h15\", which is the figure used; its sample timetable is faster than that (4 h 49 min direct) and the same trips with a change take 4 h 53 min to 6 h 38 min, so the 5h15 is the page's regular-service statement, not its fastest listed train."
+    },
+    {
+     "url": "https://www.seat61.com/international-trains/trains-from-Hamburg.htm",
+     "retrieved": "2026-12-21",
+     "quote": "Leave Hamburg Hbf 07:11, direct, arriving Amsterdam Centraal 11:58.",
+     "hours": 4.78,
+     "disagrees": true,
+     "note": "The same diverted 2027 direct trains, read in the other direction (\"throughout 2027\")."
+    }
+   ]
+  },
+  {
+   "from": "berlin",
+   "to": "amsterdam",
+   "hours": 6.2,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Amsterdam",
+    "revision": 5456129,
+    "revisionTime": "2026-12-12T09:25:01Z",
+    "retrieved": "2026-12-21",
+    "quote": "Berlin (5 hr 51 min)",
+    "hours": 5.85
+   }
+  },
+  {
+   "from": "hamburg",
+   "to": "copenhagen",
+   "hours": 4.8,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/Fehmarnbelt_tunnel",
+    "revision": 1392364345,
+    "revisionTime": "2026-12-19T09:09:23Z",
+    "retrieved": "2026-12-21",
+    "quote": "will shorten the rail journey from Hamburg to Copenhagen from four hours and 40 minutes",
+    "hours": 4.67
+   }
+  },
+  {
+   "from": "munich",
+   "to": "berlin",
+   "hours": 4,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/Berlin%E2%80%93Munich_high-speed_railway",
+    "revision": 1386101787,
+    "revisionTime": "2026-11-16T23:15:16Z",
+    "retrieved": "2026-12-21",
+    "quote": "currently 3 hours and 45 minutes",
+    "hours": 3.75
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Rail_travel_in_Germany",
+     "revision": 5458459,
+     "revisionTime": "2026-12-13T14:28:42Z",
+     "retrieved": "2026-12-21",
+     "quote": "an ICE Sprinter trip between Berlin and Munich takes just about 4 hours",
+     "hours": 4
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/Munich",
+     "revision": 5443379,
+     "revisionTime": "2026-11-28T19:02:37Z",
+     "retrieved": "2026-12-21",
+     "quote": "Trains from Berlin (4 hr 30 min) run hourly",
+     "hours": 4.5
+    }
+   ]
+  },
+  {
+   "from": "munich",
+   "to": "hamburg",
+   "hours": 5.6,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/Hanover%E2%80%93W%C3%BCrzburg_high-speed_railway",
+    "revision": 1384856030,
+    "revisionTime": "2026-11-10T11:51:03Z",
+    "retrieved": "2026-12-21",
+    "quote": "the travel time was just over 5:30 hours",
+    "hours": 5.5,
+    "note": "Hamburg–Munich, after the Nuremberg–Ingolstadt line opened"
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Rail_travel_in_Germany",
+     "revision": 5458459,
+     "revisionTime": "2026-12-13T14:28:42Z",
+     "retrieved": "2026-12-21",
+     "quote": "A train journey from Hamburg in the north to Munich in the south usually takes less than six hours",
+     "hours": 6,
+     "upperBound": true
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/Munich",
+     "revision": 5443379,
+     "revisionTime": "2026-11-28T19:02:37Z",
+     "retrieved": "2026-12-21",
+     "quote": "From Hamburg (6 hr 30 min) they run hourly",
+     "hours": 6.5,
+     "disagrees": true
+    }
+   ]
+  },
+  {
+   "from": "paris",
+   "to": "barcelona",
+   "hours": 6.6,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/Perpignan%E2%80%93Barcelona_high-speed_rail_line",
+    "revision": 1342423876,
+    "revisionTime": "2026-03-08T22:02:22Z",
+    "retrieved": "2026-12-21",
+    "quote": "Since December 2013, the journey time for the TGV Paris–Barcelona service has been 6 hours 25 minutes",
+    "hours": 6.42
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Barcelona",
+     "revision": 5459571,
+     "revisionTime": "2026-12-14T12:45:08Z",
+     "retrieved": "2026-12-21",
+     "quote": "two daily TGV services from Paris (travel time ~7 hr to Barcelona)",
+     "hours": 7
+    }
+   ]
+  },
+  {
+   "from": "barcelona",
+   "to": "madrid",
+   "hours": 2.7,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/Madrid%E2%80%93Barcelona_high-speed_rail_line",
+    "revision": 1368780546,
+    "revisionTime": "2026-08-11T02:05:57Z",
+    "retrieved": "2026-12-21",
+    "quote": "it connects the cities of Madrid and Barcelona in 2 hours 30 minutes",
+    "hours": 2.5
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Madrid",
+     "revision": 5463840,
+     "revisionTime": "2026-12-18T19:39:15Z",
+     "retrieved": "2026-12-21",
+     "quote": "Barcelona (2 hr 40 min)",
+     "hours": 2.67
+    }
+   ]
+  },
+  {
+   "from": "madrid",
+   "to": "seville",
+   "hours": 2.3,
+   "status": "corrected",
+   "previousHours": 2.6,
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Madrid",
+    "revision": 5463840,
+    "revisionTime": "2026-12-18T19:39:15Z",
+    "retrieved": "2026-12-21",
+    "quote": "Seville (2 hr 20 min)",
+    "hours": 2.33
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Seville",
+     "revision": 5446561,
+     "revisionTime": "2026-12-02T11:46:57Z",
+     "retrieved": "2026-12-21",
+     "quote": "taking 2 hr 40 min to Seville via Ciudad Real, Puertollano and Córdoba",
+     "hours": 2.67
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Madrid%E2%80%93Seville_high-speed_rail_line",
+     "revision": 1391734015,
+     "revisionTime": "2026-12-15T19:53:24Z",
+     "retrieved": "2026-12-21",
+     "quote": "travel time between Madrid and Seville was reduced down to 2 hours and 20 minutes",
+     "hours": 2.33,
+     "dated": "1994"
+    }
+   ]
+  },
+  {
+   "from": "barcelona",
+   "to": "seville",
+   "hours": 5.5,
+   "status": "matches",
+   "source": {
+    "url": "https://de.wikivoyage.org/wiki/Sevilla",
+    "revision": 1810137,
+    "revisionTime": "2026-10-12T08:59:29Z",
+    "retrieved": "2026-12-21",
+    "quote": "Zweimal pro Tag gibt es auch eine direkte AVE-Verbindung von Barcelona nach Sevilla (5½ Std.)",
+    "hours": 5.5,
+    "note": "German Wikivoyage; the English pages give no time"
+   },
+   "otherStatements": [
+    {
+     "url": "https://de.wikivoyage.org/wiki/Barcelona",
+     "revision": 1807272,
+     "revisionTime": "2026-10-02T13:07:30Z",
+     "retrieved": "2026-12-21",
+     "quote": "Von Sevilla (5½ Std.)",
+     "hours": 5.5
+    }
+   ]
+  },
+  {
+   "from": "madrid",
+   "to": "lisbon",
+   "hours": 10,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/trains-and-routes/madrid-to-lisbon-by-train.htm",
+    "retrieved": "2026-12-21",
+    "pageStated": "Madrid to Lisbon by train, \"Timetable 2027\"",
+    "quote": "Spanish time is 1 hour ahead of Portuguese time, all times shown above are local time.",
+    "hours": 9.15,
+    "derived": true,
+    "derivation": "Not a stated total: worked out from the page's timetable. Westbound, the 08:51 Madrid Atocha (Intercity to Badajoz, 13:38; Portuguese regional train Badajoz 14:09 to Entroncamento 15:55; Intercity Entroncamento 15:57 to Lisbon Santa Apolonia 17:00) takes 9 h 9 min once the one-hour difference is allowed for (17:00 Lisbon is 18:00 in Spain). Every connection on it is one the page calls recognised or comfortable."
+   },
+   "otherStatements": [
+    {
+     "url": "https://www.seat61.com/trains-and-routes/madrid-to-lisbon-by-train.htm",
+     "retrieved": "2026-12-21",
+     "quote": "Lisbon Santa Apolonia depart 12:30; Badajoz depart 17:38 (eastbound Intercity); Madrid Atocha Cercanias arrive 22:17",
+     "hours": 8.78,
+     "derived": true,
+     "note": "Eastbound, the 12:30 from Lisbon reaches Madrid Atocha at 22:17 (8 h 47 min, same allowance for the time difference), but only through an 8-minute connection at Badajoz that the page says is \"not guaranteed\"; so the link follows the westbound figure."
+    },
+    {
+     "url": "https://www.seat61.com/trains-and-routes/madrid-to-lisbon-by-train.htm",
+     "retrieved": "2026-12-21",
+     "quote": "Madrid Atocha Cercanias depart 10:55; Lisbon Santa Apolonia arrive 22:50",
+     "hours": 12.92,
+     "derived": true,
+     "note": "The slower westbound service (a Media Distancia and regional express train to Badajoz, then a wait there)."
+    },
+    {
+     "url": "https://www.seat61.com/Portugal.htm",
+     "retrieved": "2026-12-21",
+     "quote": "A fast Madrid-Lisbon daytime train may appear in 2027 or 2028 using new & rebuilt high-speed lines, but in the meantime there are just two cross-border routes between Spain & Portugal",
+     "note": "Confirms there is no through train: the link is a rail trip with two changes (Badajoz, Entroncamento; Merida on one service), and no bus is involved."
+    }
+   ],
+   "note": "The Sud Express stopped in March 2020 and no through Madrid-Lisbon train has replaced it; the link stands for the Badajoz route as a rail trip with changes, so the 45 minutes per change the planner adds elsewhere is not added again."
+  },
+  {
+   "from": "madrid",
+   "to": "vigo",
+   "hours": 4.3,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/Madrid%E2%80%93Galicia_high-speed_rail_line",
+    "revision": 1359824645,
+    "revisionTime": "2026-06-17T12:50:36Z",
+    "retrieved": "2026-12-21",
+    "quote": "journey times between Madrid and Vigo below 4 hours at 3h 57min",
+    "hours": 3.95,
+    "dated": "since 5 November 2024"
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Vigo",
+     "revision": 5434750,
+     "revisionTime": "2026-11-19T09:26:26Z",
+     "retrieved": "2026-12-21",
+     "quote": "Four trains a day are direct from Madrid Chamartin, taking 4 hours",
+     "hours": 4
+    }
+   ]
+  },
+  {
+   "from": "vigo",
+   "to": "porto",
+   "hours": 2.4,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Porto",
+    "revision": 5459377,
+    "revisionTime": "2026-12-14T09:41:45Z",
+    "retrieved": "2026-12-21",
+    "quote": "There are two daily trains that take about 2 hr 15 min",
+    "hours": 2.25
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Vigo",
+     "revision": 5434750,
+     "revisionTime": "2026-11-19T09:26:26Z",
+     "retrieved": "2026-12-21",
+     "quote": "These run twice a day, taking 2 hours 20 min",
+     "hours": 2.33
+    }
+   ]
+  },
+  {
+   "from": "lisbon",
+   "to": "porto",
+   "hours": 2.9,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Porto",
+    "revision": 5459377,
+    "revisionTime": "2026-12-14T09:41:45Z",
+    "retrieved": "2026-12-21",
+    "quote": "Lisbon to Porto - 2 hr 46 min (AP)",
+    "hours": 2.77
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Lisbon",
+     "revision": 5463699,
+     "revisionTime": "2026-12-18T16:18:04Z",
+     "retrieved": "2026-12-21",
+     "quote": "2 hr 45 min to Porto",
+     "hours": 2.75
+    }
+   ]
+  },
+  {
+   "from": "paris",
+   "to": "milan",
+   "hours": 7.2,
+   "status": "matches",
+   "source": {
+    "url": "https://it.wikivoyage.org/wiki/Parigi",
+    "revision": 940853,
+    "revisionTime": "2026-08-12T15:08:43Z",
+    "retrieved": "2026-12-21",
+    "quote": "Treni ad alta velocità TGV collegano Milano e Torino con Parigi con arrivo alla Gare de Lyon in circa 7 ore e mezza.",
+    "hours": 7.5,
+    "note": "Italian Wikivoyage; the English, German and French pages give no time (the German Paris page's 9 hours from Milan is by car)"
+   }
+  },
+  {
+   "from": "milan",
+   "to": "florence",
+   "hours": 1.9,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Florence",
+    "revision": 5447890,
+    "revisionTime": "2026-12-04T08:08:26Z",
+    "retrieved": "2026-12-21",
+    "quote": "Milan (1 hr 40 min)",
+    "hours": 1.67
+   }
+  },
+  {
+   "from": "milan",
+   "to": "venice",
+   "hours": 2.4,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Venice",
+    "revision": 5421501,
+    "revisionTime": "2026-11-06T10:56:47Z",
+    "retrieved": "2026-12-21",
+    "quote": "Freccia Bianca (White Arrow) trains to Milan leave Santa Lucia station frequently, duration of the trip is about 2 hr 35 min",
+    "hours": 2.58
+   }
+  },
+  {
+   "from": "milan",
+   "to": "rome",
+   "hours": 3.2,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/Rail_transport_in_Italy",
+    "revision": 1384023334,
+    "revisionTime": "2026-11-06T05:24:05Z",
+    "retrieved": "2026-12-21",
+    "quote": "(2h 55' without intermediate stops)",
+    "hours": 2.92
+   }
+  },
+  {
+   "from": "milan",
+   "to": "verona",
+   "hours": 1.2,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Verona",
+    "revision": 5421317,
+    "revisionTime": "2026-11-06T08:04:00Z",
+    "retrieved": "2026-12-21",
+    "quote": "The journey from Milan takes approx. 1:15 / 1:50",
+    "hours": 1.25
+   }
+  },
+  {
+   "from": "florence",
+   "to": "rome",
+   "hours": 1.5,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Florence",
+    "revision": 5447890,
+    "revisionTime": "2026-12-04T08:08:26Z",
+    "retrieved": "2026-12-21",
+    "quote": "Rome (90 min)",
+    "hours": 1.5
+   }
+  },
+  {
+   "from": "florence",
+   "to": "venice",
+   "hours": 2.1,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Florence",
+    "revision": 5447890,
+    "revisionTime": "2026-12-04T08:08:26Z",
+    "retrieved": "2026-12-21",
+    "quote": "Venice (2 hr)",
+    "hours": 2
+   }
+  },
+  {
+   "from": "verona",
+   "to": "venice",
+   "hours": 1.2,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Verona",
+    "revision": 5421317,
+    "revisionTime": "2026-11-06T08:04:00Z",
+    "retrieved": "2026-12-21",
+    "quote": "from Venice its 1:10 / 1:20",
+    "hours": 1.17
+   }
+  },
+  {
+   "from": "verona",
+   "to": "munich",
+   "hours": 5.4,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Verona",
+    "revision": 5421317,
+    "revisionTime": "2026-11-06T08:04:00Z",
+    "retrieved": "2026-12-21",
+    "quote": "The frequent international connection from Munich (every two hours) takes 5:30",
+    "hours": 5.5
+   }
+  },
+  {
+   "from": "verona",
+   "to": "florence",
+   "hours": 1.5,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/international-trains/trains-from-Florence.htm",
+    "retrieved": "2026-12-21",
+    "pageStated": "Trains from Florence to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+    "quote": "Leave Florence SMN 08:36, arriving Verona Porta Nuova 10:08.",
+    "hours": 1.53,
+    "note": "Frecciarossa."
+   },
+   "otherStatements": [
+    {
+     "url": "https://www.seat61.com/international-trains/trains-from-Munich.htm",
+     "retrieved": "2026-12-21",
+     "quote": "Leave Verona Porta Nuova at 07:53, arriving Florence SMN 09:24 & Rome Termini 11:14.",
+     "hours": 1.52
+    }
+   ]
+  },
+  {
+   "from": "verona",
+   "to": "rome",
+   "hours": 3.4,
+   "status": "corrected",
+   "previousHours": 3,
+   "source": {
+    "url": "https://www.seat61.com/international-trains/trains-from-Munich.htm",
+    "retrieved": "2026-12-21",
+    "pageStated": "Trains from Munich to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+    "quote": "Leave Verona Porta Nuova at 07:53, arriving Florence SMN 09:24 & Rome Termini 11:14.",
+    "hours": 3.35,
+    "note": "Frecciarossa, no change; 07:53 to 11:14 is 3 h 21 min."
+   },
+   "otherStatements": [
+    {
+     "url": "https://www.seat61.com/international-trains/trains-from-Munich.htm",
+     "retrieved": "2026-12-21",
+     "quote": "Leave Verona Porta Nuova at 08:52, arriving Florence SMN 10:24 & Rome Termini 12:13.",
+     "hours": 3.35
+    },
+    {
+     "url": "https://www.seat61.com/international-trains/trains-from-Munich.htm",
+     "retrieved": "2026-12-21",
+     "quote": "Leave Verona Porta Nuova at 06:52, arriving Florence SMN 08:24 & Rome Termini 10:21.",
+     "hours": 3.48
+    }
+   ]
+  },
+  {
+   "from": "rome",
+   "to": "venice",
+   "hours": 3.8,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Venice",
+    "revision": 5421501,
+    "revisionTime": "2026-11-06T10:56:47Z",
+    "retrieved": "2026-12-21",
+    "quote": "arriving in Rome 3 hr 50 min later",
+    "hours": 3.83
+   }
+  },
+  {
+   "from": "munich",
+   "to": "venice",
+   "hours": 9,
+   "status": "corrected",
+   "previousHours": 6.7,
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Munich",
+    "revision": 5443379,
+    "revisionTime": "2026-11-28T19:02:37Z",
+    "retrieved": "2026-12-21",
+    "quote": "Venice (9 hr) daily via Treviso, Udine, Villach and Salzburg",
+    "hours": 9,
+    "note": "listed under \"International direct trains run to Munich from\""
+   }
+  },
+  {
+   "from": "munich",
+   "to": "vienna",
+   "hours": 4,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Munich",
+    "revision": 5443379,
+    "revisionTime": "2026-11-28T19:02:37Z",
+    "retrieved": "2026-12-21",
+    "quote": "via Vienna (4 hr)",
+    "hours": 4
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Vienna",
+     "revision": 5450282,
+     "revisionTime": "2026-12-06T22:33:00Z",
+     "retrieved": "2026-12-21",
+     "quote": "Munich (4.5 hr) - every two hours",
+     "hours": 4.5
+    }
+   ]
+  },
+  {
+   "from": "munich",
+   "to": "prague",
+   "hours": 5.8,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Munich",
+    "revision": 5443379,
+    "revisionTime": "2026-11-28T19:02:37Z",
+    "retrieved": "2026-12-21",
+    "quote": "Prague (5 hr 30 min) every two hours via Plzen and Regensburg",
+    "hours": 5.5
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Prague",
+     "revision": 5464645,
+     "revisionTime": "2026-12-19T17:24:29Z",
+     "retrieved": "2026-12-21",
+     "quote": "Munich – 6 hr, 3 EC a day from each city",
+     "hours": 6
+    }
+   ]
+  },
+  {
+   "from": "munich",
+   "to": "budapest",
+   "hours": 7,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Budapest",
+    "revision": 5443464,
+    "revisionTime": "2026-11-28T21:58:36Z",
+    "retrieved": "2026-12-21",
+    "quote": "Munich: five direct trains (7 hr) from Budapest Keleti",
+    "hours": 7
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Munich",
+     "revision": 5443379,
+     "revisionTime": "2026-11-28T19:02:37Z",
+     "retrieved": "2026-12-21",
+     "quote": "Budapest (7 hr) every two hours",
+     "hours": 7
+    }
+   ]
+  },
+  {
+   "from": "vienna",
+   "to": "prague",
+   "hours": 4,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Prague",
+    "revision": 5464645,
+    "revisionTime": "2026-12-19T17:24:29Z",
+    "retrieved": "2026-12-21",
+    "quote": "Vienna – 4 hr, Railjet train every 2 hours",
+    "hours": 4
+   }
+  },
+  {
+   "from": "vienna",
+   "to": "budapest",
+   "hours": 2.7,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Budapest",
+    "revision": 5443464,
+    "revisionTime": "2026-11-28T21:58:36Z",
+    "retrieved": "2026-12-21",
+    "quote": "Vienna: direct trains every 1-2 hours (2:37 hr)",
+    "hours": 2.62
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Vienna",
+     "revision": 5450282,
+     "revisionTime": "2026-12-06T22:33:00Z",
+     "retrieved": "2026-12-21",
+     "quote": "Budapest (around 2 hr 40",
+     "hours": 2.67
+    }
+   ]
+  },
+  {
+   "from": "vienna",
+   "to": "venice",
+   "hours": 7,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Vienna",
+    "revision": 5450282,
+    "revisionTime": "2026-12-06T22:33:00Z",
+    "retrieved": "2026-12-21",
+    "quote": "(Railjet day train, twice daily, 7 hr 10 min)",
+    "hours": 7.17
+   }
+  },
+  {
+   "from": "prague",
+   "to": "budapest",
+   "hours": 6.7,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Budapest",
+    "revision": 5443464,
+    "revisionTime": "2026-11-28T21:58:36Z",
+    "retrieved": "2026-12-21",
+    "quote": "Prague: five direct daytime trains (6½ hr)",
+    "hours": 6.5
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Prague",
+     "revision": 5464645,
+     "revisionTime": "2026-12-19T17:24:29Z",
+     "retrieved": "2026-12-21",
+     "quote": "Budapest – 7 hr, 5 EC trains a day",
+     "hours": 7
+    }
+   ]
+  },
+  {
+   "from": "prague",
+   "to": "berlin",
+   "hours": 4.3,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Prague",
+    "revision": 5464645,
+    "revisionTime": "2026-12-19T17:24:29Z",
+    "retrieved": "2026-12-21",
+    "quote": "Berlin – 4½ hr, EC trains every 2 hours",
+    "hours": 4.5
+   }
+  },
+  {
+   "from": "copenhagen",
+   "to": "stockholm",
+   "hours": 5,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Stockholm",
+    "revision": 5466158,
+    "revisionTime": "2026-12-20T10:38:04Z",
+    "retrieved": "2026-12-21",
+    "quote": "Copenhagen (Denmark) (5 hr)",
+    "hours": 5
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Copenhagen",
+     "revision": 5462198,
+     "revisionTime": "2026-12-17T06:03:31Z",
+     "retrieved": "2026-12-21",
+     "quote": "operates up to seven X2000 express trains from Stockholm every day (five and a half hours)",
+     "hours": 5.5
+    }
+   ]
+  },
+  {
+   "from": "stockholm",
+   "to": "oslo",
+   "hours": 5.5,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Oslo",
+    "revision": 5462757,
+    "revisionTime": "2026-12-17T17:56:42Z",
+    "retrieved": "2026-12-21",
+    "quote": "From Stockholm there are up to five daily services, taking 5½ hours",
+    "hours": 5.5
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Stockholm",
+     "revision": 5466158,
+     "revisionTime": "2026-12-20T10:38:04Z",
+     "retrieved": "2026-12-21",
+     "quote": "Oslo (Norway) (4½-5 hr)",
+     "hours": 4.5,
+     "range": [
+      4.5,
+      5
+     ],
+     "disagrees": true
+    }
+   ]
+  },
+  {
+   "from": "ljubljana",
+   "to": "munich",
+   "hours": 6.3,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Ljubljana",
+    "revision": 5452821,
+    "revisionTime": "2026-12-09T20:02:06Z",
+    "retrieved": "2026-12-21",
+    "quote": "Trains from Munich take 6 hr 15 min",
+    "hours": 6.25
+   }
+  },
+  {
+   "from": "ljubljana",
+   "to": "vienna",
+   "hours": 6,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Vienna",
+    "revision": 5450282,
+    "revisionTime": "2026-12-06T22:33:00Z",
+    "retrieved": "2026-12-21",
+    "quote": "(EuroCity day train, once daily, 6 hr)",
+    "hours": 6
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Ljubljana",
+     "revision": 5452821,
+     "revisionTime": "2026-12-09T20:02:06Z",
+     "retrieved": "2026-12-21",
+     "quote": "Trains from Vienna take 6 or 7 hours",
+     "hours": 6
+    }
+   ]
+  },
+  {
+   "from": "ljubljana",
+   "to": "budapest",
+   "hours": 7.5,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Ljubljana",
+    "revision": 5452821,
+    "revisionTime": "2026-12-09T20:02:06Z",
+    "retrieved": "2026-12-21",
+    "quote": "Trains from Budapest run daily, taking 7 hr 30 min via Zidani Most",
+    "hours": 7.5
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Budapest",
+     "revision": 5443464,
+     "revisionTime": "2026-11-28T21:58:36Z",
+     "retrieved": "2026-12-21",
+     "quote": "Ljubljana: one direct train (8 hr) from Budapest Déli",
+     "hours": 8
+    }
+   ]
+  },
+  {
+   "from": "osaka",
+   "to": "hiroshima",
+   "hours": 1.3,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Hiroshima",
+    "revision": 5462942,
+    "revisionTime": "2026-12-18T00:08:45Z",
+    "retrieved": "2026-12-21",
+    "quote": "On the fastest Nozomi and Mizuho trains, it is 35 minutes from Okayama (¥6350) and 80–85 minutes from Shin-Osaka (¥10630).",
+    "hours": 1.33
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Osaka",
+     "revision": 5437423,
+     "revisionTime": "2026-11-22T10:43:43Z",
+     "retrieved": "2026-12-21",
+     "quote": "Nozomi trains run from Okayama (¥6,660, 45 min), Hiroshima (¥11,150, 80 min)",
+     "hours": 1.33
+    }
+   ]
+  },
+  {
+   "from": "kyoto",
+   "to": "nara",
+   "hours": 0.6,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Nara",
+    "revision": 5412288,
+    "revisionTime": "2026-10-31T17:20:51Z",
+    "retrieved": "2026-12-21",
+    "quote": "all-reserved tokkyū (特急) limited express trains leave Kyoto twice an hour, making the run to Nara in 35 minutes.",
+    "hours": 0.58
+   }
+  },
+  {
+   "from": "osaka",
+   "to": "nara",
+   "hours": 0.8,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Nara",
+    "revision": 5412288,
+    "revisionTime": "2026-10-31T17:20:51Z",
+    "retrieved": "2026-12-21",
+    "quote": "The run to Nara is 45 minutes from Osaka Station and 30 minutes from Tennōji",
+    "hours": 0.75
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Osaka",
+     "revision": 5437423,
+     "revisionTime": "2026-11-22T10:43:43Z",
+     "retrieved": "2026-12-21",
+     "quote": "one-day trips to nearby cities like Kyoto (30 minutes), Kobe (20 minutes), Nara (40 minutes)",
+     "hours": 0.67
+    }
+   ]
+  },
+  {
+   "from": "tokyo",
+   "to": "kanazawa",
+   "hours": 2.5,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Kanazawa",
+    "revision": 5452523,
+    "revisionTime": "2026-12-09T09:21:11Z",
+    "retrieved": "2026-12-21",
+    "quote": "The fastest services, called Kagayaki (かがやき), operate during the morning and evening hours, connecting Tokyo in about 2½ hours.",
+    "hours": 2.5
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Kanazawa",
+     "revision": 5452523,
+     "revisionTime": "2026-12-09T09:21:11Z",
+     "retrieved": "2026-12-21",
+     "quote": "The more frequent Hakutaka (はくたか) makes all stops north of Nagano, taking about 3 hours.",
+     "hours": 3.0,
+     "disagrees": true,
+     "note": "slower stopping service"
+    }
+   ]
+  },
+  {
+   "from": "kanazawa",
+   "to": "tsuruga",
+   "hours": 0.6,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/Hokuriku_Shinkansen",
+    "revision": 1389060278,
+    "revisionTime": "2026-12-01T16:03:18Z",
+    "retrieved": "2026-12-21",
+    "quote": "Travel time between Tokyo and Tsuruga is 3 hours 8 minutes",
+    "hours": 0.64,
+    "derived": true,
+    "derivation": "Not a stated time for this section: the fastest Tokyo-Tsuruga time (3 h 8 min, this article) less the fastest Tokyo-Kanazawa time (about 2 h 30 min, Wikivoyage Kanazawa revision 5452523) on the same Hokuriku Shinkansen trains, about 38 minutes."
+   },
+   "note": "Tsuruga is a hub, not a destination: since March 2024 the Hokuriku Shinkansen ends there and passengers for Kyoto and Osaka change to the Thunderbird (Wikivoyage Kanazawa: \"Connect at Tsuruga for the Thunderbird limited express services from Osaka and Kyoto\")"
+  },
+  {
+   "from": "kyoto",
+   "to": "tsuruga",
+   "hours": 1,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Tsuruga",
+    "revision": 4880465,
+    "revisionTime": "2024-05-14T02:40:22Z",
+    "retrieved": "2026-12-21",
+    "quote": "This JR train connects with Kyoto, 1 hr, and Osaka, 1 hr 20 min.",
+    "hours": 1.0
+   }
+  },
+  {
+   "from": "osaka",
+   "to": "tsuruga",
+   "hours": 1.3,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Tsuruga",
+    "revision": 4880465,
+    "revisionTime": "2024-05-14T02:40:22Z",
+    "retrieved": "2026-12-21",
+    "quote": "This JR train connects with Kyoto, 1 hr, and Osaka, 1 hr 20 min.",
+    "hours": 1.33
+   }
+  },
+  {
+   "from": "tokyo",
+   "to": "hakone",
+   "hours": 1.4,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Hakone",
+    "revision": 5403565,
+    "revisionTime": "2026-10-26T12:34:51Z",
+    "retrieved": "2026-12-21",
+    "quote": "The fastest trains on the Odakyu Line are the Hakone (はこね) and Super Hakone (スーパーはこね) Romancecar services, which run twice an hour for most of the day. The 85-90 min journey costs ¥2330.",
+    "hours": 1.42
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Hakone",
+     "revision": 5403565,
+     "revisionTime": "2026-10-26T12:34:51Z",
+     "retrieved": "2026-12-21",
+     "quote": "take a Tokaido Shinkansen all-stop Kodama (こだま) train from Tokyo to Odawara ... then transfer to the Hakone-Tozan Line for the run to Hakone-Yumoto ... With a good connection, the trip takes one hour.",
+     "hours": 1.0,
+     "disagrees": true,
+     "note": "with a change at Odawara, not a direct service"
+    }
+   ],
+   "note": "The Romancecar runs from Shinjuku, in Tokyo, to Hakone-Yumoto."
+  },
+  {
+   "from": "rome",
+   "to": "naples",
+   "hours": 1,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Rome",
+    "revision": 5438158,
+    "revisionTime": "2026-11-23T02:27:32Z",
+    "retrieved": "2026-12-21",
+    "quote": "Naples is 1 hour away by high speed train.",
+    "hours": 1.0
+   }
+  },
+  {
+   "from": "madrid",
+   "to": "valencia",
+   "hours": 1.6,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Valencia",
+    "revision": 5466416,
+    "revisionTime": "2026-12-20T19:15:21Z",
+    "retrieved": "2026-12-21",
+    "quote": "Valencia is connected with Madrid by AVE high-speed trains ... The journey takes approximately 1 hour 35 minutes.",
+    "hours": 1.58
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Madrid",
+     "revision": 5463840,
+     "revisionTime": "2026-12-18T19:39:15Z",
+     "retrieved": "2026-12-21",
+     "quote": "Frequent long-distance trains connect Madrid and ... Valencia (2 hr)",
+     "hours": 2.0,
+     "disagrees": true
+    }
+   ]
+  },
+  {
+   "from": "barcelona",
+   "to": "valencia",
+   "hours": 3,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Valencia",
+    "revision": 5466416,
+    "revisionTime": "2026-12-20T19:15:21Z",
+    "retrieved": "2026-12-21",
+    "quote": "The journey from Barcelona takes approximately 3 hours.",
+    "hours": 3.0
+   }
+  },
+  {
+   "from": "madrid",
+   "to": "granada",
+   "hours": 3.1,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/Antequera%E2%80%93Granada_high-speed_rail_line",
+    "revision": 1275177961,
+    "revisionTime": "2025-02-11T14:43:53Z",
+    "retrieved": "2026-12-21",
+    "quote": "The three times per day AVE service between Madrid Atocha and Granada covers the distance of 568 km in 3 h 5 min.",
+    "hours": 3.08
+   }
+  },
+  {
+   "from": "zurich",
+   "to": "bern",
+   "hours": 0.9,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Z%C3%BCrich%20HB&to=Bern&date=2027-01-12&time=07:00&direct=1&limit=6",
+    "retrieved": "2026-12-21",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "IC 81 (SBB), Zürich HB dep 2027-01-12T07:02:00+0100, Bern arr 2027-01-12T07:58:00+0100, direct",
+    "hours": 0.93
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mattstetten%E2%80%93Rothrist_new_line",
+     "revision": 1284771351,
+     "revisionTime": "2025-04-09T16:39:40Z",
+     "retrieved": "2026-12-21",
+     "quote": "The line has a maximum speed of 200 km/h and has reduced the travel time between major Swiss hubs of Bern, Basel and Zurich to under an hour",
+     "hours": 1,
+     "bound": "under an hour"
+    }
+   ]
+  },
+  {
+   "from": "zurich",
+   "to": "lucerne",
+   "hours": 0.7,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Z%C3%BCrich%20HB&to=Luzern&date=2027-01-12&time=07:00&direct=1&limit=6",
+    "retrieved": "2026-12-21",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "IR 70 (SBB), Zürich HB dep 2027-01-12T07:10:00+0100, Luzern arr 2027-01-12T07:51:00+0100, direct",
+    "hours": 0.68
+   }
+  },
+  {
+   "from": "zurich",
+   "to": "geneva",
+   "hours": 2.9,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/international-trains/trains-from-Vienna.htm",
+    "retrieved": "2026-12-21",
+    "pageStated": "Trains from Vienna to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+    "quote": "Step 2, travel from Zurich to Geneva by Swiss Intercity train, leaving Zurich HB at 09:32, arriving Geneva 12:25.",
+    "hours": 2.88
+   },
+   "otherStatements": [
+    {
+     "url": "https://transport.opendata.ch/v1/connections?from=Z%C3%BCrich%20HB&to=Gen%C3%A8ve&date=2027-01-12&time=07:00&direct=1&limit=6",
+     "retrieved": "2026-12-21",
+     "kind": "timetable query",
+     "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+     "quote": "IC 1 (SBB), Zürich HB dep 2027-01-12T07:32:00+0100, Genève arr 2027-01-12T10:25:00+0100, direct",
+     "hours": 2.88
+    },
+    {
+     "url": "https://de.wikivoyage.org/wiki/Genf",
+     "revision": 1803061,
+     "revisionTime": "2026-09-08T19:43:35Z",
+     "retrieved": "2026-12-21",
+     "quote": "Ein Flug innerhalb der Schweiz nach Genf wird nur ab Zürich (mit SWISS) angeboten, wobei die Verbindung mit dem Zug nur ca. 2:40 Stunden dauert.",
+     "hours": 2.67
+    }
+   ]
+  },
+  {
+   "from": "bern",
+   "to": "geneva",
+   "hours": 1.9,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Bern&to=Gen%C3%A8ve&date=2027-01-12&time=07:00&direct=1&limit=6",
+    "retrieved": "2026-12-21",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "IC 1 (SBB), Bern dep 2027-01-12T07:34:00+0100, Genève arr 2027-01-12T09:25:00+0100, direct",
+    "hours": 1.85
+   }
+  },
+  {
+   "from": "bern",
+   "to": "interlaken",
+   "hours": 0.9,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Switzerland",
+    "revision": 5449851,
+    "revisionTime": "2026-12-06T12:04:51Z",
+    "retrieved": "2026-12-21",
+    "quote": "or Interlaken Ost-Bern 52 min",
+    "hours": 0.87
+   },
+   "otherStatements": [
+    {
+     "url": "https://transport.opendata.ch/v1/connections?from=Bern&to=Interlaken%20Ost&date=2027-01-12&time=07:00&direct=1&limit=6",
+     "retrieved": "2026-12-21",
+     "kind": "timetable query",
+     "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+     "quote": "IC 61 (SBB), Bern dep 2027-01-12T08:34:00+0100, Interlaken Ost arr 2027-01-12T09:28:00+0100, direct",
+     "hours": 0.9
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/Interlaken",
+     "revision": 5436070,
+     "revisionTime": "2026-11-20T15:51:21Z",
+     "retrieved": "2026-12-21",
+     "quote": "Trains run every 30 min from Bern, taking just under an hour via Thun and Spiez to Interlaken West and Ost (east).",
+     "hours": 1,
+     "bound": "just under an hour"
+    },
+    {
+     "url": "https://de.wikivoyage.org/wiki/Bern",
+     "revision": 1806850,
+     "revisionTime": "2026-09-29T14:24:17Z",
+     "retrieved": "2026-12-21",
+     "quote": "Als Ausflüge von Bern aus bieten sich die zweisprachige Stadt Biel (30 min) oder der Bergort Interlaken (60 min), Thun (20 min) an.",
+     "hours": 1
+    }
+   ]
+  },
+  {
+   "from": "bern",
+   "to": "lucerne",
+   "hours": 1,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Bern&to=Luzern&date=2027-01-12&time=07:00&direct=1&limit=6",
+    "retrieved": "2026-12-21",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "IR 15 (SBB), Bern dep 2027-01-12T07:00:00+0100, Luzern arr 2027-01-12T08:01:00+0100, direct",
+    "hours": 1.02
+   }
+  },
+  {
+   "from": "lucerne",
+   "to": "interlaken",
+   "hours": 1.8,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Luzern&to=Interlaken%20Ost&date=2027-01-12&time=07:00&direct=1&limit=6",
+    "retrieved": "2026-12-21",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "PE 82 (ZB), Luzern dep 2027-01-12T07:06:00+0100, Interlaken Ost arr 2027-01-12T08:54:00+0100, direct",
+    "hours": 1.8,
+    "note": "PE: the Luzern-Interlaken Express of the Zentralbahn over the Brünig pass, a metre-gauge line with rack sections"
+   }
+  },
+  {
+   "from": "paris",
+   "to": "zurich",
+   "hours": 4.1,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/international-trains/trains-from-Paris.htm",
+    "retrieved": "2026-12-21",
+    "pageStated": "Trains from Paris to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+    "quote": "TGV-Lyria high-speed trains link Paris Gare de Lyon with Geneva (3h11), Lausanne (3h45), Basel SBB (3h05) & Zurich HB (4h04).",
+    "hours": 4.07
+   },
+   "otherStatements": [
+    {
+     "url": "https://transport.opendata.ch/v1/connections?from=Z%C3%BCrich%20HB&to=Paris%20Gare%20de%20Lyon&date=2027-01-12&time=07:00&direct=1&limit=6",
+     "retrieved": "2026-12-21",
+     "kind": "timetable query",
+     "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+     "quote": "TGV 9210 (SBB), Zürich HB dep 2027-01-12T09:34:00+0100, Paris Gare de Lyon arr 2027-01-12T13:38:00+0100, direct",
+     "hours": 4.07
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/TGV_Lyria",
+     "revision": 1390844444,
+     "revisionTime": "2026-12-11T05:19:33Z",
+     "retrieved": "2026-12-21",
+     "quote": "6 round trips per day; travel time 4 h 4 min from Zürich and 3 h 4 min from Basel",
+     "hours": 4.07
+    },
+    {
+     "url": "https://www.seat61.com/Switzerland.htm",
+     "retrieved": "2026-12-21",
+     "pageStated": "London to Switzerland by train, 2027 times & tickets",
+     "quote": "take a TGV-Lyria high-speed train from Paris to Geneva in 3h05, Lausanne in 3h39, Basel in 3h03 or Zurich in 4h03",
+     "hours": 4.05
+    }
+   ]
+  },
+  {
+   "from": "paris",
+   "to": "geneva",
+   "hours": 3.2,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/international-trains/trains-from-Paris.htm",
+    "retrieved": "2026-12-21",
+    "pageStated": "Trains from Paris to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+    "quote": "TGV-Lyria high-speed trains link Paris Gare de Lyon with Geneva (3h11), Lausanne (3h45), Basel SBB (3h05) & Zurich HB (4h04).",
+    "hours": 3.18
+   },
+   "otherStatements": [
+    {
+     "url": "https://transport.opendata.ch/v1/connections?from=Gen%C3%A8ve&to=Paris%20Gare%20de%20Lyon&date=2027-01-12&time=07:00&direct=1&limit=6",
+     "retrieved": "2026-12-21",
+     "kind": "timetable query",
+     "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+     "quote": "TGV 9768 (SBB), Genève dep 2027-01-12T10:27:00+0100, Paris Gare de Lyon arr 2027-01-12T13:42:00+0100, direct",
+     "hours": 3.25
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/TGV_Lyria",
+     "revision": 1390844444,
+     "revisionTime": "2026-12-11T05:19:33Z",
+     "retrieved": "2026-12-21",
+     "quote": "Travel time between Paris and Geneva reduced by 30 minutes, to 3 hours and 5 minutes",
+     "hours": 3.08
+    },
+    {
+     "url": "https://www.seat61.com/Switzerland.htm",
+     "retrieved": "2026-12-21",
+     "pageStated": "London to Switzerland by train, 2027 times & tickets",
+     "quote": "take a TGV-Lyria high-speed train from Paris to Geneva in 3h05, Lausanne in 3h39, Basel in 3h03 or Zurich in 4h03",
+     "hours": 3.08
+    }
+   ]
+  },
+  {
+   "from": "milan",
+   "to": "zurich",
+   "hours": 3.3,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/international-trains/trains-from-Milan.htm",
+    "retrieved": "2026-12-21",
+    "pageStated": "Trains from Milan to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+    "quote": "Milan to Zurich takes just 3h17.",
+    "hours": 3.28
+   },
+   "otherStatements": [
+    {
+     "url": "https://www.seat61.com/international-trains/trains-from-Milan.htm",
+     "retrieved": "2026-12-21",
+     "pageStated": "Trains from Milan to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+     "quote": "travel from Milan to Zurich by Eurocity train, leaving Milan Centrale at 19:09, arriving Zurich HB 22:27.",
+     "hours": 3.3
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/Switzerland",
+     "revision": 5449851,
+     "revisionTime": "2026-12-06T12:04:51Z",
+     "retrieved": "2026-12-21",
+     "quote": "Examples of travel time: Milan-Bern 3 hr 12 min, -Basel 4 hr, -Geneva 4 hr, -Zurich 3 hr 36 min",
+     "hours": 3.6
+    },
+    {
+     "url": "https://transport.opendata.ch/v1/connections?from=Z%C3%BCrich%20HB&to=Milano%20Centrale&date=2027-01-12&time=10:00&direct=1&limit=6",
+     "retrieved": "2026-12-21",
+     "kind": "timetable query",
+     "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+     "quote": "EC 23 (SBB), Zürich HB dep 2027-01-12T10:33:00+0100, Milano Centrale arr 2027-01-12T14:51:00+0100, direct",
+     "hours": 4.3,
+     "disagrees": true,
+     "note": "On that day the other Eurocity trains end at Lugano and the timetable offers a change there (4 h 11 min to 4 h 43 min), so trackwork appears to slow the Gotthard route that day; not the regular service the link stands for."
+    }
+   ]
+  },
+  {
+   "from": "munich",
+   "to": "zurich",
+   "hours": 3.5,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Munich",
+    "revision": 5443379,
+    "revisionTime": "2026-11-28T19:02:37Z",
+    "retrieved": "2026-12-21",
+    "quote": "Zürich (3 hr 30 min) four a day via Winterthur, St Gallen, Bregenz and Memmingen.",
+    "hours": 3.5,
+    "note": "listed under \"International direct trains run to Munich from\""
+   },
+   "otherStatements": [
+    {
+     "url": "https://www.seat61.com/international-trains/trains-from-Munich.htm",
+     "retrieved": "2026-12-21",
+     "pageStated": "Trains from Munich to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+     "quote": "Munich-Zurich frequency was doubled in 2020 to 6 trains a day each way & journey time cut to 4 hours. In 2021, journey time was further cut to 3h30.",
+     "hours": 3.5
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/Switzerland",
+     "revision": 5449851,
+     "revisionTime": "2026-12-06T12:04:51Z",
+     "retrieved": "2026-12-21",
+     "quote": "Regular EuroCity (EC) trains between Zurich and Munich, travel time 4 hr",
+     "hours": 4,
+     "disagrees": true,
+     "note": "the time before 2021 (Seat61, above)"
+    }
+   ]
+  },
+  {
+   "from": "frankfurt",
+   "to": "zurich",
+   "hours": 3.9,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/international-trains/trains-from-Frankfurt.htm",
+    "retrieved": "2026-12-21",
+    "pageStated": "Trains from Frankfurt to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+    "quote": "Superb German ICE trains link Frankfurt (Main) Hbf with Basel SBB (2h58) at least every hour through the day, some go beyond Basel to Zurich HB (3h55), Bern (4h06) or Interlaken Ost (5h07).",
+    "hours": 3.92
+   },
+   "otherStatements": [
+    {
+     "url": "https://www.seat61.com/international-trains/trains-from-Frankfurt.htm",
+     "retrieved": "2026-12-21",
+     "pageStated": "Trains from Frankfurt to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+     "quote": "travel from Frankfurt to Zurich by ICE, leaving Frankfurt (Main) Hbf at 14:50, arriving Zurich HB 19:00. This is the last direct train",
+     "hours": 4.17
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/Switzerland",
+     "revision": 5449851,
+     "revisionTime": "2026-12-06T12:04:51Z",
+     "retrieved": "2026-12-21",
+     "quote": "Frankfurt a.M. Hbf-Berne 4 hr, -Interlaken 5 hr, -Zurich 4 hr",
+     "hours": 4
+    }
+   ]
+  },
+  {
+   "from": "vienna",
+   "to": "zurich",
+   "hours": 7.9,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/international-trains/trains-from-Vienna.htm",
+    "retrieved": "2026-12-21",
+    "pageStated": "Trains from Vienna to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+    "quote": "Railjets leave Vienna Hbf for Zurich HB at 05:28, 07:28, 09:28, 13:28 & 15:28, journey time 7h52",
+    "hours": 7.87,
+    "note": "The page adds that departures from 8 February to 9 July take 9h52 because of trackwork (that sentence says 2026; the page is current for 2027 and elsewhere gives the same dates as 2027); not modelled."
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Switzerland",
+     "revision": 5449851,
+     "revisionTime": "2026-12-06T12:04:51Z",
+     "retrieved": "2026-12-21",
+     "quote": "Regular RailJet (RJ) trains between Zurich and Innsbruck (3½ hr), Salzburg (5½ hr), Vienna (8 hr) in Austria",
+     "hours": 8
+    }
+   ]
+  },
+  {
+   "from": "zurich",
+   "to": "basel",
+   "hours": 0.9,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Z%C3%BCrich%20HB&to=Basel%20SBB&date=2027-01-12&time=07:00&direct=1&limit=6",
+    "retrieved": "2026-12-22",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "IC 3 (SBB), Zürich HB dep 2027-01-12T07:34:00+0100, Basel SBB arr 2027-01-12T08:26:00+0100, direct",
+    "hours": 0.87
+   }
+  },
+  {
+   "from": "basel",
+   "to": "bern",
+   "hours": 0.9,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Basel%20SBB&to=Bern&date=2027-01-12&time=07:00&direct=1&limit=6",
+    "retrieved": "2026-12-22",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "IC 61 (SBB), Basel SBB dep 2027-01-12T07:30:00+0100, Bern arr 2027-01-12T08:26:00+0100, direct",
+    "hours": 0.93
+   }
+  },
+  {
+   "from": "basel",
+   "to": "lucerne",
+   "hours": 1.0,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Basel%20SBB&to=Luzern&date=2027-01-12&time=07:00&direct=1&limit=6",
+    "retrieved": "2026-12-22",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "IC 21 (SBB), Basel SBB dep 2027-01-12T07:04:00+0100, Luzern arr 2027-01-12T08:05:00+0100, direct",
+    "hours": 1.02
+   }
+  },
+  {
+   "from": "basel",
+   "to": "interlaken",
+   "hours": 2.0,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Basel%20SBB&to=Interlaken%20Ost&date=2027-01-12&time=07:00&direct=1&limit=6",
+    "retrieved": "2026-12-22",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "IC 61 (SBB), Basel SBB dep 2027-01-12T07:30:00+0100, Interlaken Ost arr 2027-01-12T09:28:00+0100, direct",
+    "hours": 1.97
+   }
+  },
+  {
+   "from": "basel",
+   "to": "lausanne",
+   "hours": 2.4,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Lausanne&to=Basel%20SBB&date=2027-01-12&time=07:00&direct=1&limit=6",
+    "retrieved": "2026-12-22",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "IC 51 (SBB), Lausanne dep 2027-01-12T07:04:00+0100, Basel SBB arr 2027-01-12T09:26:00+0100, direct",
+    "hours": 2.37
+   }
+  },
+  {
+   "from": "geneva",
+   "to": "lausanne",
+   "hours": 0.7,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Gen%C3%A8ve&to=Lausanne&date=2027-01-12&time=07:00&direct=1&limit=6",
+    "retrieved": "2026-12-22",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "IR 90 (SBB), Genève dep 2027-01-12T07:05:00+0100, Lausanne arr 2027-01-12T07:44:00+0100, direct",
+    "hours": 0.65
+   }
+  },
+  {
+   "from": "lausanne",
+   "to": "bern",
+   "hours": 1.2,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Lausanne&to=Bern&date=2027-01-12&time=07:00&direct=1&limit=6",
+    "retrieved": "2026-12-22",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "IC 1 (SBB), Lausanne dep 2027-01-12T07:17:00+0100, Bern arr 2027-01-12T08:27:00+0100, direct",
+    "hours": 1.17
+   }
+  },
+  {
+   "from": "zurich",
+   "to": "lausanne",
+   "hours": 2.2,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Z%C3%BCrich%20HB&to=Lausanne&date=2027-01-12&time=07:00&direct=1&limit=6",
+    "retrieved": "2026-12-22",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "IC 1 (SBB), Zürich HB dep 2027-01-12T07:32:00+0100, Lausanne arr 2027-01-12T09:43:00+0100, direct",
+    "hours": 2.18
+   }
+  },
+  {
+   "from": "zurich",
+   "to": "interlaken",
+   "hours": 2.0,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Z%C3%BCrich%20HB&to=Interlaken%20Ost&date=2027-01-12&time=07:00&limit=6",
+    "retrieved": "2026-12-22",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; the fastest direct train on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "IC81 (SBB), Zürich HB dep 2027-01-12T07:02:00+0100, Interlaken Ost arr 2027-01-12T08:59:00+0100, direct",
+    "hours": 1.95
+   },
+   "otherStatements": [
+    {
+     "url": "https://transport.opendata.ch/v1/connections?from=Z%C3%BCrich%20HB&to=Interlaken%20Ost&date=2027-01-12&time=07:00&limit=6",
+     "retrieved": "2026-12-22",
+     "kind": "timetable query",
+     "pageStated": "same query",
+     "quote": "IC1 (SBB) Zürich HB 07:32 -> Bern, then IC61 Bern -> Interlaken Ost, arriving 09:28 (1h56, a change at Bern)",
+     "hours": 1.93,
+     "note": "the direct IC81 runs hourly and is the faster, change-free service; before this link the graph routed Zurich-Interlaken via Bern with the 45-minute change allowance"
+    }
+   ]
+  },
+  {
+   "from": "geneva",
+   "to": "lucerne",
+   "hours": 3.1,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Gen%C3%A8ve&to=Luzern&date=2027-01-12&time=07:00&limit=6",
+    "retrieved": "2026-12-22",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for connections on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "IR15 (SBB), Genève dep 2027-01-12T07:54:00+0100, Luzern arr 2027-01-12T11:01:00+0100, direct",
+    "hours": 3.12
+   }
+  },
+  {
+   "from": "zurich",
+   "to": "lugano",
+   "hours": 1.9,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Z%C3%BCrich%20HB&to=Lugano&date=2027-01-12&time=10:00&direct=1&limit=6",
+    "retrieved": "2026-12-22",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "EC 000151 (SBB), Zürich HB dep 2027-01-12T12:33:00+0100, Lugano arr 2027-01-12T14:28:00+0100, direct",
+    "hours": 1.92
+   }
+  },
+  {
+   "from": "lucerne",
+   "to": "lugano",
+   "hours": 2.5,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Luzern&to=Lugano&date=2027-01-12&time=07:00&direct=1&limit=6",
+    "retrieved": "2026-12-22",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "IC 21 (SBB), Luzern dep 2027-01-12T08:18:00+0100, Lugano arr 2027-01-12T10:48:00+0100, direct",
+    "hours": 2.5
+   }
+  },
+  {
+   "from": "lugano",
+   "to": "milan",
+   "hours": 1.3,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Lugano&to=Milano%20Centrale&date=2027-01-12&time=07:00&direct=1&limit=6",
+    "retrieved": "2026-12-22",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "RE 80 (SBB), Lugano dep 2027-01-12T07:00:00+0100, Milano Centrale arr 2027-01-12T08:16:00+0100, direct",
+    "hours": 1.27
+   }
+  },
+  {
+   "from": "lugano",
+   "to": "basel",
+   "hours": 2.9,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Lugano&to=Basel%20SBB&date=2027-01-12&time=10:00&direct=1&limit=6",
+    "retrieved": "2026-12-22",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "EC 000150 (SBB), Lugano dep 2027-01-12T12:30:00+0100, Basel SBB arr 2027-01-12T15:26:00+0100, direct",
+    "hours": 2.93
+   }
+  },
+  {
+   "from": "zermatt",
+   "to": "visp",
+   "hours": 1.2,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Zermatt&to=Visp&date=2027-01-12&time=07:00&direct=1&limit=6",
+    "retrieved": "2026-12-22",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "R 41 (MGB-bvz), Zermatt dep 2027-01-12T07:33:00+0100, Visp arr 2027-01-12T08:45:00+0100, direct",
+    "hours": 1.2
+   }
+  },
+  {
+   "from": "visp",
+   "to": "bern",
+   "hours": 1.0,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Visp&to=Bern&date=2027-01-12&time=07:00&direct=1&limit=6",
+    "retrieved": "2026-12-22",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "IC 6 (SBB), Visp dep 2027-01-12T07:27:00+0100, Bern arr 2027-01-12T08:25:00+0100, direct",
+    "hours": 0.97
+   }
+  },
+  {
+   "from": "visp",
+   "to": "basel",
+   "hours": 2.0,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Visp&to=Basel%20SBB&date=2027-01-12&time=07:00&direct=1&limit=6",
+    "retrieved": "2026-12-22",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "IC 6 (SBB), Visp dep 2027-01-12T07:27:00+0100, Basel SBB arr 2027-01-12T09:29:00+0100, direct",
+    "hours": 2.03
+   }
+  },
+  {
+   "from": "visp",
+   "to": "zurich",
+   "hours": 2.1,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Visp&to=Z%C3%BCrich%20HB&date=2027-01-12&time=07:00&direct=1&limit=6",
+    "retrieved": "2026-12-22",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "IC 8 (SBB), Visp dep 2027-01-12T08:54:00+0100, Zürich HB arr 2027-01-12T10:58:00+0100, direct",
+    "hours": 2.07
+   }
+  },
+  {
+   "from": "visp",
+   "to": "geneva",
+   "hours": 2.3,
+   "status": "matches",
+   "source": {
+    "url": "https://transport.opendata.ch/v1/connections?from=Visp&to=Gen%C3%A8ve&date=2027-01-12&time=07:00&direct=1&limit=6",
+    "retrieved": "2026-12-22",
+    "kind": "timetable query",
+    "pageStated": "transport.opendata.ch (Opendata.ch), a public API that serves the official Swiss public transport timetable through search.ch; asked for direct trains on Tuesday 12 January 2027 in the 2027 timetable year",
+    "quote": "IR 90 (SBB), Visp dep 2027-01-12T07:36:00+0100, Genève arr 2027-01-12T09:55:00+0100, direct",
+    "hours": 2.32
+   }
+  },
+  {
+   "from": "paris",
+   "to": "basel",
+   "hours": 3.1,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/international-trains/trains-from-Paris.htm",
+    "retrieved": "2026-12-22",
+    "pageStated": "Trains from Paris to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+    "quote": "TGV-Lyria high-speed trains link Paris Gare de Lyon with Geneva (3h11), Lausanne (3h45), Basel SBB (3h05) & Zurich HB (4h04).",
+    "hours": 3.08
+   },
+   "otherStatements": [
+    {
+     "url": "https://transport.opendata.ch/v1/connections?from=Paris%20Gare%20de%20Lyon&to=Basel%20SBB&date=2027-01-12&time=10:00&direct=1&limit=6",
+     "retrieved": "2026-12-22",
+     "kind": "timetable query",
+     "pageStated": "transport.opendata.ch (Opendata.ch); asked for direct trains on Tuesday 12 January 2027",
+     "quote": "TGV 009211 (SBB), Paris Gare de Lyon dep 2027-01-12T10:22:00+0100, Basel SBB arr 2027-01-12T13:26:00+0100, direct",
+     "hours": 3.07
+    },
+    {
+     "url": "https://www.seat61.com/Switzerland.htm",
+     "retrieved": "2026-12-21",
+     "pageStated": "Trains in Switzerland, 2027",
+     "quote": "take a TGV-Lyria high-speed train from Paris to Geneva in 3h05, Lausanne in 3h39, Basel in 3h03 or Zurich in 4h03",
+     "hours": 3.05
+    }
+   ]
+  },
+  {
+   "from": "paris",
+   "to": "lausanne",
+   "hours": 3.8,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/international-trains/trains-from-Paris.htm",
+    "retrieved": "2026-12-22",
+    "pageStated": "Trains from Paris to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+    "quote": "TGV-Lyria high-speed trains link Paris Gare de Lyon with Geneva (3h11), Lausanne (3h45), Basel SBB (3h05) & Zurich HB (4h04).",
+    "hours": 3.75
+   },
+   "otherStatements": [
+    {
+     "url": "https://transport.opendata.ch/v1/connections?from=Paris%20Gare%20de%20Lyon&to=Lausanne&date=2027-01-12&time=07:00&direct=1&limit=6",
+     "retrieved": "2026-12-22",
+     "kind": "timetable query",
+     "pageStated": "transport.opendata.ch (Opendata.ch); asked for direct trains on Tuesday 12 January 2027",
+     "quote": "TGV 612E (SNCF), Paris Gare de Lyon dep 2027-01-12T07:54:00+0100, Lausanne arr 2027-01-12T11:41:00+0100, direct",
+     "hours": 3.78
+    },
+    {
+     "url": "https://www.seat61.com/Switzerland.htm",
+     "retrieved": "2026-12-21",
+     "pageStated": "Trains in Switzerland, 2027",
+     "quote": "take a TGV-Lyria high-speed train from Paris to Geneva in 3h05, Lausanne in 3h39, Basel in 3h03 or Zurich in 4h03",
+     "hours": 3.65
+    }
+   ]
+  },
+  {
+   "from": "frankfurt",
+   "to": "basel",
+   "hours": 3.0,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/international-trains/trains-from-Frankfurt.htm",
+    "retrieved": "2026-12-22",
+    "pageStated": "Trains from Frankfurt to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+    "quote": "Superb German ICE trains link Frankfurt (Main) Hbf with Basel SBB (2h58) at least every hour through the day, some go beyond Basel to Zurich HB (3h55), Bern (4h06) or Interlaken Ost (5h07).",
+    "hours": 2.97
+   }
+  },
+  {
+   "from": "milan",
+   "to": "basel",
+   "hours": 4.3,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/international-trains/trains-from-Milan.htm",
+    "retrieved": "2026-12-22",
+    "pageStated": "Trains from Milan to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+    "quote": "Step 1, travel from Milan to Basel by Eurocity train. Departures from Milan Centrale are at 07:09, 10:09, 11:09, 15:09, 18:04 taking 4h20 to Basel SBB.",
+    "hours": 4.33
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Switzerland",
+     "revision": 5449851,
+     "revisionTime": "2026-12-06T12:04:51Z",
+     "retrieved": "2026-12-21",
+     "quote": "Examples of travel time: Milan-Bern 3 hr 12 min, -Basel 4 hr, -Geneva 4 hr, -Zurich 3 hr 36 min",
+     "hours": 4
+    }
+   ]
+  },
+  {
+   "from": "milan",
+   "to": "geneva",
+   "hours": 4.4,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/international-trains/trains-from-Milan.htm",
+    "retrieved": "2026-12-22",
+    "pageStated": "Trains from Milan to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+    "quote": "Day 1, travel from Milan to Geneva by Eurocity, leaving Milan Centrale at 17:09, arriving Geneva 21:31. ... Direct Eurocity trains link Milan Centrale with Geneva, Zurich, Basel, Lausanne, Bern, Montreux, Brig, Lugano.",
+    "hours": 4.37
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Switzerland",
+     "revision": 5449851,
+     "revisionTime": "2026-12-06T12:04:51Z",
+     "retrieved": "2026-12-21",
+     "quote": "Examples of travel time: Milan-Bern 3 hr 12 min, -Basel 4 hr, -Geneva 4 hr, -Zurich 3 hr 36 min",
+     "hours": 4
+    },
+    {
+     "url": "https://transport.opendata.ch/v1/connections?from=Gen%C3%A8ve&to=Milano%20Centrale&date=2027-01-12&time=07:00&limit=6",
+     "retrieved": "2026-12-22",
+     "kind": "timetable query",
+     "pageStated": "transport.opendata.ch (Opendata.ch); asked for connections on Tuesday 12 January 2027",
+     "quote": "No direct train found in the 2027 timetable on 12 January, 19 January or 9 February (the fastest change at Zurich, 6h41 on 9 February); the link keeps Seat61's stated direct Eurocity",
+     "disagrees": true,
+     "note": "a weekday in January can carry engineering works; Seat61's page is current for 2027"
+    }
+   ]
+  },
+  {
+   "from": "milan",
+   "to": "bern",
+   "hours": 3.2,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Switzerland",
+    "revision": 5449851,
+    "revisionTime": "2026-12-06T12:04:51Z",
+    "retrieved": "2026-12-21",
+    "quote": "Examples of travel time: Milan-Bern 3 hr 12 min, -Basel 4 hr, -Geneva 4 hr, -Zurich 3 hr 36 min",
+    "hours": 3.2
+   },
+   "otherStatements": [
+    {
+     "url": "https://www.seat61.com/international-trains/trains-from-Milan.htm",
+     "retrieved": "2026-12-22",
+     "pageStated": "Trains from Milan to other European cities, 2027 times & tickets; \"Information current for 2027\"",
+     "quote": "Direct Eurocity trains link Milan Centrale with Geneva, Zurich, Basel, Lausanne, Bern, Montreux, Brig, Lugano.",
+     "disagrees": false,
+     "note": "states the direct service, no time"
+    },
+    {
+     "url": "https://transport.opendata.ch/v1/connections?from=Bern&to=Milano%20Centrale&date=2027-01-12&time=07:00&limit=6",
+     "retrieved": "2026-12-22",
+     "kind": "timetable query",
+     "pageStated": "transport.opendata.ch (Opendata.ch); asked for connections on Tuesday 12 January 2027",
+     "quote": "No direct train found on 12 January, 19 January or 9 February 2027 (the fastest change at Zurich, 4h45 on 9 February)",
+     "disagrees": true,
+     "note": "Seat61 lists the direct Eurocity; the timetable queried carries works on those days"
+    }
+   ]
+  }
+ ]
 }

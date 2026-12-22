@@ -138,7 +138,7 @@ sight's price and closing days (the Wikivoyage listing and its last edit, `free 
 `estimate`). The first is `2026-12-21-new-cities.json` (see
 `logs/2026-12-21-r11-new-cities.md`). Validators do not read it; it is the citation record.
 `2026-12-21-r15-cities.json` does the same for the twenty cities added later that day (see
-`logs/2026-12-21-r15-cities.md`). `2026-12-21-r16-countries.json` does the same for the cities, each the first of its country, added after them (see `logs/2026-12-21-r16-countries.md`; it also records why a few sights were left out). `2026-12-21-r16-countries2.json` does the same for the 14 cities, each the first of its country, added after those (see `logs/2026-12-21-r16-countries2.md`). `2026-12-22-r19-swiss.json` does the same for the five Swiss cities (see `logs/2026-12-22-r19-swiss.md`). `2026-12-21-rail.json` does the same for the train times (see "Rail timetable" below); unlike the
+`logs/2026-12-21-r15-cities.md`). `2026-12-21-r16-countries.json` does the same for the cities, each the first of its country, added after them (see `logs/2026-12-21-r16-countries.md`; it also records why a few sights were left out). `2026-12-21-r16-countries2.json` does the same for the 14 cities, each the first of its country, added after those (see `logs/2026-12-21-r16-countries2.md`). `2026-12-22-r19-swiss.json` does the same for the five Swiss cities (see `logs/2026-12-22-r19-swiss.md`), and `2026-12-22-r19-swiss2.json` for the four added after them (Basel, Lausanne, Lugano, Zermatt; see `logs/2026-12-22-r19-swiss2.md`). `2026-12-21-rail.json` does the same for the train times (see "Rail timetable" below); unlike the
 others, a test (`backend/test/rail.test.ts`) holds the engine's rail graph to it.
 
 ## Rail timetable (in the engine, not in `data/`)
@@ -169,7 +169,15 @@ Frankfurt-Zurich, Vienna-Zurich and Zurich-Geneva from Seat61's 2027 pages or Wi
 from Wikivoyage, and the five domestic links no guide times (Zurich-Bern, Zurich-Lucerne, Bern-Geneva,
 Bern-Lucerne, Lucerne-Interlaken) from the official Swiss timetable itself: the fastest direct train on
 Tuesday 12 January 2027, as returned by the public API transport.opendata.ch (the record cites the exact
-request and the train it returned, `kind: "timetable query"`). 84 links in all. Four of the sources are Seat61's: Hamburg-Amsterdam
+request and the train it returned, `kind: "timetable query"`). Twenty-five more came later the same day
+with Basel, Lausanne, Lugano and Zermatt and the Visp hub: the Swiss links from the same 2027 timetable
+query (including Zurich-Interlaken, Geneva-Lucerne and Zurich-Lausanne direct, so those trips no longer
+change at Bern and pay the 45-minute allowance), Paris-Basel, Paris-Lausanne, Frankfurt-Basel,
+Milan-Basel and Milan-Geneva from Seat61's 2027 pages, and Milan-Bern from Wikivoyage. 109 links in all.
+The change time is still a flat 45 minutes per change (`CHANGE_HOURS`): no published source gives a
+typical wait per station, and a timetable query's layover belongs to one departure, so no per-station or
+per-link change time is stored. Direct links are the sourced way to keep a through train off the
+allowance. Four of the sources are Seat61's: Hamburg-Amsterdam
 (5.3 h against Seat61's "as little as 5h15"; its sample timetable shows direct trains at 4 h 49 min,
 which run only because of trackwork diversions throughout 2027, so they are recorded as disagreeing
 statements), Verona-Florence (1 h 32 min) and Verona-Rome (3 h 21 min, from the page's Frecciarossa
@@ -184,7 +192,7 @@ catch a train. Night trains, seasonal engineering works and cross-border fares a
 and Taiwan, Hong Kong and India have no rail graph.
 
 What the tools say about it: every result's `structuredContent.dataQuality` carries
-`railLinksVerified` and `railLinksTotal` (84 of 84), and its text ends with the same counts. A
+`railLinksVerified` and `railLinksTotal` (109 of 109), and its text ends with the same counts. A
 result with a trip (`plan_trip`, `export_trip`) also carries `trainTimes: { total, verified }`,
 counting each leg that quotes a train time (by train, or a train offered beside a flight), and
 `railTimesVerified` is `true` only when there is at least one and every one runs over sourced links;

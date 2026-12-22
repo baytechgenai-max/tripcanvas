@@ -1,0 +1,394 @@
+[
+  {
+    "id": "basel-minster",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Basel_Minster",
+    "note": "Wikipedia 'Basel Minster' gives 47.5567, 7.5922, about 5 m from the file point; Wikidata Q666479: cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "basel-town-hall",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Basel_Town_Hall",
+    "note": "Wikipedia 'Basel Town Hall' gives 47.5583, 7.5883, about 5 m from the file point; Wikidata Q688984: Rathaus; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "basel-kunstmuseum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Kunstmuseum_Basel",
+    "note": "Wikipedia 'Kunstmuseum Basel' gives 47.5542, 7.5942, about 5 m from the file point; Wikidata Q194626: art museum, memory institution, museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "basel-fondation-beyeler",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Beyeler_Foundation",
+    "note": "Wikipedia 'Beyeler Foundation' (Wikipedia redirects 'Fondation Beyeler' here) gives 47.5881, 7.6511, about 0 m from the file point; Wikidata Q673833: art museum, art collection; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "basel-museum-tinguely",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museum_Tinguely",
+    "note": "Wikipedia 'Museum Tinguely' gives 47.5592, 7.6122, about 5 m from the file point; Wikidata Q180904: art museum, memory institution, museum building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "basel-zoo-basel",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Zoo_Basel",
+    "note": "Wikipedia 'Zoo Basel' gives 47.5473, 7.5788, about 5 m from the file point; Wikidata Q220009: zoo; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "basel-historical-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Basel_Historical_Museum",
+    "note": "Wikipedia 'Basel Historical Museum' gives 47.5544, 7.5906, about 5 m from the file point; Wikidata Q386286: history museum, technology museum, memory institution; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "basel-augusta-raurica",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Augusta_Raurica",
+    "note": "Wikipedia 'Augusta Raurica' gives 47.5339, 7.7214, about 0 m from the file point; Wikidata Q610371: archaeological site, Roman city, thermae; Wikidata P625 is 105 m from the Wikipedia point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "basel-vitra-design-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Vitra_Design_Museum",
+    "note": "Wikipedia 'Vitra Design Museum' gives 47.6028, 7.6181, about 5 m from the file point; Wikidata Q700747: design museum, museum building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "basel-paper-mill",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Basel_Paper_Mill",
+    "note": "Wikipedia 'Basel Paper Mill' gives 47.555, 7.604, about 0 m from the file point; Wikidata Q594378: paper museum, technology museum, memory institution; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "basel-schaulager",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Schaulager",
+    "note": "Wikipedia 'Schaulager' gives 47.5283, 7.6103, about 5 m from the file point; Wikidata Q666572: art museum, art gallery, memory institution; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "basel-museum-of-cultures",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museum_of_Cultures_(Basel)",
+    "note": "Wikipedia 'Museum of Cultures (Basel)' gives 47.5572, 7.5908, about 5 m from the file point; Wikidata Q639818: ethnographic museum, memory institution; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "basel-goetheanum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Goetheanum",
+    "note": "Wikipedia 'Goetheanum' gives 47.4861, 7.6203, about 0 m from the file point; Wikidata Q659654: administrative building, multi-purpose hall, school building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "basel-antikenmuseum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Antikenmuseum_Basel_und_Sammlung_Ludwig",
+    "note": "Wikipedia 'Antikenmuseum Basel und Sammlung Ludwig' (Wikipedia redirects 'Antikenmuseum Basel' here) gives 47.5544, 7.5933, about 5 m from the file point; Wikidata Q576081: art museum, archaeological museum, memory institution; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lausanne-cathedral",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lausanne_Cathedral",
+    "note": "Wikipedia 'Lausanne Cathedral' gives 46.5225, 6.6356, about 5 m from the file point; Wikidata Q669544: cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lausanne-palais-de-rumine",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Palais_de_Rumine",
+    "note": "Wikipedia 'Palais de Rumine' gives 46.5236, 6.6339, about 0 m from the file point; Wikidata Q661033: built structure, palace; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lausanne-art-brut",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q2982900",
+    "note": "Wikidata Q2982900 (P625, for Wikipedia 'Collection de l'art brut') gives 46.5275, 6.6247, about 0 m from the file point; Wikidata Q2982900: art museum, memory institution, collection; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lausanne-olympic-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Olympic_Museum",
+    "note": "Wikipedia 'Olympic Museum' gives 46.5086, 6.6339, about 0 m from the file point; Wikidata Q598646: sports museum, memory institution, collection; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lausanne-photo-elysee",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q675261",
+    "note": "Wikidata Q675261 (P625, for Wikipedia 'Photo Élysée') gives 46.5182, 6.6241, about 5 m from the file point; Wikidata Q675261: art museum, memory institution, photography museum; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lausanne-mudac",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Design_and_Applied_Arts",
+    "note": "Wikipedia 'Museum of Contemporary Design and Applied Arts' (matched by a reviewed alias: 'Museum of Contemporary Design and Applied Arts') gives 46.5221, 6.6353, about 0 m from the file point; Wikidata Q3329765: art museum, memory institution, design museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lausanne-mcba",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Cantonal_Museum_of_Fine_Arts",
+    "note": "Wikipedia 'Cantonal Museum of Fine Arts' gives 46.518, 6.6254, about 5 m from the file point; Wikidata Q3329523: art museum, memory institution, collection; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lausanne-ouchy",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Ouchy",
+    "note": "Wikipedia 'Ouchy' gives 46.5071, 6.6268, about 5 m from the file point; Wikidata Q870499: city district, neighborhood; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "lausanne-saint-maire-castle",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Saint-Maire_Castle",
+    "note": "Wikipedia 'Saint-Maire Castle' gives 46.5249, 6.6357, about 5 m from the file point; Wikidata Q688912: castle; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lausanne-rolex-learning-center",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Rolex_Learning_Center",
+    "note": "Wikipedia 'Rolex Learning Center' gives 46.5183, 6.5681, about 5 m from the file point; Wikidata Q3030047: building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lausanne-sauvabelin-tower",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Tour_de_Sauvabelin",
+    "note": "Wikipedia 'Tour de Sauvabelin' (Wikipedia redirects 'Sauvabelin Tower' here) gives 46.5353, 6.6386, about 5 m from the file point; Wikidata Q2227870: tower; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lausanne-chillon-castle",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Chillon_Castle",
+    "note": "Wikipedia 'Chillon Castle' gives 46.4142, 6.9275, about 5 m from the file point; Wikidata Q372647: water castle, château, museum building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lausanne-lavaux",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lavaux",
+    "note": "Wikipedia 'Lavaux' gives 46.4919, 6.7461, about 5 m from the file point; Wikidata Q688060: region; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lausanne-lousonna",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia/Wikidata search (title lookup, \"Roman Museum Lausanne-Vidy Lausanne\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Lausanne', 'Lake Geneva', 'Measuring rod', 'List of cultural property of national significance in Switzerland: Vaud'. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Roman Museum Lausanne-Vidy, Lausanne\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "lugano-cathedral",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lugano_Cathedral",
+    "note": "Wikipedia 'Lugano Cathedral' gives 46.0046, 8.9486, about 0 m from the file point; Wikidata Q672526: Catholic cathedral; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lugano-castello",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Castello_di_Lugano",
+    "note": "Wikipedia 'Castello di Lugano' gives 46.0045, 8.9559, about 0 m from the file point; Wikidata Q140998221: fort; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lugano-monte-bre",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Monte_Br%C3%A8",
+    "note": "Wikipedia 'Monte Brè' gives 46.0086, 8.9865, about 5 m from the file point; Wikidata Q692385: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "lugano-san-salvatore",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Monte_San_Salvatore",
+    "note": "Wikipedia 'Monte San Salvatore' gives 45.977, 8.9473, about 5 m from the file point; Wikidata Q16543: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "lugano-monte-tamaro",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Monte_Tamaro",
+    "note": "Wikipedia 'Monte Tamaro' gives 46.1039, 8.866, about 5 m from the file point; Wikidata Q15285: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "lugano-monte-generoso",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Monte_Generoso",
+    "note": "Wikipedia 'Monte Generoso' gives 45.9313, 9.02, about 5 m from the file point; Wikidata Q15271: mountain; Wikidata P625 is 210 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "lugano-monte-san-giorgio",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Monte_San_Giorgio",
+    "note": "Wikipedia 'Monte San Giorgio' gives 45.9136, 8.9497, about 0 m from the file point; Wikidata Q16648: mountain; Wikidata P625 is 340 m from the Wikipedia point; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "lugano-morcote",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q68224",
+    "note": "Wikidata Q68224 (P625, for Wikipedia 'Morcote') gives 45.925, 8.916, about 925 m from the file point; Wikidata Q68224: municipality of Switzerland; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "lugano-gandria",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q601607",
+    "note": "Wikidata Q601607 (P625, for Wikipedia 'Gandria') gives 46.0059, 9.0019, about 670 m from the file point; Wikidata Q601607: village, quarter of the city of Lugano, former municipality of Switzerland; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "lugano-lake-lugano",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Lake Lugano' gives 45.9833, 8.9667, about 5 m from the file point; Wikidata Q14418: lake, area not part of a municipality of Switzerland; Wikidata P625 is 3.2 km from the Wikipedia point; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Lake Lugano, Lugano\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "lugano-masi",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/MASI_Lugano",
+    "note": "Wikipedia 'MASI Lugano' gives 45.9994, 8.9482, about 0 m from the file point; Wikidata Q56875825: library, art museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lugano-lac",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Lugano_Arte_e_Cultura",
+    "note": "Wikipedia 'Lugano Arte e Cultura' gives 45.9994, 8.9482, about 0 m from the file point; Wikidata Q26986943: museum building, theatre building, concert hall; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lugano-melide-causeway",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Melide_causeway",
+    "note": "Wikipedia 'Melide causeway' gives 45.9533, 8.9575, about 5 m from the file point; Wikidata Q686729: causeway; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "lugano-campione",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q244207",
+    "note": "Wikidata Q244207 (P625, for Wikipedia 'Campione d'Italia') gives 45.9708, 8.9708, about 560 m from the file point; Wikidata Q244207: comune of Italy, exclave, enclave; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "zermatt-matterhorn",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Matterhorn",
+    "note": "Wikipedia 'Matterhorn' gives 45.9764, 7.6586, about 0 m from the file point; Wikidata Q1374: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "zermatt-gornergrat",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Gornergrat",
+    "note": "Wikipedia 'Gornergrat' gives 45.9833, 7.7847, about 5 m from the file point; Wikidata Q666796: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "zermatt-klein-matterhorn",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Klein_Matterhorn",
+    "note": "Wikipedia 'Klein Matterhorn' gives 45.9383, 7.7297, about 5 m from the file point; Wikidata Q675446: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "zermatt-gorner-glacier",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Gorner_Glacier",
+    "note": "Wikipedia 'Gorner Glacier' gives 45.9697, 7.8017, about 5 m from the file point; Wikidata Q665077: valley glacier; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "zermatt-matterhorn-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Matterhorn_Museum",
+    "note": "Wikipedia 'Matterhorn Museum' gives 46.0197, 7.7461, about 5 m from the file point; Wikidata Q15251785: museum, collection, history museum; Wikidata P625 agrees; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "zermatt-riffelsee",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Riffelsee",
+    "note": "Wikipedia 'Riffelsee' gives 45.9833, 7.7622, about 5 m from the file point; Wikidata Q672967: lake; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "zermatt-sunnegga",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Sunnegga Paradise ski area' (Wikipedia redirects 'Sunnegga' here) gives 45.9833, 7.75, about 5 m from the file point; Wikidata Q7640544: ski resort; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap node 8404986452 'Sunnegga' (aerialway=station) gives 46.0169, 7.7709, about 4.1 km from the file point; outside the 400 m tolerance. Value left unchanged; needs review."
+  },
+  {
+    "id": "zermatt-unterrothorn",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Unterrothorn",
+    "note": "Wikipedia 'Unterrothorn' gives 46.0219, 7.7975, about 5 m from the file point; Wikidata Q692619: mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "zermatt-schwarzsee",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Schwarzsee_(Zermatt)",
+    "note": "Wikipedia 'Schwarzsee (Zermatt)' gives 45.9908, 7.7069, about 0 m from the file point; Wikidata Q668432: lake, mountain; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "zermatt-taesch",
+    "checked": "2026-12-22",
+    "status": "unconfirmed",
+    "source": "",
+    "note": "Wikipedia 'Täsch' gives 46.0667, 7.7667, about 5 m from the file point; Wikidata Q69305: municipality of Switzerland; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Täsch, Zermatt\") found no object that names this sight with a matching kind."
+  },
+  {
+    "id": "zermatt-riffelalp",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Riffelalp",
+    "note": "Wikipedia 'Riffelalp' gives 46.002, 7.7509, about 5 m from the file point; Wikidata Q7333237: resort; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  },
+  {
+    "id": "zermatt-hornli-hut",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/H%C3%B6rnli_Hut",
+    "note": "Wikipedia 'Hörnli Hut' gives 45.9821, 7.6771, about 0 m from the file point; Wikidata Q12681203: mountain hut; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "zermatt-monte-rosa-hut",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Monte_Rosa_Hut",
+    "note": "Wikipedia 'Monte Rosa Hut' gives 45.9579, 7.8124, about 0 m from the file point; Wikidata Q672412: mountain hut; Wikidata P625 agrees; within the 3.0 km tolerance for a large area (town, island, park, mountain)."
+  },
+  {
+    "id": "zermatt-saas-fee",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikipedia.org/wiki/Saas-Fee",
+    "note": "Wikipedia 'Saas-Fee' gives 46.1097, 7.9292, about 5 m from the file point; Wikidata Q69693: municipality of Switzerland, car-free place; Wikidata P625 agrees; within the 1.0 km tolerance for an area."
+  }
+]

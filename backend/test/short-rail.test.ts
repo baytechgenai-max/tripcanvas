@@ -29,10 +29,12 @@ test('train mode: Zurich to Lucerne takes the sourced 0.7 h train, with the driv
   assert.equal(l.alternatives?.[0].hours, 0.9);
 });
 
-test('train mode: Zurich and Bern to Interlaken go by train, Zurich via Bern', () => {
+test('train mode: Zurich and Bern to Interlaken go by train; Zurich now takes the direct IC 81', () => {
   const zi = leg('Zurich', 'Interlaken', 'train');
   assert.equal(zi.mode, 'train');
-  assert.deepEqual(zi.via, ['Bern']);
+  assert.equal(zi.via, undefined, 'the direct IC 81, 1 h 57 on the 2027 timetable');
+  assert.equal(zi.hours, doorToDoor(2)); // 2.5 h door to door against 3.1 h when it changed at Bern
+  assert.equal(zi.alternatives?.[0].mode, 'drive');
   assert.equal(zi.hours, trainTrip(byId.get('zurich')!, byId.get('interlaken')!, haversineKm(byId.get('zurich')!, byId.get('interlaken')!))!.hours);
   const bi = leg('Bern', 'Interlaken', 'train');
   assert.equal(bi.mode, 'train');

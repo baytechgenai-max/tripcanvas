@@ -1,0 +1,1066 @@
+{
+ "about": "Where each fact in the 4 Swiss cities added on 2026-12-22 by branch r19/trip-swiss2 came from (logs/2026-12-22-r19-swiss2.md), by the method of data/sources/2026-12-22-r19-swiss.json. Centres: the English Wikipedia article's point for Basel, Lausanne, Lugano and Zermatt. Coordinates: the primary coordinates of the English Wikipedia article (looked up 50 titles to a request on the action API), or Wikidata P625 where the article has none; a sight with neither was left out. Climate: Open-Meteo Historical Weather API (ERA5 reanalysis) at the city centre, daily maximum temperature averaged per month over 2015-2024; rainy day = at least 1 mm of precipitation, mean days per month. Daily costs: the tiers of Munich, scaled by the World Bank price level of private consumption (PA.NUS.PRVT.PP / PA.NUS.FCRF, 2024) of Switzerland against Germany (factor 1.656); the anchor tiers are themselves planning estimates. Sight costs and closing days: the sight's listing on English Wikivoyage (city or nearby-town page, read as wikitext at the stated revision; listedPrice is the listing's price field as written), converted to USD at the exchangerate-api.com open rates of 2026-12-21; 0 for public places with no admission (free public place); otherwise an editorial estimate (estimate). Mountain railways and cable cars mostly have no Wikivoyage price on the pages read, so their fares are estimates. A closing day is recorded only when the listing's hours apply all year. Many listings are old (listingLastEdit), so prices may have risen. Durations, best times, tags, taglines, blurbs and tips are editorial. The train links are recorded in data/sources/2026-12-21-rail.json (fifth pass). Verification status per sight is in data/verification/europe-switzerland-2.json.",
+ "sources": {
+  "priceLevelNote": "Switzerland (CHE) and Germany (DEU) both have a 2024 value of PA.NUS.PRVT.PP and PA.NUS.FCRF; factor = level(CHE) / level(DEU), anchor Munich.",
+  "climate": "https://open-meteo.com/en/docs/historical-weather-api",
+  "priceLevel": "https://api.worldbank.org/v2/indicator/PA.NUS.PRVT.PP",
+  "exchangeRate": "https://open.er-api.com/v6/latest/USD (exchangerate-api.com, Mon, 21 Dec 2026 00:02:31 +0000)"
+ },
+ "leftOut": {
+  "about": "Candidate Wikipedia titles that were looked up and not used: no article or no coordinates, or too far from the city centre. Candidates not used for other reasons (duplicates, a different place with the same name, a district instead of a sight, or only trimmed to keep 14) are not listed.",
+  "noCoordinates": [
+   "Museum of Fine Arts Basel (basel): no English Wikipedia article under this title",
+   "Museum für Musik Basel (basel): no English Wikipedia article under this title",
+   "Pharmacy Museum Basel (basel): no English Wikipedia article under this title",
+   "Spalentor (basel): no English Wikipedia article under this title",
+   "Wettsteinbrücke (basel): no English Wikipedia article under this title",
+   "Rheinfelden (basel): the article has no coordinates and Wikidata has none",
+   "Münsterplatz Basel (basel): no English Wikipedia article under this title",
+   "Tinguely Fountain (basel): no English Wikipedia article under this title",
+   "Tinguely-Brunnen (basel): no English Wikipedia article under this title",
+   "Basler Papiermühle (basel): no English Wikipedia article under this title",
+   "Museum of Contemporary Art Basel (basel): no English Wikipedia article under this title",
+   "Martinskirche Basel (basel): no English Wikipedia article under this title",
+   "St. Alban-Tor (basel): no English Wikipedia article under this title",
+   "St. Alban Gate (basel): no English Wikipedia article under this title",
+   "Botanical Garden Basel (basel): no English Wikipedia article under this title",
+   "Merian Gärten (basel): no English Wikipedia article under this title",
+   "Bruderholz (basel): no English Wikipedia article under this title",
+   "S-Bahn Basel (basel): the article has no coordinates and Wikidata has none",
+   "Schützenmattpark (basel): no English Wikipedia article under this title",
+   "Kannenfeldpark (basel): no English Wikipedia article under this title",
+   "St. Johanns-Park (basel): no English Wikipedia article under this title",
+   "Skulpturenhalle (basel): no English Wikipedia article under this title",
+   "Eremitage, Arlesheim (basel): no English Wikipedia article under this title",
+   "Wasserturm Bruderholz (basel): no English Wikipedia article under this title",
+   "Basel Hauptbahnhof (basel): no English Wikipedia article under this title",
+   "Fasnacht (basel): the article has no coordinates and Wikidata has none",
+   "Art Basel (basel): the article has no coordinates and Wikidata has none",
+   "Basel Carnival (basel): the article has no coordinates and Wikidata has none",
+   "Messe Basel (basel): the article has no coordinates and Wikidata has none",
+   "Photo Basel (basel): the article has no coordinates and Wikidata has none",
+   "Volta (art fair) (basel): the article has no coordinates and Wikidata has none",
+   "Tourism in Switzerland (basel): the article has no coordinates and Wikidata has none",
+   "Liste Art Fair Basel (basel): the article has no coordinates and Wikidata has none",
+   "Art Basel Miami Beach (basel): the article has no coordinates and Wikidata has none",
+   "Basel Social Club (basel): the article has no coordinates and Wikidata has none",
+   "Africa Basel (basel): the article has no coordinates and Wikidata has none",
+   "I Never Read, Art Book Fair (basel): the article has no coordinates and Wikidata has none",
+   "Art Basel Paris (basel): the article has no coordinates and Wikidata has none",
+   "List of cathedrals in Switzerland (basel): the article has no coordinates and Wikidata has none",
+   "List of works by Frank Gehry (basel): the article has no coordinates and Wikidata has none",
+   "List of museums in Switzerland (basel): the article has no coordinates and Wikidata has none",
+   "Ernst Sutter (basel): the article has no coordinates and Wikidata has none",
+   "Peter Vischer (1751–1823) (basel): the article has no coordinates and Wikidata has none",
+   "Burg Castle (basel): the article has no coordinates and Wikidata has none",
+   "Bischofstein Castle (basel): the article has no coordinates and Wikidata has none",
+   "Hannah Stouffer (basel): the article has no coordinates and Wikidata has none",
+   "Prince-Bishopric of Basel (basel): the article has no coordinates and Wikidata has none",
+   "HXV (basel): the article has no coordinates and Wikidata has none",
+   "Basel Christian Church of Malaysia (basel): the article has no coordinates and Wikidata has none",
+   "Tsung Tsin Mission of Hong Kong (basel): the article has no coordinates and Wikidata has none",
+   "Protestant Church in Sabah (basel): the article has no coordinates and Wikidata has none",
+   "Basel Mission (basel): the article has no coordinates and Wikidata has none",
+   "Presbyterian Church of Ghana (basel): the article has no coordinates and Wikidata has none",
+   "Lutheran Church of China (basel): the article has no coordinates and Wikidata has none",
+   "Evangelical-Reformed Church of the Canton Basel-Stadt (basel): the article has no coordinates and Wikidata has none",
+   "Peter Werenfels (basel): the article has no coordinates and Wikidata has none",
+   "Strasbourg Consensus (basel): the article has no coordinates and Wikidata has none",
+   "Simon Sulzer (basel): the article has no coordinates and Wikidata has none",
+   "Samson Oppong (basel): the article has no coordinates and Wikidata has none",
+   "International Federation of Mountain Guides Associations (basel): the article has no coordinates and Wikidata has none",
+   "List of paintings by Arnold Böcklin (basel): the article has no coordinates and Wikidata has none",
+   "Basel Abbas and Ruanne Abou-Rahme (basel): the article has no coordinates and Wikidata has none",
+   "Anna Weinbeer (basel): the article has no coordinates and Wikidata has none",
+   "First Zionist Congress (basel): the article has no coordinates and Wikidata has none",
+   "2026 NCAA Division I Outdoor Track and Field Championships (basel): the article has no coordinates and Wikidata has none",
+   "List of minor planets: 418001–419000 (basel): the article has no coordinates and Wikidata has none",
+   "Château de Morges (lausanne): no English Wikipedia article under this title",
+   "Épesses (lausanne): no English Wikipedia article under this title",
+   "Signal de Bougy (lausanne): no English Wikipedia article under this title",
+   "Swiss National Museum Prangins (lausanne): no English Wikipedia article under this title",
+   "Château de Prangins (lausanne): no English Wikipedia article under this title",
+   "Roman Museum Lausanne (lausanne): no English Wikipedia article under this title",
+   "Museum of Natural History Lausanne (lausanne): no English Wikipedia article under this title",
+   "Hermitage Foundation (lausanne): no English Wikipedia article under this title",
+   "Fondation de l'Hermitage (lausanne): no English Wikipedia article under this title",
+   "Place Saint-François (lausanne): no English Wikipedia article under this title",
+   "Flon (lausanne): the article has no coordinates and Wikidata has none",
+   "Mudac (lausanne): no English Wikipedia article under this title",
+   "Musée cantonal de design et d'arts appliqués contemporains (lausanne): no English Wikipedia article under this title",
+   "Photo Elysée (lausanne): no English Wikipedia article under this title",
+   "Brut (lausanne): the article has no coordinates and Wikidata has none",
+   "Lausanne Botanical Garden (lausanne): no English Wikipedia article under this title",
+   "Dorigny (lausanne): the article has no coordinates and Wikidata has none",
+   "Saint-Sulpice (lausanne): the article has no coordinates and Wikidata has none",
+   "Parc de la Vallée de la Jeunesse (lausanne): no English Wikipedia article under this title",
+   "Cathédrale de Lausanne (lausanne): no English Wikipedia article under this title",
+   "Tourism in Switzerland (lausanne): the article has no coordinates and Wikidata has none",
+   "List of cathedrals in Switzerland (lausanne): the article has no coordinates and Wikidata has none",
+   "Heritage streetcar (lausanne): the article has no coordinates and Wikidata has none",
+   "Sirikit (lausanne): the article has no coordinates and Wikidata has none",
+   "Transport in Switzerland (lausanne): the article has no coordinates and Wikidata has none",
+   "Treaty of Lausanne (lausanne): the article has no coordinates and Wikidata has none",
+   "Lausanne Marathon (lausanne): the article has no coordinates and Wikidata has none",
+   "Tatyana Franck (lausanne): the article has no coordinates and Wikidata has none",
+   "Connection Machine (lausanne): the article has no coordinates and Wikidata has none",
+   "Trolleybuses in Lausanne (lausanne): the article has no coordinates and Wikidata has none",
+   "Jan Groover (lausanne): the article has no coordinates and Wikidata has none",
+   "Lucienne Peiry (lausanne): the article has no coordinates and Wikidata has none",
+   "James of Saint George (lausanne): the article has no coordinates and Wikidata has none",
+   "Bishop of Lausanne (lausanne): the article has no coordinates and Wikidata has none",
+   "Jean Cotereel (lausanne): the article has no coordinates and Wikidata has none",
+   "Amadeus of Lausanne (lausanne): the article has no coordinates and Wikidata has none",
+   "Simplon Railway (lausanne): the article has no coordinates and Wikidata has none",
+   "Savoyard knights in the service of Edward I (lausanne): the article has no coordinates and Wikidata has none",
+   "Lausanne–Fribourg–Bern Railway (lausanne): the article has no coordinates and Wikidata has none",
+   "Princess Elena of Romania (lausanne): the article has no coordinates and Wikidata has none",
+   "Elizabeth Thompson (lausanne): the article has no coordinates and Wikidata has none",
+   "Raphaël Liégeois (lausanne): the article has no coordinates and Wikidata has none",
+   "Lausanne Covenant (lausanne): the article has no coordinates and Wikidata has none",
+   "Gaspard Mermillod (lausanne): the article has no coordinates and Wikidata has none",
+   "Lausanne Committee for World Evangelization (lausanne): the article has no coordinates and Wikidata has none",
+   "Disputation of Lausanne (lausanne): the article has no coordinates and Wikidata has none",
+   "Eastern Orthodox Church (lausanne): the article has no coordinates and Wikidata has none",
+   "Henry of Lausanne (lausanne): the article has no coordinates and Wikidata has none",
+   "Samson Scherrer (lausanne): the article has no coordinates and Wikidata has none",
+   "Amalric-Frédéric Buscarlet (lausanne): the article has no coordinates and Wikidata has none",
+   "List of largest church buildings (lausanne): the article has no coordinates and Wikidata has none",
+   "Patrick Montan (lausanne): the article has no coordinates and Wikidata has none",
+   "List of universities in Switzerland (lausanne): the article has no coordinates and Wikidata has none",
+   "Charles IX's grand tour of France (lausanne): the article has no coordinates and Wikidata has none",
+   "Bids for the 2038 Winter Olympics (lausanne): the article has no coordinates and Wikidata has none",
+   "Georges de Rham (lausanne): the article has no coordinates and Wikidata has none",
+   "Barbarian invasions of the third century (lausanne): the article has no coordinates and Wikidata has none",
+   "List of titles and honours of Bhumibol Adulyadej (lausanne): the article has no coordinates and Wikidata has none",
+   "May 1978 (lausanne): the article has no coordinates and Wikidata has none",
+   "2020 in classical music (lausanne): the article has no coordinates and Wikidata has none",
+   "World War I (lausanne): the article has no coordinates and Wikidata has none",
+   "2025–26 Arsenal F.C. season (lausanne): the article has no coordinates and Wikidata has none",
+   "Istanbul during the Ottoman Empire (lausanne): the article has no coordinates and Wikidata has none",
+   "San Lorenzo Cathedral Lugano (lugano): no English Wikipedia article under this title",
+   "Parco Ciani (lugano): no English Wikipedia article under this title",
+   "Parco civico Lugano (lugano): no English Wikipedia article under this title",
+   "Swissminiatur (lugano): no English Wikipedia article under this title",
+   "Funicular Lugano (lugano): no English Wikipedia article under this title",
+   "Municipal Palace Lugano (lugano): no English Wikipedia article under this title",
+   "Palazzo civico Lugano (lugano): no English Wikipedia article under this title",
+   "Santa Maria degli Angeli, Lugano (lugano): no English Wikipedia article under this title",
+   "Chiesa di Santa Maria degli Angeli (lugano): no English Wikipedia article under this title",
+   "San Rocco Lugano (lugano): no English Wikipedia article under this title",
+   "Lugano Art and Culture Centre (lugano): no English Wikipedia article under this title",
+   "LAC Lugano (lugano): no English Wikipedia article under this title",
+   "Museo d'arte Lugano (lugano): no English Wikipedia article under this title",
+   "Museum of Cultures Lugano (lugano): no English Wikipedia article under this title",
+   "Museo delle culture (lugano): no English Wikipedia article under this title",
+   "Sasso d'Orlino (lugano): no English Wikipedia article under this title",
+   "San Salvatore (lugano): the article has no coordinates and Wikidata has none",
+   "Caprino (lugano): the article has no coordinates and Wikidata has none",
+   "Castagnola (lugano): the article has no coordinates and Wikidata has none",
+   "Trevano (lugano): the article has no coordinates and Wikidata has none",
+   "Besso, Lugano (lugano): no English Wikipedia article under this title",
+   "Hermann Hesse Museum (lugano): no English Wikipedia article under this title",
+   "Museo Hermann Hesse (lugano): no English Wikipedia article under this title",
+   "Villa Heleneum (lugano): no English Wikipedia article under this title",
+   "Alprose (lugano): the article has no coordinates and Wikidata has none",
+   "Malcantone (lugano): no English Wikipedia article under this title",
+   "Sentiero dell'Olivo (lugano): no English Wikipedia article under this title",
+   "Tourism in Switzerland (lugano): the article has no coordinates and Wikidata has none",
+   "List of cathedrals in Switzerland (lugano): the article has no coordinates and Wikidata has none",
+   "Memorial Mario Albisetti (lugano): the article has no coordinates and Wikidata has none",
+   "Gotthard Panorama Express (lugano): the article has no coordinates and Wikidata has none",
+   "Estival Jazz (lugano): the article has no coordinates and Wikidata has none",
+   "List of casinos (lugano): the article has no coordinates and Wikidata has none",
+   "Tourism in Italy (lugano): the article has no coordinates and Wikidata has none",
+   "List of museums in Switzerland (lugano): the article has no coordinates and Wikidata has none",
+   "Transport in Switzerland (lugano): the article has no coordinates and Wikidata has none",
+   "Santiago Soldati (lugano): the article has no coordinates and Wikidata has none",
+   "Sociedad Comercial del Plata (lugano): the article has no coordinates and Wikidata has none",
+   "Tourism in Milan (lugano): the article has no coordinates and Wikidata has none",
+   "Museum of Cultures (lugano): the article has no coordinates and Wikidata has none",
+   "Giovanni Bianconi (poet) (lugano): the article has no coordinates and Wikidata has none",
+   "Mario Bernasconi (sculptor) (lugano): the article has no coordinates and Wikidata has none",
+   "Hans Heinrich Thyssen-Bornemisza (lugano): the article has no coordinates and Wikidata has none",
+   "Lugano–Cadro–Dino railway (lugano): the article has no coordinates and Wikidata has none",
+   "Old Italic scripts (lugano): the article has no coordinates and Wikidata has none",
+   "Rita Ackermann (lugano): the article has no coordinates and Wikidata has none",
+   "Yellow-faced siskin (lugano): the article has no coordinates and Wikidata has none",
+   "Luis Suárez (Uruguayan footballer) (lugano): the article has no coordinates and Wikidata has none",
+   "Castling (lugano): the article has no coordinates and Wikidata has none",
+   "Prince Otto of Windisch-Graetz (lugano): the article has no coordinates and Wikidata has none",
+   "Matteo Castelli (lugano): the article has no coordinates and Wikidata has none",
+   "Heinrich Thyssen (lugano): the article has no coordinates and Wikidata has none",
+   "Sandra Ravel (lugano): the article has no coordinates and Wikidata has none",
+   "Prince Friedrich Leopold of Prussia (1895–1959) (lugano): the article has no coordinates and Wikidata has none",
+   "1540s in architecture (lugano): the article has no coordinates and Wikidata has none",
+   "List of naval battles (lugano): the article has no coordinates and Wikidata has none",
+   "Costante Tencalla (lugano): the article has no coordinates and Wikidata has none",
+   "List of enclaves and exclaves (lugano): the article has no coordinates and Wikidata has none",
+   "Zampa (lugano): the article has no coordinates and Wikidata has none",
+   "History of the Royal Castle, Warsaw (lugano): the article has no coordinates and Wikidata has none",
+   "Mauro-Giuseppe Lepori (lugano): the article has no coordinates and Wikidata has none",
+   "Lugano (disambiguation) (lugano): the article has no coordinates and Wikidata has none",
+   "Valerio Lazzeri (lugano): the article has no coordinates and Wikidata has none",
+   "Pier Giacomo Grampa (lugano): the article has no coordinates and Wikidata has none",
+   "Aurelio Bacciarini (lugano): the article has no coordinates and Wikidata has none",
+   "The Virgin and Child with Saint Anne (cartoon) (lugano): the article has no coordinates and Wikidata has none",
+   "Giovanni Battista Discepoli (lugano): the article has no coordinates and Wikidata has none",
+   "Catholic Church in Switzerland (lugano): the article has no coordinates and Wikidata has none",
+   "Eugenio Corecco (lugano): the article has no coordinates and Wikidata has none",
+   "Biduino (lugano): the article has no coordinates and Wikidata has none",
+   "UCI Mountain Bike World Championships (lugano): the article has no coordinates and Wikidata has none",
+   "Klein Matterhorn railway (zermatt): no English Wikipedia article under this title",
+   "Matterhorn Gotthard Bahn (zermatt): the article has no coordinates and Wikidata has none",
+   "Findelglacier (zermatt): no English Wikipedia article under this title",
+   "Rothorn, Zermatt (zermatt): no English Wikipedia article under this title",
+   "Blauherd (zermatt): no English Wikipedia article under this title",
+   "Schwarzsee, Zermatt (zermatt): no English Wikipedia article under this title",
+   "Matterhorn glacier paradise (zermatt): no English Wikipedia article under this title",
+   "Furi (zermatt): the article has no coordinates and Wikidata has none",
+   "Castor and Pollux (zermatt): the article has no coordinates and Wikidata has none",
+   "Pollux (zermatt): the article has no coordinates and Wikidata has none",
+   "Dom (zermatt): the article has no coordinates and Wikidata has none",
+   "Gornerschlucht (zermatt): no English Wikipedia article under this title",
+   "Zermatt Gornergrat (zermatt): no English Wikipedia article under this title",
+   "St. Mauritius Church Zermatt (zermatt): no English Wikipedia article under this title",
+   "Pfarrkirche St. Mauritius (zermatt): no English Wikipedia article under this title",
+   "Matterhorn Gotthard Railway (zermatt): no English Wikipedia article under this title",
+   "Tourism in Switzerland (zermatt): the article has no coordinates and Wikidata has none",
+   "The Amazing Race 18 (zermatt): the article has no coordinates and Wikidata has none",
+   "List of museums in Switzerland (zermatt): the article has no coordinates and Wikidata has none",
+   "Jeju Olle Trail (zermatt): the article has no coordinates and Wikidata has none",
+   "Temple Fielding (zermatt): the article has no coordinates and Wikidata has none",
+   "List of mountain railways in Switzerland (zermatt): the article has no coordinates and Wikidata has none",
+   "List of highest paved roads in Switzerland (zermatt): the article has no coordinates and Wikidata has none",
+   "List of ski areas and resorts in Switzerland (zermatt): the article has no coordinates and Wikidata has none",
+   "Swiss Family Robinson (1960 film) (zermatt): the article has no coordinates and Wikidata has none",
+   "Third Man on the Mountain (zermatt): the article has no coordinates and Wikidata has none",
+   "Alpine Museum (zermatt): the article has no coordinates and Wikidata has none",
+   "Brig–Zermatt railway line (zermatt): the article has no coordinates and Wikidata has none",
+   "First ascent of the Matterhorn (zermatt): the article has no coordinates and Wikidata has none",
+   "Edward Whymper (zermatt): the article has no coordinates and Wikidata has none",
+   "List of airline codes (zermatt): the article has no coordinates and Wikidata has none",
+   "Anni-Frid Lyngstad (zermatt): the article has no coordinates and Wikidata has none",
+   "Crocodile (locomotive) (zermatt): the article has no coordinates and Wikidata has none",
+   "Simple Minds (zermatt): the article has no coordinates and Wikidata has none",
+   "J. R. R. Tolkien (zermatt): the article has no coordinates and Wikidata has none",
+   "Albert Bierstadt (zermatt): the article has no coordinates and Wikidata has none",
+   "Thom Yorke (zermatt): the article has no coordinates and Wikidata has none",
+   "List of funicular railways (zermatt): the article has no coordinates and Wikidata has none",
+   "List of inclined elevators (zermatt): the article has no coordinates and Wikidata has none",
+   "John Ruskin (zermatt): the article has no coordinates and Wikidata has none",
+   "Celebrity Race Across the World series 1 (zermatt): the article has no coordinates and Wikidata has none",
+   "Jet Lag: The Game (zermatt): the article has no coordinates and Wikidata has none",
+   "A Tramp Abroad (zermatt): the article has no coordinates and Wikidata has none",
+   "List of Rescue 911 episodes (zermatt): the article has no coordinates and Wikidata has none",
+   "Meanings of minor-planet names: 3001–4000 (zermatt): the article has no coordinates and Wikidata has none",
+   "List of hotels: Countries S (zermatt): the article has no coordinates and Wikidata has none",
+   "Willi Dreesen (zermatt): the article has no coordinates and Wikidata has none",
+   "Google Street View coverage (zermatt): the article has no coordinates and Wikidata has none",
+   "List of Walt Disney anthology television series episodes (seasons 1–29) (zermatt): the article has no coordinates and Wikidata has none",
+   "Mary King (equestrian) (zermatt): the article has no coordinates and Wikidata has none",
+   "Great Continental Railway Journeys (zermatt): the article has no coordinates and Wikidata has none",
+   "List of cultural property of national significance in Switzerland: Valais (zermatt): the article has no coordinates and Wikidata has none",
+   "Pope Pius XI (zermatt): the article has no coordinates and Wikidata has none",
+   "Frank Schaeffer (zermatt): the article has no coordinates and Wikidata has none",
+   "Hillary Gerardi (zermatt): the article has no coordinates and Wikidata has none",
+   "Diocese in Europe (zermatt): the article has no coordinates and Wikidata has none",
+   "Theodor W. Adorno (zermatt): the article has no coordinates and Wikidata has none",
+   "Air Zermatt (zermatt): the article has no coordinates and Wikidata has none",
+   "Zermatt Marathon (zermatt): the article has no coordinates and Wikidata has none",
+   "International Federation of Mountain Guides Associations (zermatt): the article has no coordinates and Wikidata has none",
+   "Andreas Steindl (zermatt): the article has no coordinates and Wikidata has none",
+   "Mountain railway (zermatt): the article has no coordinates and Wikidata has none"
+  ],
+  "tooFar": [
+   "Dreiländereck (basel): 478 km from the centre, the limit is 90",
+   "Hörnli (basel): 104 km from the centre, the limit is 90",
+   "Westfield Centro (basel): 440 km from the centre, the limit is 90",
+   "Jura Mountains (basel): 142 km from the centre, the limit is 90",
+   "Table Jura (basel): 389 km from the centre, the limit is 90",
+   "Basel (lausanne): 136 km from the centre, the limit is 90",
+   "Brig, Switzerland (lausanne): 106 km from the centre, the limit is 90",
+   "Alps (lausanne): 152 km from the centre, the limit is 90",
+   "Matterhorn (lausanne): 99 km from the centre, the limit is 90",
+   "Bernina Express (lugano): 94 km from the centre, the limit is 90",
+   "Basel (lugano): 202 km from the centre, the limit is 90",
+   "Italia in Miniatura (lugano): 352 km from the centre, the limit is 90",
+   "Tell Monument (lugano): 100 km from the centre, the limit is 90",
+   "Blonay–Chamby Museum Railway (lugano): 166 km from the centre, the limit is 90",
+   "Glacier Express (zermatt): 167 km from the centre, the limit is 90",
+   "Chemin de fer de La Mure (zermatt): 196 km from the centre, the limit is 90",
+   "Les Deux Alpes (zermatt): 169 km from the centre, the limit is 90",
+   "Albula railway line (zermatt): 180 km from the centre, the limit is 90",
+   "Kulm Hotel St. Moritz (zermatt): 169 km from the centre, the limit is 90",
+   "Carlton Hotel St. Moritz (zermatt): 170 km from the centre, the limit is 90",
+   "Badrutt's Palace Hotel (zermatt): 169 km from the centre, the limit is 90",
+   "Rhaetian Railway (zermatt): 165 km from the centre, the limit is 90",
+   "Monte Viso (zermatt): 159 km from the centre, the limit is 90",
+   "Switzerland (zermatt): 101 km from the centre, the limit is 90",
+   "Alps (zermatt): 92 km from the centre, the limit is 90"
+  ],
+  "notThePlace": [
+   "Ashmolean Museum (basel): resolves to Ashmolean Museum, a place 789 km from the city, so not used",
+   "Petra (basel): resolves to Petra, a place 3049 km from the city, so not used",
+   "Council of Florence (basel): resolves to Council of Florence, a place 508 km from the city, so not used",
+   "Christ Presbyterian Church, Akropong (basel): resolves to Christ Presbyterian Church, Akropong, a place 4682 km from the city, so not used",
+   "Ebenezer Presbyterian Church, Osu (basel): resolves to Ebenezer Presbyterian Church, Osu, a place 4729 km from the city, so not used",
+   "Ramseyer Memorial Presbyterian Church (basel): resolves to Ramseyer Memorial Presbyterian Church, a place 4628 km from the city, so not used",
+   "East Thrace (lausanne): resolves to East Thrace, a place 1760 km from the city, so not used",
+   "Ankara (lausanne): resolves to Ankara, a place 2235 km from the city, so not used",
+   "Treaty of Lausanne Monument and Museum (lausanne): resolves to Treaty of Lausanne Monument and Museum, a place 1673 km from the city, so not used",
+   "Kayaköy (lausanne): resolves to Kayaköy, a place 2160 km from the city, so not used",
+   "Agios Germanos (lausanne): resolves to Agios Germanos, a place 1325 km from the city, so not used",
+   "Taymouth Castle (lausanne): resolves to Taymouth Castle, a place 1336 km from the city, so not used",
+   "List of tallest church buildings (lausanne): resolves to List of tallest church buildings, a place 671 km from the city, so not used",
+   "Lausanne Township, Pennsylvania (lausanne): resolves to Lausanne Township, Pennsylvania, a place 6345 km from the city, so not used",
+   "Lausanne Landing, Pennsylvania (lausanne): resolves to Lausanne Landing, Pennsylvania, a place 6345 km from the city, so not used",
+   "Broad Mountain (Lehigh Valley) (lausanne): resolves to Broad Mountain (Lehigh Valley), a place 6346 km from the city, so not used",
+   "Egypt (lausanne): resolves to Egypt, a place 3074 km from the city, so not used",
+   "Turkey (lausanne): resolves to Turkey, a place 2235 km from the city, so not used",
+   "Mount Ararat (lausanne): resolves to Mount Ararat, a place 3118 km from the city, so not used",
+   "Parque de la Ciudad (lugano): resolves to Parque de la Ciudad, a place 11224 km from the city, so not used",
+   "Thyssen-Bornemisza Museum (lugano): resolves to Thyssen-Bornemisza Museum, a place 1197 km from the city, so not used",
+   "Terra Sancta Museum (lugano): resolves to Terra Sancta Museum, a place 2750 km from the city, so not used",
+   "Orange County Museum of Art (lugano): resolves to Orange County Museum of Art, a place 9672 km from the city, so not used",
+   "Royal Castle, Warsaw (lugano): resolves to Royal Castle, Warsaw, a place 1117 km from the city, so not used",
+   "Schlossbergbahn (Graz) (lugano): resolves to Schlossbergbahn (Graz), a place 510 km from the city, so not used",
+   "Rydzyna Castle (lugano): resolves to Rydzyna Castle, a place 855 km from the city, so not used",
+   "Mount Lugano (lugano): resolves to Mount Lugano, a place 3504 km from the city, so not used",
+   "Catamount Mountain Resort (zermatt): resolves to Catamount Mountain Resort, a place 6209 km from the city, so not used",
+   "Myōkō, Niigata (zermatt): resolves to Myōkō, Niigata, a place 9541 km from the city, so not used",
+   "Mackinac Island (zermatt): resolves to Mackinac Island, a place 6699 km from the city, so not used"
+  ],
+  "railLinksNotAdded": [
+   "Lausanne-Milan: Seat61 (Milan) lists Lausanne among the cities linked by direct Eurocity trains through the Simplon, but states no time, and the 2027-01-12 timetable queries found no direct train on that day, so no link was added; Lausanne reaches Milan via Geneva (Lausanne-Geneva 0.7 h, Geneva-Milan 4.4 h).",
+   "Frankfurt-Interlaken 5h07 and Frankfurt-Bern 4h06: Seat61 (Frankfurt) states both as through ICEs; not added as direct links this round (Frankfurt-Basel 3.0 h is added, so those trips route via Basel).",
+   "Milan-Lausanne and Zurich-Basel are left as two-link routes where no direct link was added; Zurich-Basel (IC 3, 52 min) is added.",
+   "Visp is a hub node, not a destination: it joins Zermatt (Matterhorn Gotthard Bahn R 41, 1.2 h) to the Intercity lines at Visp (Bern 1.0 h, Basel 2.0 h, Zurich 2.1 h, Geneva 2.3 h)."
+  ]
+ },
+ "cities": {
+  "basel": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Basel",
+    "retrieved": "2026-12-22"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=47.5581&longitude=7.5878&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-22",
+    "gridElevationM": 260
+   },
+   "dailyCost": {
+    "anchor": "munich",
+    "factor": 1.656
+   },
+   "sights": {
+    "basel-minster": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Basel_Minster",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Basel",
+      "revision": 5433724,
+      "listing": "Basler Münster",
+      "listingLastEdit": "2025-05-18",
+      "listedPrice": "Free; Fr. 6 to climb towers",
+      "local": "6 CHF",
+      "note": "tower climb; the church is free"
+     }
+    },
+    "basel-town-hall": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Basel_Town_Hall",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "basel-kunstmuseum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Kunstmuseum_Basel",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Basel",
+      "revision": 5433724,
+      "listing": "Kunstmuseum Basel",
+      "listingLastEdit": "2018-05-13",
+      "listedPrice": "Fr. 16 for all 3 buildings",
+      "local": "16 CHF"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Basel",
+      "revision": 5433724,
+      "listing": "Kunstmuseum Basel",
+      "listingLastEdit": "2018-05-13",
+      "hours": "Tue-Sun 10:00-18:00"
+     }
+    },
+    "basel-fondation-beyeler": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Beyeler_Foundation",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Basel",
+      "revision": 5433724,
+      "listing": "Fondation Beyeler",
+      "listingLastEdit": "2018-05-13",
+      "listedPrice": "Adults Fr. 28",
+      "local": "28 CHF"
+     }
+    },
+    "basel-museum-tinguely": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museum_Tinguely",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Basel",
+      "revision": 5433724,
+      "listing": "Museum Jean Tinguely",
+      "listingLastEdit": "2018-05-13",
+      "listedPrice": "Fr 18",
+      "local": "18 CHF"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Basel",
+      "revision": 5433724,
+      "listing": "Museum Jean Tinguely",
+      "listingLastEdit": "2018-05-13",
+      "hours": "Tue-Sun 11:00-18:00"
+     }
+    },
+    "basel-zoo-basel": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Zoo_Basel",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Basel",
+      "revision": 5433724,
+      "listing": "Basel Zoo",
+      "listingLastEdit": "2018-05-13",
+      "listedPrice": "Fr. 21",
+      "local": "21 CHF"
+     }
+    },
+    "basel-historical-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Basel_Historical_Museum",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "adult entry"
+     }
+    },
+    "basel-augusta-raurica": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Augusta_Raurica",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "Roman Museum entry; the ruins are free"
+     }
+    },
+    "basel-vitra-design-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Vitra_Design_Museum",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Basel",
+      "revision": 5433724,
+      "listing": "Vitra Design Museum",
+      "listingLastEdit": "2018-05-13",
+      "listedPrice": "€11, with Schaudepot €17",
+      "local": "11 EUR",
+      "note": "listing price €11; with the Schaudepot €17"
+     }
+    },
+    "basel-paper-mill": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Basel_Paper_Mill",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "adult entry"
+     }
+    },
+    "basel-schaulager": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Schaulager",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Basel",
+      "revision": 5433724,
+      "listing": "Laurenz-Stiftung Schaulager",
+      "listingLastEdit": "2018-05-13",
+      "listedPrice": "Fr. 22",
+      "local": "22 CHF",
+      "note": "adult entry"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Basel",
+      "revision": 5433724,
+      "listing": "Laurenz-Stiftung Schaulager",
+      "listingLastEdit": "2018-05-13",
+      "hours": "Tue-Sun 10:00-18:00, Thu to 20:00"
+     }
+    },
+    "basel-museum-of-cultures": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museum_of_Cultures_(Basel)",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "adult entry"
+     }
+    },
+    "basel-goetheanum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Goetheanum",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "guided tour; the building and grounds can be seen for free"
+     }
+    },
+    "basel-antikenmuseum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Antikenmuseum_Basel_und_Sammlung_Ludwig",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Basel",
+      "revision": 5433724,
+      "listing": "Antikenmuseum Basel",
+      "listingLastEdit": "2018-05-13",
+      "listedPrice": "Fr. 10",
+      "local": "10 CHF"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Basel",
+      "revision": 5433724,
+      "listing": "Antikenmuseum Basel",
+      "listingLastEdit": "2018-05-13",
+      "hours": "Tue Wed & Sat Sun 11:00-17:00, Thu Fri 11:00-22:00"
+     }
+    }
+   }
+  },
+  "lausanne": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Lausanne",
+    "retrieved": "2026-12-22"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=46.52&longitude=6.6333&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-22",
+    "gridElevationM": 494
+   },
+   "dailyCost": {
+    "anchor": "munich",
+    "factor": 1.656
+   },
+   "sights": {
+    "lausanne-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lausanne_Cathedral",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lausanne-palais-de-rumine": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Palais_de_Rumine",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Lausanne",
+      "revision": 5458872,
+      "listing": "Palais de Rumine",
+      "listingLastEdit": null,
+      "listedPrice": "Fr.&nbsp;4",
+      "local": "4 CHF"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Lausanne",
+      "revision": 5458872,
+      "listing": "Palais de Rumine",
+      "listingLastEdit": null,
+      "hours": "Tue Wed 11:00-18:00, Thu 11:00-20:00, Fri-Sun 11:00-17:00"
+     }
+    },
+    "lausanne-art-brut": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q2982900",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Lausanne",
+      "revision": 5458872,
+      "listing": "Collection de l'Art Brut",
+      "listingLastEdit": null,
+      "listedPrice": "Fr.&nbsp;10",
+      "local": "10 CHF"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Lausanne",
+      "revision": 5458872,
+      "listing": "Collection de l'Art Brut",
+      "listingLastEdit": null,
+      "hours": "Tue-Sun 11:00-18:00"
+     }
+    },
+    "lausanne-olympic-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Olympic_Museum",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Lausanne",
+      "revision": 5458872,
+      "listing": "Olympic Museum",
+      "listingLastEdit": null,
+      "listedPrice": "Fr.&nbsp;14 for the whole museum, Fr.&nbsp;7 for just the temporary exhibitions. Children get in half price. Children under 10 admitted free",
+      "local": "14 CHF",
+      "note": "adult entry for the whole museum; seasonal hours"
+     }
+    },
+    "lausanne-photo-elysee": {
+     "coordinates": {
+      "source": "https://www.wikidata.org/wiki/Q675261",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Lausanne",
+      "revision": 5458872,
+      "quote": "Musée de l'Elysée — Fr. 8, students Fr. 4",
+      "local": "8 CHF"
+     }
+    },
+    "lausanne-mudac": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Design_and_Applied_Arts",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Lausanne",
+      "revision": 5458872,
+      "listing": "Mudac",
+      "listingLastEdit": null,
+      "listedPrice": "Fr.&nbsp;10",
+      "local": "10 CHF"
+     },
+     "closedDays": {
+      "source": "https://en.wikivoyage.org/wiki/Lausanne",
+      "revision": 5458872,
+      "listing": "Mudac",
+      "listingLastEdit": null,
+      "hours": "Tue-Sun 11:00-18:00, Jul-Aug Mon 11:00-18:00"
+     }
+    },
+    "lausanne-mcba": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Cantonal_Museum_of_Fine_Arts",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "adult entry"
+     }
+    },
+    "lausanne-ouchy": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Ouchy",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lausanne-saint-maire-castle": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Saint-Maire_Castle",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lausanne-rolex-learning-center": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Rolex_Learning_Center",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lausanne-sauvabelin-tower": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Tour_de_Sauvabelin",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lausanne-chillon-castle": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Chillon_Castle",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Montreux",
+      "revision": 5431126,
+      "listing": "Château de Chillon",
+      "listingLastEdit": "2018-10-15",
+      "listedPrice": "Adult Fr. 12.50",
+      "local": "12.5 CHF",
+      "note": "adult entry; hours vary by season"
+     }
+    },
+    "lausanne-lavaux": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lavaux",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lausanne-lousonna": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lousonna",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Lausanne",
+      "revision": 5458872,
+      "quote": "Musée Romain Lausanne-Vidy — Fr. 8, students Fr. 5",
+      "local": "8 CHF"
+     }
+    }
+   }
+  },
+  "lugano": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Lugano",
+    "retrieved": "2026-12-22"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=46.005&longitude=8.9525&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-22",
+    "gridElevationM": 279
+   },
+   "dailyCost": {
+    "anchor": "munich",
+    "factor": 1.656
+   },
+   "sights": {
+    "lugano-cathedral": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lugano_Cathedral",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lugano-castello": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Castello_di_Lugano",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "adult entry to the castle museum; the park is free"
+     }
+    },
+    "lugano-monte-bre": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Monte_Br%C3%A8",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Lugano",
+      "revision": 5452887,
+      "quote": "Funicolare Monte Brè: Single Fr. 16; Return Fr. 25",
+      "local": "25 CHF"
+     }
+    },
+    "lugano-san-salvatore": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Monte_San_Salvatore",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "https://en.wikivoyage.org/wiki/Lugano",
+      "revision": 5452887,
+      "quote": "Funicolare Lugano Paradiso - Monte San Salvatore: Return Fr. 30",
+      "local": "30 CHF"
+     }
+    },
+    "lugano-monte-tamaro": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Monte_Tamaro",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "return cable car from Rivera"
+     }
+    },
+    "lugano-monte-generoso": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Monte_Generoso",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "return cogwheel train from Capolago"
+     }
+    },
+    "lugano-monte-san-giorgio": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Monte_San_Giorgio",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lugano-morcote": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Morcote",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lugano-gandria": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Gandria",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lugano-lake-lugano": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lake_Lugano",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "round-trip boat from Lugano, second class"
+     }
+    },
+    "lugano-masi": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/MASI_Lugano",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "adult entry"
+     }
+    },
+    "lugano-lac": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Lugano_Arte_e_Cultura",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "performance ticket; the building and terrace are free"
+     }
+    },
+    "lugano-melide-causeway": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Melide_causeway",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "lugano-campione": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Campione_d'Italia",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "zermatt": {
+   "centre": {
+    "source": "https://en.wikipedia.org/wiki/Zermatt",
+    "retrieved": "2026-12-22"
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=46.0167&longitude=7.75&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-22",
+    "gridElevationM": 1630
+   },
+   "dailyCost": {
+    "anchor": "munich",
+    "factor": 1.656
+   },
+   "sights": {
+    "zermatt-matterhorn": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Matterhorn",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "zermatt-gornergrat": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Gornergrat",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "return cogwheel train from Zermatt, second class; passes cut it"
+     }
+    },
+    "zermatt-klein-matterhorn": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Klein_Matterhorn",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "return cable cars from Zermatt; passes cut it"
+     }
+    },
+    "zermatt-gorner-glacier": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Gorner_Glacier",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "zermatt-matterhorn-museum": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Matterhorn_Museum",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "adult entry"
+     }
+    },
+    "zermatt-riffelsee": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Riffelsee",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "zermatt-sunnegga": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Sunnegga_Paradise_ski_area",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "return funicular from Zermatt"
+     }
+    },
+    "zermatt-unterrothorn": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Unterrothorn",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "return cable car from Sunnegga"
+     }
+    },
+    "zermatt-schwarzsee": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Schwarzsee_(Zermatt)",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "return cable car from Zermatt"
+     }
+    },
+    "zermatt-taesch": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/T%C3%A4sch",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "zermatt-riffelalp": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Riffelalp",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "zermatt-hornli-hut": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/H%C3%B6rnli_Hut",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "no admission; beds and meals by booking"
+     }
+    },
+    "zermatt-monte-rosa-hut": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Monte_Rosa_Hut",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "estimate",
+      "note": "no admission; beds and meals by booking"
+     }
+    },
+    "zermatt-saas-fee": {
+     "coordinates": {
+      "source": "https://en.wikipedia.org/wiki/Saas-Fee",
+      "retrieved": "2026-12-22"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  }
+ }
+}

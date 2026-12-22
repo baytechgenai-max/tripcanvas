@@ -1,0 +1,198 @@
+[
+  {
+    "id": "basel",
+    "name": "Basel",
+    "aliases": ["Basle", "Bâle", "Basel-Stadt"],
+    "country": "Switzerland",
+    "countryCode": "CH",
+    "region": "europe",
+    "lat": 47.5581,
+    "lon": 7.5878,
+    "timezone": "Europe/Zurich",
+    "currency": "CHF",
+    "languages": ["German"],
+    "airport": "BSL",
+    "tagline": "Rhine-side city of art museums, a red sandstone minster and a carnival that takes over the old town.",
+    "tags": ["culture", "art", "history", "city", "architecture", "shopping"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [6, 9, 12, 16, 19, 24, 27, 26, 22, 17, 10, 7],
+      "rainyDays": [15, 12, 13, 13, 15, 14, 12, 12, 11, 12, 14, 14]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 99, "food": 50, "transport": 13, "activities": 20 },
+      "mid": { "stay": 298, "food": 108, "transport": 20, "activities": 50 },
+      "luxury": { "stay": 795, "food": 265, "transport": 66, "activities": 132 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "basel-minster", "name": "Basel Minster", "lat": 47.5567, "lon": 7.5922, "category": "landmark", "durationHours": 1, "costUSD": 7, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Altstadt", "blurb": "Red sandstone minster on the hill above the Rhine, with a Romanesque-Gothic cloister and a tower climb over the rooftops." },
+      { "id": "basel-town-hall", "name": "Basel Town Hall", "lat": 47.5583, "lon": 7.5883, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Altstadt", "blurb": "Late-Gothic town hall on the Marktplatz with a painted, gilded facade and a courtyard still used by the canton." },
+      { "id": "basel-kunstmuseum", "name": "Kunstmuseum Basel", "lat": 47.5542, "lon": 7.5942, "category": "museum", "durationHours": 2.5, "costUSD": 18, "bestTime": "afternoon", "tags": ["art", "culture"], "closedDays": [1], "neighborhood": "Altstadt", "blurb": "One of the oldest public art collections in the world: Holbein, Cranach, Rembrandt and Picasso across three buildings." },
+      { "id": "basel-fondation-beyeler", "name": "Fondation Beyeler", "lat": 47.5881, "lon": 7.6511, "category": "museum", "durationHours": 2, "costUSD": 32, "bestTime": "afternoon", "tags": ["art", "culture", "architecture"], "neighborhood": "Riehen", "blurb": "Renzo Piano gallery in a park in Riehen, showing modern classics beside a pond and a long glass wall." },
+      { "id": "basel-museum-tinguely", "name": "Museum Tinguely", "lat": 47.5592, "lon": 7.6122, "category": "museum", "durationHours": 1.5, "costUSD": 21, "bestTime": "afternoon", "tags": ["art", "culture"], "closedDays": [1], "neighborhood": "Solitude", "blurb": "Mario Botta's riverside hall full of Jean Tinguely's clanging, whirring kinetic machines." },
+      { "id": "basel-zoo-basel", "name": "Basel Zoo", "lat": 47.5473, "lon": 7.5788, "category": "nature", "durationHours": 3, "costUSD": 24, "bestTime": "morning", "tags": ["family", "wildlife"], "neighborhood": "Birs", "blurb": "City zoo open since 1874, with the Vivarium, the African elephant house and the Gorilla House in the middle of town." },
+      { "id": "basel-historical-museum", "name": "Basel Historical Museum", "lat": 47.5544, "lon": 7.5906, "category": "museum", "durationHours": 1.5, "costUSD": 12, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Altstadt", "blurb": "Swiss history and Basel silver, armour and stained glass inside the former Barfusserkirche on Barfußerplatz." },
+      { "id": "basel-augusta-raurica", "name": "Augusta Raurica", "lat": 47.5339, "lon": 7.7214, "category": "landmark", "durationHours": 3, "costUSD": 8, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Augst", "blurb": "Roman colonial city east of Basel with a rebuilt theatre, temple ruins and an on-site Roman museum." },
+      { "id": "basel-vitra-design-museum", "name": "Vitra Design Museum", "lat": 47.6028, "lon": 7.6181, "category": "museum", "durationHours": 2, "costUSD": 12, "bestTime": "morning", "tags": ["art", "architecture", "culture"], "neighborhood": "Weil am Rhein", "blurb": "Frank Gehry's white gallery for furniture and industrial design, in a campus of Vitra buildings across the German border." },
+      { "id": "basel-paper-mill", "name": "Basel Paper Mill", "lat": 47.555, "lon": 7.604, "category": "museum", "durationHours": 1.5, "costUSD": 12, "bestTime": "afternoon", "tags": ["history", "family"], "neighborhood": "St. Alban", "blurb": "Working medieval mill in a mill canal where you can pull a sheet of paper, set type and try marbling." },
+      { "id": "basel-schaulager", "name": "Schaulager", "lat": 47.5283, "lon": 7.6103, "category": "museum", "durationHours": 1.5, "costUSD": 25, "bestTime": "afternoon", "tags": ["art", "architecture"], "closedDays": [1], "neighborhood": "Munchenstein", "blurb": "Herzog & de Meuron's raw-brick storage-and-gallery building for the Emanuel Hoffmann Foundation's contemporary art." },
+      { "id": "basel-museum-of-cultures", "name": "Museum of Cultures", "lat": 47.5572, "lon": 7.5908, "category": "museum", "durationHours": 2, "costUSD": 16, "bestTime": "afternoon", "tags": ["culture", "history"], "neighborhood": "Altstadt", "blurb": "Ethnographic collections from around the world in a former convent, with a strong Basel Mission archive." },
+      { "id": "basel-goetheanum", "name": "Goetheanum", "lat": 47.4861, "lon": 7.6203, "category": "landmark", "durationHours": 1.5, "costUSD": 10, "bestTime": "afternoon", "tags": ["architecture", "culture"], "neighborhood": "Dornach", "blurb": "Rudolf Steiner's sculpted concrete anthroposophy centre in Dornach, one of the strangest big buildings of the 1920s." },
+      { "id": "basel-antikenmuseum", "name": "Antikenmuseum Basel", "lat": 47.5544, "lon": 7.5933, "category": "museum", "durationHours": 1.5, "costUSD": 12, "bestTime": "afternoon", "tags": ["history", "art"], "closedDays": [1], "neighborhood": "Altstadt", "blurb": "Ancient Mediterranean sculpture, vases and Egyptian pieces in a neoclassical house on the St. Alban-Graben." }
+    ],
+    "tips": [
+      "The BaselCard from your hotel covers city trams and buses and gives half-price entry to most museums.",
+      "The Rhine ferries cross without an engine on the river current; a short crossing is a cheap way to see the old town from the water.",
+      "Museums close on Mondays; the Rhine promenade and the old town are best in the late afternoon when the sun hits the Minster."
+    ]
+  },
+  {
+    "id": "lausanne",
+    "name": "Lausanne",
+    "aliases": ["Losanna"],
+    "country": "Switzerland",
+    "countryCode": "CH",
+    "region": "europe",
+    "lat": 46.52,
+    "lon": 6.6333,
+    "timezone": "Europe/Zurich",
+    "currency": "CHF",
+    "languages": ["French"],
+    "airport": "GVA",
+    "tagline": "Steep cathedral city on Lake Geneva, Olympic capital and gateway to the Lavaux vineyards.",
+    "tags": ["culture", "history", "art", "city", "food", "photography"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [5, 7, 10, 14, 17, 23, 25, 25, 20, 15, 9, 6],
+      "rainyDays": [14, 11, 13, 12, 15, 14, 12, 10, 11, 11, 13, 13]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 99, "food": 50, "transport": 13, "activities": 20 },
+      "mid": { "stay": 298, "food": 108, "transport": 20, "activities": 50 },
+      "luxury": { "stay": 795, "food": 265, "transport": 66, "activities": 132 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "lausanne-cathedral", "name": "Lausanne Cathedral", "lat": 46.5225, "lon": 6.6356, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Cite", "blurb": "Gothic cathedral above the old town with a painted portico, a rose window and a tower climb over Lake Geneva." },
+      { "id": "lausanne-palais-de-rumine", "name": "Palais de Rumine", "lat": 46.5236, "lon": 6.6339, "category": "landmark", "durationHours": 1.5, "costUSD": 5, "bestTime": "afternoon", "tags": ["architecture", "history"], "closedDays": [1], "neighborhood": "Cite", "blurb": "Neo-Renaissance palace on the Place de la Riponne with a marble stair and several cantonal museums under one roof." },
+      { "id": "lausanne-art-brut", "name": "Collection de l'Art Brut", "lat": 46.5275, "lon": 6.6247, "category": "museum", "durationHours": 1.5, "costUSD": 12, "bestTime": "afternoon", "tags": ["art", "culture"], "closedDays": [1], "neighborhood": "Cite", "blurb": "Works by self-taught artists outside the art world, shown in the 18th-century Chateau de Beaulieu." },
+      { "id": "lausanne-olympic-museum", "name": "The Olympic Museum", "lat": 46.5086, "lon": 6.6339, "category": "museum", "durationHours": 2, "costUSD": 16, "bestTime": "morning", "tags": ["culture", "history", "family"], "neighborhood": "Ouchy", "blurb": "Olympic history on the Ouchy waterfront, with torches, medals, films and a sculpture-filled park." },
+      { "id": "lausanne-photo-elysee", "name": "Photo Élysée", "lat": 46.5182, "lon": 6.6241, "category": "museum", "durationHours": 1.5, "costUSD": 9, "bestTime": "afternoon", "tags": ["art", "culture"], "neighborhood": "Plateforme 10", "blurb": "Photography museum at Plateforme 10, with a large archive and changing exhibitions of international photographers." },
+      { "id": "lausanne-mudac", "name": "Mudac", "lat": 46.5221, "lon": 6.6353, "category": "museum", "durationHours": 1.5, "costUSD": 12, "bestTime": "afternoon", "tags": ["art", "culture"], "closedDays": [1], "neighborhood": "Plateforme 10", "blurb": "Museum of contemporary design and applied arts, from glass and ceramics to graphics, beside Photo Élysée." },
+      { "id": "lausanne-mcba", "name": "Cantonal Museum of Fine Arts", "lat": 46.518, "lon": 6.6254, "category": "museum", "durationHours": 1.5, "costUSD": 12, "bestTime": "afternoon", "tags": ["art", "culture"], "neighborhood": "Plateforme 10", "blurb": "Vaud's fine arts collection at Plateforme 10, from old masters to modern Swiss and French painting." },
+      { "id": "lausanne-ouchy", "name": "Ouchy", "lat": 46.5071, "lon": 6.6268, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["city", "photography", "romance"], "neighborhood": "Ouchy", "blurb": "Lausanne's lakefront district, with a promenade, ferry pier, parks and the Olympic Museum above the shore." },
+      { "id": "lausanne-saint-maire-castle", "name": "Saint-Maire Castle", "lat": 46.5249, "lon": 6.6357, "category": "landmark", "durationHours": 0.5, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Cite", "blurb": "Brick castle of the bishops of Lausanne beside the cathedral, now the seat of the cantonal government." },
+      { "id": "lausanne-rolex-learning-center", "name": "Rolex Learning Center", "lat": 46.5183, "lon": 6.5681, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "culture"], "neighborhood": "Ecublens", "blurb": "SANAA's rolled, perforated concrete slab for the EPFL campus, an open landscape of ramps and light wells." },
+      { "id": "lausanne-sauvabelin-tower", "name": "Sauvabelin Tower", "lat": 46.5353, "lon": 6.6386, "category": "viewpoint", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "photography"], "neighborhood": "Sauvabelin", "blurb": "Wooden lookout tower above the Sauvabelin lake and forest, with a view over the city to the Alps." },
+      { "id": "lausanne-chillon-castle", "name": "Chillon Castle", "lat": 46.4142, "lon": 6.9275, "category": "landmark", "durationHours": 2, "costUSD": 14, "bestTime": "morning", "tags": ["history", "architecture"], "neighborhood": "Veytaux", "blurb": "Medieval castle on a rock in Lake Geneva east of Montreux, with vaulted halls, frescoes and a lakeside walkway." },
+      { "id": "lausanne-lavaux", "name": "Lavaux", "lat": 46.4919, "lon": 6.7461, "category": "experience", "durationHours": 2.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "food", "photography"], "neighborhood": "Lavaux", "blurb": "Terraced vineyards above Lake Geneva, a UNESCO landscape walked by the vineyard train and lakeside paths." },
+      { "id": "lausanne-lousonna", "name": "Roman Museum Lausanne-Vidy", "lat": 46.517, "lon": 6.601, "category": "museum", "durationHours": 1, "costUSD": 9, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Vidy", "blurb": "Museum and lakeside ruins of the Roman town of Lousonna, with mosaics and everyday objects." }
+    ],
+    "tips": [
+      "The metro from Ouchy to the hilltop old town is the quickest way up Lausanne's steep slope.",
+      "Lake steamers from Ouchy reach Vevey, Montreux and Chillon in under an hour; the Lavaux terraces are a stop on the train line.",
+      "Most museums are closed on Mondays; the cathedral and the lakeside promenade are open every day."
+    ]
+  },
+  {
+    "id": "lugano",
+    "name": "Lugano",
+    "aliases": ["Lugano, Ticino"],
+    "country": "Switzerland",
+    "countryCode": "CH",
+    "region": "europe",
+    "lat": 46.005,
+    "lon": 8.9525,
+    "timezone": "Europe/Zurich",
+    "currency": "CHF",
+    "languages": ["Italian"],
+    "airport": "LUG",
+    "tagline": "Italian-speaking lakeside city below Monte Bre and San Salvatore, with palm-lined promenades.",
+    "tags": ["nature", "food", "culture", "city", "hiking", "photography"],
+    "bestMonths": [4, 5, 6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [9, 11, 13, 17, 20, 25, 28, 27, 22, 18, 13, 10],
+      "rainyDays": [8, 8, 10, 11, 17, 15, 15, 13, 14, 13, 11, 7]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 99, "food": 50, "transport": 13, "activities": 20 },
+      "mid": { "stay": 298, "food": 108, "transport": 20, "activities": 50 },
+      "luxury": { "stay": 795, "food": 265, "transport": 66, "activities": 132 }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "pois": [
+      { "id": "lugano-cathedral", "name": "Lugano Cathedral", "lat": 46.0046, "lon": 8.9486, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "morning", "tags": ["architecture", "history"], "neighborhood": "Centro Storico", "blurb": "San Lorenzo cathedral on the old town hill, with a Renaissance facade and a painted interior overlooking the lake." },
+      { "id": "lugano-castello", "name": "Castello di Lugano", "lat": 46.0045, "lon": 8.9559, "category": "landmark", "durationHours": 1, "costUSD": 10, "bestTime": "afternoon", "tags": ["history", "photography"], "neighborhood": "Centro Storico", "blurb": "Castle and park above the old town, with a tower, gardens and views over the bay to Monte San Salvatore." },
+      { "id": "lugano-monte-bre", "name": "Monte Brè", "lat": 46.0086, "lon": 8.9865, "category": "viewpoint", "durationHours": 2.5, "costUSD": 29, "bestTime": "morning", "tags": ["nature", "photography"], "neighborhood": "Bre", "blurb": "Sun-facing mountain above Lugano, reached by funicular from Cassarate, with a village and trails on top." },
+      { "id": "lugano-san-salvatore", "name": "Monte San Salvatore", "lat": 45.977, "lon": 8.9473, "category": "viewpoint", "durationHours": 2.5, "costUSD": 35, "bestTime": "afternoon", "tags": ["nature", "photography", "hiking"], "neighborhood": "Paradiso", "blurb": "Cone-shaped mountain above Paradiso, reached by funicular, with the classic view over the lake and the Alps." },
+      { "id": "lugano-monte-tamaro", "name": "Monte Tamaro", "lat": 46.1039, "lon": 8.866, "category": "viewpoint", "durationHours": 3, "costUSD": 40, "bestTime": "morning", "tags": ["nature", "adventure"], "neighborhood": "Rivera", "blurb": "Cable car from Rivera to a ridge with the chapel of Santa Maria degli Angeli by Mario Botta and a launch ramp for paragliders." },
+      { "id": "lugano-monte-generoso", "name": "Monte Generoso", "lat": 45.9313, "lon": 9.02, "category": "viewpoint", "durationHours": 3, "costUSD": 45, "bestTime": "morning", "tags": ["nature", "photography"], "neighborhood": "Capolago", "blurb": "Cogwheel railway from Capolago to the summit on the Italian border, with views across Lake Lugano and the Lombard plain." },
+      { "id": "lugano-monte-san-giorgio", "name": "Monte San Giorgio", "lat": 45.9136, "lon": 8.9497, "category": "nature", "durationHours": 2.5, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "hiking", "history"], "neighborhood": "Meride", "blurb": "Wooded UNESCO fossil mountain above Lake Lugano, with trails from the village of Meride." },
+      { "id": "lugano-morcote", "name": "Morcote", "lat": 45.9167, "lon": 8.9167, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["photography", "romance"], "neighborhood": "Morcote", "blurb": "Lakeside village at the southern tip of Lake Lugano, with a stepped church and a terraced waterfront." },
+      { "id": "lugano-gandria", "name": "Gandria", "lat": 46, "lon": 9, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["nature", "photography"], "neighborhood": "Gandria", "blurb": "Old stone fishing village under Monte Bre, reached by the lakeside olive path from Castagnola." },
+      { "id": "lugano-lake-lugano", "name": "Lake Lugano", "lat": 45.9833, "lon": 8.9667, "category": "experience", "durationHours": 2, "costUSD": 30, "bestTime": "afternoon", "tags": ["nature", "romance"], "neighborhood": "Lungolago", "blurb": "Boat trip across the branching lake between Lugano, Gandria, Morcote and the Italian shore." },
+      { "id": "lugano-masi", "name": "MASI Lugano", "lat": 45.9994, "lon": 8.9482, "category": "museum", "durationHours": 1.5, "costUSD": 16, "bestTime": "afternoon", "tags": ["art", "culture"], "neighborhood": "Riva", "blurb": "Art museum of the Swiss Italian region across two sites, with Italian and international painting and sculpture." },
+      { "id": "lugano-lac", "name": "Lugano Arte e Cultura", "lat": 45.9994, "lon": 8.9482, "category": "experience", "durationHours": 1.5, "costUSD": 20, "bestTime": "evening", "tags": ["art", "music", "architecture"], "neighborhood": "Riva", "blurb": "Concert hall and arts centre by Ivano Gianola on the lakeshore, with a terrace over the bay and a busy programme." },
+      { "id": "lugano-melide-causeway", "name": "Melide Causeway", "lat": 45.9533, "lon": 8.9575, "category": "landmark", "durationHours": 1, "costUSD": 0, "bestTime": "afternoon", "tags": ["photography", "city"], "neighborhood": "Melide", "blurb": "Road and rail causeway across Lake Lugano at Melide, where the lake narrows and the boat and train lines cross." },
+      { "id": "lugano-campione", "name": "Campione d'Italia", "lat": 45.9667, "lon": 8.9667, "category": "neighborhood", "durationHours": 1.5, "costUSD": 0, "bestTime": "afternoon", "tags": ["city", "shopping"], "neighborhood": "Campione", "blurb": "Italian exclave on the eastern shore of Lake Lugano, with a casino, a small harbour and duty-free shops." }
+    ],
+    "tips": [
+      "The funiculars up Monte Bre and San Salvatore leave from opposite sides of the city; pick one for the morning and keep the lake for the afternoon.",
+      "The lakeside path from Castagnola to Gandria is a short, shaded walk between two villages.",
+      "The Ticino regional ticket and TILO trains cover the lake villages; boats from the Lugano pier are slower but give the best view of the bay."
+    ]
+  },
+  {
+    "id": "zermatt",
+    "name": "Zermatt",
+    "aliases": ["Zermatt, Valais"],
+    "country": "Switzerland",
+    "countryCode": "CH",
+    "region": "europe",
+    "lat": 46.0167,
+    "lon": 7.75,
+    "timezone": "Europe/Zurich",
+    "currency": "CHF",
+    "languages": ["German"],
+    "airport": "ZRH",
+    "tagline": "Car-free mountain village under the Matterhorn, with railways up to glaciers and 4,000 m views.",
+    "tags": ["nature", "hiking", "adventure", "photography", "culture"],
+    "bestMonths": [6, 7, 8, 9],
+    "climate": {
+      "avgHighC": [-1, 1, 3, 5, 9, 16, 19, 19, 14, 10, 4, 1],
+      "rainyDays": [13, 11, 13, 12, 13, 13, 12, 12, 13, 12, 13, 12]
+    },
+    "dailyCostUSD": {
+      "budget": { "stay": 99, "food": 50, "transport": 13, "activities": 20 },
+      "mid": { "stay": 298, "food": 108, "transport": 20, "activities": 50 },
+      "luxury": { "stay": 795, "food": 265, "transport": 66, "activities": 132 }
+    },
+    "minDays": 3,
+    "idealDays": 4,
+    "pois": [
+      { "id": "zermatt-matterhorn", "name": "The Matterhorn", "lat": 45.9764, "lon": 7.6586, "category": "landmark", "durationHours": 4, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "photography", "hiking"], "neighborhood": "Matterhorn", "blurb": "The pyramid peak that frames Zermatt from every street, with trails from the village and the classic view from the Riffelsee." },
+      { "id": "zermatt-gornergrat", "name": "Gornergrat", "lat": 45.9833, "lon": 7.7847, "category": "viewpoint", "durationHours": 3, "costUSD": 65, "bestTime": "morning", "tags": ["nature", "photography"], "neighborhood": "Gornergrat", "blurb": "Ridge reached by the 1898 cogwheel railway, with a panorama over the Gorner Glacier and a ring of 4,000 m peaks." },
+      { "id": "zermatt-klein-matterhorn", "name": "Klein Matterhorn", "lat": 45.9383, "lon": 7.7297, "category": "viewpoint", "durationHours": 3.5, "costUSD": 95, "bestTime": "morning", "tags": ["nature", "adventure"], "neighborhood": "Glacier Paradise", "blurb": "Top station at 3,883 m reached by cable car, with ice tunnels, a glacier plateau and views into Italy." },
+      { "id": "zermatt-gorner-glacier", "name": "Gorner Glacier", "lat": 45.9697, "lon": 7.8017, "category": "nature", "durationHours": 2.5, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "hiking"], "neighborhood": "Gorner", "blurb": "Large alpine glacier below the Monte Rosa massif, overlooked from the Gornergrat ridge and local trails." },
+      { "id": "zermatt-matterhorn-museum", "name": "Matterhorn Museum", "lat": 46.0197, "lon": 7.7461, "category": "museum", "durationHours": 1.5, "costUSD": 12, "bestTime": "afternoon", "tags": ["history", "culture"], "neighborhood": "Village", "blurb": "Underground museum in the village square on the first ascent of the Matterhorn, alpine life and the old village." },
+      { "id": "zermatt-riffelsee", "name": "Riffelsee", "lat": 45.9833, "lon": 7.7622, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "photography", "hiking"], "neighborhood": "Riffelberg", "blurb": "Small alpine lake on the Gornergrat ridge whose surface reflects the Matterhorn on still mornings." },
+      { "id": "zermatt-sunnegga", "name": "Sunnegga", "lat": 45.9833, "lon": 7.75, "category": "viewpoint", "durationHours": 2.5, "costUSD": 24, "bestTime": "morning", "tags": ["nature", "family", "hiking"], "neighborhood": "Sunnegga", "blurb": "Sun terrace above Zermatt reached by funicular, with a children's lake and trails to the Findeln hamlets." },
+      { "id": "zermatt-unterrothorn", "name": "Unterrothorn", "lat": 46.0219, "lon": 7.7975, "category": "viewpoint", "durationHours": 2.5, "costUSD": 45, "bestTime": "morning", "tags": ["nature", "photography"], "neighborhood": "Rothorn", "blurb": "Cable-car summit above Sunnegga with a ridge walk and a close view across to the Matterhorn." },
+      { "id": "zermatt-schwarzsee", "name": "Schwarzsee", "lat": 45.9908, "lon": 7.7069, "category": "viewpoint", "durationHours": 2, "costUSD": 30, "bestTime": "morning", "tags": ["nature", "hiking", "photography"], "neighborhood": "Schwarzsee", "blurb": "Small lake and chapel below the Matterhorn, reached by cable car from the village or on foot from Furi." },
+      { "id": "zermatt-taesch", "name": "Täsch", "lat": 46.0667, "lon": 7.7667, "category": "neighborhood", "durationHours": 1, "costUSD": 0, "bestTime": "any", "tags": ["city", "photography"], "neighborhood": "Täsch", "blurb": "Village at the end of the road up the Mattertal and the car park for Zermatt, linked by shuttle train." },
+      { "id": "zermatt-riffelalp", "name": "Riffelalp", "lat": 46.002, "lon": 7.7509, "category": "nature", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "hiking"], "neighborhood": "Riffelalp", "blurb": "Forest clearing below the Gornergrat railway with larch and pine woods, trails and a historic hotel stop." },
+      { "id": "zermatt-hornli-hut", "name": "Hörnli Hut", "lat": 45.9821, "lon": 7.6771, "category": "landmark", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["hiking", "adventure"], "neighborhood": "Hörnli", "blurb": "Hut at the foot of the Matterhorn's north-east ridge, the start of the classic climb and the end of a long hike." },
+      { "id": "zermatt-monte-rosa-hut", "name": "Monte Rosa Hut", "lat": 45.9579, "lon": 7.8124, "category": "landmark", "durationHours": 3, "costUSD": 0, "bestTime": "morning", "tags": ["hiking", "adventure", "architecture"], "neighborhood": "Monte Rosa", "blurb": "Ultra-modern alpine hut above the Gorner Glacier, reached only on foot, with a faceted metal skin." },
+      { "id": "zermatt-saas-fee", "name": "Saas-Fee", "lat": 46.1097, "lon": 7.9292, "category": "neighborhood", "durationHours": 2, "costUSD": 0, "bestTime": "morning", "tags": ["nature", "photography"], "neighborhood": "Saas Valley", "blurb": "Car-free village in the next valley south, ringed by thirteen 4,000 m peaks and reached by bus from Visp." }
+    ],
+    "tips": [
+      "Zermatt is car-free: leave the car in Taesch and take the shuttle train up the valley.",
+      "The Gornergrat train, the Sunnegga funicular and the Klein Matterhorn cable cars leave from different stations; buy a pass only for what you will ride.",
+      "Mountain lifts and high huts close outside the summer and ski seasons; check the dates before planning a high-altitude day."
+    ]
+  }
+]

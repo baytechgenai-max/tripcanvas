@@ -48,8 +48,14 @@ test('time on the rails matches approximate timetables for direct and connecting
     ['munich', 'rome', 9.5, ['Verona']], // via Verona: 5.4 h, a change, Verona-Rome 3 h 21 min (Seat61, 2027)
     ['amsterdam', 'copenhagen', 10.9, ['Hamburg']], // via Hamburg, about 10-11 h
     ['zurich', 'geneva', 2.9, []], // IC 1, 2h53 (Seat61, 2027)
-    ['lucerne', 'geneva', 3.7, ['Bern']], // 1 h to Bern, a change, 1 h 51 min to Geneva (Swiss timetable, 2027)
-    ['interlaken', 'zurich', 2.6, ['Bern']], // Bern-Zurich 0.9 h, a change, Bern-Interlaken 0.9 h (Swiss timetable, 2027)
+    ['lucerne', 'geneva', 3.1, []], // direct IR 15, 3 h 07 (Swiss timetable, 2027); 3.7 h when it changed at Bern
+    ['interlaken', 'zurich', 2, []], // direct IC 81, 1 h 57 (Swiss timetable, 2027)
+    ['geneva', 'milan', 4.4, []], // direct Eurocity 17:09-21:31, 4 h 22 (Seat61, 2027)
+    ['bern', 'milan', 3.2, []], // direct Eurocity, 3 h 12 (Wikivoyage, Switzerland)
+    ['basel', 'interlaken', 2, []], // direct IC 61, 1 h 58 (Swiss timetable, 2027)
+    ['zurich', 'lugano', 1.9, []], // direct EC 151, 1 h 55 (Swiss timetable, 2027)
+    ['paris', 'interlaken', 5.8, ['Basel']], // Paris-Basel 3.1 h (Seat61), a change, Basel-Interlaken 2 h (Swiss timetable)
+    ['zermatt', 'zurich', 4.1, ['Visp']], // Zermatt-Visp 1.2 h, a change, Visp-Zurich 2.1 h (Swiss timetable, 2027)
   ];
   for (const [a, b, hours, via] of reference) {
     const r = railRoute(a, b)!;
@@ -155,7 +161,7 @@ test('a train-mode arrival day is timed by the train, not by the flight it repla
 // timetable"); this test only keeps the graph's shape sane.
 test('the rail graph is sane: links positive, listed once, symmetric, inside one network, each network connected', () => {
   // Hubs are not destinations, so their country is given here; destination nodes use the dataset's.
-  const HUB_COUNTRY: Record<string, string> = { verona: 'IT', frankfurt: 'DE', hamburg: 'DE', vigo: 'ES', tsuruga: 'JP' };
+  const HUB_COUNTRY: Record<string, string> = { verona: 'IT', frankfurt: 'DE', hamburg: 'DE', vigo: 'ES', tsuruga: 'JP', visp: 'CH' };
   const country = new Map(allDestinations().map((d) => [d.id, d.countryCode]));
   const networkOf = (id: string): string => {
     const cc = country.get(id) ?? HUB_COUNTRY[id];

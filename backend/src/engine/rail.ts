@@ -18,7 +18,10 @@
 // Valencia, Granada, and the Tsuruga hub), each with its source in the same record. Thirteen more came on
 // 2026-12-22 with the Swiss cities (Zurich, Lucerne, Bern, Interlaken, Geneva): international ones from
 // Seat61 (2027) and Wikivoyage, and the five domestic links no guide times from the official Swiss timetable
-// for a weekday in January 2027 (via transport.opendata.ch), each in the same record. A travel guide or an
+// for a weekday in January 2027 (via transport.opendata.ch), each in the same record. Twenty-five more
+// came later that day with Basel, Lausanne, Lugano and Zermatt (and the Visp hub): Swiss domestic and
+// cross-border links from the 2027 timetable, Paris/Frankfurt/Milan links from Seat61 (2027) and the
+// Milan-Bern link from Wikivoyage (Switzerland). A travel guide or an
 // encyclopedia is not an operator timetable and some statements are years old, so read a sourced
 // time as "agrees with a citable statement", not as today's timetable. Change a link only with a
 // source, and update the record (backend/test/rail.test.ts holds the two in step; see
@@ -103,11 +106,16 @@ export const RAIL_NODES: Readonly<Record<string, LatLon>> = {
   bern: { lat: 46.9481, lon: 7.4475 },
   interlaken: { lat: 46.6872, lon: 7.8649 },
   geneva: { lat: 46.2017, lon: 6.1469 },
+  basel: { lat: 47.5474, lon: 7.5896 },
+  lausanne: { lat: 46.5168, lon: 6.6291 },
+  lugano: { lat: 46.0044, lon: 8.9473 },
+  zermatt: { lat: 46.0236, lon: 7.7483 },
   // Europe: hubs that are not destinations
   verona: { lat: 45.429, lon: 10.982 },
   frankfurt: { lat: 50.1071, lon: 8.6638 },
   hamburg: { lat: 53.553, lon: 10.0067 },
   vigo: { lat: 42.235, lon: -8.713 },
+  visp: { lat: 46.2942, lon: 7.8815 }, // hub, not a destination: Matterhorn Gotthard Bahn from Zermatt meets the Intercity lines
 };
 
 /**
@@ -210,6 +218,33 @@ export const RAIL_LINKS: ReadonlyArray<readonly [string, string, number]> = [
   ['munich', 'zurich', 3.5],
   ['frankfurt', 'zurich', 3.9],
   ['vienna', 'zurich', 7.9],
+  // Switzerland (r19, second Swiss round): Basel hub, Lausanne, Lugano, Zermatt (via the Visp hub) and the
+  // direct trains that keep the common trips off a change; timed from the 2027 timetable
+  ['zurich', 'basel', 0.9],
+  ['basel', 'bern', 0.9],
+  ['basel', 'lucerne', 1],
+  ['basel', 'interlaken', 2],
+  ['basel', 'lausanne', 2.4],
+  ['geneva', 'lausanne', 0.7],
+  ['lausanne', 'bern', 1.2],
+  ['zurich', 'lausanne', 2.2],
+  ['zurich', 'interlaken', 2], // direct IC 81, no change at Bern
+  ['geneva', 'lucerne', 3.1], // direct IR 15, no change at Bern
+  ['zurich', 'lugano', 1.9],
+  ['lucerne', 'lugano', 2.5],
+  ['lugano', 'milan', 1.3],
+  ['lugano', 'basel', 2.9],
+  ['zermatt', 'visp', 1.2],
+  ['visp', 'bern', 1],
+  ['visp', 'basel', 2],
+  ['visp', 'zurich', 2.1],
+  ['visp', 'geneva', 2.3],
+  ['paris', 'basel', 3.1],
+  ['paris', 'lausanne', 3.8],
+  ['frankfurt', 'basel', 3],
+  ['milan', 'basel', 4.3],
+  ['milan', 'geneva', 4.4],
+  ['milan', 'bern', 3.2],
 ];
 
 /**

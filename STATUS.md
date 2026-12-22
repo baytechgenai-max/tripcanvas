@@ -2,7 +2,7 @@
 
 **One line:** an offline-first travel planner that renders as a live globe plus a day-by-day
 itinerary inside your AI chat, built on the open MCP Apps standard. No API keys, no accounts,
-170 cities and 2366 sights shipped as JSON.
+174 cities and 2422 sights shipped as JSON.
 
 **Stage:** feature-complete 0.1.0, unreleased. The repository
 (`baytechgenai-max/tripcanvas`) is public since 2026-12-20, and CI is green on `main` on Linux, macOS and Windows; the owner decided the
@@ -10,6 +10,7 @@ open questions on 2026-12-11 (below). Release is blocked on the npm name, the Gi
 organization's name and publishing (Known gaps 2). Not yet run in a real chat host. This file is the single status/progress record — update it in place
 rather than adding new ones.
 
+_Last updated: 2026-12-22 (branch `r19/trip-swiss2`: 4 more Swiss cities (Basel, Lausanne, Lugano, Zermatt), 170 -> 174 cities, 2366 -> 2422 sights, 2284 -> 2336 checked against an outside source, 20 of the 56 new prices are estimates; and 25 train connections, 84 -> 109, all sourced: the Basel hub and direct trains (Zurich-Interlaken 2 h door to door, Geneva-Lucerne, Zurich-Lausanne) from the 2027 Swiss timetable, Geneva-Milan 4.4 h, Bern-Milan 3.2 h, Milan-Basel 4.3 h, Paris-Basel 3.1 h and Paris-Lausanne 3.8 h from Seat61/Wikivoyage; see [log](logs/2026-12-22-r19-swiss2.md))._
 _Last updated: 2026-12-22 (branch `r19/trip-short-rail`: legs under 150 km with a sourced train connection now go by train when the traveller asks for the train (`travelMode: 'train'`), at the sourced time, with the drive as the alternative: Zurich-Lucerne is a train (0.7 h sourced, 1.2 h door to door), as are Zurich-Interlaken, Bern-Interlaken and all 12 such pairs (Swiss cities, Kyoto, Osaka, Nara, Tokyo-Hakone). With no mode given, a short hop takes whichever of the sourced train and the drive is quicker (Bern-Zurich, Bern-Geneva and Kyoto-Osaka now go by train; the other 9 stay drives and offer the train). Legs with no train link are unchanged. Engine tests 311/311; log `logs/2026-12-22-r19-short-rail.md`)._
 _Last updated: 2026-12-22 (branch `r19/trip-swiss`: Switzerland is covered: 5 cities (Zurich, Lucerne, Bern, Interlaken, Geneva), 165 -> 170 cities, 116 -> 117 countries, 2297 -> 2366 sights, 2216 -> 2284 checked against an outside source, 22 of the 69 new prices are estimates; and 13 train connections, 71 -> 84, all sourced: Seat61 (2027) and Wikivoyage for the international links, the official Swiss timetable for five domestic ones; see [log](logs/2026-12-22-r19-swiss.md))._
 _Last updated: 2026-12-22 (branch `r19/trip-countries5`: Bhutan's Sustainable Development Fee (100 USD per adult per night, from the Department of Tourism's site) is now in Thimphu's daily cost and trip totals, through a new `nightlyFeeUSD` field, so a budget search no longer ranks Thimphu at $28 a day; and 5 more cities, each the first in its country (Dushanbe (Tajikistan), Victoria (Seychelles), Lagos (Nigeria), Abidjan (Ivory Coast), Paramaribo (Suriname)), 160 -> 165 cities, 111 -> 116 countries, 2228 -> 2297 sights, 2156 -> 2216 checked against an outside source, 26 of the 69 new prices are estimates; Barbados was screened and left out for want of a World Bank price level; see [log](logs/2026-12-22-r19-countries5.md))._
