@@ -225,10 +225,10 @@
   },
   {
     "id": "busan-taejongdae",
-    "checked": "2026-12-21",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Taejongdae' (matched by a reviewed alias: 'Taejongdae') gives 35.05, 129.0831, about 5 m from the file point; Wikidata Q490572: urban park; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): both sources give a whole-arc-minute point (Wikipedia 35°03'N 129°05'E; Wikidata precision 0.011 deg), too coarse to confirm; the first run used the Wikidata point as if it were fine. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Taejongdae Park, Busan\") found no object that names this sight with a matching kind; turned down: 'Taejongdae Resort Park' (tourism=picnic_site): not a kind of nature. OpenStreetMap review (2026-12-21): OpenStreetMap's Taejongdae Resort Park (way 131451630, same Wikidata item) has its centre 1.03 km away, just outside the 1 km tolerance."
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://ko.wikipedia.org/wiki/%ED%83%9C%EC%A2%85%EB%8C%80",
+    "note": "Korean Wikipedia '태종대' (the scenic park at the southern tip of Yeongdo, Busan, Korean Scenic Site No. 17) gives 35.053611, 129.085833, about 470 m from the file point; within the 1.0 km tolerance for an area (park). Read from the Korean Wikipedia API and REST summary on 2026-12-22. (English Wikipedia and Wikidata Q490572 give only a whole-arc-minute point; OpenStreetMap's Taejongdae Resort Park way 131451630 centre is 1.03 km away and its observation tower node 1480695712 is 475 m.) Earlier record (2026-12-21, unconfirmed): Wikipedia 'Taejongdae' (matched by a reviewed alias: 'Taejongdae') gives 35.05, 129.0831, about 5 m from the file point; Wikidata Q490572: urban park; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): both sources give a whole-arc-minute point (Wikipedia 35°03'N 129°05'E; Wikidata precision 0.011 deg), too coarse to confirm; the first run used the Wikidata point as if it were fine. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Taejongdae Park, Busan\") found no object that names this sight with a matching kind; turned down: 'Taejongdae Resort Park' (tourism=picnic_site): not a kind of nature. OpenStreetMap review (2026-12-21): OpenStreetMap's Taejongdae Resort Park (way 131451630, same Wikidata item) has its centre 1.03 km away, just outside the 1 km tolerance."
   },
   {
     "id": "busan-biff-square",

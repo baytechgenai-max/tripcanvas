@@ -547,10 +547,10 @@
   },
   {
     "id": "petra-al-khubtha-trail",
-    "checked": "2026-12-21",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Al-Khubtha Trail (Treasury Viewpoint) Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Mount Hor', 'Al-Khazneh', 'Jebel al-Madhbah', 'Siq'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Al-Khubtha Trail (Treasury Viewpoint), Petra\", \"Al-Khubtha Trail, Petra\", \"Treasury Viewpoint, Petra\") found no object that names this sight with a matching kind. OpenStreetMap review (2026-12-21): OpenStreetMap has Jebel Khubtha (node 3841557746) 725 m away and an unnamed \"Treasury from above\" viewpoint near the file point, but nothing that names the trail or its viewpoint."
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/15189154",
+    "note": "OpenStreetMap relation 15189154 'Al-Khubtha Trail' (route=hiking, ref=2, distance 3.5 km) centre 30.3263, 35.4499 gives about 435 m from the file point; within the 1.0 km tolerance for an area (trail). The relation is the hiking route itself; OSM node 2533830031 'Treasury from above' (tourism=viewpoint) at 30.3227, 35.4521 is 10 m from the file point. Found by an Overpass API query around the file point (the Nominatim pass had not returned the route relation), reviewed by hand. Data (c) OpenStreetMap contributors, ODbL. Earlier record (2026-12-21, unconfirmed): Wikipedia/Wikidata search (title lookup, \"Al-Khubtha Trail (Treasury Viewpoint) Petra\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Mount Hor', 'Al-Khazneh', 'Jebel al-Madhbah', 'Siq'. Value left unchanged. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Al-Khubtha Trail (Treasury Viewpoint), Petra\", \"Al-Khubtha Trail, Petra\", \"Treasury Viewpoint, Petra\") found no object that names this sight with a matching kind. OpenStreetMap review (2026-12-21): OpenStreetMap has Jebel Khubtha (node 3841557746) 725 m away and an unnamed \"Treasury from above\" viewpoint near the file point, but nothing that names the trail or its viewpoint."
   },
   {
     "id": "petra-colonnaded-street",
@@ -743,10 +743,10 @@
   },
   {
     "id": "queenstown-hill-time-walk",
-    "checked": "2026-12-21",
+    "checked": "2026-12-22",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikipedia 'Queenstown Hill' (matched by a reviewed alias: 'Queenstown Hill') gives -45.0083, 168.6928, about 1.2 km from the file point; Wikidata Q7271102: mountain; Wikidata P625 agrees; outside the 1.0 km tolerance. Value left unchanged; needs review. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run gave the walk the 3 km tolerance of the mountain article; it now keeps the 1 km tolerance of a hill trail, and the file point (the trailhead) is 1.2 km from the summit point. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Queenstown Hill Time Walk, Queenstown\") found no object that names this sight with a matching kind. OpenStreetMap review (2026-12-21): OpenStreetMap's Queenstown Hill summit (node 3235799661) is 1.2 km away, as Wikipedia's is; no object names the Time Walk."
+    "note": "Wikipedia 'Queenstown Hill' (matched by a reviewed alias: 'Queenstown Hill') gives -45.0083, 168.6928, about 1.2 km from the file point; Wikidata Q7271102: mountain; Wikidata P625 agrees; outside the 1.0 km tolerance. Value left unchanged; needs review. Earlier note (2026-12-03): Not checked: web search budget ran out and page fetches were blocked before this POI was reached. Audit 2026-12-15 (reviews/2026-12-15-data-verification-audit.md): the first run gave the walk the 3 km tolerance of the mountain article; it now keeps the 1 km tolerance of a hill trail, and the file point (the trailhead) is 1.2 km from the summit point. OpenStreetMap check (2026-12-15): OpenStreetMap (Nominatim search \"Queenstown Hill Time Walk, Queenstown\") found no object that names this sight with a matching kind. OpenStreetMap review (2026-12-21): OpenStreetMap's Queenstown Hill summit (node 3235799661) is 1.2 km away, as Wikipedia's is; no object names the Time Walk. Review (2026-12-22): OpenStreetMap has the track as ways named 'Queenstown Hill Walkway' (nearest, way 297020383, 272 m from the file point) and hiking route relation 6057127 'Queenstown Hill' (centre 950 m), but no object named the Time Walk; Wikipedia/Queenstown Hill (summit, -45.0083, 168.6928) is 1.23 km away, outside the 1 km tolerance for a trail area; stays unconfirmed."
   },
   {
     "id": "queenstown-wanaka",

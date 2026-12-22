@@ -470,10 +470,10 @@
   },
   {
     "id": "belgrade-zemun",
-    "checked": "2026-12-21",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Zemun' gives 44.85, 20.4, about 0 m from the file point; Wikidata Q189419: Serbian city; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap relation 10476357 'Београд (Земун)' (also named 'Zemun') (boundary=administrative) gives 44.8444, 20.4124, about 1.2 km from the file point; OSM wikidata tag Q189419; outside the 1.0 km tolerance. Value left unchanged; needs review. OpenStreetMap review (2026-12-21): OpenStreetMap's Zemun (relation 10476357) has its centre 1.2 km away, outside the 1 km tolerance."
+    "checked": "2026-12-22",
+    "status": "corrected",
+    "source": "https://sr.wikipedia.org/wiki/%D0%97%D0%B5%D0%BC%D1%83%D0%BD",
+    "note": "lat/lon 44.85, 20.4 -> 44.8418, 20.4089. Serbian Wikipedia 'Земун' gives 44.84181, 20.40889, about 1.15 km from the old point. The old point is English Wikipedia's and Wikidata Q189419's P625 value given to whole arc-minutes (44°51′N 20°24′E; precision 0.0167 deg, about +-1 km), in the northern part of Zemun by Cara Dušana street, and too coarse to confirm itself; every finer source puts Zemun's centre about 1.1-1.2 km east-south-east: OpenStreetMap node 158636400 'Земун' (place=suburb) is 44.8444, 20.4124, 1.16 km from the old point and 400 m from the new one, on the old town's main street near the Zemun Homeland Museum. Moved to the sr.wikipedia point (a Wikipedia source, not an OSM coordinate). Earlier record (2026-12-21, unconfirmed): Wikipedia 'Zemun' gives 44.85, 20.4, about 0 m from the file point; Wikidata Q189419: Serbian city; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap relation 10476357 'Београд (Земун)' (also named 'Zemun') (boundary=administrative) gives 44.8444, 20.4124, about 1.2 km from the file point; OSM wikidata tag Q189419; outside the 1.0 km tolerance. Value left unchanged; needs review. OpenStreetMap review (2026-12-21): OpenStreetMap's Zemun (relation 10476357) has its centre 1.2 km away, outside the 1 km tolerance."
   },
   {
     "id": "belgrade-gardos-tower",
@@ -484,10 +484,10 @@
   },
   {
     "id": "belgrade-ada-ciganlija",
-    "checked": "2026-12-21",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Ada Ciganlija' gives 44.7833, 20.4, about 5 m from the file point; Wikidata Q2321302: peninsula; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Ada Ciganlija, Belgrade\") found no object that names this sight with a matching kind; turned down: 'Ada Ciganlija' (natural=peninsula): not a kind of beach. OpenStreetMap review (2026-12-21): OpenStreetMap's peninsula (relation 14675466) has its centre 1.5 km away, outside the 1 km tolerance for a beach."
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://en.wikivoyage.org/wiki/Belgrade",
+    "note": "Wikivoyage Belgrade lists 'Ada Ciganlija' (a river island in the Sava, 6 km by 700 m, now a park and recreation area with a lake and gravel beach) at lat 44.788, long 20.395, about 655 m from the file point; within the 1.0 km tolerance for an area (beach). Page read 2026-12-22 at revision 5463878 (2026-12-18). sr.wikipedia 'Ада Циганлија' gives 44.7930, 20.4124 (1.46 km) and OpenStreetMap relation 14675466 (natural=peninsula) is 1.5 km away by its Nominatim centroid; both outside tolerance. Earlier record (2026-12-21, unconfirmed): Wikipedia 'Ada Ciganlija' gives 44.7833, 20.4, about 5 m from the file point; Wikidata Q2321302: peninsula; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Ada Ciganlija, Belgrade\") found no object that names this sight with a matching kind; turned down: 'Ada Ciganlija' (natural=peninsula): not a kind of beach. OpenStreetMap review (2026-12-21): OpenStreetMap's peninsula (relation 14675466) has its centre 1.5 km away, outside the 1 km tolerance for a beach."
   },
   {
     "id": "belgrade-national-museum",

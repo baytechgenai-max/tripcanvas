@@ -22,5 +22,9 @@
   {
     "id": "naples-spaccanapoli",
     "why": "English Wikipedia's 'Spaccanapoli (street)' carries the whole-arc-minute point 40°50'N 14°15'E, about 2 km south-west of the street, by the port; Wikidata Q718973's point lies on the street itself in the old centre (Via San Biagio dei Librai), where the sight is."
+  },
+  {
+    "id": "belgrade-zemun",
+    "why": "Applied by hand on 2026-12-22 (r20) from Serbian Wikipedia, not by verify-wikidata.mjs: the old point is English Wikipedia's and Wikidata Q189419's whole-arc-minute P625 (44°51′N 20°24′E, precision 0.0167 deg) in the northern part of Zemun; sr.wikipedia 'Земун' gives 44.84181, 20.40889 (about 1.15 km away, at the old town centre), and OpenStreetMap node 158636400 (place=suburb, 44.8444, 20.4124) is 400 m from that point. Moved to the sr.wikipedia point."
   }
 ]
