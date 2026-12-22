@@ -230,7 +230,7 @@ been recorded in a real host yet. [MP4](docs/screenshots/demo-clip.mp4); remake 
 `scripts/record-clip.mjs` and `scripts/cut-clip.sh`._
 
 
-The travel side is honest about its size: 174 cities and 2422 sights, of which 2344 are checked
+The travel side is honest about its size: 175 cities and 2438 sights, of which 2360 are checked
 against a source, and all 117 of its train connections timed from a published journey time; the
 rest are estimates (see [About the data](#about-the-data)).
 
@@ -241,7 +241,7 @@ rest are estimates (see [About the data](#about-the-data)).
   standard, made for hosts that support MCP Apps. So far the view has been tested in the official
   `AppBridge` in headless Chrome (see [the check](#check-your-mcp-app-in-one-command)) and run by a robot in MCP
   Inspector and Open WebUI; not yet in Claude, ChatGPT or VS Code.
-- **Zero setup.** 174 cities and 2422 points of interest ship in the repo as plain JSON. Nothing to
+- **Zero setup.** 175 cities and 2438 points of interest ship in the repo as plain JSON. Nothing to
   sign up for, nothing to rate-limit.
 - **The UI talks back.** Switch budget tier, pace or how you travel between cities (train or the
   quickest way), add or drop a day in a city, remove a stop, or filter destinations, and the view
@@ -543,7 +543,7 @@ Be aware of what this dataset is:
   bookable inventory.
 - The first version of the dataset was drafted with AI assistance. It passes automated checks and
   every coordinate sits on land, but it is **not yet verified line by line by people who know each
-  city**. Coordinates and closing days are being checked against outside sources: **2344 of 2422
+  city**. Coordinates and closing days are being checked against outside sources: **2360 of 2438
   sights (97%)** are checked so far, `npm run verification` prints the current coverage, and
   `data/verification/` holds a source per checked sight. The other sights ship as **estimates**.
 - The 20 cities added on 2026-12-21 (the Balkans, the Nordic and Baltic capitals, Berlin, Krakow,
@@ -564,6 +564,7 @@ Be aware of what this dataset is:
   93 of their 222 sight prices are estimates, because Wikivoyage lists few prices for these cities.
 - The Swiss cities added on 2026-12-22 (Zurich, Lucerne, Bern, Interlaken, Geneva) and the four that followed (Basel, Lausanne, Lugano, Zermatt) are sourced the same way
   ([data/sources/](data/sources/2026-12-22-r19-swiss.json), [log](logs/2026-12-22-r19-swiss.md); [data/sources/](data/sources/2026-12-22-r19-swiss2.json), [log](logs/2026-12-22-r19-swiss2.md)); 42 of their 125 sight prices are estimates.
+- Moscow, the first city of Russia, was added on 2026-12-22 ([data/sources/](data/sources/2026-12-22-r21-cities.json), [log](logs/2026-12-22-r21-cities.md)): its centre and every sight's coordinates come from Wikidata P625 of the item linked to the English Wikipedia article, its climate from Open-Meteo ERA5, and its daily costs are Belgrade's tiers scaled by the World Bank 2024 price level; all 16 sight prices are estimates or free public places.
 - Train times come from a small graph of direct services. All 117 of its links take the fastest
   regular service's time from a published source (Wikivoyage, Wikipedia or Seat61, at a recorded
   page revision or date, or, for the Swiss links no guide times, the official Swiss timetable

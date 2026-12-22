@@ -11,7 +11,8 @@
       "climate": {
         "source": "https://archive-api.open-meteo.com/v1/archive?latitude=55.7506&longitude=37.6175&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
         "retrieved": "2026-12-22",
-        "gridElevationM": 156
+        "gridElevationM": 156,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
       },
       "dailyCost": {
         "anchor": "belgrade",
