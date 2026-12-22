@@ -95,37 +95,31 @@ Found by a Wikidata search on the sight name; P625 precision is at or below 0.00
 
 Each record carries a dated `Re-check (2026-12-23)` note. By reason:
 
-- **13 left from 2026-12-21**, unchanged in substance (each re-checked): fez-cooking-class, la-paz-mi-teleferico,
-  santorini-fira-oia-hike, venice-gondola-ride (no single place / route or network anchor); auckland-waiheke-island
-  (OSM island 6.4 km), hong-kong-lamma-island (4.4 km), miami-coconut-grove (2.3 km), queenstown-hill-time-walk
-  (name rule), kathmandu-nagarkot (viewpoints 1.0 and 2.5 km); fez-souk-el-attarine, cartagena-la-boquilla-mangroves,
-  shanghai-french-concession, bali-sanur-beach (no OSM object naming the sight).
-- **Whole-arc-minute Wikipedia/Wikidata point, no fitting OSM object within tolerance (about 40)**: e.g.
-  nairobi-ngong-hills, windhoek-daan-viljoen, windhoek-gross-barmen, algiers-villa-abd-el-tif (P625 precision
-  0.0112 deg), kigali-akagera (OSM park 4.5 km), lagos-badagry, abidjan-treichville (OSM relation 1.1 km, just
-  outside 1 km), abidjan-grand-bassam, abidjan-bingerville, abidjan-assinie, abidjan-jacqueville, accra-ussher-fort
-  (only a bus stop; P625 precision 0.009 deg), accra-kokrobite, port-louis-blue-bay (OSM tourism=attraction 40 m,
-  kind does not fit; P625 precision 0.0096 deg), port-louis-black-river-gorges (OSM park 1.4 km, French name
-  does not match), nassau-paradise-island, nassau-arawak-cay (place=island, kind does not fit the category),
-  san-jose-cr-cerro-de-la-muerte, kingston-blue-mountains, antigua-guatemala-plaza-mayor, asuncion-itaugua
-  (OSM district 2.4 km), port-of-spain-tamana-caves, bishkek-ala-archa (P625 4.0 km), bandar-seri-begawan-peradayan
-  (P625 precision 0.009 deg), samarkand-shakhrisabz-historic-centre, phuket-phang-nga-bay (OSM bay 5.3 km),
-  phuket-phi-phi-islands (place=archipelago, kind does not fit), yogyakarta-parangtritis (OSM beach 1.9 km),
-  dushanbe-safed-dara (OSM ski resort 1.0 km, point tolerance 400 m), chisinau-saharna, skopje-matka-canyon
-  (P625 41.94, 21.3 at precision 0.000278 deg but published to two decimals, which the matcher treats as coarse),
-  vilnius-kernave, paphos-akamas-peninsula (OSM reserve 4.3 km), lugano-lake-lugano (P625 precision 1 deg),
-  zermatt-sunnegga (OSM station 4.1 km), bern-bear-park, muscat-muttrah (OSM boundary 1.1 km, Arabic-only name),
-  san-salvador-lake-coatepeque, kigali-nyanza, tunis-tophet, bali? (no) — see each record.
-- **A Wikidata item exists with a fine point but does not settle the sight (about 10)**: kanazawa-higashi-chaya
+- **13 left from 2026-12-21**, unchanged in substance after re-checking: fez-cooking-class, la-paz-mi-teleferico,
+  santorini-fira-oia-hike, venice-gondola-ride (no single place; route or network anchor missing);
+  auckland-waiheke-island (OSM island 6.4 km), hong-kong-lamma-island (4.4 km), miami-coconut-grove (2.3 km),
+  queenstown-hill-time-walk (name rule), kathmandu-nagarkot (viewpoints 1.0 and 2.5 km); fez-souk-el-attarine,
+  cartagena-la-boquilla-mangroves, shanghai-french-concession, bali-sanur-beach (no OSM object naming the sight).
+- **A Wikidata item exists with a fine point but does not settle the sight (9)**: kanazawa-higashi-chaya
   (Q5897562 "Higashiyama-Higashi" 6 m away names the wider neighbourhood, not the Higashi Chaya district),
-  lousonna / lausanne-lousonna (Q3264025 "Lousonna" 0 m names the Roman town, not the museum's name),
+  lausanne-lousonna (Q3264025 "Lousonna" 0 m names the Roman town, not the museum name),
   chisinau-cricova (Q15212003 winery, 1.3 km from the whole-arc-minute file point, outside 400 m; no second
   source), chisinau-milestii-mici (OSM winery 2.8 km; the village item cannot stand in), chisinau-orheiul-vechi
   (OSM 1.4 km), dushanbe-varzob (Q2997247 is the village, cannot stand in for the gorge), dushanbe-hisor-fortress
   (Q20614705 "Gissar Fortress" and OSM way 42488771 are 6.6-6.7 km from the file point, which is the Hisor town
   centre, and "Gissar" does not match "Hisor" under the name rules), dhaka-sadarghat (Q7397575 Port of Dhaka
-  545 m, coarse; Q99429850 no coordinate), valencia-turia-gardens (Q2713406 P625 precision 0.01 deg),
-  paphos-palaepaphos (no item with coordinates).
+  545 m, coarse; Q99429850 has no coordinate), valencia-turia-gardens (Q2713406 P625 precision 0.01 deg).
+- **Whole-arc-minute Wikipedia/Wikidata point, no fitting OSM object within tolerance (41)**: nairobi-ngong-hills, windhoek-daan-viljoen, windhoek-gross-barmen, algiers-villa-abd-el-tif, kigali-nyanza, kigali-akagera, lagos-badagry, abidjan-treichville, abidjan-grand-bassam, abidjan-bingerville, abidjan-assinie, abidjan-jacqueville, tunis-tophet, port-louis-black-river-gorges, port-louis-blue-bay, accra-ussher-fort, accra-kokrobite, nassau-paradise-island, nassau-arawak-cay, san-salvador-lake-coatepeque, san-jose-cr-cerro-de-la-muerte, kingston-blue-mountains, antigua-guatemala-plaza-mayor, asuncion-itaugua, port-of-spain-tamana-caves, bishkek-ala-archa, bandar-seri-begawan-peradayan, samarkand-shakhrisabz-historic-centre, phuket-phang-nga-bay, phuket-phi-phi-islands, yogyakarta-parangtritis, dushanbe-safed-dara, chisinau-saharna, skopje-matka-canyon, vilnius-kernave, paphos-palaepaphos, paphos-akamas-peninsula, lugano-lake-lugano, zermatt-sunnegga, bern-bear-park, muscat-muttrah.
+  Examples: kigali-akagera (OSM park 4.5 km), abidjan-treichville (OSM relation 1.1 km, just outside 1 km),
+  accra-ussher-fort (only a bus stop; P625 precision 0.009 deg), port-louis-blue-bay (OSM tourism=attraction
+  40 m, kind does not fit; P625 precision 0.0096 deg), port-louis-black-river-gorges (OSM park 1.4 km, French
+  name does not match), nassau-paradise-island and nassau-arawak-cay and phuket-phi-phi-islands (place=island or
+  place=archipelago, kind does not fit the category), bishkek-ala-archa (P625 4.0 km), asuncion-itaugua (OSM
+  district 2.4 km), phuket-phang-nga-bay (OSM bay 5.3 km), yogyakarta-parangtritis (OSM beach 1.9 km),
+  dushanbe-safed-dara (OSM ski resort 1.0 km, point tolerance 400 m), skopje-matka-canyon (P625 41.94, 21.3 at
+  precision 0.000278 deg but published to two decimals, which the matcher treats as coarse), paphos-akamas-peninsula
+  (OSM reserve 4.3 km), lugano-lake-lugano (P625 precision 1 deg), zermatt-sunnegga (OSM station 4.1 km),
+  muscat-muttrah (OSM boundary 1.1 km, Arabic-only name), paphos-palaepaphos (no item with coordinates).
 
 ## For the owner / lead (not changed here)
 
