@@ -1,0 +1,693 @@
+[
+  {
+    "id": "port-moresby",
+    "name": "Port Moresby",
+    "aliases": [
+      "Papua New Guinea",
+      "PNG",
+      "Moresby"
+    ],
+    "country": "Papua New Guinea",
+    "countryCode": "PG",
+    "region": "oceania",
+    "lat": -9.4789,
+    "lon": 147.1494,
+    "timezone": "Pacific/Port_Moresby",
+    "currency": "PGK",
+    "languages": [
+      "English",
+      "Tok Pisin",
+      "Hiri Motu"
+    ],
+    "airport": "POM",
+    "tagline": "Papua New Guinea's harbour capital: markets, war history and rainforest wildlife.",
+    "tags": [
+      "city",
+      "culture",
+      "history",
+      "nature",
+      "wildlife",
+      "food"
+    ],
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "climate": {
+      "avgHighC": [
+        31,
+        31,
+        30,
+        30,
+        29,
+        29,
+        29,
+        29,
+        30,
+        30,
+        31,
+        31
+      ],
+      "rainyDays": [
+        20,
+        20,
+        23,
+        21,
+        14,
+        11,
+        9,
+        9,
+        12,
+        15,
+        15,
+        20
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 67,
+        "food": 33,
+        "transport": 14,
+        "activities": 24
+      },
+      "mid": {
+        "stay": 185,
+        "food": 76,
+        "transport": 33,
+        "activities": 67
+      },
+      "luxury": {
+        "stay": 670,
+        "food": 202,
+        "transport": 100,
+        "activities": 202
+      }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "tips": [
+      "Port Moresby is spread out and taxis or ride-hailing are the practical way to move; agree the fare before getting in.",
+      "Crime is a real risk after dark: stay in groups, keep valuables out of sight and ask your hotel which areas are safe to walk.",
+      "The dry season (May to October) is the easiest time to visit; carry an umbrella for sudden tropical showers in any month.",
+      "Markets are busiest in the early morning; ask before photographing people and buy bilum bags and produce directly from vendors."
+    ],
+    "pois": [
+      {
+        "id": "port-moresby-national-museum-and-art-gallery",
+        "name": "PNG National Museum and Art Gallery",
+        "lat": -9.4256,
+        "lon": 147.1901,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture",
+          "art"
+        ],
+        "neighborhood": "Waigani",
+        "blurb": "National museum and art gallery at Waigani: PNG's cultures, natural history and contemporary art under one roof."
+      },
+      {
+        "id": "port-moresby-nature-park",
+        "name": "Port Moresby Nature Park",
+        "lat": -9.4032,
+        "lon": 147.1667,
+        "category": "nature",
+        "durationHours": 3,
+        "costUSD": 8,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "wildlife",
+          "family"
+        ],
+        "neighborhood": "Waigani",
+        "blurb": "Rainforest park and botanical garden at Waigani with tree kangaroos, birds of paradise, cassowaries and a walk-through aviary."
+      },
+      {
+        "id": "port-moresby-st-marys-cathedral",
+        "name": "St. Mary's Cathedral",
+        "lat": -9.4809,
+        "lon": 147.1495,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Town Centre",
+        "blurb": "Roman Catholic cathedral on Musgrave Street, the seat of the Archdiocese of Port Moresby, in the heart of the town centre."
+      },
+      {
+        "id": "port-moresby-st-john-anglican-cathedral",
+        "name": "St. John Anglican Cathedral",
+        "lat": -9.4782,
+        "lon": 147.1503,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Town Centre",
+        "blurb": "Green-roofed Anglican cathedral on Douglas Street, a landmark by Ela Beach and the seat of the Anglican Church of PNG."
+      },
+      {
+        "id": "port-moresby-war-memorial",
+        "name": "War Memorial",
+        "lat": -9.4807,
+        "lon": 147.1505,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Ela Beach",
+        "blurb": "Memorial on the Ela Beach waterfront beside St Mary's Cathedral, a quiet spot facing the harbour."
+      },
+      {
+        "id": "port-moresby-coronation-park",
+        "name": "Coronation Park",
+        "lat": -9.4805,
+        "lon": 147.1494,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "city",
+          "family",
+          "photography"
+        ],
+        "neighborhood": "Ela Beach",
+        "blurb": "Small waterfront park at Ela Beach next to St Mary's Cathedral and the war memorial, with lawns and harbour views."
+      },
+      {
+        "id": "port-moresby-paga-hill-telikom-tower",
+        "name": "Paga Hill Telikom Tower",
+        "lat": -9.4823,
+        "lon": 147.1463,
+        "category": "viewpoint",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "city",
+          "photography"
+        ],
+        "neighborhood": "Paga Hill",
+        "blurb": "Tall communications tower on Paga Hill, overlooking the town centre and Fairfax Harbour; the hill is a short climb for views."
+      },
+      {
+        "id": "port-moresby-touaguba-hill",
+        "name": "Touaguba Hill",
+        "lat": -9.4741,
+        "lon": 147.1571,
+        "category": "nature",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "hiking",
+          "photography",
+          "city"
+        ],
+        "neighborhood": "Touaguba",
+        "blurb": "167 m hill rising behind the town centre, a short climb for views over the harbour and the city's rooftops."
+      },
+      {
+        "id": "port-moresby-koki-market",
+        "name": "Koki Market",
+        "lat": -9.4803,
+        "lon": 147.17,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "shopping",
+          "culture"
+        ],
+        "neighborhood": "Koki",
+        "blurb": "Bustling waterfront market in Koki, good for fresh produce, fish, flowers and PNG bilum bags."
+      },
+      {
+        "id": "port-moresby-gordons-market",
+        "name": "Gordons Market",
+        "lat": -9.4417,
+        "lon": 147.1958,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "shopping",
+          "culture"
+        ],
+        "neighborhood": "Gordons",
+        "blurb": "The city's biggest market, on Geauta Drive in Gordons: fruit, vegetables, seafood and everyday goods from across PNG."
+      },
+      {
+        "id": "port-moresby-koki-fish-market",
+        "name": "Koki Fish Market",
+        "lat": -9.4821,
+        "lon": 147.1671,
+        "category": "market",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "culture"
+        ],
+        "neighborhood": "Koki",
+        "blurb": "Early-morning fish market on the Koki waterfront, where boats bring in the day's catch from the harbour and reefs."
+      },
+      {
+        "id": "port-moresby-boroko-market",
+        "name": "Boroko Market",
+        "lat": -9.4667,
+        "lon": 147.1985,
+        "category": "market",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "shopping"
+        ],
+        "neighborhood": "Boroko",
+        "blurb": "Neighbourhood market in the Boroko shopping district, handy for fruit, vegetables and a look at everyday city life."
+      },
+      {
+        "id": "port-moresby-basilisk-battery",
+        "name": "Basilisk Battery",
+        "lat": -9.477,
+        "lon": 147.0941,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Pari",
+        "blurb": "Historic coastal battery on the headland at Pari village, guarding the western approach to the harbour."
+      },
+      {
+        "id": "port-moresby-royal-papuan-yacht-club",
+        "name": "Royal Papuan Yacht Club",
+        "lat": -9.4664,
+        "lon": 147.1548,
+        "category": "experience",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "food",
+          "photography",
+          "romance"
+        ],
+        "neighborhood": "Harbour",
+        "blurb": "Marina and clubhouse on the harbour near the town centre, a pleasant place for a drink and a sunset over the boats."
+      },
+      {
+        "id": "port-moresby-fairfax-harbour",
+        "name": "Fairfax Harbour",
+        "lat": -9.4328,
+        "lon": 147.0996,
+        "category": "viewpoint",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "city",
+          "photography",
+          "nature"
+        ],
+        "neighborhood": "Harbour",
+        "blurb": "The broad natural harbour the city is built around, ringed by hills and dotted with ships and yachts."
+      }
+    ]
+  },
+  {
+    "id": "apia",
+    "name": "Apia",
+    "aliases": [
+      "Samoa"
+    ],
+    "country": "Samoa",
+    "countryCode": "WS",
+    "region": "oceania",
+    "lat": -13.8333,
+    "lon": -171.8333,
+    "timezone": "Pacific/Apia",
+    "currency": "WST",
+    "languages": [
+      "Samoan",
+      "English"
+    ],
+    "airport": "APW",
+    "tagline": "Samoa's seaside capital: a green clock tower, island markets and Stevenson's hilltop Vailima.",
+    "tags": [
+      "city",
+      "culture",
+      "history",
+      "nature",
+      "beach",
+      "food"
+    ],
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "climate": {
+      "avgHighC": [
+        29,
+        29,
+        30,
+        29,
+        29,
+        29,
+        28,
+        28,
+        29,
+        29,
+        29,
+        29
+      ],
+      "rainyDays": [
+        27,
+        29,
+        27,
+        27,
+        23,
+        18,
+        17,
+        17,
+        18,
+        24,
+        26,
+        27
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 66,
+        "food": 32,
+        "transport": 13,
+        "activities": 24
+      },
+      "mid": {
+        "stay": 180,
+        "food": 74,
+        "transport": 32,
+        "activities": 66
+      },
+      "luxury": {
+        "stay": 652,
+        "food": 197,
+        "transport": 97,
+        "activities": 197
+      }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "tips": [
+      "Samoan village life is conservative: dress modestly, ask before entering a village or fale, and respect Sunday as a day of rest.",
+      "Buses are cheap and colourful but stop early in the evening; taxis are easy to find around the markets and the clock tower.",
+      "The dry season runs from May to October; the wetter months bring heavy afternoon downpours, so plan outdoor sights for the morning.",
+      "Palolo Deep and Papase'ea Sliding Rocks are the best short escapes from town; both are a short taxi ride from the centre."
+    ],
+    "pois": [
+      {
+        "id": "apia-cathedral-of-the-immaculate-conception",
+        "name": "Cathedral of the Immaculate Conception",
+        "lat": -13.8322,
+        "lon": -171.7664,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Apia Central",
+        "blurb": "Catholic cathedral on Beach Road, rebuilt in the 2010s with twin towers that rise over the waterfront."
+      },
+      {
+        "id": "apia-museum-of-samoa",
+        "name": "Museum of Samoa",
+        "lat": -13.8397,
+        "lon": -171.7627,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture",
+          "art"
+        ],
+        "neighborhood": "Apia South",
+        "blurb": "National museum of Samoa, with collections on Samoan archaeology, history, art and everyday life in the islands."
+      },
+      {
+        "id": "apia-robert-louis-stevensons-museum",
+        "name": "Robert Louis Stevenson's Museum",
+        "lat": -13.8666,
+        "lon": -171.7656,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture",
+          "architecture"
+        ],
+        "neighborhood": "Vailima",
+        "blurb": "Vailima, Stevenson's hilltop home: the author lived here from 1890 until his death in 1894; now a museum of his life and work."
+      },
+      {
+        "id": "apia-robert-louis-stevensons-tomb",
+        "name": "Robert Louis Stevenson's Tomb",
+        "lat": -13.8646,
+        "lon": -171.7707,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "hiking",
+          "photography"
+        ],
+        "neighborhood": "Vailima",
+        "blurb": "Stevenson's tomb on the summit of Mount Vaea above Vailima, reached by a steep forest trail with views over Apia."
+      },
+      {
+        "id": "apia-apia-samoa-temple",
+        "name": "Apia Samoa Temple",
+        "lat": -13.8381,
+        "lon": -171.783,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "Apia West",
+        "blurb": "White spire of the Latter-day Saints temple on the road west of town, a landmark lit at night."
+      },
+      {
+        "id": "apia-nelsons-clocktower",
+        "name": "Nelsons Clocktower",
+        "lat": -13.8304,
+        "lon": -171.7685,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "photography",
+          "city"
+        ],
+        "neighborhood": "Apia Central",
+        "blurb": "The old bell-tower clock on Beach Road, at the roundabout in the middle of Apia and a favourite meeting point."
+      },
+      {
+        "id": "apia-savalalo-fish-market",
+        "name": "Savalalo Fish Market",
+        "lat": -13.8295,
+        "lon": -171.7701,
+        "category": "market",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "culture"
+        ],
+        "neighborhood": "Savalalo",
+        "blurb": "Busy fish market on the waterfront at Savalalo, where vendors sell the morning's catch beside the harbour."
+      },
+      {
+        "id": "apia-fugalei-fresh-produce-market",
+        "name": "Fugalei Fresh Produce Market",
+        "lat": -13.8342,
+        "lon": -171.7719,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "shopping",
+          "culture"
+        ],
+        "neighborhood": "Fugalei",
+        "blurb": "Main produce market in Fugalei: taro, breadfruit, coconut, tropical fruit and flowers from around Upolu."
+      },
+      {
+        "id": "apia-western-samoa-1962-independence-memorial",
+        "name": "Western Samoa 1962 Independence Memorial",
+        "lat": -13.8184,
+        "lon": -171.7775,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Mulinu'u",
+        "blurb": "Monument at Mulinu'u marking independence on 1 January 1962, when Samoa became the first Pacific nation to regain self-rule."
+      },
+      {
+        "id": "apia-mulinuu-point-nature-reserve",
+        "name": "Mulinu'u Point Nature Reserve",
+        "lat": -13.8157,
+        "lon": -171.7809,
+        "category": "nature",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "nature",
+          "photography",
+          "history"
+        ],
+        "neighborhood": "Mulinu'u",
+        "blurb": "Coastal reserve on the Mulinu'u peninsula, with rocky shore, greenery and views back along the Apia waterfront."
+      },
+      {
+        "id": "apia-malietoa-tanumafili-ii-tomb",
+        "name": "Malietoa Tanumafili II Tomb",
+        "lat": -13.8162,
+        "lon": -171.7785,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Mulinu'u",
+        "blurb": "Tomb of Malietoa Tanumafili II, Samoa's head of state from 1962 to 2007, in the ceremonial village of Mulinu'u."
+      },
+      {
+        "id": "apia-apia-park",
+        "name": "Apia Park",
+        "lat": -13.8362,
+        "lon": -171.7513,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "city",
+          "architecture"
+        ],
+        "neighborhood": "Faleata",
+        "blurb": "National sports ground and stadium, home of Samoan rugby and football internationals."
+      },
+      {
+        "id": "apia-palolo-deep",
+        "name": "Palolo Deep",
+        "lat": -13.8253,
+        "lon": -171.758,
+        "category": "beach",
+        "durationHours": 2,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "beach",
+          "nature",
+          "wildlife"
+        ],
+        "neighborhood": "Vaiala",
+        "blurb": "Marine reserve and beach just east of town, a sheltered reef with fish, coral and shallow water to snorkel."
+      },
+      {
+        "id": "apia-papaseea-sliding-rocks",
+        "name": "Papase'ea Sliding Rocks",
+        "lat": -13.8701,
+        "lon": -171.8037,
+        "category": "nature",
+        "durationHours": 1.5,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "adventure",
+          "family"
+        ],
+        "neighborhood": "Papase'ea",
+        "blurb": "Natural rock slides worn smooth by a stream, a short taxi ride south-west of Apia; the OSM entry lists a $5 charge."
+      },
+      {
+        "id": "apia-madd-gallery",
+        "name": "Madd Gallery",
+        "lat": -13.8426,
+        "lon": -171.7632,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "art",
+          "culture"
+        ],
+        "neighborhood": "Apia South",
+        "blurb": "Private gallery of Samoan and Pacific contemporary art, a quiet stop on the road out of the town centre."
+      }
+    ]
+  }
+]

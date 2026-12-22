@@ -1,0 +1,345 @@
+[
+  {
+    "id": "antananarivo",
+    "name": "Antananarivo",
+    "aliases": [
+      "Madagascar",
+      "Tana"
+    ],
+    "country": "Madagascar",
+    "countryCode": "MG",
+    "region": "africa",
+    "lat": -18.91,
+    "lon": 47.525,
+    "timezone": "Indian/Antananarivo",
+    "currency": "MGA",
+    "languages": [
+      "Malagasy",
+      "French"
+    ],
+    "airport": "TNR",
+    "tagline": "Madagascar's highland capital: a queen's palace, steep markets and misty hills.",
+    "tags": [
+      "city",
+      "culture",
+      "history",
+      "architecture",
+      "food",
+      "nature"
+    ],
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "climate": {
+      "avgHighC": [
+        25,
+        25,
+        25,
+        24,
+        22,
+        20,
+        20,
+        21,
+        23,
+        26,
+        27,
+        26
+      ],
+      "rainyDays": [
+        23,
+        23,
+        20,
+        10,
+        3,
+        3,
+        1,
+        1,
+        1,
+        6,
+        13,
+        17
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 26,
+        "food": 13,
+        "transport": 5,
+        "activities": 10
+      },
+      "mid": {
+        "stay": 72,
+        "food": 30,
+        "transport": 13,
+        "activities": 26
+      },
+      "luxury": {
+        "stay": 263,
+        "food": 79,
+        "transport": 39,
+        "activities": 79
+      }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "tips": [
+      "The city is built on steep hills: wear shoes with grip and allow extra time between sights in the Haute-Ville and around the Rova.",
+      "Traffic is heavy and taxis are the usual way around; agree the fare or use a ride-hailing app before setting off.",
+      "June to September is cool and dry (bring a jacket for evenings); the wet season runs from November to March.",
+      "Keep valuables out of sight and avoid walking after dark; ask your hotel which routes and markets are safe to visit."
+    ],
+    "pois": [
+      {
+        "id": "antananarivo-rova-of-antananarivo",
+        "name": "Rova of Antananarivo",
+        "lat": -18.9236,
+        "lon": 47.5322,
+        "category": "landmark",
+        "durationHours": 2,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "city"
+        ],
+        "neighborhood": "Manjakamiadana",
+        "blurb": "The Queen's Palace on the highest hill of the old city: a walled royal compound with a museum on Merina history."
+      },
+      {
+        "id": "antananarivo-andafiavaratra-palace",
+        "name": "Andafiavaratra Palace",
+        "lat": -18.9209,
+        "lon": 47.5329,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 4,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "culture"
+        ],
+        "neighborhood": "Haute-Ville",
+        "blurb": "Palace of the 19th-century prime ministers below the Rova, now the Musée Andafiavaratra of royal and Merina history."
+      },
+      {
+        "id": "antananarivo-musee-dart-et-darcheologie",
+        "name": "Musée d'art et d'archéologie",
+        "lat": -18.9119,
+        "lon": 47.5209,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 3,
+        "bestTime": "morning",
+        "tags": [
+          "art",
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Isoraka",
+        "blurb": "Museum of art and archaeology near the centre, with archaeology, ethnography and art from across Madagascar."
+      },
+      {
+        "id": "antananarivo-musee-des-pirates",
+        "name": "Musée des Pirates Antananarivo",
+        "lat": -18.9071,
+        "lon": 47.5185,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 4,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "family"
+        ],
+        "neighborhood": "Tsaralalana",
+        "blurb": "Private pirate museum on rue de Liège in Tsaralalana, telling the story of the Indian Ocean pirates and their legends."
+      },
+      {
+        "id": "antananarivo-jardin-dandohalo",
+        "name": "Jardin d'Andohalo",
+        "lat": -18.9184,
+        "lon": 47.532,
+        "category": "nature",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "city",
+          "photography"
+        ],
+        "neighborhood": "Haute-Ville",
+        "blurb": "Hillside garden and viewpoint in the old town, where royal proclamations were once read to the people of Antananarivo."
+      },
+      {
+        "id": "antananarivo-jardin-dambohijatovo",
+        "name": "Jardin d'Ambohijatovo",
+        "lat": -18.9128,
+        "lon": 47.5295,
+        "category": "nature",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "city",
+          "family"
+        ],
+        "neighborhood": "Haute-Ville",
+        "blurb": "Shady public garden in the centre of the old town, with paths, trees and benches in the middle of the city."
+      },
+      {
+        "id": "antananarivo-analakely-market",
+        "name": "Analakely Market",
+        "lat": -18.9082,
+        "lon": 47.527,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "shopping",
+          "culture"
+        ],
+        "neighborhood": "Analakely",
+        "blurb": "The city's main market: stalls and the long Analakely pavilion selling produce, crafts, clothes and spices."
+      },
+      {
+        "id": "antananarivo-maison-jean-laborde",
+        "name": "Maison Jean Laborde",
+        "lat": -18.9181,
+        "lon": 47.5311,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Haute-Ville",
+        "blurb": "Historic house of Jean Laborde, the French adventurer and craftsman who became a minister at the Merina court in the 1800s."
+      },
+      {
+        "id": "antananarivo-tombeau-de-rainiharo",
+        "name": "Tombeau de Rainiharo",
+        "lat": -18.9097,
+        "lon": 47.5174,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Isoraka",
+        "blurb": "Monumental tomb of Rainiharo, prime minister under Queen Ranavalona I, and his family, on a hill above the centre."
+      },
+      {
+        "id": "antananarivo-parc-tsimbazaza",
+        "name": "Parc Botanique et Zoologique de Tsimbazaza",
+        "lat": -18.9298,
+        "lon": 47.5264,
+        "category": "nature",
+        "durationHours": 2.5,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "wildlife",
+          "family"
+        ],
+        "neighborhood": "Tsimbazaza",
+        "blurb": "Botanical and zoological park around a lake, with Madagascar's lemurs, chameleons, birds and native plants."
+      },
+      {
+        "id": "antananarivo-parc-tsarasaotra",
+        "name": "Parc Tsarasaotra",
+        "lat": -18.8665,
+        "lon": 47.519,
+        "category": "nature",
+        "durationHours": 1.5,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "wildlife",
+          "photography"
+        ],
+        "neighborhood": "Tsarasaotra",
+        "blurb": "Bird park and lake on the site of a former prime minister's residence, a wetland sanctuary for herons and other waterbirds."
+      },
+      {
+        "id": "antananarivo-stele-mdrm",
+        "name": "Stèle MDRM 29 mars 1947",
+        "lat": -18.9113,
+        "lon": 47.5285,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Haute-Ville",
+        "blurb": "Memorial to the 29 March 1947 uprising, when Malagasy nationalists rose against colonial rule; a focal point of national memory."
+      },
+      {
+        "id": "antananarivo-cathedrale-saint-laurent",
+        "name": "Cathédrale Saint-Laurent Ambohimanoro",
+        "lat": -18.9178,
+        "lon": 47.5325,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Haute-Ville",
+        "blurb": "Anglican cathedral on the slope below the Rova, a stone landmark of the old town."
+      },
+      {
+        "id": "antananarivo-lac-anosy",
+        "name": "Lac Anosy",
+        "lat": -18.9156,
+        "lon": 47.5216,
+        "category": "viewpoint",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "city",
+          "photography"
+        ],
+        "neighborhood": "Anosy",
+        "blurb": "Heart-shaped lake in the centre of the city, ringed by a road and a promenade, with a war memorial at its edge."
+      },
+      {
+        "id": "antananarivo-soarano-railway-station",
+        "name": "Soarano Railway Station",
+        "lat": -18.9032,
+        "lon": 47.521,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Soarano",
+        "blurb": "The historic railway station at Soarano, a colonial-era landmark that once served Madagascar's main lines."
+      }
+    ]
+  }
+]

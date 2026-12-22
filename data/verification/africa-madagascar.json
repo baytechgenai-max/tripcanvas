@@ -1,0 +1,107 @@
+[
+  {
+    "id": "antananarivo-rova-of-antananarivo",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/52638460",
+    "note": "OpenStreetMap way 52638460 \"Rova\" (tourism=attraction, name:en=Queen's Palace, name:fr=Palais de Manjakamiadana, wikipedia=en:Rova of Antananarivo; OSM wikidata tag Q1290337) centre -18.92361, 47.53215, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "antananarivo-andafiavaratra-palace",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/52638416",
+    "note": "OpenStreetMap way 52638416 \"Andafiavaratra\" (tourism=museum) centre -18.92088, 47.53288, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "antananarivo-musee-dart-et-darcheologie",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/5232853455",
+    "note": "OpenStreetMap node 5232853455 \"Musée d'art et d'archéologie\" (tourism=museum) at -18.91188, 47.52094, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "antananarivo-musee-des-pirates",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/5704626389",
+    "note": "OpenStreetMap node 5704626389 \"Musée des Pirates Antananarivo\" (tourism=museum, museum=history, addr:street=Làlana Liège, opening_hours=09:00-17:00, operator=PRIORI) at -18.90706, 47.51850, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "antananarivo-jardin-dandohalo",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/45418367",
+    "note": "OpenStreetMap way 45418367 \"Jardin d'Andohalo\" (leisure=park) centre -18.91839, 47.53195, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "antananarivo-jardin-dambohijatovo",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/45418366",
+    "note": "OpenStreetMap way 45418366 \"Jardin d'Ambohijatovo\" (leisure=park) centre -18.91279, 47.52951, about 2 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "antananarivo-analakely-market",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/30408320",
+    "note": "OpenStreetMap way 30408320 \"Analakely\" (amenity=marketplace) centre -18.90824, 47.52696, about 6 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "antananarivo-maison-jean-laborde",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/511204759",
+    "note": "OpenStreetMap way 511204759 \"Maison Jean Laborde\" (tourism=attraction, building=yes) centre -18.91807, 47.53107, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "antananarivo-tombeau-de-rainiharo",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/595982203",
+    "note": "OpenStreetMap way 595982203 \"Tombeau de Rainiharo\" (historic=tomb, tourism=attraction, note=Premier ministre sous Ranavalona I) centre -18.90967, 47.51744, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "antananarivo-parc-tsimbazaza",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/18122825",
+    "note": "OpenStreetMap relation 18122825 \"Parc Botanique et Zoologique de Tsimbazaza\" (tourism=zoo, fee=yes, addr:street=Làlana Kasanga Fernand) centre -18.92985, 47.52643, about 6 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "antananarivo-parc-tsarasaotra",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/1167731",
+    "note": "OpenStreetMap relation 1167731 \"Parc Tsarasaotra\" (leisure=park, name:en=Tsarasaotra Bird Park, description=Site écologique et historique (Ex-résidence Rainilaiarivony, Premier ministre)) centre -18.86646, 47.51902, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "antananarivo-stele-mdrm",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/667240652",
+    "note": "OpenStreetMap node 667240652 \"Stèle MDRM 29 mars 1947\" (historic=memorial) at -18.91128, 47.52850, about 2 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "antananarivo-cathedrale-saint-laurent",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/521975900",
+    "note": "OpenStreetMap way 521975900 \"Katedraly Anglikana Santa Laurent Ambohimanoro\" (amenity=place_of_worship, building=cathedral, denomination=anglican, name:fr=Cathédrale Saint Laurent Ambohimanoro) centre -18.91782, 47.53253, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "antananarivo-lac-anosy",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/1166119",
+    "note": "OpenStreetMap relation 1166119 \"Anosy\" (natural=water, water=lake, name:fr=Lac Anosy, wikipedia=fr:Lac Anosy; OSM wikidata tag Q15278794) centre -18.91564, 47.52157, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "antananarivo-soarano-railway-station",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/335803824",
+    "note": "OpenStreetMap node 335803824 \"Soarano\" (railway=station, operator=Madarail, wikipedia=fr:Gare de Soarano; OSM wikidata tag Q20571241) at -18.90316, 47.52103, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  }
+]

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "port-moresby-national-museum-and-art-gallery",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/25598649",
+    "note": "OpenStreetMap way 25598649 \"PNG National Museum and Art Gallery\" (tourism=museum, museum=history, building=yes, operator=PNG Government) centre -9.42559, 147.19013, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "port-moresby-nature-park",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/20030710",
+    "note": "OpenStreetMap relation 20030710 \"Nature Park\" (leisure=park, operator=Port Moresby Nature Park, leaf_type=broadleaved, surface=grass, website=https://www.portmoresbynaturepark.org) centre -9.40324, 147.16667, about 6 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "port-moresby-st-marys-cathedral",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/895502854",
+    "note": "OpenStreetMap way 895502854 \"St. Mary’s Cathedral\" (amenity=place_of_worship, building=cathedral, denomination=roman_catholic, religion=christian, addr:street=Musgrave Street) centre -9.48086, 147.14950, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "port-moresby-st-john-anglican-cathedral",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/960965722",
+    "note": "OpenStreetMap way 960965722 \"St. John Anglican Cathedral\" (building=cathedral, building:colour=green, addr:street=Douglas Street, contact:website=http://portmoresby.anglican.org/org/stjohns/index.html) centre -9.47816, 147.15033, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "port-moresby-war-memorial",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/274260031",
+    "note": "OpenStreetMap node 274260031 \"War Memorial\" (historic=memorial, is_in:country=Papua New Guinea) at -9.48068, 147.15054, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "port-moresby-coronation-park",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/25159049",
+    "note": "OpenStreetMap way 25159049 \"Coronation Park\" (leisure=park) centre -9.48053, 147.14943, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "port-moresby-paga-hill-telikom-tower",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/2138928065",
+    "note": "OpenStreetMap node 2138928065 \"Paga Hill Telikom Tower\" (man_made=tower) at -9.48228, 147.14629, about 2 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "port-moresby-touaguba-hill",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/274261650",
+    "note": "OpenStreetMap node 274261650 \"Touaguba Hill\" (natural=peak, ele=167) at -9.47411, 147.15712, about 2 m from the file point; within the 3 km tolerance for a large area. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "port-moresby-koki-market",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/25384647",
+    "note": "OpenStreetMap way 25384647 \"Koki Market\" (amenity=marketplace, tourism=attraction) centre -9.48027, 147.17003, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "port-moresby-gordons-market",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/19737209",
+    "note": "OpenStreetMap relation 19737209 \"Gordons Market\" (amenity=marketplace, operator=POM City Authority, addr:street=Geauta Drive) centre -9.44173, 147.19581, about 4 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "port-moresby-koki-fish-market",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/1253514070",
+    "note": "OpenStreetMap way 1253514070 \"Koki Fish Market\" (amenity=marketplace, building=yes) centre -9.48212, 147.16709, about 2 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "port-moresby-boroko-market",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/25457069",
+    "note": "OpenStreetMap way 25457069 \"Boroko Market\" (amenity=marketplace) centre -9.46671, 147.19850, about 1 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "port-moresby-basilisk-battery",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/13718524246",
+    "note": "OpenStreetMap node 13718524246 \"Basilisk Battery\" (historic=castle, castle_type=fortress) at -9.47699, 147.09414, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "port-moresby-royal-papuan-yacht-club",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/4281295392",
+    "note": "OpenStreetMap node 4281295392 \"Royal Papuan Yacht Club\" (tourism=attraction) at -9.46641, 147.15477, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "port-moresby-fairfax-harbour",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/8329221577",
+    "note": "OpenStreetMap node 8329221577 \"Fairfax Harbour\" (natural=bay; OSM wikidata tag Q104344130) at -9.43281, 147.09964, about 5 m from the file point; within the 3 km tolerance for a large area. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "apia-cathedral-of-the-immaculate-conception",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/187580849",
+    "note": "OpenStreetMap way 187580849 \"Cathedral of the Immaculate Conception\" (building=yes, denomination=catholic, tourism=attraction; OSM wikidata tag Q18416912) centre -13.83219, -171.76645, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "apia-museum-of-samoa",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/687792042",
+    "note": "OpenStreetMap node 687792042 \"Museum of Samoa\" (tourism=museum; OSM wikidata tag Q106628284) at -13.83972, -171.76269, about 2 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "apia-robert-louis-stevensons-museum",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/374404905",
+    "note": "OpenStreetMap way 374404905 \"Robert Louis Stevenson's Museum\" (tourism=museum, building=yes, fee=yes, opening_hours=Mo-Fr 09:00-16:00; Sa 9:00-12:00; OSM wikidata tag Q106913447) centre -13.86661, -171.76562, about 2 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "apia-robert-louis-stevensons-tomb",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/994410819",
+    "note": "OpenStreetMap node 994410819 \"Robert Louis Stevenson's Tomb\" (historic=tomb) at -13.86465, -171.77070, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "apia-apia-samoa-temple",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/190324852",
+    "note": "OpenStreetMap way 190324852 \"Apia Samoa Temple\" (amenity=place_of_worship, building=temple, denomination=mormon, operator=The Church of Jesus Christ of Latter-day Saints; OSM wikidata tag Q618565) centre -13.83813, -171.78304, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "apia-nelsons-clocktower",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/1457922280",
+    "note": "OpenStreetMap way 1457922280 \"Nelsons Clocktower\" (man_made=tower, tower:type=bell_tower, building=yes) centre -13.83039, -171.76850, about 1 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "apia-savalalo-fish-market",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/187127998",
+    "note": "OpenStreetMap way 187127998 \"Savalalo Fish Market\" (amenity=marketplace, building=yes) centre -13.82949, -171.77009, about 2 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "apia-fugalei-fresh-produce-market",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/690252126",
+    "note": "OpenStreetMap way 690252126 \"Fugalei Fresh Produce Market\" (amenity=marketplace, building=yes) centre -13.83424, -171.77187, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "apia-western-samoa-1962-independence-memorial",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/994433348",
+    "note": "OpenStreetMap node 994433348 \"Western Samoa 1962 Independence Memorial\" (historic=monument) at -13.81836, -171.77751, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "apia-mulinuu-point-nature-reserve",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/1504253337",
+    "note": "OpenStreetMap way 1504253337 \"Mulinu'u Point Nature Reserve\" (leisure=nature_reserve) centre -13.81571, -171.78088, about 2 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "apia-malietoa-tanumafili-ii-tomb",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/901325688",
+    "note": "OpenStreetMap way 901325688 \"Malietoa Tanumafili II Tomb\" (historic=tomb, building=yes) centre -13.81620, -171.77854, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "apia-apia-park",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/666117780",
+    "note": "OpenStreetMap way 666117780 \"Apia Park\" (leisure=sports_centre, tourism=attraction; OSM wikidata tag Q2858293) centre -13.83622, -171.75131, about 2 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "apia-palolo-deep",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/188691920",
+    "note": "OpenStreetMap way 188691920 \"Palolo Deep\" (natural=beach, surface=rocky, access=permissive) centre -13.82530, -171.75796, about 4 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "apia-papaseea-sliding-rocks",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/1543882271",
+    "note": "OpenStreetMap node 1543882271 \"Papase'ea Sliding Rocks\" (tourism=attraction, waterway=waterfall, fee=yes, charge=$5, opening_hours=Mo-Sa 08:00-17:30; Su 11:00-18:00) at -13.87008, -171.80365, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "apia-madd-gallery",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/1104368562",
+    "note": "OpenStreetMap way 1104368562 \"Madd Gallery\" (tourism=gallery, building=yes) centre -13.84261, -171.76318, about 2 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  }
+]

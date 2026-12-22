@@ -1,0 +1,553 @@
+{
+  "about": "Port Moresby (Papua New Guinea), Apia (Samoa) and Antananarivo (Madagascar), the first cities of their countries in the dataset, added 2026-12-23 (round 26). Centres from Wikidata P625 of the city item (Q36526 Port Moresby, Q36260 Apia, Q3915 Antananarivo; www.wikidata.org action API, retrieved 2026-12-23). Every sight's coordinates are the point or centre of its OpenStreetMap object (Overpass API, out center tags, retrieved 2026-12-23; OSM data (c) OpenStreetMap contributors, ODbL), 0-7 m from the file point (rounded to 4 decimals). Climate from the Open-Meteo ERA5 archive at the city centre, 2015-2024. Daily costs: an anchor city's tiers scaled by the World Bank 2024 price level PA.NUS.PRVT.PP / PA.NUS.FCRF (Port Moresby from Suva, factor 1.726; Apia from Suva, factor 1.681; Antananarivo from Port Louis, factor 0.644). Sight costs, durations, best times, tags, taglines, blurbs, tips and closing days are editorial estimates unless stated; no closed days are set.",
+  "sources": {
+    "wikidata": "https://www.wikidata.org/w/api.php (action=wbgetentities, sites=enwiki&titles=...), retrieved 2026-12-23; www.wikidata.org and en.wikipedia.org did not resolve directly from this machine, so the action API was reached through a local HTTP proxy",
+    "overpass": "https://maps.mail.ru/osm/tools/overpass/api/interpreter (Overpass API; out center tags), with overpass-api.de returning 406 and overpass.openstreetmap.fr unreachable; OSM data (c) OpenStreetMap contributors, ODbL",
+    "openstreetmap": "https://www.openstreetmap.org/",
+    "climate": "https://archive-api.open-meteo.com/v1/archive (ERA5), retrieved 2026-12-23",
+    "worldBank": "https://api.worldbank.org/v2/country/{PNG,WSM,MDG,FJI,MUS}/indicator/{PA.NUS.PRVT.PP,PA.NUS.FCRF}?format=json&date=2024, retrieved 2026-12-23"
+  },
+  "priceLevelNote": "World Bank 2024 price level PA.NUS.PRVT.PP / PA.NUS.FCRF: Papua New Guinea 2.7163 / 3.8528 = 0.7050; Fiji 0.9263 / 2.2683 = 0.4084; factor 1.726 (Port Moresby = Suva). Samoa 1.8907 / 2.7540 = 0.6865; Fiji 0.4084; factor 1.681 (Apia = Suva). Madagascar 1250.23 / 4525.42 = 0.2763; Mauritius 19.92 / 46.41 = 0.4291; factor 0.644 (Antananarivo = Port Louis). The anchor tiers are themselves planning estimates; the raw PA.NUS.PRVT.PP ratio is not used (not comparable across currencies).",
+  "leftOut": [
+    "The brief's candidates other than Port Moresby (Papua New Guinea) and Apia (Samoa) are all in countries already represented in the dataset: Tashkent (Uzbekistan, with Samarkand since round 16), Almaty (Kazakhstan, already a city), Montevideo (Uruguay, already a city), Quito (Ecuador, already a city), La Paz (Bolivia, already a city), Reykjavik (Iceland, already a city), Sarajevo (Bosnia and Herzegovina, already a city), Tirana (Albania, already a city), Santo Domingo (Dominican Republic, already a city), Guatemala City (Guatemala, with Antigua Guatemala), Port of Spain (Trinidad and Tobago, already a city), Panama City (Panama, already a city), San Jose (Costa Rica, with San Jose), Podgorica (Montenegro, with Kotor), Valletta (Malta, already a city) and Luxembourg (Luxembourg, with Luxembourg City). Antananarivo (Madagascar) was added as the third first city because Madagascar was not yet represented.",
+    "Antananarivo: Marche de Mahamasina, Mausolée national Andrainarivo, Palais d'Ambatondrafandrana, Portail des voyageurs, Musée National Géographique, Zaridainan'Antanimena, Lac Tsimbazaza, the Andohalo and Ambohijatovo statues, and the Ambohimanga royal hill (17 km out, a UNESCO site) have coordinates or OSM objects but were left out to keep 15 sights.",
+    "Port Moresby: Arts & Craft Market, Port Moresby Mosque, Church of St. Joseph, Port Moresby Main Market, Kone Maraki Beach, Idlers Bay, the Saint Mary statue, Apex Park, Lahara Park and Unagi Park have OSM objects but were left out to keep 15 sights; Varirata National Park is about 30 km out and was not screened.",
+    "Apia: German Prison, LMS Building, Harbour Masters Residence, Sinave Nature Reserve, ChinaAid Friendship Park, Samoa Tourism Authority Visitors Village, World War II Memorial, Tupua Tamasese Lealofi III Memorial, National Tsunami Memorial (2009), Vaitele Market and the Baha'i Temple have OSM objects but were left out to keep 15 sights; the Museum of Samoa is also mapped as building way 674412874, 13 m from the node used."
+  ],
+  "cities": {
+    "port-moresby": {
+      "centre": {
+        "source": "https://www.wikidata.org/wiki/Q36526",
+        "retrieved": "2026-12-23",
+        "qid": "Q36526",
+        "label": "Port Moresby",
+        "p625": [
+          -9.4788888888889,
+          147.14944444444
+        ]
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-9.4789&longitude=147.1494&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-23",
+        "gridElevationM": 15,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "suva",
+        "factor": 1.726,
+        "note": "Suva's tiers scaled by the World Bank 2024 price level (PA.NUS.PRVT.PP / PA.NUS.FCRF): Papua New Guinea 2.7163 / 3.8528 = 0.7050 against Fiji 0.9263 / 2.2683 = 0.4084, factor 1.726. The anchor tiers are themselves planning estimates."
+      },
+      "sights": {
+        "port-moresby-national-museum-and-art-gallery": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/25598649",
+            "retrieved": "2026-12-23",
+            "osm": "way/25598649"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "port-moresby-nature-park": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/relation/20030710",
+            "retrieved": "2026-12-23",
+            "osm": "relation/20030710"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "port-moresby-st-marys-cathedral": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/895502854",
+            "retrieved": "2026-12-23",
+            "osm": "way/895502854"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "port-moresby-st-john-anglican-cathedral": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/960965722",
+            "retrieved": "2026-12-23",
+            "osm": "way/960965722"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "port-moresby-war-memorial": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/274260031",
+            "retrieved": "2026-12-23",
+            "osm": "node/274260031"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "port-moresby-coronation-park": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/25159049",
+            "retrieved": "2026-12-23",
+            "osm": "way/25159049"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "port-moresby-paga-hill-telikom-tower": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/2138928065",
+            "retrieved": "2026-12-23",
+            "osm": "node/2138928065"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "port-moresby-touaguba-hill": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/274261650",
+            "retrieved": "2026-12-23",
+            "osm": "node/274261650"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "port-moresby-koki-market": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/25384647",
+            "retrieved": "2026-12-23",
+            "osm": "way/25384647"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "port-moresby-gordons-market": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/relation/19737209",
+            "retrieved": "2026-12-23",
+            "osm": "relation/19737209"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "port-moresby-koki-fish-market": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/1253514070",
+            "retrieved": "2026-12-23",
+            "osm": "way/1253514070"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "port-moresby-boroko-market": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/25457069",
+            "retrieved": "2026-12-23",
+            "osm": "way/25457069"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "port-moresby-basilisk-battery": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/13718524246",
+            "retrieved": "2026-12-23",
+            "osm": "node/13718524246"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "port-moresby-royal-papuan-yacht-club": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/4281295392",
+            "retrieved": "2026-12-23",
+            "osm": "node/4281295392"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "port-moresby-fairfax-harbour": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/8329221577",
+            "retrieved": "2026-12-23",
+            "osm": "node/8329221577",
+            "wikidata": "Q104344130"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        }
+      }
+    },
+    "apia": {
+      "centre": {
+        "source": "https://www.wikidata.org/wiki/Q36260",
+        "retrieved": "2026-12-23",
+        "qid": "Q36260",
+        "label": "Apia",
+        "p625": [
+          -13.833333333333,
+          -171.83333333333
+        ]
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-13.8333&longitude=-171.8333&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-23",
+        "gridElevationM": 85,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "suva",
+        "factor": 1.681,
+        "note": "Suva's tiers scaled by the World Bank 2024 price level (PA.NUS.PRVT.PP / PA.NUS.FCRF): Samoa 1.8907 / 2.7540 = 0.6865 against Fiji 0.9263 / 2.2683 = 0.4084, factor 1.681. The anchor tiers are themselves planning estimates."
+      },
+      "sights": {
+        "apia-cathedral-of-the-immaculate-conception": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/187580849",
+            "retrieved": "2026-12-23",
+            "osm": "way/187580849",
+            "wikidata": "Q18416912"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "apia-museum-of-samoa": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/687792042",
+            "retrieved": "2026-12-23",
+            "osm": "node/687792042",
+            "wikidata": "Q106628284"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "apia-robert-louis-stevensons-museum": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/374404905",
+            "retrieved": "2026-12-23",
+            "osm": "way/374404905",
+            "wikidata": "Q106913447"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "apia-robert-louis-stevensons-tomb": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/994410819",
+            "retrieved": "2026-12-23",
+            "osm": "node/994410819"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "apia-apia-samoa-temple": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/190324852",
+            "retrieved": "2026-12-23",
+            "osm": "way/190324852",
+            "wikidata": "Q618565"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "apia-nelsons-clocktower": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/1457922280",
+            "retrieved": "2026-12-23",
+            "osm": "way/1457922280"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "apia-savalalo-fish-market": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/187127998",
+            "retrieved": "2026-12-23",
+            "osm": "way/187127998"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "apia-fugalei-fresh-produce-market": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/690252126",
+            "retrieved": "2026-12-23",
+            "osm": "way/690252126"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "apia-western-samoa-1962-independence-memorial": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/994433348",
+            "retrieved": "2026-12-23",
+            "osm": "node/994433348"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "apia-mulinuu-point-nature-reserve": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/1504253337",
+            "retrieved": "2026-12-23",
+            "osm": "way/1504253337"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "apia-malietoa-tanumafili-ii-tomb": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/901325688",
+            "retrieved": "2026-12-23",
+            "osm": "way/901325688"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "apia-apia-park": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/666117780",
+            "retrieved": "2026-12-23",
+            "osm": "way/666117780",
+            "wikidata": "Q2858293"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "apia-palolo-deep": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/188691920",
+            "retrieved": "2026-12-23",
+            "osm": "way/188691920"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "apia-papaseea-sliding-rocks": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/1543882271",
+            "retrieved": "2026-12-23",
+            "osm": "node/1543882271"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "apia-madd-gallery": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/1104368562",
+            "retrieved": "2026-12-23",
+            "osm": "way/1104368562"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        }
+      }
+    },
+    "antananarivo": {
+      "centre": {
+        "source": "https://www.wikidata.org/wiki/Q3915",
+        "retrieved": "2026-12-23",
+        "qid": "Q3915",
+        "label": "Antananarivo",
+        "p625": [
+          -18.91,
+          47.525
+        ]
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-18.91&longitude=47.525&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-23",
+        "gridElevationM": 1283,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "port-louis",
+        "factor": 0.644,
+        "note": "Port Louis's tiers scaled by the World Bank 2024 price level (PA.NUS.PRVT.PP / PA.NUS.FCRF): Madagascar 1250.23 / 4525.42 = 0.2763 against Mauritius 19.92 / 46.41 = 0.4291, factor 0.644. The anchor tiers are themselves planning estimates."
+      },
+      "sights": {
+        "antananarivo-rova-of-antananarivo": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/52638460",
+            "retrieved": "2026-12-23",
+            "osm": "way/52638460",
+            "wikidata": "Q1290337"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "antananarivo-andafiavaratra-palace": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/52638416",
+            "retrieved": "2026-12-23",
+            "osm": "way/52638416"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "antananarivo-musee-dart-et-darcheologie": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/5232853455",
+            "retrieved": "2026-12-23",
+            "osm": "node/5232853455"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "antananarivo-musee-des-pirates": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/5704626389",
+            "retrieved": "2026-12-23",
+            "osm": "node/5704626389"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "antananarivo-jardin-dandohalo": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/45418367",
+            "retrieved": "2026-12-23",
+            "osm": "way/45418367"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "antananarivo-jardin-dambohijatovo": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/45418366",
+            "retrieved": "2026-12-23",
+            "osm": "way/45418366"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "antananarivo-analakely-market": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/30408320",
+            "retrieved": "2026-12-23",
+            "osm": "way/30408320"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "antananarivo-maison-jean-laborde": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/511204759",
+            "retrieved": "2026-12-23",
+            "osm": "way/511204759"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "antananarivo-tombeau-de-rainiharo": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/595982203",
+            "retrieved": "2026-12-23",
+            "osm": "way/595982203"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "antananarivo-parc-tsimbazaza": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/relation/18122825",
+            "retrieved": "2026-12-23",
+            "osm": "relation/18122825"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "antananarivo-parc-tsarasaotra": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/relation/1167731",
+            "retrieved": "2026-12-23",
+            "osm": "relation/1167731"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "antananarivo-stele-mdrm": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/667240652",
+            "retrieved": "2026-12-23",
+            "osm": "node/667240652"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "antananarivo-cathedrale-saint-laurent": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/521975900",
+            "retrieved": "2026-12-23",
+            "osm": "way/521975900"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "antananarivo-lac-anosy": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/relation/1166119",
+            "retrieved": "2026-12-23",
+            "osm": "relation/1166119",
+            "wikidata": "Q15278794"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "antananarivo-soarano-railway-station": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/335803824",
+            "retrieved": "2026-12-23",
+            "osm": "node/335803824",
+            "wikidata": "Q20571241"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        }
+      }
+    }
+  }
+}
