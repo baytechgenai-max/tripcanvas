@@ -1,0 +1,168 @@
+{
+  "about": "Moscow, the first city of Russia in the dataset, added 2026-12-22 (round 21). Coordinates from Wikidata P625 of the item linked to the English Wikipedia article, retrieved 2026-12-22. Climate from the Open-Meteo ERA5 archive at the city centre, 2015-2024. Daily costs: Belgrade tiers scaled by the World Bank 2024 price level PA.NUS.PRVT.PP (Russia 29.05 / Serbia 50.58 = 0.574). Sight costs, durations and closed days are editorial estimates unless stated.",
+  "sources": {},
+  "leftOut": [],
+  "cities": {
+    "moscow": {
+      "centre": {
+        "source": "https://www.wikidata.org/wiki/Q649",
+        "retrieved": "2026-12-22"
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=55.7506&longitude=37.6175&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-22",
+        "gridElevationM": 156
+      },
+      "dailyCost": {
+        "anchor": "belgrade",
+        "factor": 0.574
+      },
+      "sights": {
+        "moscow-red-square": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q41116",
+            "retrieved": "2026-12-22"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "moscow-saint-basils-cathedral": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q129846",
+            "retrieved": "2026-12-22"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "moscow-moscow-kremlin": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q133274",
+            "retrieved": "2026-12-22"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "moscow-lenins-mausoleum": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q191414",
+            "retrieved": "2026-12-22"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "moscow-state-historical-museum": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q1140429",
+            "retrieved": "2026-12-22"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "moscow-gum": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q549498",
+            "retrieved": "2026-12-22"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "moscow-bolshoi-theatre": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q138908",
+            "retrieved": "2026-12-22"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "moscow-cathedral-of-christ-the-saviour": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q194474",
+            "retrieved": "2026-12-22"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "moscow-tretyakov-gallery": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q183334",
+            "retrieved": "2026-12-22"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "moscow-pushkin-museum": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q4872",
+            "retrieved": "2026-12-22"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "moscow-novodevichy-convent": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q270725",
+            "retrieved": "2026-12-22"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "moscow-kolomenskoye": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q652464",
+            "retrieved": "2026-12-22"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "moscow-sparrow-hills": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q592880",
+            "retrieved": "2026-12-22"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "moscow-ostankino-tower": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q181324",
+            "retrieved": "2026-12-22"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "moscow-arbat-street": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q269373",
+            "retrieved": "2026-12-22"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "moscow-zaryadye-park": {
+          "coordinates": {
+            "source": "https://www.wikidata.org/wiki/Q19908995",
+            "retrieved": "2026-12-22"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        }
+      }
+    }
+  }
+}

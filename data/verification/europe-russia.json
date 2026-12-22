@@ -1,0 +1,114 @@
+[
+  {
+    "id": "moscow-red-square",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q41116",
+    "note": "Wikidata Q41116 (\"Red Square\": the main square in Moscow, Russia) P625 gives 55.75417, 37.62000, about 0 m from the file point; within the 1000 m tolerance for a area (square)."
+  },
+  {
+    "id": "moscow-saint-basils-cathedral",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q129846",
+    "note": "Wikidata Q129846 (\"Saint Basil's Cathedral\": church in Moscow) P625 gives 55.75250, 37.62306, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "moscow-moscow-kremlin",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q133274",
+    "note": "Wikidata Q133274 (\"Kremlin\": fortified complex in Moscow, Russia) P625 gives 55.75167, 37.61778, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "moscow-lenins-mausoleum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q191414",
+    "note": "Wikidata Q191414 (\"Lenin's Mausoleum\": architectural structure in Red Square, Moscow, Russia) P625 gives 55.75361, 37.61972, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "moscow-state-historical-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q1140429",
+    "note": "Wikidata Q1140429 (\"State Historical Museum\": national history museum in Moscow, Russia) P625 gives 55.75500, 37.61806, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "moscow-gum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q549498",
+    "note": "Wikidata Q549498 (\"GUM (department store)\": Russian department store group) P625 gives 55.75472, 37.62150, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "moscow-bolshoi-theatre",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q138908",
+    "note": "Wikidata Q138908 (\"Bolshoi Theatre\": historic theatre in Moscow, Russia) P625 gives 55.76028, 37.61861, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "moscow-cathedral-of-christ-the-saviour",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q194474",
+    "note": "Wikidata Q194474 (\"Cathedral of Christ the Saviour\": Russian Orthodox cathedral in Moscow, Russia) P625 gives 55.74444, 37.60556, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "moscow-tretyakov-gallery",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q183334",
+    "note": "Wikidata Q183334 (\"Tretyakov Gallery\": art museum in Moscow, Russia) P625 gives 55.74139, 37.62086, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "moscow-pushkin-museum",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q4872",
+    "note": "Wikidata Q4872 (\"Pushkin Museum\": museum of European art in Moscow) P625 gives 55.74703, 37.60603, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "moscow-novodevichy-convent",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q270725",
+    "note": "Wikidata Q270725 (\"Novodevichy Convent\": convent and UNESCO World Heritage Site in Moscow, Russia) P625 gives 55.72597, 37.55658, about 0 m from the file point; within the 400 m tolerance for a single site (convent)."
+  },
+  {
+    "id": "moscow-kolomenskoye",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q652464",
+    "note": "Wikidata Q652464 (\"Kolomenskoye\": old royal estate in Moscow) P625 gives 55.66767, 37.66657, about 0 m from the file point; within the 3000 m tolerance for a large area (old royal estate)."
+  },
+  {
+    "id": "moscow-sparrow-hills",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q592880",
+    "note": "Wikidata Q592880 (\"Sparrow Hills\": hills in Moscow) P625 gives 55.71000, 37.54500, about 0 m from the file point; within the 3000 m tolerance for a large area (hills)."
+  },
+  {
+    "id": "moscow-ostankino-tower",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q181324",
+    "note": "Wikidata Q181324 (\"Ostankino Tower\": television and radio tower in Moscow, Russia) P625 gives 55.81972, 37.61167, about 0 m from the file point; within the 400 m tolerance for a single site."
+  },
+  {
+    "id": "moscow-arbat-street",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q269373",
+    "note": "Wikidata Q269373 (\"Arbat Street\": thoroughfare in Moscow, Russia) P625 gives 55.74917, 37.59056, about 0 m from the file point; within the 1000 m tolerance for a area (street)."
+  },
+  {
+    "id": "moscow-zaryadye-park",
+    "checked": "2026-12-22",
+    "status": "confirmed",
+    "source": "https://www.wikidata.org/wiki/Q19908995",
+    "note": "Wikidata Q19908995 (\"Zaryadye Park\": park in Moscow) P625 gives 55.75100, 37.62900, about 0 m from the file point; within the 1000 m tolerance for a area (park)."
+  }
+]

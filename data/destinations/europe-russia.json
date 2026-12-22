@@ -1,0 +1,362 @@
+[
+  {
+    "id": "moscow",
+    "name": "Moscow",
+    "aliases": [
+      "Russia",
+      "Moskva"
+    ],
+    "country": "Russia",
+    "countryCode": "RU",
+    "region": "europe",
+    "lat": 55.7506,
+    "lon": 37.6175,
+    "timezone": "Europe/Moscow",
+    "currency": "RUB",
+    "languages": [
+      "Russian"
+    ],
+    "airport": "SVO",
+    "tagline": "Onion domes, imperial squares and vast museums, ringed by the Kremlin walls and the Moskva River.",
+    "tags": [
+      "history",
+      "culture",
+      "architecture",
+      "city",
+      "art"
+    ],
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "climate": {
+      "avgHighC": [
+        -5,
+        -3,
+        2,
+        11,
+        18,
+        23,
+        24,
+        23,
+        17,
+        9,
+        2,
+        -2
+      ],
+      "rainyDays": [
+        12,
+        11,
+        12,
+        12,
+        13,
+        13,
+        14,
+        13,
+        13,
+        13,
+        13,
+        13
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 23,
+        "food": 10,
+        "transport": 3,
+        "activities": 5
+      },
+      "mid": {
+        "stay": 52,
+        "food": 23,
+        "transport": 5,
+        "activities": 11
+      },
+      "luxury": {
+        "stay": 149,
+        "food": 57,
+        "transport": 17,
+        "activities": 32
+      }
+    },
+    "minDays": 3,
+    "idealDays": 5,
+    "pois": [
+      {
+        "id": "moscow-red-square",
+        "name": "Red Square",
+        "lat": 55.7542,
+        "lon": 37.62,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "city",
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Red Square",
+        "blurb": "Cobbled square at the heart of Moscow, ringed by the Kremlin wall, St Basil's and the GUM department store."
+      },
+      {
+        "id": "moscow-saint-basils-cathedral",
+        "name": "Saint Basil's Cathedral",
+        "lat": 55.7525,
+        "lon": 37.6231,
+        "category": "temple",
+        "durationHours": 1,
+        "costUSD": 12,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Red Square",
+        "blurb": "The 16th-century cathedral of painted onion domes, built for Ivan the Terrible, now a museum of frescoes and vaults."
+      },
+      {
+        "id": "moscow-moscow-kremlin",
+        "name": "Moscow Kremlin",
+        "lat": 55.7517,
+        "lon": 37.6178,
+        "category": "landmark",
+        "durationHours": 3,
+        "costUSD": 10,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "culture"
+        ],
+        "neighborhood": "Kremlin",
+        "blurb": "Fortified seat of Russian power: golden-domed cathedrals, the Tsar Bell and Cannon, and the Armoury Chamber."
+      },
+      {
+        "id": "moscow-lenins-mausoleum",
+        "name": "Lenin's Mausoleum",
+        "lat": 55.7536,
+        "lon": 37.6197,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Red Square",
+        "blurb": "Granite tomb on Red Square where the embalmed body of Vladimir Lenin has lain on view since 1924."
+      },
+      {
+        "id": "moscow-state-historical-museum",
+        "name": "State Historical Museum",
+        "lat": 55.755,
+        "lon": 37.6181,
+        "category": "museum",
+        "durationHours": 2,
+        "costUSD": 6,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Red Square",
+        "blurb": "Red-brick museum closing the north end of Red Square, with the story of Russia from the Stone Age to the empire."
+      },
+      {
+        "id": "moscow-gum",
+        "name": "GUM",
+        "lat": 55.7547,
+        "lon": 37.6215,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "shopping",
+          "architecture",
+          "food"
+        ],
+        "neighborhood": "Red Square",
+        "blurb": "Vast 1890s shopping arcade on Red Square with glass roofs, fountains and ice cream from the counter."
+      },
+      {
+        "id": "moscow-bolshoi-theatre",
+        "name": "Bolshoi Theatre",
+        "lat": 55.7603,
+        "lon": 37.6186,
+        "category": "experience",
+        "durationHours": 2.5,
+        "costUSD": 30,
+        "bestTime": "evening",
+        "tags": [
+          "music",
+          "culture",
+          "architecture"
+        ],
+        "neighborhood": "Tverskoy",
+        "blurb": "Neoclassical opera and ballet house of 1856; book a performance or take the guided tour of the gilded auditorium."
+      },
+      {
+        "id": "moscow-cathedral-of-christ-the-saviour",
+        "name": "Cathedral of Christ the Saviour",
+        "lat": 55.7444,
+        "lon": 37.6056,
+        "category": "temple",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Khamovniki",
+        "blurb": "White cathedral crowned with a huge gilded dome, rebuilt in the 1990s after its Soviet demolition."
+      },
+      {
+        "id": "moscow-tretyakov-gallery",
+        "name": "Tretyakov Gallery",
+        "lat": 55.7414,
+        "lon": 37.6209,
+        "category": "museum",
+        "durationHours": 2.5,
+        "costUSD": 8,
+        "bestTime": "morning",
+        "tags": [
+          "art",
+          "culture"
+        ],
+        "neighborhood": "Zamoskvorechye",
+        "blurb": "National gallery of Russian art, from medieval icons such as the Trinity to 19th-century realism."
+      },
+      {
+        "id": "moscow-pushkin-museum",
+        "name": "Pushkin Museum",
+        "lat": 55.747,
+        "lon": 37.606,
+        "category": "museum",
+        "durationHours": 2,
+        "costUSD": 8,
+        "bestTime": "morning",
+        "tags": [
+          "art",
+          "culture"
+        ],
+        "neighborhood": "Khamovniki",
+        "blurb": "Museum of European art with Impressionists, Old Masters and the gold of Troy."
+      },
+      {
+        "id": "moscow-novodevichy-convent",
+        "name": "Novodevichy Convent",
+        "lat": 55.726,
+        "lon": 37.5566,
+        "category": "temple",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "culture"
+        ],
+        "neighborhood": "Khamovniki",
+        "blurb": "Walled 16th-century convent, a UNESCO site, with a quiet park and the adjacent Novodevichy cemetery."
+      },
+      {
+        "id": "moscow-kolomenskoye",
+        "name": "Kolomenskoye",
+        "lat": 55.6677,
+        "lon": 37.6666,
+        "category": "nature",
+        "durationHours": 2.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "nature",
+          "architecture"
+        ],
+        "neighborhood": "Nagatinsky Zaton",
+        "blurb": "Former royal estate on the Moskva River, with the tent-roofed Church of the Ascension and riverside parkland."
+      },
+      {
+        "id": "moscow-sparrow-hills",
+        "name": "Sparrow Hills",
+        "lat": 55.71,
+        "lon": 37.545,
+        "category": "viewpoint",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "city",
+          "nature",
+          "photography"
+        ],
+        "neighborhood": "Gagarinsky",
+        "blurb": "Forested bluff above the Moskva River with the classic panorama of the Luzhniki stadium and the city skyline."
+      },
+      {
+        "id": "moscow-ostankino-tower",
+        "name": "Ostankino Tower",
+        "lat": 55.8197,
+        "lon": 37.6117,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 10,
+        "bestTime": "afternoon",
+        "tags": [
+          "architecture",
+          "city"
+        ],
+        "neighborhood": "Ostankinsky",
+        "blurb": "Concrete television tower of 1967, one of the tallest freestanding structures in the world, with a viewing deck."
+      },
+      {
+        "id": "moscow-arbat-street",
+        "name": "Arbat Street",
+        "lat": 55.7492,
+        "lon": 37.5906,
+        "category": "neighborhood",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "city",
+          "shopping",
+          "culture"
+        ],
+        "neighborhood": "Arbat",
+        "blurb": "Pedestrian street of 19th-century houses, street artists and souvenir stalls, the old quarter of writers and poets."
+      },
+      {
+        "id": "moscow-zaryadye-park",
+        "name": "Zaryadye Park",
+        "lat": 55.751,
+        "lon": 37.629,
+        "category": "nature",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "city",
+          "nature",
+          "photography"
+        ],
+        "neighborhood": "Kitay-Gorod",
+        "blurb": "Landscaped park beside the Kremlin with a floating bridge over the Moskva River and views of St Basil's."
+      }
+    ],
+    "tips": [
+      "The metro is the fastest way around and its Stalin-era stations are worth a detour in their own right.",
+      "Buy Kremlin and museum tickets online; the Armoury Chamber sells out in summer and needs a timed slot.",
+      "Museums close one day a week and many shut on Mondays; check before planning a day around one.",
+      "English is less common than in Western Europe; keep a translation app with the Cyrillic alphabet handy."
+    ]
+  }
+]
