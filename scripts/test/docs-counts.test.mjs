@@ -1,0 +1,119 @@
+// Guards the dataset counts quoted in the docs, the data note and the snapshots against the data
+// itself (destinations + verification logs) and the rail graph, so a count edited in one place and
+// not another fails here. (A round-22 QA pass found STATUS still saying 117 of 117 rail links and
+// docs/EXAMPLES.md still saying 59.)
+import assert from 'node:assert/strict';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const read = (rel) => readFileSync(join(root, rel), 'utf8');
+
+/** Counts the way scripts/verification-status.mjs does: per id, the best entry (checked beats unconfirmed, then latest date). */
+function dataCounts() {
+  const dataDir = join(root, 'data', 'destinations');
+  const logDir = join(root, 'data', 'verification');
+  let cities = 0;
+  let sights = 0;
+  let verified = 0;
+  let unconfirmed = 0;
+  const countries = new Set();
+  for (const file of readdirSync(dataDir).filter((f) => f.endsWith('.json'))) {
+    const dests = JSON.parse(readFileSync(join(dataDir, file), 'utf8'));
+    cities += dests.length;
+    for (const d of dests) {
+      countries.add(d.countryCode);
+      sights += d.pois.length;
+    }
+    const ids = new Set(dests.flatMap((d) => d.pois.map((p) => p.id)));
+    const logPath = join(logDir, file);
+    if (!existsSync(logPath)) continue;
+    const rank = (e) => (e.status === 'unconfirmed' ? 0 : 1);
+    const best = new Map();
+    for (const e of JSON.parse(readFileSync(logPath, 'utf8'))) {
+      if (!ids.has(e.id)) continue;
+      const prev = best.get(e.id);
+      if (!prev || rank(e) > rank(prev) || (rank(e) === rank(prev) && String(e.checked) > String(prev.checked))) best.set(e.id, e);
+    }
+    for (const e of best.values()) e.status === 'unconfirmed' ? unconfirmed++ : verified++;
+  }
+  return { cities, sights, verified, unconfirmed, countries: countries.size };
+}
+
+/** Total and sourced links, read from the rail graph the way provenance.ts computes them. */
+function railCounts() {
+  const src = read('backend/src/engine/rail.ts');
+  const links = src.match(/export const RAIL_LINKS[^=]*=\s*\[(.*?)\n\];/s);
+  assert.ok(links, 'RAIL_LINKS is found in rail.ts');
+  const unverified = src.match(/export const UNVERIFIED_RAIL_LINKS[^=]*=\s*\[(.*?)\n\];/s);
+  assert.ok(unverified, 'UNVERIFIED_RAIL_LINKS is found in rail.ts');
+  const total = [...links[1].matchAll(/\['[a-z-]+',\s*'[a-z-]+',\s*[\d.]+\]/g)].length;
+  const open = [...unverified[1].matchAll(/\['[a-z-]+',\s*'[a-z-]+'\]/g)].length;
+  return { total, verified: total - open };
+}
+
+const { cities, sights, verified, unconfirmed, countries } = dataCounts();
+const rail = railCounts();
+
+test('the dataset and rail graph give the counts the docs quote', () => {
+  assert.ok(cities > 0 && sights > 0 && verified > 0 && countries > 0);
+  assert.ok(rail.total > 0 && rail.verified <= rail.total);
+  assert.ok(verified + unconfirmed <= sights);
+});
+
+test('README quotes the current dataset and rail counts', () => {
+  const md = read('README.md');
+  assert.match(md, new RegExp(`${cities} cities and ${sights} sights, of which ${verified} are checked`));
+  assert.match(md, new RegExp(`${cities} cities and ${sights} points of interest ship`));
+  assert.match(md, new RegExp(`\\*\\*${verified} of ${sights}\\s+sights \\(\\d+%\\)\\*\\*`));
+  assert.match(md, new RegExp(`All ${rail.total} of its links take the fastest`));
+});
+
+test('backend/README, docs/ARCHITECTURE and docs/EXAMPLES quote the current counts', () => {
+  assert.match(read('backend/README.md'), new RegExp(`${verified} of ${sights} sights\\s+and ${rail.verified} of ${rail.total} train connections`));
+  assert.match(read('docs/ARCHITECTURE.md'), new RegExp(`across all ${cities} cities`));
+  const examples = read('docs/EXAMPLES.md');
+  assert.match(examples, new RegExp(`${verified} of ${sights} sights and ${rail.verified} of ${rail.total} train connections`));
+  assert.match(examples, new RegExp(`published source states \\(all ${rail.total};`));
+  assert.match(examples, new RegExp(`none of the ${rail.total} links is in that state`));
+});
+
+test('the STATUS Data row quotes the current counts', () => {
+  const status = read('STATUS.md');
+  const row = status.match(/\| Data \| amber \| (\d+) cities \/ (\d+) sights validate; verified (\d+)\/(\d+)/);
+  assert.ok(row, 'the Data row has the counts');
+  assert.deepEqual(row.slice(1).map(Number), [cities, sights, verified, sights]);
+  assert.match(status, new RegExp(`rail times: ${rail.verified} of ${rail.total} links sourced`));
+  assert.match(status, new RegExp(`${unconfirmed} sights still ship labelled as estimates`));
+});
+
+test('web-demo-check waits for the current data note', () => {
+  assert.match(read('scripts/web-demo-check.mjs'), new RegExp(`/${verified} of ${sights} sights/`));
+});
+
+test('both live-off snapshots carry the current dataQuality and explore total', () => {
+  const backend = JSON.parse(read('backend/test/snapshots/live-off.json'));
+  let checked = 0;
+  const walk = (v) => {
+    if (Array.isArray(v)) return v.forEach(walk);
+    if (!v || typeof v !== 'object') return;
+    if (v.dataQuality) {
+      assert.equal(v.dataQuality.verifiedSights, verified);
+      assert.equal(v.dataQuality.totalSights, sights);
+      assert.equal(v.dataQuality.railLinksVerified, rail.verified);
+      assert.equal(v.dataQuality.railLinksTotal, rail.total);
+      checked++;
+    }
+    Object.values(v).forEach(walk);
+  };
+  walk(backend);
+  assert.ok(checked >= 5, `expected dataQuality in the snapshot calls, saw ${checked}`);
+  const explore = backend.calls.find((c) => c.name === 'explore_destinations');
+  assert.ok(explore, 'explore_destinations call in the backend snapshot');
+  assert.match(explore.result.content[0].text, new RegExp(`Top 5 of ${cities} matches`));
+  assert.equal(explore.result.structuredContent.total, cities);
+  const frontend = read('frontend/test/snapshots/live-off-dom.json');
+  assert.match(frontend, new RegExp(`Top 5 of ${cities} matches`));
+});

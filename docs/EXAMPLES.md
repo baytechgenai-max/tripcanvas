@@ -54,7 +54,7 @@ Both train times are taken from published journey times.
 arrival days start after the journey, so a train that gets in at dinner time leaves the day open
 or keeps only an evening sight. Each leg also carries the flight as the alternative, with its time,
 price and CO2, so a host can show both. Train times come from a graph of direct services, each
-timed by the fastest regular service a published source states (all 59; the record is
+timed by the fastest regular service a published source states (all 125; the record is
 `data/sources/2026-12-21-rail.json`), plus 45 minutes per change and half an hour to and from the
 stations; a leg that changes trains names where (`via`). Neither Madrid to Paris nor Paris to Rome
 has a through train: Madrid to Paris is 10.6 h via Barcelona and $159 by rail against 3.8 h and $134
@@ -62,7 +62,7 @@ by air, with about a quarter of the CO2 (47 kg against 190 kg). The notes flag b
 hauls, and the last line says the train times are sourced: every link on both routes cites a
 published journey time, so `structuredContent.dataQuality` has `railTimesVerified: true` and
 `trainTimes: { total: 2, verified: 2 }`. A train time with no timetable behind it would get `false` and a line naming the leg that is an
-estimate; none of the 59 links is in that state now (Lisbon to Madrid has no through train, and is
+estimate; none of the 125 links is in that state now (Lisbon to Madrid has no through train, and is
 timed as a rail trip with changes via Badajoz from Seat61's 2027 timetable).
 
 ## `export_trip`: two days in Kyoto as Markdown
