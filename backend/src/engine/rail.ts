@@ -31,7 +31,14 @@
 // links Casablanca-Rabat (Al Boraq, 50 min), Casablanca-Fez, Rabat-Fez, Casablanca-Marrakech and
 // Rabat-Marrakech, from English Wikipedia and Wikivoyage at recorded revisions; Morocco is its own
 // network, and the direct Fez-Marrakech trains run via Casablanca Voyageurs (the graph routes that way
-// in 7.0 h, against the 7 h the guides state). A travel guide or an
+// in 7.0 h, against the 7 h the guides state). Six more came on 2026-12-23 with Vietnam (Hanoi, Hue,
+// Hoi An and Ho Chi Minh City, all destinations): the North-South railway's Reunification Express
+// trains, timed from Seat61's 2027 southbound and northbound timetables (page last updated 30
+// November 2026) and cross-checked against Wikivoyage; Hoi An has no station of its own, so its node
+// is Da Nang station, which Seat61's timetable marks "Danang (for Hoi An)". Vietnam is its own
+// network, and only Hue-Hoi An (3.0 h door to door) is a same-day train: the other pairs run past
+// the 12-hour train limit and fly by default. Hanoi-Ho Chi Minh City routes through Hoi An (Da Nang)
+// in 32.4 h, the direct SE1's 32.8 h link would never be chosen, so it is not carried. A travel guide or an
 // encyclopedia is not an operator timetable and some statements are years old, so read a sourced
 // time as "agrees with a citable statement", not as today's timetable. Change a link only with a
 // source, and update the record (backend/test/rail.test.ts holds the two in step; see
@@ -55,6 +62,7 @@ export const RAIL_NETWORK: Readonly<Record<string, string>> = {
   TW: 'taiwan',
   IN: 'india',
   MA: 'morocco',
+  VN: 'vietnam',
   ...Object.fromEntries(['FR', 'GB', 'NL', 'BE', 'DE', 'CH', 'ES', 'PT', 'IT', 'CZ', 'AT', 'HU', 'DK', 'SE', 'NO', 'SI'].map((c) => [c, 'europe'])),
 };
 
@@ -103,6 +111,13 @@ export const RAIL_NODES: Readonly<Record<string, LatLon>> = {
   rabat: { lat: 34.016, lon: -6.8367 }, // Rabat-Ville (Al Boraq stops at Rabat Agdal, 3 km south)
   fez: { lat: 34.0474, lon: -5.0057 }, // Fes-Ville
   marrakech: { lat: 31.6305, lon: -8.0175 }, // Marrakech
+  // Vietnam (r25): Hanoi, Hue and Saigon stations; Hoi An has no station of its own, so its node is
+  // Da Nang station, 25.2 km from the old town (30 km by road), where the expresses stop and which
+  // Seat61's timetable labels "Danang (for Hoi An)". Tra Kieu, 13 km away, is served by only some trains.
+  hanoi: { lat: 21.0244, lon: 105.8411 }, // Hanoi station (Ga Ha Noi)
+  hue: { lat: 16.4565, lon: 107.5778 }, // Hue station
+  'hoi-an': { lat: 16.0716, lon: 108.2092 }, // Da Nang station (the rail gateway for Hoi An)
+  'ho-chi-minh-city': { lat: 10.7822, lon: 106.677 }, // Saigon station (Ga Sai Gon)
   // Europe: destinations
   london: { lat: 51.5074, lon: -0.1278 },
   edinburgh: { lat: 55.9533, lon: -3.1883 },
@@ -188,6 +203,15 @@ export const RAIL_LINKS: ReadonlyArray<readonly [string, string, number]> = [
   ['rabat', 'fez', 2.8], // Al Atlas, 2 h 45 min (Wikivoyage, Fez)
   ['casablanca', 'marrakech', 2.7], // Al Atlas, 2 h 39 min (Wikivoyage, Morocco)
   ['rabat', 'marrakech', 4], // Al Atlas, about 4 h (Wikivoyage, Rabat)
+  // Vietnam (r25): the North-South railway's Reunification Express, from Seat61's 2027 timetable
+  // (southbound and northbound); the fastest direct train either way is the link's time. No direct
+  // Hanoi-Ho Chi Minh City link: the direct SE1 is 32.8 h, beaten by the graph's 15.1 + 0.75 + 16.5
+  // = 32.35 h via Hoi An (Da Nang), so it would never be chosen (as with Fez-Marrakech).
+  ['hanoi', 'hue', 12.5], // SE3 Hanoi 19:20 -> Hue 07:50, 12 h 30 min
+  ['hanoi', 'hoi-an', 15.1], // SE3 Hanoi 19:20 -> Da Nang 10:28, 15 h 08 min
+  ['hue', 'hoi-an', 2.5], // SE2 Da Nang 13:21 -> Hue 15:49, 2 h 28 min (SE7 southbound 2 h 32 min)
+  ['hue', 'ho-chi-minh-city', 19.2], // SE2 Saigon 20:35 -> Hue 15:49, 19 h 14 min
+  ['hoi-an', 'ho-chi-minh-city', 16.5], // SE2 Saigon 20:35 -> Da Nang 13:06, 16 h 31 min (SE1 southbound 17 h 01 min)
   // Britain and the Channel Tunnel
   ['edinburgh', 'london', 4.4],
   ['london', 'paris', 2.3],

@@ -14,11 +14,12 @@
   "Sixth pass (r21, 2026-12-22): the four links that the Seat61 pass of 2026-12-21 had timed (Hamburg-Amsterdam, Madrid-Lisbon, Verona-Florence, Verona-Rome) were checked against the operators' own websites, read with curl on 2026-12-22. NS International states Amsterdam-Hamburg 5.15 hours (5 h 15 min), Trenitalia's Frecciarossa pages state minimum travel times of 1 h 31 min from Verona to Florence and 3 h 18 min from Verona to Rome, and Italo's route pages state 1 h 32 min and 3 h 10 min. These are listed per link under operatorStatements (operator: true). Every one is within the 15-minute-or-10% match tolerance of the link's hours, so no link changed. Madrid-Lisbon: Renfe's site returned HTTP 403 (Akamai access denied) and cp.pt did not resolve or connect from this machine on 2026-12-22; no operator timetable could be read, so the Seat61 2027 derived figure stands and the attempt is recorded under operatorCheck. All 109 links remain sourced.",
   "Seventh pass (r21, 2026-12-22): eight links added with Taiwan and Hong Kong. Taiwan: Taipei to Kaohsiung, Taichung, Tainan and Hualien and Tainan-Kaohsiung, from the English Wikivoyage pages of Taiwan, Kaohsiung, Taichung, Tainan, Hualien and Rail travel in Taiwan at the stated revisions, with Seat61's Taiwan page (last updated 18 April 2026) as a cross-check on Taipei-Kaohsiung (1h40 limited-stop). Only Taipei is a Taiwan destination in the dataset so far, so Taichung, Tainan, Kaohsiung and Hualien are hubs on the graph (like Tsuruga and Visp) until cities there are added. Hong Kong: Hong Kong (West Kowloon) to Beijing and Shanghai, the daytime High Speed Rail trains, from the English Wikivoyage Hong Kong page (8 hr 10 min and 8½ hr) and the Shanghai page (about 8 hours, G99/G100); Hong Kong joins the mainland China network in RAIL_NETWORK. The English Wikipedia API was unreachable from the build machine on 2026-12-22, so these eight rest on Wikivoyage and Seat61 only.",
   "Eighth pass (r22, 2026-12-23): three links added with India, the first rail graph there (Mumbai and Jaipur are the destinations; New Delhi is a hub until Delhi is a destination). Sourced from English Wikipedia read as wikitext through the MediaWiki API on 2026-12-23, at the stated revisions: Mumbai-Jaipur on the 12955/12956 Mumbai Central-Jaipur Superfast Express (16 h 55 min), Mumbai-New Delhi on the 12951/12952 Tejas Rajdhani Express (15 h 32 min), and New Delhi-Jaipur on the 20977 Ajmer-Chandigarh Vande Bharat (3 h 32 min, from the New Delhi-Jaipur main line article; the article marks that sentence citation needed, so it is cross-checked against Wikivoyage Jaipur's Shatabdi 06:05-10:30, 4 h 25 min, and Wikivoyage Delhi's 'about 4 hours', both recorded as slower statements). Indian Railways' long-distance trains are slow next to flights, so Mumbai-Jaipur (17.4 h door to door) and Mumbai-New Delhi (16 h) are beyond the 12-hour train limit and are not offered beside the flight; only Delhi-Jaipur is a same-day train.",
-  "Ninth pass (r23, 2026-12-23): five links added with Morocco, its rail graph (Casablanca, Rabat, Fez and Marrakech are all destinations, as ONCF's network has all four, and Morocco is its own network). Sourced from English Wikipedia and English Wikivoyage read as wikitext through the MediaWiki API on 2026-12-23, at the stated revisions: Casablanca-Rabat 0.8 h (50 min) from Wikipedia's Rail transport in Morocco table (the 2018 Al Boraq column; its 2020 column's 30 min is a target for the high-speed track into Casablanca still under construction, recorded as disagreeing), also 'under an hour' on the TNR (Wikipedia) and 1 hr (Wikivoyage Rabat); Casablanca-Fez 3.5 h from Wikivoyage Fez; Rabat-Fez 2.8 h (2 h 45 min) from Wikivoyage Fez; Casablanca-Marrakech 2.7 h (2 h 39 min) from Wikivoyage Morocco; Rabat-Marrakech 4.0 h from Wikivoyage Rabat. Wikivoyage Fez and Marrakech time the direct Fez-Marrakech trains at 7 h via Casablanca Voyageurs, and the graph routes that way (Casablanca-Fez 3.5 + 0.75 change + Casablanca-Marrakech 2.7 = 6.95, 7.0 h) rather than carrying a direct Fez-Marrakech link that no route could beat. Every Moroccan pair is a same-day train (1.3 to 7.5 h door to door); Fez-Marrakech at 7.5 h is the only one over the 7-hour train-leads threshold."
+  "Ninth pass (r23, 2026-12-23): five links added with Morocco, its rail graph (Casablanca, Rabat, Fez and Marrakech are all destinations, as ONCF's network has all four, and Morocco is its own network). Sourced from English Wikipedia and English Wikivoyage read as wikitext through the MediaWiki API on 2026-12-23, at the stated revisions: Casablanca-Rabat 0.8 h (50 min) from Wikipedia's Rail transport in Morocco table (the 2018 Al Boraq column; its 2020 column's 30 min is a target for the high-speed track into Casablanca still under construction, recorded as disagreeing), also 'under an hour' on the TNR (Wikipedia) and 1 hr (Wikivoyage Rabat); Casablanca-Fez 3.5 h from Wikivoyage Fez; Rabat-Fez 2.8 h (2 h 45 min) from Wikivoyage Fez; Casablanca-Marrakech 2.7 h (2 h 39 min) from Wikivoyage Morocco; Rabat-Marrakech 4.0 h from Wikivoyage Rabat. Wikivoyage Fez and Marrakech time the direct Fez-Marrakech trains at 7 h via Casablanca Voyageurs, and the graph routes that way (Casablanca-Fez 3.5 + 0.75 change + Casablanca-Marrakech 2.7 = 6.95, 7.0 h) rather than carrying a direct Fez-Marrakech link that no route could beat. Every Moroccan pair is a same-day train (1.3 to 7.5 h door to door); Fez-Marrakech at 7.5 h is the only one over the 7-hour train-leads threshold.",
+  "Tenth pass (r25, 2026-12-23): five links added with Vietnam, its rail graph (Hanoi, Hue, Hoi An and Ho Chi Minh City are all destinations, and Vietnam is its own network). Sourced from Seat61's Vietnam page (https://www.seat61.com/vietnam.htm, last updated 30 November 2026), whose southbound and northbound 2027 timetables list every Reunification Express train with departure and arrival times at Hanoi, Hue, Da Nang and Saigon; each link's hours are the fastest direct train in either direction, worked out from the timetable rows (derived), and cross-checked against English Wikivoyage at the stated revisions (Hue, Da Nang, Ho Chi Minh City, Hanoi, Vietnam, Hoi An), whose older figures are recorded as otherStatements. Hoi An has no station of its own: its node is Da Nang station, which Seat61's timetable labels 'Danang (for Hoi An)', 25.2 km from the old town straight line and 30 km by road; Tra Kieu, 13 km away, is served by only some trains. Hue-Hoi An (2.5 h, 3.0 h door to door) is the only pair inside the 7-hour train-leads threshold; every other pair is a sleeper past the 12-hour train limit, so it flies by default and is offered no train. The direct Hanoi-Ho Chi Minh City SE1 (32 h 45 min) is not carried as a link: the graph routes Hanoi-Ho Chi Minh City through Hoi An (Da Nang) in 15.1 + 0.75 + 16.5 = 32.35 h, 32.4 h, which the direct link could never beat (the same reason Fez-Marrakech is not carried)."
  ],
  "summary": {
-  "links": 125,
-  "matches": 121,
+  "links": 130,
+  "matches": 126,
   "corrected": 4,
   "unverified": 0
  },
@@ -2892,6 +2893,209 @@
     }
    ],
    "note": "ONCF Al Atlas direct trains, Rabat Ville/Rabat Agdal-Marrakech, about 4 h (Wikivoyage Rabat). 4.5 h door to door, inside the 7-hour threshold that leads by train. The graph takes the direct link (4.0 h) over Rabat-Casablanca 0.8 + a change + Casablanca-Marrakech 2.7 = 4.25 h."
+  },
+  {
+   "from": "hanoi",
+   "to": "hue",
+   "hours": 12.5,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/vietnam.htm",
+    "retrieved": "2026-12-23",
+    "pageStated": "Train travel in Vietnam; page last updated 30 November 2026; \"Timetable southbound 2027\" and \"Timetable northbound 2027\"",
+    "quote": "Timetable southbound 2027, Hanoi ► Hu ► Danang ► Nha Trang ► Saigon (HCMC): SE3 Hanoi depart 19:20 day 1; Hu arrive 07:50 day 2.",
+    "hours": 12.5,
+    "derived": true,
+    "derivation": "Not a stated total: worked out from the timetable row. SE3, Hanoi 19:20 day 1 to Hue 07:50 day 2, is 12 h 30 min; SE1 (21:45 to 10:25) is 12 h 40 min."
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Hue",
+     "revision": 5462995,
+     "revisionTime": "2026-12-18T01:22:33Z",
+     "retrieved": "2026-12-23",
+     "quote": "There are several trains a day to and from [[Hanoi]] (14 hours), [[Ho Chi Minh City]], [[Da Nang]] (4 hours), et al.",
+     "hours": 14,
+     "disagrees": true,
+     "note": "14 h, slower than SE3 in the 2027 timetable"
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/Hue",
+     "revision": 5462995,
+     "revisionTime": "2026-12-18T01:22:33Z",
+     "retrieved": "2026-12-23",
+     "quote": "* [[Hanoi]] – 12-hour overnight train ride.",
+     "hours": 12,
+     "disagrees": false,
+     "note": "rounded 12 h; within 15 min of 12.5 h"
+    },
+    {
+     "url": "https://www.seat61.com/vietnam.htm",
+     "retrieved": "2026-12-23",
+     "pageStated": "Train travel in Vietnam; page last updated 30 November 2026; \"Timetable northbound 2027\"",
+     "quote": "Timetable northbound 2027: SE4 Hu depart 15:10 day 2; Hanoi arrive 04:36 day 3. SE2 Hu depart 15:54 day 2; Hanoi arrive 05:42 day 3.",
+     "hours": 13.43,
+     "disagrees": true,
+     "note": "northbound is slower: SE4 13 h 26 min, SE2 13 h 48 min; the link takes the fastest direct train either way (SE3 southbound)"
+    }
+   ],
+   "note": "Vietnam Railways Reunification Express, North-South railway; SE3 Hanoi-Hue 12 h 30 min is the fastest direct train in Seat61's 2027 timetable (page last updated 30 November 2026). 13.0 h door to door, beyond the 12-hour train limit, so Hanoi-Hue flies by default and is offered no train."
+  },
+  {
+   "from": "hanoi",
+   "to": "hoi-an",
+   "hours": 15.1,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/vietnam.htm",
+    "retrieved": "2026-12-23",
+    "pageStated": "Train travel in Vietnam; page last updated 30 November 2026; \"Timetable southbound 2027\" and \"Timetable northbound 2027\"",
+    "quote": "Timetable southbound 2027: SE3 Hanoi depart 19:20 day 1; Danang (for Hoi An) arrive 10:28 day 2.",
+    "hours": 15.13,
+    "derived": true,
+    "derivation": "Not a stated total: worked out from the timetable row. SE3, Hanoi 19:20 day 1 to Da Nang 10:28 day 2, is 15 h 08 min; SE1 (21:45 to 13:14) is 15 h 29 min."
+   },
+   "otherStatements": [
+    {
+     "url": "https://www.seat61.com/vietnam.htm",
+     "retrieved": "2026-12-23",
+     "pageStated": "Train travel in Vietnam; page last updated 30 November 2026; \"Timetable northbound 2027\"",
+     "quote": "Timetable northbound 2027: SE4 Danang (for Hoi An) depart 12:28 day 2; Hanoi arrive 04:36 day 3. SE2 Danang depart 13:21 day 2; Hanoi arrive 05:42 day 3.",
+     "hours": 16.13,
+     "disagrees": true,
+     "note": "northbound is slower: SE4 16 h 08 min, SE2 16 h 21 min"
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/Hoi An",
+     "revision": 5435669,
+     "revisionTime": "2026-11-20T06:01:32Z",
+     "retrieved": "2026-12-23",
+     "quote": "Although to catch the train you must go to Da Nang as trains do not go all the way to Hoi An.",
+     "disagrees": false,
+     "note": "no duration; the reason Hoi An's rail node is Da Nang station"
+    }
+   ],
+   "note": "Hoi An has no station: its node is Da Nang station, which Seat61's timetable labels \"Danang (for Hoi An)\". 15.6 h door to door, beyond the 12-hour train limit."
+  },
+  {
+   "from": "hue",
+   "to": "hoi-an",
+   "hours": 2.5,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/vietnam.htm",
+    "retrieved": "2026-12-23",
+    "pageStated": "Train travel in Vietnam; page last updated 30 November 2026; \"Timetable southbound 2027\" and \"Timetable northbound 2027\"",
+    "quote": "Timetable northbound 2027: SE2 Danang (for Hoi An) depart 13:21 day 2; Hu arrive 15:49 day 2.",
+    "hours": 2.47,
+    "derived": true,
+    "derivation": "Not a stated total: worked out from the timetable row. SE2, Da Nang 13:21 to Hue 15:49, is 2 h 28 min; southbound SE7 (19:43 to 22:15) is 2 h 32 min and SE3 (07:55 to 10:28) is 2 h 33 min."
+   },
+   "otherStatements": [
+    {
+     "url": "https://www.seat61.com/vietnam.htm",
+     "retrieved": "2026-12-23",
+     "pageStated": "Train travel in Vietnam; page last updated 30 November 2026; \"Timetable southbound 2027\"",
+     "quote": "Timetable southbound 2027: SE7 Hu depart 19:43 day 1; Danang (for Hoi An) arrive 22:15 day 1. SE3 Hu depart 07:55 day 2; Danang arrive 10:28 day 2.",
+     "hours": 2.53,
+     "disagrees": false,
+     "note": "southbound 2 h 32 min to 2 h 33 min; within 15 min"
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/Da Nang",
+     "revision": 5464854,
+     "revisionTime": "2026-12-20T03:15:24Z",
+     "retrieved": "2026-12-23",
+     "quote": "The Reunification Express makes a stop in Da Nang and takes around 2½ hr from/to Hue or 6 hr from/to [[Quy Nhon]].",
+     "hours": 2.5,
+     "disagrees": false,
+     "note": "agrees: around 2.5 h"
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/Hue",
+     "revision": 5462995,
+     "revisionTime": "2026-12-18T01:22:33Z",
+     "retrieved": "2026-12-23",
+     "quote": "There are several trains a day to and from [[Hanoi]] (14 hours), [[Ho Chi Minh City]], [[Da Nang]] (4 hours), et al.",
+     "hours": 4,
+     "disagrees": true,
+     "note": "4 h; slower stopping trains"
+    }
+   ],
+   "note": "Vietnam Railways Reunification Express over the Hai Van Pass, Hue-Da Nang (Da Nang station is Hoi An's rail gateway). 3.0 h door to door, inside the 7-hour threshold that leads by train: the one Vietnamese pair that is a same-day train."
+  },
+  {
+   "from": "hue",
+   "to": "ho-chi-minh-city",
+   "hours": 19.2,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/vietnam.htm",
+    "retrieved": "2026-12-23",
+    "pageStated": "Train travel in Vietnam; page last updated 30 November 2026; \"Timetable southbound 2027\" and \"Timetable northbound 2027\"",
+    "quote": "Timetable northbound 2027: SE2 Saigon depart 20:35 day 1; Hu arrive 15:49 day 2.",
+    "hours": 19.23,
+    "derived": true,
+    "derivation": "Not a stated total: worked out from the timetable row. SE2, Saigon 20:35 day 1 to Hue 15:49 day 2, is 19 h 14 min; SE4 (19:20 to 15:05) is 19 h 45 min; southbound SE1 (10:30 to 06:30) is 20 h 00 min."
+   },
+   "otherStatements": [
+    {
+     "url": "https://www.seat61.com/vietnam.htm",
+     "retrieved": "2026-12-23",
+     "pageStated": "Train travel in Vietnam; page last updated 30 November 2026; \"Timetable southbound 2027\"",
+     "quote": "Timetable southbound 2027: SE1 Hu depart 10:30 day 2; Saigon arrive 06:30 day 3. SE5 Hu depart 21:40 day 1; Saigon arrive 18:20 day 2.",
+     "hours": 20,
+     "disagrees": true,
+     "note": "southbound SE1 20 h 00 min, SE5 20 h 40 min; northbound SE2 is faster"
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/Hue",
+     "revision": 5462995,
+     "revisionTime": "2026-12-18T01:22:33Z",
+     "retrieved": "2026-12-23",
+     "quote": "A second-class sleeper ticket from [[Ho Chi Minh City]] on the much superior express SE2-SE6 train to Hue costs 588,000-740,000 dong depending on the level you're on (1, 2 or 3). SE 2 departs at 19:00.",
+     "disagrees": false,
+     "note": "SE2 departs Ho Chi Minh City 19:00, no duration stated here"
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/Hue",
+     "revision": 5462995,
+     "revisionTime": "2026-12-18T01:22:33Z",
+     "retrieved": "2026-12-23",
+     "quote": "Passengers sit, lie and sleep in a very small cabin for 23 hours with five other people (nearly always Vietnamese), eat four plain but tasty and filling Vietnamese meals, listen to a fine selection of Vietnamese pop songs on the PA, and see some incomparably beautiful countryside, particularly in the last section between [[Da Nang]] and Hue.",
+     "hours": 23,
+     "disagrees": true,
+     "note": "23 h on an SE2-SE6 train; an older figure, 3 h 46 min slower than Seat61's 2027 SE2"
+    }
+   ],
+   "note": "Vietnam Railways Reunification Express, Hue-Saigon; SE2 19 h 14 min northbound in Seat61's 2027 timetable. 19.7 h door to door, beyond the 12-hour train limit."
+  },
+  {
+   "from": "hoi-an",
+   "to": "ho-chi-minh-city",
+   "hours": 16.5,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/vietnam.htm",
+    "retrieved": "2026-12-23",
+    "pageStated": "Train travel in Vietnam; page last updated 30 November 2026; \"Timetable southbound 2027\" and \"Timetable northbound 2027\"",
+    "quote": "Timetable northbound 2027: SE2 Saigon depart 20:35 day 1; Danang (for Hoi An) arrive 13:06 day 2.",
+    "hours": 16.52,
+    "derived": true,
+    "derivation": "Not a stated total: worked out from the timetable row. SE2, Saigon 20:35 day 1 to Da Nang 13:06 day 2, is 16 h 31 min; SE4 (19:20 to 12:13) is 16 h 53 min; southbound SE1 (13:29 to 06:30) is 17 h 01 min."
+   },
+   "otherStatements": [
+    {
+     "url": "https://www.seat61.com/vietnam.htm",
+     "retrieved": "2026-12-23",
+     "pageStated": "Train travel in Vietnam; page last updated 30 November 2026; \"Timetable southbound 2027\"",
+     "quote": "Timetable southbound 2027: SE1 Danang (for Hoi An) depart 13:29 day 2; Saigon arrive 06:30 day 3. SE5 Danang depart 00:36 day 2; Saigon arrive 18:20 day 2. SE3 Danang depart 10:43 day 2; Saigon arrive 05:30 day 3.",
+     "hours": 17.02,
+     "disagrees": false,
+     "note": "southbound SE1 17 h 01 min (within 10%); SE5 17 h 44 min (within 10%); SE3 18 h 47 min (slower)"
+    }
+   ],
+   "note": "Vietnam Railways Reunification Express, Da Nang (for Hoi An)-Saigon; SE2 16 h 31 min northbound in Seat61's 2027 timetable. 17.0 h door to door, beyond the 12-hour train limit."
   }
  ]
 }

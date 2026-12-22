@@ -231,7 +231,7 @@ been recorded in a real host yet. [MP4](docs/screenshots/demo-clip.mp4); remake 
 
 
 The travel side is honest about its size: 183 cities and 2558 sights, of which 2495 are checked
-against a source, and all 125 of its train connections timed from a published journey time; the
+against a source, and all 130 of its train connections timed from a published journey time; the
 rest are estimates (see [About the data](#about-the-data)).
 
 ### Why plan a trip with it
@@ -568,12 +568,13 @@ Be aware of what this dataset is:
 - Tehran and Isfahan (Iran) and Baghdad (Iraq), the first cities of their countries, were added on 2026-12-23 ([data/sources/](data/sources/2026-12-23-r22-cities-asia.json), [log](logs/2026-12-23-r22-cities-asia.md)): 45 sights, each with its centre and coordinates from Wikidata P625 of the item linked to the English Wikipedia article, climate from Open-Meteo ERA5, and daily costs anchored to Belgrade's tiers scaled by the World Bank 2024 price level (for Iraq, price level 0.430 against Serbia's 0.467, factor 0.92; for Iran the official exchange rate makes that ratio unusable, so Tehran and Isfahan use an editorial factor of 0.70, stated in the source record). All 45 sight prices are estimates or free public places.
 - Lusaka (Zambia), Harare (Zimbabwe) and Maputo (Mozambique), the first cities of their countries, were added on 2026-12-23 ([data/sources/](data/sources/2026-12-23-r22-cities-africa.json), [log](logs/2026-12-23-r22-cities-africa.md)): 15 sights each; 35 sights' coordinates come from Wikidata P625 and 10 from their OpenStreetMap object (8 whose Wikidata item has no P625, plus Lusaka National Park and the National Archives of Zimbabwe), its climate from Open-Meteo ERA5, and its daily costs are an anchor city's tiers scaled by the World Bank 2024 price level (Harare takes Lusaka's tiers, as Zimbabwe has no 2024 value); all 45 sight prices are estimates or free public places.
 - San Juan, Puerto Rico and Managua, Nicaragua were added on 2026-12-23, each the first city of its country ([data/sources/](data/sources/2026-12-23-r22-cities-americas.json), [log](logs/2026-12-23-r22-cities-americas.md)): their centres and every sight's coordinates come from OpenStreetMap objects (Overpass API), their climate from Open-Meteo ERA5, and their daily costs are anchor-city tiers scaled by the World Bank price level (San Juan from Miami at 0.897, Puerto Rico's latest published value, 2021; Managua from San Salvador at 0.774, 2024); all 30 sight prices are estimates or free public places. Caracas, Venezuela was screened and left out because the World Bank has no Venezuelan price level.
-- Train times come from a small graph of direct services. All 125 of its links take the fastest
+- Train times come from a small graph of direct services. All 130 of its links take the fastest
   regular service's time from a published source (Wikivoyage, Wikipedia or Seat61, at a recorded
   page revision or date, or, for the Swiss links no guide times, the official Swiss timetable
   for a weekday in 2027, for Taiwan and Hong Kong the English Wikivoyage pages and Seat61, for
   India the English Wikipedia articles on the Rajdhani, Vande Bharat and Superfast Express trains,
-  and for Morocco (Casablanca, Rabat, Fez and Marrakech) English Wikipedia and Wikivoyage:
+  for Morocco (Casablanca, Rabat, Fez and Marrakech) English Wikipedia and Wikivoyage, and for
+  Vietnam (Hanoi, Hue, Hoi An and Ho Chi Minh City) Seat61's 2027 timetable and English Wikivoyage:
   [data/sources/](data/sources/2026-12-21-rail.json)); Madrid-Lisbon has no
   through train, so it is a rail trip with changes via Badajoz. A guide or an encyclopedia is not an operator's timetable: the times are good
   enough to choose between a train and a flight, not to catch a train.

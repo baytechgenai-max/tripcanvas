@@ -71,6 +71,12 @@ test('time on the rails matches approximate timetables for direct and connecting
     ['casablanca', 'marrakech', 2.7, []], // 2 h 39 min (Wikivoyage, Morocco)
     ['rabat', 'marrakech', 4, []], // about 4 h (Wikivoyage, Rabat)
     ['fez', 'marrakech', 7, ['Casablanca']], // 7 h direct trains via Casablanca Voyageurs (Wikivoyage, Fez); the graph changes there
+    ['hanoi', 'hue', 12.5, []], // SE3 Hanoi 19:20 -> Hue 07:50, 12 h 30 min (Seat61 2027 southbound)
+    ['hanoi', 'hoi-an', 15.1, []], // SE3 Hanoi 19:20 -> Da Nang 10:28, 15 h 08 min (Seat61 2027)
+    ['hanoi', 'ho-chi-minh-city', 32.4, ['Hoi An']], // via Da Nang (Hoi An's node): 15.1 h + a change + 16.5 h; the direct SE1 is 32 h 45 min
+    ['hue', 'hoi-an', 2.5, []], // SE2 Da Nang 13:21 -> Hue 15:49, 2 h 28 min; Wikivoyage Da Nang: "around 2½ hr"
+    ['hue', 'ho-chi-minh-city', 19.2, []], // SE2 Saigon 20:35 -> Hue 15:49, 19 h 14 min (Seat61 2027)
+    ['hoi-an', 'ho-chi-minh-city', 16.5, []], // SE2 Saigon 20:35 -> Da Nang 13:06, 16 h 31 min (Seat61 2027)
   ];
   for (const [a, b, hours, via] of reference) {
     const r = railRoute(a, b)!;
@@ -130,7 +136,9 @@ test('every shipped rail city is on the rail graph, at its dataset location', ()
     if (!net || byNetwork.get(net)!.length < 2) continue; // a city alone on its network needs no links
     const node = RAIL_NODES[d.id];
     assert.ok(node, `${d.id} is in a rail country but not on the rail graph: add it to RAIL_NODES and RAIL_LINKS`);
-    assert.ok(haversineKm(node, d) <= 25, `${d.id}: rail node is ${Math.round(haversineKm(node, d))} km from the dataset point`);
+    // 30 km, not 25: Hoi An has no station of its own, and its node is Da Nang station, 25.2 km from
+    // the old town straight line (30 km by road), where the Reunification Express stops.
+    assert.ok(haversineKm(node, d) <= 30, `${d.id}: rail node is ${Math.round(haversineKm(node, d))} km from the dataset point`);
     for (const other of byNetwork.get(net)!) {
       if (other !== d.id) assert.ok(railRoute(d.id, other), `${d.id} cannot reach ${other} by rail`);
     }
@@ -356,6 +364,50 @@ test('Morocco is on the rail graph: four ONCF destinations, five sourced links f
   // Morocco is its own network: no train across the Strait of Gibraltar to Lisbon or Madrid.
   assert.equal(trainTrip({ id: 'casablanca', countryCode: 'MA' }, { id: 'lisbon', countryCode: 'PT' }, 560), undefined);
   assert.equal(trainTrip({ id: 'rabat', countryCode: 'MA' }, { id: 'madrid', countryCode: 'ES' }, 760), undefined);
+});
+
+test('Vietnam is on the rail graph: the North-South railway from Hanoi to Ho Chi Minh City, with Hoi An at Da Nang station', () => {
+  // Hanoi, Hue, Hoi An and Ho Chi Minh City are all destinations. Hoi An has no station, so its node
+  // is Da Nang station, which Seat61's timetable labels "Danang (for Hoi An)"; the links are the
+  // fastest direct Reunification Express trains in Seat61's 2027 timetable, either direction.
+  assert.equal(RAIL_NETWORK.VN, 'vietnam');
+  const hh = railRoute('hanoi', 'hue')!;
+  assert.equal(hh.hours, 12.5);
+  assert.equal(hh.verified, true);
+  assert.deepEqual(hh.via, []);
+  assert.equal(railRoute('hanoi', 'hoi-an')!.hours, 15.1);
+  assert.equal(railRoute('hue', 'hoi-an')!.hours, 2.5);
+  assert.equal(railRoute('hue', 'ho-chi-minh-city')!.hours, 19.2);
+  assert.equal(railRoute('hoi-an', 'ho-chi-minh-city')!.hours, 16.5);
+  // Hanoi-Ho Chi Minh City changes at Hoi An (Da Nang station): 15.1 + 0.75 + 16.5 = 32.35 h,
+  // 32.4 h, just under the direct SE1's 32 h 45 min (Seat61 2027), so the direct link is not carried.
+  const hc = railRoute('hanoi', 'ho-chi-minh-city')!;
+  assert.equal(hc.hours, 32.4);
+  assert.equal(hc.verified, true);
+  assert.deepEqual(hc.via, ['Hoi An']);
+  assert.equal(railRoute('hanoi', 'ho-chi-minh-city')!.hours + STATION_HOURS, 32.9);
+  // Hue-Hoi An is the one same-day train: 2.5 h on the rails, 3.0 h door to door, inside the
+  // 7-hour threshold that offers the train; the 2 h drive is quicker, so auto mode drives and
+  // offers the train beside it, and train mode takes it.
+  const hueHoiAn = planTrip({ destinations: ['Hue', 'Hoi An'], days: 4 }).legs[0];
+  assert.equal(hueHoiAn.mode, 'drive');
+  assert.equal(hueHoiAn.hours, 2);
+  assert.equal(hueHoiAn.alternatives?.[0]?.mode, 'train');
+  assert.equal(hueHoiAn.alternatives?.[0]?.hours, 3);
+  assert.equal(planTrip({ destinations: ['Hue', 'Hoi An'], days: 4, travelMode: 'train' }).legs[0].hours, 3);
+  // The long pairs are sleeper trains past the 12-hour train limit: they fly by default, are offered
+  // no train, and asked for the train warn instead of booking one.
+  const hanoiHue = planTrip({ destinations: ['Hanoi', 'Hue'], days: 4 });
+  assert.equal(hanoiHue.legs[0].mode, 'flight');
+  assert.equal(hanoiHue.legs[0].alternatives, undefined, 'a 13.0 h train is not offered beside a flight');
+  const hanoiHueRail = planTrip({ destinations: ['Hanoi', 'Hue'], days: 4, travelMode: 'train' });
+  assert.equal(hanoiHueRail.legs[0].mode, 'flight');
+  assert.ok(hanoiHueRail.warnings.some((w) => w.startsWith('No practical train for Hanoi to Hue')));
+  const hanoiHcmc = railRoute('hanoi', 'ho-chi-minh-city')!;
+  assert.ok(hanoiHcmc.hours + STATION_HOURS > TRAIN_MAX_HOURS, `Hanoi-Ho Chi Minh City ${hanoiHcmc.hours + STATION_HOURS} h door to door`);
+  // Vietnam is its own network: no train to China or anywhere else.
+  assert.equal(trainTrip({ id: 'hanoi', countryCode: 'VN' }, { id: 'shanghai', countryCode: 'CN' }, 1900), undefined);
+  assert.equal(trainTrip({ id: 'ho-chi-minh-city', countryCode: 'VN' }, { id: 'bangkok', countryCode: 'TH' }, 720), undefined);
 });
 
 test('a route is verified only when every service on it has a source', () => {
