@@ -11,7 +11,7 @@
   "leftOut": [
     "Livingstone (Zambia): Zambia is already in the dataset (Lusaka, round 22), so it is not a first city; not screened further.",
     "The other candidates in the brief (Almaty, Tashkent, Montevideo, Quito, La Paz, Reykjavik, Sarajevo, Tirana, Port of Spain, Panama City, San Jose) are all in countries already represented in the dataset.",
-    "Luanda: the Fortress of São Francisco do Penedo (Q2272674) has a Wikidata P625 point about 30 m from Fort São Pedro da Barra and no OSM object of its own; left out rather than risk a duplicate. Cine Teatro Nacional, Museu da Força Aérea, Estádio da Cidadela, Praça de Touros, Parque da Maianga and Mercado de São Paulo's neighbours have coordinates but were left out to keep 15 sights.",
+    "Luanda: the Fortress of São Francisco do Penedo (Q2272674) has a Wikidata P625 point about 30 m from Fort São Pedro da Barra and no OSM object of its own; left out rather than risk a duplicate. Cine Teatro Nacional, Museu da Força Aérea, Estádio da Cidadela, Praça de Touros, Parque da Maianga and Museu de Ciência e Tecnologia have coordinates but were left out to keep 15 sights.",
     "Gaborone: Airport Junction Shopping Centre, Tlokweng National Park and the Taras Shevchenko bust have coordinates but were left out to keep 15 sights; the city has fewer museum-grade sights than the capitals of round 22.",
     "Suva: Nukulau island (Q3490636), Joske's Thumb, Colo-i-Suva Forest Park (no OSM object naming the park itself was found), the Grand Pacific Hotel, the Suva Flea Market and Suva City Council have coordinates but were left out to keep 15 sights."
   ],
