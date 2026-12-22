@@ -207,11 +207,15 @@ Each record carries a dated note with the new evidence. By reason:
 
 ## For the owner / lead (not changed here)
 
-- **Matcher kind words.** `GENERIC` in `scripts/verify/match.mjs` lacks several kind words in the dataset's
-  languages: `reserve` (refused Daan Viljoen Game *Reserve* vs Game *Park*), `lago`/`lac`/`see` (Lago de Coatepeque,
-  Lago di Lugano, Lac de Lugano), `musée`/`musee` (Musée romain de Lausanne-Vidy), `jardí` (Jardí del Túria), and
-  `gorge` (Varzob Gorge vs Varzob). Adding them would let the OSM pass confirm four of the hand-reviewed sights
-  without review; left unchanged here to keep the pass to data and logs.
+- **Matcher kind words and OSM names.** `GENERIC` in `scripts/verify/match.mjs` lacks `reserve` and the French
+  `musée`/`musee` (it has `museo`, `museu`, `markt`): adding them would let the matcher confirm Daan Viljoen Game
+  *Reserve* against OSM's Game *Park* and the OSM node "Musée romain de Lausanne-Vidy" (the museum is already
+  confirmed from Wikidata Q3330776). The other hand-reviewed sights fail on the word-overlap threshold or the
+  extra-words rule, not only on kind words: "Lago de Coatepeque" (0.50) and "Lago di Lugano" (no shared word
+  after the city name is dropped), "Jardí del Túria - Tram IV" (0.33), "Kokrobite Beach", "Safed Dara Ski
+  Resort", "Villa Abdelatif", "Plaza Mayor" (no shared word), "Parc national des gorges de Rivière Noire" (0.40),
+  "Sanctuary of the paphian Aphrodite". A reviewed OSM alias file (the way `aliases.json` works for Wikipedia,
+  proposed in the 2026-12-15 OSM re-check log) is the cleaner fix for those; no matcher change was made here.
 - **OSM kind table.** `tourism=zoo` is refused for a nature sight (Bärenpark, 45 m, `name:en="Bear park"`),
   `tourism=attraction` for a neighbourhood (Higashi-chaya street, 47 m), and `place=city/town` for a landmark
   (Badagry 145 m, Grand-Bassam, Bingerville, Jacqueville). Same policy question as r23.
@@ -239,7 +243,7 @@ Run from a copy under `~/.cache/vibe-r13/r25-trip-verify-more/repo` (node_module
 - `npm test`: backend 320/320, view (ui) 125/125, scripts 142/142 (incl. `scripts/test/docs-counts.test.mjs` 6/6), Worker 5/5.
 - `npm run examples`: OK. `npm run smoke`: OK.
 - `UPDATE_SNAPSHOTS=1 node --import tsx --test backend/test/live-off.test.ts`: snapshot refreshed; the diff is only the sight counts (9 `verifiedSights` 2495 -> 2516 and 9 data notes, 18 lines), no plan changed. `UPDATE_SNAPSHOTS=1 node --import tsx --test frontend/test/live-off.test.mjs`: unchanged (the DOM snapshot carries no verified count).
-- `npm run web:build`: OK (no leaks). WEBCHECK_LINE
+- `npm run web:build`: OK (no leaks). `npm run web:check` (under `lockf -t 300 /tmp/headless-browser.lock`, at `nice -n 19`): OK on the first try; local static copy with its `_headers`, no outside requests, no CSP violations, no page errors; the model panel shows "2516 of 2558 sights".
 - Counts updated: `backend/src/engine/provenance.ts` (`VERIFIED_SIGHTS` 2516), `backend/test/snapshots/live-off.json`, README (both places), `backend/README.md`, `docs/EXAMPLES.md`, `scripts/web-demo-check.mjs`, STATUS.md (Data row, known gap 1, recent changes).
 - Moved in `data/destinations/`: `europe-moldova.json` (chisinau-milestii-mici 46.9, 28.8 -> 46.9193, 28.8226; chisinau-orheiul-vechi 47.3167, 28.9667 -> 47.3014, 28.9725), `asia-tajikistan.json` (dushanbe-hisor-fortress 38.5264, 68.5381 -> 38.4841, 68.5934), `asia-bhutan-kyrgyzstan-brunei.json` (bishkek-ala-archa 42.5833, 74.4833 -> 42.5475, 74.4846); listed in `scripts/verify/corrections.json`.
 
