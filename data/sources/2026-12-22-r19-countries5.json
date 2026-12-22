@@ -197,8 +197,10 @@
     },
     "dushanbe-hisor-fortress": {
      "coordinates": {
-      "source": "https://en.wikipedia.org/wiki/Hisor,_Tajikistan",
-      "retrieved": "2026-12-21"
+      "source": "https://www.wikidata.org/wiki/Q20614705",
+      "retrieved": "2026-12-23",
+      "previous": "https://en.wikipedia.org/wiki/Hisor,_Tajikistan",
+      "note": "moved by a reviewed correction (scripts/verify/corrections.json) on 2026-12-23: the old point was English Wikipedia's whole-arc-minute Hisor point (38.5264, 68.5381); Wikidata Q20614705 P625 gives 38.4841, 68.5934"
      },
      "cost": {
       "source": "https://en.wikivoyage.org/wiki/Dushanbe",

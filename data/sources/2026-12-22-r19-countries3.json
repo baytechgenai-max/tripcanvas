@@ -2156,8 +2156,10 @@
     },
     "chisinau-milestii-mici": {
      "coordinates": {
-      "source": "https://www.wikidata.org/wiki/Q20858738",
-      "retrieved": "2026-12-21"
+      "source": "https://www.wikidata.org/wiki/Q15625039",
+      "retrieved": "2026-12-23",
+      "previous": "https://www.wikidata.org/wiki/Q20858738",
+      "note": "moved by a reviewed correction (scripts/verify/corrections.json) on 2026-12-23: the old point was the whole-arc-minute village point (46.9, 28.8); Wikidata Q15625039 (winery in Moldova) P625 gives 46.91932, 28.82264 and OpenStreetMap node 9132252839 agrees within 230 m; Q20858738 was the village item cited on 2026-12-21"
      },
      "cost": {
       "source": "estimate",
@@ -2166,8 +2168,10 @@
     },
     "chisinau-orheiul-vechi": {
      "coordinates": {
-      "source": "https://en.wikipedia.org/wiki/Old_Orhei",
-      "retrieved": "2026-12-21"
+      "source": "https://www.wikidata.org/wiki/Q2382751",
+      "retrieved": "2026-12-23",
+      "previous": "https://en.wikipedia.org/wiki/Old_Orhei",
+      "note": "moved by a reviewed correction (scripts/verify/corrections.json) on 2026-12-23: the old point was English Wikipedia's whole-arc-minute Old Orhei point (47.3167, 28.9667); Wikidata Q2382751 P625 gives 47.3014, 28.9725"
      },
      "cost": {
       "source": "estimate",

@@ -413,8 +413,10 @@
     },
     "bishkek-ala-archa": {
      "coordinates": {
-      "source": "https://en.wikipedia.org/wiki/Ala-Archa_Nature_Park",
-      "retrieved": "2026-12-21"
+      "source": "https://www.wikidata.org/wiki/Q40544",
+      "retrieved": "2026-12-23",
+      "previous": "https://en.wikipedia.org/wiki/Ala-Archa_Nature_Park",
+      "note": "moved by a reviewed correction (scripts/verify/corrections.json) on 2026-12-23: the old point was English Wikipedia's whole-arc-minute Ala-Archa point (42.5833, 74.4833); Wikidata Q40544 P625 gives 42.5475, 74.4846"
      },
      "cost": {
       "source": "estimate",
