@@ -7,7 +7,9 @@
 // now says a short hop goes by train too: no answer changed; refreshed 2026-12-23 for the three
 // India rail links: only the rail link counts and the data note changed, no plan did; refreshed again
 // for the five Morocco rail links, and again for the five Vietnam rail links: each time only the
-// counts and the data note changed, no plan did). Refresh it then with:
+// counts and the data note changed, no plan did; refreshed once more for the five Europe rail links
+// (Berlin-Vienna, Frankfurt-Vienna, Berlin-Budapest, Florence-Naples, Seville-Valencia), again only
+// the counts and the data note changed, no plan did). Refresh it then with:
 //   UPDATE_SNAPSHOTS=1 node --import tsx --test backend/test/live-off.test.ts
 // and check in the diff that nothing live leaked in.
 import assert from 'node:assert/strict';

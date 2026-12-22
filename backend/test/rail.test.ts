@@ -77,6 +77,11 @@ test('time on the rails matches approximate timetables for direct and connecting
     ['hue', 'hoi-an', 2.5, []], // SE2 Da Nang 13:21 -> Hue 15:49, 2 h 28 min; Wikivoyage Da Nang: "around 2½ hr"
     ['hue', 'ho-chi-minh-city', 19.2, []], // SE2 Saigon 20:35 -> Hue 15:49, 19 h 14 min (Seat61 2027)
     ['hoi-an', 'ho-chi-minh-city', 16.5, []], // SE2 Saigon 20:35 -> Da Nang 13:06, 16 h 31 min (Seat61 2027)
+    ['berlin', 'vienna', 8, []], // direct ICE 92/93 and Berlin-Prague-Vienna Railjet, 8 h (Wikivoyage, Vienna)
+    ['frankfurt', 'vienna', 6.5, []], // Railjet Express, 6.5 h, six daily (Wikivoyage, Vienna)
+    ['berlin', 'budapest', 11, []], // one direct train via Brno, Prague and Dresden, 11 h (Wikivoyage, Budapest)
+    ['florence', 'naples', 2.8, []], // direct Frecciarossa, 2 h 50 min (Wikivoyage, Florence)
+    ['seville', 'valencia', 3.8, []], // direct AVE avoiding Madrid, 3 h 50 min (Wikipedia, High-speed rail in Spain)
   ];
   for (const [a, b, hours, via] of reference) {
     const r = railRoute(a, b)!;
@@ -408,6 +413,56 @@ test('Vietnam is on the rail graph: the North-South railway from Hanoi to Ho Chi
   // Vietnam is its own network: no train to China or anywhere else.
   assert.equal(trainTrip({ id: 'hanoi', countryCode: 'VN' }, { id: 'shanghai', countryCode: 'CN' }, 1900), undefined);
   assert.equal(trainTrip({ id: 'ho-chi-minh-city', countryCode: 'VN' }, { id: 'bangkok', countryCode: 'TH' }, 720), undefined);
+});
+
+test('Europe has direct links between existing cities: Berlin-Vienna, Frankfurt-Vienna, Berlin-Budapest, Florence-Naples and Seville-Valencia', () => {
+  // Five direct services that replace a slower route with a change on the European network.
+  const bv = railRoute('berlin', 'vienna')!;
+  assert.equal(bv.hours, 8);
+  assert.equal(bv.verified, true);
+  assert.deepEqual(bv.via, [], 'the direct ICE/Railjet, not 4.0 + a change + 4.0 = 8.75 h via Munich');
+  assert.equal(railRoute('frankfurt', 'vienna')!.hours, 6.5);
+  assert.deepEqual(railRoute('frankfurt', 'vienna')!.via, []);
+  assert.equal(railRoute('berlin', 'budapest')!.hours, 11);
+  assert.deepEqual(railRoute('berlin', 'budapest')!.via, []);
+  const fn = railRoute('florence', 'naples')!;
+  assert.equal(fn.hours, 2.8);
+  assert.deepEqual(fn.via, [], 'the direct Frecciarossa, not 1.5 + a change + 1.0 = 3.25 h via Rome');
+  const sv = railRoute('seville', 'valencia')!;
+  assert.equal(sv.hours, 3.8);
+  assert.deepEqual(sv.via, [], 'the direct AVE avoiding Madrid, not 2.3 + a change + 1.6 = 4.65 h via Madrid');
+  // Frankfurt-Vienna also shortens the trips into Vienna from Brussels, Amsterdam and London, which now
+  // change at Frankfurt instead of going via Munich (or Paris).
+  assert.equal(railRoute('brussels', 'vienna')!.hours, 10.3);
+  assert.deepEqual(railRoute('brussels', 'vienna')!.via, ['Frankfurt']);
+  assert.equal(railRoute('amsterdam', 'vienna')!.hours, 11.3);
+  assert.deepEqual(railRoute('amsterdam', 'vienna')!.via, ['Frankfurt']);
+  assert.equal(railRoute('london', 'vienna')!.hours, 13);
+  assert.deepEqual(railRoute('london', 'vienna')!.via, ['Brussels', 'Frankfurt']);
+  // Door to door: Frankfurt-Vienna is 7.0 h, exactly on the train-leads threshold; Florence-Naples 3.3 h
+  // and Seville-Valencia 4.3 h lead by train; Berlin-Vienna 8.5 h and Berlin-Budapest 11.5 h fly by
+  // default with the direct train offered beside the flight.
+  const fv = trainTrip({ id: 'frankfurt', countryCode: 'DE' }, { id: 'vienna', countryCode: 'AT' }, haversineKm(RAIL_NODES.frankfurt, RAIL_NODES.vienna))!;
+  assert.equal(fv.hours, 7);
+  assert.equal(fv.verified, true);
+  const florence = planTrip({ destinations: ['Florence', 'Naples'], days: 4 }).legs[0];
+  assert.equal(florence.mode, 'train');
+  assert.equal(florence.hours, 3.3);
+  assert.equal(florence.via, undefined);
+  const seville = planTrip({ destinations: ['Seville', 'Valencia'], days: 4 }).legs[0];
+  assert.equal(seville.mode, 'train');
+  assert.equal(seville.hours, 4.3);
+  assert.equal(seville.via, undefined);
+  const berlinVienna = planTrip({ destinations: ['Berlin', 'Vienna'], days: 4 }).legs[0];
+  assert.equal(berlinVienna.mode, 'flight', '8.5 h door to door is past the 7-hour train-leads threshold');
+  assert.equal(berlinVienna.alternatives?.[0]?.mode, 'train');
+  assert.equal(berlinVienna.alternatives?.[0]?.hours, 8.5);
+  assert.equal(berlinVienna.alternatives?.[0]?.via, undefined);
+  const berlinBudapest = planTrip({ destinations: ['Berlin', 'Budapest'], days: 4 }).legs[0];
+  assert.equal(berlinBudapest.mode, 'flight');
+  assert.equal(berlinBudapest.alternatives?.[0]?.mode, 'train');
+  assert.equal(berlinBudapest.alternatives?.[0]?.hours, 11.5);
+  assert.equal(berlinBudapest.alternatives?.[0]?.via, undefined);
 });
 
 test('a route is verified only when every service on it has a source', () => {

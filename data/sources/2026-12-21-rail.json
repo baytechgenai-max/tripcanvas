@@ -15,11 +15,12 @@
   "Seventh pass (r21, 2026-12-22): eight links added with Taiwan and Hong Kong. Taiwan: Taipei to Kaohsiung, Taichung, Tainan and Hualien and Tainan-Kaohsiung, from the English Wikivoyage pages of Taiwan, Kaohsiung, Taichung, Tainan, Hualien and Rail travel in Taiwan at the stated revisions, with Seat61's Taiwan page (last updated 18 April 2026) as a cross-check on Taipei-Kaohsiung (1h40 limited-stop). Only Taipei is a Taiwan destination in the dataset so far, so Taichung, Tainan, Kaohsiung and Hualien are hubs on the graph (like Tsuruga and Visp) until cities there are added. Hong Kong: Hong Kong (West Kowloon) to Beijing and Shanghai, the daytime High Speed Rail trains, from the English Wikivoyage Hong Kong page (8 hr 10 min and 8½ hr) and the Shanghai page (about 8 hours, G99/G100); Hong Kong joins the mainland China network in RAIL_NETWORK. The English Wikipedia API was unreachable from the build machine on 2026-12-22, so these eight rest on Wikivoyage and Seat61 only.",
   "Eighth pass (r22, 2026-12-23): three links added with India, the first rail graph there (Mumbai and Jaipur are the destinations; New Delhi is a hub until Delhi is a destination). Sourced from English Wikipedia read as wikitext through the MediaWiki API on 2026-12-23, at the stated revisions: Mumbai-Jaipur on the 12955/12956 Mumbai Central-Jaipur Superfast Express (16 h 55 min), Mumbai-New Delhi on the 12951/12952 Tejas Rajdhani Express (15 h 32 min), and New Delhi-Jaipur on the 20977 Ajmer-Chandigarh Vande Bharat (3 h 32 min, from the New Delhi-Jaipur main line article; the article marks that sentence citation needed, so it is cross-checked against Wikivoyage Jaipur's Shatabdi 06:05-10:30, 4 h 25 min, and Wikivoyage Delhi's 'about 4 hours', both recorded as slower statements). Indian Railways' long-distance trains are slow next to flights, so Mumbai-Jaipur (17.4 h door to door) and Mumbai-New Delhi (16 h) are beyond the 12-hour train limit and are not offered beside the flight; only Delhi-Jaipur is a same-day train.",
   "Ninth pass (r23, 2026-12-23): five links added with Morocco, its rail graph (Casablanca, Rabat, Fez and Marrakech are all destinations, as ONCF's network has all four, and Morocco is its own network). Sourced from English Wikipedia and English Wikivoyage read as wikitext through the MediaWiki API on 2026-12-23, at the stated revisions: Casablanca-Rabat 0.8 h (50 min) from Wikipedia's Rail transport in Morocco table (the 2018 Al Boraq column; its 2020 column's 30 min is a target for the high-speed track into Casablanca still under construction, recorded as disagreeing), also 'under an hour' on the TNR (Wikipedia) and 1 hr (Wikivoyage Rabat); Casablanca-Fez 3.5 h from Wikivoyage Fez; Rabat-Fez 2.8 h (2 h 45 min) from Wikivoyage Fez; Casablanca-Marrakech 2.7 h (2 h 39 min) from Wikivoyage Morocco; Rabat-Marrakech 4.0 h from Wikivoyage Rabat. Wikivoyage Fez and Marrakech time the direct Fez-Marrakech trains at 7 h via Casablanca Voyageurs, and the graph routes that way (Casablanca-Fez 3.5 + 0.75 change + Casablanca-Marrakech 2.7 = 6.95, 7.0 h) rather than carrying a direct Fez-Marrakech link that no route could beat. Every Moroccan pair is a same-day train (1.3 to 7.5 h door to door); Fez-Marrakech at 7.5 h is the only one over the 7-hour train-leads threshold.",
-  "Tenth pass (r25, 2026-12-23): five links added with Vietnam, its rail graph (Hanoi, Hue, Hoi An and Ho Chi Minh City are all destinations, and Vietnam is its own network). Sourced from Seat61's Vietnam page (https://www.seat61.com/vietnam.htm, last updated 30 November 2026), whose southbound and northbound 2027 timetables list every Reunification Express train with departure and arrival times at Hanoi, Hue, Da Nang and Saigon; each link's hours are the fastest direct train in either direction, worked out from the timetable rows (derived), and cross-checked against English Wikivoyage at the stated revisions (Hue, Da Nang, Ho Chi Minh City, Hanoi, Vietnam, Hoi An), whose older figures are recorded as otherStatements. Hoi An has no station of its own: its node is Da Nang station, which Seat61's timetable labels 'Danang (for Hoi An)', 25.2 km from the old town straight line and 30 km by road; Tra Kieu, 13 km away, is served by only some trains. Hue-Hoi An (2.5 h, 3.0 h door to door) is the only pair inside the 7-hour train-leads threshold; every other pair is a sleeper past the 12-hour train limit, so it flies by default and is offered no train. The direct Hanoi-Ho Chi Minh City SE1 (32 h 45 min) is not carried as a link: the graph routes Hanoi-Ho Chi Minh City through Hoi An (Da Nang) in 15.1 + 0.75 + 16.5 = 32.35 h, 32.4 h, which the direct link could never beat (the same reason Fez-Marrakech is not carried)."
+  "Tenth pass (r25, 2026-12-23): five links added with Vietnam, its rail graph (Hanoi, Hue, Hoi An and Ho Chi Minh City are all destinations, and Vietnam is its own network). Sourced from Seat61's Vietnam page (https://www.seat61.com/vietnam.htm, last updated 30 November 2026), whose southbound and northbound 2027 timetables list every Reunification Express train with departure and arrival times at Hanoi, Hue, Da Nang and Saigon; each link's hours are the fastest direct train in either direction, worked out from the timetable rows (derived), and cross-checked against English Wikivoyage at the stated revisions (Hue, Da Nang, Ho Chi Minh City, Hanoi, Vietnam, Hoi An), whose older figures are recorded as otherStatements. Hoi An has no station of its own: its node is Da Nang station, which Seat61's timetable labels 'Danang (for Hoi An)', 25.2 km from the old town straight line and 30 km by road; Tra Kieu, 13 km away, is served by only some trains. Hue-Hoi An (2.5 h, 3.0 h door to door) is the only pair inside the 7-hour train-leads threshold; every other pair is a sleeper past the 12-hour train limit, so it flies by default and is offered no train. The direct Hanoi-Ho Chi Minh City SE1 (32 h 45 min) is not carried as a link: the graph routes Hanoi-Ho Chi Minh City through Hoi An (Da Nang) in 15.1 + 0.75 + 16.5 = 32.35 h, 32.4 h, which the direct link could never beat (the same reason Fez-Marrakech is not carried).",
+  "Eleventh pass (r26, 2026-12-23): five links added extending the European network between cities already on it, from English Wikivoyage and English Wikipedia read as wikitext through the MediaWiki API on 2026-12-23 at the stated revisions. Berlin-Vienna 8 h (Wikivoyage Vienna: 'Berlin (8 hr) - two to three daily connections (DB/ÖBB)'; the direct ICE 92/93 Berolina via Erfurt, Nuremberg and Linz, and the Berlin-Prague-Vienna-Graz Railjet, cross-checked on Wikipedia's Vindobona and Railjet articles). Frankfurt-Vienna 6.5 h (Wikivoyage Vienna: 'Frankfurt (6.5 hr) - six daily connections (DB/ÖBB)'; the Railjet Express via Stuttgart and Innsbruck, cross-checked on Wikipedia's Railjet article; Frankfurt is a hub). Berlin-Budapest 11 h (Wikivoyage Budapest: 'one direct train (11 hr) from Budapest Nyugati via Brno, Prague and Dresden'; Wikivoyage Berlin confirms a direct daytime train). Florence-Naples 2.8 h (2 h 50 min; Wikivoyage Florence: 'Frequent direct trains connect Florence with Rome (90 min), Milan (1 hr 40 min), Venice (2 hr), Naples (2 hr 50 min)'; Wikipedia's Frecciarossa routes confirm direct trains). Seville-Valencia 3.8 h (3 h 50 min; Wikipedia High-speed rail in Spain: 'Direct AVE trains Valencia–Seville that do not make a stop in Madrid ... cover the whole distance in 3 hours and 50 minutes'). Each replaces a slower route with a change: Berlin-Vienna was 8.8 h via Munich, Frankfurt-Vienna 8.0 h via Munich, Berlin-Budapest 11.75 h via Prague or Munich, Florence-Naples 3.3 h via Rome, Seville-Valencia 4.7 h via Madrid. No candidate country without rail links was taken: Australia has Sydney and Melbourne on the XPT (11 h) but Cairns is 2,400 km north with no intercity rail to it; Thailand has only Bangkok-Chiang Mai (Phuket has no railway); Iran has Tehran-Isfahan only; Egypt, Turkey, Uzbekistan and South Africa have one destination each. Japan's remaining direct Shinkansen links between its seven destinations are Tokyo-Hiroshima and Kyoto-Hiroshima (two), and Kanazawa is no longer direct to Kyoto or Osaka since the Hokuriku Shinkansen reached Tsuruga in 2024 (the graph already changes at Tsuruga), so Europe gave five links."
  ],
  "summary": {
-  "links": 130,
-  "matches": 126,
+  "links": 135,
+  "matches": 131,
   "corrected": 4,
   "unverified": 0
  },
@@ -3096,6 +3097,135 @@
     }
    ],
    "note": "Vietnam Railways Reunification Express, Da Nang (for Hoi An)-Saigon; SE2 16 h 31 min northbound in Seat61's 2027 timetable. 17.0 h door to door, beyond the 12-hour train limit."
+  },
+  {
+   "from": "berlin",
+   "to": "vienna",
+   "hours": 8,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Vienna",
+    "revision": 5450282,
+    "revisionTime": "2026-12-06T22:33:00Z",
+    "retrieved": "2026-12-23",
+    "quote": "* [[Berlin]] (8 hr) - two to three daily connections (DB/ÖBB)",
+    "hours": 8
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Vindobona_(train)",
+     "revision": 1362855633,
+     "revisionTime": "2026-07-06T17:04:34Z",
+     "retrieved": "2026-12-23",
+     "quote": "Since December 2018 there is a daily direct [[Intercity-Express]] high-speed train between Vienna and Berlin via [[Linz]], [[Passau]] and [[Erfurt]].",
+     "disagrees": false,
+     "note": "direct ICE 92/93 Berolina, one of the two to three daily direct trains; no duration stated"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Railjet",
+     "revision": 1382559432,
+     "revisionTime": "2026-10-29T07:05:56Z",
+     "retrieved": "2026-12-23",
+     "quote": "Since May 2020 there is a direct [[Berlin]]-Graz connection via [[Dresden]], Prague and Vienna",
+     "disagrees": false,
+     "note": "the Berlin-Prague-Vienna-Graz Railjet, the second direct daytime service; no duration stated"
+    }
+   ],
+   "note": "Direct trains Berlin-Vienna: the ICE 92/93 Berolina via Erfurt, Nuremberg and Linz, and the Berlin-Prague-Vienna-Graz Railjet, two to three daily, 8 h (Wikivoyage Vienna). 8.5 h door to door, past the 7-hour threshold that leads by train, so the trip flies by default with the direct train offered beside the flight. The graph takes the direct link (8.0 h) over Berlin-Munich 4.0 + a change + Munich-Vienna 4.0 = 8.75 h."
+  },
+  {
+   "from": "frankfurt",
+   "to": "vienna",
+   "hours": 6.5,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Vienna",
+    "revision": 5450282,
+    "revisionTime": "2026-12-06T22:33:00Z",
+    "retrieved": "2026-12-23",
+    "quote": "* [[Frankfurt]] (6.5 hr) - six daily connections (DB/ÖBB)",
+    "hours": 6.5
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Railjet",
+     "revision": 1382559432,
+     "revisionTime": "2026-10-29T07:05:56Z",
+     "retrieved": "2026-12-23",
+     "quote": "On 12 December 2021 a new Railjet Express schedule was introduced by ÖBB between Frankfurt and Vienna via Stuttgart, [[Ulm]], [[Biberach an der Riss|Biberach]], [[Friedrichshafen]], [[Lindau]], Bregenz and Innsbruck.",
+     "disagrees": false,
+     "note": "the direct Railjet Express Frankfurt-Vienna via Stuttgart and Innsbruck; no duration stated"
+    }
+   ],
+   "note": "Direct Railjet Express trains Frankfurt-Vienna via Stuttgart, Ulm and Innsbruck, six daily, 6.5 h (Wikivoyage Vienna). Frankfurt is a hub (not a destination), like Tsuruga and Visp; the link replaces Frankfurt-Munich 3.2 + a change + Munich-Vienna 4.0 = 7.95 h and shortens Brussels-Vienna to 10.3 h, Amsterdam-Vienna to 11.3 h and London-Vienna to 13.0 h, all changing at Frankfurt. 7.0 h door to door, exactly on the 7-hour threshold that leads by train."
+  },
+  {
+   "from": "berlin",
+   "to": "budapest",
+   "hours": 11,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Budapest",
+    "revision": 5443464,
+    "revisionTime": "2026-11-28T21:58:36Z",
+    "retrieved": "2026-12-23",
+    "quote": "* [[Berlin]]: one direct train (11 hr) from Budapest Nyugati via Brno, Prague and Dresden, continuing to Hamburg. Several indirect services from Nyugati or Keleti take 12-15 hours, usually changing in Prague.",
+    "hours": 11
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Berlin",
+     "revision": 5461771,
+     "revisionTime": "2026-12-16T15:55:23Z",
+     "retrieved": "2026-12-23",
+     "quote": "As of 2025, direct daytime trains serve Berlin from [[Amsterdam]], [[Paris]], [[Zurich|Zürich]], [[Interlaken]], [[Innsbruck]], [[Vienna]], [[Prague]], [[Bratislava]], [[Budapest]], [[Warsaw]], and [[Kraków]].",
+     "disagrees": false,
+     "note": "confirms a direct daytime train Berlin-Budapest; no duration stated"
+    }
+   ],
+   "note": "One direct train daily, Budapest Nyugati-Berlin via Brno, Prague and Dresden (continuing to Hamburg), 11 h (Wikivoyage Budapest). 11.5 h door to door: inside the 12-hour limit so the train is offered beside the flight, but past the 7-hour threshold so the trip flies by default. The graph takes the direct link (11.0 h) over Budapest-Prague 6.7 + a change + Prague-Berlin 4.3 = 11.75 h (and Budapest-Munich 7.0 + a change + Munich-Berlin 4.0 = 11.75 h)."
+  },
+  {
+   "from": "florence",
+   "to": "naples",
+   "hours": 2.8,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Florence",
+    "revision": 5447890,
+    "revisionTime": "2026-12-04T08:08:26Z",
+    "retrieved": "2026-12-23",
+    "quote": "Frequent direct trains connect Florence with Rome (90 min), Milan (1 hr 40 min), Venice (2 hr), Naples (2 hr 50 min) and Italy's other main cities.",
+    "hours": 2.83
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Frecciarossa",
+     "revision": 1392370903,
+     "revisionTime": "2026-12-19T10:39:18Z",
+     "retrieved": "2026-12-23",
+     "quote": "* Turin - Milan - Reggio Emilia AV - Bologna - Florence - Rome - Naples - Salerno",
+     "disagrees": false,
+     "note": "direct Frecciarossa route through Florence to Naples (also Venice - Padua - Bologna - Florence - Rome - Naples - Salerno); no duration stated"
+    }
+   ],
+   "note": "Direct Frecciarossa trains, Florence Santa Maria Novella-Naples, 2 h 50 min (Wikivoyage Florence). 3.3 h door to door, inside the 7-hour threshold that leads by train. The graph takes the direct link (2.8 h) over Florence-Rome 1.5 + a change + Rome-Naples 1.0 = 3.25 h."
+  },
+  {
+   "from": "seville",
+   "to": "valencia",
+   "hours": 3.8,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/High-speed_rail_in_Spain",
+    "revision": 1382500434,
+    "revisionTime": "2026-10-29T00:29:33Z",
+    "retrieved": "2026-12-23",
+    "quote": "Direct AVE trains [[Valencia]]–[[Seville]] that do not make a stop in Madrid are also scheduled combining the existing lines of Madrid–Castellón and Madrid–Seville. [[AVE Class 102|S-102]] (''Pato'', max speed {{convert|330|km/h|0|abbr=on|disp=or}}) trains are used for this service and cover the whole distance in 3 hours and 50 minutes.",
+    "hours": 3.83
+   },
+   "otherStatements": [],
+   "note": "Direct AVE trains Valencia-Seville that do not stop in Madrid, 3 h 50 min (Wikipedia, High-speed rail in Spain, at the revision read). 4.3 h door to door, inside the 7-hour threshold that leads by train. The graph takes the direct link (3.8 h) over Seville-Madrid 2.3 + a change + Madrid-Valencia 1.6 = 4.65 h."
   }
  ]
 }

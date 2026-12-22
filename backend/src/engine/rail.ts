@@ -38,7 +38,15 @@
 // is Da Nang station, which Seat61's timetable marks "Danang (for Hoi An)". Vietnam is its own
 // network, and only Hue-Hoi An (3.0 h door to door) is a same-day train: the other pairs run past
 // the 12-hour train limit and fly by default. Hanoi-Ho Chi Minh City routes through Hoi An (Da Nang)
-// in 32.4 h, the direct SE1's 32.8 h link would never be chosen, so it is not carried. A travel guide or an
+// in 32.4 h, the direct SE1's 32.8 h link would never be chosen, so it is not carried. Five more came
+// on 2026-12-23 (r26) extending the European network between cities already on it: Berlin-Vienna
+// 8 h (direct ICE 92/93 Berolina and the Berlin-Prague-Vienna Railjet, two to three daily), Frankfurt-
+// Vienna 6.5 h (Railjet Express, six daily), Berlin-Budapest 11 h (the one direct train via Brno,
+// Prague and Dresden), Florence-Naples 2.8 h (direct Frecciarossa, 2 h 50 min) and Seville-Valencia
+// 3.8 h (direct AVE avoiding Madrid, 3 h 50 min), from English Wikivoyage and Wikipedia at recorded
+// revisions. Each replaces a slower route with a change (Berlin-Vienna was 8.8 h via Munich,
+// Frankfurt-Vienna 8.0 h via Munich, Berlin-Budapest 11.75 h via Prague or Munich, Florence-Naples
+// 3.3 h via Rome, Seville-Valencia 4.7 h via Madrid). A travel guide or an
 // encyclopedia is not an operator timetable and some statements are years old, so read a sourced
 // time as "agrees with a citable statement", not as today's timetable. Change a link only with a
 // source, and update the record (backend/test/rail.test.ts holds the two in step; see
@@ -318,6 +326,13 @@ export const RAIL_LINKS: ReadonlyArray<readonly [string, string, number]> = [
   ['milan', 'basel', 4.3],
   ['milan', 'geneva', 4.4],
   ['milan', 'bern', 3.2],
+  // Europe (r26): direct services between cities already on the network, from English Wikivoyage
+  // (Vienna, Budapest, Florence) and Wikipedia (High-speed rail in Spain) at recorded revisions
+  ['berlin', 'vienna', 8], // direct ICE 92/93 and Berlin-Prague-Vienna Railjet, 8 h (Wikivoyage, Vienna)
+  ['frankfurt', 'vienna', 6.5], // Railjet Express, 6.5 h, six daily (Wikivoyage, Vienna)
+  ['berlin', 'budapest', 11], // one direct train via Brno, Prague and Dresden, 11 h (Wikivoyage, Budapest)
+  ['florence', 'naples', 2.8], // direct Frecciarossa, 2 h 50 min (Wikivoyage, Florence)
+  ['seville', 'valencia', 3.8], // direct AVE avoiding Madrid, 3 h 50 min (Wikipedia, High-speed rail in Spain)
 ];
 
 /**
