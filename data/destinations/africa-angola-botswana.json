@@ -1,0 +1,694 @@
+[
+  {
+    "id": "luanda",
+    "name": "Luanda",
+    "aliases": [
+      "Angola",
+      "Loanda"
+    ],
+    "country": "Angola",
+    "countryCode": "AO",
+    "region": "africa",
+    "lat": -8.815,
+    "lon": 13.23,
+    "timezone": "Africa/Luanda",
+    "currency": "AOA",
+    "languages": [
+      "Portuguese"
+    ],
+    "airport": "LAD",
+    "tagline": "Angola's Atlantic capital: a 16th-century fortress, Portuguese-era churches and a sweeping bay.",
+    "tags": [
+      "city",
+      "history",
+      "architecture",
+      "culture",
+      "food",
+      "beach",
+      "music"
+    ],
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "climate": {
+      "avgHighC": [
+        30,
+        31,
+        31,
+        31,
+        30,
+        28,
+        26,
+        26,
+        27,
+        29,
+        30,
+        30
+      ],
+      "rainyDays": [
+        11,
+        12,
+        14,
+        17,
+        3,
+        0,
+        0,
+        0,
+        1,
+        4,
+        13,
+        14
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 34,
+        "food": 17,
+        "transport": 7,
+        "activities": 13
+      },
+      "mid": {
+        "stay": 94,
+        "food": 39,
+        "transport": 17,
+        "activities": 34
+      },
+      "luxury": {
+        "stay": 340,
+        "food": 102,
+        "transport": 51,
+        "activities": 102
+      }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "tips": [
+      "Luanda is expensive for visitors: hotels and restaurants in the Miramar and Marginal districts charge in dollars, so budget for it.",
+      "The dry season from June to September is cooler and almost rain-free; the rains from November to April can flood streets.",
+      "Traffic along the Marginal and Avenida 4 de Fevereiro is heavy at 07:00-09:00 and 16:00-19:00; see the historic centre on foot.",
+      "Take malaria prophylaxis and repellent and drink bottled water; kwanza cash is needed at markets and for small taxis."
+    ],
+    "pois": [
+      {
+        "id": "luanda-fortaleza-de-sao-miguel",
+        "name": "Fortress of São Miguel",
+        "lat": -8.8078,
+        "lon": 13.2232,
+        "category": "landmark",
+        "durationHours": 1.5,
+        "costUSD": 4,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "city"
+        ],
+        "neighborhood": "Ingombota",
+        "blurb": "Portuguese fortress begun in 1576 on a hill over the bay; it now holds Angola's National Museum of Military History."
+      },
+      {
+        "id": "luanda-museu-nacional-de-antropologia",
+        "name": "Museu Nacional de Antropologia",
+        "lat": -8.8136,
+        "lon": 13.2278,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 3,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture",
+          "art"
+        ],
+        "neighborhood": "Ingombota",
+        "blurb": "Angola's ethnographic museum: masks, carvings, instruments and everyday objects from the country's many peoples."
+      },
+      {
+        "id": "luanda-museu-nacional-de-historia-natural",
+        "name": "Museu Nacional de História Natural",
+        "lat": -8.8154,
+        "lon": 13.2385,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 3,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "history",
+          "family"
+        ],
+        "neighborhood": "Ingombota",
+        "blurb": "Natural history museum in a 19th-century building: Angolan fauna, fossils, a whale skeleton and a dinosaur hall."
+      },
+      {
+        "id": "luanda-se-catedral",
+        "name": "Sé Catedral de Luanda",
+        "lat": -8.8137,
+        "lon": 13.2297,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Cidade Alta",
+        "blurb": "Seventeenth-century cathedral of Our Lady of Remedies on Travessa da Sé, the seat of the Archdiocese of Luanda."
+      },
+      {
+        "id": "luanda-igreja-nossa-senhora-do-carmo",
+        "name": "Igreja de Nossa Senhora do Carmo",
+        "lat": -8.8161,
+        "lon": 13.2329,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Ingombota",
+        "blurb": "Seventeenth-century church and former Carmelite convent, considered Angola's finest religious monument, facing a square in the old town."
+      },
+      {
+        "id": "luanda-igreja-de-jesus",
+        "name": "Igreja de Jesus",
+        "lat": -8.8174,
+        "lon": 13.2241,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Cidade Alta",
+        "blurb": "Early 17th-century Jesuit church beside the Presidential Palace, one of the oldest standing buildings in Luanda."
+      },
+      {
+        "id": "luanda-palacio-de-ferro",
+        "name": "Palácio de Ferro",
+        "lat": -8.8122,
+        "lon": 13.2357,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 3,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "art",
+          "culture"
+        ],
+        "neighborhood": "Ingombota",
+        "blurb": "Prefabricated iron palace of the 1890s, shipped from Europe and reassembled on Avenida Major Kanhangulo; now an art venue."
+      },
+      {
+        "id": "luanda-mausoleu-agostinho-neto",
+        "name": "Mausoléu António Agostinho Neto",
+        "lat": -8.8237,
+        "lon": 13.219,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "city"
+        ],
+        "neighborhood": "Bairro Azul",
+        "blurb": "Tall modernist mausoleum and memorial to Angola's first president, Agostinho Neto, on the Praia do Bispo."
+      },
+      {
+        "id": "luanda-assembleia-nacional",
+        "name": "Assembleia Nacional",
+        "lat": -8.8227,
+        "lon": 13.2242,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "architecture",
+          "history",
+          "city"
+        ],
+        "neighborhood": "Praia do Bispo",
+        "blurb": "Seat of Angola's National Assembly, a large white modernist building on Avenida da Praia do Bispo by the bay."
+      },
+      {
+        "id": "luanda-museu-da-moeda",
+        "name": "Museu da Moeda",
+        "lat": -8.8109,
+        "lon": 13.2334,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 3,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "art"
+        ],
+        "neighborhood": "Ingombota",
+        "blurb": "Underground coin museum of the National Bank on Avenida 4 de Fevereiro, tracing Angolan money from cowries to the kwanza."
+      },
+      {
+        "id": "luanda-fortaleza-de-sao-pedro-da-barra",
+        "name": "Fortaleza de São Pedro da Barra",
+        "lat": -8.7733,
+        "lon": 13.2862,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "Quiluanje",
+        "blurb": "17th-century fort on the Morro da Cruz, guarding the northern approach to the bay; the only fort in Luanda begun by the Dutch."
+      },
+      {
+        "id": "luanda-ilha-de-luanda",
+        "name": "Ilha de Luanda",
+        "lat": -8.7916,
+        "lon": 13.2372,
+        "category": "beach",
+        "durationHours": 3,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "beach",
+          "food",
+          "nightlife",
+          "nature"
+        ],
+        "neighborhood": "Ilha do Cabo",
+        "blurb": "Sandy spit between the bay and the Atlantic, lined with beach bars and seafood restaurants; the city's weekend escape."
+      },
+      {
+        "id": "luanda-baia-de-luanda",
+        "name": "Baía de Luanda",
+        "lat": -8.7873,
+        "lon": 13.2505,
+        "category": "viewpoint",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "city",
+          "photography",
+          "nature"
+        ],
+        "neighborhood": "Marginal",
+        "blurb": "Curving waterfront promenade along the bay, best at sunset when the Marginal fills with walkers and street food stalls."
+      },
+      {
+        "id": "luanda-praca-da-independencia",
+        "name": "Praça da Independência",
+        "lat": -8.8272,
+        "lon": 13.2454,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "city",
+          "photography"
+        ],
+        "neighborhood": "Cidade Alta",
+        "blurb": "Hilltop square in the Cidade Alta, ringed by colonial-era buildings and a short walk from the Fortress of São Miguel."
+      },
+      {
+        "id": "luanda-mercado-de-sao-paulo",
+        "name": "Mercado de São Paulo",
+        "lat": -8.8152,
+        "lon": 13.2574,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "shopping",
+          "culture"
+        ],
+        "neighborhood": "São Paulo",
+        "blurb": "Lively market in the old São Paulo district: fruit, fish, spices, fabrics and household goods at local prices."
+      }
+    ]
+  },
+  {
+    "id": "gaborone",
+    "name": "Gaborone",
+    "aliases": [
+      "Botswana"
+    ],
+    "country": "Botswana",
+    "countryCode": "BW",
+    "region": "africa",
+    "lat": -24.6569,
+    "lon": 25.9086,
+    "timezone": "Africa/Gaborone",
+    "currency": "BWP",
+    "languages": [
+      "English",
+      "Setswana"
+    ],
+    "airport": "GBE",
+    "tagline": "Botswana's calm capital of monuments, museums and game reserves within sight of Kgale Hill.",
+    "tags": [
+      "city",
+      "culture",
+      "history",
+      "nature",
+      "wildlife",
+      "family"
+    ],
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "climate": {
+      "avgHighC": [
+        31,
+        31,
+        30,
+        27,
+        25,
+        22,
+        22,
+        26,
+        30,
+        32,
+        32,
+        32
+      ],
+      "rainyDays": [
+        9,
+        8,
+        5,
+        5,
+        1,
+        1,
+        1,
+        0,
+        0,
+        3,
+        6,
+        10
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 37,
+        "food": 19,
+        "transport": 7,
+        "activities": 14
+      },
+      "mid": {
+        "stay": 103,
+        "food": 42,
+        "transport": 19,
+        "activities": 37
+      },
+      "luxury": {
+        "stay": 373,
+        "food": 112,
+        "transport": 56,
+        "activities": 112
+      }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "tips": [
+      "Gaborone is compact and safe to walk by day: the National Museum, Main Mall and cathedral are within 15 minutes of each other.",
+      "May to September is dry and cool, cold at night; October and November turn hot before the summer rains.",
+      "Kgale Hill and the game reserve are best early morning; hire a car or taxi for Mokolodi, 14 km south of the centre.",
+      "Cards and ATMs work in the malls; carry pula cash for markets and park entry fees."
+    ],
+    "pois": [
+      {
+        "id": "gaborone-botswana-national-museum",
+        "name": "Botswana National Museum",
+        "lat": -24.6568,
+        "lon": 25.9197,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture",
+          "art"
+        ],
+        "neighborhood": "Botswelelo",
+        "blurb": "National museum on Tsheko Road: San rock art, ethnographic galleries, archaeology and a small art collection."
+      },
+      {
+        "id": "gaborone-three-dikgosi-monument",
+        "name": "Three Dikgosi Monument",
+        "lat": -24.6449,
+        "lon": 25.9074,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Central Business District",
+        "blurb": "Bronze statues of the three 19th-century chiefs who sought British protection, a landmark of Botswana's independence story."
+      },
+      {
+        "id": "gaborone-christ-the-king-cathedral",
+        "name": "Christ the King Cathedral",
+        "lat": -24.6571,
+        "lon": 25.9187,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Botswelelo",
+        "blurb": "Roman Catholic cathedral and seat of the Diocese of Gaborone, a short walk from the National Museum and Main Mall."
+      },
+      {
+        "id": "gaborone-main-mall",
+        "name": "Main Mall",
+        "lat": -24.6582,
+        "lon": 25.9161,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "shopping",
+          "culture",
+          "food"
+        ],
+        "neighborhood": "Borakanelo",
+        "blurb": "Pedestrian mall at the heart of the old town: shops, street vendors, banks and the city's busiest afternoon crowd."
+      },
+      {
+        "id": "gaborone-national-botanical-garden",
+        "name": "National Botanical Garden",
+        "lat": -24.6672,
+        "lon": 25.9447,
+        "category": "nature",
+        "durationHours": 1.5,
+        "costUSD": 1,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "family"
+        ],
+        "neighborhood": "Okwa Road",
+        "blurb": "Botswana's national botanical garden, with labelled trees, shrubs and succulents of the Kalahari and hardveld."
+      },
+      {
+        "id": "gaborone-gaborone-game-reserve",
+        "name": "Gaborone Game Reserve",
+        "lat": -24.6405,
+        "lon": 25.9639,
+        "category": "nature",
+        "durationHours": 2.5,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "wildlife",
+          "nature",
+          "family"
+        ],
+        "neighborhood": "Notwane",
+        "blurb": "Fenced reserve just east of the city: giraffe, zebra, wildebeest, impala and birdlife on a self-drive or guided loop."
+      },
+      {
+        "id": "gaborone-kgale-hill",
+        "name": "Kgale Hill",
+        "lat": -24.6959,
+        "lon": 25.8671,
+        "category": "nature",
+        "durationHours": 2,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "hiking",
+          "photography",
+          "nature"
+        ],
+        "neighborhood": "Kgale",
+        "blurb": "Rocky granite hill of 1,287 m, the city's favourite short hike, with a view over Gaborone from the summit."
+      },
+      {
+        "id": "gaborone-gaborone-dam",
+        "name": "Gaborone Dam",
+        "lat": -24.6996,
+        "lon": 25.9203,
+        "category": "viewpoint",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "nature",
+          "photography"
+        ],
+        "neighborhood": "Gaborone Dam",
+        "blurb": "Reservoir on the Notwane river south of the centre; the dam wall and shoreline are a quiet spot for sunsets."
+      },
+      {
+        "id": "gaborone-botswana-national-stadium",
+        "name": "Botswana National Stadium",
+        "lat": -24.6568,
+        "lon": 25.9327,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "city",
+          "architecture"
+        ],
+        "neighborhood": "Notwane",
+        "blurb": "National football and athletics stadium with a 22,500 capacity, host to the country's biggest matches and concerts."
+      },
+      {
+        "id": "gaborone-maitisong",
+        "name": "Maitisong",
+        "lat": -24.6473,
+        "lon": 25.9329,
+        "category": "experience",
+        "durationHours": 2,
+        "costUSD": 5,
+        "bestTime": "evening",
+        "tags": [
+          "art",
+          "culture",
+          "music"
+        ],
+        "neighborhood": "Maruapula",
+        "blurb": "Gaborone's main theatre at Maru-a-Pula: drama, dance, comedy and the annual Maitisong Festival."
+      },
+      {
+        "id": "gaborone-university-of-botswana",
+        "name": "University of Botswana",
+        "lat": -24.6577,
+        "lon": 25.9384,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "culture"
+        ],
+        "neighborhood": "Notwane Road",
+        "blurb": "Botswana's oldest university, founded in 1982, with a leafy campus, library and the UB art gallery."
+      },
+      {
+        "id": "gaborone-mokolodi-nature-reserve",
+        "name": "Mokolodi Nature Reserve",
+        "lat": -24.7528,
+        "lon": 25.7735,
+        "category": "nature",
+        "durationHours": 3,
+        "costUSD": 8,
+        "bestTime": "morning",
+        "tags": [
+          "wildlife",
+          "nature",
+          "family"
+        ],
+        "neighborhood": "Mokolodi",
+        "blurb": "Private reserve 14 km south of Gaborone: rhino, cheetah, giraffe and bush walks, with a reptile park for children."
+      },
+      {
+        "id": "gaborone-game-city",
+        "name": "Game City",
+        "lat": -24.6866,
+        "lon": 25.8799,
+        "category": "market",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "shopping",
+          "food",
+          "family"
+        ],
+        "neighborhood": "Western Bypass",
+        "blurb": "Large shopping mall on the Western Bypass with shops, a food court and a cinema, where Gaborone goes on weekends."
+      },
+      {
+        "id": "gaborone-national-library-service",
+        "name": "National Library Service",
+        "lat": -24.66,
+        "lon": 25.9196,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "culture",
+          "history"
+        ],
+        "neighborhood": "Pula Circle",
+        "blurb": "National library and archives near the museum, with newspapers, local history collections and a reading room."
+      },
+      {
+        "id": "gaborone-parliament-building",
+        "name": "Parliament Building",
+        "lat": -24.6581,
+        "lon": 25.9106,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "city"
+        ],
+        "neighborhood": "Parliament Drive",
+        "blurb": "Seat of Botswana's National Assembly on State Drive, a low modern building beside the government offices."
+      }
+    ]
+  }
+]

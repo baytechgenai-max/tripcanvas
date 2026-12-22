@@ -1,0 +1,212 @@
+[
+  {
+    "id": "luanda-fortaleza-de-sao-miguel",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/7246710027",
+    "note": "OpenStreetMap node 7246710027 \"Fortaleza de São Miguel de Luanda\" (tourism=attraction, historic=fortress; OSM wikidata tag Q1408988) at -8.80776, 13.22320, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "luanda-museu-nacional-de-antropologia",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/5891924764",
+    "note": "OpenStreetMap node 5891924764 \"Museu Nacional de Antropologia\" (tourism=museum; OSM wikidata tag Q10333588) at -8.81358, 13.22780, about 2 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "luanda-museu-nacional-de-historia-natural",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/220689322",
+    "note": "OpenStreetMap way 220689322 \"Nossa Senhora da Muxima - Museu Nacional de Historia Natural\" (tourism=museum, building=yes; OSM wikidata tag Q10333589) centre -8.81536, 13.23846, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "luanda-se-catedral",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/376997812",
+    "note": "OpenStreetMap way 376997812 \"Sé Catedral-Paróquia dos Remédios\" (amenity=place_of_worship, building=church, denomination=catholic, religion=christian; OSM wikidata tag Q15043323) centre -8.81374, 13.22973, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "luanda-igreja-nossa-senhora-do-carmo",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/2641670",
+    "note": "OpenStreetMap relation 2641670 \"Igreja Nossa Senhora do Carmo\" (amenity=place_of_worship, building=church, denomination=catholic, religion=christian; OSM wikidata tag Q4135421) centre -8.81613, 13.23292, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "luanda-igreja-de-jesus",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/1641882906",
+    "note": "OpenStreetMap node 1641882906 \"Igreja de Jesus\" (amenity=place_of_worship, denomination=catholic, religion=christian) at -8.81738, 13.22412, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "luanda-palacio-de-ferro",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/408043157",
+    "note": "OpenStreetMap way 408043157 \"Palácio de Ferro\" (tourism=museum, building=yes; OSM wikidata tag Q7128887) centre -8.81218, 13.23565, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "luanda-mausoleu-agostinho-neto",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/303576831",
+    "note": "OpenStreetMap way 303576831 \"Mausoléu António Agostinho Neto\" (building=yes) centre -8.82368, 13.21897, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "luanda-assembleia-nacional",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/7647149",
+    "note": "OpenStreetMap relation 7647149 \"Assembleia Nacional\" (building=yes) centre -8.82272, 13.22425, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "luanda-museu-da-moeda",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/10286512369",
+    "note": "OpenStreetMap node 10286512369 \"Museu da Moeda\" (tourism=museum; OSM wikidata tag Q87268875) at -8.81090, 13.23340, about 1 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "luanda-fortaleza-de-sao-pedro-da-barra",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/207272393",
+    "note": "OpenStreetMap way 207272393 \"Fortaleza de São Pedro da Barra de Luanda\" (historic=fort, building=yes; OSM wikidata tag Q9292748) centre -8.77332, 13.28619, about 2 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "luanda-ilha-de-luanda",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/530355732",
+    "note": "OpenStreetMap way 530355732 \"Ilha do Cabo\" (natural=island; OSM wikidata tag Q607494) centre -8.79165, 13.23717, about 6 m from the file point; within the 3 km tolerance for a large area (island). The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "luanda-baia-de-luanda",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/4477322468",
+    "note": "OpenStreetMap node 4477322468 \"Baía de Luanda\" (natural=bay; OSM wikidata tag Q9652103) at -8.78732, 13.25049, about 2 m from the file point; within the 3 km tolerance for a large area (bay). The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "luanda-praca-da-independencia",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/378923999",
+    "note": "OpenStreetMap way 378923999 \"Praça da Independencia\" (leisure=park, landuse=recreation_ground) centre -8.82723, 13.24537, about 4 m from the file point; within the 1000 m tolerance for an area (square). The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "luanda-mercado-de-sao-paulo",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/60152763",
+    "note": "OpenStreetMap way 60152763 \"Mercado de São Paulo\" (amenity=marketplace) centre -8.81522, 13.25741, about 3 m from the file point; within the 1000 m tolerance for an area (market). The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "gaborone-botswana-national-museum",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/93259552",
+    "note": "OpenStreetMap way 93259552 \"Botswana National Museum\" (tourism=museum, building=yes) centre -24.65680, 25.91970, about 0 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "gaborone-three-dikgosi-monument",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/3746400791",
+    "note": "OpenStreetMap node 3746400791 \"Three Dikgosi Monument\" (historic=monument; OSM wikidata tag Q7797448) at -24.64489, 25.90738, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "gaborone-christ-the-king-cathedral",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/110676480",
+    "note": "OpenStreetMap way 110676480 \"Christ the King Cath. Cathedral\" (amenity=place_of_worship, building=yes, denomination=roman_catholic, religion=christian) centre -24.65708, 25.91868, about 2 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "gaborone-main-mall",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/109796456",
+    "note": "OpenStreetMap way 109796456 \"Main Mall\" (amenity=marketplace) centre -24.65816, 25.91611, about 4 m from the file point; within the 1000 m tolerance for an area (mall). The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "gaborone-national-botanical-garden",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/5844191686",
+    "note": "OpenStreetMap node 5844191686 \"National museum of botanical garden\" (tourism=attraction) at -24.66720, 25.94469, about 1 m from the file point; within the 1000 m tolerance for an area (garden). The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "gaborone-gaborone-game-reserve",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/6621493",
+    "note": "OpenStreetMap relation 6621493 \"Gaborone Game Reserve\" (leisure=park) centre -24.64047, 25.96387, about 5 m from the file point; within the 3 km tolerance for a large area (reserve). The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "gaborone-kgale-hill",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/2395233813",
+    "note": "OpenStreetMap node 2395233813 \"Kgale Hill\" (natural=peak, ele=1287) at -24.69588, 25.86709, about 2 m from the file point; within the 1000 m tolerance for an area (hill). The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "gaborone-gaborone-dam",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/94231409",
+    "note": "OpenStreetMap way 94231409 \"Gaborone Dam\" (waterway=dam) centre -24.69964, 25.92033, about 5 m from the file point; within the 1000 m tolerance for an area (dam). The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "gaborone-botswana-national-stadium",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/91704964",
+    "note": "OpenStreetMap way 91704964 \"Botswana National Stadium\" (leisure=stadium; OSM wikidata tag Q894862) centre -24.65678, 25.93275, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "gaborone-maitisong",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/448606820",
+    "note": "OpenStreetMap way 448606820 \"Maitisong\" (amenity=theatre, building=yes) centre -24.64726, 25.93288, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "gaborone-university-of-botswana",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/110020793",
+    "note": "OpenStreetMap way 110020793 \"University of Botswana\" (amenity=university) centre -24.65768, 25.93836, about 5 m from the file point; within the 1000 m tolerance for an area (campus). The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "gaborone-mokolodi-nature-reserve",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/14434126",
+    "note": "OpenStreetMap relation 14434126 \"Mokolodi Nature Reserve\" (leisure=nature_reserve, boundary=protected_area) centre -24.75284, 25.77349, about 5 m from the file point; within the 3 km tolerance for a large area (reserve). The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "gaborone-game-city",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/6190701",
+    "note": "OpenStreetMap relation 6190701 \"Game City\" (shop=mall, building=yes, landuse=retail) centre -24.68662, 25.87986, about 5 m from the file point; within the 1000 m tolerance for an area (mall). The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "gaborone-national-library-service",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/605256082",
+    "note": "OpenStreetMap way 605256082 \"National Library Building\" (amenity=library, building=yes) centre -24.65995, 25.91956, about 7 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "gaborone-parliament-building",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/91739116",
+    "note": "OpenStreetMap way 91739116 \"Parliament Building\" (building=yes, office=government, government=public_service) centre -24.65811, 25.91061, about 1 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  }
+]

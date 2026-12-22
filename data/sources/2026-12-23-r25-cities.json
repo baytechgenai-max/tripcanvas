@@ -1,0 +1,562 @@
+{
+  "about": "Luanda (Angola), Gaborone (Botswana) and Suva (Fiji), the first cities of their countries in the dataset, added 2026-12-23 (round 25). Centres from Wikidata P625 of the city item (Q3897 Luanda, Q3919 Gaborone, Q38807 Suva; www.wikidata.org action API, retrieved 2026-12-23). Every sight's coordinates are the point or centre of its OpenStreetMap object (Overpass API, out center tags, retrieved 2026-12-23; OSM data (c) OpenStreetMap contributors, ODbL), 0-7 m from the file point (rounded to 4 decimals). Climate from the Open-Meteo ERA5 archive at the city centre, 2015-2024. Daily costs: an anchor city's tiers scaled by the World Bank 2024 price level PA.NUS.PRVT.PP / PA.NUS.FCRF (Luanda from Windhoek, factor 0.896; Gaborone from Cape Town, factor 0.932; Suva from Port Louis, factor 0.952). Sight costs, durations, best times, tags, taglines, blurbs, tips and closing days are editorial estimates unless stated; no closed days are set.",
+  "sources": {
+    "wikidata": "https://www.wikidata.org/w/api.php (action=wbgetentities, sites=enwiki&titles=...), retrieved 2026-12-23; www.wikidata.org and en.wikipedia.org did not resolve directly from this machine, so the action API was reached through a local HTTP proxy",
+    "overpass": "https://maps.mail.ru/osm/tools/overpass/api/interpreter (Overpass API; out center tags), with overpass-api.de at capacity and overpass.openstreetmap.fr unreachable; OSM data (c) OpenStreetMap contributors, ODbL",
+    "openstreetmap": "https://www.openstreetmap.org/",
+    "climate": "https://archive-api.open-meteo.com/v1/archive (ERA5), retrieved 2026-12-23",
+    "worldBank": "https://api.worldbank.org/v2/country/{AGO,BWA,FJI,NAM,ZAF,MUS}/indicator/{PA.NUS.PRVT.PP,PA.NUS.FCRF}?format=json&date=2024, retrieved 2026-12-23"
+  },
+  "priceLevelNote": "World Bank 2024 price level PA.NUS.PRVT.PP / PA.NUS.FCRF: Angola 311.19 / 869.85 = 0.3577; Namibia 7.32 / 18.33 = 0.3994; factor 0.896 (Luanda = Windhoek). Botswana 5.31 / 13.56 = 0.3917; South Africa 7.70 / 18.33 = 0.4202; factor 0.932 (Gaborone = Cape Town). Fiji 0.9263 / 2.2683 = 0.4084; Mauritius 19.92 / 46.41 = 0.4291; factor 0.952 (Suva = Port Louis). The anchor tiers are themselves planning estimates; the raw PA.NUS.PRVT.PP ratio is not used (not comparable across currencies).",
+  "leftOut": [
+    "Livingstone (Zambia): Zambia is already in the dataset (Lusaka, round 22), so it is not a first city; not screened further.",
+    "The other candidates in the brief (Almaty, Tashkent, Montevideo, Quito, La Paz, Reykjavik, Sarajevo, Tirana, Port of Spain, Panama City, San Jose) are all in countries already represented in the dataset.",
+    "Luanda: the Fortress of São Francisco do Penedo (Q2272674) has a Wikidata P625 point about 30 m from Fort São Pedro da Barra and no OSM object of its own; left out rather than risk a duplicate. Cine Teatro Nacional, Museu da Força Aérea, Estádio da Cidadela, Praça de Touros, Parque da Maianga and Mercado de São Paulo's neighbours have coordinates but were left out to keep 15 sights.",
+    "Gaborone: Airport Junction Shopping Centre, Tlokweng National Park and the Taras Shevchenko bust have coordinates but were left out to keep 15 sights; the city has fewer museum-grade sights than the capitals of round 22.",
+    "Suva: Nukulau island (Q3490636), Joske's Thumb, Colo-i-Suva Forest Park (no OSM object naming the park itself was found), the Grand Pacific Hotel, the Suva Flea Market and Suva City Council have coordinates but were left out to keep 15 sights."
+  ],
+  "cities": {
+    "luanda": {
+      "centre": {
+        "source": "https://www.wikidata.org/wiki/Q3897",
+        "retrieved": "2026-12-23",
+        "qid": "Q3897",
+        "label": "Luanda",
+        "p625": [
+          -8.815,
+          13.23
+        ]
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-8.815&longitude=13.23&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-23",
+        "gridElevationM": 9,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "windhoek",
+        "factor": 0.896,
+        "note": "Windhoek's tiers scaled by the World Bank 2024 price level (PA.NUS.PRVT.PP / PA.NUS.FCRF): Angola 311.19 / 869.85 = 0.3577 against Namibia 7.32 / 18.33 = 0.3994, factor 0.896. The anchor tiers are themselves planning estimates."
+      },
+      "sights": {
+        "luanda-fortaleza-de-sao-miguel": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/7246710027",
+            "retrieved": "2026-12-23",
+            "osm": "node/7246710027",
+            "wikidata": "Q1408988"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "luanda-museu-nacional-de-antropologia": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/5891924764",
+            "retrieved": "2026-12-23",
+            "osm": "node/5891924764",
+            "wikidata": "Q10333588"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "luanda-museu-nacional-de-historia-natural": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/220689322",
+            "retrieved": "2026-12-23",
+            "osm": "way/220689322",
+            "wikidata": "Q10333589"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "luanda-se-catedral": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/376997812",
+            "retrieved": "2026-12-23",
+            "osm": "way/376997812",
+            "wikidata": "Q15043323"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "luanda-igreja-nossa-senhora-do-carmo": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/relation/2641670",
+            "retrieved": "2026-12-23",
+            "osm": "relation/2641670",
+            "wikidata": "Q4135421"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "luanda-igreja-de-jesus": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/1641882906",
+            "retrieved": "2026-12-23",
+            "osm": "node/1641882906"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "luanda-palacio-de-ferro": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/408043157",
+            "retrieved": "2026-12-23",
+            "osm": "way/408043157",
+            "wikidata": "Q7128887"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "luanda-mausoleu-agostinho-neto": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/303576831",
+            "retrieved": "2026-12-23",
+            "osm": "way/303576831"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "luanda-assembleia-nacional": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/relation/7647149",
+            "retrieved": "2026-12-23",
+            "osm": "relation/7647149"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "luanda-museu-da-moeda": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/10286512369",
+            "retrieved": "2026-12-23",
+            "osm": "node/10286512369",
+            "wikidata": "Q87268875"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "luanda-fortaleza-de-sao-pedro-da-barra": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/207272393",
+            "retrieved": "2026-12-23",
+            "osm": "way/207272393",
+            "wikidata": "Q9292748"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "luanda-ilha-de-luanda": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/530355732",
+            "retrieved": "2026-12-23",
+            "osm": "way/530355732",
+            "wikidata": "Q607494"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "luanda-baia-de-luanda": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/4477322468",
+            "retrieved": "2026-12-23",
+            "osm": "node/4477322468",
+            "wikidata": "Q9652103"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "luanda-praca-da-independencia": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/378923999",
+            "retrieved": "2026-12-23",
+            "osm": "way/378923999"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "luanda-mercado-de-sao-paulo": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/60152763",
+            "retrieved": "2026-12-23",
+            "osm": "way/60152763"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        }
+      }
+    },
+    "gaborone": {
+      "centre": {
+        "source": "https://www.wikidata.org/wiki/Q3919",
+        "retrieved": "2026-12-23",
+        "qid": "Q3919",
+        "label": "Gaborone",
+        "p625": [
+          -24.656944444444,
+          25.908611111111
+        ]
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-24.6569&longitude=25.9086&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-23",
+        "gridElevationM": 1006,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "capetown",
+        "factor": 0.932,
+        "note": "Cape Town's tiers scaled by the World Bank 2024 price level (PA.NUS.PRVT.PP / PA.NUS.FCRF): Botswana 5.31 / 13.56 = 0.3917 against South Africa 7.70 / 18.33 = 0.4202, factor 0.932. The anchor tiers are themselves planning estimates."
+      },
+      "sights": {
+        "gaborone-botswana-national-museum": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/93259552",
+            "retrieved": "2026-12-23",
+            "osm": "way/93259552"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "gaborone-three-dikgosi-monument": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/3746400791",
+            "retrieved": "2026-12-23",
+            "osm": "node/3746400791",
+            "wikidata": "Q7797448"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "gaborone-christ-the-king-cathedral": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/110676480",
+            "retrieved": "2026-12-23",
+            "osm": "way/110676480"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "gaborone-main-mall": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/109796456",
+            "retrieved": "2026-12-23",
+            "osm": "way/109796456"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "gaborone-national-botanical-garden": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/5844191686",
+            "retrieved": "2026-12-23",
+            "osm": "node/5844191686"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "gaborone-gaborone-game-reserve": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/relation/6621493",
+            "retrieved": "2026-12-23",
+            "osm": "relation/6621493"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "gaborone-kgale-hill": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/2395233813",
+            "retrieved": "2026-12-23",
+            "osm": "node/2395233813"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "gaborone-gaborone-dam": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/94231409",
+            "retrieved": "2026-12-23",
+            "osm": "way/94231409"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "gaborone-botswana-national-stadium": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/91704964",
+            "retrieved": "2026-12-23",
+            "osm": "way/91704964",
+            "wikidata": "Q894862"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "gaborone-maitisong": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/448606820",
+            "retrieved": "2026-12-23",
+            "osm": "way/448606820"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "gaborone-university-of-botswana": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/110020793",
+            "retrieved": "2026-12-23",
+            "osm": "way/110020793"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "gaborone-mokolodi-nature-reserve": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/relation/14434126",
+            "retrieved": "2026-12-23",
+            "osm": "relation/14434126"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "gaborone-game-city": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/relation/6190701",
+            "retrieved": "2026-12-23",
+            "osm": "relation/6190701"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "gaborone-national-library-service": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/605256082",
+            "retrieved": "2026-12-23",
+            "osm": "way/605256082"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "gaborone-parliament-building": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/91739116",
+            "retrieved": "2026-12-23",
+            "osm": "way/91739116"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        }
+      }
+    },
+    "suva": {
+      "centre": {
+        "source": "https://www.wikidata.org/wiki/Q38807",
+        "retrieved": "2026-12-23",
+        "qid": "Q38807",
+        "label": "Suva",
+        "p625": [
+          -18.126666666666665,
+          178.44
+        ]
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-18.1267&longitude=178.44&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-23",
+        "gridElevationM": 56,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "portlouis",
+        "factor": 0.952,
+        "note": "Port Louis's tiers scaled by the World Bank 2024 price level (PA.NUS.PRVT.PP / PA.NUS.FCRF): Fiji 0.9263 / 2.2683 = 0.4084 against Mauritius 19.92 / 46.41 = 0.4291, factor 0.952. The anchor tiers are themselves planning estimates."
+      },
+      "sights": {
+        "suva-fiji-museum": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/1309951782",
+            "retrieved": "2026-12-23",
+            "osm": "way/1309951782",
+            "wikidata": "Q2652153"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "suva-thurston-gardens": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/23706912",
+            "retrieved": "2026-12-23",
+            "osm": "way/23706912",
+            "wikidata": "Q4275602"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "suva-government-buildings": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/487133939",
+            "retrieved": "2026-12-23",
+            "osm": "way/487133939"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "suva-parliament-of-fiji": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/23811802",
+            "retrieved": "2026-12-23",
+            "osm": "way/23811802"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "suva-sacred-heart-cathedral": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/720329965",
+            "retrieved": "2026-12-23",
+            "osm": "way/720329965"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "suva-albert-park": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/23694508",
+            "retrieved": "2026-12-23",
+            "osm": "way/23694508",
+            "wikidata": "Q4710973"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "suva-anz-national-stadium": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/666132415",
+            "retrieved": "2026-12-23",
+            "osm": "way/666132415",
+            "wikidata": "Q998980"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "suva-suva-municipal-market": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/1201728724",
+            "retrieved": "2026-12-23",
+            "osm": "way/1201728724"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "suva-holy-trinity-anglican-cathedral": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/880268160",
+            "retrieved": "2026-12-23",
+            "osm": "way/880268160"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "suva-city-carnegie-library": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/614509783",
+            "retrieved": "2026-12-23",
+            "osm": "way/614509783"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "suva-suva-fiji-temple": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/453547039",
+            "retrieved": "2026-12-23",
+            "osm": "way/453547039",
+            "wikidata": "Q3845238"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "suva-royal-suva-yacht-club": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/895428384",
+            "retrieved": "2026-12-23",
+            "osm": "node/895428384"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "suva-university-of-the-south-pacific": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/505951085",
+            "retrieved": "2026-12-23",
+            "osm": "way/505951085"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "suva-mount-korobaba": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/4441061926",
+            "retrieved": "2026-12-23",
+            "osm": "node/4441061926"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "suva-suva-harbour": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/8413497064",
+            "retrieved": "2026-12-23",
+            "osm": "node/8413497064"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,347 @@
+[
+  {
+    "id": "suva",
+    "name": "Suva",
+    "aliases": [
+      "Fiji"
+    ],
+    "country": "Fiji",
+    "countryCode": "FJ",
+    "region": "oceania",
+    "lat": -18.1267,
+    "lon": 178.44,
+    "timezone": "Pacific/Fiji",
+    "currency": "FJD",
+    "languages": [
+      "English",
+      "Fijian",
+      "Fiji Hindi"
+    ],
+    "airport": "SUV",
+    "tagline": "Fiji's harbour capital: colonial-era civic buildings, markets and rainforest trails in the hills.",
+    "tags": [
+      "city",
+      "culture",
+      "history",
+      "nature",
+      "hiking",
+      "food",
+      "beach"
+    ],
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "climate": {
+      "avgHighC": [
+        29,
+        29,
+        29,
+        28,
+        27,
+        26,
+        25,
+        25,
+        26,
+        27,
+        28,
+        28
+      ],
+      "rainyDays": [
+        27,
+        26,
+        27,
+        23,
+        20,
+        17,
+        17,
+        18,
+        19,
+        22,
+        24,
+        26
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 39,
+        "food": 19,
+        "transport": 8,
+        "activities": 14
+      },
+      "mid": {
+        "stay": 107,
+        "food": 44,
+        "transport": 19,
+        "activities": 39
+      },
+      "luxury": {
+        "stay": 388,
+        "food": 117,
+        "transport": 58,
+        "activities": 117
+      }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "tips": [
+      "Suva is walkable but humid; plan outdoor sights for the morning and carry rain gear from November to April.",
+      "Taxis are metered and cheap; local buses leave from the station by the Municipal Market on Harris Road.",
+      "The Fiji Museum and Thurston Gardens share one compound; visit both, then walk Victoria Parade to Albert Park.",
+      "Use repellent in the hills and at the markets, and swim at Nukulau or the beaches rather than in the harbour."
+    ],
+    "pois": [
+      {
+        "id": "suva-fiji-museum",
+        "name": "Fiji Museum",
+        "lat": -18.1497,
+        "lon": 178.4257,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 9,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture",
+          "art"
+        ],
+        "neighborhood": "The Domain",
+        "blurb": "National museum in Thurston Gardens: Fijian war canoes, tapa cloth, pottery and the story of the 19th-century missionaries."
+      },
+      {
+        "id": "suva-thurston-gardens",
+        "name": "Thurston Gardens",
+        "lat": -18.149,
+        "lon": 178.4246,
+        "category": "nature",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "family"
+        ],
+        "neighborhood": "The Domain",
+        "blurb": "Botanical gardens around the museum, with palms, a clock tower and the old Suva cemetery."
+      },
+      {
+        "id": "suva-government-buildings",
+        "name": "Government Buildings",
+        "lat": -18.1456,
+        "lon": 178.4245,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history",
+          "city"
+        ],
+        "neighborhood": "The Domain",
+        "blurb": "Colonial-era government offices on Victoria Parade, a long white building with a clock tower and flagpole."
+      },
+      {
+        "id": "suva-parliament-of-fiji",
+        "name": "Parliament of Fiji",
+        "lat": -18.1579,
+        "lon": 178.4338,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Muanikau",
+        "blurb": "Modern parliament complex on Vuya Road, home to Fiji's unicameral Parliament."
+      },
+      {
+        "id": "suva-sacred-heart-cathedral",
+        "name": "Sacred Heart Cathedral",
+        "lat": -18.1398,
+        "lon": 178.4254,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Toorak",
+        "blurb": "Catholic cathedral on Pratt Street, a Grade A heritage building with a tall spire over the city centre."
+      },
+      {
+        "id": "suva-albert-park",
+        "name": "Albert Park",
+        "lat": -18.1473,
+        "lon": 178.4251,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "city",
+          "family",
+          "photography"
+        ],
+        "neighborhood": "The Domain",
+        "blurb": "Green sports ground by the harbour where cricket, rugby and national parades are held; a favourite evening walk."
+      },
+      {
+        "id": "suva-anz-national-stadium",
+        "name": "ANZ National Stadium",
+        "lat": -18.1502,
+        "lon": 178.4492,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "city",
+          "architecture"
+        ],
+        "neighborhood": "Laucala Bay",
+        "blurb": "Fiji's main stadium at Laucala Bay, home of rugby sevens and football internationals, formerly Buckhurst Park."
+      },
+      {
+        "id": "suva-suva-municipal-market",
+        "name": "Suva Municipal Market",
+        "lat": -18.136,
+        "lon": 178.4248,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "shopping",
+          "culture"
+        ],
+        "neighborhood": "Toorak",
+        "blurb": "Bustling produce market on Harris Road: tropical fruit, vegetables, kava, fish and flowers from around Fiji."
+      },
+      {
+        "id": "suva-holy-trinity-anglican-cathedral",
+        "name": "Holy Trinity Anglican Cathedral",
+        "lat": -18.1424,
+        "lon": 178.4245,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Toorak",
+        "blurb": "Anglican cathedral on MacArthur Street, seat of the Diocese of Polynesia, with a carved Fijian-style interior."
+      },
+      {
+        "id": "suva-city-carnegie-library",
+        "name": "Suva City Carnegie Library",
+        "lat": -18.1421,
+        "lon": 178.4231,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "culture"
+        ],
+        "neighborhood": "The Domain",
+        "blurb": "Carnegie library on Victoria Parade, a colonial landmark still in use as a public library."
+      },
+      {
+        "id": "suva-suva-fiji-temple",
+        "name": "Suva Fiji Temple",
+        "lat": -18.1197,
+        "lon": 178.4386,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "Samabula",
+        "blurb": "White spire of the Latter-day Saints temple on Lakeba Street, lit at night and a landmark from across the city."
+      },
+      {
+        "id": "suva-royal-suva-yacht-club",
+        "name": "Royal Suva Yacht Club",
+        "lat": -18.1224,
+        "lon": 178.43,
+        "category": "experience",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "romance",
+          "food",
+          "photography"
+        ],
+        "neighborhood": "Walu Bay",
+        "blurb": "Marina and clubhouse on Foster Road, the place for a sunset drink over the harbour and the boats."
+      },
+      {
+        "id": "suva-university-of-the-south-pacific",
+        "name": "University of the South Pacific",
+        "lat": -18.1505,
+        "lon": 178.4442,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "culture"
+        ],
+        "neighborhood": "Laucala Bay",
+        "blurb": "Regional university campus at Laucala Bay, with the Oceania Centre for Arts, Culture and Pacific Studies."
+      },
+      {
+        "id": "suva-mount-korobaba",
+        "name": "Mount Korobaba",
+        "lat": -18.0858,
+        "lon": 178.382,
+        "category": "nature",
+        "durationHours": 3,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "hiking",
+          "photography",
+          "nature"
+        ],
+        "neighborhood": "Laucala Beach",
+        "blurb": "Forested 360 m peak above the city; a steep two-hour trail climbs to views over Suva Harbour and the bay."
+      },
+      {
+        "id": "suva-suva-harbour",
+        "name": "Suva Harbour",
+        "lat": -18.1317,
+        "lon": 178.4101,
+        "category": "viewpoint",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "photography",
+          "city",
+          "nature"
+        ],
+        "neighborhood": "Walu Bay",
+        "blurb": "Natural harbour and bay at the mouth of the Waimanu, with shipping, yachts and sunset views from Foster Road."
+      }
+    ]
+  }
+]

@@ -1,0 +1,107 @@
+[
+  {
+    "id": "suva-fiji-museum",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/1309951782",
+    "note": "OpenStreetMap way 1309951782 \"Fiji Museum\" (tourism=museum, building=museum; OSM wikidata tag Q2652153) centre -18.14967, 178.42569, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "suva-thurston-gardens",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/23706912",
+    "note": "OpenStreetMap way 23706912 \"Thurston Gardens\" (leisure=park; OSM wikidata tag Q4275602) centre -18.14901, 178.42465, about 5 m from the file point; within the 1000 m tolerance for an area (garden). The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "suva-government-buildings",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/487133939",
+    "note": "OpenStreetMap way 487133939 \"Government Buildings\" (building=government) centre -18.14557, 178.42455, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "suva-parliament-of-fiji",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/23811802",
+    "note": "OpenStreetMap way 23811802 \"Parliament\" (office=government, government=legislative) centre -18.15789, 178.43382, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "suva-sacred-heart-cathedral",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/720329965",
+    "note": "OpenStreetMap way 720329965 \"Sacred Heart Cathedral\" (amenity=place_of_worship, building=cathedral, denomination=catholic, religion=christian) centre -18.13982, 178.42538, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "suva-albert-park",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/23694508",
+    "note": "OpenStreetMap way 23694508 \"Albert Park\" (leisure=sports_centre; OSM wikidata tag Q4710973) centre -18.14730, 178.42506, about 4 m from the file point; within the 1000 m tolerance for an area (park). The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "suva-anz-national-stadium",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/666132415",
+    "note": "OpenStreetMap way 666132415 \"ANZ National Stadium\" (leisure=stadium; OSM wikidata tag Q998980) centre -18.15015, 178.44920, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "suva-suva-municipal-market",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/1201728724",
+    "note": "OpenStreetMap way 1201728724 \"Suva Market\" (amenity=marketplace) centre -18.13598, 178.42482, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "suva-holy-trinity-anglican-cathedral",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/880268160",
+    "note": "OpenStreetMap way 880268160 \"Holy Trinity Anglican Cathedral\" (amenity=place_of_worship, building=cathedral, denomination=anglican, religion=christian) centre -18.14243, 178.42453, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "suva-city-carnegie-library",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/614509783",
+    "note": "OpenStreetMap way 614509783 \"Suva City Carnegie Library\" (amenity=library, building=yes) centre -18.14215, 178.42315, about 7 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "suva-suva-fiji-temple",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/453547039",
+    "note": "OpenStreetMap way 453547039 \"Suva Fiji Temple\" (building=temple, denomination=latter_day_saints, religion=christian; OSM wikidata tag Q3845238) centre -18.11968, 178.43858, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "suva-royal-suva-yacht-club",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/895428384",
+    "note": "OpenStreetMap node 895428384 \"Royal Suva Yacht Club\" (leisure=marina) at -18.12239, 178.42998, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "suva-university-of-the-south-pacific",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/505951085",
+    "note": "OpenStreetMap way 505951085 \"University of the South Pacific\" (amenity=university) centre -18.15052, 178.44420, about 2 m from the file point; within the 1000 m tolerance for an area (campus). The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "suva-mount-korobaba",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/4441061926",
+    "note": "OpenStreetMap node 4441061926 \"Mount Korobaba\" (natural=peak, ele=360) at -18.08575, 178.38202, about 6 m from the file point; within the 1000 m tolerance for an area (hill). The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "suva-suva-harbour",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/8413497064",
+    "note": "OpenStreetMap node 8413497064 \"Suva Harbour\" (natural=bay) at -18.13171, 178.41008, about 3 m from the file point; within the 3 km tolerance for a large area (bay). The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  }
+]
