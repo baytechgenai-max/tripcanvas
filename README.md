@@ -231,7 +231,7 @@ been recorded in a real host yet. [MP4](docs/screenshots/demo-clip.mp4); remake 
 
 
 The travel side is honest about its size: 175 cities and 2438 sights, of which 2360 are checked
-against a source, and all 117 of its train connections timed from a published journey time; the
+against a source, and all 120 of its train connections timed from a published journey time; the
 rest are estimates (see [About the data](#about-the-data)).
 
 ### Why plan a trip with it
@@ -565,10 +565,11 @@ Be aware of what this dataset is:
 - The Swiss cities added on 2026-12-22 (Zurich, Lucerne, Bern, Interlaken, Geneva) and the four that followed (Basel, Lausanne, Lugano, Zermatt) are sourced the same way
   ([data/sources/](data/sources/2026-12-22-r19-swiss.json), [log](logs/2026-12-22-r19-swiss.md); [data/sources/](data/sources/2026-12-22-r19-swiss2.json), [log](logs/2026-12-22-r19-swiss2.md)); 42 of their 125 sight prices are estimates.
 - Moscow, the first city of Russia, was added on 2026-12-22 ([data/sources/](data/sources/2026-12-22-r21-cities.json), [log](logs/2026-12-22-r21-cities.md)): its centre and every sight's coordinates come from Wikidata P625 of the item linked to the English Wikipedia article, its climate from Open-Meteo ERA5, and its daily costs are Belgrade's tiers scaled by the World Bank 2024 price level; all 16 sight prices are estimates or free public places.
-- Train times come from a small graph of direct services. All 117 of its links take the fastest
+- Train times come from a small graph of direct services. All 120 of its links take the fastest
   regular service's time from a published source (Wikivoyage, Wikipedia or Seat61, at a recorded
   page revision or date, or, for the Swiss links no guide times, the official Swiss timetable
-  for a weekday in 2027, and for Taiwan and Hong Kong the English Wikivoyage pages and Seat61:
+  for a weekday in 2027, for Taiwan and Hong Kong the English Wikivoyage pages and Seat61, and for
+  India the English Wikipedia articles on the Rajdhani, Vande Bharat and Superfast Express trains:
   [data/sources/](data/sources/2026-12-21-rail.json)); Madrid-Lisbon has no
   through train, so it is a rail trip with changes via Badajoz. A guide or an encyclopedia is not an operator's timetable: the times are good
   enough to choose between a train and a flight, not to catch a train.

@@ -12,11 +12,12 @@
   "Fourth pass (r19, 2026-12-22): thirteen links added with the first Swiss cities, Zurich, Lucerne, Bern, Interlaken and Geneva. The six international ones (Paris-Zurich, Paris-Geneva, Milan-Zurich, Munich-Zurich, Frankfurt-Zurich, Vienna-Zurich) and Zurich-Geneva and Bern-Interlaken are sourced as before, from Seat61 (pages current for 2027) or English Wikivoyage at the stated revision. For the other five Swiss links (Zurich-Bern, Zurich-Lucerne, Bern-Geneva, Bern-Lucerne, Lucerne-Interlaken) no guide or encyclopedia states a time, so the source is the timetable itself: the fastest direct train in the official Swiss timetable for Tuesday 12 January 2027, as returned by transport.opendata.ch (Opendata.ch), a public API that serves that timetable through search.ch (kind: timetable query; the URL is the exact request, the quote the train, departure and arrival it returned). It is a timetable, not SBB's own page; a weekday in January can carry engineering works (see Milan-Zurich), so the same query is listed beside the guide figures as a cross-check where it returned a direct train.",
   "Fifth pass (r19, 2026-12-22): twenty-five links added with the second Swiss cities Basel, Lausanne, Lugano and Zermatt and the Visp hub. The Swiss domestic and cross-border links (Basle hub links to Zurich, Bern, Lucerne, Interlaken, Lausanne and Lugano; Lausanne-Geneva and Lausanne-Bern; Zurich-Lausanne; Zurich-Interlaken and Geneva-Lucerne direct; Zurich-Lugano and Lucerne-Lugano; Lugano-Milan; Zermatt-Visp and Visp to Bern, Basel, Zurich and Geneva) are timed from the 2027 Swiss timetable as before: the fastest direct train on Tuesday 12 January 2027 via transport.opendata.ch (kind: timetable query, exact request cited). Paris-Basel, Paris-Lausanne, Frankfurt-Basel, Milan-Basel and Milan-Geneva are from Seat61's pages current for 2027 (Milan-Geneva derived from the stated 17:09 departure and 21:31 arrival); Milan-Bern from English Wikivoyage (Switzerland, revision 5449851). For Milan-Geneva and Milan-Bern the timetable query on 12 January, 19 January and 9 February 2027 found no direct train; the guide statements are kept and the disagreement is recorded. Zurich-Interlaken (direct IC 81) and Geneva-Lucerne (direct IR 15) were added so those trips no longer route through Bern with the 45-minute change allowance.",
   "Sixth pass (r21, 2026-12-22): the four links that the Seat61 pass of 2026-12-21 had timed (Hamburg-Amsterdam, Madrid-Lisbon, Verona-Florence, Verona-Rome) were checked against the operators' own websites, read with curl on 2026-12-22. NS International states Amsterdam-Hamburg 5.15 hours (5 h 15 min), Trenitalia's Frecciarossa pages state minimum travel times of 1 h 31 min from Verona to Florence and 3 h 18 min from Verona to Rome, and Italo's route pages state 1 h 32 min and 3 h 10 min. These are listed per link under operatorStatements (operator: true). Every one is within the 15-minute-or-10% match tolerance of the link's hours, so no link changed. Madrid-Lisbon: Renfe's site returned HTTP 403 (Akamai access denied) and cp.pt did not resolve or connect from this machine on 2026-12-22; no operator timetable could be read, so the Seat61 2027 derived figure stands and the attempt is recorded under operatorCheck. All 109 links remain sourced.",
-  "Seventh pass (r21, 2026-12-22): eight links added with Taiwan and Hong Kong. Taiwan: Taipei to Kaohsiung, Taichung, Tainan and Hualien and Tainan-Kaohsiung, from the English Wikivoyage pages of Taiwan, Kaohsiung, Taichung, Tainan, Hualien and Rail travel in Taiwan at the stated revisions, with Seat61's Taiwan page (last updated 18 April 2026) as a cross-check on Taipei-Kaohsiung (1h40 limited-stop). Only Taipei is a Taiwan destination in the dataset so far, so Taichung, Tainan, Kaohsiung and Hualien are hubs on the graph (like Tsuruga and Visp) until cities there are added. Hong Kong: Hong Kong (West Kowloon) to Beijing and Shanghai, the daytime High Speed Rail trains, from the English Wikivoyage Hong Kong page (8 hr 10 min and 8½ hr) and the Shanghai page (about 8 hours, G99/G100); Hong Kong joins the mainland China network in RAIL_NETWORK. The English Wikipedia API was unreachable from the build machine on 2026-12-22, so these eight rest on Wikivoyage and Seat61 only."
+  "Seventh pass (r21, 2026-12-22): eight links added with Taiwan and Hong Kong. Taiwan: Taipei to Kaohsiung, Taichung, Tainan and Hualien and Tainan-Kaohsiung, from the English Wikivoyage pages of Taiwan, Kaohsiung, Taichung, Tainan, Hualien and Rail travel in Taiwan at the stated revisions, with Seat61's Taiwan page (last updated 18 April 2026) as a cross-check on Taipei-Kaohsiung (1h40 limited-stop). Only Taipei is a Taiwan destination in the dataset so far, so Taichung, Tainan, Kaohsiung and Hualien are hubs on the graph (like Tsuruga and Visp) until cities there are added. Hong Kong: Hong Kong (West Kowloon) to Beijing and Shanghai, the daytime High Speed Rail trains, from the English Wikivoyage Hong Kong page (8 hr 10 min and 8½ hr) and the Shanghai page (about 8 hours, G99/G100); Hong Kong joins the mainland China network in RAIL_NETWORK. The English Wikipedia API was unreachable from the build machine on 2026-12-22, so these eight rest on Wikivoyage and Seat61 only.",
+  "Eighth pass (r22, 2026-12-23): three links added with India, the first rail graph there (Mumbai and Jaipur are the destinations; New Delhi is a hub until Delhi is a destination). Sourced from English Wikipedia read as wikitext through the MediaWiki API on 2026-12-23, at the stated revisions: Mumbai-Jaipur on the 12955/12956 Mumbai Central-Jaipur Superfast Express (16 h 55 min), Mumbai-New Delhi on the 12951/12952 Tejas Rajdhani Express (15 h 32 min), and New Delhi-Jaipur on the 20977 Ajmer-Chandigarh Vande Bharat (3 h 32 min, from the New Delhi-Jaipur main line article; the article marks that sentence citation needed, so it is cross-checked against Wikivoyage Jaipur's Shatabdi 06:05-10:30, 4 h 25 min, and Wikivoyage Delhi's 'about 4 hours', both recorded as slower statements). Indian Railways' long-distance trains are slow next to flights, so Mumbai-Jaipur (17.4 h door to door) and Mumbai-New Delhi (16 h) are beyond the 12-hour train limit and are not offered beside the flight; only Delhi-Jaipur is a same-day train."
  ],
  "summary": {
-  "links": 117,
-  "matches": 113,
+  "links": 120,
+  "matches": 116,
   "corrected": 4,
   "unverified": 0
  },
@@ -2588,6 +2589,97 @@
     }
    ],
    "note": "Tainan is a hub, not a destination yet: TRA Tainan to Kaohsiung"
+  },
+  {
+   "from": "mumbai",
+   "to": "jaipur",
+   "hours": 16.9,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/Mumbai_Central%E2%80%93Jaipur_Superfast_Express",
+    "revision": 1392387952,
+    "revisionTime": "2026-12-19T14:27:28Z",
+    "retrieved": "2026-12-23",
+    "quote": "It covers a distance of 1162 km in 16 hours and 55 minutes with an average speed of 70 km/h (with halts) in the both directions, with a maximum speed of 130 km/h.",
+    "hours": 16.92
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mumbai_Central%E2%80%93Jaipur_Superfast_Express",
+     "revision": 1392387952,
+     "revisionTime": "2026-12-19T14:27:28Z",
+     "retrieved": "2026-12-23",
+     "quote": "It leaves Mumbai Central at 19:05, and arrives at Jaipur the next day at 12:00.",
+     "hours": 16.92,
+     "disagrees": false,
+     "note": "the published schedule, 16 h 55 min; agrees"
+    }
+   ],
+   "note": "12955/12956 Mumbai Central-Jaipur Superfast Express, the fastest direct train between the two cities (Wikipedia: 'It was the first direct train between these two cities. It is the fastest train under Superfast category of trains; which is running between Mumbai and Jaipur.'). At 17.4 h door to door it is beyond the 12-hour train limit, so a Mumbai-Jaipur trip flies by default and is not offered a train alternative"
+  },
+  {
+   "from": "mumbai",
+   "to": "delhi",
+   "hours": 15.5,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/Mumbai_Central%E2%80%93New_Delhi_Tejas_Rajdhani_Express",
+    "revision": 1388283675,
+    "revisionTime": "2026-11-27T11:57:59Z",
+    "retrieved": "2026-12-23",
+    "quote": "It covers almost 1,400 km in 15 hours and 32 minutes.",
+    "hours": 15.53
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mumbai_Central%E2%80%93New_Delhi_Tejas_Rajdhani_Express",
+     "revision": 1388283675,
+     "revisionTime": "2026-11-27T11:57:59Z",
+     "retrieved": "2026-12-23",
+     "quote": "The 12951 Mumbai Central - New Delhi Tejas Rajdhani Express daily departs from Mumbai Central Railway Station at 17:00 hrs and arrives in New Delhi on the next day at 08:32 hrs.",
+     "hours": 15.53,
+     "disagrees": false,
+     "note": "the published schedule, 15 h 32 min; agrees"
+    }
+   ],
+   "note": "12951/12952 Mumbai Central-New Delhi Tejas Rajdhani Express (the fastest Rajdhani; infobox journey time 15 hours 32 minutes). New Delhi is a hub, not a destination yet: New Delhi (NDLS)"
+  },
+  {
+   "from": "delhi",
+   "to": "jaipur",
+   "hours": 3.5,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/New_Delhi%E2%80%93Jaipur_main_line",
+    "revision": 1373519982,
+    "revisionTime": "2026-09-06T12:35:43Z",
+    "retrieved": "2026-12-23",
+    "quote": "There are about 30 trains connecting Delhi to Jaipur, fastest one, CDG – AII Vande Bharat taking 3 hours 32 minutes. and ADI – SJ Rajdhani taking 3 hours 50 minutes.",
+    "hours": 3.53
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Jaipur",
+     "revision": 5463114,
+     "revisionTime": "2026-12-18T04:19:49Z",
+     "retrieved": "2026-12-23",
+     "quote": "The Shatabdi Express train departs New Delhi station at 06:05 and reaches Jaipur at 10:30AM.",
+     "hours": 4.42,
+     "disagrees": true,
+     "note": "the Shatabdi Express from New Delhi, 4 h 25 min: slower than the Vande Bharat the source figure comes from"
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/Delhi",
+     "revision": 5436932,
+     "revisionTime": "2026-11-21T19:21:00Z",
+     "retrieved": "2026-12-23",
+     "quote": "As of 2026, the fastest trains make the journey to Jaipur in about 4 hours.",
+     "hours": 4.0,
+     "disagrees": true,
+     "note": "a rounded 'about 4 hours'; the Vande Bharat's 3 h 32 min is faster"
+    }
+   ],
+   "note": "20977/20978 Ajmer-Chandigarh Vande Bharat (CDG-AII) over Delhi: 3 h 32 min, the fastest of about 30 Delhi-Jaipur trains per the source article (whose sentence is marked citation needed); New Delhi is a hub, not a destination yet. 4.0 h door to door by train, inside the 7-hour train-leads threshold"
   }
  ]
 }

@@ -23,7 +23,10 @@
 // cross-border links from the 2027 timetable, Paris/Frankfurt/Milan links from Seat61 (2027) and the
 // Milan-Bern link from Wikivoyage (Switzerland). Eight more came on 2026-12-22 with Taiwan and
 // Hong Kong: Taipei to Kaohsiung, Taichung, Tainan and Hualien (THSR and TRA) from Wikivoyage and
-// Seat61, and Hong Kong's High Speed Rail to Beijing and Shanghai from Wikivoyage (Hong Kong). A travel guide or an
+// Seat61, and Hong Kong's High Speed Rail to Beijing and Shanghai from Wikivoyage (Hong Kong). Three
+// more came on 2026-12-23 with India (the first links there): Mumbai-Jaipur on the 12955/12956
+// Superfast Express, Mumbai-New Delhi on the 12951/12952 Tejas Rajdhani and New Delhi-Jaipur on the
+// 20977 Vande Bharat, from English Wikipedia; New Delhi is a hub until Delhi is a destination. A travel guide or an
 // encyclopedia is not an operator timetable and some statements are years old, so read a sourced
 // time as "agrees with a citable statement", not as today's timetable. Change a link only with a
 // source, and update the record (backend/test/rail.test.ts holds the two in step; see
@@ -45,6 +48,7 @@ export const RAIL_NETWORK: Readonly<Record<string, string>> = {
   CN: 'china',
   HK: 'china', // West Kowloon High Speed Rail runs through to the mainland network
   TW: 'taiwan',
+  IN: 'india',
   ...Object.fromEntries(['FR', 'GB', 'NL', 'BE', 'DE', 'CH', 'ES', 'PT', 'IT', 'CZ', 'AT', 'HU', 'DK', 'SE', 'NO', 'SI'].map((c) => [c, 'europe'])),
 };
 
@@ -84,6 +88,10 @@ export const RAIL_NODES: Readonly<Record<string, LatLon>> = {
   'hong-kong': { lat: 22.3036, lon: 114.165 }, // West Kowloon Station (High Speed Rail)
   beijing: { lat: 39.9042, lon: 116.4074 },
   shanghai: { lat: 31.2304, lon: 121.4737 },
+  // India: Mumbai and Jaipur are destinations; New Delhi is a hub (not a destination yet)
+  mumbai: { lat: 18.9696, lon: 72.8194 }, // Mumbai Central (MMCT)
+  jaipur: { lat: 26.9196, lon: 75.7878 }, // Jaipur Junction (JP)
+  delhi: { lat: 28.643, lon: 77.2197 }, // hub: New Delhi (NDLS)
   // Europe: destinations
   london: { lat: 51.5074, lon: -0.1278 },
   edinburgh: { lat: 55.9533, lon: -3.1883 },
@@ -159,6 +167,10 @@ export const RAIL_LINKS: ReadonlyArray<readonly [string, string, number]> = [
   ['taipei', 'tainan', 1.8],
   ['taipei', 'hualien', 2],
   ['tainan', 'kaohsiung', 0.5],
+  // India (r22): the Mumbai Central-Jaipur Superfast, the Mumbai-New Delhi Rajdhani and the Delhi-Jaipur Vande Bharat
+  ['mumbai', 'jaipur', 16.9], // 12955/12956 Superfast Express, 16 h 55 min (Wikipedia)
+  ['mumbai', 'delhi', 15.5], // 12951/12952 Tejas Rajdhani, 15 h 32 min (Wikipedia)
+  ['delhi', 'jaipur', 3.5], // 20977 Vande Bharat, 3 h 32 min (Wikipedia, New Delhi-Jaipur main line)
   // Britain and the Channel Tunnel
   ['edinburgh', 'london', 4.4],
   ['london', 'paris', 2.3],

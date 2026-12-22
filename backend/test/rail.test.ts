@@ -62,6 +62,9 @@ test('time on the rails matches approximate timetables for direct and connecting
     ['tainan', 'kaohsiung', 0.5, []], // TRA about 30 min (Wikivoyage, Kaohsiung)
     ['hong-kong', 'beijing', 8.2, []], // G79/G80 daytime trains, 8 h 10 min (Wikivoyage, Hong Kong)
     ['hong-kong', 'shanghai', 8.5, []], // G99/G100 daytime trains, 8.5 h (Wikivoyage, Hong Kong)
+    ['mumbai', 'jaipur', 16.9, []], // 12955/12956 Superfast Express, 16 h 55 min (Wikipedia)
+    ['mumbai', 'delhi', 15.5, []], // 12951/12952 Tejas Rajdhani, 15 h 32 min (Wikipedia)
+    ['delhi', 'jaipur', 3.5, []], // 20977 Vande Bharat, 3 h 32 min (Wikipedia, New Delhi-Jaipur main line)
   ];
   for (const [a, b, hours, via] of reference) {
     const r = railRoute(a, b)!;
@@ -167,7 +170,7 @@ test('a train-mode arrival day is timed by the train, not by the flight it repla
 // timetable"); this test only keeps the graph's shape sane.
 test('the rail graph is sane: links positive, listed once, symmetric, inside one network, each network connected', () => {
   // Hubs are not destinations, so their country is given here; destination nodes use the dataset's.
-  const HUB_COUNTRY: Record<string, string> = { verona: 'IT', frankfurt: 'DE', hamburg: 'DE', vigo: 'ES', tsuruga: 'JP', visp: 'CH', taichung: 'TW', tainan: 'TW', kaohsiung: 'TW', hualien: 'TW' };
+  const HUB_COUNTRY: Record<string, string> = { verona: 'IT', frankfurt: 'DE', hamburg: 'DE', vigo: 'ES', tsuruga: 'JP', visp: 'CH', taichung: 'TW', tainan: 'TW', kaohsiung: 'TW', hualien: 'TW', delhi: 'IN' };
   const country = new Map(allDestinations().map((d) => [d.id, d.countryCode]));
   const networkOf = (id: string): string => {
     const cc = country.get(id) ?? HUB_COUNTRY[id];
@@ -276,6 +279,35 @@ test('Taiwan and Hong Kong are on the rail graph: THSR and TRA from Taipei, High
   assert.equal(shanghai.via, undefined, 'a direct G99/G100');
   // Taiwan is still its own network: no train across the Taiwan Strait.
   assert.equal(trainTrip({ id: 'taipei', countryCode: 'TW' }, { id: 'shanghai', countryCode: 'CN' }, 680), undefined);
+});
+
+test('India is on the rail graph: Rajdhani and Vande Bharat links from Mumbai and Jaipur, with New Delhi as a hub', () => {
+  // Mumbai and Jaipur are the Indian destinations; New Delhi is a hub on the graph (not a destination
+  // yet), so the network is Mumbai-Jaipur direct, Mumbai-New Delhi and New Delhi-Jaipur.
+  assert.equal(RAIL_NETWORK.IN, 'india');
+  const mj = railRoute('mumbai', 'jaipur')!;
+  assert.equal(mj.hours, 16.9);
+  assert.equal(mj.verified, true);
+  assert.deepEqual(mj.via, [], 'the direct 12955/12956 takes 16.9 h; via New Delhi is 15.5 + 0.75 + 3.5 = 19.75 h');
+  assert.equal(railRoute('mumbai', 'delhi')!.hours, 15.5);
+  assert.equal(railRoute('delhi', 'jaipur')!.hours, 3.5);
+  // New Delhi-Jaipur is a same-day train: 4.0 h door to door, inside the 7-hour threshold that leads by train.
+  const dj = trainTrip({ id: 'delhi', countryCode: 'IN' }, { id: 'jaipur', countryCode: 'IN' }, 240)!;
+  assert.equal(dj.hours, 4);
+  assert.equal(dj.timetabled, true);
+  // Mumbai-Jaipur and Mumbai-New Delhi are long: 17.4 h and 16 h door to door, beyond the 12-hour limit,
+  // so a trip flies by default, is offered no train, and asked for the train warns instead of booking one.
+  const mjTrip = planTrip({ destinations: ['Mumbai', 'Jaipur'], days: 6 });
+  assert.equal(mjTrip.legs[0].mode, 'flight');
+  assert.equal(mjTrip.legs[0].alternatives, undefined, 'a 17.4 h train is not offered beside a flight');
+  const mjRail = planTrip({ destinations: ['Mumbai', 'Jaipur'], days: 6, travelMode: 'train' });
+  assert.equal(mjRail.legs[0].mode, 'flight');
+  assert.ok(mjRail.warnings.some((w) => w.startsWith('No practical train for Mumbai to Jaipur')));
+  // The Rajdhani leg itself is the sourced 15.5 h, so Mumbai-New Delhi is 16 h door to door, also beyond 12 h.
+  const md = railRoute('mumbai', 'delhi')!;
+  assert.ok(md.hours + STATION_HOURS > TRAIN_MAX_HOURS, `Mumbai-New Delhi ${md.hours + STATION_HOURS} h door to door`);
+  // India is its own network: no train to China or anywhere else.
+  assert.equal(trainTrip({ id: 'mumbai', countryCode: 'IN' }, { id: 'shanghai', countryCode: 'CN' }, 4500), undefined);
 });
 
 test('a route is verified only when every service on it has a source', () => {
