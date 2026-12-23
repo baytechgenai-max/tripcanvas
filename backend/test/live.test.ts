@@ -233,8 +233,12 @@ test('offline or slow services: the plan still comes back and says what is unava
   const hang: FetchLike = (_url, init) =>
     new Promise((_, reject) => init?.signal?.addEventListener('abort', () => reject(init.signal!.reason)));
   const started = Date.now();
+  // Dates relative to the real clock (the adapter is given Date.now here), so the trips stay inside
+  // the 16-day forecast horizon on any day the suite runs: a fixed 2026-12-22 fell into the past
+  // and the adapter rightly asked the archive host instead of the forecast host.
+  const dayFromNow = (n: number) => new Date(started + n * 86_400_000).toISOString().slice(0, 10);
   const { plan, close } = await connect(['weather', 'fx'], { fetch: hang, log: [] }, 60, Date.now);
-  const { text, trip } = await plan({ destinations: ['Tokyo', 'Kyoto', 'Osaka'], days: 7, startDate: '2026-12-22' });
+  const { text, trip } = await plan({ destinations: ['Tokyo', 'Kyoto', 'Osaka'], days: 7, startDate: dayFromNow(2) });
   assert.ok(Date.now() - started < 3000, 'the timeout bounds the wait');
   assert.equal(trip.totalDays, 7, 'the offline plan is whole');
   assert.equal(trip.live!.weather!.status, 'unavailable');
@@ -245,7 +249,7 @@ test('offline or slow services: the plan still comes back and says what is unava
   assert.match(text, /Live exchange rates \(unavailable; European Central Bank reference rates, via Frankfurter, https:\/\/frankfurter\.dev\/\):\n- api\.frankfurter\.dev did not answer/);
   // Within the minute after a failure the service is not asked again: the answer is immediate.
   const again = Date.now();
-  const second = await plan({ destinations: ['Kyoto'], days: 2, startDate: '2026-12-28' });
+  const second = await plan({ destinations: ['Kyoto'], days: 2, startDate: dayFromNow(10) });
   assert.ok(Date.now() - again < 1000);
   assert.match(second.trip.live!.weather!.cities[0]!.note!, /did not answer a moment ago/);
   await close();
