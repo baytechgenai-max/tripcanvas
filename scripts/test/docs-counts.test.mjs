@@ -107,6 +107,31 @@ test('the STATUS Data row quotes the current counts', () => {
   assert.match(status, new RegExp(`, ${unconfirmed} still unconfirmed with the reason in each record`), 'the Data row quotes the unconfirmed count');
 });
 
+test('the STATUS feature notes, Known gaps and CHANGELOG quote the current counts', () => {
+  const status = read('STATUS.md');
+  // The MCP surface note is the line every tool result ends with; it had been left at 1118 of 1139
+  // sights and 59 of 59 train connections long after the dataset and the graph grew.
+  assert.match(
+    status,
+    new RegExp(`\\("${verified} of ${sights} sights and ${rail.verified} of ${rail.total} train connections are checked against a published source`),
+    'STATUS MCP surface quotes the current data note',
+  );
+  // Known gaps 3: the graph total, and the links still on guide/encyclopedia times (all but the four
+  // former gaps, which were checked against the operators' sites; Madrid-Lisbon has no operator figure).
+  assert.match(status, new RegExp(`Rail durations: ${rail.total} of ${rail.total} sourced`), 'Known gaps quotes the current rail total');
+  assert.match(status, new RegExp(`grown to ${rail.total} links`), 'Known gaps quotes the grown graph');
+  assert.match(status, new RegExp(`other ${rail.total - 4} links`), 'Known gaps counts the links still on guide/encyclopedia times');
+  // The web demo splits the dataset into one chunk per country, so the Web demo row's chunk count is
+  // the country count (it had been left at the 91 countries of round 17).
+  assert.match(status, new RegExp(`other countries' data \\(${countries} chunks, `), 'the Web demo row quotes the current chunk count');
+  // CHANGELOG quotes the same data note when it describes what every tool result ends with.
+  assert.match(
+    read('CHANGELOG.md'),
+    new RegExp(`"${verified} of ${sights} sights and\\s+${rail.verified} of\\s+${rail.total} train connections are checked against a published source`),
+    'CHANGELOG quotes the current data note',
+  );
+});
+
 test('web-demo-check waits for the current data note', () => {
   assert.match(read('scripts/web-demo-check.mjs'), new RegExp(`/${verified} of ${sights} sights/`));
 });
