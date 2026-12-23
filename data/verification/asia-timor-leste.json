@@ -1,0 +1,107 @@
+[
+ {
+  "id": "dili-se-catedral-de-dili",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/way/154331114",
+  "note": "OpenStreetMap way 154331114 \"Igreza Catedral da Imaculada Conceição (Díli)\" (amenity=place_of_worship, building=detached, denomination=catholic, religion=christian, addr:street=Rua de Tuana-Laran, wikipedia=pt:Catedral da Imaculada Conceição (Díli); OSM wikidata tag Q1736176) centre -8.55832, 125.56782, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "dili-igreja-de-santo-antonio-de-motael",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/way/151419353",
+  "note": "OpenStreetMap way 151419353 \"Igreja de Santo António de Motael\" (name:en=Motael Church, amenity=place_of_worship, building=church, denomination=catholic, religion=christian, wikipedia=pt:Igreja de Santo António de Motael; OSM wikidata tag Q4120850) centre -8.55100, 125.57061, about 1 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "dili-pura-girinatha",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/way/1188788805",
+  "note": "OpenStreetMap way 1188788805 \"Pura Girinatha\" (amenity=place_of_worship, building=yes, religion=hindu, wikipedia=en:Pura Girinatha; OSM wikidata tag Q21540492) centre -8.56494, 125.59566, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "dili-mesquita-an-nur",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/relation/2242092",
+  "note": "OpenStreetMap relation 2242092 \"Mesquita An-Nur\" (amenity=place_of_worship, building=mosque, denomination=sunni, religion=muslim; OSM wikidata tag Q15051400) centre -8.54975, 125.56016, about 7 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "dili-cina-maromak",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/node/5384849021",
+  "note": "OpenStreetMap node 5384849021 \"Cina Maromak\" (name:en=Chinese Temple of Dili, amenity=place_of_worship, religion=chinese_folk, start_date=1928, wikipedia=en:Chinese Temple of Dili; OSM wikidata tag Q21116016) at -8.55529, 125.58057, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "dili-resistance-archive-museum",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/node/11664509259",
+  "note": "OpenStreetMap node 11664509259 \"Museum Resistensia de Timor-Leste\" (tourism=museum, opening_hours=Mo-Sa 08:30-17:00, addr:street=Av. Cidade de Lisboa) at -8.55562, 125.57756, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "dili-centro-nacional-chega",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/way/1001291983",
+  "note": "OpenStreetMap way 1001291983 \"Centro Nacional Chega\" (tourism=museum, building=yes, opening_hours=Mo-Fr 09:00-12:00, 14:00-17:00, addr:street=Estrada de Balide) centre -8.56537, 125.57771, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "dili-palacio-de-lahane",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/way/166301201",
+  "note": "OpenStreetMap way 166301201 \"Palácio de Lahane\" (historic=building, building=yes, wikipedia=pt:Palácio de Lahane; OSM wikidata tag Q2048499) centre -8.57430, 125.58445, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "dili-harbor-lighthouse",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/way/999353312",
+  "note": "OpenStreetMap way 999353312 \"Farol do Porto de Díli\" (name:en=Dili Harbor Lighthouse, historic=yes, man_made=lighthouse, building=yes, start_date=1896, height=19, wikipedia=en:Dili Harbor Lighthouse; OSM wikidata tag Q10280196) centre -8.54832, 125.56876, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "dili-tais-market",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/way/169377633",
+  "note": "OpenStreetMap way 169377633 \"Mercado Tais\" (name:en=Tais Market, amenity=marketplace, building=yes, opening_hours=Mo-Fr 08:30-20:00, operator=Empresa) centre -8.55507, 125.57003, about 4 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "dili-taibesi-market",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/way/515973625",
+  "note": "OpenStreetMap way 515973625 \"Mercado Taibesi\" (name:en=Taibesi Market, amenity=marketplace, building=yes, opening_hours=00:00-24:00, addr:street=Rua de Taibessi) centre -8.56905, 125.59416, about 7 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "dili-santa-cruz-monument",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/node/2595285979",
+  "note": "OpenStreetMap node 2595285979 \"Monumento ao Massacre de Santa Cruz\" (historic=monument) at -8.55091, 125.57142, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "dili-cristo-rei-de-dili",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/node/503791961",
+  "note": "OpenStreetMap node 503791961 \"Cristo Rei de Dili\" (name:en=Cristo Rei of Dili, tourism=artwork, artwork_type=statue, start_date=1996-10-15, height=27, wikipedia=pt:Cristo Rei de Díli; OSM wikidata tag Q680813) at -8.52070, 125.60814, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "dili-dolok-oan-beach",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/node/7371972885",
+  "note": "OpenStreetMap node 7371972885 \"Dolok Oan Beach\" (tourism=attraction) at -8.52132, 125.61155, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "dili-dili-rock-dive-site",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/node/5352213621",
+  "note": "OpenStreetMap node 5352213621 \"Dili Rock Dive Site\" (tourism=attraction) at -8.55653, 125.49920, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+ }
+]

@@ -1,0 +1,337 @@
+[
+ {
+  "id": "dili",
+  "name": "Dili",
+  "aliases": [
+   "Timor-Leste",
+   "East Timor"
+  ],
+  "country": "Timor-Leste",
+  "countryCode": "TL",
+  "region": "asia",
+  "lat": -8.5536,
+  "lon": 125.5783,
+  "timezone": "Asia/Dili",
+  "currency": "USD",
+  "languages": [
+   "Tetum",
+   "Portuguese"
+  ],
+  "airport": "DIL",
+  "tagline": "Timor-Leste's seaside capital: a relaxed waterfront, resistance history and reefs.",
+  "tags": [
+   "city",
+   "culture",
+   "history",
+   "beach",
+   "food",
+   "nature"
+  ],
+  "bestMonths": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "climate": {
+   "avgHighC": [
+    30,
+    29,
+    30,
+    31,
+    32,
+    31,
+    31,
+    31,
+    32,
+    32,
+    32,
+    30
+   ],
+   "rainyDays": [
+    26,
+    26,
+    25,
+    19,
+    12,
+    8,
+    5,
+    4,
+    7,
+    9,
+    18,
+    25
+   ]
+  },
+  "dailyCostUSD": {
+   "budget": {
+    "stay": 35,
+    "food": 17,
+    "transport": 11,
+    "activities": 14
+   },
+   "mid": {
+    "stay": 113,
+    "food": 42,
+    "transport": 28,
+    "activities": 35
+   },
+   "luxury": {
+    "stay": 495,
+    "food": 127,
+    "transport": 71,
+    "activities": 113
+   }
+  },
+  "minDays": 2,
+  "idealDays": 4,
+  "tips": [
+   "Dili is walkable along the waterfront; for the Cristo Rei statue and the beaches east of town, take a taxi or microlet.",
+   "May to October is the dry season and the best time for diving and beach days; the wet season runs from November to March.",
+   "Bring US dollars in cash: the country uses the US dollar, and smaller notes make markets and taxis much easier.",
+   "The city is calm by day; after dark take a taxi and avoid walking unlit roads outside the centre."
+  ],
+  "pois": [
+   {
+    "id": "dili-se-catedral-de-dili",
+    "name": "Sé Catedral de Díli",
+    "lat": -8.5583,
+    "lon": 125.5678,
+    "category": "landmark",
+    "durationHours": 0.5,
+    "costUSD": 0,
+    "bestTime": "morning",
+    "tags": [
+     "architecture",
+     "history"
+    ],
+    "neighborhood": "Colmera",
+    "blurb": "Dili's twin-towered Catholic cathedral on Rua de Tuana-Laran, the seat of the Diocese of Díli."
+   },
+   {
+    "id": "dili-igreja-de-santo-antonio-de-motael",
+    "name": "Igreja de Santo António de Motael",
+    "lat": -8.551,
+    "lon": 125.5706,
+    "category": "landmark",
+    "durationHours": 0.5,
+    "costUSD": 0,
+    "bestTime": "morning",
+    "tags": [
+     "architecture",
+     "history"
+    ],
+    "neighborhood": "Motael",
+    "blurb": "Historic Catholic church by the Motael waterfront, closely tied to Timor-Leste's independence history."
+   },
+   {
+    "id": "dili-pura-girinatha",
+    "name": "Pura Girinatha",
+    "lat": -8.5649,
+    "lon": 125.5957,
+    "category": "temple",
+    "durationHours": 0.5,
+    "costUSD": 0,
+    "bestTime": "morning",
+    "tags": [
+     "culture",
+     "architecture"
+    ],
+    "neighborhood": "Becora",
+    "blurb": "Balinese Hindu temple on the eastern edge of Dili, built for Indonesian-era Balinese settlers and open to visitors."
+   },
+   {
+    "id": "dili-mesquita-an-nur",
+    "name": "Mesquita An-Nur",
+    "lat": -8.5497,
+    "lon": 125.5602,
+    "category": "temple",
+    "durationHours": 0.5,
+    "costUSD": 0,
+    "bestTime": "morning",
+    "tags": [
+     "culture",
+     "architecture"
+    ],
+    "neighborhood": "Kampung Alor",
+    "blurb": "Dili's main mosque in the Kampung Alor quarter, a Sunni mosque with a green dome and minaret."
+   },
+   {
+    "id": "dili-cina-maromak",
+    "name": "Cina Maromak",
+    "lat": -8.5553,
+    "lon": 125.5806,
+    "category": "temple",
+    "durationHours": 0.5,
+    "costUSD": 0,
+    "bestTime": "morning",
+    "tags": [
+     "culture",
+     "history"
+    ],
+    "neighborhood": "Central",
+    "blurb": "Chinese temple dating from 1928, with red pillars and incense, a surviving landmark of Dili's Chinese community."
+   },
+   {
+    "id": "dili-resistance-archive-museum",
+    "name": "Timor-Leste Resistance Archive and Museum",
+    "lat": -8.5556,
+    "lon": 125.5776,
+    "category": "museum",
+    "durationHours": 1.5,
+    "costUSD": 2,
+    "bestTime": "morning",
+    "tags": [
+     "history",
+     "culture"
+    ],
+    "neighborhood": "Central",
+    "blurb": "Archive and museum on Avenida Cidade de Lisboa documenting Timor-Leste's struggle for independence."
+   },
+   {
+    "id": "dili-centro-nacional-chega",
+    "name": "Centro Nacional Chega!",
+    "lat": -8.5654,
+    "lon": 125.5777,
+    "category": "museum",
+    "durationHours": 1,
+    "costUSD": 1,
+    "bestTime": "morning",
+    "tags": [
+     "history"
+    ],
+    "neighborhood": "Balide",
+    "blurb": "National centre and exhibition in Balide's former prison, presenting the findings of the truth commission."
+   },
+   {
+    "id": "dili-palacio-de-lahane",
+    "name": "Palácio de Lahane",
+    "lat": -8.5743,
+    "lon": 125.5845,
+    "category": "landmark",
+    "durationHours": 1,
+    "costUSD": 0,
+    "bestTime": "morning",
+    "tags": [
+     "architecture",
+     "history"
+    ],
+    "neighborhood": "Lahane",
+    "blurb": "Portuguese-era governor's palace on the hillside above the city, a white colonial landmark overlooking Dili."
+   },
+   {
+    "id": "dili-harbor-lighthouse",
+    "name": "Dili Harbor Lighthouse",
+    "lat": -8.5483,
+    "lon": 125.5688,
+    "category": "landmark",
+    "durationHours": 0.5,
+    "costUSD": 0,
+    "bestTime": "afternoon",
+    "tags": [
+     "photography",
+     "history"
+    ],
+    "neighborhood": "Porto",
+    "blurb": "White lattice lighthouse from 1896 at the harbour entrance, a short walk from the waterfront."
+   },
+   {
+    "id": "dili-tais-market",
+    "name": "Tais Market",
+    "lat": -8.5551,
+    "lon": 125.57,
+    "category": "market",
+    "durationHours": 1,
+    "costUSD": 0,
+    "bestTime": "morning",
+    "tags": [
+     "shopping",
+     "art"
+    ],
+    "neighborhood": "Central",
+    "blurb": "Market for hand-woven tais cloth and crafts, the place to buy Timorese textiles directly from weavers."
+   },
+   {
+    "id": "dili-taibesi-market",
+    "name": "Taibesi Market",
+    "lat": -8.5691,
+    "lon": 125.5942,
+    "category": "market",
+    "durationHours": 1,
+    "costUSD": 0,
+    "bestTime": "morning",
+    "tags": [
+     "food",
+     "shopping"
+    ],
+    "neighborhood": "Taibesi",
+    "blurb": "Dili's largest produce market, open around the clock, with fruit, vegetables, fish and everyday goods."
+   },
+   {
+    "id": "dili-santa-cruz-monument",
+    "name": "Monumento ao Massacre de Santa Cruz",
+    "lat": -8.5509,
+    "lon": 125.5714,
+    "category": "landmark",
+    "durationHours": 0.5,
+    "costUSD": 0,
+    "bestTime": "any",
+    "tags": [
+     "history"
+    ],
+    "neighborhood": "Motael",
+    "blurb": "Memorial monument near Motael Church to the victims of the 1991 Santa Cruz massacre."
+   },
+   {
+    "id": "dili-cristo-rei-de-dili",
+    "name": "Cristo Rei de Dili",
+    "lat": -8.5207,
+    "lon": 125.6081,
+    "category": "landmark",
+    "durationHours": 1,
+    "costUSD": 0,
+    "bestTime": "afternoon",
+    "tags": [
+     "photography",
+     "city"
+    ],
+    "neighborhood": "Cristo Rei",
+    "blurb": "The 27-metre Cristo Rei statue on a headland east of Dili, with panoramic views along the coast."
+   },
+   {
+    "id": "dili-dolok-oan-beach",
+    "name": "Dolok Oan Beach",
+    "lat": -8.5213,
+    "lon": 125.6116,
+    "category": "beach",
+    "durationHours": 1.5,
+    "costUSD": 0,
+    "bestTime": "afternoon",
+    "tags": [
+     "beach",
+     "nature"
+    ],
+    "neighborhood": "Metiaut",
+    "blurb": "Calm sandy beach east of the city near the Cristo Rei headland, good for swimming and sunset walks."
+   },
+   {
+    "id": "dili-dili-rock-dive-site",
+    "name": "Dili Rock Dive Site",
+    "lat": -8.5565,
+    "lon": 125.4992,
+    "category": "experience",
+    "durationHours": 2,
+    "costUSD": 30,
+    "bestTime": "morning",
+    "tags": [
+     "adventure",
+     "nature"
+    ],
+    "neighborhood": "Tibar Bay",
+    "blurb": "Reef and wall dive site west of the harbour, one of the most accessible dives from Dili."
+   }
+  ]
+ }
+]

@@ -1,0 +1,566 @@
+{
+ "about": "Tegucigalpa (Honduras), Yaoundé (Cameroon) and Dili (Timor-Leste), the first cities of their countries in the dataset, added 2026-12-23 (round 27). Centres from Wikidata P625 of the city item (Q3238 Tegucigalpa, Q3808 Yaoundé, Q9310 Dili; www.wikidata.org action API, retrieved 2026-12-23). Every sight's coordinates are the point or centre of its OpenStreetMap object (Overpass API, out center tags, retrieved 2026-12-23; OSM data (c) OpenStreetMap contributors, ODbL), 0-7 m from the file point (rounded to 4 decimals). Climate from the Open-Meteo ERA5 archive at the city centre, 2015-2024. Daily costs: an anchor city's tiers scaled by the World Bank 2024 price level PA.NUS.PRVT.PP / PA.NUS.FCRF (Tegucigalpa from San Salvador, factor 1.040; Yaoundé from Accra, factor 1.029; Dili from Bali, factor 1.415). Sight costs, durations, best times, tags, taglines, blurbs, tips and closing days are editorial estimates unless stated; no closed days are set.",
+ "sources": {
+  "wikidata": "https://www.wikidata.org/w/api.php (action=wbgetentities, sites=enwiki&titles=...), retrieved 2026-12-23",
+  "overpass": "https://maps.mail.ru/osm/tools/overpass/api/interpreter (Overpass API; out center tags), with overpass-api.de returning 429 or timing out during this run and the mirror returning 504 on some queries, which were retried; OSM data (c) OpenStreetMap contributors, ODbL",
+  "openstreetmap": "https://www.openstreetmap.org/",
+  "climate": "https://archive-api.open-meteo.com/v1/archive (ERA5), retrieved 2026-12-23",
+  "worldBank": "https://api.worldbank.org/v2/country/{HND,SLV,CMR,GHA,TLS,IDN}/indicator/{PA.NUS.PRVT.PP,PA.NUS.FCRF}?format=json&date=2024, retrieved 2026-12-23"
+ },
+ "priceLevelNote": "World Bank 2024 price level PA.NUS.PRVT.PP / PA.NUS.FCRF: Honduras 12.3880 / 24.7993 = 0.4995; El Salvador 0.4803 / 1 = 0.4803; factor 1.040 (Tegucigalpa = San Salvador). Cameroon 207.58 / 606.35 = 0.3424; Ghana 4.7210 / 14.1819 = 0.3329; factor 1.029 (Yaoundé = Accra). Timor-Leste 0.4557 / 1 = 0.4557; Indonesia 5104.98 / 15855.45 = 0.3220; factor 1.415 (Dili = Bali). The anchor tiers are themselves planning estimates; the raw PA.NUS.PRVT.PP ratio is not used (not comparable across currencies).",
+ "leftOut": [
+  "The brief's candidates (Tashkent, Samarkand, Almaty, Montevideo, Quito, La Paz, Reykjavik, Sarajevo, Tirana, Santo Domingo, Guatemala City, Port of Spain, Panama City, San Jose, Podgorica, Valletta, Luxembourg) are all in countries already represented in the dataset (Tashkent in Uzbekistan, with Samarkand since round 16; Almaty, Montevideo, Quito, La Paz, Reykjavik, Sarajevo, Tirana, Santo Domingo, Port of Spain, Panama City, Valletta already cities; Guatemala City in Guatemala, with Antigua Guatemala; San José in Costa Rica; Podgorica in Montenegro, with Kotor; Luxembourg in Luxembourg, with Luxembourg City). Tegucigalpa (Honduras), Yaoundé (Cameroon) and Dili (Timor-Leste) were added as first cities of three countries not yet represented; Belarus (Minsk) was skipped on purpose, as recorded in round 19, because travel advice and sanctions make a planning dataset misleading, and Haiti, Mali, Niger and Burkina Faso were passed over for the same reason.",
+  "Tegucigalpa: Museo de Historia Militar, Museo del Aire, Museo de Historia Republicana Villa Roy, Plaza Morazán, Plaza Benito Juárez, Plaza Libertador General San Martín, Parque Herrera, Parque Finlay, Antigua Penitenciaria Central, Paseo de Las Sombrillas, Monumento Obelisco del Bicentenario, Puente Estocolmo and Templo de la Ciudad de Tegucigalpa Honduras have OSM objects but were left out to keep 15 sights.",
+  "Yaoundé: Place du 20 Mai, Jardin Botanique, Jardin des amis, Tennis Club de Yaoundé, Rond-Point Bastos, Marché aux Fleurs, Marché aux Bestiaux, Marché du 8ème, Grand Marché de Biyem-Assi, Marché d'Essos, Musée des Peuples de la Forêt's neighbour Marché Mvog-Betsi and the Stade Ahmadou Ahidjo have OSM objects but were left out to keep 15 sights; the Mvog-Betsi Zoo is mapped as a garden and zoo (way 207493773).",
+  "Dili: Jardim 5 de Maio, Jardim Colmera, Jardim Infantil, Praça da Diocese de Díli, Galeria Memória Viva, Chega! Exhibition (the node beside Centro Nacional Chega), Monumento Francisco Xavier do Amaral, Monumentu Nicolau Lobato, Igreja São Sebastian - Bidau, Area Protegida Cristo Rei and the Tasi Tolu Dive Site have OSM objects but were left out to keep 15 sights; Cristo Rei de Dili is the statue node (Q680813) rather than the protected-area polygon."
+ ],
+ "cities": {
+  "tegucigalpa": {
+   "centre": {
+    "source": "https://www.wikidata.org/wiki/Q3238",
+    "retrieved": "2026-12-23",
+    "qid": "Q3238",
+    "label": "Tegucigalpa",
+    "p625": [
+     14.105783333333333,
+     -87.20470555555555
+    ]
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=14.1058&longitude=-87.2047&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-23",
+    "gridElevationM": 944,
+    "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+   },
+   "dailyCost": {
+    "anchor": "san-salvador",
+    "factor": 1.04,
+    "note": "San Salvador's tiers scaled by the World Bank 2024 price level (PA.NUS.PRVT.PP / PA.NUS.FCRF): Honduras 12.3880 / 24.7993 = 0.4995 against El Salvador 0.4803 / 1 = 0.4803, factor 1.040. The anchor tiers are themselves planning estimates."
+   },
+   "sights": {
+    "tegucigalpa-catedral-de-san-miguel-arcangel": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/32482863",
+      "retrieved": "2026-12-23",
+      "osm": "way/32482863",
+      "wikidata": "Q5758583"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tegucigalpa-museo-para-la-identidad-nacional": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/262914626",
+      "retrieved": "2026-12-23",
+      "osm": "way/262914626",
+      "wikidata": "Q6034587"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "tegucigalpa-museo-del-hombre-hondureno": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/262962126",
+      "retrieved": "2026-12-23",
+      "osm": "way/262962126",
+      "wikidata": "Q6034448"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "tegucigalpa-galeria-nacional-de-arte": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/relation/10984159",
+      "retrieved": "2026-12-23",
+      "osm": "relation/10984159",
+      "wikidata": "Q17043107"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "tegucigalpa-museo-historico-de-la-republica": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/relation/16255766",
+      "retrieved": "2026-12-23",
+      "osm": "relation/16255766"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "tegucigalpa-chiminike-museo-de-los-ninos": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/relation/2089981",
+      "retrieved": "2026-12-23",
+      "osm": "relation/2089981",
+      "wikidata": "Q98609658"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "tegucigalpa-basilica-de-nuestra-senora-de-suyapa": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/1207066140",
+      "retrieved": "2026-12-23",
+      "osm": "way/1207066140",
+      "wikidata": "Q5722062"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tegucigalpa-iglesia-de-santa-maria-de-los-dolores": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/262914622",
+      "retrieved": "2026-12-23",
+      "osm": "way/262914622",
+      "wikidata": "Q20921720"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tegucigalpa-iglesia-de-la-merced": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/262891703",
+      "retrieved": "2026-12-23",
+      "osm": "way/262891703"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tegucigalpa-parque-la-leona": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/32482823",
+      "retrieved": "2026-12-23",
+      "osm": "way/32482823"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tegucigalpa-parque-espana": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/32406022",
+      "retrieved": "2026-12-23",
+      "osm": "way/32406022",
+      "wikidata": "Q100442902"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tegucigalpa-cristo-del-picacho": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/node/388490985",
+      "retrieved": "2026-12-23",
+      "osm": "node/388490985",
+      "wikidata": "Q5821622"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tegucigalpa-mirador-cerro-el-picacho": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/node/10292403809",
+      "retrieved": "2026-12-23",
+      "osm": "node/10292403809"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "tegucigalpa-zoologico-rosy-walther": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/node/13239712584",
+      "retrieved": "2026-12-23",
+      "osm": "node/13239712584"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "tegucigalpa-mercado-san-isidro": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/225113780",
+      "retrieved": "2026-12-23",
+      "osm": "way/225113780"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "yaounde": {
+   "centre": {
+    "source": "https://www.wikidata.org/wiki/Q3808",
+    "retrieved": "2026-12-23",
+    "qid": "Q3808",
+    "label": "Yaoundé",
+    "p625": [
+     3.8577777777778,
+     11.518055555556
+    ]
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=3.8578&longitude=11.5181&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-23",
+    "gridElevationM": 731,
+    "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+   },
+   "dailyCost": {
+    "anchor": "accra",
+    "factor": 1.029,
+    "note": "Accra's tiers scaled by the World Bank 2024 price level (PA.NUS.PRVT.PP / PA.NUS.FCRF): Cameroon 207.58 / 606.35 = 0.3424 against Ghana 4.7210 / 14.1819 = 0.3329, factor 1.029. The anchor tiers are themselves planning estimates."
+   },
+   "sights": {
+    "yaounde-reunification-monument": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/188121375",
+      "retrieved": "2026-12-23",
+      "osm": "way/188121375"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "yaounde-musee-national": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/188279621",
+      "retrieved": "2026-12-23",
+      "osm": "way/188279621",
+      "wikidata": "Q16335742"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "yaounde-blackitude-museum": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/node/6310400747",
+      "retrieved": "2026-12-23",
+      "osm": "node/6310400747",
+      "wikidata": "Q15961646"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "yaounde-musee-ethnographique": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/node/4204481689",
+      "retrieved": "2026-12-23",
+      "osm": "node/4204481689",
+      "wikidata": "Q108912406"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "yaounde-mvog-betsi-zoo": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/207493773",
+      "retrieved": "2026-12-23",
+      "osm": "way/207493773"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "yaounde-cathedrale-notre-dame-des-victoires": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/188702599",
+      "retrieved": "2026-12-23",
+      "osm": "way/188702599",
+      "wikidata": "Q15957739"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "yaounde-basilique-marie-reine-des-apotres": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/188128528",
+      "retrieved": "2026-12-23",
+      "osm": "way/188128528",
+      "wikidata": "Q2886897"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "yaounde-jardin-public": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/223029875",
+      "retrieved": "2026-12-23",
+      "osm": "way/223029875"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "yaounde-bois-saint-anastasie": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/96318407",
+      "retrieved": "2026-12-23",
+      "osm": "way/96318407"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "yaounde-marche-central": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/218539499",
+      "retrieved": "2026-12-23",
+      "osm": "way/218539499"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "yaounde-marche-mokolo": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/218539502",
+      "retrieved": "2026-12-23",
+      "osm": "way/218539502"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "yaounde-marche-artisanal": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/188700997",
+      "retrieved": "2026-12-23",
+      "osm": "way/188700997"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "yaounde-monument-de-lindependance": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/node/2441565574",
+      "retrieved": "2026-12-23",
+      "osm": "node/2441565574"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "yaounde-monument-leclerc-eboue": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/node/2292701978",
+      "retrieved": "2026-12-23",
+      "osm": "node/2292701978"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "yaounde-parcours-vita": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/583770928",
+      "retrieved": "2026-12-23",
+      "osm": "way/583770928"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    }
+   }
+  },
+  "dili": {
+   "centre": {
+    "source": "https://www.wikidata.org/wiki/Q9310",
+    "retrieved": "2026-12-23",
+    "qid": "Q9310",
+    "label": "Dili",
+    "p625": [
+     -8.553611111111111,
+     125.57833333333333
+    ]
+   },
+   "climate": {
+    "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-8.5536&longitude=125.5783&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+    "retrieved": "2026-12-23",
+    "gridElevationM": 3,
+    "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+   },
+   "dailyCost": {
+    "anchor": "bali",
+    "factor": 1.415,
+    "note": "Bali's tiers scaled by the World Bank 2024 price level (PA.NUS.PRVT.PP / PA.NUS.FCRF): Timor-Leste 0.4557 / 1 = 0.4557 against Indonesia 5104.98 / 15855.45 = 0.3220, factor 1.415. The anchor tiers are themselves planning estimates."
+   },
+   "sights": {
+    "dili-se-catedral-de-dili": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/154331114",
+      "retrieved": "2026-12-23",
+      "osm": "way/154331114",
+      "wikidata": "Q1736176"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dili-igreja-de-santo-antonio-de-motael": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/151419353",
+      "retrieved": "2026-12-23",
+      "osm": "way/151419353",
+      "wikidata": "Q4120850"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dili-pura-girinatha": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/1188788805",
+      "retrieved": "2026-12-23",
+      "osm": "way/1188788805",
+      "wikidata": "Q21540492"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dili-mesquita-an-nur": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/relation/2242092",
+      "retrieved": "2026-12-23",
+      "osm": "relation/2242092",
+      "wikidata": "Q15051400"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dili-cina-maromak": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/node/5384849021",
+      "retrieved": "2026-12-23",
+      "osm": "node/5384849021",
+      "wikidata": "Q21116016"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dili-resistance-archive-museum": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/node/11664509259",
+      "retrieved": "2026-12-23",
+      "osm": "node/11664509259"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "dili-centro-nacional-chega": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/1001291983",
+      "retrieved": "2026-12-23",
+      "osm": "way/1001291983"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    },
+    "dili-palacio-de-lahane": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/166301201",
+      "retrieved": "2026-12-23",
+      "osm": "way/166301201",
+      "wikidata": "Q2048499"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dili-harbor-lighthouse": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/999353312",
+      "retrieved": "2026-12-23",
+      "osm": "way/999353312",
+      "wikidata": "Q10280196"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dili-tais-market": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/169377633",
+      "retrieved": "2026-12-23",
+      "osm": "way/169377633"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dili-taibesi-market": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/way/515973625",
+      "retrieved": "2026-12-23",
+      "osm": "way/515973625"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dili-santa-cruz-monument": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/node/2595285979",
+      "retrieved": "2026-12-23",
+      "osm": "node/2595285979"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dili-cristo-rei-de-dili": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/node/503791961",
+      "retrieved": "2026-12-23",
+      "osm": "node/503791961",
+      "wikidata": "Q680813"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dili-dolok-oan-beach": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/node/7371972885",
+      "retrieved": "2026-12-23",
+      "osm": "node/7371972885"
+     },
+     "cost": {
+      "source": "free public place"
+     }
+    },
+    "dili-dili-rock-dive-site": {
+     "coordinates": {
+      "source": "https://www.openstreetmap.org/node/5352213621",
+      "retrieved": "2026-12-23",
+      "osm": "node/5352213621"
+     },
+     "cost": {
+      "source": "estimate"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,107 @@
+[
+ {
+  "id": "yaounde-reunification-monument",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/way/188121375",
+  "note": "OpenStreetMap way 188121375 \"Monument de la Réunification\" (historic=monument) centre 3.85249, 11.51340, about 1 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "yaounde-musee-national",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/way/188279621",
+  "note": "OpenStreetMap way 188279621 \"Musée National\" (tourism=museum, building=public, fee=yes, website=http://www.nationalmuseum.cm/, wikipedia=fr:Musée national du Cameroun; OSM wikidata tag Q16335742) centre 3.86047, 11.51556, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "yaounde-blackitude-museum",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/node/6310400747",
+  "note": "OpenStreetMap node 6310400747 \"Blackitude Museum\" (tourism=museum, wikipedia=en:Blackitude Museum; OSM wikidata tag Q15961646) at 3.86433, 11.51843, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "yaounde-musee-ethnographique",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/node/4204481689",
+  "note": "OpenStreetMap node 4204481689 \"Musée Ethnographique et d'Histoire des Peuples de la Forêt d'Afrique Centrale\" (tourism=museum, museum=ethnography, fee=yes, opening_hours=Tu-Sa 10:30-17:30; OSM wikidata tag Q108912406) at 3.87127, 11.52361, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "yaounde-mvog-betsi-zoo",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/way/207493773",
+  "note": "OpenStreetMap way 207493773 \"Jardin Zoo-Botanique de Mvog-Betsi\" (tourism=zoo, leisure=garden) centre 3.86489, 11.48719, about 1 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "yaounde-cathedrale-notre-dame-des-victoires",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/way/188702599",
+  "note": "OpenStreetMap way 188702599 \"Cathédrale Notre-Dame des Victoires\" (amenity=place_of_worship, building=church, denomination=catholic, religion=christian, wikipedia=fr:Cathédrale Notre-Dame-des-Victoires de Yaoundé; OSM wikidata tag Q15957739) centre 3.86325, 11.52105, about 7 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "yaounde-basilique-marie-reine-des-apotres",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/way/188128528",
+  "note": "OpenStreetMap way 188128528 \"Basillique Marie-Reine des Apôtres\" (amenity=place_of_worship, building=church, denomination=catholic, religion=christian, basilica=minor, wikipedia=en:Basilique Marie-Reine-des-Apôtres; OSM wikidata tag Q2886897) centre 3.84231, 11.50773, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "yaounde-jardin-public",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/way/223029875",
+  "note": "OpenStreetMap way 223029875 \"Jardin Public\" (leisure=garden) centre 3.85867, 11.52014, about 6 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "yaounde-bois-saint-anastasie",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/way/96318407",
+  "note": "OpenStreetMap way 96318407 \"Bois Saint-Anastasie\" (leisure=garden, fee=yes) centre 3.87071, 11.51394, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "yaounde-marche-central",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/way/218539499",
+  "note": "OpenStreetMap way 218539499 \"Marché Central\" (amenity=marketplace) centre 3.86632, 11.51786, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "yaounde-marche-mokolo",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/way/218539502",
+  "note": "OpenStreetMap way 218539502 \"Marché Mokolo\" (amenity=marketplace, opening_hours=Mo-Su 08:00-18:00; We off) centre 3.87475, 11.50096, about 7 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "yaounde-marche-artisanal",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/way/188700997",
+  "note": "OpenStreetMap way 188700997 \"Marché Artisanal\" (amenity=marketplace) centre 3.87123, 11.51805, about 6 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "yaounde-monument-de-lindependance",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/node/2441565574",
+  "note": "OpenStreetMap node 2441565574 \"Monument de l'indépendace\" (historic=monument) at 3.87282, 11.51750, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "yaounde-monument-leclerc-eboue",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/node/2292701978",
+  "note": "OpenStreetMap node 2292701978 \"Monument Leclerc-Eboué\" (historic=monument) at 3.86108, 11.51928, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+ },
+ {
+  "id": "yaounde-parcours-vita",
+  "checked": "2026-12-23",
+  "status": "confirmed",
+  "source": "https://www.openstreetmap.org/way/583770928",
+  "note": "OpenStreetMap way 583770928 \"Parcours Vita\" (leisure=park) centre 3.91053, 11.49897, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+ }
+]
