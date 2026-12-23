@@ -1,0 +1,107 @@
+[
+  {
+    "id": "roseau-dominica-museum",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/361451963",
+    "note": "OpenStreetMap way 361451963 \"Dominica Museum\" (building=yes, tourism=museum; OSM wikidata tag Q2652249) centre 15.29649, -61.38755, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "roseau-cathedral",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/361451997",
+    "note": "OpenStreetMap way 361451997 \"Our Lady of Fair Haven Cthedral\" (addr:housenumber=20, addr:postcode=00109-800, addr:street=Virgin Lane, amenity=place_of_worship, building=cathedral, building:levels=1, denomination=catholic, religion=christian) centre 15.29740, -61.38547, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "roseau-st-georges-anglican",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/361452000",
+    "note": "OpenStreetMap way 361452000 \"St. George's Anglican Church\" (amenity=place_of_worship, building=church, denomination=anglican, religion=christian) centre 15.29615, -61.38591, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "roseau-botanical-gardens",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/145400476",
+    "note": "OpenStreetMap way 145400476 \"Botanical Gardens\" (leisure=park, tourism=attraction; OSM wikidata tag Q3456644) centre 15.29961, -61.38262, about 2 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "roseau-morne-bruce",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/3659253011",
+    "note": "OpenStreetMap node 3659253011 \"Morne Bruce\" (tourism=viewpoint) at 15.30001, -61.38011, about 1 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "roseau-government-house",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/5779237653",
+    "note": "OpenStreetMap node 5779237653 \"Goverment House\" (name:en=House of the president, name:nl=House of the president, tourism=attraction, wikimedia_commons=File:Roseau - State House (8760066984).jpg, wikipedia=en:Government House, Dominica; OSM wikidata tag Q5588875) at 15.29602, -61.38489, about 2 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "roseau-neg-mawon",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/3659253012",
+    "note": "OpenStreetMap node 3659253012 \"Neg Mawon\" (historic=memorial) at 15.29615, -61.38626, about 7 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "roseau-lindo-park",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/142324885",
+    "note": "OpenStreetMap way 142324885 \"Lindo Park\" (leisure=park; OSM wikidata tag Q23756125) centre 15.30484, -61.38563, about 6 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "roseau-arawak-house-of-culture",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/396804248",
+    "note": "OpenStreetMap way 396804248 \"Arawak House of Culture\" (amenity=theatre, building=yes, source=KG Ground Survey 2015) centre 15.30088, -61.38633, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "roseau-old-market",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/361451994",
+    "note": "OpenStreetMap way 361451994 \"Old Market\" (amenity=marketplace, building=yes) centre 15.29673, -61.38733, about 4 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "roseau-main-market",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/361451987",
+    "note": "OpenStreetMap way 361451987 \"Main Market\" (addr:street=Dame Mary Eugenia Charles Boulevard, amenity=marketplace, building=yes, building:colour=yellow, red,green,white, building:levels=1, building:material=cement_block, building:use=agricultural, roof:orientation=along, roof:shape=saltbox) centre 15.29894, -61.38999, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "roseau-old-mill-cultural-centre",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/1098663548",
+    "note": "OpenStreetMap way 1098663548 \"Old Mill Cultural Centre\" (tourism=museum) centre 15.33334, -61.38935, about 7 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "roseau-trafalgar-falls",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/3661886297",
+    "note": "OpenStreetMap node 3661886297 \"Trafalgar Falls\" (tourism=attraction; OSM wikidata tag Q23755365) at 15.32771, -61.33405, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "roseau-titou-gorge",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/3397885314",
+    "note": "OpenStreetMap node 3397885314 \"Titou Gorge\" (name:gcf=Ti tou gòj, place=locality, tourism=attraction) at 15.32930, -61.32432, about 2 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "roseau-morne-trois-pitons",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/19350192",
+    "note": "OpenStreetMap relation 19350192 \"Morne Trois Pitons National Park\" (boundary=national_park, description=UNESCO World Heritage Site, volcanic landscape, endemic species, Boiling Lake, cloud forest, heritage=1, heritage:operator=whc, leisure=nature_reserve, name:ar=منتزه مورن تروا بيتون الوطني, name:ca=Parc Nacional del Morne Trois Pitons, name:cs=Národní park Morne Trois Pitons, name:de=Morne-Trois-Pitons-Nationalpark, name:en=Morne Trois Pitons National Park, name:eo=Nacia Parko Morne Trois Pitons, name:es=Parque nacional de Morne Trois Pitons, name:fa=پارک ملی مورن ترویس پیتون, name:fi=Morne Trois Pitonsin kansallispuisto, name:fr=Parc national de Morne Trois Pitons, name:gl=Parque Nacional de Morne Trois Pitons, name:he=הפארק הלאומי מורן טרואה פיטון, name:hr=Morne Trois Pitons, name:it=Parco nazionale Morne Trois Pitons, name:ja=モルヌ・トロワ・ピトン国立公園, name:ka=მორნ-ტრუა-პიტონის ეროვნული პარკი, name:kw=Park Kenedhlek Morne Trois Pitons, name:lt=Morn Trua Pitono nacionalinis parkas, name:ml=മോർനെ ട്രോയിസ് പിറ്റൺസ് ദേശീയോദ്യാനം, name:nl=Nationaal park Morne Trois Pitons, name:pl=Park Narodowy Morne Trois Pitons, name:pt=Parque Nacional de Morne Trois Pitons, name:ru=Морн-Труа-Питонsh=Morne Trois Pitons, name:sk=Národný park Morne Trois Pitons, name:sv=Morne Trois Pitons nationalpark, name:tr=Morne Trois Pitons Millî Parkı, name:uk=Національний парк Морн-Труа-Пітон, name:vi=Vườn quốc gia Morne Trois Pitons, name:zh=三峰山国家公园, operator=Forestry, Wildlife and National Parks Division, protect_class=2, ref:whc=814, start_date=1975, type=multipolygon, website=https://forestry.gov.dm/, whc:criteria=viii;x, whc:inscription_date=1997, wikipedia=en:Morne Trois Pitons National Park; OSM wikidata tag Q629436) centre 15.32902, -61.30635, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  }
+]

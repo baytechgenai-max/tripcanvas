@@ -1,0 +1,107 @@
+[
+  {
+    "id": "san-marino-guaita",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/59305144",
+    "note": "OpenStreetMap way 59305144 \"Castello della Guaita\" (alt_name:it=Prima Torre, castle_type=defensive, historic=castle, image=https://photos.app.goo.gl/cnwhwKeyya9EmmYe7, name:en=Guaita Castle, name:pl=Zamek Guaita, name:ru=Башня Гуаита, name:uk=Гуаїта, url=https://youtu.be/iROwj8osbSE?si=CM42sVp08pNnXVms, website=https://www.sanmarinosite.com/, wikimedia_commons=File:Guaita Fortress - San Marino - 2024 02 13 - GT 02 (details).jpg, wikipedia=it:Prima Torre; OSM wikidata tag Q2711604) centre 43.93522, 12.44929, about 3 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-marino-cesta",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/59329686",
+    "note": "OpenStreetMap way 59329686 \"Castello De La Fratta\" (alt_name=Castello Cesta, alt_name:en=Cesta Castle, alt_name:it=Seconda Torre, alt_name:pl=Zamek De La Fratta, building=yes, description=Seconda Torre, historic=castle, image=https://photos.app.goo.gl/HtBVFRzcWGQwAuu89, name:en=De La Fratta Castle, name:pl=Zamek Cesta, name:ru=Башня Честа, name:uk=Честа, wikipedia=it:Seconda Torre; OSM wikidata tag Q2592701) centre 43.93263, 12.45138, about 4 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-marino-montale",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/59329675",
+    "note": "OpenStreetMap way 59329675 \"Torre del Montale\" (building=yes, description=Terza Torre, historic=castle, image=https://photos.app.goo.gl/DoMxsqubRAb34hfF8, name:pl=Wieża Montale, name:uk=Монтале, start_date=before 1320, wikipedia=it:Terza Torre; OSM wikidata tag Q2224877) centre 43.92999, 12.45247, about 2 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-marino-palazzo-pubblico",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/59305139",
+    "note": "OpenStreetMap way 59305139 \"Palazzo Pubblico\" (amenity=townhall, building=public, image=https://photos.app.goo.gl/S6iGQA2nBzN7fKXt9, tourism=attraction, wheelchair=yes, wikipedia=it:Palazzo Pubblico (San Marino); OSM wikidata tag Q1705125) centre 43.93680, 12.44627, about 3 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-marino-basilica",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/59305134",
+    "note": "OpenStreetMap way 59305134 \"Basilica di San Marino\" (amenity=place_of_worship, basilica=minor, building=basilica, denomination=catholic, image=https://photos.app.goo.gl/pJWTtzeHeM8YbyH78, name:es=Basílica de San Marino, name:he=בזיליקת סן מרינו, name:pl=Bazylika świętego Maryna w San Marino, name:uk=Базиліка Сан-Марино, religion=christian, wheelchair=yes, wikipedia=it:Basilica di San Marino; OSM wikidata tag Q810102) centre 43.93713, 12.44671, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-marino-san-francesco",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/398140019",
+    "note": "OpenStreetMap way 398140019 \"Chiesa di San Francesco\" (amenity=place_of_worship, building=yes, name:es=Iglesia de San Francisco, religion=christian; OSM wikidata tag Q3670091) centre 43.93524, 12.44711, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-marino-porta-san-francesco",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/766535148",
+    "note": "OpenStreetMap way 766535148 \"Porta San Francesco\" (addr:postcode=47890, addr:street=Piazzale Lo Stradone, building=yes, historic=city_gate, man_made=tower, tower:type=defensive) centre 43.93522, 12.44679, about 2 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-marino-porta-della-rupe",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/766506620",
+    "note": "OpenStreetMap way 766506620 \"Porta della Rupe\" (building=yes, historic=city_gate) centre 43.93817, 12.44476, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-marino-statua-della-liberta",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/735478239",
+    "note": "OpenStreetMap node 735478239 \"Statua della Libertà\" (historic=monument, name:ar=تمثال الحرية, name:de=Freiheitsstatue, name:es=Estatua de la Libertad, name:fa=مجسمه آزادی, name:ps=د خپلواکۍ مجسمه, name:ur=مجسمہ آزادی, wikimedia_commons=File:Statua della Libertà - San Marino - GT 01 - 2024 - ver 2.jpg, wikipedia=it:Statua della Libertà (San Marino); OSM wikidata tag Q3064968) at 43.93650, 12.44661, about 0 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-marino-museo-di-stato",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/5840212885",
+    "note": "OpenStreetMap node 5840212885 \"Museo di stato di San Marino\" (addr:city=Città di San Marino, addr:housenumber=1, addr:postcode=47890, addr:street=Piazzetta del Titano, contact:website=https://www.museidistato.sm/, fee=yes, name:en=The city museum of San Marino, name:es=Museo Estatal de San Marino, name:pl=Muzeum miejskie San Marino, opening_hours=Mo-Su 08:00-19:30, source=https://mappeonline.pa.sm/maps/prgmobile/, tourism=museum, wheelchair=yes, wikipedia=it:Museo di stato di San Marino; OSM wikidata tag Q3868234) at 43.93599, 12.44656, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-marino-museo-delle-cere",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/768600521",
+    "note": "OpenStreetMap way 768600521 \"Museo Delle Cere\" (addr:city=Città di San Marino, addr:housenumber=17, addr:postcode=47890, addr:street=Via Lapicidi Marini, building=yes, fee=yes, opening_hours=Oct-Mar: Mo-Su 09:00-12:30,14:00-17:30; Apr-Jun,Sep: Mo-Su 09:00-18:30; Jul,Aug: Mo-Su 09:00-20:00, operator=Museo Delle Cere, operator:type=private, tourism=museum, website=https://www.museodellecerersm.com/, wikipedia=it:Museo delle cere (San Marino); OSM wikidata tag Q2110887) centre 43.93520, 12.44871, about 1 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-marino-museo-armi-antiche",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/3008488038",
+    "note": "OpenStreetMap node 3008488038 \"Museo delle Armi Antiche\" (check_date=2026-09-01, check_date:opening_hours=2026-09-01, fee=yes, name:en=Sammarinese Museum of Ancient Arms, name:es=Museo de las Armas Antiguas, name:it=Museo delle Armi Antiche, name:pl=Muzeum broni starożytnej w San Marino, opening_hours=Jun-Sep: Mo-Su 08:30-19:45, Sep-Mar: Mo-Su 09:00-16:50, Mar-Jun: Mo-Su 10:00-19:45, Sep: Mo-Su 10:00-17:50; Sep: PH off, tourism=museum, website=https://www.museidistato.sm/armiAntiche.html, wheelchair=no; OSM wikidata tag Q1424199) at 43.93253, 12.45142, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-marino-museo-francobollo",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/5840181054",
+    "note": "OpenStreetMap node 5840181054 \"Museo del Francobollo e della Moneta\" (check_date=2024-03-23, fee=yes, name:en=Stamp and Coin Museum, name:it=Museo del Francobollo e della Moneta, opening_hours=Mo,Fr-Su 08:45-13:30,14:15-17:00; Tu-Th 08:45-17:00, toilets=yes, tourism=museum, website=https://www.museidistato.sm/filatelico.html, wheelchair=yes) at 43.93545, 12.44716, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-marino-teatro-titano",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/8450785017",
+    "note": "OpenStreetMap node 8450785017 \"Teatro Titano\" (addr:housenumber=5, addr:postcode=47890, addr:street=Piazza Sant'Agata, amenity=theatre, phone=+378 0549 882416, website=https://www.sanmarinoteatro.sm/, wheelchair=limited) at 43.93460, 12.44759, about 1 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "san-marino-santuario-consolazione",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/59316453",
+    "note": "OpenStreetMap way 59316453 \"Santuario della Beata Vergine della Consolazione\" (amenity=place_of_worship, building=church, denomination=catholic, religion=christian; OSM wikidata tag Q3949662) centre 43.94052, 12.44742, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  }
+]

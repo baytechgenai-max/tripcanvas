@@ -1,0 +1,336 @@
+[
+  {
+    "id": "san-marino",
+    "name": "San Marino",
+    "aliases": [
+      "Città di San Marino",
+      "City of San Marino"
+    ],
+    "country": "San Marino",
+    "countryCode": "SM",
+    "region": "europe",
+    "lat": 43.932,
+    "lon": 12.4485,
+    "timezone": "Europe/San_Marino",
+    "currency": "EUR",
+    "languages": [
+      "Italian"
+    ],
+    "airport": "RMI",
+    "tagline": "A walled hilltop microstate: three medieval towers, stone lanes and sweeping views.",
+    "tags": [
+      "city",
+      "history",
+      "architecture",
+      "culture",
+      "photography"
+    ],
+    "bestMonths": [
+      4,
+      5,
+      6,
+      9,
+      10
+    ],
+    "climate": {
+      "avgHighC": [
+        7,
+        9,
+        11,
+        15,
+        18,
+        24,
+        28,
+        27,
+        22,
+        17,
+        12,
+        8
+      ],
+      "rainyDays": [
+        10,
+        11,
+        10,
+        12,
+        14,
+        9,
+        8,
+        8,
+        10,
+        11,
+        12,
+        10
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 100,
+        "food": 35,
+        "transport": 7,
+        "activities": 18
+      },
+      "mid": {
+        "stay": 236,
+        "food": 77,
+        "transport": 12,
+        "activities": 47
+      },
+      "luxury": {
+        "stay": 827,
+        "food": 213,
+        "transport": 59,
+        "activities": 130
+      }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "tips": [
+      "The historic centre is car-free and steep: park below the walls or come up by the cable car from Borgo Maggiore, then walk.",
+      "Buy a combined ticket for the three towers (Guaita, Cesta and Montale); Guaita and Cesta are the ones with museums and views.",
+      "April to June and September to October are the mildest months; summer afternoons are busy and hot on the exposed ridge.",
+      "San Marino uses the euro and has no airport of its own; the nearest is Rimini (RMI), about 35 km away."
+    ],
+    "pois": [
+      {
+        "id": "san-marino-guaita",
+        "name": "Castello della Guaita (Guaita Castle)",
+        "lat": 43.9352,
+        "lon": 12.4493,
+        "category": "landmark",
+        "durationHours": 1.5,
+        "costUSD": 9,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture",
+          "photography"
+        ],
+        "neighborhood": "City of San Marino",
+        "blurb": "The First Tower, a 10th-century fortress on the cliff edge with the classic view over the plain and the other two towers."
+      },
+      {
+        "id": "san-marino-cesta",
+        "name": "Castello De La Fratta (Cesta Castle)",
+        "lat": 43.9326,
+        "lon": 12.4514,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 6,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "City of San Marino",
+        "blurb": "The Second Tower, on Monte Titano's highest point, home to a museum of ancient weapons."
+      },
+      {
+        "id": "san-marino-montale",
+        "name": "Torre del Montale",
+        "lat": 43.93,
+        "lon": 12.4525,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "City of San Marino",
+        "blurb": "The Third Tower, a lonely 14th-century watchtower in a wooded park, seen from outside only."
+      },
+      {
+        "id": "san-marino-palazzo-pubblico",
+        "name": "Palazzo Pubblico",
+        "lat": 43.9368,
+        "lon": 12.4463,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Piazza della Libertà",
+        "blurb": "Neo-Gothic town hall on Piazza della Libertà, the backdrop for the changing of the guard."
+      },
+      {
+        "id": "san-marino-basilica",
+        "name": "Basilica di San Marino",
+        "lat": 43.9371,
+        "lon": 12.4467,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Piazza Domus Plebis",
+        "blurb": "Neoclassical basilica dedicated to Saint Marinus, the founder of the republic, with a relic chapel."
+      },
+      {
+        "id": "san-marino-san-francesco",
+        "name": "Chiesa di San Francesco",
+        "lat": 43.9352,
+        "lon": 12.4471,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "art"
+        ],
+        "neighborhood": "Piazzale Lo Stradone",
+        "blurb": "14th-century church and former convent beside Porta San Francesco, with a small art gallery."
+      },
+      {
+        "id": "san-marino-porta-san-francesco",
+        "name": "Porta San Francesco",
+        "lat": 43.9352,
+        "lon": 12.4468,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Piazzale Lo Stradone",
+        "blurb": "The main gate into the walled city, a stone tower built in 1451 that frames the first view of the lanes."
+      },
+      {
+        "id": "san-marino-porta-della-rupe",
+        "name": "Porta della Rupe",
+        "lat": 43.9382,
+        "lon": 12.4448,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Contrada della Rupe",
+        "blurb": "Old town gate on the cliff path below the towers, once the way up from Borgo Maggiore."
+      },
+      {
+        "id": "san-marino-statua-della-liberta",
+        "name": "Statua della Libertà",
+        "lat": 43.9365,
+        "lon": 12.4466,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Piazza della Libertà",
+        "blurb": "Bronze statue of Liberty given by the Countess of Montalbo in 1876, facing the Palazzo Pubblico."
+      },
+      {
+        "id": "san-marino-museo-di-stato",
+        "name": "Museo di Stato",
+        "lat": 43.936,
+        "lon": 12.4466,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 8,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "art"
+        ],
+        "neighborhood": "Piazzetta del Titano",
+        "blurb": "State museum in a 19th-century palazzo, with archaeology, coins, paintings and the republic's historic documents."
+      },
+      {
+        "id": "san-marino-museo-delle-cere",
+        "name": "Museo delle Cere",
+        "lat": 43.9352,
+        "lon": 12.4487,
+        "category": "museum",
+        "durationHours": 0.5,
+        "costUSD": 8,
+        "bestTime": "afternoon",
+        "tags": [
+          "family",
+          "culture"
+        ],
+        "neighborhood": "Via Lapicidi Marini",
+        "blurb": "Wax museum on Via Lapicidi Marini, with historical and celebrity figures in staged scenes."
+      },
+      {
+        "id": "san-marino-museo-armi-antiche",
+        "name": "Museo delle Armi Antiche",
+        "lat": 43.9325,
+        "lon": 12.4514,
+        "category": "museum",
+        "durationHours": 0.5,
+        "costUSD": 6,
+        "bestTime": "afternoon",
+        "tags": [
+          "history"
+        ],
+        "neighborhood": "Salita alla Rocca",
+        "blurb": "Museum of ancient arms beside the Guaita, with armour, swords and firearms from across Europe."
+      },
+      {
+        "id": "san-marino-museo-francobollo",
+        "name": "Museo del Francobollo e della Moneta",
+        "lat": 43.9355,
+        "lon": 12.4472,
+        "category": "museum",
+        "durationHours": 0.5,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "art"
+        ],
+        "neighborhood": "Piazzetta del Titano",
+        "blurb": "Stamp and coin museum in the city centre, tracing San Marino's celebrated philately and old currency."
+      },
+      {
+        "id": "san-marino-teatro-titano",
+        "name": "Teatro Titano",
+        "lat": 43.9346,
+        "lon": 12.4476,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "culture",
+          "music"
+        ],
+        "neighborhood": "Piazza Sant'Agata",
+        "blurb": "Neoclassical theatre on Piazza Sant'Agata, the city's main stage for concerts and opera."
+      },
+      {
+        "id": "san-marino-santuario-consolazione",
+        "name": "Santuario della Beata Vergine della Consolazione",
+        "lat": 43.9405,
+        "lon": 12.4474,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Borgo Maggiore",
+        "blurb": "Large pilgrimage church just below the city walls, built in the 20th century to house a venerated icon."
+      }
+    ]
+  }
+]

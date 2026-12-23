@@ -1,0 +1,107 @@
+[
+  {
+    "id": "cotonou-fondation-zinsou",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/5053364322",
+    "note": "OpenStreetMap node 5053364322 \"Fondation Zinsou\" (addr:city=Cotonou, addr:country=BJ, addr:postcode=01 BP 7053, addr:street=Rue des Missions (7.012), email=information@fondationzinsou.org, name:fr=Fondation Zinsou, opening_hours=Mo 13:00-19:00; Tu-Fr 8:30-19:00; Sa 10:00-19:00, phone=+229 21 30 99 25, tourism=museum, website=http://www.fondationzinsou.org, wikipedia=fr:Fondation Zinsou; OSM wikidata tag Q3075592) at 6.36256, 2.42069, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "cotonou-marche-dantokpa",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/241551999",
+    "note": "OpenStreetMap way 241551999 \"Marché Dantokpa\" (amenity=marketplace, landuse=commercial, tourism=attraction, wikipedia=fr:Dantokpa; OSM wikidata tag Q3015740) centre 6.37274, 2.43330, about 4 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "cotonou-galerie-nationale",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/11151487905",
+    "note": "OpenStreetMap node 11151487905 \"La galerie nationale\" (tourism=museum) at 6.35665, 2.39155, about 8 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "cotonou-place-lenine",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/4208098206",
+    "note": "OpenStreetMap node 4208098206 \"Place Lénine\" (historic=monument; OSM wikidata tag Q66481384) at 6.36990, 2.44691, about 1 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "cotonou-etoile-rouge",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/520665863",
+    "note": "OpenStreetMap way 520665863 \"Étoile Rouge\" (building=yes, historic=monument, wikipedia=fr:Place de l'Étoile rouge) centre 6.37145, 2.40984, about 7 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "cotonou-place-des-martyrs",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/241123185",
+    "note": "OpenStreetMap way 241123185 \"Place des Martyrs\" (leisure=park) centre 6.35385, 2.40458, about 6 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "cotonou-jardin-de-la-presidence",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/1356956458",
+    "note": "OpenStreetMap way 1356956458 \"Jardin de la présidence\" (leisure=garden) centre 6.35266, 2.40940, about 4 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "cotonou-parc-cardinal-gantin",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/418336021",
+    "note": "OpenStreetMap way 418336021 \"Parc Cardinal Bernardin Gantin\" (leisure=park) centre 6.35493, 2.40750, about 4 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "cotonou-monument-bio-guerra",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/11033153032",
+    "note": "OpenStreetMap node 11033153032 \"Monument Bio Guera\" (historic=monument; OSM wikidata tag Q131820450) at 6.35017, 2.38754, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "cotonou-statue-george-dimitrov",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/1531846184",
+    "note": "OpenStreetMap node 1531846184 \"Statue de George Dimitrov\" (historic=memorial, memorial=statue, subject:wikidata=Q155074, subject:wikipedia=bg:Георги Димитров) at 6.36221, 2.41401, about 2 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "cotonou-l-amazone",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/10769040405",
+    "note": "OpenStreetMap node 10769040405 \"L'Amazone\" (historic=monument, tourism=attraction, wikipedia=fr:Monument Amazone; OSM wikidata tag Q112032217) at 6.34895, 2.40755, about 7 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "cotonou-centre-artisanat",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/95012510",
+    "note": "OpenStreetMap way 95012510 \"Centre de promotion de l’artisanat\" (amenity=arts_centre, landuse=commercial, tourism=attraction) centre 6.35949, 2.41895, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "cotonou-cathedrale-notre-dame",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/443576927",
+    "note": "OpenStreetMap way 443576927 \"Notre-Dame de Miséricorde\" (amenity=place_of_worship, building=yes, denomination=roman_catholic, religion=christian, wikipedia=en:Cotonou Cathedral; OSM wikidata tag Q2942229) centre 6.35635, 2.43917, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "cotonou-mosquee-zongo",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/361292644",
+    "note": "OpenStreetMap way 361292644 \"Mosquée Zongo Cotonou\" (amenity=place_of_worship, building=yes, denomination=sunni, religion=muslim; OSM wikidata tag Q66486534) centre 6.35684, 2.42649, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "cotonou-centre-culturel-africain",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/418200336",
+    "note": "OpenStreetMap way 418200336 \"Centre Culturel Africain\" (amenity=arts_centre, building=yes) centre 6.36243, 2.43682, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  }
+]

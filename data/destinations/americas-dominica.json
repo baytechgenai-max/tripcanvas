@@ -1,0 +1,337 @@
+[
+  {
+    "id": "roseau",
+    "name": "Roseau",
+    "aliases": [
+      "Dominica"
+    ],
+    "country": "Dominica",
+    "countryCode": "DM",
+    "region": "americas",
+    "lat": 15.3,
+    "lon": -61.3833,
+    "timezone": "America/Dominica",
+    "currency": "XCD",
+    "languages": [
+      "English"
+    ],
+    "airport": "DOM",
+    "tagline": "Dominica's small, colourful capital between the Caribbean and rainforest-covered peaks.",
+    "tags": [
+      "city",
+      "culture",
+      "nature",
+      "history",
+      "hiking",
+      "beach"
+    ],
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "climate": {
+      "avgHighC": [
+        26,
+        26,
+        27,
+        28,
+        28,
+        29,
+        29,
+        29,
+        29,
+        29,
+        28,
+        27
+      ],
+      "rainyDays": [
+        14,
+        16,
+        16,
+        18,
+        16,
+        19,
+        23,
+        22,
+        19,
+        20,
+        21,
+        18
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 52,
+        "food": 22,
+        "transport": 6,
+        "activities": 16
+      },
+      "mid": {
+        "stay": 169,
+        "food": 62,
+        "transport": 16,
+        "activities": 47
+      },
+      "luxury": {
+        "stay": 610,
+        "food": 169,
+        "transport": 52,
+        "activities": 122
+      }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "tips": [
+      "Roseau is compact and walkable; for the waterfalls and national park, hire a driver-guide or join a tour from town.",
+      "January to May is the drier season; June to November is wetter and the hurricane season, so watch forecasts if you travel then.",
+      "The Eastern Caribbean dollar (XCD) is the currency; US dollars are often accepted, but change comes in EC dollars.",
+      "Rainforest sites are on narrow, winding roads; set off early to beat the tour buses and bring a light rain jacket."
+    ],
+    "pois": [
+      {
+        "id": "roseau-dominica-museum",
+        "name": "Dominica Museum",
+        "lat": 15.2965,
+        "lon": -61.3876,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 3,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Roseau Centre",
+        "blurb": "Small national museum in the old post office, covering Kalinago history, colonisation and independence."
+      },
+      {
+        "id": "roseau-cathedral",
+        "name": "Our Lady of Fair Haven Cathedral",
+        "lat": 15.2974,
+        "lon": -61.3855,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Roseau Centre",
+        "blurb": "Catholic cathedral on Virgin Lane, rebuilt in stone after 20th-century hurricanes, with a calm interior."
+      },
+      {
+        "id": "roseau-st-georges-anglican",
+        "name": "St. George's Anglican Church",
+        "lat": 15.2961,
+        "lon": -61.3859,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Roseau Centre",
+        "blurb": "Anglican church in central Roseau, one of the oldest surviving buildings in the town centre."
+      },
+      {
+        "id": "roseau-botanical-gardens",
+        "name": "Botanical Gardens",
+        "lat": 15.2996,
+        "lon": -61.3826,
+        "category": "nature",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "family"
+        ],
+        "neighborhood": "Botanical Gardens",
+        "blurb": "Shaded colonial-era gardens with a giant baobab, a parrot aviary and a school bus crushed by a 1979 hurricane."
+      },
+      {
+        "id": "roseau-morne-bruce",
+        "name": "Morne Bruce",
+        "lat": 15.3,
+        "lon": -61.3801,
+        "category": "viewpoint",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "photography",
+          "nature"
+        ],
+        "neighborhood": "Morne Bruce",
+        "blurb": "Hilltop viewpoint above Roseau with a wide panorama over the town, the sea and the mountains."
+      },
+      {
+        "id": "roseau-government-house",
+        "name": "Government House",
+        "lat": 15.296,
+        "lon": -61.3849,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Roseau Centre",
+        "blurb": "Official residence of the president, a white colonial-era house set in gardens near the seafront."
+      },
+      {
+        "id": "roseau-neg-mawon",
+        "name": "Neg Mawon",
+        "lat": 15.2961,
+        "lon": -61.3863,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "art"
+        ],
+        "neighborhood": "Roseau Centre",
+        "blurb": "Bronze statue of a freed slave with broken chains, a symbol of Dominica's Maroon heritage."
+      },
+      {
+        "id": "roseau-lindo-park",
+        "name": "Lindo Park",
+        "lat": 15.3048,
+        "lon": -61.3856,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "city",
+          "family"
+        ],
+        "neighborhood": "Potters Ville",
+        "blurb": "Public park and playing field in the Potters Ville quarter, a green space for a stroll or a picnic."
+      },
+      {
+        "id": "roseau-arawak-house-of-culture",
+        "name": "Arawak House of Culture",
+        "lat": 15.3009,
+        "lon": -61.3863,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "culture",
+          "music"
+        ],
+        "neighborhood": "Roseau Centre",
+        "blurb": "Main theatre and culture venue in Roseau, home to concerts, dance and the island's arts festivals."
+      },
+      {
+        "id": "roseau-old-market",
+        "name": "Old Market",
+        "lat": 15.2967,
+        "lon": -61.3873,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "shopping"
+        ],
+        "neighborhood": "Roseau Centre",
+        "blurb": "Historic market building by the river, now a lively spot for fruit, vegetables and local food."
+      },
+      {
+        "id": "roseau-main-market",
+        "name": "Main Market",
+        "lat": 15.2989,
+        "lon": -61.39,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "shopping"
+        ],
+        "neighborhood": "Roseau Centre",
+        "blurb": "Roseau's main produce market on Dame Mary Eugenia Charles Boulevard, busiest on Saturday mornings."
+      },
+      {
+        "id": "roseau-old-mill-cultural-centre",
+        "name": "Old Mill Cultural Centre",
+        "lat": 15.3333,
+        "lon": -61.3894,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 2,
+        "bestTime": "afternoon",
+        "tags": [
+          "culture",
+          "art"
+        ],
+        "neighborhood": "Canefield",
+        "blurb": "Cultural centre in a converted 18th-century sugar mill north of town, with craft shops and exhibitions."
+      },
+      {
+        "id": "roseau-trafalgar-falls",
+        "name": "Trafalgar Falls",
+        "lat": 15.3277,
+        "lon": -61.334,
+        "category": "nature",
+        "durationHours": 1.5,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "hiking"
+        ],
+        "neighborhood": "Trafalgar",
+        "blurb": "Twin waterfalls, the 'father' and 'mother', reached by a short trail in the rainforest above Roseau."
+      },
+      {
+        "id": "roseau-titou-gorge",
+        "name": "Titou Gorge",
+        "lat": 15.3293,
+        "lon": -61.3243,
+        "category": "nature",
+        "durationHours": 1,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "adventure"
+        ],
+        "neighborhood": "Laudat road",
+        "blurb": "Narrow volcanic gorge of clear, cold water that you swim through towards a small hidden waterfall."
+      },
+      {
+        "id": "roseau-morne-trois-pitons",
+        "name": "Morne Trois Pitons National Park",
+        "lat": 15.329,
+        "lon": -61.3064,
+        "category": "nature",
+        "durationHours": 4,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "hiking",
+          "wildlife"
+        ],
+        "neighborhood": "Morne Trois Pitons",
+        "blurb": "UNESCO-listed volcanic national park of rainforest, boiling lakes and hot springs around the island's highest peaks."
+      }
+    ]
+  }
+]

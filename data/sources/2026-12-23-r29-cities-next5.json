@@ -1,0 +1,569 @@
+{
+  "about": "Cotonou (Benin), San Marino and Roseau (Dominica), the first cities of their countries in the dataset, added 2026-12-23 (round 29). Centres from Wikidata P625 of the city item (Q43595 Cotonou, Q1848 City of San Marino, Q36281 Roseau; www.wikidata.org action API, retrieved 2026-12-23). Every sight's coordinates are the point or centre of its OpenStreetMap object (Overpass API, out center tags, retrieved 2026-12-23; OSM data (c) OpenStreetMap contributors, ODbL), 0-8 m from the file point (rounded to 4 decimals). Climate from the Open-Meteo ERA5 archive at the city centre, 2015-2024. Daily costs: an anchor city's tiers scaled by the World Bank 2024 price level PA.NUS.PRVT.PP / PA.NUS.FCRF (Cotonou from Lomé, factor 0.892; San Marino from Rome, factor 1.181; Roseau from Castries, factor 0.972). Sight costs, durations, best times, tags, taglines, blurbs, tips and closing days are editorial estimates unless stated; no closed days are set.",
+  "sources": {
+    "wikidata": "https://www.wikidata.org/w/api.php (action=wbgetentities, sites=enwiki&titles=...), retrieved 2026-12-23",
+    "overpass": "https://maps.mail.ru/osm/tools/overpass/api/interpreter (Overpass API; out center tags), with the mirror returning 504 on some queries, which were retried; OSM data (c) OpenStreetMap contributors, ODbL",
+    "openstreetmap": "https://www.openstreetmap.org/",
+    "climate": "https://archive-api.open-meteo.com/v1/archive (ERA5), retrieved 2026-12-23",
+    "worldBank": "https://api.worldbank.org/v2/country/{BEN,TGO,SMR,ITA,DMA,LCA}/indicator/{PA.NUS.PRVT.PP,PA.NUS.FCRF}?format=json&date=2024, retrieved 2026-12-23"
+  },
+  "priceLevelNote": "World Bank 2024 price level PA.NUS.PRVT.PP / PA.NUS.FCRF: Benin 199.27914 / 606.34530 = 0.3287; Togo 223.31596 / 606.34530 = 0.3683; factor 0.892 (Cotonou = Lomé). San Marino 0.73888 / 0.92437 = 0.7993; Italy 0.62516 / 0.92389 = 0.6767; factor 1.181 (San Marino = Rome). Dominica 1.56045 / 2.7 = 0.5779; Saint Lucia 1.60520 / 2.7 = 0.5945; factor 0.972 (Roseau = Castries). The anchor tiers are themselves planning estimates; the raw PA.NUS.PRVT.PP ratio is not used (not comparable across currencies).",
+  "leftOut": [
+    "The brief's candidates (Ulaanbaatar, Bishkek, Dushanbe, Yerevan, Tbilisi, Baku, Chisinau, Podgorica, Tirana, Sarajevo, Skopje, Pristina, Valletta, Andorra la Vella, Reykjavik, Luxembourg, Nicosia, Port Vila, Honiara, Nuku'alofa, Bandar Seri Begawan, Thimphu, Vientiane, Phnom Penh, Dhaka, Colombo, Panama City, San Jose, Guatemala City, Santo Domingo, Port of Spain, Montevideo, Quito, La Paz, Georgetown, Paramaribo, Cayenne) are all in countries already represented in the dataset or are not countries of their own: Ulaanbaatar (Mongolia), Bishkek (Kyrgyzstan), Dushanbe (Tajikistan), Yerevan (Armenia), Tbilisi (Georgia), Baku (Azerbaijan), Chisinau (Moldova), Podgorica (Montenegro), Tirana (Albania), Sarajevo (Bosnia and Herzegovina), Skopje (North Macedonia), Valletta (Malta), Reykjavik (Iceland), Luxembourg (Luxembourg), Nicosia (Cyprus), Port Vila (Vanuatu), Honiara (Solomon Islands), Nuku'alofa (Tonga), Bandar Seri Begawan (Brunei), Thimphu (Bhutan), Vientiane (Laos), Phnom Penh (Cambodia), Dhaka (Bangladesh), Colombo (Sri Lanka), Panama City (Panama), San Jose (Costa Rica), Guatemala City (Guatemala), Santo Domingo (Dominican Republic), Port of Spain (Trinidad and Tobago), Montevideo (Uruguay), Quito (Ecuador), La Paz (Bolivia), Georgetown (Guyana, screened in round 27), Paramaribo (Suriname), Cayenne (French Guiana, not a country); Pristina (Kosovo) and Andorra la Vella (Andorra) have no World Bank 2024 PPP conversion factor. Cotonou (Benin), San Marino and Roseau (Dominica) were added as first cities of three countries not yet represented, on three continents (West Africa, Europe, the Eastern Caribbean).",
+    "Cotonou: Hall des Arts, Loisirs et Sports, Centre Culturel Chinois, Galérie Nour, Ancien siège Chargeurs Réunis, Ancienne Banque Ouest Africaine, Anciens entrepôts CFAO, Maison de commerce CICA, Centre international de conférence, Avion sur la plage, Marché des Arts de Cotonou and the many neighbourhood markets and churches have OSM objects but were left out to keep 15 sights.",
+    "San Marino: Museo dell'illusione, Titanus Museum, Museo dei Vampiri e Licantropi, Museo della Tortura, Museo delle curiosità, Museo Armi Moderne, Museo d'Arte Contemporanea, Cava dei Balestrieri, Passo delle Streghe viewpoint, Giardino dei Liburni, Parco Pasquella, World Peace Bell and the many churches and memorials have OSM objects but were left out to keep 15 sights; sights outside the City of San Marino (such as the cable car and Borgo Maggiore's own sights) were not screened beyond the Santuario.",
+    "Roseau: War Memorial, Peeble Park, Anchorage Diving, Middleham Falls, Salton Falls, Bois Colette Estate, Rose's Lime Factory, Bishop Arnold Boghaert House, Norwood House, Bethesda Methodist Church, St. Alphonsus Church and the Roseau SDA Church have OSM objects but were left out to keep 15 sights.",
+    "Screened and passed over: Libreville (Gabon, 231 named objects of the kinds used here within 9 km, but most are churches and hotels with too few distinct sights), Brazzaville (Congo, 413 objects, but many of them are across the river in Kinshasa, DRC), Praia (Cabo Verde, 97), Monrovia (Liberia, 114), Moroni (Comoros, 113), Djibouti (94), Maseru (Lesotho, 91), Bissau (Guinea-Bissau), Malabo (Equatorial Guinea, 58), São Tomé (71), Banjul (Gambia, 38), Honiara (Solomon Islands, 50), Port Vila (Vanuatu), Nuku'alofa (Tonga), St John's (Antigua and Barbuda), Pristina (Kosovo, no World Bank 2024 PPP conversion factor), and Bridgetown, Willemstad and Oranjestad (no World Bank 2024 PPP conversion factor). Belarus (Minsk) was skipped on purpose, as round 19 recorded, and Haiti, Mali, Niger, Burkina Faso and Myanmar for travel-advice reasons."
+  ],
+  "cities": {
+    "cotonou": {
+      "centre": {
+        "source": "https://www.wikidata.org/wiki/Q43595",
+        "retrieved": "2026-12-23",
+        "qid": "Q43595",
+        "label": "Cotonou",
+        "p625": [
+          6.3666666666667,
+          2.4166666666667
+        ]
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=6.3667&longitude=2.4167&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-23",
+        "gridElevationM": 6,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "lome",
+        "factor": 0.892,
+        "note": "Lomé's tiers scaled by the World Bank 2024 price level (PA.NUS.PRVT.PP / PA.NUS.FCRF): Benin 199.28 / 606.35 = 0.3287 against Togo 223.32 / 606.35 = 0.3683, factor 0.892. The anchor tiers are themselves planning estimates."
+      },
+      "sights": {
+        "cotonou-fondation-zinsou": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/5053364322",
+            "retrieved": "2026-12-23",
+            "osm": "node/5053364322",
+            "wikidata": "Q3075592"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "cotonou-marche-dantokpa": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/241551999",
+            "retrieved": "2026-12-23",
+            "osm": "way/241551999",
+            "wikidata": "Q3015740"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "cotonou-galerie-nationale": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/11151487905",
+            "retrieved": "2026-12-23",
+            "osm": "node/11151487905"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "cotonou-place-lenine": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/4208098206",
+            "retrieved": "2026-12-23",
+            "osm": "node/4208098206",
+            "wikidata": "Q66481384"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "cotonou-etoile-rouge": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/520665863",
+            "retrieved": "2026-12-23",
+            "osm": "way/520665863"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "cotonou-place-des-martyrs": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/241123185",
+            "retrieved": "2026-12-23",
+            "osm": "way/241123185"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "cotonou-jardin-de-la-presidence": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/1356956458",
+            "retrieved": "2026-12-23",
+            "osm": "way/1356956458"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "cotonou-parc-cardinal-gantin": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/418336021",
+            "retrieved": "2026-12-23",
+            "osm": "way/418336021"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "cotonou-monument-bio-guerra": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/11033153032",
+            "retrieved": "2026-12-23",
+            "osm": "node/11033153032",
+            "wikidata": "Q131820450"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "cotonou-statue-george-dimitrov": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/1531846184",
+            "retrieved": "2026-12-23",
+            "osm": "node/1531846184"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "cotonou-l-amazone": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/10769040405",
+            "retrieved": "2026-12-23",
+            "osm": "node/10769040405",
+            "wikidata": "Q112032217"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "cotonou-centre-artisanat": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/95012510",
+            "retrieved": "2026-12-23",
+            "osm": "way/95012510"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "cotonou-cathedrale-notre-dame": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/443576927",
+            "retrieved": "2026-12-23",
+            "osm": "way/443576927",
+            "wikidata": "Q2942229"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "cotonou-mosquee-zongo": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/361292644",
+            "retrieved": "2026-12-23",
+            "osm": "way/361292644",
+            "wikidata": "Q66486534"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "cotonou-centre-culturel-africain": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/418200336",
+            "retrieved": "2026-12-23",
+            "osm": "way/418200336"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        }
+      }
+    },
+    "sanmarino": {
+      "centre": {
+        "source": "https://www.wikidata.org/wiki/Q1848",
+        "retrieved": "2026-12-23",
+        "qid": "Q1848",
+        "label": "San Marino",
+        "p625": [
+          43.932011111111,
+          12.44845
+        ]
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=43.932&longitude=12.4485&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-23",
+        "gridElevationM": 641,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "rome",
+        "factor": 1.181,
+        "note": "Rome's tiers scaled by the World Bank 2024 price level (PA.NUS.PRVT.PP / PA.NUS.FCRF): San Marino 0.73888 / 0.92437 = 0.7993 against Italy 0.62516 / 0.92389 = 0.6767, factor 1.181. The anchor tiers are themselves planning estimates."
+      },
+      "sights": {
+        "san-marino-guaita": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/59305144",
+            "retrieved": "2026-12-23",
+            "osm": "way/59305144",
+            "wikidata": "Q2711604"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "san-marino-cesta": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/59329686",
+            "retrieved": "2026-12-23",
+            "osm": "way/59329686",
+            "wikidata": "Q2592701"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "san-marino-montale": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/59329675",
+            "retrieved": "2026-12-23",
+            "osm": "way/59329675",
+            "wikidata": "Q2224877"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "san-marino-palazzo-pubblico": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/59305139",
+            "retrieved": "2026-12-23",
+            "osm": "way/59305139",
+            "wikidata": "Q1705125"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "san-marino-basilica": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/59305134",
+            "retrieved": "2026-12-23",
+            "osm": "way/59305134",
+            "wikidata": "Q810102"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "san-marino-san-francesco": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/398140019",
+            "retrieved": "2026-12-23",
+            "osm": "way/398140019",
+            "wikidata": "Q3670091"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "san-marino-porta-san-francesco": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/766535148",
+            "retrieved": "2026-12-23",
+            "osm": "way/766535148"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "san-marino-porta-della-rupe": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/766506620",
+            "retrieved": "2026-12-23",
+            "osm": "way/766506620"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "san-marino-statua-della-liberta": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/735478239",
+            "retrieved": "2026-12-23",
+            "osm": "node/735478239",
+            "wikidata": "Q3064968"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "san-marino-museo-di-stato": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/5840212885",
+            "retrieved": "2026-12-23",
+            "osm": "node/5840212885",
+            "wikidata": "Q3868234"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "san-marino-museo-delle-cere": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/768600521",
+            "retrieved": "2026-12-23",
+            "osm": "way/768600521",
+            "wikidata": "Q2110887"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "san-marino-museo-armi-antiche": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/3008488038",
+            "retrieved": "2026-12-23",
+            "osm": "node/3008488038",
+            "wikidata": "Q1424199"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "san-marino-museo-francobollo": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/5840181054",
+            "retrieved": "2026-12-23",
+            "osm": "node/5840181054"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "san-marino-teatro-titano": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/8450785017",
+            "retrieved": "2026-12-23",
+            "osm": "node/8450785017"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "san-marino-santuario-consolazione": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/59316453",
+            "retrieved": "2026-12-23",
+            "osm": "way/59316453",
+            "wikidata": "Q3949662"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        }
+      }
+    },
+    "roseau": {
+      "centre": {
+        "source": "https://www.wikidata.org/wiki/Q36281",
+        "retrieved": "2026-12-23",
+        "qid": "Q36281",
+        "label": "Roseau",
+        "p625": [
+          15.3,
+          -61.383333333333
+        ]
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=15.3&longitude=-61.3833&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-23",
+        "gridElevationM": 21,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "castries",
+        "factor": 0.972,
+        "note": "Castries's tiers scaled by the World Bank 2024 price level (PA.NUS.PRVT.PP / PA.NUS.FCRF): Dominica 1.56045 / 2.7 = 0.5779 against Saint Lucia 1.60520 / 2.7 = 0.5945, factor 0.972. The anchor tiers are themselves planning estimates."
+      },
+      "sights": {
+        "roseau-dominica-museum": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/361451963",
+            "retrieved": "2026-12-23",
+            "osm": "way/361451963",
+            "wikidata": "Q2652249"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "roseau-cathedral": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/361451997",
+            "retrieved": "2026-12-23",
+            "osm": "way/361451997"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "roseau-st-georges-anglican": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/361452000",
+            "retrieved": "2026-12-23",
+            "osm": "way/361452000"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "roseau-botanical-gardens": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/145400476",
+            "retrieved": "2026-12-23",
+            "osm": "way/145400476",
+            "wikidata": "Q3456644"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "roseau-morne-bruce": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/3659253011",
+            "retrieved": "2026-12-23",
+            "osm": "node/3659253011"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "roseau-government-house": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/5779237653",
+            "retrieved": "2026-12-23",
+            "osm": "node/5779237653",
+            "wikidata": "Q5588875"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "roseau-neg-mawon": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/3659253012",
+            "retrieved": "2026-12-23",
+            "osm": "node/3659253012"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "roseau-lindo-park": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/142324885",
+            "retrieved": "2026-12-23",
+            "osm": "way/142324885",
+            "wikidata": "Q23756125"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "roseau-arawak-house-of-culture": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/396804248",
+            "retrieved": "2026-12-23",
+            "osm": "way/396804248"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "roseau-old-market": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/361451994",
+            "retrieved": "2026-12-23",
+            "osm": "way/361451994"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "roseau-main-market": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/361451987",
+            "retrieved": "2026-12-23",
+            "osm": "way/361451987"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "roseau-old-mill-cultural-centre": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/1098663548",
+            "retrieved": "2026-12-23",
+            "osm": "way/1098663548"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "roseau-trafalgar-falls": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/3661886297",
+            "retrieved": "2026-12-23",
+            "osm": "node/3661886297",
+            "wikidata": "Q23755365"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "roseau-titou-gorge": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/3397885314",
+            "retrieved": "2026-12-23",
+            "osm": "node/3397885314"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "roseau-morne-trois-pitons": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/relation/19350192",
+            "retrieved": "2026-12-23",
+            "osm": "relation/19350192",
+            "wikidata": "Q629436"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        }
+      }
+    }
+  }
+}

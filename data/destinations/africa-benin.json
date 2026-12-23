@@ -1,0 +1,334 @@
+[
+  {
+    "id": "cotonou",
+    "name": "Cotonou",
+    "aliases": [
+      "Benin",
+      "Bénin"
+    ],
+    "country": "Benin",
+    "countryCode": "BJ",
+    "region": "africa",
+    "lat": 6.3667,
+    "lon": 2.4167,
+    "timezone": "Africa/Porto-Novo",
+    "currency": "XOF",
+    "languages": [
+      "French"
+    ],
+    "airport": "COO",
+    "tagline": "Benin's largest city: a busy port, a vast market and a growing arts scene.",
+    "tags": [
+      "city",
+      "culture",
+      "history",
+      "food",
+      "art",
+      "shopping"
+    ],
+    "bestMonths": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "climate": {
+      "avgHighC": [
+        30,
+        31,
+        30,
+        30,
+        30,
+        28,
+        27,
+        27,
+        27,
+        28,
+        29,
+        30
+      ],
+      "rainyDays": [
+        5,
+        9,
+        14,
+        15,
+        21,
+        25,
+        18,
+        15,
+        23,
+        23,
+        19,
+        7
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 46,
+        "food": 20,
+        "transport": 8,
+        "activities": 20
+      },
+      "mid": {
+        "stay": 143,
+        "food": 46,
+        "transport": 26,
+        "activities": 53
+      },
+      "luxury": {
+        "stay": 584,
+        "food": 129,
+        "transport": 78,
+        "activities": 129
+      }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "tips": [
+      "Cotonou is spread out: use a shared zémidjan (motorbike taxi) or a taxi, and agree the fare before you set off.",
+      "November to February is the driest, least humid stretch; the long rains run from April to June and a shorter one from September to October.",
+      "The West African CFA franc (XOF) is the currency; cash is king at markets and for zémidjans, so carry small notes.",
+      "Dantokpa market is busiest in the morning; keep bags zipped and phones out of sight in crowds."
+    ],
+    "pois": [
+      {
+        "id": "cotonou-fondation-zinsou",
+        "name": "Fondation Zinsou",
+        "lat": 6.3626,
+        "lon": 2.4207,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 3,
+        "bestTime": "morning",
+        "tags": [
+          "art",
+          "culture"
+        ],
+        "neighborhood": "Rue des Missions",
+        "blurb": "Contemporary African art foundation in a colonial-era villa, with exhibitions, a bookshop and workshops."
+      },
+      {
+        "id": "cotonou-marche-dantokpa",
+        "name": "Marché Dantokpa",
+        "lat": 6.3727,
+        "lon": 2.4333,
+        "category": "market",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "shopping",
+          "food"
+        ],
+        "neighborhood": "Dantokpa",
+        "blurb": "West Africa's largest open-air market, with cloth, food, crafts and everything in between beside the lagoon."
+      },
+      {
+        "id": "cotonou-galerie-nationale",
+        "name": "Galerie Nationale",
+        "lat": 6.3567,
+        "lon": 2.3915,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 2,
+        "bestTime": "afternoon",
+        "tags": [
+          "art",
+          "culture"
+        ],
+        "neighborhood": "Centre-ville",
+        "blurb": "Benin's national gallery, showing contemporary Beninese painting and sculpture in the city centre."
+      },
+      {
+        "id": "cotonou-place-lenine",
+        "name": "Place Lénine",
+        "lat": 6.3699,
+        "lon": 2.4469,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Place Lénine",
+        "blurb": "Busy square centred on a monument to Lenin, a relic of Benin's Marxist-Leninist years in the 1970s and 80s."
+      },
+      {
+        "id": "cotonou-etoile-rouge",
+        "name": "Étoile Rouge",
+        "lat": 6.3715,
+        "lon": 2.4098,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Place de l'Étoile Rouge",
+        "blurb": "Red-star monument on a busy traffic circle, a landmark of central Cotonou and a common meeting point."
+      },
+      {
+        "id": "cotonou-place-des-martyrs",
+        "name": "Place des Martyrs",
+        "lat": 6.3538,
+        "lon": 2.4046,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history"
+        ],
+        "neighborhood": "Centre-ville",
+        "blurb": "Shaded square and memorial to Benin's fallen, close to the presidential palace and the cathedral."
+      },
+      {
+        "id": "cotonou-jardin-de-la-presidence",
+        "name": "Jardin de la présidence",
+        "lat": 6.3527,
+        "lon": 2.4094,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "city"
+        ],
+        "neighborhood": "Centre-ville",
+        "blurb": "Manicured garden in front of the presidency, a quiet green pause near the city centre."
+      },
+      {
+        "id": "cotonou-parc-cardinal-gantin",
+        "name": "Parc Cardinal Bernardin Gantin",
+        "lat": 6.3549,
+        "lon": 2.4075,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "city",
+          "nature"
+        ],
+        "neighborhood": "Centre-ville",
+        "blurb": "Public park named after the Beninese cardinal, a shaded spot between the cathedral and the palace."
+      },
+      {
+        "id": "cotonou-monument-bio-guerra",
+        "name": "Monument Bio Guerra",
+        "lat": 6.3502,
+        "lon": 2.3875,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Boulevard de la Marina",
+        "blurb": "Monument to Bio Guerra, the Bariba resistance leader against French rule, on the waterfront boulevard."
+      },
+      {
+        "id": "cotonou-statue-george-dimitrov",
+        "name": "Statue de George Dimitrov",
+        "lat": 6.3622,
+        "lon": 2.414,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history"
+        ],
+        "neighborhood": "Centre-ville",
+        "blurb": "Statue of the Bulgarian communist leader, left from the era of Benin's Marxist-Leninist republic."
+      },
+      {
+        "id": "cotonou-l-amazone",
+        "name": "L'Amazone",
+        "lat": 6.349,
+        "lon": 2.4076,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "art",
+          "photography"
+        ],
+        "neighborhood": "Boulevard de la Marina",
+        "blurb": "Bronze statue of a woman warrior on the waterfront, one of Cotonou's best-known public artworks."
+      },
+      {
+        "id": "cotonou-centre-artisanat",
+        "name": "Centre de promotion de l'artisanat",
+        "lat": 6.3595,
+        "lon": 2.419,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "shopping",
+          "art"
+        ],
+        "neighborhood": "Centre-ville",
+        "blurb": "Crafts promotion centre with workshops and stalls for woodcarving, textiles and Benin-made souvenirs."
+      },
+      {
+        "id": "cotonou-cathedrale-notre-dame",
+        "name": "Cathédrale Notre-Dame de Miséricorde",
+        "lat": 6.3564,
+        "lon": 2.4392,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Centre-ville",
+        "blurb": "Cotonou's Roman Catholic cathedral, an ochre-coloured landmark near the central market and the palace."
+      },
+      {
+        "id": "cotonou-mosquee-zongo",
+        "name": "Mosquée Zongo",
+        "lat": 6.3568,
+        "lon": 2.4265,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Zongo",
+        "blurb": "Historic Sunni mosque in the Zongo quarter, a white-and-green landmark with a tall minaret."
+      },
+      {
+        "id": "cotonou-centre-culturel-africain",
+        "name": "Centre Culturel Africain",
+        "lat": 6.3624,
+        "lon": 2.4368,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "culture",
+          "art"
+        ],
+        "neighborhood": "Centre-ville",
+        "blurb": "African cultural centre hosting exhibitions, talks and performances near the city centre."
+      }
+    ]
+  }
+]
