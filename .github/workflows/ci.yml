@@ -76,13 +76,17 @@ jobs:
       - run: node scripts/create-git-check.mjs
 
   # macOS and Windows, since the repo went public (2026-12-20; Actions are free for public repos).
+  # macOS uses the standard Intel runner (macos-15-intel): `macos-latest` is a macOS arm64 image and
+  # on 2026-12-23 GitHub had no arm64 capacity, cancelling the unacquired job at 15 minutes with 0
+  # steps (the same job passes in about 2 minutes whenever it gets a runner).
   os:
     name: test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest]
+        os: [macos-15-intel, windows-latest]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
