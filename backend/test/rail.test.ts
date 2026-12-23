@@ -310,6 +310,13 @@ test('the rail record keeps every other statement with its revision, and the not
       }
     }
   }
+  // Every service recorded as not carried must really be slower than the graph's route for its pair,
+  // otherwise a direct link would be chosen and leaving it out would be wrong.
+  for (const n of record.notCarried ?? []) {
+    const via = railRoute(n.from, n.to);
+    assert.ok(via, `not-carried ${n.from}-${n.to} has no route in the graph`);
+    assert.ok(n.hours > via.hours, `the not-carried ${n.from}-${n.to} (${n.hours} h) should be slower than the graph's ${via.hours} h`);
+  }
   // Hanoi-Ho Chi Minh City: the direct SE1 is 32 h 45 min, slower than the graph's route via Hoi An (Da Nang),
   // so it is not a link. The record keeps its Seat61 row and the older cross-checks the r25 pass read (the r25
   // log says they are recorded; an r26 QA pass found the record did not hold them).
@@ -564,6 +571,9 @@ test('Japan\'s remaining direct Shinkansen links: Tokyo-Hiroshima and Kyoto-Hiro
   assert.equal(kyoto.mode, 'train');
   assert.equal(kyoto.hours, 2.1);
   assert.equal(kyoto.via, undefined);
+  // Straight-line distances the r27 log's door-to-door lines quote.
+  assert.equal(tokyo.distanceKm, 681);
+  assert.equal(kyoto.distanceKm, 311);
   // Hiroshima-Hakone now goes through Tokyo: 3.8 + a change + 1.4 = 5.95 h, 6.0 h (was 6.7 h via Osaka and Tokyo).
   const hakone = railRoute('hiroshima', 'hakone')!;
   assert.equal(hakone.hours, 6);
@@ -607,9 +617,18 @@ test('Europe gains direct Milan-Naples, Venice-Naples and Berlin-Paris', () => {
   assert.equal(berlinParis.alternatives?.[0]?.mode, 'train');
   assert.equal(berlinParis.alternatives?.[0]?.hours, 8.3);
   assert.equal(berlinParis.alternatives?.[0]?.via, undefined);
+  assert.equal(milan.distanceKm, 658, 'straight-line Milan-Naples (the r27 log had said 659 km)');
+  assert.equal(venice.distanceKm, 535);
+  assert.equal(berlinParis.distanceKm, 877, 'straight-line Berlin-Paris (the r27 log had said 875 km)');
   // Berlin-Zurich: the direct ICE is 8 h 34 min, slower than the graph's 8.3 h via Munich, so it is not carried.
   assert.equal(railRoute('berlin', 'zurich')!.hours, 8.3);
   assert.deepEqual(railRoute('berlin', 'zurich')!.via, ['Munich']);
+  // Berlin-Basel: Basel is a destination and the graph routes it via Frankfurt in 7.9 h (the direct ICE is
+  // 7 h 20 min, 7.3 h, so a later round could add it); Berlin-Interlaken is 10.6 h via Frankfurt and Basel.
+  assert.equal(railRoute('berlin', 'basel')!.hours, 7.9);
+  assert.deepEqual(railRoute('berlin', 'basel')!.via, ['Frankfurt']);
+  assert.equal(railRoute('berlin', 'interlaken')!.hours, 10.6);
+  assert.deepEqual(railRoute('berlin', 'interlaken')!.via, ['Frankfurt', 'Basel']);
 });
 
 test('a route is verified only when every service on it has a source', () => {
