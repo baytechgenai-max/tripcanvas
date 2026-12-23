@@ -50,6 +50,7 @@ const leg = obj({
   distanceKm: num,
   ...legFigures,
   alternatives: opt(arr(obj(legFigures), 3)),
+  return: opt(bool),
 });
 
 const stop = obj({
@@ -81,7 +82,7 @@ const trip = obj({
     obj({ id: str, name: str, country: str, countryCode: str, days: num, tagline: str, bestMonths: months, inSeason: opt(bool), weather, lat: num, lon: num }),
     12,
   ),
-  legs: arr(leg, 11),
+  legs: arr(leg, 12),
   days: arr(
     obj({
       day: num,
@@ -94,6 +95,7 @@ const trip = obj({
       costUSD: num,
       note: opt(str),
       travel: opt(leg),
+      returnTravel: opt(leg),
     }),
     60,
   ),
@@ -125,6 +127,7 @@ const trip = obj({
     month: opt(num),
     excludePois: arr(str, 1000),
     travelMode: opt(oneOf('auto', 'train')),
+    returnToStart: opt(bool),
     // The traveller's order of days and stops (ui/reorder.ts reads it to build the next move).
     order: opt(arr(obj({ city: str, days: arr(arr(str, 24), 60) }), 12)),
   }),

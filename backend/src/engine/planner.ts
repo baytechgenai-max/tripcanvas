@@ -72,6 +72,12 @@ export interface PlanInput {
    * text, or a sight that is both mustSee and avoid, is a PlanError naming it.
    */
   avoid?: string[];
+  /**
+   * Come back to where you started: after the last city, travel back to the first. The return leg
+   * joins the inter-city travel (legs, budget, CO2 and distance) and the last day's `returnTravel`.
+   * A single-city trip has nothing to return from and says so in a warning. Default false.
+   */
+  returnToStart?: boolean;
 }
 
 const PACE: Record<Pace, { maxStops: number; hours: number }> = {
@@ -178,6 +184,7 @@ function normalize(input: PlanInput): PlanRequest {
     ...(input.travelMode === 'train' ? { travelMode: 'train' as const } : {}),
     ...(mustSee.length ? { mustSee } : {}),
     ...(avoid.length ? { avoid } : {}),
+    ...(input.returnToStart === true ? { returnToStart: true as const } : {}),
     ...readOrder(input.order),
   };
 }
@@ -782,6 +789,7 @@ function costTrip(
   activityPerPerson: number[],
   travelers: number,
   train = false,
+  returnToStart = false,
 ): Costed {
   const rooms = Math.ceil(travelers / 2);
   const breakdown = { stay: 0, food: 0, localTransport: 0, activities: 0, intercity: 0 };
@@ -796,7 +804,10 @@ function costTrip(
     const local = cost.transport * c.days * travelers;
     const activities = activityPerPerson[i] * travelers;
     const leg = i > 0 ? buildLeg(cities[i - 1].dest, c.dest, tier) : undefined;
-    const intercity = ((leg && train ? preferTrain(leg) : leg)?.costUSD ?? 0) * travelers;
+    // A round trip's last leg goes back to the first city and is charged to the last city, like the journey in.
+    const back = returnToStart && cities.length > 1 && i === cities.length - 1 ? buildLeg(c.dest, cities[0].dest, tier) : undefined;
+    const intercity =
+      (((leg && train ? preferTrain(leg) : leg)?.costUSD ?? 0) + ((back && train ? preferTrain(back) : back)?.costUSD ?? 0)) * travelers;
     breakdown.stay += stay;
     breakdown.food += food;
     breakdown.localTransport += local;
@@ -1088,6 +1099,11 @@ export function planTrip(input: PlanInput, dests: Destination[] = allDestination
   const cities = stops.map((s, i) => ({ dest: s.dest, days: dayCounts[i] }));
   let totalDays = sum(dayCounts);
   if (totalDays > MAX_DAYS) throw new PlanError(`That is ${totalDays} days; TripCanvas plans up to ${MAX_DAYS}.`);
+  // A round trip travels back to the first city at the end; one city starts and ends in one place.
+  const returning = req.returnToStart === true && cities.length > 1;
+  if (req.returnToStart === true && cities.length === 1) {
+    warnings.push('A single-city trip has nothing to return from, so returnToStart was not applied.');
+  }
 
   // Schedule every day. The schedule does not depend on the budget tier.
   // Arrival days are timed with the leg the traveller actually takes: by rail in train mode.
@@ -1215,7 +1231,7 @@ export function planTrip(input: PlanInput, dests: Destination[] = allDestination
 
   // Cost the trip in every tier, then pick one.
   const costed = {} as Record<BudgetTier, Costed>;
-  for (const t of TIERS) costed[t] = costTrip(t, cities, activityPerPerson, req.travelers, req.travelMode === 'train');
+  for (const t of TIERS) costed[t] = costTrip(t, cities, activityPerPerson, req.travelers, req.travelMode === 'train', returning);
   let tier: BudgetTier;
   if (req.style) tier = req.style;
   else if (req.budgetUSD !== undefined) tier = [...TIERS].reverse().find((t) => costed[t].total <= req.budgetUSD!) ?? 'budget';
@@ -1230,6 +1246,13 @@ export function planTrip(input: PlanInput, dests: Destination[] = allDestination
     if (ci > 0) days[cursor].travel = legs[ci - 1];
     cursor += c.days;
   });
+  if (returning) {
+    // The final leg: from the last city back to the first, shown on the trip's last day.
+    const leg = buildLeg(cities[cities.length - 1].dest, cities[0].dest, tier);
+    const back: Leg = { ...(req.travelMode === 'train' ? preferTrain(leg) : leg), return: true };
+    legs.push(back);
+    days[days.length - 1].returnTravel = back;
+  }
 
   const chosen = costed[tier];
   const budget: TripBudget = {

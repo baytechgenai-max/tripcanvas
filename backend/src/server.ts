@@ -110,6 +110,12 @@ const planInput = z.object({
   startDate: short().optional().describe('First day as YYYY-MM-DD.'),
   month: z.number().int().min(1).max(12).optional().describe('Travel month 1-12 when no start date is known.'),
   optimizeRoute: z.boolean().optional().describe('Reorder stops to cut backtracking. Default true; the first stop stays first.'),
+  returnToStart: z
+    .boolean()
+    .optional()
+    .describe(
+      'Return to where you started: after the last city, travel back to the first city. The return leg joins the inter-city travel (legs, the between-cities budget, CO2 and distance) and the last day as returnTravel, and shows in the text summary and the Markdown, HTML and calendar exports. A single-city trip has nothing to return from and says so. Default false.',
+    ),
   travelMode: z
     .enum(['auto', 'train'])
     .optional()
@@ -174,10 +180,12 @@ function tripSummary(t: Trip): string {
   for (const d of t.days) {
     const via = d.travel?.via?.length ? ` via ${d.travel.via.join(', ')}` : '';
     const travel = d.travel ? ` [${d.travel.mode} from ${d.travel.from}${via}, about ${d.travel.hours} h]` : '';
+    const backVia = d.returnTravel?.via?.length ? ` via ${d.returnTravel.via.join(', ')}` : '';
+    const back = d.returnTravel ? ` [return ${d.returnTravel.mode} to ${d.returnTravel.to} from ${d.returnTravel.from}${backVia}, about ${d.returnTravel.hours} h]` : '';
     const stops = d.stops.map((s) => `${s.start} ${s.name}`).join('; ');
     // A day with stops can still carry a note (when to leave for a day trip), so keep both.
     const detail = [stops, d.note].filter(Boolean).join('. ');
-    lines.push(`Day ${d.day} - ${d.city}: ${d.title}${travel}. ${detail}`);
+    lines.push(`Day ${d.day} - ${d.city}: ${d.title}${travel}${back}. ${detail}`);
   }
   const must = t.days.flatMap((d) => d.stops.filter((s) => s.mustSee).map((s) => `${s.name} (Day ${d.day}, ${d.city})`));
   if (must.length) lines.push(`Must-see: ${must.join('; ')}.`);
@@ -313,7 +321,7 @@ export function createServer(options: ServerOptions = {}): McpServer {
     {
       title: 'Plan a trip',
       description:
-        `Build a day-by-day itinerary with route, timings and a budget for one or more cities, shown on an interactive globe. Works offline from a curated dataset. Pass mustSee with sight names or ids to guarantee them, and avoid to leave sights or cities out. Covered cities: ${allDestinations().map((d) => d.name).join(', ')}.` +
+        `Build a day-by-day itinerary with route, timings and a budget for one or more cities, shown on an interactive globe. Works offline from a curated dataset. Pass mustSee with sight names or ids to guarantee them, avoid to leave sights or cities out, and returnToStart to travel back to the first city at the end. Covered cities: ${allDestinations().map((d) => d.name).join(', ')}.` +
         (live ? ` This server also adds live values, marked as live with their source and time: ${liveNames.join(' and ')}.` : ''),
       inputSchema: planSchema,
       // Live adapters reach outside services, so the tool is no longer closed-world.

@@ -77,6 +77,13 @@ export function tripToMarkdown(t: Trip): string {
       out.push(`- **${s.start}-${s.end}** ${s.name}${s.mustSee ? ' (must-see)' : ''} (${cost}): ${s.blurb}`);
     }
     if (d.stops.length) out.push('');
+    if (d.returnTravel) {
+      const r = d.returnTravel;
+      const alt = r.alternatives?.[0];
+      const other = alt ? ` (${MODE[alt.mode].toLowerCase()} would be ${alt.hours} h${alt.via?.length ? ` via ${alt.via.join(', ')}` : ''}, ${money(alt.costUSD)})` : '';
+      const via = r.via?.length ? ` via ${r.via.join(', ')}` : '';
+      out.push(`_Return: ${MODE[r.mode]} back to ${r.to} from ${r.from}${via}: about ${r.hours} h, ${money(r.costUSD)} per person${other}._`, '');
+    }
   }
 
   if (t.warnings.length) {
@@ -172,6 +179,16 @@ export function tripToIcs(t: Trip): string {
     for (const s of d.stops) {
       const cost = s.costUSD > 0 ? `About ${price(s.costUSD)} per person.` : 'Free.';
       desc.push(`${s.start}-${s.end} ${s.name}: ${s.blurb} ${cost}`);
+    }
+    if (d.returnTravel) {
+      const r = d.returnTravel;
+      const alt = r.alternatives?.[0];
+      const via = r.via?.length ? ` via ${r.via.join(', ')}` : '';
+      desc.push(
+        `Return: ${MODE[r.mode]} back to ${r.to} from ${r.from}. About ${r.hours} h door to door${via}, ${r.distanceKm} km.${
+          alt ? ` Alternative: ${MODE[alt.mode].toLowerCase()}, ${alt.hours} h.` : ''
+        } Estimate only: no ticket is booked.`,
+      );
     }
     lines.push(
       'BEGIN:VEVENT',
@@ -334,6 +351,17 @@ export function tripToHtml(t: Trip): string {
         );
       }
       out.push('</ol>');
+    }
+    if (d.returnTravel) {
+      const r = d.returnTravel;
+      const alt = r.alternatives?.[0];
+      const via = r.via?.length ? ` via ${r.via.map(h).join(', ')}` : '';
+      const other = alt
+        ? ` (${MODE[alt.mode].toLowerCase()} would be ${alt.hours} h${alt.via?.length ? ` via ${alt.via.map(h).join(', ')}` : ''}, ${money(alt.costUSD)})`
+        : '';
+      out.push(
+        `<p class="travel"><strong>Return: ${MODE[r.mode]}</strong> back to ${h(r.to)} from ${h(r.from)}${via}: about ${r.hours} h, ${money(r.costUSD)} per person${other}.</p>`,
+      );
     }
     out.push('</section>');
   }

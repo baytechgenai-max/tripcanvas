@@ -4,7 +4,7 @@
    {
     "name": "plan_trip",
     "title": "Plan a trip",
-    "description": "Build a day-by-day itinerary with route, timings and a budget for one or more cities, shown on an interactive globe. Works offline from a curated dataset. Pass mustSee with sight names or ids to guarantee them, and avoid to leave sights or cities out. Covered cities: Abidjan, Accra, Addis Ababa, Algiers, Almaty, Amsterdam, Antananarivo, Antigua Guatemala, Apia, Asunción, Athens, Auckland, Baghdad, Baku, Bali, Bandar Seri Begawan, Bangkok, Barcelona, Basel, Beijing, Beirut, Belgrade, Belize City, Berlin, Bern, Bishkek, Boston, Bratislava, Brussels, Bucharest, Budapest, Buenos Aires, Busan, Cairns, Cairo, Cape Town, Cartagena, Casablanca, Castries, Chiang Mai, Chicago, Chișinău, Copenhagen, Cotonou, Cusco, Dakar, Dhaka, Dili, Doha, Dubai, Dublin, Dubrovnik, Dushanbe, Edinburgh, Fez, Florence, Gaborone, Geneva, Granada, Hakone, Hanoi, Harare, Havana, Helsinki, Hiroshima, Ho Chi Minh City, Hoi An, Hong Kong, Hue, Interlaken, Isfahan, Istanbul, Jaipur, Jerusalem, Kampala, Kanazawa, Kandy, Kathmandu, Kigali, Kingston, Kotor, Krakow, Kuala Lumpur, Kuwait City, Kyoto, La Paz, Lagos, Lahore, Las Vegas, Lausanne, Lima, Lisbon, Ljubljana, Lomé, London, Los Angeles, Luanda, Lucerne, Lugano, Lusaka, Luxembourg City, Madrid, Malé, Managua, Manama, Manila, Maputo, Marrakech, Melbourne, Mexico City, Miami, Milan, Montevideo, Montreal, Moscow, Mumbai, Munich, Muscat, Nairobi, Naples, Nara, Nassau, New Orleans, New York, Osaka, Oslo, Panama City, Paphos, Paramaribo, Paris, Penang, Petra, Phnom Penh, Phuket, Port Louis, Port Moresby, Port of Spain, Porto, Prague, Quebec City, Queenstown, Quito, Rabat, Reykjavik, Riga, Rio de Janeiro, Riyadh, Rome, Roseau, Samarkand, San Francisco, San José, San Juan, San Marino, San Salvador, Santiago, Santo Domingo, Santorini, Sarajevo, Seoul, Seville, Shanghai, Siem Reap, Singapore, Skopje, Sofia, Split, Stockholm, Suva, Sydney, Taipei, Tallinn, Tbilisi, Tegucigalpa, Tehran, Thimphu, Tirana, Tokyo, Toronto, Tunis, Ulaanbaatar, Valencia, Valletta, Vancouver, Venice, Victoria, Vienna, Vientiane, Vilnius, Washington, D.C., Windhoek, Yaoundé, Yerevan, Yogyakarta, Zagreb, Zanzibar, Zermatt, Zurich.",
+    "description": "Build a day-by-day itinerary with route, timings and a budget for one or more cities, shown on an interactive globe. Works offline from a curated dataset. Pass mustSee with sight names or ids to guarantee them, avoid to leave sights or cities out, and returnToStart to travel back to the first city at the end. Covered cities: Abidjan, Accra, Addis Ababa, Algiers, Almaty, Amsterdam, Antananarivo, Antigua Guatemala, Apia, Asunción, Athens, Auckland, Baghdad, Baku, Bali, Bandar Seri Begawan, Bangkok, Barcelona, Basel, Beijing, Beirut, Belgrade, Belize City, Berlin, Bern, Bishkek, Boston, Bratislava, Brussels, Bucharest, Budapest, Buenos Aires, Busan, Cairns, Cairo, Cape Town, Cartagena, Casablanca, Castries, Chiang Mai, Chicago, Chișinău, Copenhagen, Cotonou, Cusco, Dakar, Dhaka, Dili, Doha, Dubai, Dublin, Dubrovnik, Dushanbe, Edinburgh, Fez, Florence, Gaborone, Geneva, Granada, Hakone, Hanoi, Harare, Havana, Helsinki, Hiroshima, Ho Chi Minh City, Hoi An, Hong Kong, Hue, Interlaken, Isfahan, Istanbul, Jaipur, Jerusalem, Kampala, Kanazawa, Kandy, Kathmandu, Kigali, Kingston, Kotor, Krakow, Kuala Lumpur, Kuwait City, Kyoto, La Paz, Lagos, Lahore, Las Vegas, Lausanne, Lima, Lisbon, Ljubljana, Lomé, London, Los Angeles, Luanda, Lucerne, Lugano, Lusaka, Luxembourg City, Madrid, Malé, Managua, Manama, Manila, Maputo, Marrakech, Melbourne, Mexico City, Miami, Milan, Montevideo, Montreal, Moscow, Mumbai, Munich, Muscat, Nairobi, Naples, Nara, Nassau, New Orleans, New York, Osaka, Oslo, Panama City, Paphos, Paramaribo, Paris, Penang, Petra, Phnom Penh, Phuket, Port Louis, Port Moresby, Port of Spain, Porto, Prague, Quebec City, Queenstown, Quito, Rabat, Reykjavik, Riga, Rio de Janeiro, Riyadh, Rome, Roseau, Samarkand, San Francisco, San José, San Juan, San Marino, San Salvador, Santiago, Santo Domingo, Santorini, Sarajevo, Seoul, Seville, Shanghai, Siem Reap, Singapore, Skopje, Sofia, Split, Stockholm, Suva, Sydney, Taipei, Tallinn, Tbilisi, Tegucigalpa, Tehran, Thimphu, Tirana, Tokyo, Toronto, Tunis, Ulaanbaatar, Valencia, Valletta, Vancouver, Venice, Victoria, Vienna, Vientiane, Vilnius, Washington, D.C., Windhoek, Yaoundé, Yerevan, Yogyakarta, Zagreb, Zanzibar, Zermatt, Zurich.",
     "inputSchema": {
      "type": "object",
      "properties": {
@@ -119,6 +119,10 @@
       },
       "optimizeRoute": {
        "description": "Reorder stops to cut backtracking. Default true; the first stop stays first.",
+       "type": "boolean"
+      },
+      "returnToStart": {
+       "description": "Return to where you started: after the last city, travel back to the first city. The return leg joins the inter-city travel (legs, the between-cities budget, CO2 and distance) and the last day as returnTravel, and shows in the text summary and the Markdown, HTML and calendar exports. A single-city trip has nothing to return from and says so. Default false.",
        "type": "boolean"
       },
       "travelMode": {
@@ -431,6 +435,10 @@
        "description": "Reorder stops to cut backtracking. Default true; the first stop stays first.",
        "type": "boolean"
       },
+      "returnToStart": {
+       "description": "Return to where you started: after the last city, travel back to the first city. The return leg joins the inter-city travel (legs, the between-cities budget, CO2 and distance) and the last day as returnTravel, and shows in the text summary and the Markdown, HTML and calendar exports. A single-city trip has nothing to return from and says so. Default false.",
+       "type": "boolean"
+      },
       "travelMode": {
        "description": "How to travel between cities. \"train\" takes the train wherever one exists (most of Europe, Japan, Korea, China), even when a flight or, on a short hop, the drive would be quicker; the other stays on each leg as the alternative. Default auto.",
        "type": "string",
@@ -644,6 +652,10 @@
          "description": "Reorder stops to cut backtracking. Default true; the first stop stays first.",
          "type": "boolean"
         },
+        "returnToStart": {
+         "description": "Return to where you started: after the last city, travel back to the first city. The return leg joins the inter-city travel (legs, the between-cities budget, CO2 and distance) and the last day as returnTravel, and shows in the text summary and the Markdown, HTML and calendar exports. A single-city trip has nothing to return from and says so. Default false.",
+         "type": "boolean"
+        },
         "travelMode": {
          "description": "How to travel between cities. \"train\" takes the train wherever one exists (most of Europe, Japan, Korea, China), even when a flight or, on a short hop, the drive would be quicker; the other stays on each leg as the alternative. Default auto.",
          "type": "string",
@@ -831,6 +843,10 @@
         },
         "optimizeRoute": {
          "description": "Reorder stops to cut backtracking. Default true; the first stop stays first.",
+         "type": "boolean"
+        },
+        "returnToStart": {
+         "description": "Return to where you started: after the last city, travel back to the first city. The return leg joins the inter-city travel (legs, the between-cities budget, CO2 and distance) and the last day as returnTravel, and shows in the text summary and the Markdown, HTML and calendar exports. A single-city trip has nothing to return from and says so. Default false.",
          "type": "boolean"
         },
         "travelMode": {

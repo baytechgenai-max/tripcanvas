@@ -94,6 +94,10 @@ function dayLines(d: DayPlan): string[] {
     lines.push(`${MODE[d.travel.mode]} from ${d.travel.from} to ${d.travel.to}${via}: about ${d.travel.hours} h, ${money(d.travel.costUSD)} per person.`);
   }
   if (d.note) lines.push(d.note);
+  if (d.returnTravel) {
+    const via = d.returnTravel.via?.length ? ` via ${d.returnTravel.via.join(', ')}` : '';
+    lines.push(`Return: ${MODE[d.returnTravel.mode]} back to ${d.returnTravel.to} from ${d.returnTravel.from}${via}: about ${d.returnTravel.hours} h, ${money(d.returnTravel.costUSD)} per person.`);
+  }
   return lines;
 }
 

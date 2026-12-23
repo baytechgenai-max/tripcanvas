@@ -81,6 +81,8 @@ export interface PlanRequest {
   mustSee?: string[];
   /** Avoided sights and cities, resolved to sight and destination ids. */
   avoid?: string[];
+  /** True when the trip travels back to the first city after the last one. Absent when off. */
+  returnToStart?: boolean;
   /**
    * The traveller's own order of days and stops, per city (the view's reorder controls). Echoed
    * only for the cities it was applied to, with every planned sight id, so a re-plan keeps it.
@@ -126,6 +128,8 @@ export interface Leg {
   via?: string[];
   /** Modes that would also serve this leg, with their figures. */
   alternatives?: Array<Pick<Leg, 'mode' | 'hours' | 'costUSD' | 'co2Kg' | 'via'>>;
+  /** Set on the leg back to the first city when the request asked for `returnToStart`. */
+  return?: boolean;
 }
 
 export interface DayPlan {
@@ -141,6 +145,11 @@ export interface DayPlan {
   note?: string;
   /** Set on the day you arrive in a new city. */
   travel?: Leg;
+  /**
+   * Set on the last day of a trip planned with `returnToStart`: the journey from the last city
+   * back to the first. Kept beside `travel` so a one-day last city can still show its arrival.
+   */
+  returnTravel?: Leg;
 }
 
 export interface TripCity extends LatLon {

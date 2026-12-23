@@ -524,6 +524,15 @@ was avoided is dropped too and said so. The text summary adds a `Left out:` line
 a re-plan) and `leftOut` (the cities and sights left out, each with a reason). Text that matches
 neither a sight nor a city is an error naming it, and a sight that is both `mustSee` and `avoid` is
 an error naming it too. With no `avoid` the output is byte-identical to before.
+`plan_trip` and `export_trip` also take `returnToStart` (boolean, default false): come back to where
+you started. On a trip with two or more cities the last leg travels from the final city back to the
+first, with the same mode and alternatives as the way out; it joins `legs` (flagged `return: true`),
+the between-cities budget, the per-person and per-city figures, the CO2 and distance totals, and
+the last day as `returnTravel`. The text summary shows it on the last day as
+`[return train to Tokyo from Kyoto, about 2.7 h]`, and the Markdown, HTML, calendar and KML exports
+carry a `Return: ...` line on that day. A single-city trip has nothing to return from and says so
+in the notes; the view does not draw the return leg but echoes `returnToStart` so a re-plan keeps it.
+
 `compare_trips` takes two `plan_trip` requests as `a` and `b` (both required) and plans each with
 the same engine, so its figures match what `plan_trip` answers for that request: each side reports
 its cities in order, days, the budget for each of the three tiers as a total and per person,
@@ -570,7 +579,10 @@ its `structuredContent`.
    7 h or less door to door; up to 12 h it is offered as the alternative to the flight. The same
    graph answers what a train can reach: `explore_destinations` with `fromCity` and `maxHours`
    lists every covered city within a door-to-door limit, fastest first, with the hours on the rails,
-   whether it changes and where (Berlin to Basel 7.3 h direct; Tokyo to Hiroshima 3.8 h).
+   whether it changes and where (Berlin to Basel 7.3 h direct; Tokyo to Hiroshima 3.8 h). With
+   `returnToStart`, a trip of two or more cities adds the final leg from the last city back to the
+   first, with the same mode and alternatives, priced into the between-cities budget and shown on
+   the last day; a single city has nothing to return from and says so.
 
 ## Architecture
 

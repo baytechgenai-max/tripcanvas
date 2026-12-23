@@ -367,6 +367,9 @@ they are in the DOM and day headings stay outside `<summary>`, where they keep t
 - Arrival days show `div.travel` with `span.chip` = `actions.describeLeg(leg).chip`
   (`Train from Edinburgh via London · 9.7 h · $110 per person`) and, when present,
   `span.chip.alt` = `.alt`. A one-line day digest (Compact's `summary`) uses `.short`.
+- A round trip's leg back to the first city (`DayPlan.returnTravel`, `request.returnToStart`) is not
+  drawn by any layout: the view echoes the request, so a re-plan keeps the flag, and `readModel`
+  accepts the return fields (up to 12 legs).
 - Removing a stop: `button.x` with `aria-label="Remove <name>"` calling
   `actions.replan({ excludePois: [...current, poiId] })`.
 - A must-see stop (`stop.mustSee`) carries an extra `span.chip.must` reading `Must-see` after the

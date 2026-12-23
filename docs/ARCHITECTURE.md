@@ -37,6 +37,9 @@ checks live in `scripts/`. A fork that wants the engine as its own package can m
   cost three tiers, time trains over a graph of direct services with changes (`rail.ts`; its
   durations are approximate and not yet checked against timetables, so they ship as estimates) and
   answer what that graph can reach from one city within a time limit (`railReach`),
+  add a return leg from the last city back to the first when the request asks for it
+  (`returnToStart`: the leg is flagged `return: true`, priced into the between-cities budget and
+  attached to the last day as `returnTravel`),
   compare two planned trips side by side with their differences (`compare.ts`: A minus B, a plan
   error naming the side that failed, and the text table), export Markdown and iCalendar (`export.ts`) and the map formats KML, GPX 1.1 and GeoJSON (`maps.ts`: coordinates straight from the dataset, no I/O, no clock). `provenance.ts` holds the verified share and the data note that
   closes every text result (`dataQuality` in `structuredContent`). The engine takes the dataset as an

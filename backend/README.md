@@ -86,6 +86,11 @@ sight is an error naming it. `avoid` takes up to 24 sight names or ids and/or ci
 avoided sight never appears in any day, an avoided city is left out (and said so), a city with
 every sight avoided is dropped too, and an unknown item or a sight in both `mustSee` and `avoid`
 is an error naming it; `structuredContent` carries `avoid` and `leftOut`. 2769 of 2783 sights
+sight is an error naming it. `returnToStart` (boolean, default false) comes back to the first city:
+on two or more cities the leg from the last city to the first joins `legs` (flagged `return: true`),
+the between-cities budget and the last day as `returnTravel`, and shows in the text summary and the
+Markdown, HTML, calendar and KML exports; a single city has nothing to return from and says so in
+the notes. 2769 of 2783 sights
 and 145 of 145 train connections are checked against a published source; the rest are unverified
 estimates. Every result says so in its text and in `structuredContent.dataQuality`; a planned trip
 also says which of its own train times are sourced (`trainTimes`, `railTimesVerified`).

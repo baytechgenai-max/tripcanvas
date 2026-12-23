@@ -93,6 +93,19 @@ First version.
 
 ### Planning
 
+- Round trips: `plan_trip` (and `export_trip`, and `PlanInput`) take `returnToStart` (boolean,
+  default false). On a trip of two or more cities the last leg travels from the final city back to
+  the first with the same mode and alternatives; it is appended to `legs` flagged `return: true`,
+  charged per person to the between-cities budget (total, per-person and the last city's share, in
+  all three tiers), counted in the CO2 and distance totals, and attached to the last day as
+  `returnTravel` (beside `travel`, so a one-day last city keeps its arrival). The text summary
+  shows `[return train to Tokyo from Kyoto, about 2.7 h]` on the last day, and Markdown, HTML,
+  iCalendar and KML add a `Return: ...` line; GPX and GeoJSON have no day descriptions and are
+  unchanged. A single-city trip has nothing to return from and says so in the notes. The view does
+  not draw the return leg but echoes `returnToStart`, so a re-plan keeps it. With the flag absent
+  the output is byte-identical to before (only the tool schemas and the `plan_trip` description
+  moved in the live-off snapshot).
+
 - Must-see sights: `plan_trip` (and `export_trip`, and `PlanInput`) take `mustSee`, up to 12 sight
   names or ids (`["Colosseum", "rome-colosseum"]`). They resolve through a new `resolveSight` in
   `search.ts`, matching like city names: accents and punctuation ignored, small typos tolerated
