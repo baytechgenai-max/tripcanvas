@@ -11,7 +11,8 @@ remaining direct Shinkansen links between them are Tokyo-Hiroshima and Kyoto-Hir
 (two), and Kanazawa is no longer direct to Kyoto or Osaka since the Hokuriku Shinkansen
 reached Tsuruga in 2024 — the graph already changes at Tsuruga, as the guides say.
 
-Europe has the most destinations on one network (35 nodes, 45 cities in 16 countries), so
+Europe has the most destinations on one network (35 destination cities in 16 countries, 40 nodes
+with the five hubs Verona, Frankfurt, Hamburg, Vigo and Visp), so
 the highest-value step was the direct services that the graph was still routing with a
 change. Five were added, 130 -> 135 links, all from English Wikivoyage and English
 Wikipedia read as wikitext through the MediaWiki API on 2026-12-23 at the stated revisions:
