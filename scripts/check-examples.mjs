@@ -29,6 +29,7 @@ const examples = [
   { name: 'packing_list', arguments: { destinations: ['Tokyo', 'Kyoto'], days: 6, month: 4 }, lines: 8 },
   { name: 'best_months', arguments: { cities: ['Tokyo', 'Kyoto'], months: [4, 5, 10, 11] }, lines: 8 },
   { name: 'budget_breakdown', arguments: { destinations: ['Tokyo', 'Kyoto'], days: 6, month: 4 }, lines: 14 },
+  { name: 'suggest_trip', arguments: { month: 'April', days: 7, travellers: 2, budget: 2500, region: 'Japan' }, lines: 9 },
 ];
 
 const child = spawn(process.execPath, [join(root, 'backend', 'dist', 'index.js')], { stdio: ['pipe', 'pipe', 'inherit'] });

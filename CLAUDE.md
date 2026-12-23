@@ -10,6 +10,7 @@ what the user changed back to the model.
 - `backend/src/engine/` pure planning logic, no I/O. Change it with tests in `backend/test/`.
   - `planner.ts` route order, day allocation, grouping, timing, closures, budget.
   - `search.ts` name resolution and `explore_destinations` ranking.
+  - `suggest.ts` `suggest_trip`: where to go for a month and constraints (month fit, budget, region, interests).
   - `export.ts` Markdown, iCalendar and CSV output; `maps.ts` KML, GPX and GeoJSON (golden files in `backend/test/golden/`, refresh with `UPDATE_GOLDEN=1`).
 - `backend/src/server.ts` tool registration and the `ui://tripcanvas/view.html` resource.
 - `backend/src/index.ts` stdio (default) and `--http` Streamable HTTP entry point.

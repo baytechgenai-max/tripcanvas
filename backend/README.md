@@ -1,11 +1,11 @@
 # tripcanvas-mcp
 
 Plan trips on a live globe inside your AI chat. A travel MCP App built on
-[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): eleven tools plan an itinerary,
+[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): twelve tools plan an itinerary,
 explore destinations, look up a city, export to a calendar, a CSV spreadsheet or a map, compare two trips side by side,
 list day trips by train, find a sight anywhere in the dataset, list the sights near a city,
-build a packing list from the trip's climate, rank the best months to go and break down a trip's
-budget, plus an interactive globe view for hosts
+build a packing list from the trip's climate, rank the best months to go, suggest where to go
+from a month and budget and break down a trip's budget, plus an interactive globe view for hosts
 that support MCP Apps. So far the view has been tested in the official `AppBridge` in headless Chrome,
 not yet in a real chat host.
 
@@ -85,6 +85,7 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup`
 | `nearby_sights` | Sights of other covered cities within `radiusKm` straight-line kilometres of one city's centre (default 150, 1-1000), nearest first, up to `limit` (default 15, at most 50): id, name, city, country, distance in km and train hours where a rail link exists; the city's own sights are left out |
 | `packing_list` | A packing list from the climate of the months a trip covers: clothing layers by temperature band, rain gear, sun protection and trip basics, each item with the figures behind it; takes the same arguments as `plan_trip` |
 | `best_months` | Rank the months for 1 to 6 cities, best first, from the monthly climate: average high (18-26°C is comfortable) and rainy days, scored 0-10 with the per-city figures behind each score; optional `months` (1-12) and `days` (default 7) |
+| `suggest_trip` | Where should I go? Ranks up to 5 destinations for a month (1-12 or a name) and optional `days` (1-21, default 7), total `budget` in USD, `travellers` (1-6, default 2), `region` (continent, area or country) and `interests`: score, best-month match, estimated mid-tier cost for the party, budget fit, top sights, one or two suggested cities and a reason |
 | `budget_breakdown` | Where the money goes for a trip: the five budget categories with amount and % of the total (largest first), the total per person and per person per day, the per-city totals and the other two tiers; takes the same arguments as `plan_trip` plus an optional `tier` (`budget`, `mid` or `luxury`) |
 
 `compare_trips` takes `a` and `b`, both `plan_trip` requests, and returns the same numbers
@@ -132,6 +133,20 @@ rainy day, averaged across the cities and rounded to one decimal. Months come ba
 month line and the rule, and `structuredContent` is `{ cities: [{ name, country }], months: [{
 month, name, score, cities: [{ name, avgHighC, rainyDays }] }] }`. An unknown city is an error
 with close matches.
+
+`suggest_trip` takes `month` (1-12 or a name such as October, required), optional `days` (1 to 21,
+default 7), total `budget` in US dollars for the whole trip, `travellers` (1 to 6, default 2),
+`region` (a continent or area such as Europe, or a country such as Japan; an interest word such
+as beach is read as an interest) and `interests` (a list or text; only destinations matching at
+least one are kept). Each destination is scored from the month's climate (0-10, the `best_months`
+rule) plus 5 when the month is among its best months (2 next to one), for matched interests and
+for budget headroom. The estimated cost is the mid-tier `plan_trip` total for the suggested
+cities (one, or two from 4 days when a train links one) for those days and travellers. A budget
+filters out destinations that do not fit; if none fit, the cheapest come back marked over budget
+with a note. Up to 5 destinations come back, higher score first then by name; the text is a
+numbered list and `structuredContent` is `{ query, destinations: [{ id, name, country, region,
+score, bestMonth, bestMonths, estimatedCost, budgetFit, sights, cities, reason }] }`. An unknown
+month, bad input or an unknown region is an error with a clear message.
 `budget_breakdown` takes the same arguments as `plan_trip` plus an optional `tier` (`budget`,
 `mid` or `luxury`; omit it for the tier `plan_trip` would pick), plans the trip with the same
 engine and reads its budget. It returns the total, `perPerson` and `perPersonPerDay`, the five

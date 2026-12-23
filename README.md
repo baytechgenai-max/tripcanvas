@@ -271,6 +271,14 @@ rest are estimates (see [About the data](#about-the-data)).
   and fewer rainy days score higher, with every month's per-city average high and rainy days
   beside the score and the scoring rule in the answer. Pass `months` to rank only the months you
   can travel, or `days` (default 7) to frame the answer for your trip length.
+- **Ask where to go.** Ask "where should I go in April with $2,500 for a week?" and
+  `suggest_trip` ranks up to five destinations from the month (a number or a name), optional trip
+  length (1 to 21 days, default 7), total budget, party size (1 to 6), region or country text and
+  interests such as beach or food. Each suggestion says whether the month is among the city's
+  best months, the estimated mid-tier cost for the whole party (the same engine `plan_trip` uses),
+  whether it fits the budget, its top sights, one or two suggested cities and a short reason.
+  A budget filters out what does not fit and lifts cheaper in-season options; if nothing fits,
+  the cheapest come back marked over budget. An unknown month or region is a clear error.
 - **See where the money goes.** Ask "where does the budget go for Tokyo and Kyoto in April?"
   and `budget_breakdown` plans the trip with the same engine and lays out its budget: the five
   categories (stay, food, local transport, activities, between-cities travel) with their amount
@@ -541,6 +549,7 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 | `nearby_sights` | Sights of other covered cities within `radiusKm` straight-line kilometres of one city's centre (default 150, 1-1000), nearest first, up to `limit` (default 15, at most 50): id, name, city, country, distance in km and train hours where a rail link exists; the city's own sights are left out | Text only |
 | `packing_list` | A packing list from the climate of the months a trip covers: clothing layers by temperature band, rain gear, sun protection and trip basics, each item with the figures behind it (takes the same arguments as `plan_trip`) | Text only |
 | `best_months` | Rank the months for a city or a trip, best first, from the monthly climate: average high (18-26°C is comfortable) and rainy days, scored 0-10 with the per-city figures behind each score; optional `months` (1-12) and `days` (default 7) | Text only |
+| `suggest_trip` | Where should I go? Ranks up to 5 destinations for a month (1-12 or a name) and optional `days` (1-21, default 7), total `budget` in USD, `travellers` (1-6, default 2), `region` (continent, area or country) and `interests`: score, best-month match, estimated mid-tier cost for the party, budget fit, top sights, one or two suggested cities and a reason | Text only |
 | `budget_breakdown` | Where the money goes for a trip: the five budget categories with amount and % of the total (largest first), the total per person and per person per day, the per-city totals and the other two tiers (takes the same arguments as `plan_trip`, plus an optional `tier`) | Text only |
 
 Every tool also returns a plain-text summary, so hosts without MCP Apps support still get a useful
@@ -656,6 +665,23 @@ back best first (ties in calendar order), each with the per-city `avgHighC` and 
 produced the score; the text is a numbered list (`1. November — Tokyo 17°C, 8 rainy days; Kyoto
 17°C, 7 rainy days; score 7.6/10`), the best month line and the scoring rule, and
 `structuredContent` is `{ cities, months }`. It has no view.
+
+`suggest_trip` answers "where should I go?" from constraints: `month` (1-12 or a name such as
+October or Oct, required), optional `days` (1 to 21, default 7), total `budget` in US dollars
+for the whole trip, `travellers` (1 to 6, default 2), `region` (a continent or area such as
+Europe, or a country such as Japan; an interest word such as beach is read as an interest) and
+`interests` (a list or text, mapped onto the dataset's tags like `explore_destinations`; only
+destinations matching at least one are kept). Each destination is scored from the month's
+climate (0-10, the `best_months` rule) plus 5 when the month is among its best months (2 next to
+one), 3 per matched destination tag or 1.5 per matched sight tag, and up to 2 for budget
+headroom. The estimated cost is the mid-tier (`mid`) `plan_trip` total for the suggested cities
+for those days and travellers; from 4 days a second city joins when a train links one. A budget
+filters out destinations that do not fit; if none fit, the cheapest come back marked over
+budget with a note. Up to 5 destinations come back, higher score first then by name, each with
+`id`, `name`, `country`, `region`, `score`, `bestMonth`, `bestMonths`, `estimatedCost`,
+`budgetFit` (true, false, or null without a budget), `sights`, `cities` and `reason`; the text is
+a numbered list that repeats the same reason. An unknown month, bad input or an unknown region
+is an error with a clear message. It has no view.
 
 ## How planning works
 

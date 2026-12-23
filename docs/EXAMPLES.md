@@ -423,3 +423,17 @@ Other tiers for the same trip:
 ```
 
 The same figures are in `structuredContent` (`tier`, `total`, `perPerson`, `perPersonPerDay`, `categories` as `{ name, amount, percent }` largest first, `byCity` as `{ name, total }`, and `alternatives`, the total in every tier). Pass `tier` (`budget`, `mid` or `luxury`) to override the tier `plan_trip` would pick from `style`, `budgetUSD` or its mid default; the text then lists the other two tiers. The categories always sum to the total and the per-city totals to the total.
+
+## `suggest_trip`: where to go in April for 7 days, 2 travellers, $2,500, Japan
+
+```
+Where to go in April for 7 days (2 travellers, mid tier, budget $2,500, region Japan):
+1. Hiroshima, Japan — score 12.77. April is among its best months. Estimated $2,162 for 7 days for 2 travellers at mid tier, within your $2,500 budget. Suggested cities: Hiroshima and Osaka. Top sights: Hiroshima Peace Memorial Park, Atomic Bomb Dome, Hiroshima Peace Memorial Museum.
+2. Osaka, Japan — score 12.75. April is among its best months. Estimated $2,192 for 7 days for 2 travellers at mid tier, within your $2,500 budget. Suggested cities: Osaka and Kyoto. Top sights: Osaka Castle, Dotonbori, Universal Studios Japan.
+3. Kyoto, Japan — score 12.73. April is among its best months. Estimated $2,212 for 7 days for 2 travellers at mid tier, within your $2,500 budget. Suggested cities: Kyoto and Osaka. Top sights: Fushimi Inari Taisha, Kinkaku-ji (Golden Pavilion), Kiyomizu-dera.
+4. Tokyo, Japan — score 12.66. April is among its best months. Estimated $2,305 for 7 days for 2 travellers at mid tier, within your $2,500 budget. Suggested cities: Tokyo and Hakone. Top sights: Senso-ji Temple, Shibuya Crossing, Meiji Shrine.
+5. Nara, Japan — score 12.26. April is among its best months. Estimated $2,170 for 7 days for 2 travellers at mid tier, within your $2,500 budget. Suggested cities: Nara and Kyoto. Top sights: Tōdai-ji, Nara Park, Kasuga-taisha.
+Costs are mid-tier planning estimates for the suggested cities for the whole party, including stay, food, local transport, activities and travel between the cities.
+```
+
+The same figures are in `structuredContent` (`query` as `{ month, monthName, days, travellers, budget?, region?, interests }`, and `destinations` as `{ id, name, country, region, score, bestMonth, bestMonths, estimatedCost, budgetFit, sights, cities, reason }`, higher score first, ties by name). `month` takes 1-12 or a month name; `days` defaults to 7 (1 to 21); `travellers` defaults to 2 (1 to 6); `region` takes a continent or area or a country (an interest word such as `beach` is read as an interest); `interests` takes a list or text. A `budget` keeps only destinations whose mid-tier estimate fits (and scores more headroom a little higher); when nothing fits, the cheapest come back with `budgetFit: false` and a note. An unknown month, bad input or an unknown region is an error with a clear message.

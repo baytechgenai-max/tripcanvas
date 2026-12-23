@@ -61,12 +61,12 @@ try {
   const { tools } = await request('tools/list', {});
   const names = tools.map((t) => t.name).sort();
   console.log(`tools: ${names.join(', ')}`);
-  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'get_destination', 'nearby_sights', 'packing_list', 'plan_trip']);
+  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'get_destination', 'nearby_sights', 'packing_list', 'plan_trip', 'suggest_trip']);
   for (const name of ['plan_trip', 'explore_destinations']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool._meta?.ui?.resourceUri, VIEW, `${name} must point at the view`);
   }
-  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months', 'budget_breakdown', 'nearby_sights']) {
+  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months', 'budget_breakdown', 'nearby_sights', 'suggest_trip']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool.inputSchema?.type, 'object');
     assert.equal(tool.annotations?.readOnlyHint, true, `${name} should be read-only`);
@@ -205,6 +205,16 @@ try {
   assert.equal(badTier.isError, true, 'an unknown tier should be a tool error');
   console.log(`budget_breakdown: mid $${breakdown.structuredContent.total}, budget $${budgetTier.structuredContent.total}, ${breakdown.structuredContent.categories.map((c) => `${c.name} ${c.percent}%`).join(', ')}`);
 
+  const suggest = await request('tools/call', { name: 'suggest_trip', arguments: { month: 'April', days: 7, travellers: 2, budget: 2500, region: 'Japan' } });
+  assert.ok(!suggest.isError, suggest.content?.[0]?.text);
+  assert.equal(suggest.structuredContent.kind, 'suggest');
+  assert.ok(suggest.structuredContent.destinations.length > 0 && suggest.structuredContent.destinations.length <= 5);
+  assert.ok(suggest.structuredContent.destinations.every((d) => d.country === 'Japan' && d.budgetFit === true && d.bestMonth === true));
+  assert.match(suggest.content[0].text, /^Where to go in April for 7 days \(2 travellers, mid tier, budget \$2,500, region Japan\):/);
+  const badSuggest = await request('tools/call', { name: 'suggest_trip', arguments: { month: 'Smarch' } });
+  assert.equal(badSuggest.isError, true, 'an unknown month should be a tool error');
+  assert.match(badSuggest.content[0].text, /^Unknown month "Smarch"/);
+  console.log(`suggest_trip: ${suggest.structuredContent.destinations.map((d) => `${d.name} ${d.score} ($${d.estimatedCost})`).join(', ')}`);
   // Country names and everyday interest words work on the built server too.
   const country = await request('tools/call', {
     name: 'plan_trip',
@@ -403,7 +413,7 @@ try {
     // The client opens its server stream in the background after the handshake: give it a moment.
     await new Promise((r) => setTimeout(r, 300));
     await client.close();
-    assert.equal(listed.tools.length, 11, 'the SDK client should list eleven tools');
+    assert.equal(listed.tools.length, 12, 'the SDK client should list twelve tools');
     assert.ok(!called.isError, 'the SDK client tool call failed');
     assert.deepEqual(errors, [], 'the SDK client reported errors');
     // fetch() silently drops a custom Host header, so the check goes through node:http.

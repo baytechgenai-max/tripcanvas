@@ -17,6 +17,18 @@ First version.
   before (snapshot tests) and no fetch happens. `npm run live:probe -- --yes` is the only real call,
   never in CI.
 - Tools: `plan_trip`, `explore_destinations`, `get_destination`, `export_trip` (Markdown, CSV with one row per stop — day, date, city, country, start and end time, sight id, name, category, mustSee; RFC 4180 quoting and CRLF, blank date without a start date, a trip with no stops refused with a message — iCalendar with one all-day event per day, and the map formats KML 2.2, GPX 1.1 and GeoJSON, RFC 7946: a numbered pin per stop, a route line per day, city centres, dataset coordinates; open them in Excel, Google Sheets or Numbers, Google My Maps, Google Earth, Organic Maps, Maps.me, OsmAnd or a GIS tool).
+- `suggest_trip`: "where should I go?" from constraints. Takes `month` (1-12 or a month name,
+  required), optional `days` (1 to 21, default 7), total `budget` in USD for the whole trip,
+  `travellers` (1 to 6, default 2), `region` (continent, area or country; an interest word such
+  as beach is read as an interest) and `interests` (list or text). Ranks up to 5 destinations,
+  higher score first then by name: monthly climate (0-10, the `best_months` rule) plus a bonus
+  for a best month (or shoulder month), matched interests and budget headroom. Each suggestion
+  has `score`, `bestMonth`, `bestMonths`, `estimatedCost` (mid-tier `plan_trip` total for the
+  suggested cities, one or two from 4 days, for those days and travellers), `budgetFit`
+  (true/false/null), `sights`, `cities` and `reason`. A budget filters out what does not fit; if
+  nothing fits, the cheapest come back marked over budget with a note. An unknown month, bad
+  input or an unknown region is a clear error. Text only, read-only and closed-world;
+  `structuredContent` is `{ query, destinations }` plus `dataQuality`.
 - `compare_trips`: two trip options side by side. Takes `a` and `b`, both `plan_trip` requests
   (both required, same arguments), plans each with the same engine and returns, per side: cities
   in order, days, all three budget tiers (total and per person), inter-city travel by mode and

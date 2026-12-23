@@ -392,7 +392,7 @@ const INTEREST_SYNONYMS: Record<string, string> = {
 };
 
 /** Map a typed interest onto a tag the data knows: 'Beaches' -> 'beach', 'night life' -> 'nightlife', 'kids' -> 'family'. */
-function canonInterest(text: string, known: Set<string>): string {
+export function canonInterest(text: string, known: Set<string>): string {
   const s = text.toLowerCase().trim().replace(/\s+/g, ' ');
   if (!s || known.has(s)) return s;
   const candidates = [s.replace(/[\s-]+/g, ''), s.replace(/ies$/, 'y'), s.replace(/es$/, ''), s.replace(/s$/, '')];
@@ -402,7 +402,7 @@ function canonInterest(text: string, known: Set<string>): string {
 }
 
 /** Every tag and category the dataset uses. */
-function knownTags(dests: Destination[]): Set<string> {
+export function knownTags(dests: Destination[]): Set<string> {
   const known = new Set<string>();
   for (const d of dests) {
     for (const t of d.tags) known.add(t);

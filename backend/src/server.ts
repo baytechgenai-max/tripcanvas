@@ -28,6 +28,7 @@ import {
 import { packingList, packingSummary } from './engine/packing.js';
 import { DATA_QUALITY, DISCLAIMER, trainTimesNote, tripDataQuality } from './engine/provenance.js';
 import { dailyPerPerson, exploreDestinations, monthName, resolveDestination } from './engine/search.js';
+import { SUGGEST_DEFAULT_DAYS, SUGGEST_DEFAULT_TRAVELLERS, SUGGEST_MAX_DAYS, SUGGEST_MAX_RESULTS, SUGGEST_MAX_TRAVELLERS, SUGGEST_MIN_DAYS, suggestTrip, suggestTripSummary } from './engine/suggest.js';
 import type { Destination, ExploreResult, LiveAdapters, LiveTripInput, Trip } from './types.js';
 
 export const VERSION = '0.1.0';
@@ -237,6 +238,34 @@ const nearbySightsInput = z.object({
     .max(NEARBY_MAX_LIMIT)
     .optional()
     .describe(`Most sights to list, 1 to ${NEARBY_MAX_LIMIT} (default ${NEARBY_DEFAULT_LIMIT}), nearest first.`),
+});
+
+const suggestTripInput = z.object({
+  month: z
+    .union([z.number(), short()])
+    .describe('Travel month, required: a whole number from 1 (January) to 12 (December), or a name such as October or Oct.'),
+  days: z
+    .number()
+    .optional()
+    .describe(`Trip length in days, ${SUGGEST_MIN_DAYS} to ${SUGGEST_MAX_DAYS} (default ${SUGGEST_DEFAULT_DAYS}). It sets the estimated cost.`),
+  budget: z
+    .number()
+    .optional()
+    .describe(
+      'Total budget for the whole trip in US dollars, for the party. Destinations whose mid-tier estimate fits are kept and scored a little higher; if none fit, the cheapest come back marked over budget.',
+    ),
+  travellers: z
+    .number()
+    .optional()
+    .describe(`Party size the estimate is priced for, 1 to ${SUGGEST_MAX_TRAVELLERS} (default ${SUGGEST_DEFAULT_TRAVELLERS}).`),
+  region: short()
+    .optional()
+    .describe(
+      'Narrow to a continent or area (Europe, Asia, Americas, Africa, Middle East, Oceania) or a country (Japan, Italy, ...). An interest word such as beach or food is read as an interest.',
+    ),
+  interests: sized(list(short(), L.interests), text())
+    .optional()
+    .describe('Interests such as beach, food, history or nature, as a list or as text. Only destinations matching at least one are kept.'),
 });
 
 const findSightInput = z.object({
@@ -601,6 +630,25 @@ export function createServer(options: ServerOptions = {}): McpServer {
       return {
         content: [{ type: 'text' as const, text: nearbySightsSummary(result) }],
         structuredContent: asStructured({ city: result.city, radiusKm: result.radiusKm, sights: result.sights }),
+      };
+    }),
+  );
+
+
+  server.registerTool(
+    'suggest_trip',
+    {
+      title: 'Suggest a trip',
+      description:
+        `Where should I go? Ranks up to ${SUGGEST_MAX_RESULTS} destinations for a month (1-12 or a month name, required) and optional days (1 to ${SUGGEST_MAX_DAYS}, default ${SUGGEST_DEFAULT_DAYS}), total budget in USD, party size (1 to ${SUGGEST_MAX_TRAVELLERS}, default ${SUGGEST_DEFAULT_TRAVELLERS}), region or country text and interests. Destinations are scored from the month's climate (0-10, the best_months rule) with bonuses when the month is among the city's best months, for matched interests and for budget headroom; a budget filters out destinations that do not fit. Each suggestion has its score, whether the month is among its best months, the estimated mid-tier cost for the whole party for those days, whether it fits the budget, up to three top sights, one or two suggested cities and a short reason. Ordered by score, then name. An unknown month, bad input or an unknown region is an error with a clear message.`,
+      inputSchema: suggestTripInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    guarded((args: z.infer<typeof suggestTripInput>) => {
+      const result = suggestTrip(args);
+      return {
+        content: [{ type: 'text' as const, text: suggestTripSummary(result) }],
+        structuredContent: asStructured(result),
       };
     }),
   );

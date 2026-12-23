@@ -365,3 +365,44 @@ export interface ExploreResult {
   /** Things the caller should know, such as an interest that matched nothing. */
   notes?: string[];
 }
+
+// ---------- suggest_trip ----------
+
+export interface SuggestDestination {
+  id: string;
+  name: string;
+  country: string;
+  region: string;
+  /** Fit score: monthly climate (0-10) plus bonuses for a best month, matched interests and budget headroom. */
+  score: number;
+  /** Whether the requested month is among this city's best months. */
+  bestMonth: boolean;
+  bestMonths: number[];
+  /** Estimated mid-tier cost for the whole party, the requested days and the suggested cities, in USD. */
+  estimatedCost: number;
+  /** Whether `estimatedCost` fits `budget`; null when no budget was given. */
+  budgetFit: boolean | null;
+  /** Top sight names, interest matches first. */
+  sights: string[];
+  /** One city, or two when the trip is at least 4 days and a train links a partner city. */
+  cities: string[];
+  /** Short human-readable reason, the same text the summary prints. */
+  reason: string;
+}
+
+export interface SuggestTripResult {
+  kind: 'suggest';
+  query: {
+    month: number;
+    monthName: string;
+    days: number;
+    travellers: number;
+    budget?: number;
+    /** The region text the caller gave, cleaned and capped. */
+    region?: string;
+    interests: string[];
+  };
+  /** Up to 5 destinations, higher score first, ties by name. */
+  destinations: SuggestDestination[];
+  notes?: string[];
+}
