@@ -4,7 +4,7 @@
 // The browser demos reuse it: `npm run demo` (same /call endpoint) and the static web demo
 // (scripts/build-web-demo.mjs), which runs the MCP server inside the page through HOST_CALL.
 import { AppBridge, PostMessageTransport } from '@modelcontextprotocol/ext-apps/app-bridge';
-import { decodeShare as decodeShareToken } from '../../backend/src/share.js';
+import { readShareRequest } from '../../backend/src/share.js';
 
 type Json = Record<string, unknown>;
 
@@ -140,8 +140,7 @@ const reorderParam = new URLSearchParams(window.location.search).get('reorder');
 // own fragment, so the token is passed on in the iframe's address; the page can ask `sharedTrip`
 // below whether it decodes, and leave its starter result alone when it does (the view plans it).
 const shareToken = new URLSearchParams(window.location.hash.replace(/^#/, '')).get('t') ?? undefined;
-const shared = shareToken ? decodeShareToken(shareToken) : undefined;
-const sharedTrip = shared?.ok ? shared.request : undefined;
+const sharedTrip = shareToken ? readShareRequest(shareToken) : undefined;
 iframe.src = `view.html${reorderParam ? `?reorder=${encodeURIComponent(reorderParam)}` : ''}${shareToken ? `#t=${encodeURIComponent(shareToken)}` : ''}`;
 
 (window as any).host = {

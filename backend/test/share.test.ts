@@ -299,6 +299,7 @@ test('the CLI golden link for two days in Kyoto, byte for byte', () => {
   const trip = planTrip({ destinations: 'Kyoto', days: 2, startDate: '2027-04-12' });
   const line = `${shareUrl(encodeShare(shareRequestFromTrip(trip)))}\n`;
   const file = join(GOLDEN, 'cli-plan-kyoto.share');
-  if (process.env.UPDATE_GOLDEN) writeFileSync(file, line);
-  assert.equal(line, readFileSync(file, 'utf8'));
+  if (process.env.UPDATE_GOLDEN) writeFileSync(file, line.replace(/\r\n/g, '\n'));
+  // The golden is stored with LF; a Windows checkout may hand it back with CRLF.
+  assert.equal(line.replace(/\r\n/g, '\n'), readFileSync(file, 'utf8').replace(/\r\n/g, '\n'));
 });

@@ -395,8 +395,9 @@ test('a snapshot fixture: the share link for two days in Kyoto, byte for byte', 
   const r = run(['Kyoto', '--days', '2', '--start-date', '2027-04-12', '--share']);
   assert.equal(r.code, 0, r.err);
   const file = join(GOLDEN, 'cli-plan-kyoto.share');
-  if (process.env.UPDATE_GOLDEN) writeFileSync(file, r.out);
-  assert.equal(r.out, readFileSync(file, 'utf8'));
+  if (process.env.UPDATE_GOLDEN) writeFileSync(file, r.out.replace(/\r\n/g, '\n'));
+  // The golden is stored with LF; a Windows checkout may hand it back with CRLF.
+  assert.equal(r.out.replace(/\r\n/g, '\n'), readFileSync(file, 'utf8').replace(/\r\n/g, '\n'));
 });
 
 test('--from-share rebuilds the plan from a token, a #t= fragment or a whole link', () => {

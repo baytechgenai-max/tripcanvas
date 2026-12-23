@@ -321,6 +321,48 @@ function readPayload(raw: unknown): ShareDecoded {
   return { ok: true, request };
 }
 
+/**
+ * The request in a token for the view: the same version, size, base64, checksum and JSON checks as
+ * decodeShare, and the shape of the fields, but none of the long error messages — the view only
+ * needs the trip, and plan_trip's own schema refuses anything a link should not ask for. Returns
+ * undefined for anything that does not decode.
+ */
+export function readShareRequest(token: unknown): ShareRequest | undefined {
+  if (typeof token !== 'string') return;
+  const text = token.trim();
+  if (!text || text.length > SHARE_MAX_TOKEN) return;
+  const bytes = fromBase64Url(text);
+  if (!bytes || bytes.length < 7 || bytes[0] !== SHARE_VERSION) return;
+  const at = bytes.length - 4;
+  const stored = ((bytes[at]! << 24) | (bytes[at + 1]! << 16) | (bytes[at + 2]! << 8) | bytes[at + 3]!) >>> 0;
+  if (crc32(bytes.subarray(0, at)) !== stored) return;
+  let raw: unknown;
+  try {
+    raw = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(1, at)));
+  } catch {
+    return;
+  }
+  const o = raw as Record<string, unknown> | null;
+  if (!o || !Array.isArray(o.c) || !o.c.length || o.c.length > SHARE_MAX_CITIES) return;
+  const cities: ShareCity[] = [];
+  for (const e of o.c as unknown[]) {
+    if (!Array.isArray(e) || e.length < 2 || e.length > 3 || typeof e[0] !== 'string' || typeof e[1] !== 'string' || (e.length === 3 && typeof e[2] !== 'number')) return;
+    cities.push({ id: e[0], name: e[1], ...(e.length === 3 ? { days: e[2] as number } : {}) });
+  }
+  const request: ShareRequest = { cities };
+  if (typeof o.d === 'number') request.days = o.d;
+  if (typeof o.s === 'string') request.startDate = o.s;
+  if (typeof o.n === 'number') request.travelers = o.n;
+  if (typeof o.y === 'string') request.style = o.y as BudgetTier;
+  if (typeof o.p === 'string') request.pace = o.p as Pace;
+  if (typeof o.b === 'number') request.budgetUSD = o.b;
+  if (Array.isArray(o.i) && o.i.length) request.interests = o.i as string[];
+  if (o.t === 'auto' || o.t === 'train') request.travelMode = o.t;
+  if (typeof o.m === 'number') request.month = o.m;
+  if (o.r === 0 || o.r === 1) request.optimizeRoute = o.r === 1;
+  return request;
+}
+
 // ---------- links, trips and the planner ----------
 
 /** `view.html#t=<token>` under a base; the base is checked and given its trailing slash. */

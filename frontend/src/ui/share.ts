@@ -6,7 +6,7 @@
 //
 // A link is untrusted: every function here returns nothing for a token that does not decode, and a
 // bad link silently leaves the page as it was (the starter trip), with no error and no throw.
-import { decodeShare, planInputFromShare } from '../../../backend/src/share';
+import { planInputFromShare, readShareRequest } from '../../../backend/src/share';
 import type { SharePlanInput, ShareRequest } from '../../../backend/src/share';
 
 /** The token in a page fragment (`#t=...`), or undefined when the fragment has none. */
@@ -21,8 +21,7 @@ export function shareTokenInHash(hash: string): string | undefined {
 export function shareTripFromHash(hash: string): ShareRequest | undefined {
   const token = shareTokenInHash(hash);
   if (!token) return undefined;
-  const decoded = decodeShare(token);
-  return decoded.ok ? decoded.request : undefined;
+  return readShareRequest(token);
 }
 
 /** The `plan_trip` arguments a shared trip stands for (resolved ids and days, nothing to look up). */
