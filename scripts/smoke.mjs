@@ -61,12 +61,12 @@ try {
   const { tools } = await request('tools/list', {});
   const names = tools.map((t) => t.name).sort();
   console.log(`tools: ${names.join(', ')}`);
-  assert.deepEqual(names, ['explore_destinations', 'export_trip', 'get_destination', 'plan_trip']);
+  assert.deepEqual(names, ['compare_trips', 'explore_destinations', 'export_trip', 'get_destination', 'plan_trip']);
   for (const name of ['plan_trip', 'explore_destinations']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool._meta?.ui?.resourceUri, VIEW, `${name} must point at the view`);
   }
-  for (const name of ['plan_trip', 'explore_destinations', 'export_trip']) {
+  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool.inputSchema?.type, 'object');
     assert.equal(tool.annotations?.readOnlyHint, true, `${name} should be read-only`);
@@ -98,6 +98,23 @@ try {
   const bad = await request('tools/call', { name: 'plan_trip', arguments: { destinations: ['Atlantis'] } });
   assert.equal(bad.isError, true, 'unknown city should be a tool error');
   console.log(`plan_trip (unknown city): ${bad.content[0].text}`);
+
+  const compare = await request('tools/call', {
+    name: 'compare_trips',
+    arguments: { a: { destinations: ['Tokyo', 'Kyoto'], days: 6, month: 4 }, b: { destinations: ['Lisbon', 'Porto'], days: 5, month: 5 } },
+  });
+  assert.ok(!compare.isError, compare.content?.[0]?.text);
+  assert.equal(compare.structuredContent.kind, 'comparison');
+  assert.deepEqual(compare.structuredContent.a.cities, ['Tokyo', 'Kyoto']);
+  assert.equal(compare.structuredContent.a.days, 6);
+  assert.match(compare.content[0].text, /\| \| A \| B \| A - B \|/);
+  const badCompare = await request('tools/call', {
+    name: 'compare_trips',
+    arguments: { a: { destinations: ['Tokyo'] }, b: { destinations: ['Atlantis'] } },
+  });
+  assert.equal(badCompare.isError, true, 'an unknown city on one side should be a tool error');
+  assert.match(badCompare.content[0].text, /^Trip B: Not in the TripCanvas dataset yet: Atlantis/);
+  console.log(`compare_trips: ${compare.structuredContent.a.title} vs ${compare.structuredContent.b.title}, ${compare.structuredContent.differences.cheaperTotal} cheaper`);
 
   // Country names and everyday interest words work on the built server too.
   const country = await request('tools/call', {
@@ -281,7 +298,7 @@ try {
     // The client opens its server stream in the background after the handshake: give it a moment.
     await new Promise((r) => setTimeout(r, 300));
     await client.close();
-    assert.equal(listed.tools.length, 4, 'the SDK client should list four tools');
+    assert.equal(listed.tools.length, 5, 'the SDK client should list five tools');
     assert.ok(!called.isError, 'the SDK client tool call failed');
     assert.deepEqual(errors, [], 'the SDK client reported errors');
     // fetch() silently drops a custom Host header, so the check goes through node:http.

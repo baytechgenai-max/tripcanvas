@@ -260,6 +260,12 @@ rest are estimates (see [About the data](#about-the-data)).
 - **Works from the keyboard.** Switches are radio groups (arrows, Home, End), focus survives every
   re-plan, and the globe turns with the arrow keys, zooms with plus and minus, and steps through the
   cities with N and P. Reduced motion stops the spin and the animations.
+- **Take it with you.** Export to your calendar (.ics: one all-day event per day, with that day's sights, times and travel in the description), as Markdown, or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons, by asking, or from the terminal with `plan ... --ics trip.ics`. From the terminal there is also a printable page for paper or PDF: `plan ... --html trip.html`. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet.
+- **Compare two options.** Ask for two trips side by side — "Kyoto and Osaka for 6 days, or
+  Lisbon and Porto for 5?" — and `compare_trips` plans both and puts them in one table: cities,
+  days, all three budget tiers (total and per person), inter-city travel (mode and hours), sights
+  and a climate note for the first city, with which is cheaper per day and in total and which
+  spends longer on the road. Differences are always A minus B.
 - **Take it with you.** Export to your calendar (.ics: one all-day event per day, with that day's sights, times and travel in the description), as Markdown, or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons, by asking, or from the terminal with `plan ... --ics trip.ics`. From the terminal there is also a printable page for paper or PDF: `plan ... --html trip.html`. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet. To hand someone the trip itself, `plan ... --share` prints a link with the whole request in its fragment (`view.html#t=...`, no account and no stored copy) that reopens the same days, dates, budget and interests in the view; `plan --from-share <link>` plans it again in the terminal.
 - **It thinks about time.** With a start date, days are reordered so museums are not planned on the
   day they are closed; day trips start on arrival; sunrise treks and night shows keep their hour.
@@ -490,6 +496,7 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 | `explore_destinations` | Ranks destinations by month, interests, region and daily cost; with `fromCity` and `maxHours`, the cities reachable by train from there, fastest first | Globe with pins, cards and filters |
 | `get_destination` | Full details for one city: climate, costs, sights, tips | Text only |
 | `export_trip` | The itinerary as Markdown, an iCalendar file with one all-day event per day (the day's sights in the description), or a map file (KML, GPX 1.1 or GeoJSON) with a pin per stop and a route per day | Text only; also behind the view's buttons |
+| `compare_trips` | Two trips side by side: cities, days, all three budget tiers (total and per person), inter-city travel (mode and hours), sights and a first-city climate note, with a table of the differences (A minus B) | Text only |
 
 Every tool also returns a plain-text summary, so hosts without MCP Apps support still get a useful
 answer. See [docs/EXAMPLES.md](docs/EXAMPLES.md) for real tool output.
@@ -498,6 +505,16 @@ answer. See [docs/EXAMPLES.md](docs/EXAMPLES.md) for real tool output.
 from 1 to 6 (see [How planning works](#how-planning-works)). `travelers` is the older spelling of
 the same argument and still takes 1 to 12; `travellers` wins when both are given. With neither, the
 plan is for two, exactly as it always was.
+
+`compare_trips` takes two `plan_trip` requests as `a` and `b` (both required) and plans each with
+the same engine, so its figures match what `plan_trip` answers for that request: each side reports
+its cities in order, days, the budget for each of the three tiers as a total and per person,
+inter-city travel (mode and hours), the number of sights and a short best-month and climate note
+for the first city. Differences are A minus B — a negative budget difference means A is cheaper —
+and the headline picks who is cheaper per person per day (mid tier) and in total, who has more
+inter-city travel time and more sights. If one side cannot be planned, the error names it (`Trip A:`
+or `Trip B:`); validation errors point at `a` or `b`. It has no view: the answer is the table and
+its `structuredContent`.
 
 ## How planning works
 

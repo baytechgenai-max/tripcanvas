@@ -17,7 +17,8 @@
 // changed, no plan did; and again for round 30's explore reach fields (fromCity, maxHours): only the
 // explore tool's description and input schema changed, no answer did). Refresh it then with:
 // changed, no plan did; and again for the r30 party size (`travellers`): only the two tool schemas
-// changed, no answer did). Refresh it then with:
+// changed, no answer did; and again for round 31's `compare_trips` tool: only the tools list gained
+// that one tool, no answer did). Refresh it then with:
 //   UPDATE_SNAPSHOTS=1 node --import tsx --test backend/test/live-off.test.ts
 // and check in the diff that nothing live leaked in.
 import assert from 'node:assert/strict';

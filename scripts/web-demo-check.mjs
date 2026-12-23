@@ -136,7 +136,7 @@ try {
   await page.waitForFunction(() => window.host && window.HOST_SERVER);
   await page.evaluate(() => window.host.ready);
   const tools = await page.evaluate(async () => (await window.HOST_SERVER.listTools()).tools.map((t) => t.name).sort());
-  assert.deepEqual(tools, ['explore_destinations', 'export_trip', 'get_destination', 'plan_trip']);
+  assert.deepEqual(tools, ['compare_trips', 'explore_destinations', 'export_trip', 'get_destination', 'plan_trip']);
   assert.equal(datasetRequests, 1, 'the page should load dataset-index.js once, from its own folder');
   // Cloudflare Pages answers /view.html with a 308 to /view (its pretty URLs), so match either.
   const view = page.frames().find((f) => f.parentFrame() === page.mainFrame() && /\/view(\.html)?$/.test(new URL(f.url()).pathname));

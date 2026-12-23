@@ -1,8 +1,8 @@
 # tripcanvas-mcp
 
 Plan trips on a live globe inside your AI chat. A travel MCP App built on
-[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): four tools plan an itinerary,
-explore destinations, look up a city and export to a calendar, plus an interactive globe view for hosts
+[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): five tools plan an itinerary,
+explore destinations, look up a city, export to a calendar and compare two trips side by side, plus an interactive globe view for hosts
 that support MCP Apps. So far the view has been tested in the official `AppBridge` in headless Chrome,
 not yet in a real chat host.
 
@@ -71,6 +71,10 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup`
 | `explore_destinations` | Rank cities by month, interests, region and daily cost; with `fromCity` and `maxHours`, the cities reachable by train from there, fastest first |
 | `get_destination` | Details for one city: climate, costs, sights, tips |
 | `export_trip` | Markdown, iCalendar, KML, GPX or GeoJSON output |
+| `compare_trips` | Two `plan_trip` requests side by side: cities, days, the three budget tiers (total and per person), inter-city travel (mode and hours), sights and a first-city climate note, with a text table of the differences (A minus B) |
+
+`compare_trips` takes `a` and `b`, both `plan_trip` requests, and returns the same numbers
+`plan_trip` gives for each (differences are A minus B). A plan error names the side that failed.
 
 Costs and times are planning estimates from an offline dataset, not live prices. `plan_trip` and
 `export_trip` take `travellers` (a whole number from 1 to 6) for the party the budget is priced

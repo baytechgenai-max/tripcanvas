@@ -283,3 +283,30 @@ Sights:
 ```
 
 The full record (coordinates, tags, closing days) is in the tool's structured content.
+
+## `compare_trips`: Tokyo and Kyoto (6 days, April) against Lisbon and Porto (5 days, May)
+
+```
+Trip comparison (A = 6 days in Tokyo & Kyoto; B = 5 days in Lisbon & Porto). Differences are A minus B.
+
+| | A | B | A - B |
+|---|---|---|---|
+| Trip | 6 days in Tokyo & Kyoto | 5 days in Lisbon & Porto | |
+| Cities | Tokyo, Kyoto | Lisbon, Porto | |
+| Days | 6 | 5 | +1 |
+| Sights | 22 | 15 | +7 |
+| Inter-city travel | 1 leg: train 2.7 h | 1 leg: train 3.4 h | -0.7 h |
+| Budget total / per person | $1,043 / $522 | $774 / $387 | +$269 / +$135 |
+| Mid total / per person | $2,067 / $1,034 | $1,458 / $729 | +$609 / +$305 |
+| Luxury total / per person | $6,077 / $3,039 | $3,502 / $1,751 | +$2,575 / +$1,288 |
+| First city best months | Tokyo: March, April, May, October, November | Lisbon: April, May, June, September, October | |
+| First city climate | Tokyo: best in March, April, May, October, November; highs 10 to 31°C, 5 to 12 rainy days a month; in April about 19°C with 10 rainy days. | Lisbon: best in April, May, June, September, October; highs 15 to 29°C, 1 to 11 rainy days a month; in May about 22°C with 6 rainy days. | |
+
+Cheaper per person per day (mid tier): B, $146 vs $172 ($26 a day less).
+Cheaper in total (mid tier): B, $1,458 vs $2,067 ($609 less).
+Inter-city travel time: B has 0.7 h more (3.4 h vs 2.7 h).
+Sights: A has more, 22 vs 15 (+7).
+Length: A is longer, 6 days vs 5.
+```
+
+The same figures are in `structuredContent` (`a`, `b` and `differences`; differences are A minus B).

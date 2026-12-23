@@ -17,6 +17,14 @@ First version.
   before (snapshot tests) and no fetch happens. `npm run live:probe -- --yes` is the only real call,
   never in CI.
 - Tools: `plan_trip`, `explore_destinations`, `get_destination`, `export_trip` (Markdown, iCalendar with one all-day event per day, and the map formats KML 2.2, GPX 1.1 and GeoJSON, RFC 7946: a numbered pin per stop, a route line per day, city centres, dataset coordinates; open them in Google My Maps, Google Earth, Organic Maps, Maps.me, OsmAnd or a GIS tool).
+- `compare_trips`: two trip options side by side. Takes `a` and `b`, both `plan_trip` requests
+  (both required, same arguments), plans each with the same engine and returns, per side: cities
+  in order, days, all three budget tiers (total and per person), inter-city travel by mode and
+  hours, the number of sights and a short best-month/climate note for the first city. The text is
+  a compact table (A, B, A minus B) with the headline differences: cheaper per person per day and
+  in total at the mid tier, more inter-city travel time, more sights, longer trip. Plan errors name
+  the side that failed (`Trip A:` or `Trip B:`), and validation errors point at `a` or `b`. Text
+  only, read-only and closed-world; `structuredContent` carries the same figures plus `dataQuality`.
 - `explore_destinations` answers "what can I reach from here by train?": `fromCity` (resolved like
   any city name, id or alias) keeps only the cities on that city's rail graph, and `maxHours`
   (0.5 to 48, door to door: rail time plus the 30-minute station allowance) limits them. Results

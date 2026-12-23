@@ -36,10 +36,11 @@ checks live in `scripts/`. A fork that wants the engine as its own package can m
   cost three tiers, time trains over a graph of direct services with changes (`rail.ts`; its
   durations are approximate and not yet checked against timetables, so they ship as estimates) and
   answer what that graph can reach from one city within a time limit (`railReach`),
-  export Markdown and iCalendar (`export.ts`) and the map formats KML, GPX 1.1 and GeoJSON (`maps.ts`: coordinates straight from the dataset, no I/O, no clock). `provenance.ts` holds the verified share and the data note that
+  compare two planned trips side by side with their differences (`compare.ts`: A minus B, a plan
+  error naming the side that failed, and the text table), export Markdown and iCalendar (`export.ts`) and the map formats KML, GPX 1.1 and GeoJSON (`maps.ts`: coordinates straight from the dataset, no I/O, no clock). `provenance.ts` holds the verified share and the data note that
   closes every text result (`dataQuality` in `structuredContent`). The engine takes the dataset as an
   argument, so tests can pass a synthetic city.
-- **`backend/src/server.ts`** registers four tools (two of them with the view attached), two prompts, and the
+- **`backend/src/server.ts`** registers five tools (two of them with the view attached), two prompts, and the
   `ui://tripcanvas/view.html` resource. Every result carries a plain-text summary as well, so hosts
   without MCP Apps still work. Text a caller typed is only ever quoted back cleaned and capped
   (`engine/echo.ts`: control and reordering characters removed, 40 characters, five items and "N
