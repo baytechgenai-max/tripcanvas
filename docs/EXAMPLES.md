@@ -1,6 +1,6 @@
 # What the text looks like
 
-These are real outputs from the built server, captured through MCP calls on 2026-12-03 (the map-format blocks of `export_trip` added on 2026-12-21, the `explore_destinations` block refreshed on 2026-12-21, when 20 cities were added and again when 14 more were and on 2026-12-22 when 15 more were, then 5 more, then when Thimphu's nightly fee was counted and 5 more were added, then when Moscow was added, then when Tehran, Isfahan and Baghdad were added, then when Lusaka, Harare and Maputo were added, then when San Juan and Managua were added, then when Luanda, Gaborone and Suva were added, then when Port Moresby, Apia and Antananarivo were added, then when Tegucigalpa, Yaoundé and Dili were added, and the train block's last lines on 2026-12-21, when the train times were sourced). They are
+These are real outputs from the built server, captured through MCP calls on 2026-12-03 (the map-format blocks of `export_trip` added on 2026-12-21, the `explore_destinations` block refreshed on 2026-12-21, when 20 cities were added and again when 14 more were and on 2026-12-22 when 15 more were, then 5 more, then when Thimphu's nightly fee was counted and 5 more were added, then when Moscow was added, then when Tehran, Isfahan and Baghdad were added, then when Lusaka, Harare and Maputo were added, then when San Juan and Managua were added, then when Luanda, Gaborone and Suva were added, then when Port Moresby, Apia and Antananarivo were added, then when Tegucigalpa, Yaoundé and Dili were added, the CLI `plan --ics -` block on 2026-12-23, and the train block's last lines on 2026-12-21, when the train times were sourced). They are
 what a host shows when it does no rendering at all; with MCP Apps the same data drives the globe and
 itinerary view. Costs and times are planning estimates, not live prices. Each text result ends with
 a one-line note saying so (2676 of 2693 sights and 140 of 140 train connections checked against a
@@ -94,6 +94,35 @@ The same tool with `format: "ics"` returns a calendar with one all-day event per
 dated from the start date and titled like "Kyoto, day 1: Fushimi & Higashiyama". Each description
 lists that day's sights with the plan's own times and costs, the journey between cities and any
 notes; all-day DATE events, so no clock time is invented.
+
+The same calendar from the terminal, with no chat client: `plan` prints the Markdown to stdout and
+`--ics <file>` writes the `.ics` (with `--ics -` it goes to stdout instead). The first event of
+`node backend/dist/index.js plan Kyoto --days 2 --start-date 2027-04-12 --ics kyoto.ics`, CRLF line
+endings shown as line breaks and the 75-octet folding left in:
+
+```ics
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TripCanvas//Trip export//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:2 days in Kyoto
+BEGIN:VEVENT
+UID:15wz80u-day-1@tripcanvas
+DTSTAMP:20270412T000000Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270413
+SUMMARY:Kyoto\, day 1: Fushimi\, Higashiyama & more
+LOCATION:Kyoto
+DESCRIPTION:09:00-11:30 Fushimi Inari Taisha: Thousands of vermilion torii 
+ gates climbing Mt Inari\; start before 8am\, the full loop takes about two
+  hours. Free.\n11:50-13:20 Kiyomizu-dera: Hillside temple with a wooden st
+ age built without nails\; approach through the Sannenzaka lanes\, opens at
+  6am. About $3.50 per person.
+END:VEVENT
+```
+
+The rest of the file continues the day's sights in the same description, then day 2's event, and
+ends with `END:VCALENDAR`. `backend/test/golden/cli-plan-kyoto.ics` pins the whole file.
 
 The map formats take the same call with `format: "kml"`, `"gpx"` or `"geojson"`. They need no start
 date, and every coordinate is the dataset's own, as `longitude,latitude` (KML, GeoJSON) or as

@@ -1,0 +1,40 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TripCanvas//Trip export//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:2 days in Kyoto
+BEGIN:VEVENT
+UID:15wz80u-day-1@tripcanvas
+DTSTAMP:20270412T000000Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270413
+SUMMARY:Kyoto\, day 1: Fushimi\, Higashiyama & more
+LOCATION:Kyoto
+DESCRIPTION:09:00-11:30 Fushimi Inari Taisha: Thousands of vermilion torii 
+ gates climbing Mt Inari\; start before 8am\, the full loop takes about two
+  hours. Free.\n11:50-13:20 Kiyomizu-dera: Hillside temple with a wooden st
+ age built without nails\; approach through the Sannenzaka lanes\, opens at
+  6am. About $3.50 per person.\n13:40-15:10 Nishiki Market: Covered five-bl
+ ock market of pickles\, tofu\, sweets and skewers\; eat at the stall\, not
+  while walking. About $15 per person.\n18:00-19:30 Gion District: Geisha d
+ istrict of wooden teahouses around Hanamikoji\; stay on public streets\, p
+ rivate alleys ban photography. Free.
+END:VEVENT
+BEGIN:VEVENT
+UID:15wz80u-day-2@tripcanvas
+DTSTAMP:20270412T000000Z
+DTSTART;VALUE=DATE:20270413
+DTEND;VALUE=DATE:20270414
+SUMMARY:Kyoto\, day 2: Kita\, Arashiyama & more
+LOCATION:Kyoto
+DESCRIPTION:09:00-10:00 Kinkaku-ji (Golden Pavilion): Zen temple whose top 
+ two floors are covered in gold leaf\, reflected in a pond\; a one-way path
+ \, about 45 minutes. About $3.50 per person.\n10:30-12:30 Arashiyama Bambo
+ o Grove: Short path through towering bamboo behind Tenryu-ji\; come at sun
+ rise\, by 10am it is shoulder to shoulder. Free.\n14:00-15:30 Nijo Castle:
+  Shogun's 1603 castle with painted screens and squeaking nightingale floor
+ s\; allow time for the palace gardens. About $9 per person.\n18:00-20:00 P
+ ontocho Alley: Narrow lantern-lit alley of restaurants by the Kamo River\;
+  in summer many open riverside kawayuka decks. About $40 per person.
+END:VEVENT
+END:VCALENDAR

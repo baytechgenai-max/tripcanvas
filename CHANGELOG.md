@@ -17,6 +17,12 @@ First version.
   before (snapshot tests) and no fetch happens. `npm run live:probe -- --yes` is the only real call,
   never in CI.
 - Tools: `plan_trip`, `explore_destinations`, `get_destination`, `export_trip` (Markdown, iCalendar with one all-day event per day, and the map formats KML 2.2, GPX 1.1 and GeoJSON, RFC 7946: a numbered pin per stop, a route line per day, city centres, dataset coordinates; open them in Google My Maps, Google Earth, Organic Maps, Maps.me, OsmAnd or a GIS tool).
+- CLI: `tripcanvas-mcp plan ...` plans a trip in the terminal with the same engine and dataset
+  (no chat client needed), prints the Markdown itinerary (or `--json`), and `--ics <file>` writes
+  the calendar as an iCalendar file — one all-day VEVENT per day, dated from `--start-date`, CRLF
+  line endings, 75-octet folding, RFC 5545 TEXT escaping, fixed DTSTAMP — or prints it to stdout
+  with `--ics -`. Flags for destinations, days, start date, travelers, style, budget, pace,
+  interests, travel mode and month; `plan --help`.
 - Prompts: `plan-a-trip`, `where-to-go`.
 - Transports: stdio and stateless Streamable HTTP with a Host header allow-list. `GET` and `DELETE`
   on `/mcp` answer 405 (they answered 404, and the MCP SDK client reported "Failed to open SSE

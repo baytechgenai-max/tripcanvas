@@ -2,7 +2,7 @@
 // Keeps docs/EXAMPLES.md honest: replays the documented tool calls against the built server and
 // fails if the page no longer shows what the server returns.
 // Usage: npm run build && node scripts/check-examples.mjs
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -72,6 +72,17 @@ try {
   process.exit(1);
 }
 child.kill();
+
+// The CLI block: `plan ... --ics -` prints the same calendar to stdout, with no MCP client.
+{
+  const cli = spawnSync(process.execPath, [join(root, 'backend', 'dist', 'index.js'), 'plan', 'Kyoto', '--days', '2', '--start-date', '2027-04-12', '--ics', '-'], { encoding: 'utf8' });
+  if (cli.status !== 0) throw new Error(`plan --ics - exited ${cli.status}: ${cli.stderr}`);
+  const lines = cli.stdout.split('\r\n').slice(0, 15);
+  const missing = lines.filter((l) => l && !doc.includes(l));
+  console.log(`${missing.length ? 'STALE' : 'ok   '} plan --ics -: ${lines.length} lines checked${missing.length ? `, ${missing.length} not on the page` : ''}`);
+  for (const l of missing) console.log(`        ${l.slice(0, 160)}`);
+  stale += missing.length;
+}
 if (stale) {
   console.error('\nEXAMPLES STALE: update docs/EXAMPLES.md with the output above.');
   process.exit(1);

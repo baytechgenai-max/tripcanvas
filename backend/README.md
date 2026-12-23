@@ -19,6 +19,18 @@ node /absolute/path/to/tripcanvas/backend/dist/index.js            # stdio, for 
 node /absolute/path/to/tripcanvas/backend/dist/index.js --http     # Streamable HTTP on 127.0.0.1:3001/mcp
 ```
 
+Plan a trip from the terminal, with no chat client, and write it as an iCalendar file:
+
+```bash
+node /absolute/path/to/tripcanvas/backend/dist/index.js plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --ics kyoto.ics
+node /absolute/path/to/tripcanvas/backend/dist/index.js plan --help
+```
+
+It prints the Markdown itinerary to stdout and, with `--ics <file>`, writes one all-day VEVENT per
+day (or prints the calendar to stdout with `--ics -`); a calendar needs `--start-date`. `--json`
+prints the whole trip as JSON. Other flags: `--destinations`, `--days`, `--travelers`, `--style`,
+`--budget`, `--pace`, `--interests`, `--travel-mode`, `--month`.
+
 Over HTTP the server is stateless: `POST /mcp` only (`GET` and `DELETE` answer 405, which MCP
 clients take as "no server stream, no session").
 
@@ -35,7 +47,7 @@ Desktop client configuration:
 After the npm release, `npx tripcanvas-mcp` (and `"command": "npx", "args": ["-y", "tripcanvas-mcp"]`)
 will do the same without a checkout.
 
-Flags: `--http`, `--port <n>`, `--host <address>`, `--help`. Environment: `PORT`, `HOST`,
+Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup` and `plan`. Environment: `PORT`, `HOST`,
 `TRIPCANVAS_ALLOWED_HOSTS` (comma-separated Host allow-list), `TRIPCANVAS_DATA_DIR`,
 `TRIPCANVAS_VIEW_HTML`.
 

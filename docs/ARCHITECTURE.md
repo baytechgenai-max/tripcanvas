@@ -47,6 +47,10 @@ checks live in `scripts/`. A fork that wants the engine as its own package can m
   interest, sight id or date; 2 000 for `destinations` or `interests` as text; 12 cities, 40
   interests, 200 excluded sights), so an oversized call is refused at validation with the field and
   the limit named. Over HTTP the body is capped at 100 kB (a request at every limit is about 52 kB).
+- **`backend/src/index.ts`** is the entry point: stdio by default, `--http` for Streamable HTTP,
+  and two subcommands that run and exit: `setup` (prints or writes a chat app's config, `setup.ts`)
+  and `plan` (plans a trip in the terminal with the same engine, prints Markdown or `--json`, and
+  `--ics <file>` writes the calendar; `plan-cli.ts`).
 - **`frontend/`** renders `structuredContent` and calls back through the host. Every result passes
   `ui/model.ts` (`readModel`) first, which checks the shape the layouts read, within the server's
   limits; a malformed one keeps the current view and shows a toast. `main.ts` owns the
