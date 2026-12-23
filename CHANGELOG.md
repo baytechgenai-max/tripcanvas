@@ -48,6 +48,19 @@ First version.
   With no match the text says `No sight matches "..."` and names up to 3 close suggestions (from
   the city searched, or from the whole dataset labelled with the city). No transit hint: the
   dataset has no per-sight directions. Text only, read-only and closed-world.
+- `packing_list`: a packing list from the trip's climate. Takes the same arguments as `plan_trip`
+  (same schema, same engine), plans the trip and reads the dataset's monthly climate for the
+  months each city's days fall in (a stay that crosses into a new month is read for both):
+  clothing layers for the average highs (warm above 24°C, mild 14 to 24°C, cool 5 to 14°C, cold
+  below 5°C), rain gear from 10 rainy days (waterproof shoes from 15), sun protection when a
+  month is hot (28°C or more) or warm and sunny (above 24°C, 6 rainy days or fewer), and trip
+  basics from the plan (days, cities, pace, travellers). The text is one bullet list, each item
+  with a short `why` naming the temperatures and rainy days it comes from, closed by a note that
+  the figures are monthly averages, not a forecast (no medical claims);
+  `structuredContent` is `{ days, cities: [{ city, month, avgHighC, rainyDays }], categories:
+  [{ name, items: [{ item, why }] }] }` plus `dataQuality`. A request with neither `startDate`
+  nor `month`, or a city-month with no climate data, is a clear error. Text only, read-only and
+  closed-world.
 - `explore_destinations` answers "what can I reach from here by train?": `fromCity` (resolved like
   any city name, id or alias) keeps only the cities on that city's rail graph, and `maxHours`
   (0.5 to 48, door to door: rail time plus the 30-minute station allowance) limits them. Results

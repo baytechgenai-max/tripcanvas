@@ -61,12 +61,12 @@ try {
   const { tools } = await request('tools/list', {});
   const names = tools.map((t) => t.name).sort();
   console.log(`tools: ${names.join(', ')}`);
-  assert.deepEqual(names, ['compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'get_destination', 'plan_trip']);
+  assert.deepEqual(names, ['compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'get_destination', 'packing_list', 'plan_trip']);
   for (const name of ['plan_trip', 'explore_destinations']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool._meta?.ui?.resourceUri, VIEW, `${name} must point at the view`);
   }
-  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight']) {
+  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool.inputSchema?.type, 'object');
     assert.equal(tool.annotations?.readOnlyHint, true, `${name} should be read-only`);
@@ -143,6 +143,16 @@ try {
   assert.ok(!noSight.isError, 'no match is not an error');
   assert.match(noSight.content[0].text, /^No sight matches "xyzzy"\. /);
   console.log(`find_sight: Sacre Coeur -> ${findSight.structuredContent.matches.map((m) => `${m.name} (${m.city})`).join('; ')}; Sarajevo -> ${narrowed.structuredContent.matches.length}`);
+  const packing = await request('tools/call', { name: 'packing_list', arguments: { destinations: ['Bangkok'], days: 4, month: 7 } });
+  assert.ok(!packing.isError, packing.content?.[0]?.text);
+  assert.equal(packing.structuredContent.days, 4);
+  assert.deepEqual(packing.structuredContent.cities, [{ city: 'Bangkok', month: 7, avgHighC: 33, rainyDays: 18 }]);
+  assert.ok(packing.structuredContent.categories.some((c) => c.name === 'Rain gear'));
+  assert.match(packing.content[0].text, /^Packing list for 4 days in Bangkok, July\./);
+  const noMonth = await request('tools/call', { name: 'packing_list', arguments: { destinations: ['Bangkok'], days: 4 } });
+  assert.equal(noMonth.isError, true, 'a packing list without a month should be a tool error');
+  assert.match(noMonth.content[0].text, /^Packing list needs the travel month/);
+  console.log(`packing_list: ${packing.structuredContent.days} days in ${packing.structuredContent.cities.map((c) => c.city).join(', ')}, ${packing.structuredContent.categories.length} categories`);
 
   // Country names and everyday interest words work on the built server too.
   const country = await request('tools/call', {

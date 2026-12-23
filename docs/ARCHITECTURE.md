@@ -46,7 +46,9 @@ checks live in `scripts/`. A fork that wants the engine as its own package can m
   narrowed to one city, with exact, prefix and substring ranks and typo tolerance
   (`findsight.ts`, sharing `resolveSight`'s keys and typo distance from `search.ts`),
   compare two planned trips side by side with their differences (`compare.ts`: A minus B, a plan
-  error naming the side that failed, and the text table), export Markdown and iCalendar (`export.ts`) and the map formats KML, GPX 1.1 and GeoJSON (`maps.ts`: coordinates straight from the dataset, no I/O, no clock). `provenance.ts` holds the verified share and the data note that
+  error naming the side that failed, and the text table), build a packing list from the climate
+  of the months a trip covers (`packing.ts`: layers by temperature band, rain gear, sun
+  protection and trip basics, each item with its `why`), export Markdown and iCalendar (`export.ts`) and the map formats KML, GPX 1.1 and GeoJSON (`maps.ts`: coordinates straight from the dataset, no I/O, no clock). `provenance.ts` holds the verified share and the data note that
   closes every text result (`dataQuality` in `structuredContent`). The engine takes the dataset as an
   argument, so tests can pass a synthetic city.
 - **`backend/src/server.ts`** registers seven tools (two of them with the view attached), two prompts, and the

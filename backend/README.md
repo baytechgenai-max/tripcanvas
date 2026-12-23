@@ -3,7 +3,8 @@
 Plan trips on a live globe inside your AI chat. A travel MCP App built on
 [MCP Apps](https://github.com/modelcontextprotocol/ext-apps): seven tools plan an itinerary,
 explore destinations, look up a city, export to a calendar, compare two trips side by side,
-list day trips by train and find a sight anywhere in the dataset, plus an interactive globe view for hosts
+list day trips by train, find a sight anywhere in the dataset and build a packing list from the trip's
+climate, plus an interactive globe view for hosts
 that support MCP Apps. So far the view has been tested in the official `AppBridge` in headless Chrome,
 not yet in a real chat host.
 
@@ -75,6 +76,7 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup`
 | `compare_trips` | Two `plan_trip` requests side by side: cities, days, the three budget tiers (total and per person), inter-city travel (mode and hours), sights and a first-city climate note, with a text table of the differences (A minus B) |
 | `day_trips` | Day trips by train from one city within `maxHours` one way (default 2, at most 6), fastest first: one-way and round-trip hours, the change cities on the route and the top 5 sights of each city |
 | `find_sight` | Find a sight anywhere in the dataset by name or id (case, accents and small typos ignored), optionally narrowed to one `city`: up to 20 matches with id, name, city and country; close suggestions when nothing matches |
+| `packing_list` | A packing list from the climate of the months a trip covers: clothing layers by temperature band, rain gear, sun protection and trip basics, each item with the figures behind it; takes the same arguments as `plan_trip` |
 
 `compare_trips` takes `a` and `b`, both `plan_trip` requests, and returns the same numbers
 `plan_trip` gives for each (differences are A minus B). A plan error names the side that failed.
@@ -95,6 +97,14 @@ hits, then typos, ties by city name. Up to 20 matches come back as a numbered li
 id, name, city and country; `structuredContent` is `{ query, city, matches }` (`city` is null when
 every city was searched). With no match the text names up to 3 close sights (from the city
 searched, or from the whole dataset labelled with the city when the city has none).
+`packing_list` takes the same arguments as `plan_trip`, plans the trip with the same engine and
+reads the dataset's monthly climate for the months each city's days fall in: clothing layers for
+the average highs (warm above 24°C, mild 14 to 24°C, cool 5 to 14°C, cold below 5°C), rain gear
+from 10 rainy days (waterproof shoes from 15), sun protection when a month is hot (28°C or more)
+or warm and sunny (above 24°C, 6 rainy days or fewer), and trip basics from the plan (days,
+cities, pace, travellers). The text is one bullet list with a `why` per item; `structuredContent`
+is `{ days, cities: [{ city, month, avgHighC, rainyDays }], categories: [{ name, items: [{ item, why }] }] }`.
+A request with neither `startDate` nor `month`, or a month with no climate data, is an error.
 
 Costs and times are planning estimates from an offline dataset, not live prices. `plan_trip` and
 `export_trip` take `travellers` (a whole number from 1 to 6) for the party the budget is priced

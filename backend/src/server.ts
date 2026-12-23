@@ -9,6 +9,7 @@ import { EXPORT_FORMATS, type ExportFormat, exportTrip } from './engine/export.j
 import { FIND_SIGHT_QUERY_MAX, findSight, findSightSummary } from './engine/findsight.js';
 import { MAX_AVOID, MAX_CITIES, MAX_DAYS, MAX_MUST_SEE, MAX_ORDER_DAY_STOPS, MAX_ORDER_STOPS, MAX_TRAVELERS, MAX_TRAVELLERS, PlanError, planTrip } from './engine/planner.js';
 import { clip } from './engine/echo.js';
+import { packingList, packingSummary } from './engine/packing.js';
 import { DATA_QUALITY, DISCLAIMER, trainTimesNote, tripDataQuality } from './engine/provenance.js';
 import { dailyPerPerson, exploreDestinations, monthName, resolveDestination } from './engine/search.js';
 import type { Destination, ExploreResult, LiveAdapters, LiveTripInput, Trip } from './types.js';
@@ -481,6 +482,21 @@ export function createServer(options: ServerOptions = {}): McpServer {
         content: [{ type: 'text' as const, text: findSightSummary(result) }],
         structuredContent: asStructured({ query: result.query, city: result.city, matches: result.matches }),
       };
+    }),
+  );
+
+  server.registerTool(
+    'packing_list',
+    {
+      title: 'Packing list',
+      description:
+        'Build a packing list from the climate of the months a trip covers, using the same arguments as plan_trip (cities, startDate or month, days, travellers, pace). Each city is read for the months its days fall in: clothing layers for the average highs (warm above 24°C, mild 14 to 24°C, cool 5 to 14°C, cold below 5°C), rain gear when a month has many rainy days (10 or more, with waterproof shoes from 15), sun protection when a month is hot (28°C or more) or sunny, and trip basics from the plan (days, cities, pace, travellers). Every item says which temperatures and rainy days it comes from. Needs a startDate or month; a month with no climate data is an error.',
+      inputSchema: planInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    guarded((args: z.infer<typeof planInput>) => {
+      const result = packingList(args);
+      return { content: [{ type: 'text' as const, text: packingSummary(result) }], structuredContent: asStructured(result) };
     }),
   );
 

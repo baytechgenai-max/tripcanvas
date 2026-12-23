@@ -260,6 +260,12 @@ rest are estimates (see [About the data](#about-the-data)).
 - **Works from the keyboard.** Switches are radio groups (arrows, Home, End), focus survives every
   re-plan, and the globe turns with the arrow keys, zooms with plus and minus, and steps through the
   cities with N and P. Reduced motion stops the spin and the animations.
+- **Pack for the weather.** Ask "what should I pack for Tokyo and Kyoto in April?" and
+  `packing_list` reads the climate of the months each city's days fall in: clothing layers for
+  the average highs (warm above 24°C, mild 14 to 24°C, cool 5 to 14°C, cold below 5°C), rain
+  gear when a month has many rainy days (10 or more, with waterproof shoes from 15), sun
+  protection when a month is hot (28°C or more) or sunny, and trip basics from the plan (days,
+  cities, pace, travellers). Every item says which temperatures and rainy days it comes from.
 - **Take it with you.** Export to your calendar (.ics: one all-day event per day, with that day's sights, times and travel in the description), as Markdown, or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons, by asking, or from the terminal with `plan ... --ics trip.ics`. From the terminal there is also a printable page for paper or PDF: `plan ... --html trip.html`. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet.
 - **Compare two options.** Ask for two trips side by side — "Kyoto and Osaka for 6 days, or
   Lisbon and Porto for 5?" — and `compare_trips` plans both and puts them in one table: cities,
@@ -509,6 +515,7 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 | `compare_trips` | Two trips side by side: cities, days, all three budget tiers (total and per person), inter-city travel (mode and hours), sights and a first-city climate note, with a table of the differences (A minus B) | Text only |
 | `day_trips` | Day trips by train from one city: every covered city within `maxHours` one way (default 2, at most 6), fastest first, with one-way and round-trip hours, the change cities on the route and the top 5 sights | Text only |
 | `find_sight` | Find a sight anywhere in the dataset by name or id (case, accents and small typos ignored), optionally narrowed to one `city`: up to 20 matches with id, name, city and country; close suggestions when nothing matches | Text only |
+| `packing_list` | A packing list from the climate of the months a trip covers: clothing layers by temperature band, rain gear, sun protection and trip basics, each item with the figures behind it (takes the same arguments as `plan_trip`) | Text only |
 
 Every tool also returns a plain-text summary, so hosts without MCP Apps support still get a useful
 answer. See [docs/EXAMPLES.md](docs/EXAMPLES.md) for real tool output.
@@ -578,6 +585,17 @@ With no match the text says so and names up to three close sights (`No sight mat
 Pyramid". Did you mean: ...?`); when the city has none, the suggestions come from the whole dataset
 and name the city. The dataset has no per-sight transit directions, so no "how to get there" hint
 is given.
+`packing_list` takes the same arguments as `plan_trip` and plans the trip with the same engine,
+then reads the dataset's monthly climate for the months each city's days fall in (a stay that
+crosses into a new month is read for both). Clothing layers follow the average high — warm above
+24°C, mild 14 to 24°C, cool 5 to 14°C, cold below 5°C — rain gear joins when a month has 10 or
+more rainy days (with waterproof shoes from 15), sun protection when a month is hot (28°C or
+more) or warm and sunny (above 24°C with 6 rainy days or fewer), and trip basics come from the
+plan: days, cities, pace and travellers. The answer is one bullet list, each item with a short
+`why` citing the temperatures and rainy days it comes from, and `structuredContent` carries
+`days`, `cities` (one `{ city, month, avgHighC, rainyDays }` per city and month covered) and
+`categories` (`{ name, items: [{ item, why }] }`). It needs a `startDate` or `month`; a month with
+no climate data is an error naming the city and the month. It has no view.
 
 ## How planning works
 

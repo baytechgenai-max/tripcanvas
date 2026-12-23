@@ -332,3 +332,19 @@ Sights matching "Sacre Coeur" (2):
 ```
 
 The same matches are in `structuredContent` (`query`, `city`, `matches`: `id`, `name`, `city`, `country`). Case, accents and punctuation are ignored and small typos are tolerated; exact names come first, then prefix and substring hits, then by city name. Pass `city` to narrow the search to one city. With no match the text names up to 3 close suggestions instead (`No sight matches "Louvre Pyramid". Did you mean: ...?`).
+## `packing_list`: Tokyo and Kyoto (6 days, April)
+
+```
+Packing list for 6 days in Tokyo and Kyoto, April.
+Climate used: Tokyo in April: average high 19°C, 10 rainy days; Kyoto in April: average high 20°C, 10 rainy days.
+
+- Clothing layers: Light layers (t-shirt, long-sleeve top and a light jacket) — Tokyo in April has an average high of 19°C; Kyoto in April has an average high of 20°C.
+- Rain gear: Umbrella or packable rain jacket — Tokyo in April has 10 rainy days; Kyoto in April has 10 rainy days.
+- Trip basics: Passport, ID and booking confirmations — Trip of 6 days in Tokyo and Kyoto for 2 travellers.
+- Trip basics: Day bag and comfortable walking shoes — Balanced pace, about 1.8 km of walking a day.
+- Trip basics: Sleepwear and toiletries — 5 nights away over 6 days.
+
+Climate figures are monthly averages from the offline dataset, not a forecast.
+```
+
+The same figures are in `structuredContent` (`days`, `cities` as `{ city, month, avgHighC, rainyDays }`, one entry per city and month the trip covers, and `categories` as `{ name, items: [{ item, why }] }`). A trip that crosses into a new month lists the city again for that month; a request with neither `startDate` nor `month`, or a month the dataset has no climate figures for, is an error naming what is missing.
