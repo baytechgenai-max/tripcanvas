@@ -1,10 +1,10 @@
 # tripcanvas-mcp
 
 Plan trips on a live globe inside your AI chat. A travel MCP App built on
-[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): seven tools plan an itinerary,
+[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): nine tools plan an itinerary,
 explore destinations, look up a city, export to a calendar, compare two trips side by side,
-list day trips by train, find a sight anywhere in the dataset and build a packing list from the trip's
-climate, plus an interactive globe view for hosts
+list day trips by train, find a sight anywhere in the dataset, build a packing list from the trip's
+climate and rank the best months to go, plus an interactive globe view for hosts
 that support MCP Apps. So far the view has been tested in the official `AppBridge` in headless Chrome,
 not yet in a real chat host.
 
@@ -77,6 +77,7 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup`
 | `day_trips` | Day trips by train from one city within `maxHours` one way (default 2, at most 6), fastest first: one-way and round-trip hours, the change cities on the route and the top 5 sights of each city |
 | `find_sight` | Find a sight anywhere in the dataset by name or id (case, accents and small typos ignored), optionally narrowed to one `city`: up to 20 matches with id, name, city and country; close suggestions when nothing matches |
 | `packing_list` | A packing list from the climate of the months a trip covers: clothing layers by temperature band, rain gear, sun protection and trip basics, each item with the figures behind it; takes the same arguments as `plan_trip` |
+| `best_months` | Rank the months for 1 to 6 cities, best first, from the monthly climate: average high (18-26°C is comfortable) and rainy days, scored 0-10 with the per-city figures behind each score; optional `months` (1-12) and `days` (default 7) |
 
 `compare_trips` takes `a` and `b`, both `plan_trip` requests, and returns the same numbers
 `plan_trip` gives for each (differences are A minus B). A plan error names the side that failed.
@@ -105,6 +106,15 @@ or warm and sunny (above 24°C, 6 rainy days or fewer), and trip basics from the
 cities, pace, travellers). The text is one bullet list with a `why` per item; `structuredContent`
 is `{ days, cities: [{ city, month, avgHighC, rainyDays }], categories: [{ name, items: [{ item, why }] }] }`.
 A request with neither `startDate` nor `month`, or a month with no climate data, is an error.
+
+`best_months` takes `cities` (1 to 6 names or ids, as a list or text, resolved like destinations)
+and optional `months` (1-12) and `days` (default 7, framing only). Each month is scored per city
+from the dataset's average high and rainy days: 10 minus 0.5 per °C outside 18-26°C and 0.25 per
+rainy day, averaged across the cities and rounded to one decimal. Months come back best first
+(ties in calendar order) with the figures behind the score; the text is a numbered list, the best
+month line and the rule, and `structuredContent` is `{ cities: [{ name, country }], months: [{
+month, name, score, cities: [{ name, avgHighC, rainyDays }] }] }`. An unknown city is an error
+with close matches.
 
 Costs and times are planning estimates from an offline dataset, not live prices. `plan_trip` and
 `export_trip` take `travellers` (a whole number from 1 to 6) for the party the budget is priced

@@ -1193,6 +1193,60 @@
      "readOnlyHint": true,
      "openWorldHint": false
     }
+   },
+   {
+    "name": "best_months",
+    "title": "Best months to go",
+    "description": "Rank the months for a city or a trip, best first, from the dataset's monthly climate. Takes 1 to 6 cities (names or ids, resolved like destinations), optional months (1-12) to restrict the ranking and days (default 7, the trip length the answer is framed for). Each month is scored from 0 to 10: start at 10, minus 0.5 per °C the average high is outside 18-26°C and 0.25 per rainy day; for several cities the per-city scores are averaged. Returns the ranked months with the per-city average high and rainy days behind each score. An unknown city is an error with close matches.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "cities": {
+       "anyOf": [
+        {
+         "minItems": 1,
+         "maxItems": 6,
+         "type": "array",
+         "items": {
+          "type": "string",
+          "maxLength": 200
+         }
+        },
+        {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 2000
+        }
+       ],
+       "description": "1 to 6 cities to rank the months for, as names or ids: a list such as [\"Tokyo\", \"Kyoto\"] or text like \"Tokyo and Kyoto\". A name not in the dataset is an error with close matches."
+      },
+      "months": {
+       "description": "Restrict the ranking to these months, 1 (January) to 12 (December). Omit to rank all twelve.",
+       "minItems": 1,
+       "maxItems": 12,
+       "type": "array",
+       "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12
+       }
+      },
+      "days": {
+       "description": "Trip length in days the answer is framed for (default 7). It does not change the monthly climate figures or the score.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 60
+      }
+     },
+     "required": [
+      "cities"
+     ],
+     "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "annotations": {
+     "readOnlyHint": true,
+     "openWorldHint": false
+    }
    }
   ]
  },

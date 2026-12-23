@@ -348,3 +348,18 @@ Climate figures are monthly averages from the offline dataset, not a forecast.
 ```
 
 The same figures are in `structuredContent` (`days`, `cities` as `{ city, month, avgHighC, rainyDays }`, one entry per city and month the trip covers, and `categories` as `{ name, items: [{ item, why }] }`). A trip that crosses into a new month lists the city again for that month; a request with neither `startDate` nor `month`, or a month the dataset has no climate figures for, is an error naming what is missing.
+
+## `best_months`: when to go to Tokyo and Kyoto, April, May, October and November
+
+```
+Best months for Tokyo and Kyoto, for a 7-day trip, best first:
+1. November — Tokyo 17°C, 8 rainy days; Kyoto 17°C, 7 rainy days; score 7.6/10
+2. April — Tokyo 19°C, 10 rainy days; Kyoto 20°C, 10 rainy days; score 7.5/10
+3. October — Tokyo 22°C, 11 rainy days; Kyoto 23°C, 9 rainy days; score 7.5/10
+4. May — Tokyo 23°C, 11 rainy days; Kyoto 25°C, 11 rainy days; score 7.3/10
+Best month: November, score 7.6/10.
+Score: 10 minus 0.5 per °C the average high is outside 18-26°C and 0.25 per rainy day, averaged across the cities, rounded to one decimal; higher is better.
+Climate figures are monthly averages from the offline dataset, not a forecast.
+```
+
+The same figures are in `structuredContent` (`cities` as `{ name, country }`, and `months` as `{ month, name, score, cities: [{ name, avgHighC, rainyDays }] }`, best first; ties stay in calendar order). Without `months` all twelve are ranked; `days` (default 7) only frames the answer. An unknown city is an error with close matches.

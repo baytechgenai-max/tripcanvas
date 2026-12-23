@@ -61,12 +61,12 @@ try {
   const { tools } = await request('tools/list', {});
   const names = tools.map((t) => t.name).sort();
   console.log(`tools: ${names.join(', ')}`);
-  assert.deepEqual(names, ['compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'get_destination', 'packing_list', 'plan_trip']);
+  assert.deepEqual(names, ['best_months', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'get_destination', 'packing_list', 'plan_trip']);
   for (const name of ['plan_trip', 'explore_destinations']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool._meta?.ui?.resourceUri, VIEW, `${name} must point at the view`);
   }
-  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list']) {
+  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool.inputSchema?.type, 'object');
     assert.equal(tool.annotations?.readOnlyHint, true, `${name} should be read-only`);
@@ -153,6 +153,22 @@ try {
   assert.equal(noMonth.isError, true, 'a packing list without a month should be a tool error');
   assert.match(noMonth.content[0].text, /^Packing list needs the travel month/);
   console.log(`packing_list: ${packing.structuredContent.days} days in ${packing.structuredContent.cities.map((c) => c.city).join(', ')}, ${packing.structuredContent.categories.length} categories`);
+  const bestMonths = await request('tools/call', { name: 'best_months', arguments: { cities: ['Tokyo', 'Kyoto'] } });
+  assert.ok(!bestMonths.isError, bestMonths.content?.[0]?.text);
+  assert.deepEqual(bestMonths.structuredContent.cities, [{ name: 'Tokyo', country: 'Japan' }, { name: 'Kyoto', country: 'Japan' }]);
+  assert.equal(bestMonths.structuredContent.months.length, 12);
+  assert.deepEqual(bestMonths.structuredContent.months[0], {
+    month: 11,
+    name: 'November',
+    score: 7.6,
+    cities: [{ name: 'Tokyo', avgHighC: 17, rainyDays: 8 }, { name: 'Kyoto', avgHighC: 17, rainyDays: 7 }],
+  });
+  assert.match(bestMonths.content[0].text, /^Best months for Tokyo and Kyoto, for a 7-day trip, best first:\n1\. November — Tokyo 17°C, 8 rainy days; Kyoto 17°C, 7 rainy days; score 7\.6\/10/);
+  assert.match(bestMonths.content[0].text, /\nBest month: November, score 7\.6\/10\.\n/);
+  const badBestMonths = await request('tools/call', { name: 'best_months', arguments: { cities: ['Atlantis'] } });
+  assert.equal(badBestMonths.isError, true, 'an unknown city should be a tool error');
+  assert.match(badBestMonths.content[0].text, /^Not in the TripCanvas dataset yet: Atlantis\. Did you mean: Athens/);
+  console.log(`best_months: ${bestMonths.structuredContent.months.slice(0, 3).map((m) => `${m.name} ${m.score}`).join(', ')}`);
 
   // Country names and everyday interest words work on the built server too.
   const country = await request('tools/call', {
@@ -336,7 +352,7 @@ try {
     // The client opens its server stream in the background after the handshake: give it a moment.
     await new Promise((r) => setTimeout(r, 300));
     await client.close();
-    assert.equal(listed.tools.length, 8, 'the SDK client should list eight tools');
+    assert.equal(listed.tools.length, 9, 'the SDK client should list nine tools');
     assert.ok(!called.isError, 'the SDK client tool call failed');
     assert.deepEqual(errors, [], 'the SDK client reported errors');
     // fetch() silently drops a custom Host header, so the check goes through node:http.

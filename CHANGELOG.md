@@ -61,6 +61,17 @@ First version.
   [{ name, items: [{ item, why }] }] }` plus `dataQuality`. A request with neither `startDate`
   nor `month`, or a city-month with no climate data, is a clear error. Text only, read-only and
   closed-world.
+- `best_months`: when should I go? Ranks the months for a city or a trip, best first, from the
+  dataset's monthly climate. Takes `cities` (1 to 6 names or ids, as a list or text like "Tokyo
+  and Kyoto", resolved like destinations; unknown is an error with close matches), optional
+  `months` (1-12) to restrict the ranking and `days` (1 to 60, default 7, the trip length the
+  answer is framed for). Each city-month is scored from 0 to 10: 10 minus 0.5 per °C the average
+  high is outside 18-26°C and 0.25 per rainy day, never below 0; several cities are averaged and
+  rounded to one decimal. The text is a numbered list with each city's average high and rainy
+  days (`1. November — Tokyo 17°C, 8 rainy days; Kyoto 17°C, 7 rainy days; score 7.6/10`), the
+  best month line and the scoring rule; `structuredContent` is `{ cities: [{ name, country }],
+  months: [{ month, name, score, cities: [{ name, avgHighC, rainyDays }] }] }` plus
+  `dataQuality`. Ties stay in calendar order. Text only, read-only and closed-world.
 - `explore_destinations` answers "what can I reach from here by train?": `fromCity` (resolved like
   any city name, id or alias) keeps only the cities on that city's rail graph, and `maxHours`
   (0.5 to 48, door to door: rail time plus the 30-minute station allowance) limits them. Results

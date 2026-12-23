@@ -25,6 +25,7 @@ const examples = [
   { name: 'day_trips', arguments: { city: 'Florence', maxHours: 3 }, lines: 5 },
   { name: 'find_sight', arguments: { query: 'Sacre Coeur' }, lines: 3 },
   { name: 'packing_list', arguments: { destinations: ['Tokyo', 'Kyoto'], days: 6, month: 4 }, lines: 8 },
+  { name: 'best_months', arguments: { cities: ['Tokyo', 'Kyoto'], months: [4, 5, 10, 11] }, lines: 8 },
 ];
 
 const child = spawn(process.execPath, [join(root, 'backend', 'dist', 'index.js')], { stdio: ['pipe', 'pipe', 'inherit'] });

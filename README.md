@@ -266,6 +266,11 @@ rest are estimates (see [About the data](#about-the-data)).
   gear when a month has many rainy days (10 or more, with waterproof shoes from 15), sun
   protection when a month is hot (28°C or more) or sunny, and trip basics from the plan (days,
   cities, pace, travellers). Every item says which temperatures and rainy days it comes from.
+- **Pick the best month to go.** Ask "when should I go to Tokyo, or Tokyo and Kyoto?" and
+  `best_months` ranks the months from the dataset's monthly climate: comfortable highs (18-26°C)
+  and fewer rainy days score higher, with every month's per-city average high and rainy days
+  beside the score and the scoring rule in the answer. Pass `months` to rank only the months you
+  can travel, or `days` (default 7) to frame the answer for your trip length.
 - **Take it with you.** Export to your calendar (.ics: one all-day event per day, with that day's sights, times and travel in the description), as Markdown, or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons, by asking, or from the terminal with `plan ... --ics trip.ics`. From the terminal there is also a printable page for paper or PDF: `plan ... --html trip.html`. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet.
 - **Compare two options.** Ask for two trips side by side — "Kyoto and Osaka for 6 days, or
   Lisbon and Porto for 5?" — and `compare_trips` plans both and puts them in one table: cities,
@@ -516,6 +521,7 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 | `day_trips` | Day trips by train from one city: every covered city within `maxHours` one way (default 2, at most 6), fastest first, with one-way and round-trip hours, the change cities on the route and the top 5 sights | Text only |
 | `find_sight` | Find a sight anywhere in the dataset by name or id (case, accents and small typos ignored), optionally narrowed to one `city`: up to 20 matches with id, name, city and country; close suggestions when nothing matches | Text only |
 | `packing_list` | A packing list from the climate of the months a trip covers: clothing layers by temperature band, rain gear, sun protection and trip basics, each item with the figures behind it (takes the same arguments as `plan_trip`) | Text only |
+| `best_months` | Rank the months for a city or a trip, best first, from the monthly climate: average high (18-26°C is comfortable) and rainy days, scored 0-10 with the per-city figures behind each score; optional `months` (1-12) and `days` (default 7) | Text only |
 
 Every tool also returns a plain-text summary, so hosts without MCP Apps support still get a useful
 answer. See [docs/EXAMPLES.md](docs/EXAMPLES.md) for real tool output.
@@ -596,6 +602,17 @@ plan: days, cities, pace and travellers. The answer is one bullet list, each ite
 `days`, `cities` (one `{ city, month, avgHighC, rainyDays }` per city and month covered) and
 `categories` (`{ name, items: [{ item, why }] }`). It needs a `startDate` or `month`; a month with
 no climate data is an error naming the city and the month. It has no view.
+
+`best_months` takes `cities` (1 to 6 city names or ids, as a list or text like "Tokyo and Kyoto",
+resolved like destinations; an unknown city is an error with close matches), optional `months`
+(1-12, to rank only those months) and optional `days` (1 to 60, default 7, the trip length the
+answer is framed for). For every month it scores each city from the dataset's average high and
+rainy days — 10 minus 0.5 per °C outside the comfortable 18-26°C band and 0.25 per rainy day,
+never below 0 — and takes the mean across the cities, rounded to one decimal. The months come
+back best first (ties in calendar order), each with the per-city `avgHighC` and `rainyDays` that
+produced the score; the text is a numbered list (`1. November — Tokyo 17°C, 8 rainy days; Kyoto
+17°C, 7 rainy days; score 7.6/10`), the best month line and the scoring rule, and
+`structuredContent` is `{ cities, months }`. It has no view.
 
 ## How planning works
 

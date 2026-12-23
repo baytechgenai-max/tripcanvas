@@ -3,6 +3,12 @@ import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE } from '@model
 import { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { allDestinations, viewHtmlPath } from './data.js';
+import {
+  BEST_MONTHS_DEFAULT_DAYS,
+  BEST_MONTHS_MAX_CITIES,
+  bestMonths,
+  bestMonthsSummary,
+} from './engine/bestmonths.js';
 import { compareSummary, compareTrips } from './engine/compare.js';
 import { DAY_TRIP_DEFAULT_HOURS, DAY_TRIP_MAX_HOURS, dayTrips, dayTripsSummary } from './engine/daytrips.js';
 import { EXPORT_FORMATS, type ExportFormat, exportTrip } from './engine/export.js';
@@ -185,6 +191,23 @@ const dayTripsInput = z.object({
     .describe(
       `Longest one-way train time in hours, 0.5 to ${DAY_TRIP_MAX_HOURS} (default ${DAY_TRIP_DEFAULT_HOURS}). Round-trip hours in the answer are twice the one-way time.`,
     ),
+});
+
+const bestMonthsInput = z.object({
+  cities: sized(list(short(), BEST_MONTHS_MAX_CITIES).min(1), text(1)).describe(
+    `1 to ${BEST_MONTHS_MAX_CITIES} cities to rank the months for, as names or ids: a list such as ["Tokyo", "Kyoto"] or text like "Tokyo and Kyoto". A name not in the dataset is an error with close matches.`,
+  ),
+  months: list(z.number().int().min(1).max(12), 12)
+    .min(1)
+    .optional()
+    .describe('Restrict the ranking to these months, 1 (January) to 12 (December). Omit to rank all twelve.'),
+  days: z
+    .number()
+    .int()
+    .min(1)
+    .max(MAX_DAYS)
+    .optional()
+    .describe(`Trip length in days the answer is framed for (default ${BEST_MONTHS_DEFAULT_DAYS}). It does not change the monthly climate figures or the score.`),
 });
 
 const findSightInput = z.object({
@@ -497,6 +520,24 @@ export function createServer(options: ServerOptions = {}): McpServer {
     guarded((args: z.infer<typeof planInput>) => {
       const result = packingList(args);
       return { content: [{ type: 'text' as const, text: packingSummary(result) }], structuredContent: asStructured(result) };
+    }),
+  );
+
+  server.registerTool(
+    'best_months',
+    {
+      title: 'Best months to go',
+      description:
+        `Rank the months for a city or a trip, best first, from the dataset's monthly climate. Takes 1 to ${BEST_MONTHS_MAX_CITIES} cities (names or ids, resolved like destinations), optional months (1-12) to restrict the ranking and days (default ${BEST_MONTHS_DEFAULT_DAYS}, the trip length the answer is framed for). Each month is scored from 0 to 10: start at 10, minus 0.5 per °C the average high is outside 18-26°C and 0.25 per rainy day; for several cities the per-city scores are averaged. Returns the ranked months with the per-city average high and rainy days behind each score. An unknown city is an error with close matches.`,
+      inputSchema: bestMonthsInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    guarded(({ cities, months, days }: { cities: string | string[]; months?: number[]; days?: number }) => {
+      const result = bestMonths({ cities, months, days });
+      return {
+        content: [{ type: 'text' as const, text: bestMonthsSummary(result, days ?? BEST_MONTHS_DEFAULT_DAYS) }],
+        structuredContent: asStructured(result),
+      };
     }),
   );
 
