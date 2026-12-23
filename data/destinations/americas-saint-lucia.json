@@ -1,0 +1,337 @@
+[
+  {
+    "id": "castries",
+    "name": "Castries",
+    "aliases": [
+      "Saint Lucia",
+      "St Lucia",
+      "St. Lucia"
+    ],
+    "country": "Saint Lucia",
+    "countryCode": "LC",
+    "region": "americas",
+    "lat": 14.0108,
+    "lon": -60.9894,
+    "timezone": "America/St_Lucia",
+    "currency": "XCD",
+    "languages": [
+      "English"
+    ],
+    "airport": "UVF",
+    "tagline": "Saint Lucia's harbour capital: a walkable centre, a lively market and green hills.",
+    "tags": [
+      "city",
+      "culture",
+      "history",
+      "beach",
+      "nature",
+      "food"
+    ],
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "climate": {
+      "avgHighC": [
+        28,
+        28,
+        28,
+        29,
+        30,
+        30,
+        29,
+        30,
+        31,
+        30,
+        29,
+        28
+      ],
+      "rainyDays": [
+        19,
+        15,
+        16,
+        15,
+        14,
+        21,
+        24,
+        22,
+        21,
+        21,
+        21,
+        18
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 54,
+        "food": 23,
+        "transport": 6,
+        "activities": 16
+      },
+      "mid": {
+        "stay": 174,
+        "food": 64,
+        "transport": 16,
+        "activities": 48
+      },
+      "luxury": {
+        "stay": 628,
+        "food": 174,
+        "transport": 54,
+        "activities": 125
+      }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "tips": [
+      "Central Castries is compact and walkable; for Pigeon Island and the beaches, take a taxi or a minibus from the bus terminal on Peynier Street.",
+      "January to May is the driest season; June to November is wetter and also the hurricane season, so check forecasts if you travel then.",
+      "The Eastern Caribbean dollar (XCD) is the currency; US dollars are usually accepted, but change is given in EC dollars.",
+      "Cruise days make the market and Derek Walcott Square busy; go early in the morning for a quieter walk."
+    ],
+    "pois": [
+      {
+        "id": "castries-cathedral-basilica",
+        "name": "Cathedral Basilica of the Immaculate Conception",
+        "lat": 14.0089,
+        "lon": -60.9901,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Castries Centre",
+        "blurb": "Minor basilica on Derek Walcott Square, rebuilt after the 1948 fire, with colourful murals."
+      },
+      {
+        "id": "castries-derek-walcott-square",
+        "name": "Derek Walcott Square",
+        "lat": 14.0089,
+        "lon": -60.9908,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "city",
+          "culture"
+        ],
+        "neighborhood": "Castries Centre",
+        "blurb": "Tree-shaded main square named for the Nobel laureate, with a 400-year-old saman tree."
+      },
+      {
+        "id": "castries-constitution-park",
+        "name": "Constitution Park",
+        "lat": 14.01,
+        "lon": -60.99,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "city",
+          "history"
+        ],
+        "neighborhood": "Castries Centre",
+        "blurb": "Small central park beside the cathedral, with lawns and the Sir John Compton monument."
+      },
+      {
+        "id": "castries-sir-john-compton-monument",
+        "name": "Sir John Compton Monument",
+        "lat": 14.01,
+        "lon": -60.99,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history"
+        ],
+        "neighborhood": "Castries Centre",
+        "blurb": "Monument to the first prime minister of independent Saint Lucia, by Constitution Park."
+      },
+      {
+        "id": "castries-marquis-de-castries-statue",
+        "name": "Statue of the Marquis de Castries",
+        "lat": 14.0121,
+        "lon": -60.987,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Castries Centre",
+        "blurb": "Statue of the French marshal after whom the city is named, in the centre of town."
+      },
+      {
+        "id": "castries-central-market",
+        "name": "Castries Central Market",
+        "lat": 14.0119,
+        "lon": -60.9894,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "shopping"
+        ],
+        "neighborhood": "Castries Centre",
+        "blurb": "Main market on John Compton Highway, with fruit, spices, crafts and street food stalls."
+      },
+      {
+        "id": "castries-vendors-arcade",
+        "name": "Vendors' Arcade",
+        "lat": 14.0115,
+        "lon": -60.9901,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "shopping",
+          "art"
+        ],
+        "neighborhood": "Castries Centre",
+        "blurb": "Covered craft arcade beside the central market, selling souvenirs, batik and woodwork."
+      },
+      {
+        "id": "castries-folk-research-center",
+        "name": "Folk Research Center",
+        "lat": 14.0145,
+        "lon": -60.9847,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 3,
+        "bestTime": "morning",
+        "tags": [
+          "culture",
+          "history"
+        ],
+        "neighborhood": "Castries Centre",
+        "blurb": "Research centre and museum documenting Saint Lucian folklore, music and traditions."
+      },
+      {
+        "id": "castries-the-morne-museum",
+        "name": "The Morne Museum",
+        "lat": 13.9998,
+        "lon": -60.9965,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Morne Fortune",
+        "blurb": "Museum on Morne Fortune hill in a colonial-era building, telling Saint Lucia's history."
+      },
+      {
+        "id": "castries-powder-magazine",
+        "name": "Powder Magazine",
+        "lat": 13.9992,
+        "lon": -60.9973,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Morne Fortune",
+        "blurb": "Old military powder store on Morne Fortune, part of the colonial fortifications above the city."
+      },
+      {
+        "id": "castries-pigeon-island",
+        "name": "Pigeon Island National Landmark",
+        "lat": 14.0926,
+        "lon": -60.9646,
+        "category": "landmark",
+        "durationHours": 2,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "nature"
+        ],
+        "neighborhood": "Pigeon Island",
+        "blurb": "National landmark park on a former island north of town, with beaches, ruins and hill trails."
+      },
+      {
+        "id": "castries-fort-rodney",
+        "name": "Fort Rodney",
+        "lat": 14.0913,
+        "lon": -60.9666,
+        "category": "viewpoint",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "hiking"
+        ],
+        "neighborhood": "Pigeon Island",
+        "blurb": "18th-century British fort ruins on Pigeon Island, with views over Rodney Bay."
+      },
+      {
+        "id": "castries-forestry-zoo",
+        "name": "Forestry Zoo",
+        "lat": 14.0209,
+        "lon": -60.9618,
+        "category": "nature",
+        "durationHours": 1.5,
+        "costUSD": 3,
+        "bestTime": "morning",
+        "tags": [
+          "wildlife",
+          "family"
+        ],
+        "neighborhood": "Union",
+        "blurb": "Small zoo and wildlife centre in the Union forestry reserve, with parrots and local animals."
+      },
+      {
+        "id": "castries-eudovics-art-studio",
+        "name": "Eudovic's Art Studio",
+        "lat": 13.9926,
+        "lon": -60.9982,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "art",
+          "shopping"
+        ],
+        "neighborhood": "Morne Fortune",
+        "blurb": "Woodcarving studio and gallery of sculptor Vincent Eudovic on the slopes of Morne Fortune."
+      },
+      {
+        "id": "castries-king-george-v-gardens",
+        "name": "King George V Gardens",
+        "lat": 14.0123,
+        "lon": -60.9869,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "city",
+          "nature"
+        ],
+        "neighborhood": "Castries Centre",
+        "blurb": "Shaded public garden in the centre of Castries, a quiet pause between the market and the cathedral."
+      }
+    ]
+  }
+]

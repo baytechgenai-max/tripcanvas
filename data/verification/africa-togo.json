@@ -1,0 +1,107 @@
+[
+  {
+    "id": "lome-palais-de-lome",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/271450670",
+    "note": "OpenStreetMap way 271450670 \"Palais de Lomé (Ancien Palais des Gouverneurs)\" (access=permissive, addr:city=Lomé, addr:postcode=00228, addr:street=Boulevard du 13 janvier (Bld Circulaire), barrier=fence, fence_type=concrete, leisure=park, name:en=Palais de Lome (previously Palais des Gouverneurs), name:fr=Palais de Lomé (Ancien Palais des Gouverneurs)) centre 6.12022, 1.21230, about 2 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "lome-monument-de-l-independance",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/1709321768",
+    "note": "OpenStreetMap node 1709321768 \"Monument de l'Indépendance\" (historic=monument, name:zh-Hans=独立纪念碑, name:zh-Hant=獨立紀念碑, wikipedia=en:Independence Monument, Lome, wikipedia:fr=Monument_de_l'Indépendance_(Lomé); OSM wikidata tag Q39048890) at 6.12996, 1.21601, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "lome-place-des-martyrs",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/2668430234",
+    "note": "OpenStreetMap node 2668430234 \"Place des Martyrs\" (historic=monument, source=Bing ; survey) at 6.12964, 1.21936, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "lome-musee-national",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/1708434315",
+    "note": "OpenStreetMap node 1708434315 \"Musée National\" (name:en=Togo National Museum, tourism=museum, wikipedia=fr:Musée national du Togo; OSM wikidata tag Q1960688) at 6.13067, 1.21797, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "lome-miaa",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/10126754617",
+    "note": "OpenStreetMap node 10126754617 \"Musée International d'Art d'Afrique du Golfe de Guinée (MIAA)\" (addr:housenumber=1603, addr:postcode=4370, addr:street=Boulevard du Mono, phone=+22822221818;+22893026080, tourism=museum, website=http://www.miaa-togo.com) at 6.13267, 1.25059, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "lome-grand-marche",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/1879842665",
+    "note": "OpenStreetMap node 1879842665 \"Grand Marché\" (amenity=marketplace) at 6.12738, 1.23349, about 3 m from the file point; within the 1000 m tolerance for an area. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "lome-village-artisanal",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/3101668854",
+    "note": "OpenStreetMap node 3101668854 \"Village Artisanal\" (note=BP: 12156 , Lome -Togo, phone=+228 2216807, shop=yes, tourism=attraction) at 6.13351, 1.21973, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "lome-centre-artisanal-taye-taye",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/13033702968",
+    "note": "OpenStreetMap node 13033702968 \"Centre artisanal Tayé-Tayé\" (amenity=arts_centre, phone=+22893449617) at 6.14231, 1.22464, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "lome-institut-francais",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/804194747",
+    "note": "OpenStreetMap way 804194747 \"Institut Français du Togo\" (amenity=arts_centre, building=yes, check_date=2026-03-18, source=Bing;survey) centre 6.12433, 1.21611, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "lome-goethe-institut",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/455494625",
+    "note": "OpenStreetMap way 455494625 \"Goethe-Institut\" (amenity=arts_centre, building=yes) centre 6.12813, 1.22552, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "lome-monument-senghor",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/3471438131",
+    "note": "OpenStreetMap node 3471438131 \"Monument Senghor\" (historic=monument, source=Survey;Bing) at 6.16475, 1.22256, about 7 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "lome-colombe-de-la-paix",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/461403103",
+    "note": "OpenStreetMap way 461403103 \"Colombe de la Paix\" (description=La colombe de la Paix, historic=monument) centre 6.14948, 1.23005, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "lome-place-de-la-liberation",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/271470505",
+    "note": "OpenStreetMap way 271470505 \"Place de la Libération\" (barrier=wall, ref=PL.1.FRJ, tourism=theme_park) centre 6.13134, 1.22345, about 7 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "lome-fauna-zoo",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/803593995",
+    "note": "OpenStreetMap way 803593995 \"Fauna Zoo\" (name:en=Fauna Zoo, name:fr=Fauna Zoo, tourism=zoo, wheelchair=limited, zoo=reptile) centre 6.17316, 1.16614, about 6 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "lome-galerie-coin-du-terroir",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/11123064305",
+    "note": "OpenStreetMap node 11123064305 \"Galerie Coin du Terroir\" (tourism=museum) at 6.13227, 1.21598, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  }
+]

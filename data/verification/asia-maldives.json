@@ -1,0 +1,107 @@
+[
+  {
+    "id": "male-male-friday-mosque",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/1317932599",
+    "note": "OpenStreetMap way 1317932599 \"ހުކުރު މިސްކިތް\" (amenity=place_of_worship, building=mosque, denomination=sunni, name:ar=مسجد الجمعة في ماليه, name:de=Freitagsmoschee, name:dv=ހުކުރު މިސްކިތް, name:en=Malé Friday Mosque, name:fr=Mosquée du Vendredi de Malé, religion=muslim, wikimedia_commons=Category:Malé Friday Mosque, wikipedia=en:Malé Friday Mosque; OSM wikidata tag Q4385992) centre 4.17803, 73.51239, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "male-islamic-centre",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/151402193",
+    "note": "OpenStreetMap way 151402193 \"Masjid-al-Sultan Muhammad Thakurufaanu Al Auzam\" (alt_name:ar=المركز الإسلامي في الملديف, amenity=place_of_worship, building=yes, building:colour=white, building:levels=3, name:ar=مسجد السلطان محمد تكرفان الأعظم, religion=muslim, roof:shape=flat, wheelchair=limited, wikimedia_commons=Category:Islamic Centre (Maldives), wikipedia=en:Islamic Centre (Maldives); OSM wikidata tag Q15544113) centre 4.17846, 73.51056, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "male-national-museum",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/151408258",
+    "note": "OpenStreetMap way 151408258 \"ޤައުމީ ދާރުލްއާސާރު\" (building=yes, fee=yes, name:dv=ޤައުމީ ދާރުލްއާސާރު, name:en=National Museum, tourism=museum) centre 4.17727, 73.51021, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "male-national-art-gallery",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/151409776",
+    "note": "OpenStreetMap way 151409776 \"National Art Gallery\" (building=yes, fee=no, name:ar=المعرض الوطني للفنون, name:en=National Art Gallery, name:fr=Galerie Nationale d'Art, name:zh=国家艺术博物馆, tourism=museum) centre 4.17765, 73.51122, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "male-philatelic-museum",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/5135495426",
+    "note": "OpenStreetMap node 5135495426 \"Maldives Philatelic Museum\" (fee=yes, indoor=yes, tourism=museum) at 4.17744, 73.51021, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "male-medhu-ziyaaraiy",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/306746570",
+    "note": "OpenStreetMap way 306746570 \"Medhu Ziyaaraiy\" (historic=tomb, tomb=mausoleum, wikipedia=en:Medhu Ziyaaraiy; OSM wikidata tag Q130283039) centre 4.17758, 73.51264, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "male-november-3rd-memorial",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/1247058232",
+    "note": "OpenStreetMap node 1247058232 \"November 3rd Memorial\" (historic=memorial, memorial=war_memorial, name:en=November 3rd Memorial) at 4.17801, 73.51096, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "male-republic-monument",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/14099362420",
+    "note": "OpenStreetMap node 14099362420 \"Republic Monument\" (historic=memorial, memorial=sculpture) at 4.17301, 73.50488, about 2 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "male-china-maldives-friendship-monument",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/13923890476",
+    "note": "OpenStreetMap node 13923890476 \"China-Maldives Friendship Monument\" (historic=monument) at 4.17055, 73.51675, about 7 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "male-tsunami-monument",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/5724073222",
+    "note": "OpenStreetMap node 5724073222 \"Tsunami Monument\" (historic=monument) at 4.17156, 73.50109, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "male-sinamale-bridge",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/9254145336",
+    "note": "OpenStreetMap node 9254145336 \"Sinamale\" (historic=monument) at 4.17035, 73.51704, about 7 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "male-artificial-beach",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/602727296",
+    "note": "OpenStreetMap way 602727296 \"Male' Artificial Beach\" (artificial=yes, natural=beach, surface=sand, tourism=attraction) centre 4.17421, 73.51852, about 2 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "male-fish-market",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/649533152",
+    "note": "OpenStreetMap way 649533152 \"Fish Market\" (amenity=marketplace, building=yes, name:dv=މަސް މާރުކޭޓު, name:fr=Marché aux Poissons) centre 4.17988, 73.50959, about 3 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "male-local-market",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/270847400",
+    "note": "OpenStreetMap way 270847400 \"Local Market\" (amenity=marketplace, building=yes, building:colour=green, name:fr=Marché Local) centre 4.18035, 73.50992, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "male-national-centre-for-the-arts",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/4584491569",
+    "note": "OpenStreetMap node 4584491569 \"National Centre for the Arts\" (amenity=arts_centre) at 4.17490, 73.51308, about 2 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  }
+]

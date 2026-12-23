@@ -1,0 +1,107 @@
+[
+  {
+    "id": "castries-cathedral-basilica",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/255580407",
+    "note": "OpenStreetMap way 255580407 \"Minor Basilica of the Immaculate Conception\" (addr:city=Castries, addr:street=Micoud Street, amenity=place_of_worship, basilica=minor, building=cathedral, denomination=roman_catholic, ele=2, religion=christian, source=KG Ground Survey 2015, wikipedia=en:Cathedral Basilica of the Immaculate Conception in Castries; OSM wikidata tag Q5052198) centre 14.00888, -60.99012, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "castries-derek-walcott-square",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/114732971",
+    "note": "OpenStreetMap way 114732971 \"Derek Walcott Square\" (designation=Derek Walcott Square, internet_access=yes, leisure=park, wikipedia=en:Derek Walcott Square; OSM wikidata tag Q5262425) centre 14.00886, -60.99081, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "castries-constitution-park",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/392775194",
+    "note": "OpenStreetMap way 392775194 \"Constitution Park\" (leisure=park) centre 14.00999, -60.99005, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "castries-sir-john-compton-monument",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/4031588825",
+    "note": "OpenStreetMap node 4031588825 \"Sir John Compton Monument\" (historic=monument) at 14.00999, -60.99005, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "castries-marquis-de-castries-statue",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/9884098168",
+    "note": "OpenStreetMap node 9884098168 \"Statue of the Marquis de Castries\" (artwork_type=statue, tourism=artwork) at 14.01208, -60.98703, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "castries-central-market",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/5224296021",
+    "note": "OpenStreetMap node 5224296021 \"Castries Central Market\" (addr:street=John Compton Highway, amenity=marketplace) at 14.01193, -60.98942, about 4 m from the file point; within the 1000 m tolerance for an area. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "castries-vendors-arcade",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/352858414",
+    "note": "OpenStreetMap way 352858414 \"Vendors' Arcade\" (addr:city=Castries, addr:street=John Compton Highway, amenity=marketplace, building=yes, building:levels=1, source=KG Ground Survey 2015) centre 14.01148, -60.99009, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "castries-folk-research-center",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/257643605",
+    "note": "OpenStreetMap way 257643605 \"Folk Research Center\" (building=yes, source=Bing, tourism=museum) centre 14.01450, -60.98475, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "castries-the-morne-museum",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/11363184646",
+    "note": "OpenStreetMap node 11363184646 \"The Morne Museum\" (opening_hours=Mo-Fr 09:00-16:00, tourism=museum) at 13.99979, -60.99654, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "castries-powder-magazine",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/352881675",
+    "note": "OpenStreetMap way 352881675 \"Powder Magazine\" (building=yes, historic=archaeological_site, historic_1=ruins) centre 13.99925, -60.99727, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "castries-pigeon-island",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/669721394",
+    "note": "OpenStreetMap way 669721394 \"Pigeon Island National Landmark\" (access=yes, boundary=protected_area, heritage=2, historic=fort, protect_class=22, protection_title=National Landmark, url=https://www.slunatrust.org/sites/pigeon-island-national-landmark) centre 14.09258, -60.96463, about 4 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "castries-fort-rodney",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/106468196",
+    "note": "OpenStreetMap way 106468196 \"Fort Rodney\" (historic=ruins) centre 14.09128, -60.96660, about 2 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "castries-forestry-zoo",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/4032184478",
+    "note": "OpenStreetMap node 4032184478 \"Forestry Zoo\" (tourism=attraction) at 14.02089, -60.96179, about 2 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "castries-eudovics-art-studio",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/6054981885",
+    "note": "OpenStreetMap node 6054981885 \"Eudovic’s Art Studio\" (tourism=artwork) at 13.99255, -60.99823, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "castries-king-george-v-gardens",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/1078075895",
+    "note": "OpenStreetMap way 1078075895 \"King George V Gardens\" (leisure=park) centre 14.01226, -60.98689, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  }
+]

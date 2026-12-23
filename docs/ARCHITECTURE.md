@@ -80,7 +80,7 @@ schedule and budget, which the test suite checks over 500 random trips.
 
 | Layer | Where | What it proves |
 |---|---|---|
-| Engine | `backend/test/*.test.ts` | invariants across all 192 cities and every pace, a seeded fuzz test, closures, fixed hours, midnight, exports (golden files for the map formats, an XML well-formedness check, a 500-case map fuzz), an independent iCalendar parse |
+| Engine | `backend/test/*.test.ts` | invariants across all 195 cities and every pace, a seeded fuzz test, closures, fixed hours, midnight, exports (golden files for the map formats, an XML well-formedness check, a 500-case map fuzz), an independent iCalendar parse |
 | Protocol | `scripts/smoke.mjs` | real MCP over stdio and HTTP: tools, prompts, resource, validation errors, Host header guard, GET/DELETE 405, the SDK client connecting without errors |
 | View units | `frontend/test/*.test.mjs` | theme resolution and the narrow rule, CSS scope per layout, contrast of colour tokens, where focus goes after a re-render, radio-group keys, journey text in every layout, explore cards (globe on hover and focus), globe pin picking |
 | View | `scripts/e2e-host.mjs` | the built view inside a real `AppBridge` host in headless Chrome: re-plan, export, full screen, refused download, layout switching, keyboard focus and radio groups in all three layouts, train changes, explore by keyboard with requests in flight, the globe's pick, keys and reduced motion, the narrow-host pick, no network requests, the browser demo |

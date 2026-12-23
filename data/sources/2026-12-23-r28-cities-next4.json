@@ -1,0 +1,552 @@
+{
+  "about": "Lomé (Togo), Malé (Maldives) and Castries (Saint Lucia), the first cities of their countries in the dataset, added 2026-12-23 (round 28). Centres from Wikidata P625 of the city item (Q3792 Lomé, Q9347 Malé, Q41699 Castries; www.wikidata.org action API, retrieved 2026-12-23). Every sight's coordinates are the point or centre of its OpenStreetMap object (Overpass API, out center tags, retrieved 2026-12-23; OSM data (c) OpenStreetMap contributors, ODbL), 0-8 m from the file point (rounded to 4 decimals). Climate from the Open-Meteo ERA5 archive at the city centre, 2015-2024. Daily costs: an anchor city's tiers scaled by the World Bank 2024 price level PA.NUS.PRVT.PP / PA.NUS.FCRF (Lomé from Accra, factor 1.106; Malé from Kandy, factor 2.121; Castries from Port of Spain, factor 1.028). Sight costs, durations, best times, tags, taglines, blurbs, tips and closing days are editorial estimates unless stated; no closed days are set.",
+  "sources": {
+    "wikidata": "https://www.wikidata.org/w/api.php (action=wbgetentities, sites=enwiki&titles=...), retrieved 2026-12-23",
+    "overpass": "https://maps.mail.ru/osm/tools/overpass/api/interpreter (Overpass API; out center tags), with the mirror returning 504 on some queries, which were retried; OSM data (c) OpenStreetMap contributors, ODbL",
+    "openstreetmap": "https://www.openstreetmap.org/",
+    "climate": "https://archive-api.open-meteo.com/v1/archive (ERA5), retrieved 2026-12-23",
+    "worldBank": "https://api.worldbank.org/v2/country/{TGO,GHA,MDV,LKA,LCA,TTO}/indicator/{PA.NUS.PRVT.PP,PA.NUS.FCRF}?format=json&date=2024, retrieved 2026-12-23"
+  },
+  "priceLevelNote": "World Bank 2024 price level PA.NUS.PRVT.PP / PA.NUS.FCRF: Togo 223.31596 / 606.34530 = 0.3683; Ghana 4.72101 / 14.18194 = 0.3329; factor 1.106 (Lomé = Accra). Maldives 9.45390 / 15.38920 = 0.6143; Sri Lanka 87.48932 / 302.11607 = 0.2896; factor 2.121 (Malé = Kandy). Saint Lucia 1.60520 / 2.7 = 0.5945; Trinidad and Tobago 3.90565 / 6.75012 = 0.5786; factor 1.028 (Castries = Port of Spain). The anchor tiers are themselves planning estimates; the raw PA.NUS.PRVT.PP ratio is not used (not comparable across currencies).",
+  "leftOut": [
+    "The brief's candidates (Tashkent, Samarkand, Almaty, Montevideo, Quito, La Paz, Reykjavik, Sarajevo, Tirana, Valletta, Luxembourg, Podgorica, Panama City, San Jose, Guatemala City, Santo Domingo, Port of Spain) are all in countries already represented in the dataset (Tashkent in Uzbekistan, with Samarkand since round 16; Almaty, Montevideo, Quito, La Paz, Reykjavik, Sarajevo, Tirana, Santo Domingo, Port of Spain, Panama City, Valletta already cities; Guatemala City in Guatemala, with Antigua Guatemala; San José in Costa Rica; Podgorica in Montenegro, with Kotor; Luxembourg in Luxembourg, with Luxembourg City). Lomé (Togo), Malé (Maldives) and Castries (Saint Lucia) were added as first cities of three countries not yet represented, on three continents (West Africa, South Asia, the Eastern Caribbean).",
+    "Lomé: Marché de Bè, Centre Atebai, Centre Sculpture d'art, Palais des congrès de Lomé, Auditorium de l'Université de Lomé, Maman Ndanida, Palais des congrès, Place FAO and the many neighbourhood markets and churches have OSM objects but were left out to keep 15 sights.",
+    "Malé: Victory Wreck, Hulhumale' Monument, Velaanaa International Airport Monument, Majeediyya 100th Anniversary Monument, National Centre for the Arts' neighbouring parks (Dhanaal Park, Galolhu Park, Fini Park, West Park), Travellers' Market, Masjidhul Jalaaluhdheen and the other historic mosques have OSM objects but were left out to keep 15 sights; Malé is dense and most sights are within a few minutes' walk of each other.",
+    "Castries: Heroes Park, Place Bideau, Holy Trinity Anglican Church, Marchand Sacred Heart RC Church, Sir William Arthur Lewis memorial, Hon Derek Alton Walcott memorial, US Signaling Station, Rainbow Bridge, Palm Gardens, La Clery Square and the beaches and marinas around Rodney Bay have OSM objects but were left out to keep 15 sights.",
+    "Screened and passed over: Honiara (Solomon Islands, only 50 named objects of the kinds used here within 9 km), Banjul (Gambia, 38), Maseru (Lesotho, 91), Nuku'alofa (Tonga, 119), Port Vila (Vanuatu, 156), St John's (Antigua and Barbuda, 135), Pristina (Kosovo, no World Bank 2024 PPP conversion factor), and Bridgetown, Willemstad and Oranjestad (no World Bank 2024 PPP conversion factor). Belarus (Minsk) was skipped on purpose, as round 19 recorded, and Haiti, Mali, Niger, Burkina Faso and Myanmar for travel-advice reasons."
+  ],
+  "cities": {
+    "lome": {
+      "centre": {
+        "source": "https://www.wikidata.org/wiki/Q3792",
+        "retrieved": "2026-12-23",
+        "qid": "Q3792",
+        "label": "Lomé",
+        "p625": [
+          6.13,
+          1.2158333333333333
+        ]
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=6.13&longitude=1.2158&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-23",
+        "gridElevationM": 8,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "accra",
+        "factor": 1.106,
+        "note": "Accra's tiers scaled by the World Bank 2024 price level (PA.NUS.PRVT.PP / PA.NUS.FCRF): Togo 223.32 / 606.35 = 0.3683 against Ghana 4.7210 / 14.1819 = 0.3329, factor 1.106. The anchor tiers are themselves planning estimates."
+      },
+      "sights": {
+        "lome-palais-de-lome": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/271450670",
+            "retrieved": "2026-12-23",
+            "osm": "way/271450670"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "lome-monument-de-l-independance": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/1709321768",
+            "retrieved": "2026-12-23",
+            "osm": "node/1709321768",
+            "wikidata": "Q39048890"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "lome-place-des-martyrs": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/2668430234",
+            "retrieved": "2026-12-23",
+            "osm": "node/2668430234"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "lome-musee-national": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/1708434315",
+            "retrieved": "2026-12-23",
+            "osm": "node/1708434315",
+            "wikidata": "Q1960688"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "lome-miaa": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/10126754617",
+            "retrieved": "2026-12-23",
+            "osm": "node/10126754617"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "lome-grand-marche": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/1879842665",
+            "retrieved": "2026-12-23",
+            "osm": "node/1879842665"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "lome-village-artisanal": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/3101668854",
+            "retrieved": "2026-12-23",
+            "osm": "node/3101668854"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "lome-centre-artisanal-taye-taye": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/13033702968",
+            "retrieved": "2026-12-23",
+            "osm": "node/13033702968"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "lome-institut-francais": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/804194747",
+            "retrieved": "2026-12-23",
+            "osm": "way/804194747"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "lome-goethe-institut": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/455494625",
+            "retrieved": "2026-12-23",
+            "osm": "way/455494625"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "lome-monument-senghor": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/3471438131",
+            "retrieved": "2026-12-23",
+            "osm": "node/3471438131"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "lome-colombe-de-la-paix": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/461403103",
+            "retrieved": "2026-12-23",
+            "osm": "way/461403103"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "lome-place-de-la-liberation": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/271470505",
+            "retrieved": "2026-12-23",
+            "osm": "way/271470505"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "lome-fauna-zoo": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/803593995",
+            "retrieved": "2026-12-23",
+            "osm": "way/803593995"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "lome-galerie-coin-du-terroir": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/11123064305",
+            "retrieved": "2026-12-23",
+            "osm": "node/11123064305"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        }
+      }
+    },
+    "male": {
+      "centre": {
+        "source": "https://www.wikidata.org/wiki/Q9347",
+        "retrieved": "2026-12-23",
+        "qid": "Q9347",
+        "label": "Malé",
+        "p625": [
+          4.175,
+          73.508333333333
+        ]
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=4.175&longitude=73.5083&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-23",
+        "gridElevationM": 6,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "kandy",
+        "factor": 2.121,
+        "note": "Kandy's tiers scaled by the World Bank 2024 price level (PA.NUS.PRVT.PP / PA.NUS.FCRF): Maldives 9.4539 / 15.3892 = 0.6143 against Sri Lanka 87.4893 / 302.1161 = 0.2896, factor 2.121. The anchor tiers are themselves planning estimates."
+      },
+      "sights": {
+        "male-male-friday-mosque": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/1317932599",
+            "retrieved": "2026-12-23",
+            "osm": "way/1317932599",
+            "wikidata": "Q4385992"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "male-islamic-centre": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/151402193",
+            "retrieved": "2026-12-23",
+            "osm": "way/151402193",
+            "wikidata": "Q15544113"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "male-national-museum": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/151408258",
+            "retrieved": "2026-12-23",
+            "osm": "way/151408258"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "male-national-art-gallery": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/151409776",
+            "retrieved": "2026-12-23",
+            "osm": "way/151409776"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "male-philatelic-museum": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/5135495426",
+            "retrieved": "2026-12-23",
+            "osm": "node/5135495426"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "male-medhu-ziyaaraiy": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/306746570",
+            "retrieved": "2026-12-23",
+            "osm": "way/306746570",
+            "wikidata": "Q130283039"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "male-november-3rd-memorial": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/1247058232",
+            "retrieved": "2026-12-23",
+            "osm": "node/1247058232"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "male-republic-monument": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/14099362420",
+            "retrieved": "2026-12-23",
+            "osm": "node/14099362420"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "male-china-maldives-friendship-monument": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/13923890476",
+            "retrieved": "2026-12-23",
+            "osm": "node/13923890476"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "male-tsunami-monument": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/5724073222",
+            "retrieved": "2026-12-23",
+            "osm": "node/5724073222"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "male-sinamale-bridge": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/9254145336",
+            "retrieved": "2026-12-23",
+            "osm": "node/9254145336"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "male-artificial-beach": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/602727296",
+            "retrieved": "2026-12-23",
+            "osm": "way/602727296"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "male-fish-market": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/649533152",
+            "retrieved": "2026-12-23",
+            "osm": "way/649533152"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "male-local-market": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/270847400",
+            "retrieved": "2026-12-23",
+            "osm": "way/270847400"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "male-national-centre-for-the-arts": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/4584491569",
+            "retrieved": "2026-12-23",
+            "osm": "node/4584491569"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        }
+      }
+    },
+    "castries": {
+      "centre": {
+        "source": "https://www.wikidata.org/wiki/Q41699",
+        "retrieved": "2026-12-23",
+        "qid": "Q41699",
+        "label": "Castries",
+        "p625": [
+          14.010833333333334,
+          -60.989444444444445
+        ]
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=14.0108&longitude=-60.9894&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-23",
+        "gridElevationM": 4,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "port-of-spain",
+        "factor": 1.028,
+        "note": "Port of Spain's tiers scaled by the World Bank 2024 price level (PA.NUS.PRVT.PP / PA.NUS.FCRF): Saint Lucia 1.6052 / 2.7 = 0.5945 against Trinidad and Tobago 3.9057 / 6.7501 = 0.5786, factor 1.028. The anchor tiers are themselves planning estimates."
+      },
+      "sights": {
+        "castries-cathedral-basilica": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/255580407",
+            "retrieved": "2026-12-23",
+            "osm": "way/255580407",
+            "wikidata": "Q5052198"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "castries-derek-walcott-square": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/114732971",
+            "retrieved": "2026-12-23",
+            "osm": "way/114732971",
+            "wikidata": "Q5262425"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "castries-constitution-park": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/392775194",
+            "retrieved": "2026-12-23",
+            "osm": "way/392775194"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "castries-sir-john-compton-monument": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/4031588825",
+            "retrieved": "2026-12-23",
+            "osm": "node/4031588825"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "castries-marquis-de-castries-statue": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/9884098168",
+            "retrieved": "2026-12-23",
+            "osm": "node/9884098168"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "castries-central-market": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/5224296021",
+            "retrieved": "2026-12-23",
+            "osm": "node/5224296021"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "castries-vendors-arcade": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/352858414",
+            "retrieved": "2026-12-23",
+            "osm": "way/352858414"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "castries-folk-research-center": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/257643605",
+            "retrieved": "2026-12-23",
+            "osm": "way/257643605"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "castries-the-morne-museum": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/11363184646",
+            "retrieved": "2026-12-23",
+            "osm": "node/11363184646"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "castries-powder-magazine": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/352881675",
+            "retrieved": "2026-12-23",
+            "osm": "way/352881675"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "castries-pigeon-island": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/669721394",
+            "retrieved": "2026-12-23",
+            "osm": "way/669721394"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "castries-fort-rodney": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/106468196",
+            "retrieved": "2026-12-23",
+            "osm": "way/106468196"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "castries-forestry-zoo": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/4032184478",
+            "retrieved": "2026-12-23",
+            "osm": "node/4032184478"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "castries-eudovics-art-studio": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/6054981885",
+            "retrieved": "2026-12-23",
+            "osm": "node/6054981885"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "castries-king-george-v-gardens": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/1078075895",
+            "retrieved": "2026-12-23",
+            "osm": "way/1078075895"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        }
+      }
+    }
+  }
+}

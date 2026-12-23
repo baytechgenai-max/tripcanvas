@@ -1,0 +1,336 @@
+[
+  {
+    "id": "lome",
+    "name": "Lomé",
+    "aliases": [
+      "Togo",
+      "Lome"
+    ],
+    "country": "Togo",
+    "countryCode": "TG",
+    "region": "africa",
+    "lat": 6.13,
+    "lon": 1.2158,
+    "timezone": "Africa/Lome",
+    "currency": "XOF",
+    "languages": [
+      "French"
+    ],
+    "airport": "LFW",
+    "tagline": "Togo's breezy Gulf of Guinea capital: markets, monuments and a lively waterfront.",
+    "tags": [
+      "city",
+      "culture",
+      "history",
+      "food",
+      "architecture",
+      "beach"
+    ],
+    "bestMonths": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "climate": {
+      "avgHighC": [
+        31,
+        31,
+        31,
+        31,
+        30,
+        28,
+        28,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "rainyDays": [
+        5,
+        11,
+        14,
+        14,
+        21,
+        23,
+        18,
+        12,
+        21,
+        22,
+        19,
+        8
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 52,
+        "food": 22,
+        "transport": 9,
+        "activities": 22
+      },
+      "mid": {
+        "stay": 160,
+        "food": 52,
+        "transport": 29,
+        "activities": 59
+      },
+      "luxury": {
+        "stay": 654,
+        "food": 145,
+        "transport": 87,
+        "activities": 145
+      }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "tips": [
+      "Lomé is walkable in the centre; for the Grand Marché, the Palais de Lomé and the beaches, take a taxi or a shared taxi (zémidjan) and agree the fare first.",
+      "November to February is the driest and coolest stretch; the main rainy season runs from April to June and a shorter one from September to November.",
+      "The West African CFA franc (XOF) is the currency; bring cash for markets and small taxis, as card machines are rare outside hotels.",
+      "The city is calm by day; after dark take a taxi and keep to well-lit streets."
+    ],
+    "pois": [
+      {
+        "id": "lome-palais-de-lome",
+        "name": "Palais de Lomé",
+        "lat": 6.1202,
+        "lon": 1.2123,
+        "category": "landmark",
+        "durationHours": 1.5,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history",
+          "art"
+        ],
+        "neighborhood": "Boulevard du 13 Janvier",
+        "blurb": "Restored colonial governor's palace turned contemporary art and culture centre in a fenced garden near the port."
+      },
+      {
+        "id": "lome-monument-de-l-independance",
+        "name": "Monument de l'Indépendance",
+        "lat": 6.13,
+        "lon": 1.216,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Place de l’Indépendance",
+        "blurb": "Tall concrete independence monument on the main roundabout at the heart of the city."
+      },
+      {
+        "id": "lome-place-des-martyrs",
+        "name": "Place des Martyrs",
+        "lat": 6.1296,
+        "lon": 1.2194,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history"
+        ],
+        "neighborhood": "Centre-ville",
+        "blurb": "Memorial square honouring Togo's fallen, close to the independence monument and the national museum."
+      },
+      {
+        "id": "lome-musee-national",
+        "name": "Musée National",
+        "lat": 6.1307,
+        "lon": 1.218,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 3,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Centre-ville",
+        "blurb": "Togo's national museum, with royal thrones, pottery and artefacts from across the country."
+      },
+      {
+        "id": "lome-miaa",
+        "name": "Musée International d'Art d'Afrique",
+        "lat": 6.1327,
+        "lon": 1.2506,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 4,
+        "bestTime": "morning",
+        "tags": [
+          "art",
+          "culture"
+        ],
+        "neighborhood": "Boulevard du Mono",
+        "blurb": "Private museum of art from the Gulf of Guinea on Boulevard du Mono, with contemporary works and crafts."
+      },
+      {
+        "id": "lome-grand-marche",
+        "name": "Grand Marché",
+        "lat": 6.1274,
+        "lon": 1.2335,
+        "category": "market",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "shopping",
+          "food"
+        ],
+        "neighborhood": "Centre-ville",
+        "blurb": "Lomé's sprawling central market, famous for wax-print cloth stalls and everything from spices to electronics."
+      },
+      {
+        "id": "lome-village-artisanal",
+        "name": "Village Artisanal",
+        "lat": 6.1335,
+        "lon": 1.2197,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "shopping",
+          "art"
+        ],
+        "neighborhood": "Centre-ville",
+        "blurb": "Craft village of workshops selling carved wood, batik, leather and Togolese souvenirs."
+      },
+      {
+        "id": "lome-centre-artisanal-taye-taye",
+        "name": "Centre Artisanal Tayé-Tayé",
+        "lat": 6.1423,
+        "lon": 1.2246,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "art",
+          "shopping"
+        ],
+        "neighborhood": "Tayé-Tayé",
+        "blurb": "Artisans' centre with stalls for textiles, jewellery and woodwork."
+      },
+      {
+        "id": "lome-institut-francais",
+        "name": "Institut Français du Togo",
+        "lat": 6.1243,
+        "lon": 1.2161,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "culture",
+          "music",
+          "art"
+        ],
+        "neighborhood": "Centre-ville",
+        "blurb": "French cultural institute with a cinema, library, gallery and live music programme."
+      },
+      {
+        "id": "lome-goethe-institut",
+        "name": "Goethe-Institut",
+        "lat": 6.1281,
+        "lon": 1.2255,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "culture",
+          "art"
+        ],
+        "neighborhood": "Centre-ville",
+        "blurb": "German cultural centre in central Lomé, with language courses, exhibitions and film evenings."
+      },
+      {
+        "id": "lome-monument-senghor",
+        "name": "Monument Senghor",
+        "lat": 6.1648,
+        "lon": 1.2226,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Tokoin",
+        "blurb": "Monument to Léopold Sédar Senghor on a busy boulevard in the Tokoin district."
+      },
+      {
+        "id": "lome-colombe-de-la-paix",
+        "name": "Colombe de la Paix",
+        "lat": 6.1495,
+        "lon": 1.2301,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history"
+        ],
+        "neighborhood": "Centre-ville",
+        "blurb": "Peace dove monument on a roundabout east of the centre."
+      },
+      {
+        "id": "lome-place-de-la-liberation",
+        "name": "Place de la Libération",
+        "lat": 6.1313,
+        "lon": 1.2234,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "city",
+          "photography"
+        ],
+        "neighborhood": "Centre-ville",
+        "blurb": "Walled square and monument in the city centre, a landmark on the main avenue."
+      },
+      {
+        "id": "lome-fauna-zoo",
+        "name": "Fauna Zoo",
+        "lat": 6.1732,
+        "lon": 1.1661,
+        "category": "nature",
+        "durationHours": 1.5,
+        "costUSD": 3,
+        "bestTime": "morning",
+        "tags": [
+          "wildlife",
+          "family"
+        ],
+        "neighborhood": "Adidogomé",
+        "blurb": "Small reptile and wildlife zoo in the western districts, popular with families."
+      },
+      {
+        "id": "lome-galerie-coin-du-terroir",
+        "name": "Galerie Coin du Terroir",
+        "lat": 6.1323,
+        "lon": 1.216,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "art",
+          "culture"
+        ],
+        "neighborhood": "Centre-ville",
+        "blurb": "Gallery of Togolese crafts and traditional objects in the city centre."
+      }
+    ]
+  }
+]

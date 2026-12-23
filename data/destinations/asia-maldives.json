@@ -1,0 +1,335 @@
+[
+  {
+    "id": "male",
+    "name": "Malé",
+    "aliases": [
+      "Maldives",
+      "Male"
+    ],
+    "country": "Maldives",
+    "countryCode": "MV",
+    "region": "asia",
+    "lat": 4.175,
+    "lon": 73.5083,
+    "timezone": "Indian/Maldives",
+    "currency": "MVR",
+    "languages": [
+      "Dhivehi"
+    ],
+    "airport": "MLE",
+    "tagline": "The Maldives' tiny, dense capital: coral-stone mosques, markets and a waterfront.",
+    "tags": [
+      "city",
+      "culture",
+      "history",
+      "beach",
+      "food",
+      "shopping"
+    ],
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
+    "climate": {
+      "avgHighC": [
+        28,
+        28,
+        29,
+        29,
+        29,
+        29,
+        29,
+        28,
+        28,
+        28,
+        28,
+        28
+      ],
+      "rainyDays": [
+        10,
+        9,
+        11,
+        17,
+        24,
+        15,
+        18,
+        17,
+        20,
+        20,
+        22,
+        19
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 38,
+        "food": 21,
+        "transport": 11,
+        "activities": 21
+      },
+      "mid": {
+        "stay": 142,
+        "food": 51,
+        "transport": 25,
+        "activities": 47
+      },
+      "luxury": {
+        "stay": 723,
+        "food": 180,
+        "transport": 78,
+        "activities": 129
+      }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "tips": [
+      "Malé is only about 2 km across and best explored on foot; taxis and the local ferry to Hulhumalé or Villingili are cheap and easy.",
+      "December to April is the drier northeast-monsoon season; May to November brings rain and rougher seas.",
+      "The rufiyaa (MVR) is the local currency, but US dollars are widely accepted; small notes help at markets and cafés.",
+      "The city is conservative: dress modestly away from the beach, and only swim at the designated Artificial Beach area."
+    ],
+    "pois": [
+      {
+        "id": "male-male-friday-mosque",
+        "name": "Malé Friday Mosque",
+        "lat": 4.178,
+        "lon": 73.5124,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Henveiru",
+        "blurb": "Coral-stone mosque from 1656, the oldest in the Maldives, with carved lacquer work and a minaret."
+      },
+      {
+        "id": "male-islamic-centre",
+        "name": "Islamic Centre (Grand Friday Mosque)",
+        "lat": 4.1785,
+        "lon": 73.5106,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Henveiru",
+        "blurb": "White domed grand mosque and Islamic Centre on the waterfront, with a golden dome and tall minaret."
+      },
+      {
+        "id": "male-national-museum",
+        "name": "National Museum",
+        "lat": 4.1773,
+        "lon": 73.5102,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Henveiru",
+        "blurb": "National museum in Sultan Park, with royal regalia, coral-stone artefacts and Buddhist-era carvings."
+      },
+      {
+        "id": "male-national-art-gallery",
+        "name": "National Art Gallery",
+        "lat": 4.1777,
+        "lon": 73.5112,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "art",
+          "culture"
+        ],
+        "neighborhood": "Henveiru",
+        "blurb": "Gallery showing Maldivian contemporary and traditional art near Sultan Park."
+      },
+      {
+        "id": "male-philatelic-museum",
+        "name": "Maldives Philatelic Museum",
+        "lat": 4.1774,
+        "lon": 73.5102,
+        "category": "museum",
+        "durationHours": 0.5,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "art"
+        ],
+        "neighborhood": "Henveiru",
+        "blurb": "Small museum of Maldivian stamps and postal history near the National Museum."
+      },
+      {
+        "id": "male-medhu-ziyaaraiy",
+        "name": "Medhu Ziyaaraiy",
+        "lat": 4.1776,
+        "lon": 73.5126,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history"
+        ],
+        "neighborhood": "Henveiru",
+        "blurb": "Shrine of Abu al-Barakat al-Barbari, the 12th-century scholar credited with bringing Islam to the Maldives."
+      },
+      {
+        "id": "male-november-3rd-memorial",
+        "name": "November 3rd Memorial",
+        "lat": 4.178,
+        "lon": 73.511,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history"
+        ],
+        "neighborhood": "Henveiru",
+        "blurb": "Memorial to the victims of the 1988 coup attempt, near the waterfront."
+      },
+      {
+        "id": "male-republic-monument",
+        "name": "Republic Monument",
+        "lat": 4.173,
+        "lon": 73.5049,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Henveiru",
+        "blurb": "Sculpted monument marking the republic, in a small square near the fish market."
+      },
+      {
+        "id": "male-china-maldives-friendship-monument",
+        "name": "China-Maldives Friendship Monument",
+        "lat": 4.1705,
+        "lon": 73.5167,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "photography",
+          "city"
+        ],
+        "neighborhood": "Galolhu",
+        "blurb": "Monument by the Sinamale Bridge approach, a popular sunset photo spot on the waterfront."
+      },
+      {
+        "id": "male-tsunami-monument",
+        "name": "Tsunami Monument",
+        "lat": 4.1716,
+        "lon": 73.5011,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "South waterfront",
+        "blurb": "Waterfront monument on the south shore commemorating the 2004 tsunami victims."
+      },
+      {
+        "id": "male-sinamale-bridge",
+        "name": "Sinamale Bridge",
+        "lat": 4.1703,
+        "lon": 73.517,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "photography",
+          "city"
+        ],
+        "neighborhood": "Galolhu",
+        "blurb": "The 2 km China-Maldives Friendship Bridge linking Malé with Hulhulé and Hulhumalé."
+      },
+      {
+        "id": "male-artificial-beach",
+        "name": "Male' Artificial Beach",
+        "lat": 4.1742,
+        "lon": 73.5185,
+        "category": "beach",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "beach",
+          "family"
+        ],
+        "neighborhood": "Galolhu",
+        "blurb": "The city's man-made swimming beach on the eastern waterfront, lively on weekends and evenings."
+      },
+      {
+        "id": "male-fish-market",
+        "name": "Fish Market",
+        "lat": 4.1799,
+        "lon": 73.5096,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "shopping"
+        ],
+        "neighborhood": "Henveiru",
+        "blurb": "Bustling fish market on the harbour where tuna is landed and sold fresh every afternoon."
+      },
+      {
+        "id": "male-local-market",
+        "name": "Local Market",
+        "lat": 4.1804,
+        "lon": 73.5099,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "shopping"
+        ],
+        "neighborhood": "Henveiru",
+        "blurb": "Market beside the fish market selling fruit, vegetables, spices and Maldives-made goods."
+      },
+      {
+        "id": "male-national-centre-for-the-arts",
+        "name": "National Centre for the Arts",
+        "lat": 4.1749,
+        "lon": 73.5131,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "culture",
+          "music"
+        ],
+        "neighborhood": "Henveiru",
+        "blurb": "Arts centre and performance venue in central Malé, home to dance and music events."
+      }
+    ]
+  }
+]
