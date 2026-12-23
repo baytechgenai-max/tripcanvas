@@ -1,4 +1,4 @@
-import { DISCLAIMER, exportButtons, fmtDate, h, MAX_DAYS, money, monthName, price, segmented, showOnGlobe, themePicker } from '../ui/dom';
+import { DISCLAIMER, exportButtons, fmtDate, h, MAX_DAYS, money, monthName, partyNote, price, segmented, showOnGlobe, themePicker } from '../ui/dom';
 import type { Child } from '../ui/dom';
 import { exploreSubtitle, reachLine } from '../ui/legs';
 import { liveCard } from '../ui/live';
@@ -183,7 +183,7 @@ function budgetLine(t: Trip): HTMLElement {
       'div',
       { class: 'tl-budgetline' },
       h('span', { class: 'total' }, money(b.total)),
-      h('span', { class: 'tl-budgetsub' }, `${money(b.perPerson)} per person · ${money(b.perPersonPerDay)} per person per day`),
+      h('span', { class: 'tl-budgetsub' }, `${money(b.perPerson)} per person${partyNote(b.travelers)} · ${money(b.perPersonPerDay)} per person per day`),
       badge,
     ),
     bar,

@@ -79,6 +79,18 @@ First version.
 
 ### Planning
 
+- Party size for the budget: `plan_trip` (and `export_trip`, and the planner's `PlanInput`) take
+  `travellers`, a whole number from 1 to 6 — the party the three tiers are priced for. The stay
+  counts one room per two people (`ceil(travellers / 2)`, the rule the budget already used), food,
+  local transport, activities and the journeys between cities are per person, and every tier and
+  `budget.total` is the total for the group; `budget.perPerson` and `budget.perPersonPerDay` split
+  it back, and each layout's budget card now names the party (`$1,029 per person · party of 2 ·
+  $171 per person per day`). The schema refuses 0, 7 and fractions; the engine, used as a library,
+  clamps to 1-6 and says so in a warning, like days. `travelers` is the older spelling of the same
+  argument and still takes 1 to 12; `travellers` wins when both are given, with a warning. With
+  neither, the numbers are exactly as before: the live-off snapshot and every budget golden are
+  byte-identical, and only the tool schemas moved.
+
 - Reorder days and stops: `plan_trip` (and `export_trip`) take `order`, the traveller's own
   sequence of days and stops per city (`[{ city, days: [[sight ids]] }]`, at most 24 ids a day and
   200 in all). The engine keeps it, re-times every day, keeps the journey on the city's first day,
@@ -140,6 +152,10 @@ First version.
 
 ### View
 
+- The budget card names the party it divides between: `$1,029 per person · party of 2 · $171 per
+  person per day` in Classic and Timeline, and `$1,029 per person · party of 2` on Compact's one
+  line. One traveller needs no label (per person and total are the same). The group total, the
+  split and the tier buttons are unchanged otherwise.
 - A "Live" card in every layout, only when a trip carries live values from the server: the weather
   per city and the budget in other currencies, with the credit and fetch time. Without them every
   layout's DOM is byte-identical to before (snapshot test). The view still requests nothing.

@@ -1,5 +1,5 @@
 import type { BudgetTier, ExploreResult, Pace, Trip } from '../../../backend/src/types';
-import { DISCLAIMER, exportButtons, fmtDate, h, MAX_DAYS, money, monthName, price, segmented, showOnGlobe, themePicker } from '../ui/dom';
+import { DISCLAIMER, exportButtons, fmtDate, h, MAX_DAYS, money, monthName, partyNote, price, segmented, showOnGlobe, themePicker } from '../ui/dom';
 import type { Child } from '../ui/dom';
 import { exploreSubtitle, reachLine } from '../ui/legs';
 import { liveCard } from '../ui/live';
@@ -35,7 +35,7 @@ function budgetCard(t: Trip): HTMLElement {
     'div',
     { class: 'budget' },
     h('div', {}, h('span', { class: 'total' }, money(b.total)), badge),
-    h('div', { class: 'sub' }, `${money(b.perPerson)} per person · ${money(b.perPersonPerDay)} per person per day`),
+    h('div', { class: 'sub' }, `${money(b.perPerson)} per person${partyNote(b.travelers)} · ${money(b.perPersonPerDay)} per person per day`),
     bar,
     legend,
     // Where the money goes by city, including the journey into each one.

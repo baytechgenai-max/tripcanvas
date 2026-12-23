@@ -2,7 +2,8 @@
 // weather or exchange-rate adapters are switched on; without it every layout must render exactly
 // what it rendered before the live card existed. The snapshot was recorded from main at 58a296d,
 // before the live card landed (refreshed 2026-12-21: the explore result's match count changed with
-// the 20 new cities). Refresh it (only when a layout or the dataset changes on purpose) with:
+// the 20 new cities; again 2026-12-23: the budget card now names the party, `party of N`, and
+// nothing else changed). Refresh it (only when a layout or the dataset changes on purpose) with:
 //   UPDATE_SNAPSHOTS=1 node --import tsx --test frontend/test/live-off.test.mjs
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';

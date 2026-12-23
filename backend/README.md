@@ -66,7 +66,10 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup`
 | `get_destination` | Details for one city: climate, costs, sights, tips |
 | `export_trip` | Markdown, iCalendar, KML, GPX or GeoJSON output |
 
-Costs and times are planning estimates from an offline dataset, not live prices. 2769 of 2783 sights
+Costs and times are planning estimates from an offline dataset, not live prices. `plan_trip` and
+`export_trip` take `travellers` (a whole number from 1 to 6) for the party the budget is priced
+for: the stay counts one room per two people, everything else is per person, and the three tiers
+are totals for the group; `travelers` is the older spelling and still takes 1 to 12. 2769 of 2783 sights
 and 145 of 145 train connections are checked against a published source; the rest are unverified
 estimates. Every result says so in its text and in `structuredContent.dataQuality`; a planned trip
 also says which of its own train times are sourced (`trainTimes`, `railTimesVerified`).

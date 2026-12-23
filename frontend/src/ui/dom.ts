@@ -51,6 +51,12 @@ export const MAX_DAYS = 60;
 export const DISCLAIMER = 'Costs and times are planning estimates from an offline dataset, not live prices.';
 
 /**
+ * The group a budget divides between, said after its per-person figure: " · party of 4". Nothing
+ * for one traveller, where per person and total are the same.
+ */
+export const partyNote = (n: number): string => (n > 1 ? ` · party of ${n}` : '');
+
+/**
  * Where an arrow key moves inside a radio group of `count` options from `index`: Right/Down to the
  * next and Left/Up to the previous (both wrap), Home to the first, End to the last. Undefined for
  * any other key, which the group leaves alone.

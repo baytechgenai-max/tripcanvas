@@ -4,7 +4,7 @@ import { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { allDestinations, viewHtmlPath } from './data.js';
 import { EXPORT_FORMATS, type ExportFormat, exportTrip } from './engine/export.js';
-import { MAX_CITIES, MAX_DAYS, MAX_ORDER_DAY_STOPS, MAX_ORDER_STOPS, PlanError, planTrip } from './engine/planner.js';
+import { MAX_CITIES, MAX_DAYS, MAX_ORDER_DAY_STOPS, MAX_ORDER_STOPS, MAX_TRAVELERS, MAX_TRAVELLERS, PlanError, planTrip } from './engine/planner.js';
 import { clip } from './engine/echo.js';
 import { DATA_QUALITY, DISCLAIMER, trainTimesNote, tripDataQuality } from './engine/provenance.js';
 import { dailyPerPerson, exploreDestinations, monthName, resolveDestination } from './engine/search.js';
@@ -82,7 +82,24 @@ const planInput = z.object({
       'Cities to visit: names such as Tokyo, objects with a fixed number of days, or text like "Tokyo, Kyoto and Osaka". A country ("Italy", "USA") also works: alone with enough days it becomes a tour of its covered cities, otherwise its best-covered city is used and the result says which.',
     ),
   days: z.number().int().min(1).max(MAX_DAYS).optional().describe('Total trip length. Omit to use the ideal stay per city.'),
-  travelers: z.number().int().min(1).max(12).optional().describe('Number of people. Default 2.'),
+  travellers: z
+    .number()
+    .int()
+    .min(1)
+    .max(MAX_TRAVELLERS)
+    .optional()
+    .describe(
+      `Party size the budget is priced for, a whole number from 1 to ${MAX_TRAVELLERS}: a room is shared by two, food, local transport, activities and the journeys between cities are per person, and the three tiers are totals for the group. Same party as travelers; when both are given this one wins. Default 2.`,
+    ),
+  travelers: z
+    .number()
+    .int()
+    .min(1)
+    .max(MAX_TRAVELERS)
+    .optional()
+    .describe(
+      `Number of people, a whole number from 1 to ${MAX_TRAVELERS}. Default 2. travellers is the same party size (1-${MAX_TRAVELLERS}) spelled the way the budget docs use; it wins when both are given.`,
+    ),
   style: Tier.optional().describe('Budget tier. Omit to let budgetUSD pick it, or default to mid.'),
   budgetUSD: z.number().positive().optional().describe('Total budget for the whole group in US dollars.'),
   pace: z.enum(['relaxed', 'balanced', 'packed']).optional(),

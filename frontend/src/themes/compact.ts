@@ -1,4 +1,4 @@
-import { DISCLAIMER, exportButtons, fmtDate, h, MAX_DAYS, money, monthName, price, segmented, showOnGlobe, themePicker } from '../ui/dom';
+import { DISCLAIMER, exportButtons, fmtDate, h, MAX_DAYS, money, monthName, partyNote, price, segmented, showOnGlobe, themePicker } from '../ui/dom';
 import type { Child } from '../ui/dom';
 import { exploreSubtitle, reachLine } from '../ui/legs';
 import { liveCard } from '../ui/live';
@@ -164,7 +164,7 @@ function budgetCard(t: Trip): HTMLElement {
   return h(
     'div',
     { class: 'budget' },
-    h('div', { class: 'cp-budgetline' }, h('span', { class: 'total' }, money(b.total)), h('span', { class: 'cp-pp' }, `${money(b.perPerson)} per person`), badge),
+    h('div', { class: 'cp-budgetline' }, h('span', { class: 'total' }, money(b.total)), h('span', { class: 'cp-pp' }, `${money(b.perPerson)} per person${partyNote(b.travelers)}`), badge),
     bar,
     h('p', { class: 'cp-breakdown' }, breakdown.join(' · ')),
   );

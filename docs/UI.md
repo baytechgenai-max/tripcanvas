@@ -356,7 +356,8 @@ they are in the DOM and day headings stay outside `<summary>`, where they keep t
   `Quickest way`, `By train`. Each group is a `role="radiogroup"` of `role="radio"` buttons with
   `aria-checked`, the checked one also carrying `.on` (see "Switch groups" above). Include `themePicker(actions)` (`label.themepick` +
   `select[aria-label="UI theme"]`).
-- `.budget` containing `.budget .total`.
+- `.budget` containing `.budget .total` and the per-person split (`$X per person · party of N`,
+  plus `$Y per person per day` in Classic and Timeline; the party is left off for one traveller).
 - `div.actions` with `button.ghost` texts `Calendar (.ics)`, `Markdown`, `Map (.kml)`, `Route (.gpx)` and `GeoJSON` (`exportButtons(actions)`; each has a `title` saying which apps open it); `Full screen` /
   `Exit full screen` only when `actions.can('fullscreen')`; `Undo N removal(s)` while
   `excludePois` is non-empty; `+1 day in <last city>` when the trip is under 60 days.

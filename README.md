@@ -484,6 +484,11 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 Every tool also returns a plain-text summary, so hosts without MCP Apps support still get a useful
 answer. See [docs/EXAMPLES.md](docs/EXAMPLES.md) for real tool output.
 
+`plan_trip` and `export_trip` take `travellers`, the party the budget is priced for: a whole number
+from 1 to 6 (see [How planning works](#how-planning-works)). `travelers` is the older spelling of
+the same argument and still takes 1 to 12; `travellers` wins when both are given. With neither, the
+plan is for two, exactly as it always was.
+
 ## How planning works
 
 1. **Resolve** free text to a city: names, ids, aliases, accents, small typos. Country names and
@@ -498,9 +503,12 @@ answer. See [docs/EXAMPLES.md](docs/EXAMPLES.md) for real tool output.
    when you arrive (the note tells you when to leave), and sights with a fixed hour keep it.
 6. **Respect closing days** when dates are known: days are reordered, then single sights moved, so a
    museum closed on Mondays is not planned for a Monday.
-7. **Cost** the trip in all three tiers, room shared by two, and pick the best tier that fits the
-   budget. The budget view shows the split between stay, food, local transport, activities and
-   travel between cities.
+7. **Cost** the trip in all three tiers for the party asked for, room shared by two, and pick the
+   best tier that fits the budget. The party is `travellers` (1-6): the stay counts one room per
+   two people, food, local transport, activities and the journeys between cities are per person,
+   and the three tiers are totals for the group. The budget view shows the split between stay,
+   food, local transport, activities and travel between cities, the total for the group, and each
+   traveller's share.
 8. **Choose how to travel** between cities: under 150 km drive, unless a sourced train connection
    is at least as quick door to door (or the traveller asked for the train, which then takes any
    sourced connection, with the drive as the alternative); otherwise train or flight. Trains are

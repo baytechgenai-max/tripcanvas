@@ -54,8 +54,14 @@
        "minimum": 1,
        "maximum": 60
       },
+      "travellers": {
+       "description": "Party size the budget is priced for, a whole number from 1 to 6: a room is shared by two, food, local transport, activities and the journeys between cities are per person, and the three tiers are totals for the group. Same party as travelers; when both are given this one wins. Default 2.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 6
+      },
       "travelers": {
-       "description": "Number of people. Default 2.",
+       "description": "Number of people, a whole number from 1 to 12. Default 2. travellers is the same party size (1-6) spelled the way the budget docs use; it wins when both are given.",
        "type": "integer",
        "minimum": 1,
        "maximum": 12
@@ -340,8 +346,14 @@
        "minimum": 1,
        "maximum": 60
       },
+      "travellers": {
+       "description": "Party size the budget is priced for, a whole number from 1 to 6: a room is shared by two, food, local transport, activities and the journeys between cities are per person, and the three tiers are totals for the group. Same party as travelers; when both are given this one wins. Default 2.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 6
+      },
       "travelers": {
-       "description": "Number of people. Default 2.",
+       "description": "Number of people, a whole number from 1 to 12. Default 2. travellers is the same party size (1-6) spelled the way the budget docs use; it wins when both are given.",
        "type": "integer",
        "minimum": 1,
        "maximum": 12

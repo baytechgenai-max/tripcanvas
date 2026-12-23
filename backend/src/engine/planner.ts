@@ -33,6 +33,12 @@ export interface PlanInput {
   /** A list, or free text such as "Tokyo, Kyoto and Osaka". */
   destinations: string | Array<string | { query: string; days?: number }>;
   days?: number;
+  /**
+   * Party size the budget is priced for, 1-6: a room is shared by two, everything else is per
+   * person, and the three tiers are totals for the group. `travelers` is the older spelling of the
+   * same argument (1-12); when both are given this one wins.
+   */
+  travellers?: number;
   travelers?: number;
   style?: BudgetTier;
   budgetUSD?: number;
@@ -60,6 +66,10 @@ const PACE: Record<Pace, { maxStops: number; hours: number }> = {
 const TIERS: BudgetTier[] = ['budget', 'mid', 'luxury'];
 export const MAX_DAYS = 60;
 export const MAX_CITIES = 12;
+/** `travellers`, the party size the budget is priced for: 1 to 6 (rooms of two, up to three). */
+export const MAX_TRAVELLERS = 6;
+/** `travelers`, the older spelling of the same party size, still takes up to 12 (six rooms). */
+export const MAX_TRAVELERS = 12;
 /** Sight ids one day of a custom order may list (a packed day plans at most 6, plus an evening). */
 export const MAX_ORDER_DAY_STOPS = 24;
 /** Sight ids a whole custom order may list: 12 cities of at most 14 sights is 168. */
@@ -116,10 +126,14 @@ function normalize(input: PlanInput): PlanRequest {
         ? input.destinations
         : [];
   const interests = typeof input.interests === 'string' ? splitList(input.interests) : (input.interests ?? []);
+  // `travellers` is the party-size spelling (1-6); `travelers` the older one (1-12) still works for
+  // callers that predate it. Both default to a party of two, which is what the plan always costed.
+  const party = given(input.travellers);
+  const partyLegacy = given(input.travelers);
   return {
     destinations: rawDests.map((d) => (typeof d === 'string' ? { query: d } : { query: d.query, days: given(d.days) })),
     days: given(input.days) === undefined ? undefined : clampInt(input.days!, 1, MAX_DAYS),
-    travelers: clampInt(given(input.travelers) ?? 2, 1, 12),
+    travelers: clampInt(party ?? partyLegacy ?? 2, 1, party !== undefined ? MAX_TRAVELLERS : MAX_TRAVELERS),
     style: input.style,
     // At least $1: a budget under 50 cents rounded to 0, which the echoed request cannot send again.
     budgetUSD: input.budgetUSD !== undefined && input.budgetUSD > 0 ? Math.max(1, Math.round(input.budgetUSD)) : undefined,
@@ -809,9 +823,16 @@ export function planTrip(input: PlanInput, dests: Destination[] = allDestination
     warnings.push(`Reordered stops to cut backtracking: ${stops.map((s) => s.dest.name).join(' → ')}.`);
   }
 
-  const asked = input.travelers;
-  if (asked !== undefined && asked !== req.travelers) {
-    warnings.push(`Travelers must be a whole number from 1 to 12, so the plan uses ${req.travelers}.`);
+  const askedParty = given(input.travellers);
+  const askedTravelers = given(input.travelers);
+  if (askedParty !== undefined && askedParty !== req.travelers) {
+    warnings.push(`Travellers must be a whole number from 1 to ${MAX_TRAVELLERS}, so the plan uses ${req.travelers}.`);
+  }
+  if (askedParty !== undefined && askedTravelers !== undefined && askedTravelers !== askedParty) {
+    warnings.push(`Both travellers (${askedParty}) and travelers (${askedTravelers}) were given; the plan uses ${req.travelers}.`);
+  }
+  if (askedParty === undefined && askedTravelers !== undefined && askedTravelers !== req.travelers) {
+    warnings.push(`Travelers must be a whole number from 1 to ${MAX_TRAVELERS}, so the plan uses ${req.travelers}.`);
   }
   if (input.days !== undefined && input.days !== req.days) {
     const used = req.days === undefined ? 'the recommended stay per city' : String(req.days);
