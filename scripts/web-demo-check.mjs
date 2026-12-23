@@ -5,7 +5,8 @@
 //      headless Chrome: the MCP server in the page lists its four tools, the starter trip renders in
 //      the real view, the presets, Explore and a typed trip work, a switch inside the view re-plans
 //      through the in-page server and updates the model's context, and nothing at all is fetched
-//      from anywhere but the page's own folder (no CSP violations, no page errors).
+//      from anywhere but the page's own folder (no CSP violations, no page errors); a share link
+//      (view.html#t=...) plans the trip it names, and a bad token falls back to the starter trip.
 // Usage: npm run web:build && npm run web:check [-- <dir>] [--url <deployed site>] [--shot <file.png>]
 //   --url runs step 2 against a deployed copy instead of a local server (step 1 still scans <dir>).
 import assert from 'node:assert/strict';
@@ -312,6 +313,41 @@ try {
   const said = await rv.evaluate(() => document.querySelector('#move-status').textContent);
   await rp.close();
   console.log(`reorder: off by default; ?reorder=on: "${stopLabel}" -> "${said}", model told, controls 44 px`);
+
+  // A share link (`plan --share`: view.html#t=<token>): the view file hands the token to this page,
+  // the host passes it on in the iframe's address and the view plans that trip instead of the
+  // starter trip. The token is Lisbon, 4 days from 2027-05-10 for 3, food (backend/src/share.ts).
+  const SHARE_TOKEN = 'AXsiYyI6W1sibGlzYm9uIiwiTGlzYm9uIiw0XV0sInMiOiIyMDI3LTA1LTEwIiwibiI6MywiaSI6WyJmb29kIl0sInIiOjB9y4jNjw';
+  const viewFrame = () => page.frames().find((f) => f.parentFrame() === page.mainFrame() && /\/view(\.html)?$/.test(new URL(f.url()).pathname));
+  {
+    const opened = await page.goto(`${base}/view.html#t=${SHARE_TOKEN}`);
+    assert.ok(opened && opened.status() < 400, `view.html#t= should open, got ${opened?.status()}`);
+    await page.waitForFunction(() => window.host && window.HOST_SERVER);
+    await page.evaluate(() => window.host.ready);
+    const sv = viewFrame();
+    assert.ok(sv, 'the view iframe should load view.html for a share link');
+    await sv.waitForFunction(() => /^4 days in Lisbon$/.test(document.querySelector('h1')?.textContent ?? ''));
+    await page.waitForFunction(() => /4 days in Lisbon/.test(document.getElementById('model-text').textContent));
+    const sharedCalls = await page.evaluate(() => window.host.calls.map((c) => [c.name, c.arguments]));
+    assert.equal(sharedCalls.length, 1, `the view should plan the shared trip once, got ${JSON.stringify(sharedCalls)}`);
+    assert.equal(sharedCalls[0][0], 'plan_trip');
+    assert.deepEqual(sharedCalls[0][1].destinations, [{ query: 'lisbon', days: 4 }]);
+    assert.equal(sharedCalls[0][1].travelers, 3);
+    assert.equal(sharedCalls[0][1].startDate, '2027-05-10');
+    console.log(`share link: view.html#t=... -> "${await sv.evaluate(() => document.querySelector('h1')?.textContent ?? '')}", planned by the view`);
+
+    // A link that does not decode is ignored: the starter trip renders and nothing is reported.
+    // (The page root, not index.html: a hash-only change would not reload the page.)
+    await page.goto(`${base}/#t=not-a-valid-token`);
+    await page.waitForFunction(() => window.host && window.HOST_SERVER);
+    await page.evaluate(() => window.host.ready);
+    const bv = viewFrame();
+    assert.ok(bv, 'the view iframe should load view.html with a bad share token');
+    await bv.waitForFunction(() => /^8 days: Tokyo/.test(document.querySelector('h1')?.textContent ?? ''));
+    assert.equal(await page.evaluate(() => window.host.sharedTrip), undefined, 'a bad token is not a shared trip');
+    assert.equal(await page.evaluate(() => window.host.calls.length), 0, 'the view asks for nothing on a bad token');
+    console.log(`bad share token: ignored, starter trip "${await bv.evaluate(() => document.querySelector('h1')?.textContent ?? '')}"`);
+  }
 
   if (shot) {
     await page.fill('#dest', 'Tokyo, Kyoto, Osaka');

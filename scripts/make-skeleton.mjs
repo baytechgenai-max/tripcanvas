@@ -89,6 +89,18 @@ function host(raw, name) {
     '',
   ].join('\n'));
   src = src.replace(/'tripcanvas-test-host'/g, `'${name}-test-host'`).replace(/'trip\.txt'/g, "'download.txt'");
+  // TripCanvas's share links (`plan --share`: a #t= token in the page fragment) are not part of
+  // the skeleton: no token is read, the iframe address is the view alone, and the page's starter
+  // result always runs.
+  src = src.replace(/^import \{ decodeShare as decodeShareToken \} from '\.\.\/\.\.\/backend\/src\/share\.js';\n/m, '');
+  src = src.replace(
+    /\/\/ A share link puts a request[\s\S]*?const sharedTrip = shared\?\.ok \? shared\.request : undefined;\n/,
+    'const sharedTrip = undefined;\n',
+  );
+  src = src.replace(
+    /iframe\.src = `view\.html\$\{[^\n]*\n/,
+    "iframe.src = reorderParam ? `view.html?reorder=${encodeURIComponent(reorderParam)}` : 'view.html';\n",
+  );
   return [
     '// A minimal MCP Apps host for end-to-end tests, around the official AppBridge from',
     '// @modelcontextprotocol/ext-apps: it embeds the built view in an iframe and passes tool input,',

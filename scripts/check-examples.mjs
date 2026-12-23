@@ -97,6 +97,21 @@ child.kill();
   for (const l of missing) console.log(`        ${l.slice(0, 160)}`);
   stale += missing.length;
 }
+
+// The share link: `plan ... --share` prints the link and nothing else. Its token depends on the
+// trip, so the whole line is on the page and checked like the other CLI blocks.
+{
+  const cli = spawnSync(process.execPath, [join(root, 'backend', 'dist', 'index.js'), 'plan', 'Kyoto', '--days', '2', '--start-date', '2027-04-12', '--share'], { encoding: 'utf8' });
+  if (cli.status !== 0) throw new Error(`plan --share exited ${cli.status}: ${cli.stderr}`);
+  const line = cli.stdout.trim();
+  if (!/^https:\/\/tripcanvas-30u\.pages\.dev\/view\.html#t=[A-Za-z0-9_-]+$/.test(line)) {
+    throw new Error(`plan --share printed something that is not a share link: ${line}`);
+  }
+  const missing = doc.includes(line) ? [] : [line];
+  console.log(`${missing.length ? 'STALE' : 'ok   '} plan --share: 1 line checked${missing.length ? ', not on the page' : ''}`);
+  for (const l of missing) console.log(`        ${l.slice(0, 160)}`);
+  stale += missing.length;
+}
 if (stale) {
   console.error('\nEXAMPLES STALE: update docs/EXAMPLES.md with the output above.');
   process.exit(1);

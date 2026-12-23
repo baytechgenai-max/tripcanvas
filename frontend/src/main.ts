@@ -15,6 +15,7 @@ import { exploreAsk, isRefusedCall, moveAsk, refusedText, replanAsk } from './ui
 import { holdMove, mergeHeld, planMove, resolveHeld } from './ui/reorder';
 import type { HeldMove, PlannedMove } from './ui/reorder';
 import { DEFAULT_THEME_ID, themeById, themeInfos } from './ui/registry';
+import { sharePlanArgs, shareRedirectUrl, shareTripFromHash } from './ui/share';
 import type { ExportFormat, MoveRequest, ThemeActions, ViewModel } from './ui/types';
 
 // ---------- layout ----------
@@ -45,6 +46,13 @@ const app = new App({ name: 'TripCanvas', version: '0.1.0' });
 // this line it disappears without a trace. `npm run check:app` reads the console for it.
 app.onerror = (e) => console.error(e);
 const embedded = window.parent !== window;
+/**
+ * A trip shared in the page address (`#t=...`, written by `plan --share`). It is planned here
+ * instead of waiting for the model, so a link opens the trip it names. A link that does not decode
+ * (cut short, damaged, a newer version) is ignored: the page stays on the starter trip and nothing
+ * is shown or logged as an error.
+ */
+const sharedTrip = shareTripFromHash(window.location.hash);
 
 // ---------- before the first result ----------
 // A host shows the view as soon as the model calls a tool, so the first result is usually on its
@@ -53,7 +61,11 @@ const embedded = window.parent !== window;
 // from them. Standalone (no host) the outline stays still, because nothing is coming.
 
 const HINT = 'Ask for a trip, for example: plan 7 days in Tokyo and Kyoto in April, around $3,000, and we love food.';
-const caption = h('p', { class: 'empty sk-caption', role: 'status' }, embedded ? 'Waiting for the trip…' : HINT);
+const caption = h(
+  'p',
+  { class: 'empty sk-caption', role: 'status' },
+  !embedded ? HINT : sharedTrip ? 'Opening the shared trip…' : 'Waiting for the trip…',
+);
 const skeleton = h(
   'div',
   { class: embedded ? 'skeleton live' : 'skeleton', 'aria-hidden': 'true' },
@@ -515,9 +527,19 @@ app.onhostcontextchanged = (ctx) => applyContext(ctx);
 if (embedded) {
   app
     .connect()
-    .then(() => applyContext(app.getHostContext()))
+    .then(() => {
+      applyContext(app.getHostContext());
+      // The link is the request: plan the shared trip rather than wait for the model. The host is
+      // told nothing extra, and the plan still goes through the real plan_trip tool.
+      if (sharedTrip) void callPlan(sharePlanArgs(sharedTrip));
+    })
     .catch((e: unknown) => toast(e instanceof Error ? e.message : String(e)));
 } else {
+  // A share link opens this file on its own, where no server can plan. The demo page beside it
+  // hosts the view and the server, so hand it the token (its fragment reaches the view through the
+  // host); index.html is that page, and checking for it keeps the view's own build from looping.
+  const toDemo = shareRedirectUrl(window.location.hash);
+  if (toDemo && !/\/index\.html?$/.test(window.location.pathname)) window.location.replace(toDemo);
   // Standalone (local preview and tests): feed data with window.tripcanvas.render(...); pins()
   // says where the globe drew each city, so a test can click one.
   (window as unknown as { tripcanvas: unknown }).tripcanvas = { render, pins: () => globe.pins() };

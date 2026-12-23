@@ -171,7 +171,13 @@ ${inBrowser ? preload.map((href) => `<link rel="modulepreload" href="${href}">\n
   el('japan').addEventListener('click', () => preset(['Tokyo', 'Kyoto', 'Osaka'], 4, { days: 8 }));
   el('october').addEventListener('click', () => preset(['Lisbon', 'Barcelona', 'Rome'], 10));
   el('rail').addEventListener('click', () => preset(['Madrid', 'Paris', 'Rome'], 10, { travelMode: 'train' }));
-  run('plan_trip', planArgs());
+  // A shared trip (the page's #t=..., from "plan --share") is planned by the view itself, so the
+  // starter trip is not asked for: it would only replace the shared one. A link that does not
+  // decode leaves sharedTrip unset and the starter trip runs as usual, with no message about it.
+  bridge().then((h) => {
+    if (h.sharedTrip) status('Showing the shared trip.');
+    else run('plan_trip', planArgs());
+  });
 </script>
 </body>
 </html>`;

@@ -4,6 +4,7 @@
 // The browser demos reuse it: `npm run demo` (same /call endpoint) and the static web demo
 // (scripts/build-web-demo.mjs), which runs the MCP server inside the page through HOST_CALL.
 import { AppBridge, PostMessageTransport } from '@modelcontextprotocol/ext-apps/app-bridge';
+import { decodeShare as decodeShareToken } from '../../backend/src/share.js';
 
 type Json = Record<string, unknown>;
 
@@ -135,7 +136,13 @@ await bridge.connect(new PostMessageTransport(iframe.contentWindow!, iframe.cont
 // The page's own `?reorder=` reaches the view, so `?reorder=on` on the web demo turns on reordering
 // days and stops (off by default, see frontend/src/ui/config.ts); nothing else is passed through.
 const reorderParam = new URLSearchParams(window.location.search).get('reorder');
-iframe.src = reorderParam ? `view.html?reorder=${encodeURIComponent(reorderParam)}` : 'view.html';
+// A share link puts a request in the page's fragment (`#t=...`, plan --share). The view reads its
+// own fragment, so the token is passed on in the iframe's address; the page can ask `sharedTrip`
+// below whether it decodes, and leave its starter result alone when it does (the view plans it).
+const shareToken = new URLSearchParams(window.location.hash.replace(/^#/, '')).get('t') ?? undefined;
+const shared = shareToken ? decodeShareToken(shareToken) : undefined;
+const sharedTrip = shared?.ok ? shared.request : undefined;
+iframe.src = `view.html${reorderParam ? `?reorder=${encodeURIComponent(reorderParam)}` : ''}${shareToken ? `#t=${encodeURIComponent(shareToken)}` : ''}`;
 
 (window as any).host = {
   ready,
@@ -145,6 +152,8 @@ iframe.src = reorderParam ? `view.html?reorder=${encodeURIComponent(reorderParam
   displayRequests,
   viewStates,
   logs,
+  /** The request a valid share link in this page's fragment names; undefined without one. */
+  sharedTrip,
   /** What the view declared in ui/initialize (its appCapabilities), once it has connected. */
   appCapabilities: () => bridge.getAppCapabilities() ?? null,
   async showJson(name: string, args: Json) {

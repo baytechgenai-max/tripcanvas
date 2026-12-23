@@ -35,7 +35,13 @@ First version.
   the cost summary and the same train-times and data-quality notes as the text output; deterministic
   and no start date required — or prints it to stdout with `--html -`. Flags for destinations,
   days, start date, travelers, style, budget, pace, interests, travel mode and month;
-  `plan --help`.
+  `plan --help`. `--share` prints a share link instead of the itinerary
+  (`https://tripcanvas-30u.pages.dev/view.html#t=<token>`, or `--base <url>`), and
+  `--from-share <token>` plans the trip a link carries with no other flags. The token is the
+  request — resolved city ids and days, dates, travelers, budget, interests, travel mode — as one
+  version byte, compact JSON and a CRC-32 in base64url (`share.ts`): no account, no stored copy,
+  the same request always the same token. Versions, checksums, size and every field are checked on
+  the way back, and a link someone typed or cut short returns an error instead of throwing.
 - Prompts: `plan-a-trip`, `where-to-go`.
 - Transports: stdio and stateless Streamable HTTP with a Host header allow-list. `GET` and `DELETE`
   on `/mcp` answer 405 (they answered 404, and the MCP SDK client reported "Failed to open SSE
@@ -152,6 +158,12 @@ First version.
 
 ### View
 
+- A share link opens the trip it carries: on load the view reads `#t=<token>` from its own address
+  and plans that trip with `plan_trip` instead of waiting for the model (`ui/share.ts`, the server's
+  `share.ts` codec, so a link written by the CLI is read by the page). A damaged, cut-short or
+  unknown-version link is ignored — the starter trip renders as usual, with no error and no console
+  noise. Opened as the view file on its own, where nothing can plan, it hands the token to the demo
+  page beside it.
 - The budget card names the party it divides between: `$1,029 per person · party of 2 · $171 per
   person per day` in Classic and Timeline, and `$1,029 per person · party of 2` on Compact's one
   line. One traveller needs no label (per person and total are the same). The group total, the

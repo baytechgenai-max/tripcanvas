@@ -1,11 +1,14 @@
 // `tripcanvas-mcp plan ...` (index.ts hands over before the server starts): plan a trip from the
-// terminal with the same engine and dataset as the MCP tools, print the Markdown itinerary, and
+// terminal with the same engine and dataset as the MCP tools, print the Markdown itinerary,
 // optionally write the iCalendar file (`--ics <file>`) to import into any calendar app or the
-// printable HTML page (`--html <file>`). The terminal is wired in index.ts; tests pass their own io.
+// printable HTML page (`--html <file>`), and print a share link (`--share`) that reopens the same
+// trip in the view; `--from-share <token>` plans from such a link instead of flags. The terminal is
+// wired in index.ts; tests pass their own io.
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { exportTrip, tripToHtml, tripToIcs, tripToMarkdown } from './engine/export.js';
 import { MAX_DAYS, PlanError, planTrip, type PlanInput } from './engine/planner.js';
+import { decodeShare, encodeShare, normalizeShareBase, planInputFromShare, shareRequestFromTrip, shareTokenFromText, shareUrl } from './share.js';
 import type { BudgetTier, Pace } from './types.js';
 
 export const PLAN_USAGE = `Usage: tripcanvas-mcp plan [options] [cities...]
@@ -25,12 +28,17 @@ Options:
   --month <1-12>         Travel month when no start date is known
   --ics <file>           Also write the trip as an iCalendar (.ics) file; "-" prints the calendar instead of Markdown
   --html <file>          Also write the trip as a self-contained printable HTML page; "-" prints the page instead of Markdown
+  --share                Print a share link (view.html#t=...) for this trip instead of the itinerary
+  --base <url>           Base for the share link (default: https://tripcanvas-30u.pages.dev/)
+  --from-share <token>   Plan the trip a share link carries (the token, the #t= part or the whole link), instead of flags
   --json                 Print the full trip as JSON instead of Markdown
   -h, --help             Show this help
 
 Examples:
   tripcanvas-mcp plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --ics kyoto.ics
   tripcanvas-mcp plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --html kyoto.html
+  tripcanvas-mcp plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --share
+  tripcanvas-mcp plan --from-share <token>
   tripcanvas-mcp plan Lisbon --days 4 --start-date 2027-05-10 --interests food --budget 2000
   tripcanvas-mcp plan Tokyo --days 3 --json > trip.json`;
 
@@ -40,6 +48,12 @@ export interface PlanCliOptions {
   ics?: string;
   /** Where to write the printable HTML page: a file path, or '-' for stdout. */
   html?: string;
+  /** Print the share link instead of the itinerary. */
+  share?: boolean;
+  /** Normalised base for the share link (trailing slash); undefined uses the demo. */
+  base?: string;
+  /** A share link, its #t= fragment or its token: the trip to plan instead of the flags. */
+  fromShare?: string;
   json: boolean;
 }
 
@@ -73,6 +87,8 @@ const VALUE_FLAGS = new Set([
   '--month',
   '--ics',
   '--html',
+  '--base',
+  '--from-share',
 ]);
 
 class UsageError extends Error {}
@@ -87,12 +103,18 @@ function intFlag(name: string, raw: string, min: number, max: number): number {
 /** Reads the plan flags. Throws UsageError with a plain message; help comes back as `help`. */
 export function parsePlanArgs(args: string[]): PlanCliOptions | { help: true } {
   const cities: string[] = [];
+  /** Plan-input flags that --from-share cannot be combined with (the token already carries them). */
+  const given: string[] = [];
   const opts: PlanCliOptions = { input: { destinations: '' }, json: false };
   for (let i = 0; i < args.length; i++) {
     const arg = args[i]!;
     if (arg === '-h' || arg === '--help') return { help: true };
     if (arg === '--json') {
       opts.json = true;
+      continue;
+    }
+    if (arg === '--share') {
+      opts.share = true;
       continue;
     }
     if (!arg.startsWith('-') || arg === '-') {
@@ -115,10 +137,12 @@ export function parsePlanArgs(args: string[]): PlanCliOptions | { help: true } {
         cities.push(value);
         break;
       case '--days':
+        given.push(name);
         opts.input.days = intFlag(name, value, 1, MAX_DAYS);
         break;
       case '--start-date':
       case '--startDate': {
+        given.push(name);
         if (!DATE_RE.test(value)) throw new UsageError(`${name} must be a date as YYYY-MM-DD, not "${value}"`);
         const d = new Date(`${value}T00:00:00Z`);
         if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== value) throw new UsageError(`${name}: ${value} is not a real date`);
@@ -126,31 +150,38 @@ export function parsePlanArgs(args: string[]): PlanCliOptions | { help: true } {
         break;
       }
       case '--travelers':
+        given.push(name);
         opts.input.travelers = intFlag(name, value, 1, 12);
         break;
       case '--style':
+        given.push(name);
         if (!TIERS.includes(value as BudgetTier)) throw new UsageError(`${name} must be budget, mid or luxury, not "${value}"`);
         opts.input.style = value as BudgetTier;
         break;
       case '--budget':
       case '--budget-usd': {
+        given.push(name);
         const n = Number(value);
         if (!Number.isFinite(n) || n <= 0) throw new UsageError(`${name} needs a positive number of US dollars, not "${value}"`);
         opts.input.budgetUSD = n;
         break;
       }
       case '--pace':
+        given.push(name);
         if (!PACES.includes(value as Pace)) throw new UsageError(`${name} must be relaxed, balanced or packed, not "${value}"`);
         opts.input.pace = value as Pace;
         break;
       case '--interests':
+        given.push(name);
         opts.input.interests = value;
         break;
       case '--travel-mode':
+        given.push(name);
         if (value !== 'auto' && value !== 'train') throw new UsageError(`${name} must be auto or train, not "${value}"`);
         opts.input.travelMode = value;
         break;
       case '--month':
+        given.push(name);
         opts.input.month = intFlag(name, value, 1, 12);
         break;
       case '--ics':
@@ -159,12 +190,33 @@ export function parsePlanArgs(args: string[]): PlanCliOptions | { help: true } {
       case '--html':
         opts.html = value;
         break;
+      case '--base':
+        try {
+          opts.base = normalizeShareBase(value);
+        } catch (error) {
+          throw new UsageError((error as Error).message);
+        }
+        break;
+      case '--from-share':
+        opts.fromShare = value;
+        break;
     }
   }
   if (opts.ics === '-' && opts.html === '-') throw new UsageError('--ics - and --html - cannot both print to stdout; send one to a file');
-  const destinations = cities.join(', ');
-  if (!destinations) throw new UsageError('give at least one city: tripcanvas-mcp plan "Kyoto, Osaka" --days 5');
-  opts.input.destinations = destinations;
+  if (opts.fromShare !== undefined) {
+    // The token is the whole request: cities or planning flags beside it could only be ignored,
+    // so they are refused rather than silently overridden.
+    if (cities.length) throw new UsageError(`--from-share carries the cities already; leave out "${cities[0]}"`);
+    if (given.length) throw new UsageError(`--from-share carries the trip already; leave out ${given[0]}`);
+  } else {
+    const destinations = cities.join(', ');
+    if (!destinations) throw new UsageError('give at least one city: tripcanvas-mcp plan "Kyoto, Osaka" --days 5');
+    opts.input.destinations = destinations;
+  }
+  if (opts.base !== undefined && !opts.share) throw new UsageError('--base only applies to a share link; add --share');
+  if (opts.share && (opts.json || opts.ics === '-' || opts.html === '-')) {
+    throw new UsageError('--share prints the link to stdout; leave out --json, --ics - and --html -');
+  }
   return opts;
 }
 
@@ -182,15 +234,40 @@ export function planMain(args: string[], io: PlanCliIo = realPlanIo()): number {
     io.out(`${PLAN_USAGE}\n`);
     return 0;
   }
+  // `--from-share` is the request: the token is read before planning, and a bad one stops here
+  // rather than turning into a half-plan.
+  let input = parsed.input;
+  if (parsed.fromShare !== undefined) {
+    const token = shareTokenFromText(parsed.fromShare);
+    if (token === undefined) {
+      io.err('tripcanvas plan: --from-share needs a share link with a #t= part, or the token itself.\n');
+      return 2;
+    }
+    const decoded = decodeShare(token);
+    if (!decoded.ok) {
+      io.err(`tripcanvas plan: ${decoded.error}\n`);
+      return 2;
+    }
+    input = planInputFromShare(decoded.request);
+  }
   let trip;
   let ics: string | undefined;
   let html: string | undefined;
+  let link: string | undefined;
   try {
-    trip = planTrip(parsed.input);
+    trip = planTrip(input);
     // exportTrip checks the start date the same way the export_trip tool does.
     if (parsed.ics && parsed.ics !== '-') ics = exportTrip(trip, 'ics').text;
     if (parsed.ics === '-') ics = tripToIcs(trip);
     if (parsed.html) html = tripToHtml(trip);
+    if (parsed.share) {
+      try {
+        link = shareUrl(encodeShare(shareRequestFromTrip(trip)), parsed.base);
+      } catch (error) {
+        io.err(`tripcanvas plan: cannot make a share link: ${(error as Error).message}\n`);
+        return 2;
+      }
+    }
   } catch (error) {
     if (!(error instanceof PlanError)) throw error;
     io.err(`tripcanvas plan: ${error.message}${error.suggestions.length ? ` Did you mean: ${error.suggestions.join(', ')}?` : ''}\n`);
@@ -216,7 +293,11 @@ export function planMain(args: string[], io: PlanCliIo = realPlanIo()): number {
     }
     io.err(`Wrote ${parsed.html}: printable HTML, ${trip.days.length} day${trip.days.length === 1 ? '' : 's'}, ${Buffer.byteLength(html!)} bytes.\n`);
   }
-  // parsePlanArgs refuses `--ics - --html -`, so at most one of them goes to stdout.
+  // parsePlanArgs refuses `--ics - --html -` (and `--share` beside any of them), so one goes to stdout.
+  if (parsed.share) {
+    io.out(`${link}\n`);
+    return 0;
+  }
   if (parsed.ics === '-') {
     io.out(ics!);
     return 0;

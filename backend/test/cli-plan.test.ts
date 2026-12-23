@@ -1,6 +1,6 @@
 // `tripcanvas-mcp plan` (backend/src/plan-cli.ts): plan a trip from the terminal with the same
-// engine as the MCP tools, print Markdown or JSON, write an iCalendar file with --ics and a
-// printable, self-contained HTML page with --html.
+// engine as the MCP tools, print Markdown or JSON, write an iCalendar file with --ics, a printable,
+// self-contained HTML page with --html, and a share link with --share (reopened by --from-share).
 import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -12,6 +12,7 @@ import { htmlEsc, tripToHtml, tripToIcs, tripToMarkdown } from '../src/engine/ex
 import { planTrip } from '../src/engine/planner.js';
 import { DISCLAIMER, trainTimesNote } from '../src/engine/provenance.js';
 import { PLAN_USAGE, parsePlanArgs, planMain, type PlanCliIo } from '../src/plan-cli.js';
+import { decodeShare, encodeShare, planInputFromShare, shareRequestFromTrip, shareTokenFromText } from '../src/share.js';
 
 const GOLDEN = join(dirname(fileURLToPath(import.meta.url)), 'golden');
 
@@ -345,4 +346,132 @@ test('--ics and --html can be written together; one may go to stdout; a write fa
   });
   assert.equal(code, 1);
   assert.match(err, /cannot write x\.html: EACCES/);
+});
+
+// ---------- share links ----------
+
+/** The token for `Kyoto --days 2 --start-date 2027-04-12`, made the way `--share` makes it. */
+function kyotoToken(): string {
+  return encodeShare(shareRequestFromTrip(planTrip({ destinations: 'Kyoto', days: 2, startDate: '2027-04-12' })));
+}
+
+test('--share prints only the share link, and its token rebuilds the same plan', () => {
+  const r = run(['Kyoto', '--days', '2', '--start-date', '2027-04-12', '--share']);
+  assert.equal(r.code, 0, r.err);
+  assert.equal(r.err, '');
+  const link = r.out.trimEnd();
+  assert.equal(r.out, `${link}\n`, 'the link and one newline, nothing else');
+  assert.ok(link.startsWith('https://tripcanvas-30u.pages.dev/view.html#t='), link);
+  const token = shareTokenFromText(link);
+  assert.ok(token);
+  const decoded = decodeShare(token);
+  assert.ok(decoded.ok);
+  // The same request the plan was made from; defaults the planner would apply (2 travelers,
+  // balanced pace) are not written into the link, so compare what the link carries.
+  const request = shareRequestFromTrip(planTrip({ destinations: 'Kyoto', days: 2, startDate: '2027-04-12' }));
+  assert.deepEqual(decoded.request.cities, request.cities);
+  assert.equal(decoded.request.startDate, request.startDate);
+  assert.equal(decoded.request.optimizeRoute, request.optimizeRoute);
+  assert.equal(decoded.request.travelers, undefined, 'the default is left to the planner');
+  // And the link is the one the view's decoder sees: a plan from the token is the same itinerary.
+  const rebuilt = planTrip(planInputFromShare(decoded.request));
+  assert.equal(tripToMarkdown(rebuilt), tripToMarkdown(planTrip({ destinations: 'Kyoto', days: 2, startDate: '2027-04-12' })));
+});
+
+test('--base moves the link to another host, with or without its trailing slash', () => {
+  const a = run(['Kyoto', '--days', '2', '--share', '--base', 'http://localhost:4173']);
+  assert.equal(a.code, 0, a.err);
+  assert.match(a.out, /^http:\/\/localhost:4173\/view\.html#t=[A-Za-z0-9_-]+\n$/);
+  const b = run(['Kyoto', '--days', '2', '--share', '--base=https://example.com/demo/']);
+  assert.equal(b.code, 0, b.err);
+  assert.match(b.out, /^https:\/\/example\.com\/demo\/view\.html#t=/);
+  const c = run(['Kyoto', '--days', '2', '--share', '--base', 'ftp://example.com']);
+  assert.equal(c.code, 2);
+  assert.equal(c.out, '');
+  assert.match(c.err, /--base must start with http:\/\/ or https:\/\//);
+});
+
+test('a snapshot fixture: the share link for two days in Kyoto, byte for byte', () => {
+  const r = run(['Kyoto', '--days', '2', '--start-date', '2027-04-12', '--share']);
+  assert.equal(r.code, 0, r.err);
+  const file = join(GOLDEN, 'cli-plan-kyoto.share');
+  if (process.env.UPDATE_GOLDEN) writeFileSync(file, r.out);
+  assert.equal(r.out, readFileSync(file, 'utf8'));
+});
+
+test('--from-share rebuilds the plan from a token, a #t= fragment or a whole link', () => {
+  const token = kyotoToken();
+  const expected = `${tripToMarkdown(planTrip({ destinations: 'Kyoto', days: 2, startDate: '2027-04-12' }))}\n`;
+  for (const value of [token, `#t=${token}`, `https://tripcanvas-30u.pages.dev/view.html#t=${token}`]) {
+    const r = run(['--from-share', value]);
+    assert.equal(r.code, 0, r.err);
+    assert.equal(r.out, expected, `same Markdown from ${value.slice(0, 20)}…`);
+    assert.equal(r.err, '');
+  }
+  const json = run(['--from-share', token, '--json']);
+  assert.equal(json.code, 0, json.err);
+  const trip = JSON.parse(json.out);
+  assert.equal(trip.title, '2 days in Kyoto');
+  assert.equal(trip.startDate, '2027-04-12');
+  assert.deepEqual(trip.cities.map((c: { id: string }) => c.id), ['kyoto']);
+});
+
+test('--from-share writes files like any other plan, and can re-share under a new base', () => {
+  const token = kyotoToken();
+  const r = run(['--from-share', token, '--ics', 'shared.ics', '--share', '--base', 'https://example.com/']);
+  assert.equal(r.code, 0, r.err);
+  assert.ok(r.files.has(join(r.io.cwd, 'shared.ics')));
+  assert.match(r.err, /^Wrote shared\.ics: 2 all-day events/);
+  assert.match(r.out, /^https:\/\/example\.com\/view\.html#t=/);
+  assert.equal(shareTokenFromText(r.out.trim()), token, 'the same trip gives the same token');
+});
+
+test('a damaged, cut-short or non-link --from-share exits 2 with a clear message and prints nothing', () => {
+  const token = kyotoToken();
+  const bad = [
+    [token.slice(0, token.length - 8), /checksum|damaged|too short|not readable/],
+    ['not a token', /characters that are not part of a share link/],
+    ['https://tripcanvas-30u.pages.dev/view.html', /needs a share link with a #t= part/],
+  ] as const;
+  for (const [value, pattern] of bad) {
+    const r = run(['--from-share', value]);
+    assert.equal(r.code, 2, `${value.slice(0, 24)}: ${r.err}`);
+    assert.equal(r.out, '');
+    assert.match(r.err, pattern);
+  }
+});
+
+test('--from-share takes no cities or planning flags, and --share takes no second stdout', () => {
+  const token = kyotoToken();
+  const cases: Array<[string[], RegExp]> = [
+    [['Kyoto', '--from-share', token], /carries the cities already/],
+    [['--from-share', token, '--days', '3'], /carries the trip already; leave out --days/],
+    [['Kyoto', '--share', '--json'], /--share prints the link to stdout/],
+    [['Kyoto', '--share', '--ics', '-'], /--share prints the link to stdout/],
+    [['Kyoto', '--base', 'https://example.com'], /--base only applies to a share link/],
+  ];
+  for (const [args, pattern] of cases) {
+    const r = run(args);
+    assert.equal(r.code, 2, args.join(' '));
+    assert.match(r.err, pattern, args.join(' '));
+    assert.match(r.err, /Usage: tripcanvas-mcp plan/, 'usage follows the message');
+  }
+});
+
+test('parsePlanArgs reads --share, --base and --from-share', () => {
+  const shared = parsePlanArgs(['Kyoto', '--days', '2', '--share', '--base', 'https://example.com/x']);
+  assert.ok(!('help' in shared));
+  assert.equal(shared.share, true);
+  assert.equal(shared.base, 'https://example.com/x/');
+  const from = parsePlanArgs(['--from-share', 'abc', '--json']);
+  assert.ok(!('help' in from));
+  assert.equal(from.fromShare, 'abc');
+  assert.equal(from.json, true);
+  assert.equal(from.input.destinations, '', 'no cities are invented for a token');
+  const both = parsePlanArgs(['--share', '--from-share', 'abc']);
+  assert.ok(!('help' in both));
+  assert.equal(both.share, true);
+  assert.equal(both.fromShare, 'abc');
+  assert.equal(both.input.destinations, '', 'the token is the request');
+  assert.throws(() => parsePlanArgs(['--from-share']), /needs a value/);
 });

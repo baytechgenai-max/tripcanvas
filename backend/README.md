@@ -20,11 +20,13 @@ node /absolute/path/to/tripcanvas/backend/dist/index.js --http     # Streamable 
 ```
 
 Plan a trip from the terminal, with no chat client, and write it as an iCalendar file or a
-printable HTML page:
+printable HTML page, or get a link that reopens it in the view:
 
 ```bash
 node /absolute/path/to/tripcanvas/backend/dist/index.js plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --ics kyoto.ics
 node /absolute/path/to/tripcanvas/backend/dist/index.js plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --html kyoto.html
+node /absolute/path/to/tripcanvas/backend/dist/index.js plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --share
+node /absolute/path/to/tripcanvas/backend/dist/index.js plan --from-share "https://tripcanvas-30u.pages.dev/view.html#t=..."
 node /absolute/path/to/tripcanvas/backend/dist/index.js plan --help
 ```
 
@@ -34,8 +36,12 @@ day (or prints the calendar to stdout with `--ics -`); a calendar needs `--start
 `--html -`): no scripts, no external resources, CSS inline with a print stylesheet, every string
 HTML-escaped, one section per day with its sights, times, journey and the cost summary, plus the
 train-times and data-quality notes; it is deterministic and needs no start date. `--json` prints
-the whole trip as JSON. Other flags: `--destinations`, `--days`, `--travelers`, `--style`,
-`--budget`, `--pace`, `--interests`, `--travel-mode`, `--month`.
+the whole trip as JSON. `--share` prints only the link, `https://tripcanvas-30u.pages.dev/view.html#t=<token>`
+(`--base <url>` for another host): the token is the trip request in one versioned, checksummed
+base64url string (`src/share.ts`), so no server or account is involved; `--from-share` takes a
+token, its `#t=` fragment or the whole link and plans that trip with no other flags. Other flags:
+`--destinations`, `--days`, `--travelers`, `--style`, `--budget`, `--pace`, `--interests`,
+`--travel-mode`, `--month`.
 
 Over HTTP the server is stateless: `POST /mcp` only (`GET` and `DELETE` answer 405, which MCP
 clients take as "no server stream, no session").

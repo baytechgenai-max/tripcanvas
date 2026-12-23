@@ -50,15 +50,22 @@ checks live in `scripts/`. A fork that wants the engine as its own package can m
   the limit named. Over HTTP the body is capped at 100 kB (a request at every limit is about 52 kB).
 - **`backend/src/index.ts`** is the entry point: stdio by default, `--http` for Streamable HTTP,
   and two subcommands that run and exit: `setup` (prints or writes a chat app's config, `setup.ts`)
-  and `plan` (plans a trip in the terminal with the same engine, prints Markdown or `--json`, and
-  `--ics <file>` writes the calendar and `--html <file>` the printable HTML page; `plan-cli.ts`).
+  and `plan` (plans a trip in the terminal with the same engine, prints Markdown or `--json`,
+  `--ics <file>` writes the calendar, `--html <file>` the printable HTML page and `--share` a link
+  that reopens the trip; `plan-cli.ts`). `backend/src/share.ts` is the link's codec: the request as
+  one version byte, compact JSON and a CRC-32 in base64url, checked field by field on the way back
+  and never throwing on a link someone typed; the view imports the same module, so a token is
+  written and read by one implementation.
 - **`frontend/`** renders `structuredContent` and calls back through the host. Every result passes
   `ui/model.ts` (`readModel`) first, which checks the shape the layouts read, within the server's
   limits; a malformed one keeps the current view and shows a toast. `main.ts` owns the
   host connection, the canvas globe (`globe.ts`), focus and toasts; the panel is drawn by one of
   three layouts (`themes/`: Classic, Timeline, Compact) behind the contract in `ui/types.ts`, and
   shared wording such as journey text comes from `ui/` (`legs.ts`), so layouts never format it
-  themselves ([docs/UI.md](UI.md)). It never uses `innerHTML`, and the single-file build has no
+  themselves ([docs/UI.md](UI.md)). On load it reads a share link's `#t=` fragment (`ui/share.ts`,
+  the server's codec) and plans that trip instead of waiting for the model; a link that does not
+  decode is ignored, and opened as a file on its own it hands the token to the demo page beside it,
+  which hosts a server. It never uses `innerHTML`, and the single-file build has no
   external assets, so it needs no CSP exceptions. The build packs the land outline's arcs into
   compact text (`topo-pack.ts`, applied in `vite.config.ts`; lossless, 54 → 21 kB) and leaves out
   the MCP client package's modules the view never uses (it needs only `Protocol`).

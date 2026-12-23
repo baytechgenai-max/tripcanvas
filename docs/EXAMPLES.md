@@ -167,6 +167,22 @@ inline stylesheet is shortened here):
 <tr><td>Stay</td><td class="num">$160</td></tr>
 ```
 
+The share link comes from the same CLI: `--share` prints only the link instead of the itinerary,
+and `--from-share` plans the trip a link carries, with no flags. For
+`node backend/dist/index.js plan Kyoto --days 2 --start-date 2027-04-12 --share`:
+
+```text
+https://tripcanvas-30u.pages.dev/view.html#t=AXsiYyI6W1sia3lvdG8iLCJLeW90byIsMl1dLCJzIjoiMjAyNy0wNC0xMiIsInIiOjB9bl1Mxw
+```
+
+The token is the request itself (`backend/src/share.ts`): one version byte, the resolved city ids
+and days, the dates, travelers, budget, interests and travel mode as compact JSON, and a 4-byte
+CRC-32, in unpadded base64url — nothing is stored and no server is asked. The view reads the same
+token from its own `#t=` fragment on load and plans it with `plan_trip` instead of the starter
+trip; a damaged, cut-short or unknown-version link is ignored and the starter trip renders as
+usual, with no error. `backend/test/golden/cli-plan-kyoto.share` pins the link, and
+`backend/test/share.test.ts` pins the format.
+
 The rest of the file continues the day's sights in the same description, then day 2's event, and
 ends with `END:VCALENDAR`. `backend/test/golden/cli-plan-kyoto.ics` pins the whole file.
 

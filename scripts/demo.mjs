@@ -70,7 +70,7 @@ const web = createServer(async (req, res) => {
       let body = '';
       for await (const chunk of req) body += chunk;
       send(res, 200, 'application/json', JSON.stringify(await mcpCall(JSON.parse(body))));
-    } else if (req.url.split('?')[0] === '/') send(res, 200, 'text/html; charset=utf-8', page);
+    } else if (req.url.split('?')[0] === '/' || req.url.split(/[?#]/)[0] === '/index.html') send(res, 200, 'text/html; charset=utf-8', page);
     else if (req.url === '/host.js') send(res, 200, 'text/javascript; charset=utf-8', hostJs);
     else if (req.url.split('?')[0] === '/view.html') send(res, 200, 'text/html; charset=utf-8', viewHtml);
     else if (req.url === '/favicon.ico') res.writeHead(204).end();
