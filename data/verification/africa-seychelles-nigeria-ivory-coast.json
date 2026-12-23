@@ -205,9 +205,9 @@
   {
     "id": "lagos-badagry",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Badagry' gives 6.4167, 2.8833, about 5 m from the file point; Wikidata Q798812: local government area of Nigeria, village; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Badagry, Lagos\") found no object that names this sight with a matching kind; turned down: 'Badagry' (boundary=administrative): not a kind of landmark; 'Badagry' (place=city): not a kind of landmark. Re-check (2026-12-23): Plain-name Nominatim search finds node 501517604 'Badagry' (place=city) 145 m and relation 3718188 'Badagry' (boundary=administrative) 3.6 km away, kinds a landmark does not accept (the town itself, not a landmark); Wikipedia and Wikidata Q798812 give the whole-arc-minute 6.4167, 2.8833. Photon/OSM pass (2026-12-23): node 501517604 'Badagry' (place=city) 145 m, the town itself, a kind the landmark table does not take; nearest landmark-kind objects are 'Badagry Heritage Museum' (tourism=museum) 845 m and 'Freedom Statue at Badagry Heritage Museum' (tourism=artwork) 835 m, neither named for the sight; the file point is the whole-arc-minute 6.4167, 2.8833."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/501517604",
+    "note": "OpenStreetMap node 501517604 'Badagry' (place=city) gives 6.4167, 2.8846, about 145 m from the file point; within the 400 m tolerance for a single site. Found by a plain-name Nominatim search on 2026-12-23. Reviewed by hand: the sight is the old lagoon port town of Badagry itself (the blurb names its slave-trade museums and the Point of No Return), not a landmark inside a town; the destination is Lagos, 55 km east; the OSM node is the town itself, and the matcher refuses place=city for the landmark category only. Wikipedia and Wikidata Q798812 give the whole-arc-minute 6.4167, 2.8833. Data (c) OpenStreetMap contributors, ODbL."
   },
   {
     "id": "abidjan-cathedral",
@@ -247,9 +247,9 @@
   {
     "id": "abidjan-treichville",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikidata Q493643 (P625, for Wikipedia 'Treichville') gives 5.3, -4, about 0 m from the file point; Wikidata Q493643: human settlement, commune of Ivory Coast; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap relation 3308305 'Treichville' (boundary=administrative) gives 5.306, -4.0081, about 1.1 km from the file point; OSM wikidata tag Q493643; outside the 1.0 km tolerance. Value left unchanged; needs review. Re-check (2026-12-23): Plain-name Nominatim search finds relation 3308305 'Treichville' (boundary=administrative, wikidata Q493643) centre 5.306, -4.0081, 1.1 km from the file point, just outside the 1 km tolerance; Wikidata Q493643 P625 is the same whole-arc-minute 5.3, -4. Photon/OSM pass (2026-12-23): relation 3308305 'Treichville' (boundary=administrative) 1.1 km, outside the 1.0 km tolerance; node 243775734 'Treichville' (highway=motorway_junction) 1.7 km; no place=neighbourhood/suburb node within 1 km."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/3308305",
+    "note": "OpenStreetMap relation 3308305 'Treichville' (boundary=administrative, admin_level=8, place=municipality, wikidata Q493643) is the commune's polygon; the file point 5.3, -4 lies inside it, 697 m from the boundary. The relation's label point 5.306, -4.0081 is 1.1 km away, just outside the 1.0 km tolerance, which is why the distance check refused it. Reviewed by hand: the relation is Treichville itself and a point-in-polygon test puts the file point inside it; Wikidata Q23219900 'Treichville' (department) P625 5.30147, -4.00518 is 596 m from the file point. Found by a plain-name Nominatim search on 2026-12-23. Data (c) OpenStreetMap contributors, ODbL."
   },
   {
     "id": "abidjan-hkb-bridge",
@@ -261,9 +261,9 @@
   {
     "id": "abidjan-grand-bassam",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Grand-Bassam' gives 5.2, -3.7333, about 5 m from the file point; Wikidata Q582922: port city, commune of Ivory Coast, city; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Grand-Bassam, Abidjan\") found no object that names this sight with a matching kind; turned down: 'Grand-Bassam' (highway=motorway_junction): not a kind of landmark. Re-check (2026-12-23): Plain-name Nominatim search finds only node 1593622307 'Grand-Bassam' (place=city) 1.8 km away; Wikipedia and Wikidata Q582922 give the whole-arc-minute 5.2, -3.7333. Photon/OSM pass (2026-12-23): the nearest fitting-kind name match is node 2488875258 'Phare de Grand-Bassam' (man_made=lighthouse) 595 m, a lighthouse named for the town, outside the 400 m tolerance for a single site; the town node 1593622307 'Grand-Bassam' (place=city) is 1.8 km away and not a landmark kind."
+    "status": "corrected",
+    "source": "https://nl.wikipedia.org/wiki/Grand-Bassam",
+    "note": "lat/lon 5.2, -3.7333 -> 5.1958, -3.7364. The old point is English Wikipedia's whole-arc-minute point for Grand-Bassam; Dutch Wikipedia 'Grand-Bassam' gives 5.195833, -3.736389 (580 m south-west), and OpenStreetMap node 538899295 'Quartier France' (place=suburb, heritage=1, heritage:operator=whc, ref:whc=1322-001, whc:inscription_date 2012) at 5.1964919, -3.7367979, 90 m from the Dutch Wikipedia point, is the UNESCO World Heritage component (ref:whc 1322-001) the sight describes (the colonial quarter). Moved to the Dutch Wikipedia point. The modern town node 1593622307 'Grand-Bassam' (place=city) is 2.0 km north-east (German Wikipedia agrees at 5.212844, -3.743198). Data (c) OpenStreetMap contributors, ODbL."
   },
   {
     "id": "abidjan-costume-museum",
@@ -275,22 +275,22 @@
   {
     "id": "abidjan-bingerville",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Bingerville' gives 5.35, -3.9, about 0 m from the file point; Wikidata Q863795: city, commune of Ivory Coast; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Bingerville, Abidjan\") found no object that names this sight with a matching kind; turned down: 'Bingerville' (boundary=administrative): not a kind of landmark. Re-check (2026-12-23): Plain-name Nominatim search finds only relation 3377922 'Bingerville' (boundary=administrative) 1.5 km away; Wikipedia and Wikidata Q863795 give the whole-arc-minute 5.35, -3.9. Photon/OSM pass (2026-12-23): the nearest fitting-kind name match is way 493913311 'PMI Bingerville' (building=hospital) 1.2 km, a clinic named for the town, outside the 400 m tolerance; relation 3377922 'Bingerville' (boundary=administrative) 1.5 km; the file point is the whole-arc-minute 5.35, -3.9."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/3377922",
+    "note": "OpenStreetMap relation 3377922 'Bingerville' (boundary=administrative, admin_level=7, wikidata Q863795) is the town's polygon; the file point 5.35, -3.9 lies inside it, 2.0 km from the boundary (the relation's label point 5.3578, -3.8886 is 1.5 km away). Found by a plain-name Nominatim search on 2026-12-23. Reviewed by hand: the sight is the old colonial capital town of Bingerville itself (the blurb names its botanical garden and the old governor's palace), and the OSM boundary relation is that town; the matcher refuses boundary=administrative for the landmark category only. The Mairie de Bingerville (node 5174497492) is 1.35 km away. Data (c) OpenStreetMap contributors, ODbL."
   },
   {
     "id": "abidjan-assinie",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Assinie Abidjan\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Assinie-Mafia', 'Ivory Coast', 'Bernard Binlin Dadié', 'Etuessika'. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Assinie, Abidjan\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search finds only relation 19408391 'Assinie-Mafia' (boundary=administrative) 4.6 km away and the village node 2977900999 6.4 km away; Wikidata Q2867185 P625 (5.1356, -3.2906) is 4.7 km away. Photon/OSM pass (2026-12-23): relation 19408391 'Assinie-Mafia' (place=town) 4.6 km and a canal 3.5 km; no natural=beach or beach_resort named Assinie within 1 km; Wikidata Q2867185 P625 5.1356, -3.2906 is 4.7 km away."
+    "status": "corrected",
+    "source": "https://www.wikidata.org/wiki/Q2867185",
+    "note": "lat/lon 5.1333, -3.3333 -> 5.1356, -3.2906. The old point is English Wikipedia's whole-arc-minute point for Assinie-Mafia; Wikidata Q2867185 'Assinie-Mafia' (commune of Ivory Coast) P625 gives 5.135569, -3.290577 (precision 0.0000028 deg), 4.74 km east; OpenStreetMap relation 19408391 'Assinie-Mafia' (boundary=administrative, place=town) is 5.1351, -3.2917, 135 m from the Wikidata point, and its boundary passes 218 m from the old point, which lies outside the commune in the lagoon. Moved to the Wikidata point. French and Romanian Wikipedia 'Assinie' give 5.123611, -3.277778 (near the village Assinie France, OSM node 2977900999 at 5.1266, -3.2758), 1.95 km south-east along the same beach strip and 6.2 km from the old point. Data (c) OpenStreetMap contributors, ODbL."
   },
   {
     "id": "abidjan-jacqueville",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Jacqueville' gives 5.2, -4.4167, about 5 m from the file point; Wikidata Q6121011: city, commune of Ivory Coast; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Jacqueville, Abidjan\") found no object that names this sight with a matching kind; turned down: 'Pont de Jacqueville' (man_made=bridge): not a kind of beach; 'Carrefour Jacqueville' (highway=bus_stop): not a kind of beach; 'Carrefour Jacqueville' (junction=yes): not a kind of beach. Re-check (2026-12-23): Plain-name Nominatim search finds only node 1225951579 'Jacqueville' (place=town) 905 m away; Wikipedia and Wikidata Q6121011 give the whole-arc-minute 5.2, -4.4167. Photon/OSM pass (2026-12-23): node 1225951579 'Jackville' (place=town) 905 m, a town not a beach; the town hall and schools are named for Jacqueville but no natural=beach object within 1 km; the file point is the whole-arc-minute 5.2, -4.4167."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/1225951579",
+    "note": "OpenStreetMap node 1225951579 'Jacqueville' (place=town, name:en 'Jackville', wikidata Q6121011) gives 5.2077, -4.4195, about 905 m from the file point; within the 1.0 km tolerance for an area (beach). Found by a plain-name Nominatim search on 2026-12-23. Reviewed by hand: the sight is the coastal town of Jacqueville on the strip between the lagoon and the ocean (the blurb says so), the OSM node is the town itself, and the matcher refuses place=town for the beach category only; the Mairie de Jacqueville (node 3493983972) is 420 m from the file point. Wikipedia and Wikidata Q6121011 give the whole-arc-minute 5.2, -4.4167. Data (c) OpenStreetMap contributors, ODbL."
   }
 ]

@@ -373,9 +373,9 @@
   {
     "id": "paphos-akamas-peninsula",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Akamas' gives 35.04, 32.32, about 0 m from the file point; Wikidata Q2087483: cape; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap relation 14980373 'Χερσόνησος Ακάμα' (also named 'Akamas Peninsula') (leisure=nature_reserve) gives 35.0014, 32.3227, about 4.3 km from the file point; outside the 3.0 km tolerance. Value left unchanged; needs review. Re-check (2026-12-23): Plain-name Nominatim search finds relation 14980373 'Χερσόνησος Ακάμα' (also named 'Akamas Peninsula', leisure=nature_reserve) centre 35.0014, 32.3227, 4.3 km from the file point, outside the 3 km tolerance; Wikidata Q2087483 'Akamas' P625 is the same 35.04, 32.32 as the file point but published to 2 decimals at precision 0.000278 deg. Photon/OSM pass (2026-12-23): relation 14980373 'Akamas Peninsula' (leisure=nature_reserve) centre 35.0014, 32.3227 is 4.3 km from the file point, outside the 3.0 km tolerance; relation 2540221 'Akamas Forest' (landuse=forest) 1.2 km (name adds 'Forest', no match under the name rules); node 243880520 'Akamas' (place=locality) 545 m; Wikidata Q2087483 P625 35.04, 32.32 is published to two decimals (coarse)."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/14980373",
+    "note": "OpenStreetMap relation 14980373 'Χερσόνησος Ακάμα' (name:en 'Akamas Peninsula', boundary=protected_area, leisure=nature_reserve, ref:natura2000 4000010) is the peninsula reserve's polygon; the file point 35.04, 32.32 lies inside it, 1.6 km from the boundary. The relation's label point 35.0014, 32.3227 is 4.3 km south, outside the 3.0 km tolerance, which is why the distance check refused it. Reviewed by hand: the relation is the Akamas Peninsula itself and a point-in-polygon test puts the file point inside it. Wikidata Q2087483 'Akamas' P625 35.04, 32.32 sits at the file point (published to two decimals). Found by a plain-name Nominatim search on 2026-12-23. Data (c) OpenStreetMap contributors, ODbL."
   },
   {
     "id": "paphos-kykkos-monastery",

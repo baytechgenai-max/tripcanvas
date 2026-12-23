@@ -3279,8 +3279,10 @@
     },
     "yogyakarta-parangtritis": {
      "coordinates": {
-      "source": "https://en.wikipedia.org/wiki/Parangtritis",
-      "retrieved": "2026-12-21"
+      "source": "https://id.wikipedia.org/wiki/Pantai_Parangtritis",
+      "retrieved": "2026-12-23",
+      "previous": "https://en.wikipedia.org/wiki/Parangtritis",
+      "note": "moved by a reviewed correction (scripts/verify/corrections.json) on 2026-12-23: the old point was English Wikipedia's and Wikidata Q105624140's whole-arc-minute point (-8.0167, 110.35), 1.6 km inland from the beach; Indonesian Wikipedia 'Pantai Parangtritis' gives -8.0254, 110.3288 and OpenStreetMap way 364274285 'Pantai Parangtritis' (natural=beach, wikidata Q105624140) runs along the coast 69 m from that point"
      },
      "cost": {
       "source": "estimate",

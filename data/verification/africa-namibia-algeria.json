@@ -79,9 +79,9 @@
   {
     "id": "windhoek-gross-barmen",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikidata Q1351026 (P625, for Wikipedia 'Gross Barmen') gives -22.1, 16.75, about 0 m from the file point; Wikidata Q1351026: protected area of Namibia; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Gross Barmen, Windhoek\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search finds node 5535443253 'Gross Barmen' (place=hamlet) 1.4 km away, a settlement not the hot-spring resort; Wikidata Q1351026 P625 (-22.1, 16.75) is coarse. Photon/OSM pass (2026-12-23): the resort cluster sits 1.36-1.49 km north-east of the file point: way 520064047 'Gross Barmen Hot Spring' (natural=hot_spring / leisure=swimming_pool) 1.39 km, node 175438465 'Gross Barmen Resort' (tourism=hotel) 1.36 km, node 5535443253 'Gross Barmen' (place=hamlet) 1.41 km, way 918407915 'Gross Barmen Camp' 1.49 km. All lie outside the 1.0 km tolerance for an area (nature, no large-area word in the name) and the file point is the coarse arc-minute -22.1, 16.75 (Wikidata Q1351026); no two fine sources place the sight, so it is left for a person."
+    "status": "corrected",
+    "source": "https://de.wikipedia.org/wiki/Gross_Barmen",
+    "note": "lat/lon -22.1, 16.75 -> -22.1111, 16.7472. The old point is Wikidata Q1351026's whole-arc-minute P625 (-22.1, 16.75, precision 0.0167 deg, repeated by English Wikipedia). German Wikipedia 'Gross Barmen' gives -22.11111, 16.74722 (1.27 km north-east), and OpenStreetMap places the resort there: node 175438465 'Gross Barmen Resort' (tourism=hotel) -22.1115, 16.7454, 190 m from the German Wikipedia point; node 5535443253 'Gross Barmen' (place=hamlet) -22.1124, 16.7473, 145 m; way 520064047 'Gross Barmen Hot Spring' (natural=hot_spring, leisure=swimming_pool) centre -22.1117, 16.7451, 225 m; node 5069656437 'Gross Barmen Reception' 130 m; way 918407915 'Gross Barmen Camp' 515 m. Moved to the German Wikipedia point. Data (c) OpenStreetMap contributors, ODbL."
   },
   {
     "id": "windhoek-okahandja",

@@ -1053,8 +1053,10 @@
     },
     "kigali-nyanza": {
      "coordinates": {
-      "source": "https://en.wikipedia.org/wiki/Nyanza,_Rwanda",
-      "retrieved": "2026-12-21"
+      "source": "https://www.wikidata.org/wiki/Q528679",
+      "retrieved": "2026-12-23",
+      "previous": "https://en.wikipedia.org/wiki/Nyanza,_Rwanda",
+      "note": "moved by a reviewed correction (scripts/verify/corrections.json) on 2026-12-23: the old point was English Wikipedia's whole-arc-minute point for Nyanza (2°21′N 29°44′E); Wikidata Q528679 P625 gives -2.3517, 29.7508 and OpenStreetMap node 281680652 'Nyanza' (place=city, -2.3525, 29.7505) is 95 m away"
      },
      "cost": {
       "source": "estimate",
@@ -1358,8 +1360,10 @@
     },
     "windhoek-gross-barmen": {
      "coordinates": {
-      "source": "https://www.wikidata.org/wiki/Q1351026",
-      "retrieved": "2026-12-21"
+      "source": "https://de.wikipedia.org/wiki/Gross_Barmen",
+      "retrieved": "2026-12-23",
+      "previous": "https://www.wikidata.org/wiki/Q1351026",
+      "note": "moved by a reviewed correction (scripts/verify/corrections.json) on 2026-12-23: the old point was Wikidata Q1351026's whole-arc-minute P625 (-22.1, 16.75); German Wikipedia 'Gross Barmen' gives -22.1111, 16.7472 and OpenStreetMap's Gross Barmen resort cluster (node 175438465 Gross Barmen Resort, node 5535443253 hamlet, way 520064047 hot spring) lies 145-225 m from it and 1.36-1.49 km north-east of the old point"
      },
      "cost": {
       "source": "estimate"
@@ -2207,8 +2211,10 @@
     },
     "chisinau-saharna": {
      "coordinates": {
-      "source": "https://en.wikipedia.org/wiki/Saharna_Nou%C4%83",
-      "retrieved": "2026-12-21"
+      "source": "https://www.wikidata.org/wiki/Q675184",
+      "retrieved": "2026-12-23",
+      "previous": "https://en.wikipedia.org/wiki/Saharna_Nou%C4%83",
+      "note": "moved by a reviewed correction (scripts/verify/corrections.json) on 2026-12-23: the old point was English Wikipedia's whole-arc-minute point for Saharna Nouă commune (47°41′N 28°57′E); Wikidata Q675184 'Saharna Monastery' P625 gives 47.695, 28.9656 and OpenStreetMap way 58509529 'Mănăstirea Saharna' (centre 47.6949, 28.9651) is 40 m from it; the sight is the monastery and its waterfalls"
      },
      "cost": {
       "source": "free public place"

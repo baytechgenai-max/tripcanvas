@@ -46,5 +46,33 @@
   {
     "id": "bishkek-ala-archa",
     "why": "The old point 42.5833, 74.4833 is English Wikipedia's whole-arc-minute point for Ala-Archa Nature Park. Wikidata Q40544 P625 42.547516, 74.484558 (precision 1e-6 deg) is 3.98 km south; OpenStreetMap relation 15580081 'Ala-Archa Nature Park' (boundary=national_park) centre 42.5431, 74.4792 is 4.48 km from the old point and 659 m from the Wikidata point. Moved to the Wikidata point."
+  },
+  {
+    "id": "windhoek-gross-barmen",
+    "why": "The old point is Wikidata Q1351026's whole-arc-minute P625 (-22.1, 16.75); German Wikipedia 'Gross Barmen' gives -22.11111, 16.74722 and OpenStreetMap's Gross Barmen resort cluster (node 175438465 Gross Barmen Resort, node 5535443253 hamlet, way 520064047 hot spring) lies 145-225 m from it and 1.36-1.49 km north-east of the old point."
+  },
+  {
+    "id": "kigali-nyanza",
+    "why": "The old point is English Wikipedia's whole-arc-minute point for Nyanza (2°21′N 29°44′E); Wikidata Q528679 P625 gives -2.351667, 29.750833 and OpenStreetMap node 281680652 'Nyanza' (place=city) -2.3525, 29.7505 is 95 m away and 1.93 km east of the old point."
+  },
+  {
+    "id": "abidjan-grand-bassam",
+    "why": "The old point is English Wikipedia's whole-arc-minute point; Dutch Wikipedia 'Grand-Bassam' gives 5.195833, -3.736389 and OpenStreetMap node 538899295 'Quartier France' (the UNESCO component, ref:whc 1322-001) at 5.1964919, -3.7367979 is 90 m from it, 550-580 m south-west of the old point."
+  },
+  {
+    "id": "abidjan-assinie",
+    "why": "The old point is English Wikipedia's whole-arc-minute point for Assinie-Mafia; Wikidata Q2867185 P625 gives 5.135569, -3.290577 and OpenStreetMap relation 19408391 'Assinie-Mafia' (place=town, 5.1351, -3.2917) is 135 m away and 4.6 km east of the old point; French/Romanian Wikipedia's Assinie point (5.123611, -3.277778, near Assinie France village) is 1.95 km further south-east."
+  },
+  {
+    "id": "chisinau-saharna",
+    "why": "The old point is English Wikipedia's whole-arc-minute point for Saharna Nouă commune (47°41′N 28°57′E); Wikidata Q675184 'Saharna Monastery' P625 gives 47.695, 28.965556 and OpenStreetMap way 58509529 'Mănăstirea Saharna' (amenity=monastery, wikidata Q675184, centre 47.6949, 28.9651) is 40 m from it and 1.71 km north-east of the old point; the sight is the monastery and its waterfalls."
+  },
+  {
+    "id": "yogyakarta-parangtritis",
+    "why": "The old point is English Wikipedia's and Wikidata Q105624140's whole-arc-minute point (-8.0167, 110.35), 1.6 km inland from the beach; Indonesian Wikipedia 'Pantai Parangtritis' gives -8.0253993, 110.3287713 and OpenStreetMap way 364274285 'Pantai Parangtritis' (natural=beach, wikidata Q105624140) runs along the coast 69 m from that point and 1.61 km south-west of the old one."
+  },
+  {
+    "id": "zermatt-sunnegga",
+    "why": "The old point is the coarse P625 of Wikidata Q7640544 'Sunnegga Paradise ski area' (precision 0.0129 deg); Wikidata Q1771753 'Sunnegga' P625 gives 46.016944, 7.770306 and OpenStreetMap's Sunnegga station, locality and restaurant nodes (4338405329, 632377709, 8404986452, 241069447) are 30-65 m from it and 4.06 km north-east of the old point."
   }
 ]

@@ -296,9 +296,9 @@
   {
     "id": "samarkand-shakhrisabz-historic-centre",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia/Wikidata search (title lookup, \"Historic Centre of Shakhrisabz Samarkand\" full-text search and pages near the file point) found no page that names this sight with coordinates; nearest titles seen: 'Shahrisabz', 'Culture of Uzbekistan', 'Tourism in Uzbekistan', 'Shahrisabz Museum of History and Material Culture'. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Historic Centre of Shakhrisabz, Samarkand\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object; no English Wikipedia page with coordinates. Photon/OSM pass (2026-12-23): way 68678018 'Historic Centre of Shakhrisyabz' (leisure=park) centre 39.0553, 66.8284 is 730 m from the file point, outside the 400 m point tolerance for a landmark, and its spelling 'Shakhrisyabz' does not match 'Shakhrisabz' under the name rules; relation 15602076 'Shahrisabz' (place=city) 550 m; the file point is the whole-arc-minute 39.05, 66.8333."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/68678018",
+    "note": "OpenStreetMap way 68678018 'Shahrisabz Shahrining Tarixiy Markazi' (name:en 'Historic Centre of Shakhrisyabz', leisure=park, heritage:operator=whc, ref:whc=885, whc:criteria (iii)(iv)) is the UNESCO historic centre's polygon, centre 39.0553, 66.8303; the file point 39.05, 66.8333 lies 241 m from the polygon (outside it by 241 m; within the 400 m tolerance for a single site). Reviewed by hand: the OSM object is the Historic Centre of Shakhrisyabz (UNESCO site 885), the sight itself; the matcher refuses the name because 'Shakhrisyabz' and 'Shakhrisabz' are transliterations of the same name, and the kind leisure=park is not in the landmark table. The file point is Wikipedia's and Wikidata Q569766's whole-arc-minute point for Shahrisabz. Found by a Photon/OpenStreetMap search on 2026-12-23. Data (c) OpenStreetMap contributors, ODbL."
   },
   {
     "id": "samarkand-ishrat-khana",

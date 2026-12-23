@@ -72,9 +72,9 @@
   {
     "id": "asuncion-itaugua",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Itauguá' gives -25.3833, -57.3333, about 5 m from the file point; Wikidata Q1093634: municipality of Paraguay; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Itauguá, Asunción\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search finds relation 3710875 'Distrito de Itauguá' (boundary=administrative) centre -25.3947, -57.3533, 2.4 km from the file point, outside the 1 km tolerance; Wikipedia and Wikidata Q1093634 give the whole-arc-minute -25.3833, -57.3333. Photon/OSM pass (2026-12-23): relation 3710875 'District of Itauguá' (place=town) 2.4 km, outside the 1.0 km tolerance; no neighbourhood object named Itauguá within 1 km; the file point is the whole-arc-minute -25.3833, -57.3333."
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/3710875",
+    "note": "OpenStreetMap relation 3710875 'Distrito de Itauguá' (boundary=administrative, admin_level=6, place=town, name:en 'District of Itauguá', wikidata Q1093634) is the town's polygon; the file point -25.3833, -57.3333 lies inside it, 994 m from the boundary. The relation's label point -25.3947, -57.3533 is 2.4 km away, outside the 1.0 km tolerance, which is why the distance check refused it. Reviewed by hand: the relation is Itauguá itself (the blurb places the lace town 30 km east of Asunción) and a point-in-polygon test puts the file point inside it. Found by a plain-name Nominatim search on 2026-12-23. Data (c) OpenStreetMap contributors, ODbL."
   },
   {
     "id": "asuncion-luque",
@@ -207,6 +207,6 @@
     "checked": "2026-12-23",
     "status": "unconfirmed",
     "source": "",
-    "note": "Wikidata Q7680675 (P625, for Wikipedia 'Tamana Caves') gives 10.35, -61.1833, about 5 m from the file point; Wikidata Q7680675: cave; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Tamana Caves, Port of Spain\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object; Wikidata Q7680675 P625 (10.35, -61.1833) is a whole-arc-minute point. Photon/OSM pass (2026-12-23): no object named Tamana Caves of a fitting kind; Wikidata Q7680675 P625 is the whole-arc-minute 10.35, -61.1833."
+    "note": "Wikidata Q7680675 (P625, for Wikipedia 'Tamana Caves') gives 10.35, -61.1833, about 5 m from the file point; Wikidata Q7680675: cave; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Tamana Caves, Port of Spain\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object; Wikidata Q7680675 P625 (10.35, -61.1833) is a whole-arc-minute point. Photon/OSM pass (2026-12-23): no object named Tamana Caves of a fitting kind; Wikidata Q7680675 P625 is the whole-arc-minute 10.35, -61.1833. Re-check (2026-12-23, r27): Plain-name Nominatim and Photon searches for 'Tamana' and 'Tamana Caves' (with natural=cave_entrance) find no cave object; the Tamana settlement and Mount Tamana (node 13384555487, natural=peak, 10.4691, -61.1944) are 13.0-13.3 km north of the file point, and Wikidata Q7680675 P625 (10.35, -61.1833, precision 0.0167 deg) and English/Spanish Wikipedia repeat the whole-arc-minute point."
   }
 ]

@@ -338,9 +338,9 @@
   {
     "id": "zermatt-sunnegga",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Sunnegga Paradise ski area' (Wikipedia redirects 'Sunnegga' here) gives 45.9833, 7.75, about 5 m from the file point; Wikidata Q7640544: ski resort; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap node 8404986452 'Sunnegga' (aerialway=station) gives 46.0169, 7.7709, about 4.1 km from the file point; outside the 400 m tolerance. Value left unchanged; needs review. Re-check (2026-12-23): Plain-name Nominatim search finds node 8404986452 'Sunnegga' (aerialway=station) and the restaurant and locality nodes, all 4.1 km from the file point, outside the 400 m tolerance for a viewpoint; the file point 45.9833, 7.75 is a whole-arc-minute point. Photon/OSM pass (2026-12-23): node 8404986452 'Sunnegga' (aerialway=station) 46.0169, 7.7709 is 4.1 km from the file point, outside the 400 m tolerance; node 4338405329 'Sunnegga' (place=locality, wikidata Q1771753) 4.1 km, way 22330086 'Zermatt–Sunnegga funicular' 4.1 km; the file point 45.9833, 7.75 is the coarse P625 (precision 0.0129 deg) of Wikidata Q7640544 'Sunnegga Paradise ski area'; no second fine source places the sight, so it is left for a person."
+    "status": "corrected",
+    "source": "https://www.wikidata.org/wiki/Q1771753",
+    "note": "lat/lon 45.9833, 7.75 -> 46.0169, 7.7703. The old point is the coarse P625 of Wikidata Q7640544 'Sunnegga Paradise ski area' (precision 0.0129 deg, about +-1.4 km, whole-arc-minute 45.9833, 7.75); Wikidata Q1771753 'Sunnegga' (mountain in Switzerland) P625 gives 46.016944, 7.770306 (precision 0.000028 deg), 4.06 km north-east, and OpenStreetMap places Sunnegga there: node 4338405329 'Sunnegga' (place=locality, wikidata Q1771753) 46.0172, 7.7698, 50 m from the Wikidata point; node 632377709 'Sunnegga' (aerialway=station) 46.0174, 7.7699, 65 m; node 8404986452 'Sunnegga' (aerialway=station) 46.0169, 7.7709, 45 m; node 241069447 'Sunnegga' (amenity=restaurant) 46.0171, 7.7700, 30 m; way 217951135 'Sunnegga' (building) 46.0174, 7.7700. The sight is the sun terrace reached by funicular (the blurb says so), at the Sunnegga station, not the whole ski area. Moved to the Wikidata point. Data (c) OpenStreetMap contributors, ODbL."
   },
   {
     "id": "zermatt-unterrothorn",

@@ -985,8 +985,10 @@
     },
     "zermatt-sunnegga": {
      "coordinates": {
-      "source": "https://en.wikipedia.org/wiki/Sunnegga_Paradise_ski_area",
-      "retrieved": "2026-12-22"
+      "source": "https://www.wikidata.org/wiki/Q1771753",
+      "retrieved": "2026-12-23",
+      "previous": "https://en.wikipedia.org/wiki/Sunnegga_Paradise_ski_area",
+      "note": "moved by a reviewed correction (scripts/verify/corrections.json) on 2026-12-23: the old point was the coarse P625 of Wikidata Q7640544 'Sunnegga Paradise ski area' (precision 0.0129 deg); Wikidata Q1771753 'Sunnegga' P625 gives 46.0169, 7.7703 and OpenStreetMap's Sunnegga station, locality and restaurant nodes (4338405329, 632377709, 8404986452, 241069447) are 30-65 m from it"
      },
      "cost": {
       "source": "estimate",

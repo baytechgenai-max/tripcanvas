@@ -835,8 +835,10 @@
     },
     "abidjan-grand-bassam": {
      "coordinates": {
-      "source": "https://en.wikipedia.org/wiki/Grand-Bassam",
-      "retrieved": "2026-12-21"
+      "source": "https://nl.wikipedia.org/wiki/Grand-Bassam",
+      "retrieved": "2026-12-23",
+      "previous": "https://en.wikipedia.org/wiki/Grand-Bassam",
+      "note": "moved by a reviewed correction (scripts/verify/corrections.json) on 2026-12-23: the old point was English Wikipedia's whole-arc-minute point; Dutch Wikipedia 'Grand-Bassam' gives 5.1958, -3.7364 and OpenStreetMap node 538899295 'Quartier France' (the UNESCO component, ref:whc 1322-001, 5.1964919, -3.7367979) is 90 m from it"
      },
      "cost": {
       "source": "free public place"
@@ -874,8 +876,10 @@
     },
     "abidjan-assinie": {
      "coordinates": {
-      "source": "https://en.wikipedia.org/wiki/Assinie-Mafia",
-      "retrieved": "2026-12-21"
+      "source": "https://www.wikidata.org/wiki/Q2867185",
+      "retrieved": "2026-12-23",
+      "previous": "https://en.wikipedia.org/wiki/Assinie-Mafia",
+      "note": "moved by a reviewed correction (scripts/verify/corrections.json) on 2026-12-23: the old point was English Wikipedia's whole-arc-minute point for Assinie-Mafia; Wikidata Q2867185 P625 gives 5.1356, -3.2906 and OpenStreetMap relation 19408391 'Assinie-Mafia' (place=town, 5.1351, -3.2917) is 135 m away; the old point lies 218 m outside the commune boundary in the lagoon"
      },
      "cost": {
       "source": "free public place"
