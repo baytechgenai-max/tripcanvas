@@ -230,7 +230,7 @@ been recorded in a real host yet. [MP4](docs/screenshots/demo-clip.mp4); remake 
 `scripts/record-clip.mjs` and `scripts/cut-clip.sh`._
 
 
-The travel side is honest about its size: 189 cities and 2648 sights, of which 2606 are checked
+The travel side is honest about its size: 192 cities and 2693 sights, of which 2651 are checked
 against a source, and all 140 of its train connections timed from a published journey time; the
 rest are estimates (see [About the data](#about-the-data)).
 
@@ -241,7 +241,7 @@ rest are estimates (see [About the data](#about-the-data)).
   standard, made for hosts that support MCP Apps. So far the view has been tested in the official
   `AppBridge` in headless Chrome (see [the check](#check-your-mcp-app-in-one-command)) and run by a robot in MCP
   Inspector and Open WebUI; not yet in Claude, ChatGPT or VS Code.
-- **Zero setup.** 189 cities and 2648 points of interest ship in the repo as plain JSON. Nothing to
+- **Zero setup.** 192 cities and 2693 points of interest ship in the repo as plain JSON. Nothing to
   sign up for, nothing to rate-limit.
 - **The UI talks back.** Switch budget tier, pace or how you travel between cities (train or the
   quickest way), add or drop a day in a city, remove a stop, or filter destinations, and the view
@@ -543,7 +543,7 @@ Be aware of what this dataset is:
   bookable inventory.
 - The first version of the dataset was drafted with AI assistance. It passes automated checks and
   every coordinate sits on land, but it is **not yet verified line by line by people who know each
-  city**. Coordinates and closing days are being checked against outside sources: **2606 of 2648
+  city**. Coordinates and closing days are being checked against outside sources: **2651 of 2693
   sights (98%)** are checked so far, `npm run verification` prints the current coverage, and
   `data/verification/` holds a source per checked sight. The other sights ship as **estimates**.
 - The 20 cities added on 2026-12-21 (the Balkans, the Nordic and Baltic capitals, Berlin, Krakow,
@@ -570,6 +570,7 @@ Be aware of what this dataset is:
 - San Juan, Puerto Rico and Managua, Nicaragua were added on 2026-12-23, each the first city of its country ([data/sources/](data/sources/2026-12-23-r22-cities-americas.json), [log](logs/2026-12-23-r22-cities-americas.md)): their centres and every sight's coordinates come from OpenStreetMap objects (Overpass API), their climate from Open-Meteo ERA5, and their daily costs are anchor-city tiers scaled by the World Bank price level (San Juan from Miami at 0.897, Puerto Rico's latest published value, 2021; Managua from San Salvador at 0.774, 2024); all 30 sight prices are estimates or free public places. Caracas, Venezuela was screened and left out because the World Bank has no Venezuelan price level.
 - Luanda (Angola), Gaborone (Botswana) and Suva (Fiji), the first cities of their countries, were added on 2026-12-23 ([data/sources/](data/sources/2026-12-23-r25-cities.json), [log](logs/2026-12-23-r25-cities.md)): 15 sights each; their centres come from Wikidata P625 and every sight's coordinates from its OpenStreetMap object (Overpass API), their climate from Open-Meteo ERA5, and their daily costs are anchor-city tiers scaled by the World Bank 2024 price level (Luanda from Windhoek at 0.896, Gaborone from Cape Town at 0.932, Suva from Port Louis at 0.952); all 45 sight prices are estimates or free public places.
 - Port Moresby (Papua New Guinea), Apia (Samoa) and Antananarivo (Madagascar), the first cities of their countries, were added on 2026-12-23 ([data/sources/](data/sources/2026-12-23-r26-cities-next2.json), [log](logs/2026-12-23-r26-cities-next2.md)): 15 sights each; their centres come from Wikidata P625 and every sight's coordinates from its OpenStreetMap object (Overpass API), their climate from Open-Meteo ERA5, and their daily costs are anchor-city tiers scaled by the World Bank 2024 price level (Port Moresby from Suva at 1.726, Apia from Suva at 1.681, Antananarivo from Port Louis at 0.644); 13 of the 45 sight prices are estimates and 32 are free public places.
+- Tegucigalpa (Honduras), Yaoundé (Cameroon) and Dili (Timor-Leste), the first cities of their countries, were added on 2026-12-23 ([data/sources/](data/sources/2026-12-23-r27-cities-next3.json), [log](logs/2026-12-23-r27-cities-next3.md)): 15 sights each; their centres come from Wikidata P625 and every sight's coordinates from its OpenStreetMap object (Overpass API), their climate from Open-Meteo ERA5, and their daily costs are anchor-city tiers scaled by the World Bank 2024 price level (Tegucigalpa from San Salvador at 1.040, Yaoundé from Accra at 1.029, Dili from Bali at 1.415); 14 of the 45 sight prices are estimates and 31 are free public places.
 - Train times come from a small graph of direct services. All 140 of its links take the fastest
   regular service's time from a published source (Wikivoyage, Wikipedia or Seat61, at a recorded
   page revision or date, or, for the Swiss links no guide times, the official Swiss timetable
