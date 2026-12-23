@@ -74,5 +74,13 @@
   {
     "id": "zermatt-sunnegga",
     "why": "The old point is the coarse P625 of Wikidata Q7640544 'Sunnegga Paradise ski area' (precision 0.0129 deg); Wikidata Q1771753 'Sunnegga' P625 gives 46.016944, 7.770306 and OpenStreetMap's Sunnegga station, locality and restaurant nodes (4338405329, 632377709, 8404986452, 241069447) are 30-65 m from it and 4.06 km north-east of the old point."
+  },
+  {
+    "id": "san-jose-cr-cerro-de-la-muerte",
+    "why": "The old point is the whole-arc-minute point of English Wikipedia and Wikidata Q4391501 (9.5667, -83.75, precision 0.0167 deg), 1.55 km north-east of the summit; GeoNames 3622784 'Cerro de la Muerte' (mountain, elevation 3451 m) gives 9.55378, -83.75620 and OpenStreetMap node 3372093458 'Cerro Buenavista' (natural=peak, ele=3491) at 9.55433, -83.75650 is 70 m from it, and Spanish Wikipedia says the 3491 m massif Cerro Buena Vista is popularly called Cerro de la Muerte."
+  },
+  {
+    "id": "dhaka-sadarghat",
+    "why": "The old point is English Wikipedia's whole-arc-minute point for Port of Dhaka (23.7, 90.41), about 450 m south of the Buriganga shore in the river; Wikidata Q7397575 'Port of Dhaka' P625 gives 23.7048, 90.4111 and OpenStreetMap way 332507445 'সদরঘাট' (Sadar Ghat, amenity=ferry_terminal, centre 23.70579, 90.40929) and node 13001984428 'BIWTA Dhaka River Port, Sadarghat' (23.70589, 90.40929) are 215-221 m from the Wikidata point and about 650 m north of the old one."
   }
 ]

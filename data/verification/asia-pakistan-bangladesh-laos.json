@@ -146,12 +146,12 @@
     "source": "https://en.wikipedia.org/wiki/Armenian_Church,_Dhaka",
     "note": "Wikipedia 'Armenian Church, Dhaka' gives 23.7125, 90.4021, about 0 m from the file point; Wikidata Q4504999: church building; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
-  {
+    {
     "id": "dhaka-sadarghat",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Port of Dhaka' (Wikipedia redirects 'Sadarghat' here) gives 23.7, 90.41, about 0 m from the file point; Wikidata Q7397575: port; Wikidata P625 is 545 m from the Wikipedia point; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-22): OpenStreetMap (Nominatim search \"Sadarghat, Dhaka\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object; Wikidata Q99429850 'Sadarghat' (river port) has no coordinate, Q7397575 'Port of Dhaka' P625 (23.7048, 90.4111) is 545 m away at precision 0.0098 deg (coarse) and names the port, not the ghat. Photon/OSM pass (2026-12-23): way 332507445 'Sadar Ghat' (amenity=ferry_terminal) 660 m (a ferry terminal, never a sight); node 13001984428 'BIWTA Dhaka River Port, Sadarghat' (natural=beach) 660 m adds words and is a river port; no fitting name match within tolerance. Re-check (2026-12-23, r27): Plain-name Nominatim and Photon searches for \"Sadarghat\" and \"Sadar Ghat\" return the ferry terminal way 332507445 \"Sadar Ghat\" (amenity=ferry_terminal, 660 m; a kind never taken for a sight) and node 13001984428 \"BIWTA Dhaka River Port, Sadarghat\" (natural=beach, 23.7059, 90.4093, 660 m), the river port itself, but the sight is a single site (point tolerance 400 m; its name has no area word), so 660 m is outside tolerance. Wikidata Q99429850 \"Sadarghat\" has no coordinate and Q7397575 \"Port of Dhaka\" P625 23.7048, 90.4111 (precision 0.0098 deg, coarse) is 545 m away; the file point is the whole-arc-minute point of Port of Dhaka."
+    "status": "corrected",
+    "source": "https://www.wikidata.org/wiki/Q7397575",
+    "note": "lat/lon 23.7, 90.41 -> 23.7048, 90.4111. The old point is English Wikipedia's whole-arc-minute point for Port of Dhaka (23°42′N 90°25′E), about 450 m south of the Buriganga shore in the river. Wikidata Q7397575 'Port of Dhaka' P625 gives 23.7048, 90.4111 (545 m north; precision 0.0098 deg), and OpenStreetMap maps the ghat there: way 332507445 'সদরঘাট' (Sadar Ghat, amenity=ferry_terminal) centre 23.70579, 90.40929, 215 m east, and node 13001984428 'BIWTA Dhaka River Port, Sadarghat' (23.70589, 90.40929), 221 m east, with the piers of the launch terminal (ways 332507442-332507444, 991040931-991040940) clustered around them. The two independent sources agree on the riverbank terminal about 600 m north of the old point. Moved to the Wikidata point; the OSM Sadar Ghat terminal lies 215 m away, within the 400 m tolerance for a single site. Data (c) OpenStreetMap contributors, ODbL. Found in the r29 pass (2026-12-23)."
   },
   {
     "id": "dhaka-national-museum",

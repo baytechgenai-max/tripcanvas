@@ -104,12 +104,12 @@
     "source": "https://en.wikipedia.org/wiki/Rescate_Wildlife_Rescue_Center",
     "note": "Wikipedia 'Rescate Wildlife Rescue Center' gives 10.0123, -84.2756, about 5 m from the file point; Wikidata Q26840408: rescue, sanctuary, nonprofit organization; Wikidata P625 agrees; within the 400 m tolerance for a single site."
   },
-  {
+    {
     "id": "san-jose-cr-cerro-de-la-muerte",
     "checked": "2026-12-23",
-    "status": "unconfirmed",
-    "source": "",
-    "note": "Wikipedia 'Cerro de la Muerte' gives 9.5667, -83.75, about 5 m from the file point; Wikidata Q4391501: mountain; Wikidata P625 agrees; the source point is published to 2 decimals or whole arc-minutes (about +-500 m to 1 km), too coarse to confirm or correct this point. Value left unchanged. OpenStreetMap check (2026-12-21): OpenStreetMap (Nominatim search \"Cerro de la Muerte, San José\") found no object that names this sight with a matching kind. Re-check (2026-12-23): Plain-name Nominatim search returned no object; Wikipedia and Wikidata Q4391501 P625 (9.5667, -83.75) are whole-arc-minute points. Photon/OSM pass (2026-12-23): no natural=peak or other fitting object named Cerro de la Muerte within 12 km (only a charging station 9.4 km and relation 10323073 'Parque Nacional Tapantí - Macizo Cerro de la Muerte' boundary=national_park 12.6 km away, outside 3 km); Wikipedia and Wikidata Q4391501 P625 are the whole-arc-minute 9.5667, -83.75. Re-check (2026-12-23, r27): Plain-name Nominatim and Photon searches for 'Cerro de la Muerte' within 35 km find no natural=peak named for it (nearest: a charging station 9.4 km, the national park relation 10323073 'Parque Nacional Tapantí - Macizo Cerro de la Muerte' 12.6 km); English, Spanish, German and other Wikipedia editions and Wikidata Q4391501 all repeat the whole-arc-minute 9.5667, -83.75."
+    "status": "corrected",
+    "source": "https://www.geonames.org/3622784/cerro-de-la-muerte.html",
+    "note": "lat/lon 9.5667, -83.75 -> 9.5538, -83.7562. The old point is the whole-arc-minute point of English Wikipedia and Wikidata Q4391501 (precision 0.0167 deg), 1.55 km north-east of the summit. GeoNames 3622784 'Cerro de la Muerte' (mountain, T MT, elevation 3451 m; https://www.geonames.org/3622784/cerro-de-la-muerte.html) gives 9.55378, -83.75620, and OpenStreetMap node 3372093458 'Cerro Buenavista' (natural=peak, ele=3491) at 9.55433, -83.75650 is 70 m from it; Spanish Wikipedia 'Cerro de la Muerte' says the 3491 m massif is 'Cerro Buena Vista, también llamado popularmente Cerro de la Muerte'. Moved to the GeoNames point; the OSM summit lies 70 m away, within the 1.0 km tolerance for an area (nature). Data (c) OpenStreetMap contributors, ODbL. Found in the r29 pass (2026-12-23)."
   },
   {
     "id": "santo-domingo-zona-colonial",

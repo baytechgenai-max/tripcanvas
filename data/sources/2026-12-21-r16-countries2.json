@@ -2515,8 +2515,10 @@
     },
     "san-jose-cr-cerro-de-la-muerte": {
      "coordinates": {
-      "source": "https://en.wikipedia.org/wiki/Cerro_de_la_Muerte",
-      "retrieved": "2026-12-21"
+      "source": "https://www.geonames.org/3622784/cerro-de-la-muerte.html",
+      "retrieved": "2026-12-23",
+      "previous": "https://en.wikipedia.org/wiki/Cerro_de_la_Muerte",
+      "note": "moved by a reviewed correction (scripts/verify/corrections.json) on 2026-12-23: the old point was the whole-arc-minute point of English Wikipedia and Wikidata Q4391501 (9.5667, -83.75); GeoNames 3622784 'Cerro de la Muerte' (mountain, elevation 3451 m) gives 9.55378, -83.75620 and OpenStreetMap node 3372093458 'Cerro Buenavista' (natural=peak, ele=3491) is 70 m from it; Spanish Wikipedia says Cerro Buena Vista is popularly called Cerro de la Muerte"
      },
      "cost": {
       "source": "free public place"

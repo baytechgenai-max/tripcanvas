@@ -609,8 +609,10 @@
     },
     "dhaka-sadarghat": {
      "coordinates": {
-      "source": "https://en.wikipedia.org/wiki/Port_of_Dhaka",
-      "retrieved": "2026-12-21"
+      "source": "https://www.wikidata.org/wiki/Q7397575",
+      "retrieved": "2026-12-23",
+      "previous": "https://en.wikipedia.org/wiki/Port_of_Dhaka",
+      "note": "moved by a reviewed correction (scripts/verify/corrections.json) on 2026-12-23: the old point was English Wikipedia's whole-arc-minute point for Port of Dhaka (23.7, 90.41), in the river about 450 m south of the shore; Wikidata Q7397575 'Port of Dhaka' P625 gives 23.7048, 90.4111 and OpenStreetMap way 332507445 'সদরঘাট' (Sadar Ghat, amenity=ferry_terminal, centre 23.70579, 90.40929) is 215 m away"
      },
      "cost": {
       "source": "free public place"
