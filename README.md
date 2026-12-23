@@ -271,6 +271,11 @@ rest are estimates (see [About the data](#about-the-data)).
   fastest first: the hours on the rails, the round-trip hours (two one-way legs, a same-day return
   assumed), the change cities on the route and the top five sights of each city with their ids,
   so you can pick one.
+- **Find a sight anywhere.** Ask "where is the Louvre?" or "Sacre Coeur" and `find_sight` searches
+  every sight's name and id across all 198 cities, ignoring case and accents and tolerating small
+  typos: exact names first, then prefix and substring hits, then by city name, up to 20 matches
+  with the sight id (ready for `mustSee` or `avoid`), name, city and country. Pass `city` to narrow
+  it; with no match it suggests up to three close sights.
 - **Take it with you.** Export to your calendar (.ics: one all-day event per day, with that day's sights, times and travel in the description), as Markdown, or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons, by asking, or from the terminal with `plan ... --ics trip.ics`. From the terminal there is also a printable page for paper or PDF: `plan ... --html trip.html`. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet. To hand someone the trip itself, `plan ... --share` prints a link with the whole request in its fragment (`view.html#t=...`, no account and no stored copy) that reopens the same days, dates, budget and interests in the view; `plan --from-share <link>` plans it again in the terminal.
 - **It thinks about time.** With a start date, days are reordered so museums are not planned on the
   day they are closed; day trips start on arrival; sunrise treks and night shows keep their hour.
@@ -503,6 +508,7 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 | `export_trip` | The itinerary as Markdown, an iCalendar file with one all-day event per day (the day's sights in the description), or a map file (KML, GPX 1.1 or GeoJSON) with a pin per stop and a route per day | Text only; also behind the view's buttons |
 | `compare_trips` | Two trips side by side: cities, days, all three budget tiers (total and per person), inter-city travel (mode and hours), sights and a first-city climate note, with a table of the differences (A minus B) | Text only |
 | `day_trips` | Day trips by train from one city: every covered city within `maxHours` one way (default 2, at most 6), fastest first, with one-way and round-trip hours, the change cities on the route and the top 5 sights | Text only |
+| `find_sight` | Find a sight anywhere in the dataset by name or id (case, accents and small typos ignored), optionally narrowed to one `city`: up to 20 matches with id, name, city and country; close suggestions when nothing matches | Text only |
 
 Every tool also returns a plain-text summary, so hosts without MCP Apps support still get a useful
 answer. See [docs/EXAMPLES.md](docs/EXAMPLES.md) for real tool output.
@@ -558,6 +564,20 @@ train) and `sights` (the city's top five sights, most iconic first, with their i
 no rail links, or nothing within the limit, is an empty list with a note, not an error. The rail
 graph holds typical durations, not a timetable, so the text assumes a same-day return and says to
 check the timetable for the first and last train.
+
+`find_sight` takes `query` (a sight name or id, or part of one, 1 to 60 characters) and an optional
+`city` (a name, id or alias, resolved like any city name; a city not in the dataset is an error
+with close matches). It searches every sight's name and id across all 198 cities, ignoring case,
+accents and punctuation (`Sacre Coeur` finds "Sacre-Coeur and Montmartre" in Paris and "Sacré-Cœur
+Cathedral" in Algiers) and tolerating small typos the way `mustSee` does (`Coloseum`, `Eifel
+Tower`). Exact names and ids rank first, then the parts of a combined name, prefix and substring
+hits, then typos; ties go by city name. It returns up to 20 matches as a numbered list, each with
+the sight id, name, city and country (`1. Louvre Museum (paris-louvre), Paris, France.`), and
+`structuredContent` is `{ query, city, matches }` with `city` null when every city was searched.
+With no match the text says so and names up to three close sights (`No sight matches "Louvre
+Pyramid". Did you mean: ...?`); when the city has none, the suggestions come from the whole dataset
+and name the city. The dataset has no per-sight transit directions, so no "how to get there" hint
+is given.
 
 ## How planning works
 

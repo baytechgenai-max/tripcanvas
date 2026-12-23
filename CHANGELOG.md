@@ -36,6 +36,18 @@ First version.
   timetable for the first and last train (the graph has typical durations, not a timetable);
   `structuredContent` is `{ from, maxHours, trips }` plus `dataQuality`. Text only, read-only and
   closed-world.
+- `find_sight`: find a sight anywhere in the dataset. Takes `query` (a sight name or id, or part
+  of one, 1 to 60 characters) and optional `city` (a name, id or alias to narrow the search;
+  unknown is an error with close matches). Searches every sight's name and id across all 198
+  cities, ignoring case, accents and punctuation and tolerating small typos like `mustSee`
+  (`Sacre Coeur` finds "Sacre-Coeur and Montmartre" in Paris and "Sacré-Cœur Cathedral" in
+  Algiers; `Coloseum`, `Eifel Tower`). Exact names and ids rank first, then the parts of a
+  combined name, prefix and substring hits, then typos; ties go by city name. Returns up to 20
+  matches as a numbered list, each with the sight id, name, city and country; `structuredContent`
+  is `{ query, city, matches }` (`city` null when every city was searched) plus `dataQuality`.
+  With no match the text says `No sight matches "..."` and names up to 3 close suggestions (from
+  the city searched, or from the whole dataset labelled with the city). No transit hint: the
+  dataset has no per-sight directions. Text only, read-only and closed-world.
 - `explore_destinations` answers "what can I reach from here by train?": `fromCity` (resolved like
   any city name, id or alias) keeps only the cities on that city's rail graph, and `maxHours`
   (0.5 to 48, door to door: rail time plus the 30-minute station allowance) limits them. Results

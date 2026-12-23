@@ -228,9 +228,9 @@ const sightKeyCache = new WeakMap<Poi, string[]>();
 /**
  * A sight's keys for matching: its id (spaces for hyphens, so "rome colosseum" works), its name,
  * and the parts of a combined name, so "Colosseum" finds "Colosseum and Roman Forum" and
- * "Golden Pavilion" finds "Kinkaku-ji (Golden Pavilion)".
+ * "Golden Pavilion" finds "Kinkaku-ji (Golden Pavilion)". Also used by find_sight (findsight.ts).
  */
-function sightKeys(p: Poi): string[] {
+export function sightKeys(p: Poi): string[] {
   let keys = sightKeyCache.get(p);
   if (!keys) {
     const full = [p.id.replace(/-/g, ' '), p.name].map(norm).filter(Boolean);

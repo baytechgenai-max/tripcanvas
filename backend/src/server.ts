@@ -6,6 +6,7 @@ import { allDestinations, viewHtmlPath } from './data.js';
 import { compareSummary, compareTrips } from './engine/compare.js';
 import { DAY_TRIP_DEFAULT_HOURS, DAY_TRIP_MAX_HOURS, dayTrips, dayTripsSummary } from './engine/daytrips.js';
 import { EXPORT_FORMATS, type ExportFormat, exportTrip } from './engine/export.js';
+import { FIND_SIGHT_QUERY_MAX, findSight, findSightSummary } from './engine/findsight.js';
 import { MAX_AVOID, MAX_CITIES, MAX_DAYS, MAX_MUST_SEE, MAX_ORDER_DAY_STOPS, MAX_ORDER_STOPS, MAX_TRAVELERS, MAX_TRAVELLERS, PlanError, planTrip } from './engine/planner.js';
 import { clip } from './engine/echo.js';
 import { DATA_QUALITY, DISCLAIMER, trainTimesNote, tripDataQuality } from './engine/provenance.js';
@@ -183,6 +184,17 @@ const dayTripsInput = z.object({
     .describe(
       `Longest one-way train time in hours, 0.5 to ${DAY_TRIP_MAX_HOURS} (default ${DAY_TRIP_DEFAULT_HOURS}). Round-trip hours in the answer are twice the one-way time.`,
     ),
+});
+
+const findSightInput = z.object({
+  query: z
+    .string()
+    .min(1, { error: 'give a sight name or id to search for, for example Louvre' })
+    .max(FIND_SIGHT_QUERY_MAX, { error: `at most ${FIND_SIGHT_QUERY_MAX} characters` })
+    .describe('A sight name or id, or part of one, 1 to 60 characters, for example Louvre, Sacre Coeur or Colosseum.'),
+  city: short()
+    .optional()
+    .describe('Narrow the search to one city, as a name, id or alias, for example Paris. Omit to search every city.'),
 });
 
 
@@ -451,6 +463,24 @@ export function createServer(options: ServerOptions = {}): McpServer {
     guarded(({ city, maxHours }: { city: string; maxHours?: number }) => {
       const result = dayTrips({ city, maxHours });
       return { content: [{ type: 'text' as const, text: dayTripsSummary(result) }], structuredContent: asStructured(result) };
+    }),
+  );
+
+  server.registerTool(
+    'find_sight',
+    {
+      title: 'Find a sight',
+      description:
+        'Find a sight anywhere in the dataset by name or id, across all 198 cities. Case, accents and punctuation are ignored and small typos are tolerated; exact names and ids come first, then prefix and substring hits, then by city name. Returns up to 20 matches, each with the sight id (for mustSee or avoid), name, city and country; an optional city narrows the search to one city. With no match the text names up to 3 close suggestions.',
+      inputSchema: findSightInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    guarded(({ query, city }: { query: string; city?: string }) => {
+      const result = findSight({ query, city });
+      return {
+        content: [{ type: 'text' as const, text: findSightSummary(result) }],
+        structuredContent: asStructured({ query: result.query, city: result.city, matches: result.matches }),
+      };
     }),
   );
 

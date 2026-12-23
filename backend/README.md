@@ -1,9 +1,9 @@
 # tripcanvas-mcp
 
 Plan trips on a live globe inside your AI chat. A travel MCP App built on
-[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): six tools plan an itinerary,
-explore destinations, look up a city, export to a calendar, compare two trips side by side and
-list day trips by train, plus an interactive globe view for hosts
+[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): seven tools plan an itinerary,
+explore destinations, look up a city, export to a calendar, compare two trips side by side,
+list day trips by train and find a sight anywhere in the dataset, plus an interactive globe view for hosts
 that support MCP Apps. So far the view has been tested in the official `AppBridge` in headless Chrome,
 not yet in a real chat host.
 
@@ -74,6 +74,7 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup`
 | `export_trip` | Markdown, iCalendar, KML, GPX or GeoJSON output |
 | `compare_trips` | Two `plan_trip` requests side by side: cities, days, the three budget tiers (total and per person), inter-city travel (mode and hours), sights and a first-city climate note, with a text table of the differences (A minus B) |
 | `day_trips` | Day trips by train from one city within `maxHours` one way (default 2, at most 6), fastest first: one-way and round-trip hours, the change cities on the route and the top 5 sights of each city |
+| `find_sight` | Find a sight anywhere in the dataset by name or id (case, accents and small typos ignored), optionally narrowed to one `city`: up to 20 matches with id, name, city and country; close suggestions when nothing matches |
 
 `compare_trips` takes `a` and `b`, both `plan_trip` requests, and returns the same numbers
 `plan_trip` gives for each (differences are A minus B). A plan error names the side that failed.
@@ -85,6 +86,15 @@ return assumed), the change cities on the route (`route`, empty for a direct tra
 sights with their ids. An unknown city is an error with close matches; a city with no rail links
 is an empty list with a note. The graph is not a timetable, so the text says to check the
 timetable for the first and last train.
+
+`find_sight` takes `query` (a sight name or id, 1 to 60 characters) and optional `city` (a name,
+id or alias; unknown is an error with close matches) and searches every sight's name and id in
+all 198 cities. Case, accents and punctuation are ignored and small typos are tolerated like
+`mustSee`; exact names and ids come first, then the parts of a combined name, prefix and substring
+hits, then typos, ties by city name. Up to 20 matches come back as a numbered list with the sight
+id, name, city and country; `structuredContent` is `{ query, city, matches }` (`city` is null when
+every city was searched). With no match the text names up to 3 close sights (from the city
+searched, or from the whole dataset labelled with the city when the city has none).
 
 Costs and times are planning estimates from an offline dataset, not live prices. `plan_trip` and
 `export_trip` take `travellers` (a whole number from 1 to 6) for the party the budget is priced

@@ -322,3 +322,13 @@ Day trips by train from Florence, within 3 h one way, fastest first. Round-trip 
 ```
 
 The same figures are in `structuredContent` (`from`, `maxHours`, `trips`: `city`, `country`, `hours`, `roundTripHours`, `route` with the change cities, empty for a direct train, and `sights` as `{ id, name }`). Round-trip hours are twice the one-way time: a day trip goes out and comes back the same day. The rail graph times typical services, not a timetable, so check the timetable for the first and last train back.
+
+## `find_sight`: find "Sacre Coeur" across every city
+
+```
+Sights matching "Sacre Coeur" (2):
+1. Sacre-Coeur and Montmartre (paris-sacre-coeur-montmartre), Paris, France.
+2. Sacré-Cœur Cathedral (algiers-sacre-coeur), Algiers, Algeria.
+```
+
+The same matches are in `structuredContent` (`query`, `city`, `matches`: `id`, `name`, `city`, `country`). Case, accents and punctuation are ignored and small typos are tolerated; exact names come first, then prefix and substring hits, then by city name. Pass `city` to narrow the search to one city. With no match the text names up to 3 close suggestions instead (`No sight matches "Louvre Pyramid". Did you mean: ...?`).

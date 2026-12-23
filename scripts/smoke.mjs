@@ -61,12 +61,12 @@ try {
   const { tools } = await request('tools/list', {});
   const names = tools.map((t) => t.name).sort();
   console.log(`tools: ${names.join(', ')}`);
-  assert.deepEqual(names, ['compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'get_destination', 'plan_trip']);
+  assert.deepEqual(names, ['compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'get_destination', 'plan_trip']);
   for (const name of ['plan_trip', 'explore_destinations']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool._meta?.ui?.resourceUri, VIEW, `${name} must point at the view`);
   }
-  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips']) {
+  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool.inputSchema?.type, 'object');
     assert.equal(tool.annotations?.readOnlyHint, true, `${name} should be read-only`);
@@ -129,6 +129,20 @@ try {
   assert.equal(badDayTrip.isError, true, 'an unknown start city should be a tool error');
   assert.match(badDayTrip.content[0].text, /^Not in the TripCanvas dataset yet: Atlantis\. Did you mean: Athens/);
   console.log(`day_trips: from ${dayTrips.structuredContent.from}, ${dayTrips.structuredContent.trips.map((t) => `${t.city} ${t.roundTripHours} h round trip`).join('; ')}`);
+
+  const findSight = await request('tools/call', { name: 'find_sight', arguments: { query: 'Sacre Coeur' } });
+  assert.ok(!findSight.isError, findSight.content?.[0]?.text);
+  assert.deepEqual(findSight.structuredContent.matches.map((m) => m.id), ['paris-sacre-coeur-montmartre', 'algiers-sacre-coeur']);
+  assert.equal(findSight.structuredContent.city, null);
+  assert.match(findSight.content[0].text, /^Sights matching "Sacre Coeur" \(2\):\n1\. Sacre-Coeur and Montmartre \(paris-sacre-coeur-montmartre\), Paris, France\./);
+  const narrowed = await request('tools/call', { name: 'find_sight', arguments: { query: 'sacred heart', city: 'Sarajevo' } });
+  assert.ok(!narrowed.isError, narrowed.content?.[0]?.text);
+  assert.equal(narrowed.structuredContent.city, 'Sarajevo');
+  assert.deepEqual(narrowed.structuredContent.matches.map((m) => m.id), ['sarajevo-sacred-heart-cathedral']);
+  const noSight = await request('tools/call', { name: 'find_sight', arguments: { query: 'xyzzy' } });
+  assert.ok(!noSight.isError, 'no match is not an error');
+  assert.match(noSight.content[0].text, /^No sight matches "xyzzy"\. /);
+  console.log(`find_sight: Sacre Coeur -> ${findSight.structuredContent.matches.map((m) => `${m.name} (${m.city})`).join('; ')}; Sarajevo -> ${narrowed.structuredContent.matches.length}`);
 
   // Country names and everyday interest words work on the built server too.
   const country = await request('tools/call', {
@@ -312,7 +326,7 @@ try {
     // The client opens its server stream in the background after the handshake: give it a moment.
     await new Promise((r) => setTimeout(r, 300));
     await client.close();
-    assert.equal(listed.tools.length, 6, 'the SDK client should list six tools');
+    assert.equal(listed.tools.length, 7, 'the SDK client should list seven tools');
     assert.ok(!called.isError, 'the SDK client tool call failed');
     assert.deepEqual(errors, [], 'the SDK client reported errors');
     // fetch() silently drops a custom Host header, so the check goes through node:http.
