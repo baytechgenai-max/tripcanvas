@@ -230,7 +230,7 @@ been recorded in a real host yet. [MP4](docs/screenshots/demo-clip.mp4); remake 
 `scripts/record-clip.mjs` and `scripts/cut-clip.sh`._
 
 
-The travel side is honest about its size: 195 cities and 2738 sights, of which 2696 are checked
+The travel side is honest about its size: 195 cities and 2738 sights, of which 2721 are checked
 against a source, and all 140 of its train connections timed from a published journey time; the
 rest are estimates (see [About the data](#about-the-data)).
 
