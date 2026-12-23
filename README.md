@@ -277,7 +277,7 @@ rest are estimates (see [About the data](#about-the-data)).
   and share of the total, largest first, the total for each city and what the same trip costs
   in the other two tiers. Pass `tier` (`budget`, `mid` or `luxury`) to override the tier
   `plan_trip` would pick from `style`, `budgetUSD` or its mid default.
-- **Take it with you.** Export to your calendar (.ics: one all-day event per day, with that day's sights, times and travel in the description), as Markdown, or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons, by asking, or from the terminal with `plan ... --ics trip.ics`. From the terminal there is also a printable page for paper or PDF: `plan ... --html trip.html`. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet.
+- **Take it with you.** Export to your calendar (.ics: one all-day event per day, with that day's sights, times and travel in the description), as Markdown, as a CSV spreadsheet (one row per stop: day, date, city, country, start and end time, sight id, name, category, mustSee; RFC 4180 quoting), or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons, by asking, or from the terminal with `plan ... --ics trip.ics` or `plan ... --csv trip.csv`. From the terminal there is also a printable page for paper or PDF: `plan ... --html trip.html`. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet.
 - **Compare two options.** Ask for two trips side by side — "Kyoto and Osaka for 6 days, or
   Lisbon and Porto for 5?" — and `compare_trips` plans both and puts them in one table: cities,
   days, all three budget tiers (total and per person), inter-city travel (mode and hours), sights
@@ -299,6 +299,7 @@ rest are estimates (see [About the data](#about-the-data)).
   two cities — the train hours from here. Up to 15 sights by default (at most 50); the city's own
   sights are left out, and nothing in range is a plain message, not an error.
 - **Take it with you.** Export to your calendar (.ics: one all-day event per day, with that day's sights, times and travel in the description), as Markdown, or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons, by asking, or from the terminal with `plan ... --ics trip.ics`. From the terminal there is also a printable page for paper or PDF: `plan ... --html trip.html`. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet. To hand someone the trip itself, `plan ... --share` prints a link with the whole request in its fragment (`view.html#t=...`, no account and no stored copy) that reopens the same days, dates, budget and interests in the view; `plan --from-share <link>` plans it again in the terminal.
+- **Take it with you.** Export to your calendar (.ics: one all-day event per day, with that day's sights, times and travel in the description), as Markdown, as a CSV spreadsheet (one row per stop: day, date, city, country, start and end time, sight id, name, category, mustSee; RFC 4180 quoting), or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons, by asking, or from the terminal with `plan ... --ics trip.ics` or `plan ... --csv trip.csv`. From the terminal there is also a printable page for paper or PDF: `plan ... --html trip.html`. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet. To hand someone the trip itself, `plan ... --share` prints a link with the whole request in its fragment (`view.html#t=...`, no account and no stored copy) that reopens the same days, dates, budget and interests in the view; `plan --from-share <link>` plans it again in the terminal.
 - **It thinks about time.** With a start date, days are reordered so museums are not planned on the
   day they are closed; day trips start on arrival; sunrise treks and night shows keep their hour.
 - **Small and testable.** The view is one 358 kB HTML file (105 kB gzipped), the server bundle is
@@ -378,27 +379,33 @@ the npm release. Use the `node .../backend/dist/index.js` line above.
 ### From the terminal (no chat client needed)
 
 The same engine runs as a one-shot `plan` command: `--ics <file>` writes the trip as an iCalendar
-file you can import into any calendar app, `--html <file>` writes a single self-contained
+file you can import into any calendar app, `--csv <file>` writes it as a CSV spreadsheet (one row
+per stop) for Excel, Google Sheets or Numbers, `--html <file>` writes a single self-contained
 printable HTML page, and `--share` prints a link that reopens the same trip in the view:
 
 ```bash
 node backend/dist/index.js plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --ics kyoto.ics
+node backend/dist/index.js plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --csv kyoto.csv
 node backend/dist/index.js plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --html kyoto.html
 node backend/dist/index.js plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --share
 node backend/dist/index.js plan --from-share "https://tripcanvas-30u.pages.dev/view.html#t=..."
 node backend/dist/index.js plan Lisbon --days 4 --start-date 2027-05-10 --interests food --budget 2000
 node backend/dist/index.js plan Tokyo --days 3 --ics - > tokyo.ics
+node backend/dist/index.js plan Tokyo --days 3 --csv - > tokyo.csv
 node backend/dist/index.js plan --help
 ```
 
 It prints the Markdown itinerary (the same text `export_trip` returns) to stdout; the calendar is
 written to the file named after `--ics` (or to stdout with `--ics -`), one all-day event per day,
-dated from `--start-date` (required for a calendar). The printable page from `--html <file>` (or
+dated from `--start-date` (required for a calendar). The CSV written by `--csv <file>` (or printed
+with `--csv -`) is the same file `export_trip` returns for `format: "csv"`: a header row and one
+row per stop in visit order, RFC 4180 quoting for commas, quotes and line breaks, CRLF row
+endings, and a blank date column when there is no start date. The printable page from `--html <file>` (or
 stdout with `--html -`) is one HTML file with no scripts and no external resources, the CSS inline
 and a light print stylesheet: one section per day with the city, the day's sights and their times
 and the journey between cities, plus the cost summary, the tips and the data-quality notes. It
 needs no start date, reads no clock (the same trip always gives the same bytes) and escapes every
-string from the trip or the caller. `--ics` and `--html` can be used together; at most one can go
+string from the trip or the caller. `--ics`, `--csv` and `--html` can be used together; at most one can go
 to stdout. Other flags: `--destinations` (or the cities as arguments), `--days`, `--start-date`,
 `--travelers`, `--style`, `--budget`, `--pace`, `--interests`, `--travel-mode`, `--month`, `--json`.
 
@@ -527,7 +534,7 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 | `plan_trip` | Day-by-day itinerary, route between cities and a budget in three tiers | Globe, itinerary, budget |
 | `explore_destinations` | Ranks destinations by month, interests, region and daily cost; with `fromCity` and `maxHours`, the cities reachable by train from there, fastest first | Globe with pins, cards and filters |
 | `get_destination` | Full details for one city: climate, costs, sights, tips | Text only |
-| `export_trip` | The itinerary as Markdown, an iCalendar file with one all-day event per day (the day's sights in the description), or a map file (KML, GPX 1.1 or GeoJSON) with a pin per stop and a route per day | Text only; also behind the view's buttons |
+| `export_trip` | The itinerary as Markdown, a CSV spreadsheet (a header row and one row per stop: day, date, city, country, start and end time, sight id, name, category, mustSee; RFC 4180 quoting, CRLF), an iCalendar file with one all-day event per day (the day's sights in the description), or a map file (KML, GPX 1.1 or GeoJSON) with a pin per stop and a route per day | Text only; also behind the view's buttons |
 | `compare_trips` | Two trips side by side: cities, days, all three budget tiers (total and per person), inter-city travel (mode and hours), sights and a first-city climate note, with a table of the differences (A minus B) | Text only |
 | `day_trips` | Day trips by train from one city: every covered city within `maxHours` one way (default 2, at most 6), fastest first, with one-way and round-trip hours, the change cities on the route and the top 5 sights | Text only |
 | `find_sight` | Find a sight anywhere in the dataset by name or id (case, accents and small typos ignored), optionally narrowed to one `city`: up to 20 matches with id, name, city and country; close suggestions when nothing matches | Text only |

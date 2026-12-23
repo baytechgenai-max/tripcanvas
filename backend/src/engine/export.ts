@@ -5,8 +5,8 @@ import { DISCLAIMER, trainTimesNote } from './provenance.js';
 
 export { tripToGeoJson, tripToGpx, tripToKml } from './maps.js';
 
-/** Every format `export_trip` writes: documents (markdown), a calendar (ics) and maps (kml, gpx, geojson). */
-export const EXPORT_FORMATS = ['markdown', 'ics', 'kml', 'gpx', 'geojson'] as const;
+/** Every format `export_trip` writes: documents (markdown, csv), a calendar (ics) and maps (kml, gpx, geojson). */
+export const EXPORT_FORMATS = ['markdown', 'ics', 'kml', 'gpx', 'geojson', 'csv'] as const;
 export type ExportFormat = (typeof EXPORT_FORMATS)[number];
 
 export interface ExportFile {
@@ -385,11 +385,61 @@ export function tripToHtml(t: Trip): string {
   return out.join('\n');
 }
 
+// ---------- CSV (RFC 4180) ----------
+
+/** The CSV header row: one column per stop field, in this order. */
+export const CSV_COLUMNS = ['day', 'date', 'city', 'country', 'start time', 'end time', 'sight id', 'sight name', 'category', 'mustSee'] as const;
+
+/**
+ * One CSV field (RFC 4180 section 2.6): a field with a comma, a double quote or a line break is
+ * wrapped in double quotes and its own quotes are doubled. Line breaks inside a field are written
+ * as CRLF like the row separators (so the file is CRLF throughout), and control characters the
+ * format does not allow are dropped, as in the calendar export.
+ */
+function csvField(value: string): string {
+  const clean = value.replace(/\r\n|\r|\n/g, '\r\n').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, '');
+  return /[",\r\n]/.test(clean) ? `"${clean.replace(/"/g, '""')}"` : clean;
+}
+
+/**
+ * The itinerary as CSV (RFC 4180): a header row and one row per stop in visit order, with day,
+ * date (the day's date when the trip has a startDate, otherwise blank), city, country, start and
+ * end time, sight id, sight name, category and mustSee (true or false). Strictly tabular: no
+ * summary row and no trailing notes, CRLF row endings, and every field quoted only when it needs
+ * to be. A trip with no stops gives the header row alone; `exportTrip` refuses it with a message.
+ */
+export function tripToCsv(t: Trip): string {
+  const rows: string[][] = [[...CSV_COLUMNS]];
+  for (const d of t.days) {
+    const country = t.cities.find((c) => c.id === d.destinationId)?.country ?? '';
+    const date = d.date ?? (t.startDate ? addDays(t.startDate, d.day - 1) : '');
+    for (const s of d.stops) {
+      rows.push([
+        String(d.day),
+        date,
+        d.city,
+        country,
+        s.start,
+        s.end,
+        s.poiId,
+        s.name,
+        s.category,
+        s.mustSee ? 'true' : 'false',
+      ]);
+    }
+  }
+  return `${rows.map((r) => r.map(csvField).join(',')).join('\r\n')}\r\n`;
+}
+
 export function exportTrip(t: Trip, format: ExportFormat): ExportFile {
   // Map files need no dates: they are places and an order, so they work for a trip with no start date.
   if (format === 'kml') return { filename: `${slug(t.title)}.kml`, mimeType: 'application/vnd.google-earth.kml+xml', text: tripToKml(t) };
   if (format === 'gpx') return { filename: `${slug(t.title)}.gpx`, mimeType: 'application/gpx+xml', text: tripToGpx(t) };
   if (format === 'geojson') return { filename: `${slug(t.title)}.geojson`, mimeType: 'application/geo+json', text: tripToGeoJson(t) };
+  if (format === 'csv') {
+    if (!t.days.some((d) => d.stops.length)) throw new PlanError('This trip has no stops to export as CSV.');
+    return { filename: `${slug(t.title)}.csv`, mimeType: 'text/csv', text: tripToCsv(t) };
+  }
   if (format === 'ics') {
     if (!t.startDate) throw new PlanError('A calendar export needs a start date. Pass startDate as YYYY-MM-DD.');
     return { filename: `${slug(t.title)}.ics`, mimeType: 'text/calendar', text: tripToIcs(t) };

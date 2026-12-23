@@ -37,7 +37,8 @@
 // list gained that one tool, no answer did; and again for round 35's `nearby_sights` tool: only
 // the tools list gained that one tool, no answer did). Refresh it then with:
 //   UPDATE_SNAPSHOTS=1 node --import tsx --test backend/test/live-off.test.ts
-// and check in the diff that nothing live leaked in.
+// and check in the diff that nothing live leaked in. Refreshed again for round 35's CSV export
+// format: only the export_trip description and its format enum changed, no answer did.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

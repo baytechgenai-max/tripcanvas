@@ -2,7 +2,7 @@
 
 Plan trips on a live globe inside your AI chat. A travel MCP App built on
 [MCP Apps](https://github.com/modelcontextprotocol/ext-apps): eleven tools plan an itinerary,
-explore destinations, look up a city, export to a calendar, compare two trips side by side,
+explore destinations, look up a city, export to a calendar, a CSV spreadsheet or a map, compare two trips side by side,
 list day trips by train, find a sight anywhere in the dataset, list the sights near a city,
 build a packing list from the trip's climate, rank the best months to go and break down a trip's
 budget, plus an interactive globe view for hosts
@@ -22,11 +22,12 @@ node /absolute/path/to/tripcanvas/backend/dist/index.js            # stdio, for 
 node /absolute/path/to/tripcanvas/backend/dist/index.js --http     # Streamable HTTP on 127.0.0.1:3001/mcp
 ```
 
-Plan a trip from the terminal, with no chat client, and write it as an iCalendar file or a
-printable HTML page, or get a link that reopens it in the view:
+Plan a trip from the terminal, with no chat client, and write it as an iCalendar file, a CSV
+spreadsheet or a printable HTML page, or get a link that reopens it in the view:
 
 ```bash
 node /absolute/path/to/tripcanvas/backend/dist/index.js plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --ics kyoto.ics
+node /absolute/path/to/tripcanvas/backend/dist/index.js plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --csv kyoto.csv
 node /absolute/path/to/tripcanvas/backend/dist/index.js plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --html kyoto.html
 node /absolute/path/to/tripcanvas/backend/dist/index.js plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --share
 node /absolute/path/to/tripcanvas/backend/dist/index.js plan --from-share "https://tripcanvas-30u.pages.dev/view.html#t=..."
@@ -35,6 +36,10 @@ node /absolute/path/to/tripcanvas/backend/dist/index.js plan --help
 
 It prints the Markdown itinerary to stdout and, with `--ics <file>`, writes one all-day VEVENT per
 day (or prints the calendar to stdout with `--ics -`); a calendar needs `--start-date`. With
+`--csv <file>` it writes the trip as a CSV spreadsheet (or prints it to stdout with `--csv -`): a
+header row and one row per stop (day, date, city, country, start time, end time, sight id, sight
+name, category, mustSee), RFC 4180 quoting for commas, quotes and line breaks, CRLF row endings,
+and a blank date column without `--start-date`. With
 `--html <file>` it also writes a self-contained printable page (or prints it to stdout with
 `--html -`): no scripts, no external resources, CSS inline with a print stylesheet, every string
 HTML-escaped, one section per day with its sights, times, journey and the cost summary, plus the
@@ -73,7 +78,7 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup`
 | `plan_trip` | Day-by-day itinerary with route, timings, opening-day awareness and a three-tier budget |
 | `explore_destinations` | Rank cities by month, interests, region and daily cost; with `fromCity` and `maxHours`, the cities reachable by train from there, fastest first |
 | `get_destination` | Details for one city: climate, costs, sights, tips |
-| `export_trip` | Markdown, iCalendar, KML, GPX or GeoJSON output |
+| `export_trip` | Markdown, CSV (one row per stop), iCalendar, KML, GPX or GeoJSON output |
 | `compare_trips` | Two `plan_trip` requests side by side: cities, days, the three budget tiers (total and per person), inter-city travel (mode and hours), sights and a first-city climate note, with a text table of the differences (A minus B) |
 | `day_trips` | Day trips by train from one city within `maxHours` one way (default 2, at most 6), fastest first: one-way and round-trip hours, the change cities on the route and the top 5 sights of each city |
 | `find_sight` | Find a sight anywhere in the dataset by name or id (case, accents and small typos ignored), optionally narrowed to one `city`: up to 20 matches with id, name, city and country; close suggestions when nothing matches |

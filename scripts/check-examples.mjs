@@ -20,6 +20,7 @@ const examples = [
   { name: 'export_trip', arguments: { destinations: ['Kyoto'], days: 2, startDate: '2027-04-12', format: 'kml' }, lines: 24 },
   { name: 'export_trip', arguments: { destinations: ['Kyoto'], days: 2, startDate: '2027-04-12', format: 'gpx' }, lines: 8 },
   { name: 'export_trip', arguments: { destinations: ['Kyoto'], days: 2, startDate: '2027-04-12', format: 'geojson' }, lines: 19 },
+  { name: 'export_trip', arguments: { destinations: ['Kyoto'], days: 2, startDate: '2027-04-12', format: 'csv' }, lines: 9 },
   { name: 'get_destination', arguments: { name: 'Kyoto' }, lines: 8 },
   { name: 'compare_trips', arguments: { a: { destinations: ['Tokyo', 'Kyoto'], days: 6, month: 4 }, b: { destinations: ['Lisbon', 'Porto'], days: 5, month: 5 } }, lines: 18 },
   { name: 'day_trips', arguments: { city: 'Florence', maxHours: 3 }, lines: 5 },
@@ -66,7 +67,7 @@ try {
     const result = await request('tools/call', { name: ex.name, arguments: ex.arguments });
     if (result.isError) throw new Error(`${ex.name} returned an error: ${result.content[0].text}`);
     const lines = result.content[0].text
-      .split('\n')
+      .split(/\r?\n/)
       .filter((l) => l.trim() && !l.startsWith('Costs and times') && !l.startsWith('_Costs and times'))
       .slice(0, ex.lines);
     const missing = lines.filter((l) => !doc.includes(l));
@@ -88,6 +89,17 @@ child.kill();
   const lines = cli.stdout.split('\r\n').slice(0, 15);
   const missing = lines.filter((l) => l && !doc.includes(l));
   console.log(`${missing.length ? 'STALE' : 'ok   '} plan --ics -: ${lines.length} lines checked${missing.length ? `, ${missing.length} not on the page` : ''}`);
+  for (const l of missing) console.log(`        ${l.slice(0, 160)}`);
+  stale += missing.length;
+}
+
+// The CSV: `plan ... --csv -` prints the same spreadsheet to stdout. Rows end in CRLF.
+{
+  const cli = spawnSync(process.execPath, [join(root, 'backend', 'dist', 'index.js'), 'plan', 'Kyoto', '--days', '2', '--start-date', '2027-04-12', '--csv', '-'], { encoding: 'utf8' });
+  if (cli.status !== 0) throw new Error(`plan --csv - exited ${cli.status}: ${cli.stderr}`);
+  const lines = cli.stdout.split('\r\n').slice(0, 10);
+  const missing = lines.filter((l) => l && !doc.includes(l));
+  console.log(`${missing.length ? 'STALE' : 'ok   '} plan --csv -: ${lines.length} lines checked${missing.length ? `, ${missing.length} not on the page` : ''}`);
   for (const l of missing) console.log(`        ${l.slice(0, 160)}`);
   stale += missing.length;
 }

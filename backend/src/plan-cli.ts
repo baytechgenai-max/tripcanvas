@@ -1,9 +1,9 @@
 // `tripcanvas-mcp plan ...` (index.ts hands over before the server starts): plan a trip from the
 // terminal with the same engine and dataset as the MCP tools, print the Markdown itinerary,
-// optionally write the iCalendar file (`--ics <file>`) to import into any calendar app or the
-// printable HTML page (`--html <file>`), and print a share link (`--share`) that reopens the same
-// trip in the view; `--from-share <token>` plans from such a link instead of flags. The terminal is
-// wired in index.ts; tests pass their own io.
+// optionally write the iCalendar file (`--ics <file>`) to import into any calendar app, the CSV
+// spreadsheet (`--csv <file>`, one row per stop) or the printable HTML page (`--html <file>`), and
+// print a share link (`--share`) that reopens the same trip in the view; `--from-share <token>`
+// plans from such a link instead of flags. The terminal is wired in index.ts; tests pass their own io.
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { exportTrip, tripToHtml, tripToIcs, tripToMarkdown } from './engine/export.js';
@@ -27,6 +27,7 @@ Options:
   --travel-mode <mode>   auto or train
   --month <1-12>         Travel month when no start date is known
   --ics <file>           Also write the trip as an iCalendar (.ics) file; "-" prints the calendar instead of Markdown
+  --csv <file>           Also write the trip as a CSV spreadsheet (one row per stop); "-" prints the CSV instead of Markdown
   --html <file>          Also write the trip as a self-contained printable HTML page; "-" prints the page instead of Markdown
   --share                Print a share link (view.html#t=...) for this trip instead of the itinerary
   --base <url>           Base for the share link (default: https://tripcanvas-30u.pages.dev/)
@@ -36,6 +37,7 @@ Options:
 
 Examples:
   tripcanvas-mcp plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --ics kyoto.ics
+  tripcanvas-mcp plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --csv kyoto.csv
   tripcanvas-mcp plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --html kyoto.html
   tripcanvas-mcp plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --share
   tripcanvas-mcp plan --from-share <token>
@@ -46,6 +48,8 @@ export interface PlanCliOptions {
   input: PlanInput;
   /** Where to write the calendar: a file path, or '-' for stdout. */
   ics?: string;
+  /** Where to write the CSV spreadsheet: a file path, or '-' for stdout. */
+  csv?: string;
   /** Where to write the printable HTML page: a file path, or '-' for stdout. */
   html?: string;
   /** Print the share link instead of the itinerary. */
@@ -86,6 +90,7 @@ const VALUE_FLAGS = new Set([
   '--travel-mode',
   '--month',
   '--ics',
+  '--csv',
   '--html',
   '--base',
   '--from-share',
@@ -187,6 +192,9 @@ export function parsePlanArgs(args: string[]): PlanCliOptions | { help: true } {
       case '--ics':
         opts.ics = value;
         break;
+      case '--csv':
+        opts.csv = value;
+        break;
       case '--html':
         opts.html = value;
         break;
@@ -202,7 +210,15 @@ export function parsePlanArgs(args: string[]): PlanCliOptions | { help: true } {
         break;
     }
   }
-  if (opts.ics === '-' && opts.html === '-') throw new UsageError('--ics - and --html - cannot both print to stdout; send one to a file');
+  const toStdout = [
+    opts.ics === '-' ? '--ics' : null,
+    opts.html === '-' ? '--html' : null,
+    opts.csv === '-' ? '--csv' : null,
+  ].filter((f): f is string => f !== null);
+  if (toStdout.length > 1) {
+    const names = toStdout.map((f) => `${f} -`);
+    throw new UsageError(`${names.slice(0, -1).join(' and ')} and ${names[names.length - 1]} cannot both print to stdout; send one to a file`);
+  }
   if (opts.fromShare !== undefined) {
     // The token is the whole request: cities or planning flags beside it could only be ignored,
     // so they are refused rather than silently overridden.
@@ -214,7 +230,7 @@ export function parsePlanArgs(args: string[]): PlanCliOptions | { help: true } {
     opts.input.destinations = destinations;
   }
   if (opts.base !== undefined && !opts.share) throw new UsageError('--base only applies to a share link; add --share');
-  if (opts.share && (opts.json || opts.ics === '-' || opts.html === '-')) {
+  if (opts.share && (opts.json || opts.ics === '-' || opts.html === '-' || opts.csv === '-')) {
     throw new UsageError('--share prints the link to stdout; leave out --json, --ics - and --html -');
   }
   return opts;
@@ -252,6 +268,7 @@ export function planMain(args: string[], io: PlanCliIo = realPlanIo()): number {
   }
   let trip;
   let ics: string | undefined;
+  let csv: string | undefined;
   let html: string | undefined;
   let link: string | undefined;
   try {
@@ -259,6 +276,8 @@ export function planMain(args: string[], io: PlanCliIo = realPlanIo()): number {
     // exportTrip checks the start date the same way the export_trip tool does.
     if (parsed.ics && parsed.ics !== '-') ics = exportTrip(trip, 'ics').text;
     if (parsed.ics === '-') ics = tripToIcs(trip);
+    // CSV needs no start date; exportTrip also refuses a trip with no stops (the tool's message).
+    if (parsed.csv) csv = exportTrip(trip, 'csv').text;
     if (parsed.html) html = tripToHtml(trip);
     if (parsed.share) {
       try {
@@ -284,6 +303,15 @@ export function planMain(args: string[], io: PlanCliIo = realPlanIo()): number {
     }
     io.err(`Wrote ${parsed.ics}: ${trip.days.length} all-day event${trip.days.length === 1 ? '' : 's'}, ${Buffer.byteLength(ics!)} bytes.\n`);
   }
+  if (parsed.csv && parsed.csv !== '-') {
+    try {
+      write(resolve(io.cwd, parsed.csv), csv!);
+    } catch (error) {
+      io.err(`tripcanvas plan: cannot write ${parsed.csv}: ${(error as Error).message}\n`);
+      return 1;
+    }
+    io.err(`Wrote ${parsed.csv}: CSV, ${trip.totals.stops} stop${trip.totals.stops === 1 ? '' : 's'}, ${Buffer.byteLength(csv!)} bytes.\n`);
+  }
   if (parsed.html && parsed.html !== '-') {
     try {
       write(resolve(io.cwd, parsed.html), html!);
@@ -293,13 +321,18 @@ export function planMain(args: string[], io: PlanCliIo = realPlanIo()): number {
     }
     io.err(`Wrote ${parsed.html}: printable HTML, ${trip.days.length} day${trip.days.length === 1 ? '' : 's'}, ${Buffer.byteLength(html!)} bytes.\n`);
   }
-  // parsePlanArgs refuses `--ics - --html -` (and `--share` beside any of them), so one goes to stdout.
+  // parsePlanArgs refuses two of `--ics -`, `--html -` and `--csv -` (and `--share` beside any of
+  // them), so at most one goes to stdout.
   if (parsed.share) {
     io.out(`${link}\n`);
     return 0;
   }
   if (parsed.ics === '-') {
     io.out(ics!);
+    return 0;
+  }
+  if (parsed.csv === '-') {
+    io.out(csv!);
     return 0;
   }
   if (parsed.html === '-') {

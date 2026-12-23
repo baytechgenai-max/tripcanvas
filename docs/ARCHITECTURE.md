@@ -53,10 +53,10 @@ checks live in `scripts/`. A fork that wants the engine as its own package can m
   of the months a trip covers (`packing.ts`: layers by temperature band, rain gear, sun
   protection and trip basics, each item with its `why`), rank the months for a city or a trip
   from the monthly climate (`bestmonths.ts`: 10 minus 0.5 per °C outside 18-26°C and 0.25 per
-  rainy day, averaged across cities, best first with the per-city figures), export Markdown and iCalendar (`export.ts`) and the map formats KML, GPX 1.1 and GeoJSON (`maps.ts`: coordinates straight from the dataset, no I/O, no clock). `provenance.ts` holds the verified share and the data note that
+  rainy day, averaged across cities, best first with the per-city figures), export Markdown, iCalendar and CSV (`export.ts`) and the map formats KML, GPX 1.1 and GeoJSON (`maps.ts`: coordinates straight from the dataset, no I/O, no clock). `provenance.ts` holds the verified share and the data note that
   protection and trip basics, each item with its `why`), break down a trip's budget into its
   five categories, per-city totals and other tiers (`budget.ts`: reads the plan's own budget,
-  with an optional tier override), export Markdown and iCalendar (`export.ts`) and the map formats KML, GPX 1.1 and GeoJSON (`maps.ts`: coordinates straight from the dataset, no I/O, no clock). `provenance.ts` holds the verified share and the data note that
+  with an optional tier override), export Markdown, iCalendar and CSV (`export.ts`) and the map formats KML, GPX 1.1 and GeoJSON (`maps.ts`: coordinates straight from the dataset, no I/O, no clock). `provenance.ts` holds the verified share and the data note that
   closes every text result (`dataQuality` in `structuredContent`). The engine takes the dataset as an
   argument, so tests can pass a synthetic city.
 - **`backend/src/server.ts`** registers eleven tools (two of them with the view attached), two prompts, and the
@@ -71,7 +71,7 @@ checks live in `scripts/`. A fork that wants the engine as its own package can m
 - **`backend/src/index.ts`** is the entry point: stdio by default, `--http` for Streamable HTTP,
   and two subcommands that run and exit: `setup` (prints or writes a chat app's config, `setup.ts`)
   and `plan` (plans a trip in the terminal with the same engine, prints Markdown or `--json`,
-  `--ics <file>` writes the calendar, `--html <file>` the printable HTML page and `--share` a link
+  `--ics <file>` writes the calendar, `--csv <file>` the CSV spreadsheet (one row per stop), `--html <file>` the printable HTML page and `--share` a link
   that reopens the trip; `plan-cli.ts`). `backend/src/share.ts` is the link's codec: the request as
   one version byte, compact JSON and a CRC-32 in base64url, checked field by field on the way back
   and never throwing on a link someone typed; the view imports the same module, so a token is

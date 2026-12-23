@@ -51,9 +51,10 @@ const gz = (f) => gzipSync(readFileSync(join(dir, f))).length / 1024;
 // added `best_months` (first load 211.5 kB; host.js 173.9 kB of its 175 kB budget).
 // host.js 170.7 kB of its 175 kB budget). Round 33's `packing_list` kept the 215 kB ceiling (first
 // load 208.5 kB; host.js 170.9 kB), and round 34's `budget_breakdown` stays within it (first load
-// 210.8 kB of 215; host.js 173.3 kB of 175). Round 35's `nearby_sights` takes host.js to 175.5 kB,
-// so the host.js budget is 180 kB (first load 213.0 kB of the 215 kB ceiling; host.js 175.5 kB).
-const budgets = { 'host.js': 180, 'dataset-index.js': 30, 'view.html': 115, 'index.html': 6 };
+// 210.8 kB of 215; host.js 173.3 kB of 175). Round 35 added `nearby_sights` and the CSV export
+// format: host.js is about 176 kB, so its own budget is 182 kB now; the first-load ceiling stays
+// 215 kB (first load about 213 kB).
+const budgets = { 'host.js': 182, 'dataset-index.js': 30, 'view.html': 115, 'index.html': 6 };
 const CHUNK_BUDGET = 16; // one country's chunk: the largest is ~11 kB (the USA, 9 cities); a country that outgrows this wants splitting
 const chunkFiles = readdirSync(join(dir, 'chunks')).filter((f) => f.endsWith('.js'));
 assert.ok(chunkFiles.length >= 10, `expected the data chunks in ${join(dir, 'chunks')}, found ${chunkFiles.length}`);

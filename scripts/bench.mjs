@@ -36,3 +36,4 @@ time('ics export, 7 days', 2000, () => exportTrip(trip, 'ics'));
 time('kml export, 7 days', 2000, () => exportTrip(trip, 'kml'));
 time('gpx export, 7 days', 2000, () => exportTrip(trip, 'gpx'));
 time('geojson export, 7 days', 2000, () => exportTrip(trip, 'geojson'));
+time('csv export, 7 days', 2000, () => exportTrip(trip, 'csv'));

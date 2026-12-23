@@ -376,7 +376,7 @@ test('exportTrip: file names, MIME types and extensions for the map formats', ()
   assert.match(gj.filename, /^[a-z0-9-]+\.geojson$/);
   assert.equal(kml.filename.replace(/\.kml$/, ''), gpx.filename.replace(/\.gpx$/, ''));
   assert.equal(kml.text, tripToKml(trip));
-  assert.deepEqual([...EXPORT_FORMATS], ['markdown', 'ics', 'kml', 'gpx', 'geojson']);
+  assert.deepEqual([...EXPORT_FORMATS], ['markdown', 'ics', 'kml', 'gpx', 'geojson', 'csv']);
   // A map needs places, not dates: a trip with no start date exports.
   const undated = planTrip({ destinations: ['Tokyo', 'Kyoto'], days: 3 });
   for (const f of ['kml', 'gpx', 'geojson'] as const) assert.ok(exportTrip(undated, f).text.length > 100, f);

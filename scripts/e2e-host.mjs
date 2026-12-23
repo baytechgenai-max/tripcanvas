@@ -483,9 +483,10 @@ try {
   assert.equal(ics.mimeType, 'text/calendar');
   assert.ok(!md.text.includes('Senso-ji'), 'the export should reflect the removed stop');
   console.log(`export: ${md.uri} (${md.text.length} chars), ${ics.uri} (${ics.text.split('BEGIN:VEVENT').length - 1} events)`);
-  // The map files go through the same download path, with their own MIME types and extensions.
+  // The spreadsheet and map files go through the same download path, with their own MIME types and extensions.
   const downloadsBefore = downloads.length;
   for (const [label, ext, mime, start] of [
+    ['Spreadsheet (.csv)', '.csv', 'text/csv', 'day,date,city,country,start time,end time,sight id,sight name,category,mustSee'],
     ['Map (.kml)', '.kml', 'application/vnd.google-earth.kml+xml', '<?xml'],
     ['Route (.gpx)', '.gpx', 'application/gpx+xml', '<?xml'],
     ['GeoJSON', '.geojson', 'application/geo+json', '{'],
@@ -499,7 +500,7 @@ try {
     assert.ok(file.text.startsWith(start), `${label} should start with ${start}`);
     assert.ok(!file.text.includes('Senso-ji'), `${label} should reflect the removed stop`);
   }
-  console.log(`export maps: ${downloadsBefore} + 3 files saved (kml, gpx, geojson)`);
+  console.log(`export files: ${downloadsBefore} + 4 files saved (csv, kml, gpx, geojson)`);
   // 3b2. Exporting through the tool itself (what the model would call) gives the same document.
   const viaTool = await page.evaluate(() => window.host.show('export_trip', { destinations: ['Kyoto'], days: 2, format: 'markdown' }));
   assert.equal(viaTool, false);

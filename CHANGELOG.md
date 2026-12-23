@@ -16,7 +16,7 @@ First version.
   plan whole and says what is unavailable. With the adapters off every answer is byte-identical to
   before (snapshot tests) and no fetch happens. `npm run live:probe -- --yes` is the only real call,
   never in CI.
-- Tools: `plan_trip`, `explore_destinations`, `get_destination`, `export_trip` (Markdown, iCalendar with one all-day event per day, and the map formats KML 2.2, GPX 1.1 and GeoJSON, RFC 7946: a numbered pin per stop, a route line per day, city centres, dataset coordinates; open them in Google My Maps, Google Earth, Organic Maps, Maps.me, OsmAnd or a GIS tool).
+- Tools: `plan_trip`, `explore_destinations`, `get_destination`, `export_trip` (Markdown, CSV with one row per stop — day, date, city, country, start and end time, sight id, name, category, mustSee; RFC 4180 quoting and CRLF, blank date without a start date, a trip with no stops refused with a message — iCalendar with one all-day event per day, and the map formats KML 2.2, GPX 1.1 and GeoJSON, RFC 7946: a numbered pin per stop, a route line per day, city centres, dataset coordinates; open them in Excel, Google Sheets or Numbers, Google My Maps, Google Earth, Organic Maps, Maps.me, OsmAnd or a GIS tool).
 - `compare_trips`: two trip options side by side. Takes `a` and `b`, both `plan_trip` requests
   (both required, same arguments), plans each with the same engine and returns, per side: cities
   in order, days, all three budget tiers (total and per person), inter-city travel by mode and
@@ -106,7 +106,9 @@ First version.
   (no chat client needed), prints the Markdown itinerary (or `--json`), and `--ics <file>` writes
   the calendar as an iCalendar file — one all-day VEVENT per day, dated from `--start-date`, CRLF
   line endings, 75-octet folding, RFC 5545 TEXT escaping, fixed DTSTAMP — or prints it to stdout
-  with `--ics -`. `--html <file>` also writes a printable page — one self-contained HTML file, no
+  with `--ics -`. `--csv <file>` also writes the trip as a CSV spreadsheet — a header row and one
+  row per stop, RFC 4180 quoting, CRLF, no start date needed — or prints it to stdout with
+  `--csv -`. `--html <file>` also writes a printable page — one self-contained HTML file, no
   scripts and no external resources, CSS inline with a light print stylesheet, every string
   HTML-escaped, one section per day with the city, sights and times, the journey between cities,
   the cost summary and the same train-times and data-quality notes as the text output; deterministic

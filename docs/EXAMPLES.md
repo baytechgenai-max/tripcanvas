@@ -1,6 +1,6 @@
 # What the text looks like
 
-These are real outputs from the built server, captured through MCP calls on 2026-12-03 (the map-format blocks of `export_trip` added on 2026-12-21, the `explore_destinations` block refreshed on 2026-12-21, when 20 cities were added and again when 14 more were and on 2026-12-22 when 15 more were, then 5 more, then when Thimphu's nightly fee was counted and 5 more were added, then when Moscow was added, then when Tehran, Isfahan and Baghdad were added, then when Lusaka, Harare and Maputo were added, then when San Juan and Managua were added, then when Luanda, Gaborone and Suva were added, then when Port Moresby, Apia and Antananarivo were added, then when Tegucigalpa, Yaoundé and Dili were added, then when Lomé, Malé and Castries were added, then when Cotonou, San Marino and Roseau were added, and the train block's last lines on 2026-12-21, when the train times were sourced). They are
+These are real outputs from the built server, captured through MCP calls on 2026-12-03 (the map-format blocks of `export_trip` added on 2026-12-21, the CSV block added on 2026-12-24, the `explore_destinations` block refreshed on 2026-12-21, when 20 cities were added and again when 14 more were and on 2026-12-22 when 15 more were, then 5 more, then when Thimphu's nightly fee was counted and 5 more were added, then when Moscow was added, then when Tehran, Isfahan and Baghdad were added, then when Lusaka, Harare and Maputo were added, then when San Juan and Managua were added, then when Luanda, Gaborone and Suva were added, then when Port Moresby, Apia and Antananarivo were added, then when Tegucigalpa, Yaoundé and Dili were added, then when Lomé, Malé and Castries were added, then when Cotonou, San Marino and Roseau were added, and the train block's last lines on 2026-12-21, when the train times were sourced). They are
 what a host shows when it does no rendering at all; with MCP Apps the same data drives the globe and
 itinerary view. Costs and times are planning estimates, not live prices. Each text result ends with
 a one-line note saying so (2769 of 2783 sights and 145 of 145 train connections checked against a
@@ -267,6 +267,29 @@ a LineString per day; positions are `[longitude, latitude]`.
     },
 ...
 ```
+
+CSV (RFC 4180, `text/csv`, `.csv`): for Excel, Google Sheets or Numbers. A header row and one row
+per stop in visit order — day, date (blank without a start date), city, country, start time, end
+time, sight id, sight name, category and `mustSee` (`true`/`false`) — with no summary row. Fields
+with a comma, a double quote or a line break are quoted (quotes doubled); rows end in CRLF, and
+control characters other than tab and line breaks are dropped. The whole file for the same two
+days in Kyoto (from `export_trip` with `format: "csv"`, or `plan Kyoto --days 2 --start-date
+2027-04-12 --csv -`; the rows end in CRLF):
+
+```
+day,date,city,country,start time,end time,sight id,sight name,category,mustSee
+1,2027-04-12,Kyoto,Japan,09:00,11:30,kyoto-fushimi-inari,Fushimi Inari Taisha,temple,false
+1,2027-04-12,Kyoto,Japan,11:50,13:20,kyoto-kiyomizudera,Kiyomizu-dera,temple,false
+1,2027-04-12,Kyoto,Japan,13:40,15:10,kyoto-nishiki-market,Nishiki Market,market,false
+1,2027-04-12,Kyoto,Japan,18:00,19:30,kyoto-gion,Gion District,neighborhood,false
+2,2027-04-13,Kyoto,Japan,09:00,10:00,kyoto-kinkakuji,Kinkaku-ji (Golden Pavilion),temple,false
+2,2027-04-13,Kyoto,Japan,10:30,12:30,kyoto-arashiyama-bamboo-grove,Arashiyama Bamboo Grove,nature,false
+2,2027-04-13,Kyoto,Japan,14:00,15:30,kyoto-nijo-castle,Nijo Castle,landmark,false
+2,2027-04-13,Kyoto,Japan,18:00,20:00,kyoto-pontocho,Pontocho Alley,food,false
+```
+
+A trip with no stops cannot be exported as CSV and says so (`This trip has no stops to export as
+CSV.`).
 
 ## `get_destination`: Kyoto (first lines)
 

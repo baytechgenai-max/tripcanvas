@@ -164,13 +164,15 @@ export function themePicker(actions: ThemeActions): HTMLElement {
 }
 
 /**
- * The export buttons every layout shows, in the same order and words: a calendar, Markdown and the
- * three map files (KML for Google My Maps and Earth, GPX for Organic Maps, Maps.me and OsmAnd,
- * GeoJSON for GIS tools). Each goes through `actions.exportTrip`, the one download path.
+ * The export buttons every layout shows, in the same order and words: a calendar, Markdown, a CSV
+ * spreadsheet and the three map files (KML for Google My Maps and Earth, GPX for Organic Maps,
+ * Maps.me and OsmAnd, GeoJSON for GIS tools). Each goes through `actions.exportTrip`, the one
+ * download path.
  */
 export const EXPORT_BUTTONS: ReadonlyArray<{ format: ExportFormat; label: string; title: string }> = [
   { format: 'ics', label: 'Calendar (.ics)', title: 'A calendar file with one all-day event per day' },
   { format: 'markdown', label: 'Markdown', title: 'A readable document' },
+  { format: 'csv', label: 'Spreadsheet (.csv)', title: 'One row per stop for Excel, Google Sheets or Numbers' },
   { format: 'kml', label: 'Map (.kml)', title: 'For Google My Maps and Google Earth' },
   { format: 'gpx', label: 'Route (.gpx)', title: 'For Organic Maps, Maps.me and OsmAnd' },
   { format: 'geojson', label: 'GeoJSON', title: 'For GIS tools' },

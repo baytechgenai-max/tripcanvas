@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import ICAL from 'ical.js';
-import { htmlEsc, tripToHtml, tripToIcs, tripToMarkdown } from '../src/engine/export.js';
+import { htmlEsc, exportTrip, tripToCsv, tripToHtml, tripToIcs, tripToMarkdown } from '../src/engine/export.js';
 import { planTrip } from '../src/engine/planner.js';
 import { DISCLAIMER, trainTimesNote } from '../src/engine/provenance.js';
 import { PLAN_USAGE, parsePlanArgs, planMain, type PlanCliIo } from '../src/plan-cli.js';
@@ -126,6 +126,7 @@ test('--help prints the usage and exits 0', () => {
   assert.equal(r.out, `${PLAN_USAGE}\n`);
   assert.match(r.out, /--ics <file>/);
   assert.match(r.out, /--html <file>/);
+  assert.match(r.out, /--csv <file>/);
 });
 
 test('bad usage is refused with exit 2, the message and the usage', () => {
@@ -145,7 +146,11 @@ test('bad usage is refused with exit 2, the message and the usage', () => {
     [['Kyoto', '--start-date', '2027-02-30'], /2027-02-30 is not a real date/],
     [['Kyoto', '--ics', ''], /--ics needs a value/],
     [['Kyoto', '--html', ''], /--html needs a value/],
+    [['Kyoto', '--csv', ''], /--csv needs a value/],
     [['Kyoto', '--ics', '-', '--html', '-'], /--ics - and --html - cannot both print to stdout/],
+    [['Kyoto', '--ics', '-', '--csv', '-'], /--ics - and --csv - cannot both print to stdout/],
+    [['Kyoto', '--html', '-', '--csv', '-'], /--html - and --csv - cannot both print to stdout/],
+    [['Kyoto', '--share', '--csv', '-'], /--share prints the link to stdout; leave out --json, --ics - and --html -/],
   ];
   for (const [args, message] of cases) {
     const r = run(args);
@@ -185,8 +190,57 @@ test('parsePlanArgs rejects what planMain rejects and builds the planner input',
     json: false,
   });
   assert.deepEqual(parsePlanArgs(['Kyoto', '--html', 'k.html']), { input: { destinations: 'Kyoto' }, html: 'k.html', json: false });
+  assert.deepEqual(parsePlanArgs(['Kyoto', '--csv', 'k.csv']), { input: { destinations: 'Kyoto' }, csv: 'k.csv', json: false });
   assert.deepEqual(parsePlanArgs(['-h']), { help: true });
   assert.throws(() => parsePlanArgs(['Kyoto', '--json=1']), /unknown option/);
+});
+
+// ---------- --csv: one row per stop ----------
+
+test('--csv writes the CSV file, reports it on stderr, prints Markdown on stdout', () => {
+  const r = run(['--destinations', 'Kyoto', '--days', '2', '--start-date', '2027-04-12', '--csv', 'kyoto.csv']);
+  assert.equal(r.code, 0, r.err);
+  const csv = r.files.get(join(r.io.cwd, 'kyoto.csv'));
+  assert.ok(csv, 'the CSV file was written');
+  const trip = planTrip({ destinations: 'Kyoto', days: 2, startDate: '2027-04-12' });
+  assert.equal(csv, tripToCsv(trip));
+  assert.equal(csv, exportTrip(trip, 'csv').text);
+  assert.match(csv!, /^day,date,city,country,start time,end time,sight id,sight name,category,mustSee\r\n/);
+  assert.equal(csv!.split('\r\n').filter(Boolean).length, 1 + trip.totals.stops, 'header plus one row per stop');
+  assert.ok(!/[^\r]\n/.test(csv!) && !/\r(?!\n)/.test(csv!), 'CRLF everywhere');
+  assert.match(r.err, /^Wrote kyoto\.csv: CSV, 8 stops, \d+ bytes\.\n$/);
+  assert.match(r.out, /^# 2 days in Kyoto\n/);
+});
+
+test('--csv - prints only the CSV to stdout, and needs no start date', () => {
+  const r = run(['Kyoto', '--days', '2', '--csv', '-']);
+  assert.equal(r.code, 0, r.err);
+  assert.equal(r.err, '');
+  const trip = planTrip({ destinations: 'Kyoto', days: 2 });
+  assert.equal(r.out, tripToCsv(trip));
+  assert.ok(r.out.endsWith('\r\n'));
+  assert.ok(r.out.startsWith('day,date,city,country,start time,end time,sight id,sight name,category,mustSee\r\n'));
+  // Undated: the date column is there and blank.
+  assert.match(r.out.split('\r\n')[1]!, /^1,,Kyoto,Japan,\d\d:\d\d,\d\d:\d\d,[a-z0-9-]+,/);
+});
+
+test('--csv with --ics - writes the calendar and prints the CSV; a write failure exits 1', () => {
+  const r = run(['Kyoto', '--days', '2', '--start-date', '2027-04-12', '--ics', 'kyoto.ics', '--csv', '-']);
+  assert.equal(r.code, 0, r.err);
+  assert.ok(r.files.get(join(r.io.cwd, 'kyoto.ics'))?.startsWith('BEGIN:VCALENDAR\r\n'));
+  assert.ok(r.out.startsWith('day,date,city,country,'));
+  const io: PlanCliIo = {
+    cwd: tmpdir(),
+    out: () => {},
+    err: () => {},
+    writeFile: () => {
+      throw new Error('EACCES: permission denied');
+    },
+  };
+  let err = '';
+  const code = planMain(['Kyoto', '--days', '2', '--csv', 'x.csv'], { ...io, err: (t) => (err += t) });
+  assert.equal(code, 1);
+  assert.match(err, /cannot write x\.csv: EACCES/);
 });
 
 // ---------- --html: the printable HTML page ----------

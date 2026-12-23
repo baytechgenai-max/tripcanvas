@@ -76,7 +76,7 @@ A theme owns nothing else in the document.
 
 - `plan(args)` / `explore(args)` — ask the server to plan a trip or re-rank destinations.
 - `replan(patch)` — re-plan the current trip with a patch to its echoed request.
-- `exportTrip('markdown' | 'ics' | 'kml' | 'gpx' | 'geojson')`, `requestFullscreen()` — host features. Spread `exportButtons(actions)` (from `ui/dom.ts`) into the actions row for the five export buttons rather than writing them by hand: one list of labels, one download path.
+- `exportTrip('markdown' | 'ics' | 'csv' | 'kml' | 'gpx' | 'geojson')`, `requestFullscreen()` — host features. Spread `exportButtons(actions)` (from `ui/dom.ts`) into the actions row for the six export buttons rather than writing them by hand: one list of labels, one download path.
 - `setTheme(id)` — switch layouts; `themePicker(actions)` calls this and main.ts remembers the choice.
 - `focusCity(lat, lon)` — turn the globe to a city. Explore cards call it on hover and when
   keyboard focus enters the card: spread `showOnGlobe(actions, lat, lon)` (from `ui/dom.ts`) into
@@ -358,7 +358,7 @@ they are in the DOM and day headings stay outside `<summary>`, where they keep t
   `select[aria-label="UI theme"]`).
 - `.budget` containing `.budget .total` and the per-person split (`$X per person · party of N`,
   plus `$Y per person per day` in Classic and Timeline; the party is left off for one traveller).
-- `div.actions` with `button.ghost` texts `Calendar (.ics)`, `Markdown`, `Map (.kml)`, `Route (.gpx)` and `GeoJSON` (`exportButtons(actions)`; each has a `title` saying which apps open it); `Full screen` /
+- `div.actions` with `button.ghost` texts `Calendar (.ics)`, `Markdown`, `Spreadsheet (.csv)`, `Map (.kml)`, `Route (.gpx)` and `GeoJSON` (`exportButtons(actions)`; each has a `title` saying which apps open it); `Full screen` /
   `Exit full screen` only when `actions.can('fullscreen')`; `Undo N removal(s)` while
   `excludePois` is non-empty; `+1 day in <last city>` when the trip is under 60 days.
 - `ul.warn > li` for warnings.
