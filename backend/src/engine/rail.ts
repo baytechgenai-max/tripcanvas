@@ -60,8 +60,8 @@
 // (direct ComfortJet, Hamburg Hbf 09:34 to Prague Holesovice 15:15, 5 h 41 min; Hamburg is a hub). Each replaces
 // a slower route with a change (Berlin-Copenhagen was 7.35 h via Hamburg, Berlin-Basel 7.85 h via Frankfurt,
 // Berlin-Bern 9.5 h via Frankfurt and Basel, Copenhagen-Prague 12.4 h via Hamburg or Berlin, Hamburg-Prague
-// 6.85 h via Berlin), and Berlin-Basel and Berlin-Bern shorten Berlin-Interlaken 10.6 -> 10.05 h and
-// Berlin-Lucerne 9.6 -> 9.1 h. Hamburg-Stockholm's direct Snalltaget day train (11 h 29 min) is slower than
+// 6.85 h via Berlin), and Berlin-Basel and Berlin-Bern shorten Berlin-Interlaken 10.6 -> 10.1 h,
+// Berlin-Lucerne 9.6 -> 9.1 h, Berlin-Lausanne 11.0 -> 10.5 h and Berlin-Geneva 11.75 -> 11.2 h. Hamburg-Stockholm's direct Snalltaget day train (11 h 29 min) is slower than
 // the graph's 10.55 h via Copenhagen, so it is not carried. A travel guide or an
 // encyclopedia is not an operator timetable and some statements are years old, so read a sourced
 // time as "agrees with a citable statement", not as today's timetable. Change a link only with a
