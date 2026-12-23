@@ -1,5 +1,6 @@
 // `tripcanvas-mcp plan` (backend/src/plan-cli.ts): plan a trip from the terminal with the same
-// engine as the MCP tools, print Markdown or JSON, and write an iCalendar file with --ics.
+// engine as the MCP tools, print Markdown or JSON, write an iCalendar file with --ics and a
+// printable, self-contained HTML page with --html.
 import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -7,8 +8,9 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import ICAL from 'ical.js';
-import { tripToIcs, tripToMarkdown } from '../src/engine/export.js';
+import { htmlEsc, tripToHtml, tripToIcs, tripToMarkdown } from '../src/engine/export.js';
 import { planTrip } from '../src/engine/planner.js';
+import { DISCLAIMER, trainTimesNote } from '../src/engine/provenance.js';
 import { PLAN_USAGE, parsePlanArgs, planMain, type PlanCliIo } from '../src/plan-cli.js';
 
 const GOLDEN = join(dirname(fileURLToPath(import.meta.url)), 'golden');
@@ -122,6 +124,7 @@ test('--help prints the usage and exits 0', () => {
   assert.equal(r.err, '');
   assert.equal(r.out, `${PLAN_USAGE}\n`);
   assert.match(r.out, /--ics <file>/);
+  assert.match(r.out, /--html <file>/);
 });
 
 test('bad usage is refused with exit 2, the message and the usage', () => {
@@ -140,6 +143,8 @@ test('bad usage is refused with exit 2, the message and the usage', () => {
     [['Kyoto', '--start-date', '12/04/2027'], /--start-date must be a date as YYYY-MM-DD/],
     [['Kyoto', '--start-date', '2027-02-30'], /2027-02-30 is not a real date/],
     [['Kyoto', '--ics', ''], /--ics needs a value/],
+    [['Kyoto', '--html', ''], /--html needs a value/],
+    [['Kyoto', '--ics', '-', '--html', '-'], /--ics - and --html - cannot both print to stdout/],
   ];
   for (const [args, message] of cases) {
     const r = run(args);
@@ -178,6 +183,166 @@ test('parsePlanArgs rejects what planMain rejects and builds the planner input',
     ics: 'k.ics',
     json: false,
   });
+  assert.deepEqual(parsePlanArgs(['Kyoto', '--html', 'k.html']), { input: { destinations: 'Kyoto' }, html: 'k.html', json: false });
   assert.deepEqual(parsePlanArgs(['-h']), { help: true });
   assert.throws(() => parsePlanArgs(['Kyoto', '--json=1']), /unknown option/);
+});
+
+// ---------- --html: the printable HTML page ----------
+
+test('--html writes the printable page, reports it on stderr, prints Markdown on stdout', () => {
+  const r = run(['Kyoto', '--days', '2', '--start-date', '2027-04-12', '--html', 'kyoto.html']);
+  assert.equal(r.code, 0, r.err);
+  const page = r.files.get(join(r.io.cwd, 'kyoto.html'));
+  assert.ok(page, 'the HTML file was written');
+  assert.equal(page, tripToHtml(planTrip({ destinations: 'Kyoto', days: 2, startDate: '2027-04-12' })));
+  assert.match(r.err, /^Wrote kyoto\.html: printable HTML, 2 days, \d+ bytes\.\n$/);
+  assert.match(r.out, /^# 2 days in Kyoto\n/);
+});
+
+test('--html - prints only a self-contained page: no scripts, no external resources, a print stylesheet, inline CSS', () => {
+  const r = run(['Kyoto', '--days', '2', '--start-date', '2027-04-12', '--html', '-']);
+  assert.equal(r.code, 0, r.err);
+  assert.equal(r.err, '');
+  assert.ok(r.out.startsWith('<!doctype html>\n<html lang="en">\n'));
+  assert.ok(r.out.endsWith('</html>\n'));
+  // Nothing executable, nothing to fetch and nothing outside the one file.
+  assert.ok(!/<script/i.test(r.out), 'no <script>');
+  assert.ok(!/<link\b/i.test(r.out), 'no <link>');
+  assert.ok(!/\ssrc\s*=/i.test(r.out), 'no src=');
+  assert.ok(!/@import|url\(/i.test(r.out), 'no imported CSS or url()');
+  assert.ok(!/https?:\/\//i.test(r.out), 'no web addresses');
+  assert.equal((r.out.match(/<style>/g) ?? []).length, 1, 'one inline <style> block');
+  assert.match(r.out, /<style>[\s\S]*@media print \{[\s\S]*<\/style>/, 'a print stylesheet');
+  assert.equal((r.out.match(/<section class="day"/g) ?? []).length, 2, 'one section per day');
+});
+
+test('the HTML page is one section per day with its city, sights and times, journey, cost summary and data notes', () => {
+  const args = ['Kyoto', 'Osaka', '--days', '4', '--start-date', '2027-04-12', '--html', '-'];
+  const a = run(args);
+  assert.equal(a.code, 0, a.err);
+  const trip = planTrip({ destinations: 'Kyoto, Osaka', days: 4, startDate: '2027-04-12' });
+  assert.equal(a.out, tripToHtml(trip));
+  // Same trip, same bytes: the page is a pure function of the trip (no clock, no random id).
+  assert.equal(run(args).out, a.out);
+  // Everything data-driven is escaped: '&' in the title is '&amp;' in the page.
+  assert.ok(a.out.includes('<title>4 days in Kyoto &amp; Osaka - TripCanvas itinerary</title>'));
+  assert.ok(a.out.includes('<h1>4 days in Kyoto &amp; Osaka</h1>'));
+  for (const d of trip.days) {
+    assert.ok(a.out.includes(`<section class="day" id="day-${d.day}">`), `section for day ${d.day}`);
+    assert.ok(a.out.includes(`Day ${d.day} — ${htmlEsc(d.city)}: ${htmlEsc(d.title)} <span class="day-date">(${d.date})</span>`));
+    for (const s of d.stops) {
+      assert.ok(
+        a.out.includes(`<span class="time">${s.start}–${s.end}</span> <strong class="name">${htmlEsc(s.name)}</strong>`),
+        `sight and time on day ${d.day}: ${s.name}`,
+      );
+      assert.ok(a.out.includes(`<p class="blurb">${htmlEsc(s.blurb)}</p>`));
+    }
+    if (d.travel) {
+      const mode = d.travel.mode[0]!.toUpperCase() + d.travel.mode.slice(1);
+      assert.ok(a.out.includes(`<p class="travel"><strong>${mode}</strong> from ${htmlEsc(d.travel.from)}`), 'the train line between cities');
+      const alt = d.travel.alternatives?.[0];
+      if (alt) assert.ok(a.out.includes(`${alt.mode} would be ${alt.hours} h`), 'the alternative beside it');
+    }
+  }
+  const money = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+  assert.ok(a.out.includes(`<strong>${money(trip.budget.total)}</strong> total, ${money(trip.budget.perPerson)} per person, ${money(trip.budget.perPersonPerDay)} per person per day.`));
+  assert.ok(a.out.includes('<tr><td>Stay</td><td class="num">'));
+  assert.ok(a.out.includes(`<p class="by-city">By city: Kyoto ${money(trip.budget.byCity[0]!.total)}, Osaka ${money(trip.budget.byCity[1]!.total)}.</p>`));
+  assert.ok(a.out.includes('<h2>Good to know</h2>'));
+  for (const tip of trip.tips) assert.ok(a.out.includes(`<li>${htmlEsc(tip)}</li>`));
+  assert.ok(a.out.includes(htmlEsc(DISCLAIMER)), 'the data-quality note the text output ends with');
+  assert.ok(a.out.includes(htmlEsc(trainTimesNote(trip.legs)!)), 'the train-times note the text output has');
+});
+
+test('the HTML page reads no clock: an undated trip has no dates and a dated one only its own days', () => {
+  const undated = run(['Kyoto', '--days', '2', '--html', '-']);
+  assert.equal(undated.code, 0, undated.err);
+  assert.ok(!/\d{4}-\d{2}-\d{2}/.test(undated.out), 'an undated trip shows no date at all');
+  assert.ok(!undated.out.includes('<span class="day-date">'), 'no date span without a start date');
+  const dated = run(['Kyoto', '--days', '2', '--start-date', '2027-04-12', '--html', '-']);
+  assert.equal(dated.code, 0, dated.err);
+  assert.deepEqual([...new Set(dated.out.match(/\d{4}-\d{2}-\d{2}/g))].sort(), ['2027-04-12', '2027-04-13']);
+});
+
+test('every string from the trip or the caller is HTML-escaped', () => {
+  const nasty = `<script>alert("x&y")</script> 'quoted'`;
+  const t = structuredClone(planTrip({ destinations: 'Kyoto', days: 2, startDate: '2027-04-12' }));
+  t.title = `Trip ${nasty}`;
+  t.days[0]!.city = `City <b>${nasty}</b>`;
+  t.days[0]!.title = `Theme & ${nasty}`;
+  t.days[0]!.note = 'Note <iframe src=x>';
+  t.days[0]!.stops[0]!.name = '<img src=x onerror=alert(1)>';
+  t.days[0]!.stops[0]!.blurb = `Blurb ${nasty}`;
+  t.days[1]!.travel = {
+    fromId: 'a',
+    toId: 'b',
+    from: `From ${nasty}`,
+    to: 'To',
+    distanceKm: 1,
+    mode: 'train',
+    hours: 1,
+    costUSD: 10,
+    co2Kg: 1,
+    via: [`Via <i>${nasty}</i>`],
+    alternatives: [{ mode: 'flight', hours: 1, costUSD: 20, co2Kg: 2, via: ['Alt <i>x</i>'] }],
+  };
+  t.warnings.push(`Warning ${nasty}`);
+  t.tips.push(`Tip ${nasty}`);
+  const page = tripToHtml(t);
+  const esc = htmlEsc(nasty);
+  for (const tag of ['<script', '<img', '<iframe', '<b>', '<i>']) assert.ok(!page.toLowerCase().includes(tag), `no raw ${tag}`);
+  assert.equal(htmlEsc(`<>&"'`), '&lt;&gt;&amp;&quot;&#39;');
+  assert.equal(htmlEsc('ok\x00\x07 text'), 'ok text');
+  assert.ok(page.includes(`<title>Trip ${esc} - TripCanvas itinerary</title>`));
+  assert.ok(page.includes(`<h1>Trip ${esc}</h1>`));
+  assert.ok(page.includes(`Day 1 — City &lt;b&gt;${esc}&lt;/b&gt;: Theme &amp; ${esc}`));
+  assert.ok(page.includes('<p class="note">Note &lt;iframe src=x&gt;</p>'));
+  assert.ok(page.includes('<strong class="name">&lt;img src=x onerror=alert(1)&gt;</strong>'));
+  assert.ok(page.includes(`<p class="blurb">Blurb ${esc}</p>`));
+  assert.ok(page.includes(`from From ${esc} via Via &lt;i&gt;${esc}&lt;/i&gt;`));
+  assert.ok(page.includes('(flight would be 1 h via Alt &lt;i&gt;x&lt;/i&gt;, $20)'));
+  assert.ok(page.includes(`<li>Warning ${esc}</li>`));
+  assert.ok(page.includes(`<li>Tip ${esc}</li>`));
+});
+
+test('--html escapes caller text in the warnings: an interest typed as HTML shows as text', () => {
+  const r = run(['Kyoto', '--days', '2', '--interests', '<img src=x onerror=alert(1)>', '--html', '-']);
+  assert.equal(r.code, 0, r.err);
+  assert.match(r.out, /<section class="notes" id="notes">/);
+  assert.ok(r.out.includes('No sights are tagged &quot;&lt;img src=x onerror=alert(1)&gt;&quot;, so that interest was not used.'));
+  assert.ok(!/<img/i.test(r.out), 'the typed tag is never markup');
+});
+
+test('a snapshot fixture: the whole HTML page for two days in Kyoto, byte for byte', () => {
+  const r = run(['Kyoto', '--days', '2', '--start-date', '2027-04-12', '--html', '-']);
+  assert.equal(r.code, 0, r.err);
+  const file = join(GOLDEN, 'cli-plan-kyoto.html');
+  if (process.env.UPDATE_GOLDEN) writeFileSync(file, r.out);
+  assert.equal(r.out, readFileSync(file, 'utf8'));
+});
+
+test('--ics and --html can be written together; one may go to stdout; a write failure exits 1', () => {
+  const trip = planTrip({ destinations: 'Kyoto', days: 2, startDate: '2027-04-12' });
+  const r = run(['Kyoto', '--days', '2', '--start-date', '2027-04-12', '--ics', 'trip.ics', '--html', 'trip.html']);
+  assert.equal(r.code, 0, r.err);
+  assert.equal(r.files.get(join(r.io.cwd, 'trip.ics')), tripToIcs(trip));
+  assert.equal(r.files.get(join(r.io.cwd, 'trip.html')), tripToHtml(trip));
+  assert.match(r.err, /Wrote trip\.ics: 2 all-day events, \d+ bytes\.\nWrote trip\.html: printable HTML, 2 days, \d+ bytes\.\n$/);
+  assert.match(r.out, /^# 2 days in Kyoto\n/);
+  const mix = run(['Kyoto', '--days', '2', '--start-date', '2027-04-12', '--ics', 'trip.ics', '--html', '-']);
+  assert.equal(mix.code, 0, mix.err);
+  assert.ok(mix.out.startsWith('<!doctype html>'));
+  assert.ok(mix.files.has(join(mix.io.cwd, 'trip.ics')));
+  let err = '';
+  const code = planMain(['Kyoto', '--days', '2', '--html', 'x.html'], {
+    cwd: tmpdir(),
+    out: () => {},
+    err: (t) => (err += t),
+    writeFile: () => {
+      throw new Error('EACCES: permission denied');
+    },
+  });
+  assert.equal(code, 1);
+  assert.match(err, /cannot write x\.html: EACCES/);
 });

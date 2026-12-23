@@ -189,6 +189,174 @@ export function tripToIcs(t: Trip): string {
   return `${lines.flatMap(fold).join('\r\n')}\r\n`;
 }
 
+// ---------- Printable HTML ----------
+
+/** HTML escaping for text nodes and attribute values: the five characters that matter, and the control characters HTML forbids. */
+export const htmlEsc = (s: string): string =>
+  s
+    .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+/** The page's one stylesheet: inline in the file, no web fonts, no external requests, and a light print sheet. */
+const HTML_STYLE = `:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 2rem 1.25rem 3rem; background: #fff; color: #1c2530; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 50rem; margin: 0 auto; }
+header.trip { border-bottom: 3px solid #1f6f6b; padding-bottom: .9rem; }
+.kicker { margin: 0 0 .2rem; color: #1f6f6b; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+h1 { margin: 0 0 .35rem; font-size: 2rem; line-height: 1.2; }
+.facts { margin: 0; color: #4a5868; }
+h2 { margin: 2rem 0 .8rem; padding-bottom: .3rem; border-bottom: 1px solid #d9e1e8; font-size: 1.25rem; }
+section.day { margin: 1.5rem 0; padding: 1rem 1.15rem; border: 1px solid #d9e1e8; border-radius: 8px; break-inside: avoid; }
+section.day h3 { margin: 0 0 .25rem; font-size: 1.15rem; line-height: 1.3; }
+.day-date { color: #4a5868; font-weight: 400; }
+.day-meta { margin: 0 0 .6rem; color: #4a5868; font-size: .875rem; }
+.travel { margin: .5rem 0; padding: .5rem .7rem; background: #f2f7f6; border-left: 3px solid #1f6f6b; border-radius: 4px; }
+.note { margin: .5rem 0; }
+ol.stops { list-style: none; margin: .6rem 0 0; padding: 0; }
+li.stop { padding: .55rem 0; border-top: 1px solid #e8eef2; break-inside: avoid; }
+li.stop:first-child { border-top: 0; }
+.stop-head { margin: 0; }
+.time { font-variant-numeric: tabular-nums; font-weight: 600; color: #1f6f6b; white-space: nowrap; }
+.name { margin: 0 .35rem; }
+.cost { font-size: .8rem; padding: .05rem .4rem; border-radius: 999px; background: #eef2f5; color: #33414f; white-space: nowrap; }
+.cost.free { background: #e7f4ec; color: #1e6b3a; }
+.blurb { margin: .2rem 0 0; color: #33414f; }
+table { width: 100%; border-collapse: collapse; margin: .5rem 0; }
+th, td { text-align: left; padding: .3rem .4rem; border-bottom: 1px solid #e8eef2; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.total { margin: .5rem 0; font-size: 1.05rem; }
+ul.plain { margin: .4rem 0; padding-left: 1.25rem; }
+footer { margin-top: 2rem; padding-top: .9rem; border-top: 1px solid #d9e1e8; color: #4a5868; font-size: .875rem; }
+footer p { margin: .4rem 0; }
+@media print {
+  @page { margin: 14mm; }
+  body { padding: 0; font-size: 11pt; }
+  main { max-width: none; }
+  header.trip { border-bottom-color: #000; }
+  .kicker, .time { color: #000; }
+  section.day { border-color: #999; padding: .6rem .8rem; }
+  .travel { background: none; border-left-color: #000; }
+  .cost { background: none; padding: 0; }
+  h2, section.day h3 { break-after: avoid; }
+  li.stop, tr { break-inside: avoid; }
+}`;
+
+/**
+ * One self-contained, printable HTML page for the trip: no scripts, no external resources, the CSS
+ * inline in <head>, and a light print stylesheet. It is a pure function of the trip — no clock is
+ * read, so the same trip always gives the same bytes — and every string from the trip or the
+ * caller is HTML-escaped before it reaches the page. One <section class="day"> per day carries the
+ * city, the day's sights with the plan's own times and costs and the journey between cities; the
+ * page also has the cost summary, the warnings and tips, and the same data-quality notes the
+ * Markdown export ends with. (CLI `plan --html`; not an `export_trip` format, so the tool schema and
+ * its snapshots stay as they are.)
+ */
+export function tripToHtml(t: Trip): string {
+  const h = htmlEsc;
+  const b = t.budget;
+  const out: string[] = [
+    '<!doctype html>',
+    '<html lang="en">',
+    '<head>',
+    '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    `<title>${h(t.title)} - TripCanvas itinerary</title>`,
+    `<style>\n${HTML_STYLE}\n</style>`,
+    '</head>',
+    '<body>',
+    '<main>',
+  ];
+
+  const facts = [
+    t.startDate && t.endDate ? `${h(t.startDate)} to ${h(t.endDate)}` : null,
+    `${t.travelers} traveler${t.travelers === 1 ? '' : 's'}`,
+    `${h(t.pace)} pace`,
+    `${h(b.tier)} budget`,
+    t.legs.length ? `about ${Math.round(t.totals.co2Kg)} kg CO2e between cities` : null,
+  ].filter((x): x is string => x !== null);
+  out.push(
+    '<header class="trip">',
+    '<p class="kicker">TripCanvas itinerary</p>',
+    `<h1>${h(t.title)}</h1>`,
+    `<p class="facts">${facts.join(' &middot; ')}</p>`,
+    '</header>',
+  );
+
+  out.push('<section class="budget" id="budget">', '<h2>Budget</h2>');
+  out.push(`<p class="total"><strong>${money(b.total)}</strong> total, ${money(b.perPerson)} per person, ${money(b.perPersonPerDay)} per person per day.</p>`);
+  const rows: Array<[string, number]> = [
+    ['Stay', b.breakdown.stay],
+    ['Food', b.breakdown.food],
+    ['Local transport', b.breakdown.localTransport],
+    ['Activities', b.breakdown.activities],
+    ['Between cities', b.breakdown.intercity],
+  ];
+  out.push('<table>', '<thead><tr><th scope="col">Item</th><th scope="col" class="num">Estimate</th></tr></thead>', '<tbody>');
+  for (const [name, value] of rows) if (value > 0) out.push(`<tr><td>${h(name)}</td><td class="num">${money(value)}</td></tr>`);
+  out.push('</tbody>', '</table>');
+  if (b.byCity.length > 1) out.push(`<p class="by-city">By city: ${b.byCity.map((c) => `${h(c.name)} ${money(c.total)}`).join(', ')}.</p>`);
+  out.push('</section>');
+
+  out.push('<section class="itinerary" id="itinerary">', '<h2>Itinerary</h2>');
+  for (const d of t.days) {
+    out.push(`<section class="day" id="day-${d.day}">`);
+    const head = `Day ${d.day} — ${h(d.city)}${d.title ? `: ${h(d.title)}` : ''}`;
+    out.push(`<h3>${head}${d.date ? ` <span class="day-date">(${h(d.date)})</span>` : ''}</h3>`);
+    const meta = [`${d.stops.length} sight${d.stops.length === 1 ? '' : 's'}`];
+    if (d.walkKm > 0) meta.push(`${d.walkKm} km walk`);
+    if (d.costUSD > 0) meta.push(`${money(d.costUSD)} activities per person`);
+    out.push(`<p class="day-meta">${meta.join(' &middot; ')}</p>`);
+    if (d.travel) {
+      const alt = d.travel.alternatives?.[0];
+      const via = d.travel.via?.length ? ` via ${d.travel.via.map(h).join(', ')}` : '';
+      const other = alt
+        ? ` (${MODE[alt.mode].toLowerCase()} would be ${alt.hours} h${alt.via?.length ? ` via ${alt.via.map(h).join(', ')}` : ''}, ${money(alt.costUSD)})`
+        : '';
+      out.push(
+        `<p class="travel"><strong>${MODE[d.travel.mode]}</strong> from ${h(d.travel.from)}${via}: about ${d.travel.hours} h, ${money(d.travel.costUSD)} per person${other}.</p>`,
+      );
+    }
+    if (d.note) out.push(`<p class="note">${h(d.note)}</p>`);
+    if (d.stops.length) {
+      out.push('<ol class="stops">');
+      for (const s of d.stops) {
+        const cost = s.costUSD > 0 ? price(s.costUSD) : 'free';
+        out.push(
+          '<li class="stop">',
+          `<p class="stop-head"><span class="time">${h(s.start)}–${h(s.end)}</span> <strong class="name">${h(s.name)}</strong> <span class="cost${s.costUSD > 0 ? '' : ' free'}">${h(cost)}</span></p>`,
+          `<p class="blurb">${h(s.blurb)}</p>`,
+          '</li>',
+        );
+      }
+      out.push('</ol>');
+    }
+    out.push('</section>');
+  }
+  out.push('</section>');
+
+  if (t.warnings.length) {
+    out.push('<section class="notes" id="notes">', '<h2>Notes</h2>', '<ul class="plain">');
+    for (const w of t.warnings) out.push(`<li>${h(w)}</li>`);
+    out.push('</ul>', '</section>');
+  }
+  if (t.tips.length) {
+    out.push('<section class="tips" id="tips">', '<h2>Good to know</h2>', '<ul class="plain">');
+    for (const tip of t.tips) out.push(`<li>${h(tip)}</li>`);
+    out.push('</ul>', '</section>');
+  }
+
+  const trains = trainTimesNote(t.legs);
+  out.push('<footer>');
+  if (trains) out.push(`<p class="train-note">${h(trains)}</p>`);
+  out.push(`<p class="disclaimer">${h(DISCLAIMER)}</p>`, '</footer>', '</main>', '</body>', '</html>', '');
+  return out.join('\n');
+}
+
 export function exportTrip(t: Trip, format: ExportFormat): ExportFile {
   // Map files need no dates: they are places and an order, so they work for a trip with no start date.
   if (format === 'kml') return { filename: `${slug(t.title)}.kml`, mimeType: 'application/vnd.google-earth.kml+xml', text: tripToKml(t) };

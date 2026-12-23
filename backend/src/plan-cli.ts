@@ -1,10 +1,10 @@
 // `tripcanvas-mcp plan ...` (index.ts hands over before the server starts): plan a trip from the
 // terminal with the same engine and dataset as the MCP tools, print the Markdown itinerary, and
-// optionally write the iCalendar file (`--ics <file>`) to import into any calendar app. The
-// terminal is wired in index.ts; tests pass their own io.
+// optionally write the iCalendar file (`--ics <file>`) to import into any calendar app or the
+// printable HTML page (`--html <file>`). The terminal is wired in index.ts; tests pass their own io.
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { exportTrip, tripToIcs, tripToMarkdown } from './engine/export.js';
+import { exportTrip, tripToHtml, tripToIcs, tripToMarkdown } from './engine/export.js';
 import { MAX_DAYS, PlanError, planTrip, type PlanInput } from './engine/planner.js';
 import type { BudgetTier, Pace } from './types.js';
 
@@ -24,11 +24,13 @@ Options:
   --travel-mode <mode>   auto or train
   --month <1-12>         Travel month when no start date is known
   --ics <file>           Also write the trip as an iCalendar (.ics) file; "-" prints the calendar instead of Markdown
+  --html <file>          Also write the trip as a self-contained printable HTML page; "-" prints the page instead of Markdown
   --json                 Print the full trip as JSON instead of Markdown
   -h, --help             Show this help
 
 Examples:
   tripcanvas-mcp plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --ics kyoto.ics
+  tripcanvas-mcp plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --html kyoto.html
   tripcanvas-mcp plan Lisbon --days 4 --start-date 2027-05-10 --interests food --budget 2000
   tripcanvas-mcp plan Tokyo --days 3 --json > trip.json`;
 
@@ -36,6 +38,8 @@ export interface PlanCliOptions {
   input: PlanInput;
   /** Where to write the calendar: a file path, or '-' for stdout. */
   ics?: string;
+  /** Where to write the printable HTML page: a file path, or '-' for stdout. */
+  html?: string;
   json: boolean;
 }
 
@@ -68,6 +72,7 @@ const VALUE_FLAGS = new Set([
   '--travel-mode',
   '--month',
   '--ics',
+  '--html',
 ]);
 
 class UsageError extends Error {}
@@ -151,8 +156,12 @@ export function parsePlanArgs(args: string[]): PlanCliOptions | { help: true } {
       case '--ics':
         opts.ics = value;
         break;
+      case '--html':
+        opts.html = value;
+        break;
     }
   }
+  if (opts.ics === '-' && opts.html === '-') throw new UsageError('--ics - and --html - cannot both print to stdout; send one to a file');
   const destinations = cities.join(', ');
   if (!destinations) throw new UsageError('give at least one city: tripcanvas-mcp plan "Kyoto, Osaka" --days 5');
   opts.input.destinations = destinations;
@@ -175,29 +184,46 @@ export function planMain(args: string[], io: PlanCliIo = realPlanIo()): number {
   }
   let trip;
   let ics: string | undefined;
+  let html: string | undefined;
   try {
     trip = planTrip(parsed.input);
     // exportTrip checks the start date the same way the export_trip tool does.
     if (parsed.ics && parsed.ics !== '-') ics = exportTrip(trip, 'ics').text;
     if (parsed.ics === '-') ics = tripToIcs(trip);
+    if (parsed.html) html = tripToHtml(trip);
   } catch (error) {
     if (!(error instanceof PlanError)) throw error;
     io.err(`tripcanvas plan: ${error.message}${error.suggestions.length ? ` Did you mean: ${error.suggestions.join(', ')}?` : ''}\n`);
     return 2;
   }
-  if (parsed.ics === '-') {
-    io.out(ics!);
-    return 0;
-  }
-  if (parsed.ics) {
-    const file = resolve(io.cwd, parsed.ics);
+  // Files first, so `--ics trip.ics --html -` writes the calendar and prints the page.
+  const write = io.writeFile ?? ((p: string, t: string) => writeFileSync(p, t, 'utf8'));
+  if (parsed.ics && parsed.ics !== '-') {
     try {
-      (io.writeFile ?? ((p, t) => writeFileSync(p, t, 'utf8')))(file, ics!);
+      write(resolve(io.cwd, parsed.ics), ics!);
     } catch (error) {
       io.err(`tripcanvas plan: cannot write ${parsed.ics}: ${(error as Error).message}\n`);
       return 1;
     }
     io.err(`Wrote ${parsed.ics}: ${trip.days.length} all-day event${trip.days.length === 1 ? '' : 's'}, ${Buffer.byteLength(ics!)} bytes.\n`);
+  }
+  if (parsed.html && parsed.html !== '-') {
+    try {
+      write(resolve(io.cwd, parsed.html), html!);
+    } catch (error) {
+      io.err(`tripcanvas plan: cannot write ${parsed.html}: ${(error as Error).message}\n`);
+      return 1;
+    }
+    io.err(`Wrote ${parsed.html}: printable HTML, ${trip.days.length} day${trip.days.length === 1 ? '' : 's'}, ${Buffer.byteLength(html!)} bytes.\n`);
+  }
+  // parsePlanArgs refuses `--ics - --html -`, so at most one of them goes to stdout.
+  if (parsed.ics === '-') {
+    io.out(ics!);
+    return 0;
+  }
+  if (parsed.html === '-') {
+    io.out(html!);
+    return 0;
   }
   io.out(parsed.json ? `${JSON.stringify(trip, null, 2)}\n` : `${tripToMarkdown(trip)}\n`);
   return 0;

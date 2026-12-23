@@ -10,7 +10,7 @@ import type { LiveAdapters } from './types.js';
 // Usage: tripcanvas-mcp            (stdio, for desktop clients)
 //        tripcanvas-mcp --http     (Streamable HTTP on 127.0.0.1:3001/mcp)
 //        tripcanvas-mcp setup      (connect it to a chat app: setup.ts; never serves)
-//        tripcanvas-mcp plan ...   (plan a trip in the terminal, optionally --ics <file>: plan-cli.ts)
+//        tripcanvas-mcp plan ...   (plan a trip in the terminal, optionally --ics / --html <file>: plan-cli.ts)
 // Flags: --port, --host, --allow-origin, --live. Env: TRIPCANVAS_LIVE, PORT, HOST, TRIPCANVAS_ALLOWED_HOSTS (comma-separated
 // hostnames), TRIPCANVAS_ALLOWED_ORIGINS (comma-separated browser origins).
 const args = process.argv.slice(2);
@@ -39,7 +39,7 @@ Usage:
   tripcanvas-mcp                 serve over stdio (desktop clients)
   tripcanvas-mcp --http          serve Streamable HTTP on 127.0.0.1:3001/mcp
   tripcanvas-mcp setup           connect it to Claude Desktop, VS Code and other apps (setup --help)
-  tripcanvas-mcp plan ...        plan a trip in the terminal; --ics <file> writes an iCalendar file (plan --help)
+  tripcanvas-mcp plan ...        plan a trip in the terminal; --ics <file> writes an iCalendar file, --html <file> a printable page (plan --help)
 
 Flags:
   --http             Streamable HTTP instead of stdio
