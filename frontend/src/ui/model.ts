@@ -131,7 +131,16 @@ const trip = obj({
 
 const explore = obj({
   kind: oneOf('explore'),
-  query: obj({ month: opt(num), interests: arr(str, 24), maxDailyUSD: opt(num), region: opt(str), style: tier, limit: num }),
+  query: obj({
+    month: opt(num),
+    interests: arr(str, 24),
+    maxDailyUSD: opt(num),
+    region: opt(str),
+    style: tier,
+    limit: num,
+    fromCity: opt(str),
+    maxHours: opt(num),
+  }),
   total: num,
   results: arr(
     obj({
@@ -152,6 +161,9 @@ const explore = obj({
       highlights: arr(str, 10),
       lat: num,
       lon: num,
+      railHours: opt(num),
+      railVia: opt(arr(str, 12)),
+      doorToDoorHours: opt(num),
     }),
     24,
   ),

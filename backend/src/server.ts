@@ -122,6 +122,19 @@ const exploreInput = z.object({
   region: z.enum(['asia', 'europe', 'americas', 'africa', 'middle-east', 'oceania']).optional(),
   style: Tier.optional(),
   limit: z.number().int().min(1).max(24).optional(),
+  fromCity: short()
+    .optional()
+    .describe(
+      'Start city, as a name, id or alias. With it the results are the cities reachable by train, fastest first, each with railHours (time on the rails) and railVia (where it changes trains).',
+    ),
+  maxHours: z
+    .number()
+    .min(0.5)
+    .max(48)
+    .optional()
+    .describe(
+      'With fromCity: list only cities reachable within this many hours door to door (the rail time plus the 30-minute station allowance). Omit to list every city reachable by rail.',
+    ),
 });
 
 
@@ -146,6 +159,19 @@ function tripSummary(t: Trip): string {
 }
 
 function exploreSummary(r: ExploreResult): string {
+  const from = r.query.fromCity;
+  if (from) {
+    // Reach mode: the text names the route and both times, since those are the point of the query.
+    if (!r.results.length) return r.notes?.length ? r.notes.join('\n') : `Nothing is reachable by train from ${from}.`;
+    const hours = r.query.maxHours !== undefined ? ` within ${r.query.maxHours} h door to door` : '';
+    const head = `Reachable from ${from} by train${hours}: ${r.results.length} of ${r.total} cities, fastest first.`;
+    const rows = r.results.map((x, i) => {
+      const via = x.railVia?.length ? `changing at ${x.railVia.join(', ')}` : 'direct';
+      const rail = `${x.railHours!} h by train, ${x.doorToDoorHours!} h door to door, ${via}`;
+      return `${i + 1}. ${x.name}, ${x.country}. ${rail}. ${x.reasons.join('. ')}. Highlights: ${x.highlights.join(', ')}.`;
+    });
+    return [head, ...rows, ...(r.notes ?? []), DISCLAIMER].join('\n');
+  }
   if (!r.results.length) return 'No destinations match those filters. Try a higher daily cap or a different region.';
   const head = `Top ${r.results.length} of ${r.total} matches${r.query.month ? ` for ${monthName(r.query.month)}` : ''}:`;
   const rows = r.results.map(
@@ -276,7 +302,7 @@ export function createServer(options: ServerOptions = {}): McpServer {
     {
       title: 'Explore destinations',
       description:
-        'Suggest where to go, ranked by travel month, interests and daily budget, shown as pins on an interactive globe.',
+        'Suggest where to go, ranked by travel month, interests and daily budget, shown as pins on an interactive globe. With fromCity, lists the cities a train can reach from there within maxHours, fastest first, with the route and hours.',
       inputSchema: exploreInput,
       annotations: { readOnlyHint: true, openWorldHint: false },
       _meta: { ui: { resourceUri: VIEW_URI } },

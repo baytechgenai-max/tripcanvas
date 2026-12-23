@@ -1,6 +1,7 @@
 import type { BudgetTier, Destination, ExploreItem, ExploreResult } from '../types.js';
-import { echoList, head, plain } from './echo.js';
+import { clip, echoList, head, plain } from './echo.js';
 import { round } from './geo.js';
+import { railReach, STATION_HOURS, type RailReach } from './rail.js';
 
 /** Lower-case, strip accents and punctuation: 'São Paulo, Brazil' -> 'sao paulo brazil'. */
 export function norm(s: string): string {
@@ -240,6 +241,13 @@ export interface ExploreParams {
   region?: string;
   style?: BudgetTier;
   limit?: number;
+  /**
+   * Reach mode: start city (resolved like any city name). Results are then the cities a train
+   * reaches from it, fastest first; the usual filters still apply and still explain each result.
+   */
+  fromCity?: string;
+  /** Reach mode: door-to-door hours limit (rail time plus the station allowance). Omit for no limit. */
+  maxHours?: number;
 }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -343,10 +351,52 @@ export function exploreDestinations(params: ExploreParams, dests: Destination[])
   }
   const month = params.month && params.month >= 1 && params.month <= 12 ? Math.round(params.month) : undefined;
   const region = params.region?.toLowerCase().trim() || undefined;
-  const limit = Math.min(Math.max(params.limit ?? 8, 1), 24);
+  // Reach mode: resolve the start city and keep the graph's view of what it can reach. `maxHours`
+  // is door to door (rail time plus the station allowance), the same figure the planner compares
+  // with its 12-hour train limit; the rail time reported to the caller is the time on the rails.
+  const fromText = params.fromCity?.trim() || undefined;
+  const maxHours =
+    typeof params.maxHours === 'number' && Number.isFinite(params.maxHours) && params.maxHours > 0 ? params.maxHours : undefined;
+  // "What can I reach?" wants the whole list, so reach mode defaults to the 24 the schema allows,
+  // not the ranking's 8; an explicit `limit` still cuts it.
+  const limit = Math.min(Math.max(params.limit ?? (fromText ? 24 : 8), 1), 24);
+  if (!fromText && maxHours !== undefined) notes.push('maxHours only limits rail reach; add fromCity to use it.');
+  const query: ExploreResult['query'] = { month, interests, maxDailyUSD: params.maxDailyUSD, region, style, limit };
+  if (fromText) {
+    query.fromCity = clip(fromText);
+    if (maxHours !== undefined) query.maxHours = maxHours;
+  }
+  let from: Destination | undefined;
+  let reach: Map<string, RailReach> | undefined;
+  if (fromText) {
+    const resolved = resolveDestination(fromText, dests);
+    if (!resolved.match) {
+      const hint = resolved.suggestions.length ? ` Did you mean: ${resolved.suggestions.join(', ')}?` : '';
+      notes.push(`Not in the TripCanvas dataset: ${clip(fromText)}.${hint}`);
+      return { kind: 'explore', query, total: 0, results: [], notes };
+    }
+    from = resolved.match;
+    query.fromCity = from.name;
+    reach = new Map(railReach(from.id).map((r) => [r.id, r]));
+    if (!reach.size) {
+      notes.push(`${from.name} has no rail links in the dataset, so nothing is reachable from it by train.`);
+      return { kind: 'explore', query, total: 0, results: [], notes };
+    }
+  }
 
   const items: ExploreItem[] = [];
+  let withinHours = 0;
   for (const d of dests) {
+    // The rail filters run first: they are cheap and decide whether the city is a candidate at all.
+    let rail: RailReach | undefined;
+    let doorToDoorHours: number | undefined;
+    if (reach) {
+      rail = reach.get(d.id);
+      if (!rail) continue;
+      doorToDoorHours = round(rail.hours + STATION_HOURS, 1);
+      if (maxHours !== undefined && doorToDoorHours > maxHours) continue;
+      withinHours++;
+    }
     if (region && d.region !== region) continue;
     const daily = round(dailyPerPerson(d, style));
     if (params.maxDailyUSD !== undefined && daily > params.maxDailyUSD) continue;
@@ -424,15 +474,53 @@ export function exploreDestinations(params: ExploreParams, dests: Destination[])
       score: round(score, 2),
       reasons,
       highlights,
+      ...(rail ? { railHours: rail.hours, railVia: rail.via, doorToDoorHours } : {}),
     });
   }
 
-  items.sort((a, b) => b.score - a.score || a.dailyUSD - b.dailyUSD || a.name.localeCompare(b.name));
+  if (reach) {
+    // Reach mode ranks by the train, not by the holiday score: the question is what is near enough.
+    items.sort((a, b) => (a.railHours ?? 0) - (b.railHours ?? 0) || a.name.localeCompare(b.name));
+  } else {
+    items.sort((a, b) => b.score - a.score || a.dailyUSD - b.dailyUSD || a.name.localeCompare(b.name));
+  }
+  if (reach && !items.length) {
+    const hoursText = maxHours !== undefined ? ` within ${maxHours} h door to door` : '';
+    if (withinHours) {
+      notes.push(`No city reachable from ${from!.name} by train${hoursText} matches those filters.`);
+    } else if (maxHours !== undefined) {
+      const near = nearestReachable(reach, dests);
+      notes.push(
+        near
+          ? `Nothing is within ${maxHours} h door to door of ${from!.name} by train. The nearest city is ${near.name} at ${near.doorToDoorHours} h door to door (${near.railHours} h on the rails).`
+          : `Nothing is reachable from ${from!.name} by train within ${maxHours} h door to door.`,
+      );
+    } else {
+      notes.push(`${from!.name} has no other city on the rail network in the dataset.`);
+    }
+  }
   return {
     kind: 'explore',
-    query: { month, interests, maxDailyUSD: params.maxDailyUSD, region, style, limit },
+    query,
     total: items.length,
     results: items.slice(0, limit),
     ...(notes.length ? { notes } : {}),
   };
+}
+
+/** The closest city by train from a reach set, for the message when a time limit leaves nothing. */
+function nearestReachable(
+  reach: Map<string, RailReach>,
+  dests: Destination[],
+): { name: string; railHours: number; doorToDoorHours: number } | undefined {
+  let best: { name: string; railHours: number; doorToDoorHours: number } | undefined;
+  for (const d of dests) {
+    const r = reach.get(d.id);
+    if (!r) continue;
+    const doorToDoorHours = round(r.hours + STATION_HOURS, 1);
+    if (!best || doorToDoorHours < best.doorToDoorHours || (doorToDoorHours === best.doorToDoorHours && d.name < best.name)) {
+      best = { name: d.name, railHours: r.hours, doorToDoorHours };
+    }
+  }
+  return best;
 }

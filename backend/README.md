@@ -62,7 +62,7 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup`
 | Tool | What it does |
 |---|---|
 | `plan_trip` | Day-by-day itinerary with route, timings, opening-day awareness and a three-tier budget |
-| `explore_destinations` | Rank cities by month, interests, region and daily cost |
+| `explore_destinations` | Rank cities by month, interests, region and daily cost; with `fromCity` and `maxHours`, the cities reachable by train from there, fastest first |
 | `get_destination` | Details for one city: climate, costs, sights, tips |
 | `export_trip` | Markdown, iCalendar, KML, GPX or GeoJSON output |
 

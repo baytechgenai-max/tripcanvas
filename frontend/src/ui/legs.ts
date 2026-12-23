@@ -1,4 +1,4 @@
-import type { Leg } from '../../../backend/src/types';
+import type { ExploreResult, Leg } from '../../../backend/src/types';
 import { MODE, money } from './dom';
 import type { LegText } from './types';
 
@@ -28,4 +28,26 @@ export function describeLeg(leg: Leg): LegText {
     short: from,
     via: via || undefined,
   };
+}
+
+/**
+ * The train line on an explore card in reach mode: "7.3 h by train from Berlin, direct · 7.8 h
+ * door to door". Undefined for an ordinary ranking result, so those cards read as they always did.
+ */
+export function reachLine(x: ExploreResult['results'][number], from?: string): string | undefined {
+  if (x.railHours === undefined) return undefined;
+  const route = viaText(x.railVia) || 'direct';
+  const door = x.doorToDoorHours !== undefined ? ` · ${x.doorToDoorHours} h door to door` : '';
+  return `${x.railHours} h by train${from ? ` from ${from}` : ''}, ${route}${door}`;
+}
+
+/** The line above an explore list: rankings say "Top 5 of 53 matches"; reach mode says what it reached. */
+export function exploreSubtitle(r: ExploreResult): string {
+  if (r.query.fromCity) {
+    const hours = r.query.maxHours !== undefined ? ` within ${r.query.maxHours} h door to door` : '';
+    return r.results.length
+      ? `Reachable from ${r.query.fromCity} by train${hours}: ${r.results.length} of ${r.total} cities`
+      : `No city is reachable from ${r.query.fromCity} by train${hours}.`;
+  }
+  return r.results.length ? `Top ${r.results.length} of ${r.total} matches` : 'No destinations match those filters.';
 }

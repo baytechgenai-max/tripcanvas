@@ -17,6 +17,14 @@ First version.
   before (snapshot tests) and no fetch happens. `npm run live:probe -- --yes` is the only real call,
   never in CI.
 - Tools: `plan_trip`, `explore_destinations`, `get_destination`, `export_trip` (Markdown, iCalendar with one all-day event per day, and the map formats KML 2.2, GPX 1.1 and GeoJSON, RFC 7946: a numbered pin per stop, a route line per day, city centres, dataset coordinates; open them in Google My Maps, Google Earth, Organic Maps, Maps.me, OsmAnd or a GIS tool).
+- `explore_destinations` answers "what can I reach from here by train?": `fromCity` (resolved like
+  any city name, id or alias) keeps only the cities on that city's rail graph, and `maxHours`
+  (0.5 to 48, door to door: rail time plus the 30-minute station allowance) limits them. Results
+  are ranked by time on the rails rather than by score, each carrying `railHours`, `railVia` and
+  `doorToDoorHours` in `structuredContent` (Berlin to Basel 7.3 h direct; Berlin to Interlaken
+  10.1 h via Basel; Tokyo to Hiroshima 3.8 h). The text names each route and both times, and every
+  layout shows the rail line on the card. A city with no rail links, or none within the limit, is
+  an empty list with a note — never a tool error.
 - CLI: `tripcanvas-mcp plan ...` plans a trip in the terminal with the same engine and dataset
   (no chat client needed), prints the Markdown itinerary (or `--json`), and `--ics <file>` writes
   the calendar as an iCalendar file — one all-day VEVENT per day, dated from `--start-date`, CRLF

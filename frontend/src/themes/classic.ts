@@ -1,6 +1,7 @@
 import type { BudgetTier, ExploreResult, Pace, Trip } from '../../../backend/src/types';
 import { DISCLAIMER, exportButtons, fmtDate, h, MAX_DAYS, money, monthName, price, segmented, showOnGlobe, themePicker } from '../ui/dom';
 import type { Child } from '../ui/dom';
+import { exploreSubtitle, reachLine } from '../ui/legs';
 import { liveCard } from '../ui/live';
 import { dayDrag, dayMover, stopDrag, stopMover } from '../ui/reorder';
 import type { Theme, ThemeActions } from '../ui/types';
@@ -311,12 +312,14 @@ function exploreControls(r: ExploreResult, actions: ThemeActions): HTMLElement {
 }
 
 function renderExplore(container: HTMLElement, r: ExploreResult, actions: ThemeActions): void {
-  const cards = r.results.map((x) =>
-    h(
+  const cards = r.results.map((x) => {
+    const rail = reachLine(x, r.query.fromCity);
+    return h(
       'section',
       { class: 'day', id: `x-${x.id}`, ...showOnGlobe(actions, x.lat, x.lon) },
       h('div', { class: 'dayhead' }, h('h2', { class: 'cardtitle' }, `${x.name}, ${x.country}`), h('span', { class: 'chip' }, `${money(x.dailyUSD)}/day`)),
       h('p', { class: 'blurb' }, x.tagline),
+      rail ? h('p', { class: 'blurb' }, rail) : null,
       h('p', { class: 'blurb' }, x.reasons.join(' · ')),
       x.weather ? h('p', { class: 'blurb' }, `Around ${x.weather.avgHighC}°C with ${x.weather.rainyDays} rainy day${x.weather.rainyDays === 1 ? '' : 's'} that month`) : null,
       h('p', { class: 'blurb' }, `Highlights: ${x.highlights.join(', ')}`),
@@ -331,12 +334,12 @@ function renderExplore(container: HTMLElement, r: ExploreResult, actions: ThemeA
         },
         `Plan ${x.idealDays} days`,
       ),
-    ),
-  );
+    );
+  });
 
   container.replaceChildren(
     h('h1', {}, 'Where to go'),
-    h('p', { class: 'sub' }, r.results.length ? `Top ${r.results.length} of ${r.total} matches` : 'No destinations match those filters.'),
+    h('p', { class: 'sub' }, exploreSubtitle(r)),
     exploreControls(r, actions),
     // Same list the trip view uses for warnings, e.g. an interest that matched nothing.
     ...(r.notes?.length ? [h('ul', { class: 'warn' }, ...r.notes.map((n) => h('li', {}, n)))] : []),

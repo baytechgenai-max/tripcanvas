@@ -477,7 +477,7 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 | Tool | What it does | UI |
 |---|---|---|
 | `plan_trip` | Day-by-day itinerary, route between cities and a budget in three tiers | Globe, itinerary, budget |
-| `explore_destinations` | Ranks destinations by month, interests, region and daily cost | Globe with pins, cards and filters |
+| `explore_destinations` | Ranks destinations by month, interests, region and daily cost; with `fromCity` and `maxHours`, the cities reachable by train from there, fastest first | Globe with pins, cards and filters |
 | `get_destination` | Full details for one city: climate, costs, sights, tips | Text only |
 | `export_trip` | The itinerary as Markdown, an iCalendar file with one all-day event per day (the day's sights in the description), or a map file (KML, GPX 1.1 or GeoJSON) with a pin per stop and a route per day | Text only; also behind the view's buttons |
 
@@ -507,7 +507,10 @@ answer. See [docs/EXAMPLES.md](docs/EXAMPLES.md) for real tool output.
    timed over a graph of direct services with approximate timetable durations (Japan, Korea, China
    and Europe's network through the Channel Tunnel), plus 45 minutes per change, so Edinburgh to
    Amsterdam is about 9.7 h via London rather than a straight-line guess. A train leads when it takes
-   7 h or less door to door; up to 12 h it is offered as the alternative to the flight.
+   7 h or less door to door; up to 12 h it is offered as the alternative to the flight. The same
+   graph answers what a train can reach: `explore_destinations` with `fromCity` and `maxHours`
+   lists every covered city within a door-to-door limit, fastest first, with the hours on the rails,
+   whether it changes and where (Berlin to Basel 7.3 h direct; Tokyo to Hiroshima 3.8 h).
 
 ## Architecture
 

@@ -31,6 +31,17 @@ Top 5 of 53 matches for October:
 5. Tunis, Tunisia. Strong for food, history. October is prime season. About $88/day per person, under your $120 cap. Highlights: Medina of Tunis, Zitouna Mosque, Souk El Attarine.
 ```
 
+## `explore_destinations` reach mode: what a train reaches from Berlin in 11 hours door to door
+
+```
+Reachable from Berlin by train within 11 h door to door: 5 of 13 cities, fastest first.
+1. Munich, Germany. 4 h by train, 4.5 h door to door, direct. About $197/day per person (mid). Highlights: Marienplatz and the Glockenspiel, Frauenkirche, Nymphenburg Palace.
+2. Prague, Czechia. 4.3 h by train, 4.8 h door to door, direct. About $148/day per person (mid). Highlights: Charles Bridge, Prague Castle, Old Town Square and Astronomical Clock.
+3. Amsterdam, Netherlands. 6.2 h by train, 6.7 h door to door, direct. About $229/day per person (mid). Highlights: Rijksmuseum, Anne Frank House, Van Gogh Museum.
+4. Copenhagen, Denmark. 7.1 h by train, 7.6 h door to door, direct. About $258/day per person (mid). Highlights: Nyhavn, Tivoli Gardens, The Little Mermaid.
+5. Basel, Switzerland. 7.3 h by train, 7.8 h door to door, direct. About $327/day per person (mid). Highlights: Basel Minster, Basel Town Hall, Kunstmuseum Basel.
+```
+
 ## `plan_trip`: Madrid, Paris and Rome by train
 
 ```

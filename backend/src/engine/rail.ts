@@ -405,6 +405,7 @@ for (const [a, b, hours] of RAIL_LINKS) {
 }
 
 const routeCache = new Map<string, RailRoute | null>();
+const reachCache = new Map<string, RailReach[]>();
 
 /** Fastest route on the rail graph between two node ids, or undefined when none exists. */
 export function railRoute(fromId: string, toId: string): RailRoute | undefined {
@@ -458,6 +459,75 @@ function dijkstra(from: string, to: string): RailRoute | null {
 
 /** "brussels" -> "Brussels": node ids are city slugs. */
 const nodeName = (id: string): string => id.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+
+export interface RailReach {
+  /** Node id of the city reached. */
+  id: string;
+  /** Time on the rails: services plus CHANGE_HOURS per change (no station access). */
+  hours: number;
+  /** Track-ish length along the route, never less than the direct line. */
+  km: number;
+  /** Where the trip changes trains, as display names (empty for a direct service). */
+  via: string[];
+  /** Every service on the route has a duration checked against a published source. */
+  verified: boolean;
+}
+
+/**
+ * Every node reachable from `fromId` on the graph, fastest first. This is one search from the
+ * start, not a search per city: costs are summed in whole minutes and rounded once, like a single
+ * railRoute, so a city's hours here equal what railRoute(from, to) reports. Empty when the city
+ * has no rail links at all (it is not in a rail network, or no link touches it).
+ */
+export function railReach(fromId: string): RailReach[] {
+  if (!adjacency.has(fromId)) return [];
+  let reach = reachCache.get(fromId);
+  if (!reach) reachCache.set(fromId, (reach = reachAll(fromId)));
+  return reach;
+}
+
+function reachAll(from: string): RailReach[] {
+  // Same model as dijkstra(): a node's cost is services plus a change allowance before every
+  // service but the first. One pass settles every node, and `prev` keeps each route for `via`.
+  const best = new Map<string, number>([[from, 0]]);
+  const prev = new Map<string, string>();
+  const done = new Set<string>();
+  for (;;) {
+    let node: string | undefined;
+    for (const [n, h] of best) if (!done.has(n) && (node === undefined || h < best.get(node)!)) node = n;
+    if (node === undefined) break;
+    done.add(node);
+    const base = best.get(node)! + (node === from ? 0 : CHANGE_MINUTES);
+    for (const e of adjacency.get(node) ?? []) {
+      const h = base + e.minutes;
+      if (!done.has(e.to) && h < (best.get(e.to) ?? Infinity)) {
+        best.set(e.to, h);
+        prev.set(e.to, node);
+      }
+    }
+  }
+  const out: RailReach[] = [];
+  for (const [to, minutes] of best) {
+    if (to === from) continue;
+    const path = [to];
+    while (path[0] !== from) path.unshift(prev.get(path[0])!);
+    let km = 0;
+    let verified = true;
+    for (let i = 1; i < path.length; i++) {
+      km += haversineKm(RAIL_NODES[path[i - 1]], RAIL_NODES[path[i]]);
+      if (unverifiedLinks.has(railLinkKey(path[i - 1], path[i]))) verified = false;
+    }
+    out.push({
+      id: to,
+      hours: Math.round(minutes / 6) / 10,
+      km: Math.max(km, haversineKm(RAIL_NODES[from], RAIL_NODES[to])),
+      via: path.slice(1, -1).map(nodeName),
+      verified,
+    });
+  }
+  out.sort((a, b) => a.hours - b.hours || a.id.localeCompare(b.id));
+  return out;
+}
 
 /** Same network, by country code. */
 export function sameRailNetwork(a: { countryCode: string }, b: { countryCode: string }): boolean {

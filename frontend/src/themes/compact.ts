@@ -1,5 +1,6 @@
 import { DISCLAIMER, exportButtons, fmtDate, h, MAX_DAYS, money, monthName, price, segmented, showOnGlobe, themePicker } from '../ui/dom';
 import type { Child } from '../ui/dom';
+import { exploreSubtitle, reachLine } from '../ui/legs';
 import { liveCard } from '../ui/live';
 import { dayDrag, dayMover, stopDrag, stopMover } from '../ui/reorder';
 import type { Theme, ThemeActions, ViewModel } from '../ui/types';
@@ -8,7 +9,7 @@ import './compact.css';
 // Compact: a one-screen summary for small inline frames. The trip reads as a list of one-line
 // days whose details open on demand, the controls sit on one scrolling row, and explore cards
 // are short enough to show several at once. Like Timeline, it depends only on ../ui/dom,
-// ../ui/types, ../ui/reorder and its own stylesheet, which carries the whole look (nothing is inherited).
+// ../ui/legs, ../ui/live, ../ui/types, ../ui/reorder and its own stylesheet, which carries the whole look (nothing is inherited).
 type Trip = Extract<ViewModel, { kind: 'trip' }>['trip'];
 type ExploreResult = Extract<ViewModel, { kind: 'explore' }>['explore'];
 type DayPlan = Trip['days'][number];
@@ -330,12 +331,14 @@ function exploreControls(r: ExploreResult, actions: ThemeActions): HTMLElement {
 function renderExplore(container: HTMLElement, r: ExploreResult, actions: ThemeActions): void {
   // Keep the interest drawer open across the re-query its own chips trigger.
   const interestsOpen = Boolean(container.querySelector('details.cp-interests[open]'));
-  const cards = r.results.map((x) =>
-    h(
+  const cards = r.results.map((x) => {
+    const rail = reachLine(x, r.query.fromCity);
+    return h(
       'section',
       { class: 'day cp-card', id: `x-${x.id}`, ...showOnGlobe(actions, x.lat, x.lon) },
       h('div', { class: 'dayhead' }, h('h2', { class: 'cardtitle' }, `${x.name}, ${x.country}`), h('span', { class: 'chip' }, `${money(x.dailyUSD)}/day`)),
       h('p', { class: 'blurb' }, x.tagline),
+      rail ? h('p', { class: 'blurb cp-why' }, rail) : null,
       h('p', { class: 'blurb cp-why' }, x.reasons.join(' · ')),
       x.weather ? h('p', { class: 'blurb cp-why' }, `Around ${x.weather.avgHighC}°C with ${plural(x.weather.rainyDays, 'rainy day')} that month`) : null,
       h('p', { class: 'blurb cp-why' }, `Highlights: ${x.highlights.join(', ')}`),
@@ -350,13 +353,13 @@ function renderExplore(container: HTMLElement, r: ExploreResult, actions: ThemeA
         },
         `Plan ${x.idealDays} days`,
       ),
-    ),
-  );
+    );
+  });
   const controls = exploreControls(r, actions);
   if (interestsOpen) controls.querySelector('details.cp-interests')?.setAttribute('open', '');
   container.replaceChildren(
     h('div', { class: 'cp-top' }, h('h1', {}, 'Where to go'), themePicker(actions)),
-    h('p', { class: 'sub' }, r.results.length ? `Top ${r.results.length} of ${r.total} matches` : 'No destinations match those filters.'),
+    h('p', { class: 'sub' }, exploreSubtitle(r)),
     controls,
     ...(r.notes?.length ? [h('ul', { class: 'warn' }, ...r.notes.map((n) => h('li', {}, n)))] : []),
     h('div', { class: 'cp-grid' }, ...cards),

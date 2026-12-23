@@ -1,12 +1,13 @@
 import { DISCLAIMER, exportButtons, fmtDate, h, MAX_DAYS, money, monthName, price, segmented, showOnGlobe, themePicker } from '../ui/dom';
 import type { Child } from '../ui/dom';
+import { exploreSubtitle, reachLine } from '../ui/legs';
 import { liveCard } from '../ui/live';
 import { dayDrag, dayMover, stopDrag, stopMover } from '../ui/reorder';
 import type { Theme, ThemeActions, ViewModel } from '../ui/types';
 import './timeline.css';
 
 // The trip and explore shapes come from the view model itself, so this theme depends on no
-// module beyond ../ui/dom, ../ui/types, ../ui/reorder and its own stylesheet.
+// module beyond ../ui/dom, ../ui/legs, ../ui/live, ../ui/types, ../ui/reorder and its own stylesheet.
 type Trip = Extract<ViewModel, { kind: 'trip' }>['trip'];
 type ExploreResult = Extract<ViewModel, { kind: 'explore' }>['explore'];
 type ExploreItem = ExploreResult['results'][number];
@@ -346,6 +347,7 @@ function exploreControls(r: ExploreResult, actions: ThemeActions): HTMLElement {
 }
 
 function exploreCard(x: ExploreItem, index: number, r: ExploreResult, actions: ThemeActions): HTMLElement {
+  const rail = reachLine(x, r.query.fromCity);
   return h(
     'section',
     { class: 'day tl-day tl-x', id: `x-${x.id}`, ...showOnGlobe(actions, x.lat, x.lon) },
@@ -355,6 +357,7 @@ function exploreCard(x: ExploreItem, index: number, r: ExploreResult, actions: T
       { class: 'tl-body' },
       h('div', { class: 'dayhead' }, h('h2', { class: 'cardtitle' }, `${x.name}, ${x.country}`), h('span', { class: 'chip' }, `${money(x.dailyUSD)}/day`)),
       h('p', { class: 'blurb' }, x.tagline),
+      rail ? h('p', { class: 'blurb' }, rail) : null,
       h('p', { class: 'blurb' }, x.reasons.join(' · ')),
       x.weather
         ? h('p', { class: 'blurb' }, `Around ${x.weather.avgHighC}°C with ${x.weather.rainyDays} rainy day${x.weather.rainyDays === 1 ? '' : 's'} that month`)
@@ -378,7 +381,7 @@ function exploreCard(x: ExploreItem, index: number, r: ExploreResult, actions: T
 function buildExplore(r: ExploreResult, actions: ThemeActions): Child[] {
   const nodes: Child[] = [
     h('h1', {}, 'Where to go'),
-    h('p', { class: 'sub' }, r.results.length ? `Top ${r.results.length} of ${r.total} matches` : 'No destinations match those filters.'),
+    h('p', { class: 'sub' }, exploreSubtitle(r)),
     h(
       'div',
       { class: 'tl-head tl-head-static' },

@@ -34,7 +34,8 @@ checks live in `scripts/`. A fork that wants the engine as its own package can m
 - **`backend/src/engine/`** holds the planning logic as pure functions: resolve a name, order the
   route, allocate days, group sights into days by distance, respect opening days and fixed hours,
   cost three tiers, time trains over a graph of direct services with changes (`rail.ts`; its
-  durations are approximate and not yet checked against timetables, so they ship as estimates),
+  durations are approximate and not yet checked against timetables, so they ship as estimates) and
+  answer what that graph can reach from one city within a time limit (`railReach`),
   export Markdown and iCalendar (`export.ts`) and the map formats KML, GPX 1.1 and GeoJSON (`maps.ts`: coordinates straight from the dataset, no I/O, no clock). `provenance.ts` holds the verified share and the data note that
   closes every text result (`dataQuality` in `structuredContent`). The engine takes the dataset as an
   argument, so tests can pass a synthetic city.

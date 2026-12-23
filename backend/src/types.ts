@@ -298,11 +298,28 @@ export interface ExploreItem extends LatLon {
   score: number;
   reasons: string[];
   highlights: string[];
+  /** Reach mode (`fromCity`): time on the rails from it, services plus a change allowance. */
+  railHours?: number;
+  /** Reach mode: where those trains change, as city names (empty or absent for a direct train). */
+  railVia?: string[];
+  /** Reach mode: railHours plus the station allowance, the figure compared with `maxHours`. */
+  doorToDoorHours?: number;
 }
 
 export interface ExploreResult {
   kind: 'explore';
-  query: { month?: number; interests: string[]; maxDailyUSD?: number; region?: string; style: BudgetTier; limit: number };
+  query: {
+    month?: number;
+    interests: string[];
+    maxDailyUSD?: number;
+    region?: string;
+    style: BudgetTier;
+    limit: number;
+    /** Reach mode: the start city as resolved (or the caller's text when it resolved to nothing). */
+    fromCity?: string;
+    /** Reach mode: the door-to-door limit that was applied; absent means every reachable city. */
+    maxHours?: number;
+  };
   total: number;
   results: ExploreItem[];
   /** Things the caller should know, such as an interest that matched nothing. */

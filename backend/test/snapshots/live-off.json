@@ -184,7 +184,7 @@
    {
     "name": "explore_destinations",
     "title": "Explore destinations",
-    "description": "Suggest where to go, ranked by travel month, interests and daily budget, shown as pins on an interactive globe.",
+    "description": "Suggest where to go, ranked by travel month, interests and daily budget, shown as pins on an interactive globe. With fromCity, lists the cities a train can reach from there within maxHours, fastest first, with the route and hours.",
     "inputSchema": {
      "type": "object",
      "properties": {
@@ -238,6 +238,17 @@
        "type": "integer",
        "minimum": 1,
        "maximum": 24
+      },
+      "fromCity": {
+       "description": "Start city, as a name, id or alias. With it the results are the cities reachable by train, fastest first, each with railHours (time on the rails) and railVia (where it changes trains).",
+       "type": "string",
+       "maxLength": 200
+      },
+      "maxHours": {
+       "description": "With fromCity: list only cities reachable within this many hours door to door (the rail time plus the 30-minute station allowance). Omit to list every city reachable by rail.",
+       "type": "number",
+       "minimum": 0.5,
+       "maximum": 48
       }
      },
      "$schema": "https://json-schema.org/draft/2020-12/schema"

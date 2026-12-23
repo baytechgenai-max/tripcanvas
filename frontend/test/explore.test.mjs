@@ -57,3 +57,16 @@ for (const theme of themes) {
     });
   });
 }
+
+test('reach mode: the subtitle and every card name the train from the start city', () => {
+  const reach = exploreDestinations({ fromCity: 'Berlin', maxHours: 12, limit: 24 }, allDestinations());
+  assert.ok(reach.results.some((x) => x.id === 'interlaken'));
+  for (const theme of themes) {
+    const panel = new FakeElement('div');
+    theme.render(panel, { kind: 'explore', explore: reach }, actionsFor(theme.id, []));
+    const text = panel.textContent;
+    assert.match(text, /Reachable from Berlin by train within 12 h door to door: \d+ of \d+ cities/);
+    assert.match(text, /7\.3 h by train from Berlin, direct · 7\.8 h door to door/);
+    assert.match(text, /10\.1 h by train from Berlin, via Basel · 10\.6 h door to door/);
+  }
+});
