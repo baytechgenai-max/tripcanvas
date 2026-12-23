@@ -933,6 +933,35 @@
      "readOnlyHint": true,
      "openWorldHint": false
     }
+   },
+   {
+    "name": "day_trips",
+    "title": "Day trips by train",
+    "description": "Day trips by train from one city: every covered city reachable within maxHours one way (default 2, at most 6), fastest first, each with the hours on the rails, the round-trip hours (2 x one-way, assuming a same-day return), the route (change cities, empty for direct) and the top 5 sights of that city with their ids. Times are typical durations from the rail graph, not a timetable: check the timetable for departures and the last train back.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "city": {
+       "type": "string",
+       "maxLength": 200,
+       "description": "City to start from, as a name, id or alias, for example Florence."
+      },
+      "maxHours": {
+       "description": "Longest one-way train time in hours, 0.5 to 6 (default 2). Round-trip hours in the answer are twice the one-way time.",
+       "type": "number",
+       "minimum": 0.5,
+       "maximum": 6
+      }
+     },
+     "required": [
+      "city"
+     ],
+     "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "annotations": {
+     "readOnlyHint": true,
+     "openWorldHint": false
+    }
    }
   ]
  },

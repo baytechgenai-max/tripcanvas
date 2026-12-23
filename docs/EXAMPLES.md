@@ -310,3 +310,15 @@ Length: A is longer, 6 days vs 5.
 ```
 
 The same figures are in `structuredContent` (`a`, `b` and `differences`; differences are A minus B).
+
+## `day_trips`: day trips by train from Florence within 3 h one way
+
+```
+Day trips by train from Florence, within 3 h one way, fastest first. Round-trip hours are two one-way legs, assuming a same-day return; the rail graph holds typical durations, not a timetable, so check the timetable for departure times and the last train back.
+1. Rome, Italy. 1.5 h by train one way, 3 h round trip, direct. Top sights: Colosseum and Roman Forum (rome-colosseum), Vatican Museums and Sistine Chapel (rome-vatican-museums), St Peter's Basilica (rome-st-peters-basilica), Pantheon (rome-pantheon), Trevi Fountain (rome-trevi-fountain).
+2. Milan, Italy. 1.9 h by train one way, 3.8 h round trip, direct. Top sights: Milan Cathedral (milan-cathedral), Santa Maria delle Grazie (The Last Supper) (milan-santa-maria-delle-grazie), Galleria Vittorio Emanuele II (milan-galleria), Sforza Castle (milan-sforza-castle), La Scala (milan-la-scala).
+3. Venice, Italy. 2.1 h by train one way, 4.2 h round trip, direct. Top sights: Piazza San Marco (venice-piazza-san-marco), St Mark's Basilica (venice-st-marks-basilica), Doge's Palace (venice-doges-palace), Rialto Bridge (venice-rialto-bridge), Gondola Ride (venice-gondola-ride).
+4. Naples, Italy. 2.8 h by train one way, 5.6 h round trip, direct. Top sights: Pompeii (naples-pompeii), National Archaeological Museum (naples-archaeological-museum), Spaccanapoli (naples-spaccanapoli), Cappella Sansevero (naples-cappella-sansevero), Castel dell'Ovo (naples-castel-dell-ovo).
+```
+
+The same figures are in `structuredContent` (`from`, `maxHours`, `trips`: `city`, `country`, `hours`, `roundTripHours`, `route` with the change cities, empty for a direct train, and `sights` as `{ id, name }`). Round-trip hours are twice the one-way time: a day trip goes out and comes back the same day. The rail graph times typical services, not a timetable, so check the timetable for the first and last train back.

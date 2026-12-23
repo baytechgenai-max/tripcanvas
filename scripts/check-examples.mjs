@@ -22,6 +22,7 @@ const examples = [
   { name: 'export_trip', arguments: { destinations: ['Kyoto'], days: 2, startDate: '2027-04-12', format: 'geojson' }, lines: 19 },
   { name: 'get_destination', arguments: { name: 'Kyoto' }, lines: 8 },
   { name: 'compare_trips', arguments: { a: { destinations: ['Tokyo', 'Kyoto'], days: 6, month: 4 }, b: { destinations: ['Lisbon', 'Porto'], days: 5, month: 5 } }, lines: 18 },
+  { name: 'day_trips', arguments: { city: 'Florence', maxHours: 3 }, lines: 5 },
 ];
 
 const child = spawn(process.execPath, [join(root, 'backend', 'dist', 'index.js')], { stdio: ['pipe', 'pipe', 'inherit'] });

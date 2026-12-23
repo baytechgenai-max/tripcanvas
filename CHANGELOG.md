@@ -25,6 +25,17 @@ First version.
   in total at the mid tier, more inter-city travel time, more sights, longer trip. Plan errors name
   the side that failed (`Trip A:` or `Trip B:`), and validation errors point at `a` or `b`. Text
   only, read-only and closed-world; `structuredContent` carries the same figures plus `dataQuality`.
+- `day_trips`: "what can I do as a day trip from Florence?" Takes `city` (a name, id or alias) and
+  optional `maxHours`, the longest one-way train time in hours (0.5 to 6; default 2). Uses the
+  same rail graph as `explore_destinations` reach mode and lists every covered city reachable
+  from there within the limit, fastest first: the hours on the rails, the round-trip hours
+  (twice the one-way time: the outbound and return legs, a same-day return assumed), the route
+  (the change cities, empty for a direct train) and the top 5 sights of the city with their ids.
+  An unknown city is an error with close matches; a city with no rail links, or nothing within
+  the limit, is an empty list with a note. The text is a numbered list that says to check the
+  timetable for the first and last train (the graph has typical durations, not a timetable);
+  `structuredContent` is `{ from, maxHours, trips }` plus `dataQuality`. Text only, read-only and
+  closed-world.
 - `explore_destinations` answers "what can I reach from here by train?": `fromCity` (resolved like
   any city name, id or alias) keeps only the cities on that city's rail graph, and `maxHours`
   (0.5 to 48, door to door: rail time plus the 30-minute station allowance) limits them. Results

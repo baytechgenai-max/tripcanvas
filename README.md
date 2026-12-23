@@ -266,6 +266,11 @@ rest are estimates (see [About the data](#about-the-data)).
   days, all three budget tiers (total and per person), inter-city travel (mode and hours), sights
   and a climate note for the first city, with which is cheaper per day and in total and which
   spends longer on the road. Differences are always A minus B.
+- **Day trips by train.** Ask "what can I do as a day trip from Florence?" and `day_trips` lists
+  every covered city the rail graph reaches within a one-way limit (default 2 h, at most 6),
+  fastest first: the hours on the rails, the round-trip hours (two one-way legs, a same-day return
+  assumed), the change cities on the route and the top five sights of each city with their ids,
+  so you can pick one.
 - **Take it with you.** Export to your calendar (.ics: one all-day event per day, with that day's sights, times and travel in the description), as Markdown, or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons, by asking, or from the terminal with `plan ... --ics trip.ics`. From the terminal there is also a printable page for paper or PDF: `plan ... --html trip.html`. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet. To hand someone the trip itself, `plan ... --share` prints a link with the whole request in its fragment (`view.html#t=...`, no account and no stored copy) that reopens the same days, dates, budget and interests in the view; `plan --from-share <link>` plans it again in the terminal.
 - **It thinks about time.** With a start date, days are reordered so museums are not planned on the
   day they are closed; day trips start on arrival; sunrise treks and night shows keep their hour.
@@ -497,6 +502,7 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 | `get_destination` | Full details for one city: climate, costs, sights, tips | Text only |
 | `export_trip` | The itinerary as Markdown, an iCalendar file with one all-day event per day (the day's sights in the description), or a map file (KML, GPX 1.1 or GeoJSON) with a pin per stop and a route per day | Text only; also behind the view's buttons |
 | `compare_trips` | Two trips side by side: cities, days, all three budget tiers (total and per person), inter-city travel (mode and hours), sights and a first-city climate note, with a table of the differences (A minus B) | Text only |
+| `day_trips` | Day trips by train from one city: every covered city within `maxHours` one way (default 2, at most 6), fastest first, with one-way and round-trip hours, the change cities on the route and the top 5 sights | Text only |
 
 Every tool also returns a plain-text summary, so hosts without MCP Apps support still get a useful
 answer. See [docs/EXAMPLES.md](docs/EXAMPLES.md) for real tool output.
@@ -543,6 +549,16 @@ inter-city travel time and more sights. If one side cannot be planned, the error
 or `Trip B:`); validation errors point at `a` or `b`. It has no view: the answer is the table and
 its `structuredContent`.
 
+`day_trips` takes `city` (a name, id or alias, resolved like any city name; a name not in the
+dataset is an error with close matches) and optional `maxHours`, the longest one-way train time in
+hours from 0.5 to 6 (default 2). It lists every covered city the rail graph reaches from there
+within the limit, fastest first, each with `hours` on the rails, `roundTripHours` (twice the
+one-way time: the outbound and return legs), `route` (the change cities, empty for a direct
+train) and `sights` (the city's top five sights, most iconic first, with their ids). A city with
+no rail links, or nothing within the limit, is an empty list with a note, not an error. The rail
+graph holds typical durations, not a timetable, so the text assumes a same-day return and says to
+check the timetable for the first and last train.
+
 ## How planning works
 
 1. **Resolve** free text to a city: names, ids, aliases, accents, small typos. Country names and
@@ -579,10 +595,13 @@ its `structuredContent`.
    7 h or less door to door; up to 12 h it is offered as the alternative to the flight. The same
    graph answers what a train can reach: `explore_destinations` with `fromCity` and `maxHours`
    lists every covered city within a door-to-door limit, fastest first, with the hours on the rails,
-   whether it changes and where (Berlin to Basel 7.3 h direct; Tokyo to Hiroshima 3.8 h). With
-   `returnToStart`, a trip of two or more cities adds the final leg from the last city back to the
-   first, with the same mode and alternatives, priced into the between-cities budget and shown on
-   the last day; a single city has nothing to return from and says so.
+   whether it changes and where (Berlin to Basel 7.3 h direct; Tokyo to Hiroshima 3.8 h);
+   `day_trips` uses the same graph and change allowance for day trips from one city, with
+   round-trip hours (twice the one-way time) and the top sights of each city (Florence: Rome
+   1.5 h one way, Milan 1.9 h, Venice 2.1 h, Naples 2.8 h within 3 h). With `returnToStart`, a
+   trip of two or more cities adds the final leg from the last city back to the first, with the
+   same mode and alternatives, priced into the between-cities budget and shown on the last day;
+   a single city has nothing to return from and says so.
 
 ## Architecture
 

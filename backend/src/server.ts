@@ -4,6 +4,7 @@ import { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { allDestinations, viewHtmlPath } from './data.js';
 import { compareSummary, compareTrips } from './engine/compare.js';
+import { DAY_TRIP_DEFAULT_HOURS, DAY_TRIP_MAX_HOURS, dayTrips, dayTripsSummary } from './engine/daytrips.js';
 import { EXPORT_FORMATS, type ExportFormat, exportTrip } from './engine/export.js';
 import { MAX_AVOID, MAX_CITIES, MAX_DAYS, MAX_MUST_SEE, MAX_ORDER_DAY_STOPS, MAX_ORDER_STOPS, MAX_TRAVELERS, MAX_TRAVELLERS, PlanError, planTrip } from './engine/planner.js';
 import { clip } from './engine/echo.js';
@@ -168,6 +169,19 @@ const exploreInput = z.object({
     .optional()
     .describe(
       'With fromCity: list only cities reachable within this many hours door to door (the rail time plus the 30-minute station allowance). Omit to list every city reachable by rail.',
+    ),
+});
+
+
+const dayTripsInput = z.object({
+  city: short().describe('City to start from, as a name, id or alias, for example Florence.'),
+  maxHours: z
+    .number()
+    .min(0.5)
+    .max(DAY_TRIP_MAX_HOURS)
+    .optional()
+    .describe(
+      `Longest one-way train time in hours, 0.5 to ${DAY_TRIP_MAX_HOURS} (default ${DAY_TRIP_DEFAULT_HOURS}). Round-trip hours in the answer are twice the one-way time.`,
     ),
 });
 
@@ -422,6 +436,21 @@ export function createServer(options: ServerOptions = {}): McpServer {
     guarded(({ a, b }: { a: z.infer<typeof planInput>; b: z.infer<typeof planInput> }) => {
       const comparison = compareTrips(a, b);
       return { content: [{ type: 'text' as const, text: compareSummary(comparison) }], structuredContent: asStructured(comparison) };
+    }),
+  );
+
+  server.registerTool(
+    'day_trips',
+    {
+      title: 'Day trips by train',
+      description:
+        'Day trips by train from one city: every covered city reachable within maxHours one way (default 2, at most 6), fastest first, each with the hours on the rails, the round-trip hours (2 x one-way, assuming a same-day return), the route (change cities, empty for direct) and the top 5 sights of that city with their ids. Times are typical durations from the rail graph, not a timetable: check the timetable for departures and the last train back.',
+      inputSchema: dayTripsInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    guarded(({ city, maxHours }: { city: string; maxHours?: number }) => {
+      const result = dayTrips({ city, maxHours });
+      return { content: [{ type: 'text' as const, text: dayTripsSummary(result) }], structuredContent: asStructured(result) };
     }),
   );
 

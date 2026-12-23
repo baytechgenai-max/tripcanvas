@@ -61,12 +61,12 @@ try {
   const { tools } = await request('tools/list', {});
   const names = tools.map((t) => t.name).sort();
   console.log(`tools: ${names.join(', ')}`);
-  assert.deepEqual(names, ['compare_trips', 'explore_destinations', 'export_trip', 'get_destination', 'plan_trip']);
+  assert.deepEqual(names, ['compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'get_destination', 'plan_trip']);
   for (const name of ['plan_trip', 'explore_destinations']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool._meta?.ui?.resourceUri, VIEW, `${name} must point at the view`);
   }
-  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips']) {
+  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool.inputSchema?.type, 'object');
     assert.equal(tool.annotations?.readOnlyHint, true, `${name} should be read-only`);
@@ -115,6 +115,20 @@ try {
   assert.equal(badCompare.isError, true, 'an unknown city on one side should be a tool error');
   assert.match(badCompare.content[0].text, /^Trip B: Not in the TripCanvas dataset yet: Atlantis/);
   console.log(`compare_trips: ${compare.structuredContent.a.title} vs ${compare.structuredContent.b.title}, ${compare.structuredContent.differences.cheaperTotal} cheaper`);
+
+  const dayTrips = await request('tools/call', { name: 'day_trips', arguments: { city: 'Florence' } });
+  assert.ok(!dayTrips.isError, dayTrips.content?.[0]?.text);
+  assert.equal(dayTrips.structuredContent.kind, 'day-trips');
+  assert.equal(dayTrips.structuredContent.from, 'Florence');
+  assert.equal(dayTrips.structuredContent.maxHours, 2);
+  assert.deepEqual(dayTrips.structuredContent.trips.map((t) => t.city), ['Rome', 'Milan']);
+  assert.equal(dayTrips.structuredContent.trips[0].roundTripHours, 3);
+  assert.match(dayTrips.content[0].text, /^Day trips by train from Florence, within 2 h one way[^\n]*\n1\. Rome, Italy\. 1\.5 h by train one way, 3 h round trip, direct\./);
+  assert.match(dayTrips.content[0].text, /same-day return/);
+  const badDayTrip = await request('tools/call', { name: 'day_trips', arguments: { city: 'Atlantis' } });
+  assert.equal(badDayTrip.isError, true, 'an unknown start city should be a tool error');
+  assert.match(badDayTrip.content[0].text, /^Not in the TripCanvas dataset yet: Atlantis\. Did you mean: Athens/);
+  console.log(`day_trips: from ${dayTrips.structuredContent.from}, ${dayTrips.structuredContent.trips.map((t) => `${t.city} ${t.roundTripHours} h round trip`).join('; ')}`);
 
   // Country names and everyday interest words work on the built server too.
   const country = await request('tools/call', {
@@ -298,7 +312,7 @@ try {
     // The client opens its server stream in the background after the handshake: give it a moment.
     await new Promise((r) => setTimeout(r, 300));
     await client.close();
-    assert.equal(listed.tools.length, 5, 'the SDK client should list five tools');
+    assert.equal(listed.tools.length, 6, 'the SDK client should list six tools');
     assert.ok(!called.isError, 'the SDK client tool call failed');
     assert.deepEqual(errors, [], 'the SDK client reported errors');
     // fetch() silently drops a custom Host header, so the check goes through node:http.

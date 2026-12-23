@@ -40,11 +40,14 @@ checks live in `scripts/`. A fork that wants the engine as its own package can m
   add a return leg from the last city back to the first when the request asks for it
   (`returnToStart`: the leg is flagged `return: true`, priced into the between-cities budget and
   attached to the last day as `returnTravel`),
+  answer what that graph can reach from one city within a time limit (`railReach`) and list day
+  trips by train from one city within a one-way limit, with round-trip hours, routes and top
+  sights (`daytrips.ts`),
   compare two planned trips side by side with their differences (`compare.ts`: A minus B, a plan
   error naming the side that failed, and the text table), export Markdown and iCalendar (`export.ts`) and the map formats KML, GPX 1.1 and GeoJSON (`maps.ts`: coordinates straight from the dataset, no I/O, no clock). `provenance.ts` holds the verified share and the data note that
   closes every text result (`dataQuality` in `structuredContent`). The engine takes the dataset as an
   argument, so tests can pass a synthetic city.
-- **`backend/src/server.ts`** registers five tools (two of them with the view attached), two prompts, and the
+- **`backend/src/server.ts`** registers six tools (two of them with the view attached), two prompts, and the
   `ui://tripcanvas/view.html` resource. Every result carries a plain-text summary as well, so hosts
   without MCP Apps still work. Text a caller typed is only ever quoted back cleaned and capped
   (`engine/echo.ts`: control and reordering characters removed, 40 characters, five items and "N

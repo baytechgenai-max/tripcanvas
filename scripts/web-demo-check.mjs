@@ -2,7 +2,7 @@
 // Checks the static web demo (scripts/build-web-demo.mjs) the way a visitor gets it:
 //   1. the leak scan (no local paths, secrets, source maps or personal identifiers) and size budgets;
 //   2. the folder served as static files with its own _headers (so the CSP is enforced), opened in
-//      headless Chrome: the MCP server in the page lists its four tools, the starter trip renders in
+//      headless Chrome: the MCP server in the page lists its six tools, the starter trip renders in
 //      the real view, the presets, Explore and a typed trip work, a switch inside the view re-plans
 //      through the in-page server and updates the model's context, and nothing at all is fetched
 //      from anywhere but the page's own folder (no CSP violations, no page errors); a share link
@@ -42,7 +42,9 @@ const gz = (f) => gzipSync(readFileSync(join(dir, f))).length / 1024;
 // loads, a chunk (the cities of one country) only what a trip needs, so each has its own budget, and
 // what a visitor downloads to see the starter trip (host.js + index + the starter's chunk) has one too.
 // The first load was 200 kB until round 31 added `compare_trips` and `mustSee` to the server in
-// host.js (202.2 kB; host.js itself 164.7 kB of its 175 kB budget): the ceiling is 205 kB now.
+// host.js (202.2 kB; host.js itself 164.7 kB of its 175 kB budget): the ceiling is 205 kB now, and
+// 210 kB after round 32 added `day_trips` to the server in host.js (first load 205.0 kB; host.js
+// 167.4 kB of its 175 kB budget).
 const budgets = { 'host.js': 175, 'dataset-index.js': 30, 'view.html': 115, 'index.html': 6 };
 const CHUNK_BUDGET = 16; // one country's chunk: the largest is ~11 kB (the USA, 9 cities); a country that outgrows this wants splitting
 const chunkFiles = readdirSync(join(dir, 'chunks')).filter((f) => f.endsWith('.js'));
@@ -53,7 +55,7 @@ for (const f of chunkFiles) assert.ok(gz(`chunks/${f}`) <= CHUNK_BUDGET, `chunks
 const starterChunk = readFileSync(join(dir, 'index.html'), 'utf8').match(/<link rel="modulepreload" href="(chunks\/[^"?]+\.js)\?v=[0-9a-f]+">/)?.[1];
 assert.ok(starterChunk, "index.html should preload the starter trip's chunk");
 const firstLoad = gz('host.js') + gz('dataset-index.js') + gz(starterChunk);
-assert.ok(firstLoad <= 205, `first load (host.js + index + ${starterChunk}) is ${firstLoad.toFixed(1)} kB gzipped, over the 205 kB budget`);
+assert.ok(firstLoad <= 210, `first load (host.js + index + ${starterChunk}) is ${firstLoad.toFixed(1)} kB gzipped, over the 210 kB budget`);
 assert.equal(
   readFileSync(join(dir, 'view.html'), 'utf8'),
   readFileSync(join(root, 'frontend', 'dist', 'index.html'), 'utf8'),
@@ -138,7 +140,7 @@ try {
   await page.waitForFunction(() => window.host && window.HOST_SERVER);
   await page.evaluate(() => window.host.ready);
   const tools = await page.evaluate(async () => (await window.HOST_SERVER.listTools()).tools.map((t) => t.name).sort());
-  assert.deepEqual(tools, ['compare_trips', 'explore_destinations', 'export_trip', 'get_destination', 'plan_trip']);
+  assert.deepEqual(tools, ['compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'get_destination', 'plan_trip']);
   assert.equal(datasetRequests, 1, 'the page should load dataset-index.js once, from its own folder');
   // Cloudflare Pages answers /view.html with a 308 to /view (its pretty URLs), so match either.
   const view = page.frames().find((f) => f.parentFrame() === page.mainFrame() && /\/view(\.html)?$/.test(new URL(f.url()).pathname));

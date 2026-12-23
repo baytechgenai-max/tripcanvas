@@ -1,8 +1,9 @@
 # tripcanvas-mcp
 
 Plan trips on a live globe inside your AI chat. A travel MCP App built on
-[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): five tools plan an itinerary,
-explore destinations, look up a city, export to a calendar and compare two trips side by side, plus an interactive globe view for hosts
+[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): six tools plan an itinerary,
+explore destinations, look up a city, export to a calendar, compare two trips side by side and
+list day trips by train, plus an interactive globe view for hosts
 that support MCP Apps. So far the view has been tested in the official `AppBridge` in headless Chrome,
 not yet in a real chat host.
 
@@ -72,9 +73,18 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup`
 | `get_destination` | Details for one city: climate, costs, sights, tips |
 | `export_trip` | Markdown, iCalendar, KML, GPX or GeoJSON output |
 | `compare_trips` | Two `plan_trip` requests side by side: cities, days, the three budget tiers (total and per person), inter-city travel (mode and hours), sights and a first-city climate note, with a text table of the differences (A minus B) |
+| `day_trips` | Day trips by train from one city within `maxHours` one way (default 2, at most 6), fastest first: one-way and round-trip hours, the change cities on the route and the top 5 sights of each city |
 
 `compare_trips` takes `a` and `b`, both `plan_trip` requests, and returns the same numbers
 `plan_trip` gives for each (differences are A minus B). A plan error names the side that failed.
+
+`day_trips` takes `city` (a name, id or alias) and optional `maxHours` (0.5 to 6; default 2) and
+uses the same rail graph as `explore_destinations` reach mode: every covered city within the
+one-way limit, fastest first, with the round-trip hours (twice the one-way time, a same-day
+return assumed), the change cities on the route (`route`, empty for a direct train) and the top
+sights with their ids. An unknown city is an error with close matches; a city with no rail links
+is an empty list with a note. The graph is not a timetable, so the text says to check the
+timetable for the first and last train.
 
 Costs and times are planning estimates from an offline dataset, not live prices. `plan_trip` and
 `export_trip` take `travellers` (a whole number from 1 to 6) for the party the budget is priced
