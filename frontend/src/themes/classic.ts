@@ -199,7 +199,7 @@ function renderTrip(container: HTMLElement, t: Trip, actions: ThemeActions): voi
           h(
             'div',
             { class: 'body' },
-            h('div', { class: 'name' }, s.name, h('span', { class: 'chip' }, s.costUSD > 0 ? price(s.costUSD) : 'Free')),
+            h('div', { class: 'name' }, s.name, h('span', { class: 'chip' }, s.costUSD > 0 ? price(s.costUSD) : 'Free'), s.mustSee ? h('span', { class: 'chip must' }, 'Must-see') : null),
             h('div', { class: 'blurb' }, s.blurb),
             stopMover(actions, d, i),
           ),

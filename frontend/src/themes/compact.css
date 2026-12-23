@@ -299,6 +299,12 @@
   background: transparent;
 }
 
+.panel[data-theme-id='compact'] .chip.must {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
 .panel[data-theme-id='compact'] .travel {
   display: flex;
   flex-wrap: wrap;

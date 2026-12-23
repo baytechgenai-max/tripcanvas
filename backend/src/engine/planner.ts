@@ -16,8 +16,8 @@ import type {
 } from '../types.js';
 import { centroid, haversineKm, round } from './geo.js';
 import { trainTrip } from './rail.js';
-import { clip, echoList } from './echo.js';
-import { canonInterests, MAX_INTERESTS, monthName, readInterests, resolveDestination, unmatchedInterests, weatherFor } from './search.js';
+import { clip, echoList, head, plain } from './echo.js';
+import { canonInterests, MAX_INTERESTS, monthName, readInterests, resolveDestination, resolveSight, unmatchedInterests, weatherFor } from './search.js';
 
 /** A problem the caller (usually the model) can fix by changing the request. */
 export class PlanError extends Error {
@@ -56,6 +56,13 @@ export interface PlanInput {
    * each city, its days in order, each listing sight ids in visiting order. See `arrangeDays`.
    */
   order?: DayOrder[];
+  /**
+   * Sights the traveller must see, up to MAX_MUST_SEE: names or sight ids, matched like city names
+   * (accents and small typos tolerated). Every one is scheduled and flagged on its stop; a sight in
+   * a city the request did not name adds that city at the end of the trip. An unknown sight is a
+   * PlanError naming the text.
+   */
+  mustSee?: string[];
 }
 
 const PACE: Record<Pace, { maxStops: number; hours: number }> = {
@@ -74,6 +81,8 @@ export const MAX_TRAVELERS = 12;
 export const MAX_ORDER_DAY_STOPS = 24;
 /** Sight ids a whole custom order may list: 12 cities of at most 14 sights is 168. */
 export const MAX_ORDER_STOPS = 200;
+/** Must-see sights one request may list. */
+export const MAX_MUST_SEE = 12;
 
 const clampInt = (n: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, Math.round(n)));
 /** NaN reads as "not given", so a bad number never turns into NaN days or prices. */
@@ -126,6 +135,12 @@ function normalize(input: PlanInput): PlanRequest {
         ? input.destinations
         : [];
   const interests = typeof input.interests === 'string' ? splitList(input.interests) : (input.interests ?? []);
+  // Must-see sights: plain text, cut to the name limit; resolution against the dataset happens later.
+  const mustSee = (Array.isArray(input.mustSee) ? input.mustSee : [])
+    .filter((x): x is string => typeof x === 'string')
+    .map((x) => plain(head(x, 200)))
+    .filter(Boolean)
+    .slice(0, MAX_MUST_SEE);
   // `travellers` is the party-size spelling (1-6); `travelers` the older one (1-12) still works for
   // callers that predate it. Both default to a party of two, which is what the plan always costed.
   const party = given(input.travellers);
@@ -144,6 +159,7 @@ function normalize(input: PlanInput): PlanRequest {
     optimizeRoute: input.optimizeRoute ?? true,
     excludePois: [...new Set(input.excludePois ?? [])],
     ...(input.travelMode === 'train' ? { travelMode: 'train' as const } : {}),
+    ...(mustSee.length ? { mustSee } : {}),
     ...readOrder(input.order),
   };
 }
@@ -483,7 +499,7 @@ const WEEKDAYS = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', '
  * Reorder a city's days so sights do not land on a weekday they are closed. The arrival day stays
  * first (it was sized for a late start). Whatever cannot be avoided becomes a warning.
  */
-function avoidClosedDays(groups: Poi[][], firstWeekday: number, keepFirst: boolean, warnings: string[]): Poi[][] {
+function avoidClosedDays(groups: Poi[][], firstWeekday: number, keepFirst: boolean, warnings: string[], must: ReadonlySet<string> = new Set()): Poi[][] {
   const order = groups.map((_, i) => i);
   const closedOn = (pos: number): Poi[] =>
     groups[order[pos]].filter((p) => p.closedDays?.includes((firstWeekday + pos) % 7));
@@ -511,13 +527,15 @@ function avoidClosedDays(groups: Poi[][], firstWeekday: number, keepFirst: boole
   for (let pos = 0; pos < out.length; pos++) {
     for (const p of out[pos].filter((x) => x.closedDays?.includes(weekdayOf(pos)))) {
       // Swapping whole days did not clear it: move just this sight to the nearest day it is open.
+      // A must-see moves even when it is alone on its day, and may go a little further out.
+      const isMust = must.has(p.id);
       let to = -1;
       let bestKm = Infinity;
-      if (out[pos].length > 1) {
+      if (out[pos].length > 1 || isMust) {
         out.forEach((g, b) => {
           if (b === pos || (keepFirst && b === 0) || !g.length) return;
           if (p.closedDays!.includes(weekdayOf(b))) return;
-          if (sum(g.map((x) => x.durationHours)) + p.durationHours > 9) return;
+          if (sum(g.map((x) => x.durationHours)) + p.durationHours > (isMust ? 11 : 9)) return;
           if (p.bestTime === 'evening' && g.some((x) => x.bestTime === 'evening')) return;
           const km = haversineKm(centroid(g), p);
           if (km < bestKm) {
@@ -527,11 +545,11 @@ function avoidClosedDays(groups: Poi[][], firstWeekday: number, keepFirst: boole
         });
       }
       // Only into a day in the same part of town, so day trips and city days stay separate.
-      if (to >= 0 && bestKm <= 8) {
+      if (to >= 0 && (bestKm <= 8 || isMust)) {
         out[pos].splice(out[pos].indexOf(p), 1);
         out[to].push(p);
       } else {
-        warnings.push(`${p.name} is usually closed on ${WEEKDAYS[weekdayOf(pos)]}, the day it is planned: swap it or check ahead.`);
+        warnings.push(`${p.name}${isMust ? ' (must-see)' : ''} is usually closed on ${WEEKDAYS[weekdayOf(pos)]}, the day it is planned: swap it or check ahead.`);
       }
     }
   }
@@ -568,13 +586,62 @@ export function arrangeDays(days: string[][], auto: Poi[][]): Poi[][] {
 }
 
 /** The closing-day conflicts of days kept in the traveller's order: they are said, not fixed. */
-function closedWarnings(groups: Poi[][], firstWeekday: number, warnings: string[]): void {
+function closedWarnings(groups: Poi[][], firstWeekday: number, warnings: string[], must: ReadonlySet<string> = new Set()): void {
   groups.forEach((g, pos) => {
     const weekday = (firstWeekday + pos) % 7;
     for (const p of g.filter((x) => x.closedDays?.includes(weekday))) {
-      warnings.push(`${p.name} is usually closed on ${WEEKDAYS[weekday]}, the day it is planned: swap it or check ahead.`);
+      warnings.push(`${p.name}${must.has(p.id) ? ' (must-see)' : ''} is usually closed on ${WEEKDAYS[weekday]}, the day it is planned: swap it or check ahead.`);
     }
   });
+}
+
+/**
+ * Make sure every must-see sight has a day in its city. The usual grouping picks the best-ranked
+ * sights; one that did not make it joins a day where it fits: an empty day (not the arrival day
+ * when there is another), a day trip with the other excursions if it lies outside town, otherwise
+ * the day whose stops are nearest and lightest.
+ */
+function includeRequired(groups: Poi[][], required: Poi[], centre: Destination, firstIsArrival: boolean): void {
+  for (const p of required) {
+    if (groups.some((g) => g.some((x) => x.id === p.id))) continue;
+    const away = haversineKm(centre, p) > 15;
+    const usable = (i: number): boolean => !(firstIsArrival && i === 0) || groups.length === 1;
+    let pick = groups.findIndex((g, i) => !g.length && usable(i));
+    if (pick < 0 && away) pick = groups.findIndex((g, i) => g.length > 0 && usable(i) && g.every((x) => haversineKm(centre, x) > 10));
+    if (pick < 0) {
+      let best = Infinity;
+      groups.forEach((g, i) => {
+        if (!usable(i)) return;
+        if (p.bestTime === 'evening' && g.some((x) => x.bestTime === 'evening')) return;
+        const km = g.length ? haversineKm(centroid(g), p) : 0;
+        const score = sum(g.map((x) => x.durationHours)) * 2 + km;
+        if (score < best) {
+          best = score;
+          pick = i;
+        }
+      });
+    }
+    if (pick < 0) pick = groups.length - 1;
+    groups[pick].push(p);
+  }
+}
+
+/**
+ * A day with a must-see keeps it: ordinary stops are dropped from the end of the day when the
+ * sights would otherwise run past what the day can hold (a late arrival or an already full day).
+ */
+function trimForMustSee(seq: Poi[], startHour: number, must: ReadonlySet<string>, maxHours: number): Poi[] {
+  if (!seq.some((p) => must.has(p.id))) return seq;
+  const cap = Math.min(maxHours, 24 - startHour - 0.5);
+  let total = sum(seq.map((p) => p.durationHours));
+  if (total <= cap) return seq;
+  const out = seq.slice();
+  for (let i = out.length - 1; i >= 0 && total > cap; i--) {
+    if (must.has(out[i].id)) continue;
+    total -= out[i].durationHours;
+    out.splice(i, 1);
+  }
+  return out;
 }
 
 const TIME_RANK = { morning: 0, any: 1, afternoon: 2, evening: 3 } as const;
@@ -609,7 +676,7 @@ function orderDay(group: Poi[]): Poi[] {
  * Put clock times on an ordered day. A stop that cannot finish by midnight without overlapping the
  * one before it is left out and returned in `dropped`, so the caller can say so.
  */
-function timeDay(ordered: Poi[], startHour: number): { stops: PlannedStop[]; walkKm: number; dropped: Poi[] } {
+function timeDay(ordered: Poi[], startHour: number, must: ReadonlySet<string> = new Set()): { stops: PlannedStop[]; walkKm: number; dropped: Poi[] } {
   let t = startHour;
   let lunchDone = startHour >= 13.5;
   let walkKm = 0;
@@ -668,6 +735,7 @@ function timeDay(ordered: Poi[], startHour: number): { stops: PlannedStop[]; wal
       costUSD: p.costUSD,
       neighborhood: p.neighborhood,
       blurb: p.blurb,
+      ...(must.has(p.id) ? { mustSee: true } : {}),
     });
   });
   return { stops, walkKm: round(walkKm, 1), dropped };
@@ -751,6 +819,8 @@ export function planTrip(input: PlanInput, dests: Destination[] = allDestination
   }
   const warnings: string[] = [];
   if (typed.dropped) warnings.push(`Only the first ${MAX_INTERESTS} interests were read; ${typed.dropped} more were left out.`);
+  const askedMust = Array.isArray(input.mustSee) ? input.mustSee.filter((x) => typeof x === 'string' && x.trim()).length : 0;
+  if (askedMust > MAX_MUST_SEE) warnings.push(`Only the first ${MAX_MUST_SEE} must-see sights were read; ${askedMust - MAX_MUST_SEE} more were left out.`);
   const unmatched = unmatchedInterests(req.interests, dests);
   if (unmatched.length) {
     const names = echoList(unmatched);
@@ -823,6 +893,61 @@ export function planTrip(input: PlanInput, dests: Destination[] = allDestination
     warnings.push(`Reordered stops to cut backtracking: ${stops.map((s) => s.dest.name).join(' → ')}.`);
   }
 
+  // Must-see sights: matched against every sight in the dataset, preferring the cities already in
+  // the trip. A sight whose city the request did not name adds that city at the end.
+  const requiredByCity = new Map<string, Poi[]>();
+  if (req.mustSee?.length) {
+    const inTrip = new Set(stopsRaw.map((s) => s.dest.id));
+    const resolvedMust: Array<{ dest: Destination; poi: Poi }> = [];
+    const badMust: string[] = [];
+    const mustSuggestions: string[] = [];
+    const seenPoi = new Set<string>();
+    for (const text of req.mustSee) {
+      const r = resolveSight(text, dests, inTrip);
+      if (!r.match) {
+        badMust.push(text);
+        mustSuggestions.push(...r.suggestions);
+        continue;
+      }
+      if (r.via === 'fuzzy') warnings.push(`Read "${clip(text)}" as ${r.match.poi.name} (${r.match.dest.name}).`);
+      if (seenPoi.has(r.match.poi.id)) continue;
+      seenPoi.add(r.match.poi.id);
+      resolvedMust.push(r.match);
+    }
+    if (badMust.length) {
+      const hint = mustSuggestions.length ? ` Did you mean: ${[...new Set(mustSuggestions)].slice(0, 4).join(', ')}?` : '';
+      throw new PlanError(
+        `Must-see not in the TripCanvas dataset: ${echoList(badMust, { quote: false })}.${hint} Use get_destination to see the sights covered.`,
+        [...new Set(mustSuggestions)],
+      );
+    }
+    const added = new Map<string, { dest: Destination; names: string[] }>();
+    for (const { dest, poi } of resolvedMust) {
+      if (stops.some((s) => s.dest.id === dest.id)) continue;
+      const entry = added.get(dest.id);
+      if (entry) {
+        entry.names.push(poi.name);
+        continue;
+      }
+      if (stops.length + added.size >= MAX_CITIES) {
+        throw new PlanError(
+          `Too many stops: adding ${dest.name} for the must-see ${poi.name} would make ${stops.length + added.size + 1} cities; the limit is ${MAX_CITIES} per trip.`,
+        );
+      }
+      added.set(dest.id, { dest, names: [poi.name] });
+    }
+    for (const { dest, names } of added.values()) {
+      stops.push({ dest, days: undefined });
+      warnings.push(`Added ${dest.name} to the end of the trip for the must-see ${names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`}.`);
+    }
+    // The echo carries the resolved ids, so a re-plan from the view keeps the same sights.
+    req.mustSee = resolvedMust.map((x) => x.poi.id);
+    for (const stop of stops) {
+      const pois = resolvedMust.filter((x) => x.dest.id === stop.dest.id).map((x) => x.poi);
+      if (pois.length) requiredByCity.set(stop.dest.id, pois);
+    }
+  }
+
   const askedParty = given(input.travellers);
   const askedTravelers = given(input.travelers);
   if (askedParty !== undefined && askedParty !== req.travelers) {
@@ -840,7 +965,7 @@ export function planTrip(input: PlanInput, dests: Destination[] = allDestination
   }
   const dayCounts = allocateDays(stops, req.days, warnings);
   const cities = stops.map((s, i) => ({ dest: s.dest, days: dayCounts[i] }));
-  const totalDays = sum(dayCounts);
+  let totalDays = sum(dayCounts);
   if (totalDays > MAX_DAYS) throw new PlanError(`That is ${totalDays} days; TripCanvas plans up to ${MAX_DAYS}.`);
 
   // Schedule every day. The schedule does not depend on the budget tier.
@@ -856,44 +981,67 @@ export function planTrip(input: PlanInput, dests: Destination[] = allDestination
   const applied: DayOrder[] = [];
   const days: DayPlan[] = [];
   const activityPerPerson: number[] = [];
-  let dayNo = 0;
-  cities.forEach((c, ci) => {
+  const listNames = (names: string[]): string =>
+    names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+
+  interface CityBuild {
+    list: DayPlan[];
+    applied?: DayOrder;
+    spent: number;
+    notes: string[];
+    /** Must-see sights that could not be timed on any of the city's days. */
+    droppedMust: Poi[];
+  }
+
+  /** Plan one city's days starting at day `dayNoStart`, for `daysForCity` days. */
+  const buildCity = (c: (typeof cities)[number], ci: number, daysForCity: number, dayNoStart: number): CityBuild => {
     const leg = ci > 0 ? midLegs[ci - 1] : undefined;
     // A flight's hours are capped (long hauls cross time zones and often fly overnight); a train
     // leaves in the morning and its arrival time is real.
     const arrival = !leg ? 0 : leg.mode === 'train' ? leg.hours : Math.min(leg.hours, 8);
-    const grouped = groupDays(rankPois(c.dest, req.interests, exclude), c.days, req.pace, arrival, c.dest);
+    // A must-see stays in even if the same id was also in excludePois: the must-see wins.
+    const required = requiredByCity.get(c.dest.id) ?? [];
+    const mustIds = new Set(required.map((p) => p.id));
+    const cityExclude = new Set(exclude);
+    for (const id of mustIds) cityExclude.delete(id);
+    const grouped = groupDays(rankPois(c.dest, req.interests, cityExclude), daysForCity, req.pace, arrival, c.dest);
+    if (required.length) includeRequired(grouped, required, c.dest, leg !== undefined);
     const own = ordered.get(c.dest.id);
-    const custom = own !== undefined && own.length === c.days;
+    const custom = own !== undefined && own.length === daysForCity;
+    const notes: string[] = [];
+    const droppedMust: Poi[] = [];
     if (own && !custom) {
-      warnings.push(
-        `Your own order of days and stops in ${c.dest.name} was reset: the city has ${c.days} day${c.days === 1 ? '' : 's'} now, not ${own.length}.`,
+      notes.push(
+        `Your own order of days and stops in ${c.dest.name} was reset: the city has ${daysForCity} day${daysForCity === 1 ? '' : 's'} now, not ${own.length}.`,
       );
     }
     let groups: Poi[][];
+    let appliedOrder: DayOrder | undefined;
     if (custom) {
       // The traveller's order is kept as given; closing days are only pointed out.
       groups = arrangeDays(own, grouped);
-      if (start) closedWarnings(groups, addDays(start, dayNo).getUTCDay(), warnings);
-      applied.push({ city: c.dest.id, days: groups.map((g) => g.map((p) => p.id)) });
+      if (start) closedWarnings(groups, addDays(start, dayNoStart).getUTCDay(), notes, mustIds);
+      appliedOrder = { city: c.dest.id, days: groups.map((g) => g.map((p) => p.id)) };
     } else {
       // With real dates, keep sights off the weekdays they are closed.
-      groups = start ? avoidClosedDays(grouped, addDays(start, dayNo).getUTCDay(), leg !== undefined, warnings) : grouped;
+      groups = start ? avoidClosedDays(grouped, addDays(start, dayNoStart).getUTCDay(), leg !== undefined, notes, mustIds) : grouped;
     }
+    const list: DayPlan[] = [];
     let spent = 0;
     groups.forEach((group, di) => {
-      dayNo++;
+      const dayNum = dayNoStart + di + 1;
       const arriving = di === 0 && leg !== undefined;
       // The journey leaves at 08:00 and the day resumes an hour after arrival.
       const startHour = arriving ? Math.min(leg!.mode === 'train' ? 21 : 16, Math.max(9, 8 + leg!.hours + 1)) : 9;
-      const sequence = custom ? group : orderDay(group);
+      const sequence = trimForMustSee(custom ? group : orderDay(group), startHour, mustIds, PACE[req.pace].hours + 2);
       const outKm = sequence.length ? haversineKm(c.dest, sequence[0]) : 0;
       // A day trip starts when you get there, not when you leave the hotel.
       const excursion = outKm > 15;
-      const { stops: planned, walkKm, dropped } = timeDay(sequence, startHour + (excursion ? outKm / 50 : 0));
+      const { stops: planned, walkKm, dropped } = timeDay(sequence, startHour + (excursion ? outKm / 50 : 0), mustIds);
       for (const p of dropped) {
-        warnings.push(
-          `${p.name} did not fit on day ${dayNo} in ${c.dest.name}: it would run past midnight after the day's other stops, so it was left out. A slower pace or an extra day makes room.`,
+        if (mustIds.has(p.id)) droppedMust.push(p);
+        notes.push(
+          `${p.name}${mustIds.has(p.id) ? ' (must-see)' : ''} did not fit on day ${dayNum} in ${c.dest.name}: it would run past midnight after the day's other stops, so it was left out. A slower pace or an extra day makes room.`,
         );
       }
       const cost = sum(planned.map((s) => s.costUSD));
@@ -908,9 +1056,9 @@ export function planTrip(input: PlanInput, dests: Destination[] = allDestination
           ? `Travel day: arrive from ${leg!.from} and settle in.`
           : 'Nothing booked: wander, rest, or take a day trip.';
       }
-      days.push({
-        day: dayNo,
-        date: start ? iso(addDays(start, dayNo - 1)) : undefined,
+      list.push({
+        day: dayNum,
+        date: start ? iso(addDays(start, dayNum - 1)) : undefined,
         destinationId: c.dest.id,
         city: c.dest.name,
         title: dayTitle(planned, c.dest.name),
@@ -920,7 +1068,28 @@ export function planTrip(input: PlanInput, dests: Destination[] = allDestination
         note,
       });
     });
-    activityPerPerson.push(spent);
+    return { list, applied: appliedOrder, spent, notes, droppedMust };
+  };
+
+  let dayNo = 0;
+  cities.forEach((c, ci) => {
+    const required = requiredByCity.get(c.dest.id) ?? [];
+    let cityDays = c.days;
+    let built = buildCity(c, ci, cityDays, dayNo);
+    // A must-see that cannot fit even on a day of its own (a long train arriving into a one-day
+    // stay, or two full-day sights on one day) adds a day in its city, up to the trip limit.
+    while (built.droppedMust.length && totalDays < MAX_DAYS && cityDays < c.days + Math.max(1, required.length)) {
+      cityDays++;
+      totalDays++;
+      warnings.push(`Added a day in ${c.dest.name} to fit the must-see ${listNames(built.droppedMust.map((p) => p.name))}.`);
+      built = buildCity(c, ci, cityDays, dayNo);
+    }
+    c.days = cityDays;
+    warnings.push(...built.notes);
+    days.push(...built.list);
+    if (built.applied) applied.push(built.applied);
+    activityPerPerson.push(built.spent);
+    dayNo += built.list.length;
   });
 
   // Cost the trip in every tier, then pick one.

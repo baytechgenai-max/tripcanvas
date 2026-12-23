@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { allDestinations, viewHtmlPath } from './data.js';
 import { compareSummary, compareTrips } from './engine/compare.js';
 import { EXPORT_FORMATS, type ExportFormat, exportTrip } from './engine/export.js';
-import { MAX_CITIES, MAX_DAYS, MAX_ORDER_DAY_STOPS, MAX_ORDER_STOPS, MAX_TRAVELERS, MAX_TRAVELLERS, PlanError, planTrip } from './engine/planner.js';
+import { MAX_CITIES, MAX_DAYS, MAX_MUST_SEE, MAX_ORDER_DAY_STOPS, MAX_ORDER_STOPS, MAX_TRAVELERS, MAX_TRAVELLERS, PlanError, planTrip } from './engine/planner.js';
 import { clip } from './engine/echo.js';
 import { DATA_QUALITY, DISCLAIMER, trainTimesNote, tripDataQuality } from './engine/provenance.js';
 import { dailyPerPerson, exploreDestinations, monthName, resolveDestination } from './engine/search.js';
@@ -117,6 +117,11 @@ const planInput = z.object({
       'How to travel between cities. "train" takes the train wherever one exists (most of Europe, Japan, Korea, China), even when a flight or, on a short hop, the drive would be quicker; the other stays on each leg as the alternative. Default auto.',
     ),
   excludePois: list(short(), L.excludePois).optional().describe('Point-of-interest ids to leave out.'),
+  mustSee: list(short(), MAX_MUST_SEE)
+    .optional()
+    .describe(
+      `Sights you must see, up to ${MAX_MUST_SEE} names or ids such as "Colosseum" or "rome-colosseum". Accents and small typos are tolerated. Each one is scheduled in its city and flagged mustSee on its stop; a sight in a city the request did not name adds that city at the end of the trip and says so. A sight not in the dataset is an error naming it.`,
+    ),
   order: list(
     z.object({
       city: short().describe('Destination id, as in the trip\'s cities.'),
@@ -169,6 +174,8 @@ function tripSummary(t: Trip): string {
     const detail = [stops, d.note].filter(Boolean).join('. ');
     lines.push(`Day ${d.day} - ${d.city}: ${d.title}${travel}. ${detail}`);
   }
+  const must = t.days.flatMap((d) => d.stops.filter((s) => s.mustSee).map((s) => `${s.name} (Day ${d.day}, ${d.city})`));
+  if (must.length) lines.push(`Must-see: ${must.join('; ')}.`);
   if (t.warnings.length) lines.push(`Notes: ${t.warnings.join(' ')}`);
   const trains = trainTimesNote(t.legs);
   if (trains) lines.push(trains);
@@ -294,7 +301,7 @@ export function createServer(options: ServerOptions = {}): McpServer {
     {
       title: 'Plan a trip',
       description:
-        `Build a day-by-day itinerary with route, timings and a budget for one or more cities, shown on an interactive globe. Works offline from a curated dataset. Covered cities: ${allDestinations().map((d) => d.name).join(', ')}.` +
+        `Build a day-by-day itinerary with route, timings and a budget for one or more cities, shown on an interactive globe. Works offline from a curated dataset. Pass mustSee with sight names or ids to guarantee them. Covered cities: ${allDestinations().map((d) => d.name).join(', ')}.` +
         (live ? ` This server also adds live values, marked as live with their source and time: ${liveNames.join(' and ')}.` : ''),
       inputSchema: planSchema,
       // Live adapters reach outside services, so the tool is no longer closed-world.

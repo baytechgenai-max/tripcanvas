@@ -1,4 +1,4 @@
-import type { BudgetTier, Destination, ExploreItem, ExploreResult } from '../types.js';
+import type { BudgetTier, Destination, ExploreItem, ExploreResult, Poi } from '../types.js';
 import { clip, echoList, head, plain } from './echo.js';
 import { round } from './geo.js';
 import { railReach, STATION_HOURS, type RailReach } from './rail.js';
@@ -220,6 +220,108 @@ export function resolveDestination(query: string, dests: Destination[]): Resolut
   if (elsewhere) return { suggestions: [] };
 
   return { suggestions: ranked.slice(0, 3).filter((r) => r.dist <= cap).map((r) => r.d.name) };
+}
+
+// ---------- sights (must-see) ----------
+
+const sightKeyCache = new WeakMap<Poi, string[]>();
+/**
+ * A sight's keys for matching: its id (spaces for hyphens, so "rome colosseum" works), its name,
+ * and the parts of a combined name, so "Colosseum" finds "Colosseum and Roman Forum" and
+ * "Golden Pavilion" finds "Kinkaku-ji (Golden Pavilion)".
+ */
+function sightKeys(p: Poi): string[] {
+  let keys = sightKeyCache.get(p);
+  if (!keys) {
+    const full = [p.id.replace(/-/g, ' '), p.name].map(norm).filter(Boolean);
+    const parts = p.name
+      .split(/\s+(?:and|&)\s+|\s*[:(]\s*|\s+[\u2013\u2014-]\s+/)
+      .map(norm)
+      .filter((x) => x.length >= 3 && !full.includes(x));
+    sightKeyCache.set(p, (keys = [...new Set([...full, ...parts])]));
+  }
+  return keys;
+}
+
+export interface SightMatch {
+  dest: Destination;
+  poi: Poi;
+}
+
+export interface SightResolution {
+  match?: SightMatch;
+  /** How the match was made: exact name or id, a prefix of the name, words inside the query, or a typo. */
+  via?: 'exact' | 'prefix' | 'contains' | 'fuzzy';
+  suggestions: string[];
+}
+
+const sightLabel = (x: SightMatch): string => `${x.poi.name} (${x.dest.name})`;
+
+/**
+ * Resolve a sight name or id ('Colosseum', 'rome-colosseum', 'Sagrada Familia', 'Coloseum') to a
+ * sight in the dataset. Accents and punctuation are ignored; a small typo (one slip, two on long
+ * names, adjacent letters swapped counting once) is tolerated like city names. `prefer` holds the
+ * cities already in the trip: when a name exists in more than one, or a typo ties, they win.
+ */
+export function resolveSight(query: string, dests: Destination[], prefer: ReadonlySet<string> = new Set()): SightResolution {
+  const q = norm(query);
+  if (!q) return { suggestions: [] };
+  const all: SightMatch[] = [];
+  for (const dest of dests) for (const poi of dest.pois) all.push({ dest, poi });
+  // Requested cities first, then the dataset order (its most-iconic sights are listed first).
+  const rank = (list: SightMatch[]): SightMatch[] => [
+    ...list.filter((x) => prefer.has(x.dest.id)),
+    ...list.filter((x) => !prefer.has(x.dest.id)),
+  ];
+
+  const exact = all.filter((x) => sightKeys(x.poi).includes(q));
+  if (exact.length) return { match: rank(exact)[0], via: 'exact', suggestions: [] };
+
+  if (q.length >= 3) {
+    // The query starts the name or id at a word boundary: 'Louvre' -> 'Louvre Museum', 'rome colosseum' -> 'rome colosseum and roman forum'.
+    const prefix = rank(all.filter((x) => sightKeys(x.poi).some((k) => k.startsWith(`${q} `))));
+    if (prefix.length) {
+      // Among several, the shortest name is the closest to what was typed ('Louvre Museum' before 'Louvre Museum Shop').
+      prefix.sort((a, b) => Math.min(...sightKeys(a.poi).map((k) => k.length)) - Math.min(...sightKeys(b.poi).map((k) => k.length)));
+      return { match: prefix[0], via: 'prefix', suggestions: [] };
+    }
+    // The query mentions a sight by its whole name: 'the Colosseum and Roman Forum'.
+    const words = ` ${q} `;
+    const contained = rank(
+      all
+        .map((x) => ({ x, len: Math.max(0, ...sightKeys(x.poi).filter((k) => k.length >= 4 && words.includes(` ${k} `)).map((k) => k.length)) }))
+        .filter((y) => y.len > 0)
+        .sort((a, b) => b.len - a.len)
+        .map((y) => y.x),
+    );
+    if (contained.length) return { match: contained[0], via: 'contains', suggestions: [] };
+  }
+
+  // Typo match, bounded like city names: past half the query's length no distance can matter.
+  const cap = Math.max(3, q.length / 2);
+  const scored = all
+    .map((x, idx) => {
+      const keys = sightKeys(x.poi);
+      return {
+        x,
+        idx,
+        dist: Math.min(...keys.map((k) => typoDistance(q, k, cap))),
+        // A slip rarely changes the first letter: 'Louvre' is not 'L'viv'.
+        typo: Math.min(Infinity, ...keys.filter((k) => k[0] === q[0]).map((k) => typoDistance(q, k, cap))),
+      };
+    })
+    .filter((y) => y.typo <= cap)
+    .sort((a, b) => a.typo - b.typo || a.idx - b.idx);
+  const allowed = q.length >= 10 ? 2 : q.length >= 5 ? 1 : 0;
+  const best = scored[0];
+  if (best && best.typo <= allowed) {
+    const ties = scored.filter((y) => y.typo === best.typo);
+    if (ties.length === 1) return { match: best.x, via: 'fuzzy', suggestions: [] };
+    const preferred = ties.filter((y) => prefer.has(y.x.dest.id));
+    if (preferred.length === 1) return { match: preferred[0].x, via: 'fuzzy', suggestions: [] };
+    return { suggestions: ties.slice(0, 4).map((y) => sightLabel(y.x)) };
+  }
+  return { suggestions: scored.slice(0, 3).map((y) => sightLabel(y.x)) };
 }
 
 /** Per person per day, splitting the room between two, plus any fee each visitor pays per night. */

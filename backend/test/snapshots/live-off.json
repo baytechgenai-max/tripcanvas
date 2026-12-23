@@ -4,7 +4,7 @@
    {
     "name": "plan_trip",
     "title": "Plan a trip",
-    "description": "Build a day-by-day itinerary with route, timings and a budget for one or more cities, shown on an interactive globe. Works offline from a curated dataset. Covered cities: Abidjan, Accra, Addis Ababa, Algiers, Almaty, Amsterdam, Antananarivo, Antigua Guatemala, Apia, Asunción, Athens, Auckland, Baghdad, Baku, Bali, Bandar Seri Begawan, Bangkok, Barcelona, Basel, Beijing, Beirut, Belgrade, Belize City, Berlin, Bern, Bishkek, Boston, Bratislava, Brussels, Bucharest, Budapest, Buenos Aires, Busan, Cairns, Cairo, Cape Town, Cartagena, Casablanca, Castries, Chiang Mai, Chicago, Chișinău, Copenhagen, Cotonou, Cusco, Dakar, Dhaka, Dili, Doha, Dubai, Dublin, Dubrovnik, Dushanbe, Edinburgh, Fez, Florence, Gaborone, Geneva, Granada, Hakone, Hanoi, Harare, Havana, Helsinki, Hiroshima, Ho Chi Minh City, Hoi An, Hong Kong, Hue, Interlaken, Isfahan, Istanbul, Jaipur, Jerusalem, Kampala, Kanazawa, Kandy, Kathmandu, Kigali, Kingston, Kotor, Krakow, Kuala Lumpur, Kuwait City, Kyoto, La Paz, Lagos, Lahore, Las Vegas, Lausanne, Lima, Lisbon, Ljubljana, Lomé, London, Los Angeles, Luanda, Lucerne, Lugano, Lusaka, Luxembourg City, Madrid, Malé, Managua, Manama, Manila, Maputo, Marrakech, Melbourne, Mexico City, Miami, Milan, Montevideo, Montreal, Moscow, Mumbai, Munich, Muscat, Nairobi, Naples, Nara, Nassau, New Orleans, New York, Osaka, Oslo, Panama City, Paphos, Paramaribo, Paris, Penang, Petra, Phnom Penh, Phuket, Port Louis, Port Moresby, Port of Spain, Porto, Prague, Quebec City, Queenstown, Quito, Rabat, Reykjavik, Riga, Rio de Janeiro, Riyadh, Rome, Roseau, Samarkand, San Francisco, San José, San Juan, San Marino, San Salvador, Santiago, Santo Domingo, Santorini, Sarajevo, Seoul, Seville, Shanghai, Siem Reap, Singapore, Skopje, Sofia, Split, Stockholm, Suva, Sydney, Taipei, Tallinn, Tbilisi, Tegucigalpa, Tehran, Thimphu, Tirana, Tokyo, Toronto, Tunis, Ulaanbaatar, Valencia, Valletta, Vancouver, Venice, Victoria, Vienna, Vientiane, Vilnius, Washington, D.C., Windhoek, Yaoundé, Yerevan, Yogyakarta, Zagreb, Zanzibar, Zermatt, Zurich.",
+    "description": "Build a day-by-day itinerary with route, timings and a budget for one or more cities, shown on an interactive globe. Works offline from a curated dataset. Pass mustSee with sight names or ids to guarantee them. Covered cities: Abidjan, Accra, Addis Ababa, Algiers, Almaty, Amsterdam, Antananarivo, Antigua Guatemala, Apia, Asunción, Athens, Auckland, Baghdad, Baku, Bali, Bandar Seri Begawan, Bangkok, Barcelona, Basel, Beijing, Beirut, Belgrade, Belize City, Berlin, Bern, Bishkek, Boston, Bratislava, Brussels, Bucharest, Budapest, Buenos Aires, Busan, Cairns, Cairo, Cape Town, Cartagena, Casablanca, Castries, Chiang Mai, Chicago, Chișinău, Copenhagen, Cotonou, Cusco, Dakar, Dhaka, Dili, Doha, Dubai, Dublin, Dubrovnik, Dushanbe, Edinburgh, Fez, Florence, Gaborone, Geneva, Granada, Hakone, Hanoi, Harare, Havana, Helsinki, Hiroshima, Ho Chi Minh City, Hoi An, Hong Kong, Hue, Interlaken, Isfahan, Istanbul, Jaipur, Jerusalem, Kampala, Kanazawa, Kandy, Kathmandu, Kigali, Kingston, Kotor, Krakow, Kuala Lumpur, Kuwait City, Kyoto, La Paz, Lagos, Lahore, Las Vegas, Lausanne, Lima, Lisbon, Ljubljana, Lomé, London, Los Angeles, Luanda, Lucerne, Lugano, Lusaka, Luxembourg City, Madrid, Malé, Managua, Manama, Manila, Maputo, Marrakech, Melbourne, Mexico City, Miami, Milan, Montevideo, Montreal, Moscow, Mumbai, Munich, Muscat, Nairobi, Naples, Nara, Nassau, New Orleans, New York, Osaka, Oslo, Panama City, Paphos, Paramaribo, Paris, Penang, Petra, Phnom Penh, Phuket, Port Louis, Port Moresby, Port of Spain, Porto, Prague, Quebec City, Queenstown, Quito, Rabat, Reykjavik, Riga, Rio de Janeiro, Riyadh, Rome, Roseau, Samarkand, San Francisco, San José, San Juan, San Marino, San Salvador, Santiago, Santo Domingo, Santorini, Sarajevo, Seoul, Seville, Shanghai, Siem Reap, Singapore, Skopje, Sofia, Split, Stockholm, Suva, Sydney, Taipei, Tallinn, Tbilisi, Tegucigalpa, Tehran, Thimphu, Tirana, Tokyo, Toronto, Tunis, Ulaanbaatar, Valencia, Valletta, Vancouver, Venice, Victoria, Vienna, Vientiane, Vilnius, Washington, D.C., Windhoek, Yaoundé, Yerevan, Yogyakarta, Zagreb, Zanzibar, Zermatt, Zurich.",
     "inputSchema": {
      "type": "object",
      "properties": {
@@ -132,6 +132,15 @@
       "excludePois": {
        "description": "Point-of-interest ids to leave out.",
        "maxItems": 200,
+       "type": "array",
+       "items": {
+        "type": "string",
+        "maxLength": 200
+       }
+      },
+      "mustSee": {
+       "description": "Sights you must see, up to 12 names or ids such as \"Colosseum\" or \"rome-colosseum\". Accents and small typos are tolerated. Each one is scheduled in its city and flagged mustSee on its stop; a sight in a city the request did not name adds that city at the end of the trip and says so. A sight not in the dataset is an error naming it.",
+       "maxItems": 12,
        "type": "array",
        "items": {
         "type": "string",
@@ -424,6 +433,15 @@
       "excludePois": {
        "description": "Point-of-interest ids to leave out.",
        "maxItems": 200,
+       "type": "array",
+       "items": {
+        "type": "string",
+        "maxLength": 200
+       }
+      },
+      "mustSee": {
+       "description": "Sights you must see, up to 12 names or ids such as \"Colosseum\" or \"rome-colosseum\". Accents and small typos are tolerated. Each one is scheduled in its city and flagged mustSee on its stop; a sight in a city the request did not name adds that city at the end of the trip and says so. A sight not in the dataset is an error naming it.",
+       "maxItems": 12,
        "type": "array",
        "items": {
         "type": "string",

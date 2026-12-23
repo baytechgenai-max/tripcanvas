@@ -63,6 +63,7 @@ const stop = obj({
   costUSD: num,
   neighborhood: opt(str),
   blurb: str,
+  mustSee: opt(bool),
   lat: num,
   lon: num,
 });

@@ -369,6 +369,8 @@ they are in the DOM and day headings stay outside `<summary>`, where they keep t
   `span.chip.alt` = `.alt`. A one-line day digest (Compact's `summary`) uses `.short`.
 - Removing a stop: `button.x` with `aria-label="Remove <name>"` calling
   `actions.replan({ excludePois: [...current, poiId] })`.
+- A must-see stop (`stop.mustSee`) carries an extra `span.chip.must` reading `Must-see` after the
+  price chip, in all three layouts; ordinary stops do not.
 - Reorder switch on only: each stop `li` carries `data-drag-group="stops-<day>"` and a `.mv` with
   `Move <name> earlier` / `later` buttons (`data-move-stop`, `data-dir`); each `section.day` of a
   city with two or more days carries `data-drag-group="days-<cityId>"` and a `.mv.mv-day` with

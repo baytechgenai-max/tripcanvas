@@ -77,6 +77,8 @@ export interface PlanRequest {
   excludePois: string[];
   /** 'auto' picks the usual mode; 'train' takes the train wherever the dataset finds both a train and a flight. */
   travelMode?: 'auto' | 'train';
+  /** Must-see sights, resolved to sight ids; each is scheduled and flagged on its stop. */
+  mustSee?: string[];
   /**
    * The traveller's own order of days and stops, per city (the view's reorder controls). Echoed
    * only for the cities it was applied to, with every planned sight id, so a re-plan keeps it.
@@ -102,6 +104,8 @@ export interface PlannedStop extends LatLon {
   costUSD: number;
   neighborhood?: string;
   blurb: string;
+  /** Set on the stops the request listed in mustSee. */
+  mustSee?: boolean;
 }
 
 export interface Leg {

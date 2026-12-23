@@ -74,7 +74,7 @@ export function tripToMarkdown(t: Trip): string {
     if (d.note) out.push(d.note, '');
     for (const s of d.stops) {
       const cost = s.costUSD > 0 ? price(s.costUSD) : 'free';
-      out.push(`- **${s.start}-${s.end}** ${s.name} (${cost}): ${s.blurb}`);
+      out.push(`- **${s.start}-${s.end}** ${s.name}${s.mustSee ? ' (must-see)' : ''} (${cost}): ${s.blurb}`);
     }
     if (d.stops.length) out.push('');
   }
@@ -328,7 +328,7 @@ export function tripToHtml(t: Trip): string {
         const cost = s.costUSD > 0 ? price(s.costUSD) : 'free';
         out.push(
           '<li class="stop">',
-          `<p class="stop-head"><span class="time">${h(s.start)}–${h(s.end)}</span> <strong class="name">${h(s.name)}</strong> <span class="cost${s.costUSD > 0 ? '' : ' free'}">${h(cost)}</span></p>`,
+          `<p class="stop-head"><span class="time">${h(s.start)}–${h(s.end)}</span> <strong class="name">${h(s.name)}</strong>${s.mustSee ? ' <span class="must">Must-see</span>' : ''} <span class="cost${s.costUSD > 0 ? '' : ' free'}">${h(cost)}</span></p>`,
           `<p class="blurb">${h(s.blurb)}</p>`,
           '</li>',
         );

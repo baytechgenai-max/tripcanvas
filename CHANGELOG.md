@@ -93,6 +93,26 @@ First version.
 
 ### Planning
 
+- Must-see sights: `plan_trip` (and `export_trip`, and `PlanInput`) take `mustSee`, up to 12 sight
+  names or ids (`["Colosseum", "rome-colosseum"]`). They resolve through a new `resolveSight` in
+  `search.ts`, matching like city names: accents and punctuation ignored, small typos tolerated
+  (adjacent swaps count once), parts of a combined name (`"Colosseum"` for `"Colosseum and Roman
+  Forum"`), and the cities already in the trip winning ties. Every must-see is scheduled in its
+  city and flagged `mustSee: true` on its stop; one the usual pick would leave out is placed on a
+  suitable day, and ordinary stops are trimmed if the day would otherwise run past midnight. A
+  sight in a city the request did not name adds that city at the end of the trip with a warning,
+  and gets at least a day; one that cannot fit even on a day of its own (a late arrival into a
+  one-day stay, or two full-day sights on one day) adds a day in its city and says so. Closing
+  days are respected: a must-see closed on its first day moves to
+  an open day, and one closed on the only available day stays in with a `(must-see)` note. An
+  unknown sight is a `PlanError` naming the text (with suggestions), never dropped. The schema
+  refuses more than 12 items or non-strings; the engine reads the first 12 and warns. The text
+  summary adds `Must-see: <name> (Day N, City)` and lists them all, `structuredContent` flags the
+  stops, the three layouts show a `Must-see` chip, Markdown/HTML exports mark the stop, and the
+  echoed `request.mustSee` carries the resolved ids so a re-plan keeps them. With no `mustSee` the
+  output is byte-identical to before (only the tool schemas and the `plan_trip` description moved
+  in the live-off snapshot).
+
 - Party size for the budget: `plan_trip` (and `export_trip`, and the planner's `PlanInput`) take
   `travellers`, a whole number from 1 to 6 — the party the three tiers are priced for. The stay
   counts one room per two people (`ceil(travellers / 2)`, the rule the budget already used), food,
@@ -176,6 +196,9 @@ First version.
   person per day` in Classic and Timeline, and `$1,029 per person · party of 2` on Compact's one
   line. One traveller needs no label (per person and total are the same). The group total, the
   split and the tier buttons are unchanged otherwise.
+- Must-see stops: a stop flagged `mustSee` by the server shows a `Must-see` chip after its price
+  in Classic, Timeline and Compact; ordinary stops are unchanged, and the DOM gate accepts the
+  optional flag.
 - A "Live" card in every layout, only when a trip carries live values from the server: the weather
   per city and the budget in other currencies, with the credit and fetch time. Without them every
   layout's DOM is byte-identical to before (snapshot test). The view still requests nothing.

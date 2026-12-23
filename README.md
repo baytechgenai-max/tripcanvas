@@ -506,6 +506,14 @@ from 1 to 6 (see [How planning works](#how-planning-works)). `travelers` is the 
 the same argument and still takes 1 to 12; `travellers` wins when both are given. With neither, the
 plan is for two, exactly as it always was.
 
+`plan_trip` and `export_trip` also take `mustSee`, up to 12 sight names or ids ("Colosseum",
+"rome-colosseum", "Golden Pavilion"): accents, small typos and the parts of a combined name are
+matched like city names. Every must-see is scheduled in its city and flagged `mustSee: true` on its
+stop, the text summary lists them, and the view marks them "Must-see". A sight in a city the
+request did not name brings that city in at the end of the trip and says so in the notes; a sight
+not in the dataset is an error naming the text. A must-see closed on its only available day stays
+in with a clear note, and is moved to an open day when the city has one. One that cannot fit even
+on a day of its own adds a day in its city, and the notes say so.
 `compare_trips` takes two `plan_trip` requests as `a` and `b` (both required) and plans each with
 the same engine, so its figures match what `plan_trip` answers for that request: each side reports
 its cities in order, days, the budget for each of the three tiers as a total and per person,
@@ -521,15 +529,19 @@ its `structuredContent`.
 1. **Resolve** free text to a city: names, ids, aliases, accents, small typos. Country names and
    common forms ("USA", "UK", "two weeks in Italy") work too: a country on its own with enough days
    becomes a tour of its cities. Everyday interest words ("temples", "kids") map onto the data's tags.
+   Must-see sights (`mustSee`, up to 12) are matched against every sight the same way: a sight in a
+   city not named adds that city at the end of the trip, and an unknown sight is an error.
 2. **Order** the stops: the first city stays first; the rest are ordered by nearest neighbour and
    2-opt to cut backtracking.
 3. **Allocate** days in proportion to each city's ideal stay.
 4. **Group** sights into days by distance so a day stays in one part of town, with evening sights
-   attached one per day and day trips kept apart from city days.
+   attached one per day and day trips kept apart from city days. A must-see sight is always placed
+   in its city, even when the usual pick would leave it out.
 5. **Time** each day: morning sights first, a lunch gap, evening sights after 18:00. Day trips start
    when you arrive (the note tells you when to leave), and sights with a fixed hour keep it.
 6. **Respect closing days** when dates are known: days are reordered, then single sights moved, so a
-   museum closed on Mondays is not planned for a Monday.
+   museum closed on Mondays is not planned for a Monday. A must-see closed on the only day in its
+   city stays in with a note saying it is closed.
 7. **Cost** the trip in all three tiers for the party asked for, room shared by two, and pick the
    best tier that fits the budget. The party is `travellers` (1-6): the stay counts one room per
    two people, food, local transport, activities and the journeys between cities are per person,
