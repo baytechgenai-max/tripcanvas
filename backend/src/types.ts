@@ -79,6 +79,8 @@ export interface PlanRequest {
   travelMode?: 'auto' | 'train';
   /** Must-see sights, resolved to sight ids; each is scheduled and flagged on its stop. */
   mustSee?: string[];
+  /** Avoided sights and cities, resolved to sight and destination ids. */
+  avoid?: string[];
   /**
    * The traveller's own order of days and stops, per city (the view's reorder controls). Echoed
    * only for the cities it was applied to, with every planned sight id, so a re-plan keeps it.
@@ -169,6 +171,27 @@ export interface TripBudget {
   delta?: number;
 }
 
+/** A city left out of the trip by `avoid`: named in it, or emptied because every sight was avoided. */
+export interface LeftOutCity {
+  id: string;
+  name: string;
+  reason: 'avoided' | 'no-sights';
+}
+
+/** A sight left out of the plan by `avoid`, in a city that is still part of the trip. */
+export interface LeftOutSight {
+  id: string;
+  name: string;
+  city: string;
+  cityId: string;
+}
+
+/** What `avoid` actually left out of the trip. Present only when `avoid` was given. */
+export interface LeftOut {
+  cities: LeftOutCity[];
+  sights: LeftOutSight[];
+}
+
 export interface Trip {
   kind: 'trip';
   id: string;
@@ -185,6 +208,10 @@ export interface Trip {
   totals: { distanceKm: number; co2Kg: number; stops: number; walkKm: number };
   tips: string[];
   warnings: string[];
+  /** Avoided sights and cities, resolved to sight ids and destination ids (same order as asked). */
+  avoid?: string[];
+  /** What `avoid` left out of this trip; present only when `avoid` was given. */
+  leftOut?: LeftOut;
   request: PlanRequest;
   /**
    * Values fetched from outside services, present only when the server runs with live adapters on

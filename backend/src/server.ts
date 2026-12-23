@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { allDestinations, viewHtmlPath } from './data.js';
 import { compareSummary, compareTrips } from './engine/compare.js';
 import { EXPORT_FORMATS, type ExportFormat, exportTrip } from './engine/export.js';
-import { MAX_CITIES, MAX_DAYS, MAX_MUST_SEE, MAX_ORDER_DAY_STOPS, MAX_ORDER_STOPS, MAX_TRAVELERS, MAX_TRAVELLERS, PlanError, planTrip } from './engine/planner.js';
+import { MAX_AVOID, MAX_CITIES, MAX_DAYS, MAX_MUST_SEE, MAX_ORDER_DAY_STOPS, MAX_ORDER_STOPS, MAX_TRAVELERS, MAX_TRAVELLERS, PlanError, planTrip } from './engine/planner.js';
 import { clip } from './engine/echo.js';
 import { DATA_QUALITY, DISCLAIMER, trainTimesNote, tripDataQuality } from './engine/provenance.js';
 import { dailyPerPerson, exploreDestinations, monthName, resolveDestination } from './engine/search.js';
@@ -122,6 +122,11 @@ const planInput = z.object({
     .describe(
       `Sights you must see, up to ${MAX_MUST_SEE} names or ids such as "Colosseum" or "rome-colosseum". Accents and small typos are tolerated. Each one is scheduled in its city and flagged mustSee on its stop; a sight in a city the request did not name adds that city at the end of the trip and says so. A sight not in the dataset is an error naming it.`,
     ),
+  avoid: list(short(), MAX_AVOID)
+    .optional()
+    .describe(
+      `Things to leave out, up to ${MAX_AVOID} sight names or ids and/or city names such as "Colosseum", "rome-colosseum" or "Porto". Accents and small typos are tolerated. Avoided sights never appear in any day; an avoided city is left out of the trip and the plan says so; a city with every sight avoided is dropped too. Unknown text, or a sight that is both mustSee and avoid, is an error naming it.`,
+    ),
   order: list(
     z.object({
       city: short().describe('Destination id, as in the trip\'s cities.'),
@@ -176,6 +181,13 @@ function tripSummary(t: Trip): string {
   }
   const must = t.days.flatMap((d) => d.stops.filter((s) => s.mustSee).map((s) => `${s.name} (Day ${d.day}, ${d.city})`));
   if (must.length) lines.push(`Must-see: ${must.join('; ')}.`);
+  if (t.leftOut) {
+    const parts = [
+      ...t.leftOut.cities.map((c) => `${c.name} (${c.reason === 'no-sights' ? 'no sights left' : 'city'})`),
+      ...t.leftOut.sights.map((s) => `${s.name} (${s.city})`),
+    ];
+    lines.push(parts.length ? `Left out: ${parts.join('; ')}.` : 'Left out: none of the avoided items were in this trip.');
+  }
   if (t.warnings.length) lines.push(`Notes: ${t.warnings.join(' ')}`);
   const trains = trainTimesNote(t.legs);
   if (trains) lines.push(trains);
@@ -301,7 +313,7 @@ export function createServer(options: ServerOptions = {}): McpServer {
     {
       title: 'Plan a trip',
       description:
-        `Build a day-by-day itinerary with route, timings and a budget for one or more cities, shown on an interactive globe. Works offline from a curated dataset. Pass mustSee with sight names or ids to guarantee them. Covered cities: ${allDestinations().map((d) => d.name).join(', ')}.` +
+        `Build a day-by-day itinerary with route, timings and a budget for one or more cities, shown on an interactive globe. Works offline from a curated dataset. Pass mustSee with sight names or ids to guarantee them, and avoid to leave sights or cities out. Covered cities: ${allDestinations().map((d) => d.name).join(', ')}.` +
         (live ? ` This server also adds live values, marked as live with their source and time: ${liveNames.join(' and ')}.` : ''),
       inputSchema: planSchema,
       // Live adapters reach outside services, so the tool is no longer closed-world.
@@ -379,7 +391,10 @@ export function createServer(options: ServerOptions = {}): McpServer {
       const file = exportTrip(trip, format);
       return {
         content: [{ type: 'text' as const, text: file.text }],
-        structuredContent: tripStructured({ kind: 'export', format, ...file }, trip),
+        structuredContent: tripStructured(
+          { kind: 'export', format, ...file, ...(trip.avoid ? { avoid: trip.avoid, leftOut: trip.leftOut } : {}) },
+          trip,
+        ),
       };
     }),
   );

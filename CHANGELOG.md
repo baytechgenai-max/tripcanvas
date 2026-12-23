@@ -113,6 +113,21 @@ First version.
   output is byte-identical to before (only the tool schemas and the `plan_trip` description moved
   in the live-off snapshot).
 
+- Avoided sights and cities: `plan_trip` (and `export_trip`, and `PlanInput`) take `avoid`, up to 24
+  sight names or ids and/or city names (`["Colosseum", "Porto"]`). Each item is read as a sight
+  (`resolveSight`, like `mustSee`: accents, small typos and combined names; exact hits beat looser
+  ones) or as a city (`resolveDestination`; a country name is not a city). An avoided sight never
+  appears in any day; an avoided city is left out of the trip and the notes say so; a city whose
+  every sight was avoided is dropped too and said so. Unknown text is a `PlanError` naming every
+  unmatched item (with suggestions), and a sight that is both `mustSee` and `avoid` — or a
+  must-see in an avoided city — is a `PlanError` naming it. The schema refuses non-strings and more
+  than 24 items; the engine reads the first 24 and warns. The text summary adds `Left out: ...`,
+  `structuredContent` carries `avoid` (resolved ids) and `leftOut` (`cities` with reason `avoided`
+  or `no-sights`, `sights` with city), the echoed `request.avoid` keeps them for a re-plan, and
+  Markdown/HTML exports list what was left out in the notes. With no `avoid` the output is
+  byte-identical to before (only the tool schemas and the `plan_trip` description moved in the
+  live-off snapshot).
+
 - Party size for the budget: `plan_trip` (and `export_trip`, and the planner's `PlanInput`) take
   `travellers`, a whole number from 1 to 6 — the party the three tiers are priced for. The stay
   counts one room per two people (`ceil(travellers / 2)`, the rule the budget already used), food,

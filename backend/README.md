@@ -82,7 +82,10 @@ for: the stay counts one room per two people, everything else is per person, and
 are totals for the group; `travelers` is the older spelling and still takes 1 to 12. `mustSee` takes
 up to 12 sight names or ids (accents and small typos tolerated); each is scheduled and flagged
 `mustSee: true` on its stop, a sight in a city not named adds that city at the end, and an unknown
-sight is an error naming it. 2769 of 2783 sights
+sight is an error naming it. `avoid` takes up to 24 sight names or ids and/or city names: an
+avoided sight never appears in any day, an avoided city is left out (and said so), a city with
+every sight avoided is dropped too, and an unknown item or a sight in both `mustSee` and `avoid`
+is an error naming it; `structuredContent` carries `avoid` and `leftOut`. 2769 of 2783 sights
 and 145 of 145 train connections are checked against a published source; the rest are unverified
 estimates. Every result says so in its text and in `structuredContent.dataQuality`; a planned trip
 also says which of its own train times are sourced (`trainTimes`, `railTimesVerified`).

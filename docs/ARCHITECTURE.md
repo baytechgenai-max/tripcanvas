@@ -33,7 +33,7 @@ checks live in `scripts/`. A fork that wants the engine as its own package can m
 
 - **`backend/src/engine/`** holds the planning logic as pure functions: resolve a name, order the
   route, allocate days, group sights into days by distance, keep must-see sights in their city's
-  plan, respect opening days and fixed hours,
+  plan and leave avoided sights and cities out (saying what was left out), respect opening days and fixed hours,
   cost three tiers, time trains over a graph of direct services with changes (`rail.ts`; its
   durations are approximate and not yet checked against timetables, so they ship as estimates) and
   answer what that graph can reach from one city within a time limit (`railReach`),

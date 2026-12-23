@@ -6,6 +6,8 @@ import type {
   Destination,
   Leg,
   LegMode,
+  LeftOutCity,
+  LeftOutSight,
   Pace,
   PlanRequest,
   PlannedStop,
@@ -63,6 +65,13 @@ export interface PlanInput {
    * PlanError naming the text.
    */
   mustSee?: string[];
+  /**
+   * Things to leave out, up to MAX_AVOID: sight names or ids matched like mustSee, and/or city
+   * names matched like destinations. Avoided sights never appear in a day; an avoided city is
+   * left out of the trip and said so; a city whose every sight was avoided is dropped too. Unknown
+   * text, or a sight that is both mustSee and avoid, is a PlanError naming it.
+   */
+  avoid?: string[];
 }
 
 const PACE: Record<Pace, { maxStops: number; hours: number }> = {
@@ -83,6 +92,8 @@ export const MAX_ORDER_DAY_STOPS = 24;
 export const MAX_ORDER_STOPS = 200;
 /** Must-see sights one request may list. */
 export const MAX_MUST_SEE = 12;
+/** Sights or cities one request may ask to leave out. */
+export const MAX_AVOID = 24;
 
 const clampInt = (n: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, Math.round(n)));
 /** NaN reads as "not given", so a bad number never turns into NaN days or prices. */
@@ -141,6 +152,12 @@ function normalize(input: PlanInput): PlanRequest {
     .map((x) => plain(head(x, 200)))
     .filter(Boolean)
     .slice(0, MAX_MUST_SEE);
+  // Things to leave out: sight names/ids and/or city names, resolved against the dataset later.
+  const avoid = (Array.isArray(input.avoid) ? input.avoid : [])
+    .filter((x): x is string => typeof x === 'string')
+    .map((x) => plain(head(x, 200)))
+    .filter(Boolean)
+    .slice(0, MAX_AVOID);
   // `travellers` is the party-size spelling (1-6); `travelers` the older one (1-12) still works for
   // callers that predate it. Both default to a party of two, which is what the plan always costed.
   const party = given(input.travellers);
@@ -160,6 +177,7 @@ function normalize(input: PlanInput): PlanRequest {
     excludePois: [...new Set(input.excludePois ?? [])],
     ...(input.travelMode === 'train' ? { travelMode: 'train' as const } : {}),
     ...(mustSee.length ? { mustSee } : {}),
+    ...(avoid.length ? { avoid } : {}),
     ...readOrder(input.order),
   };
 }
@@ -807,6 +825,43 @@ function tripTitle(cities: TripCity[], totalDays: number): string {
   return `${d}: ${shown} and ${cities.length - 3} more`;
 }
 
+// ---------- avoid ----------
+
+/** One `avoid` item, read as a sight (like mustSee) or as a city (like destinations). */
+type AvoidMatch =
+  | { kind: 'sight'; dest: Destination; poi: Poi; via: 'exact' | 'prefix' | 'contains' | 'fuzzy' }
+  | { kind: 'city'; dest: Destination; via: 'exact' | 'prefix' | 'contains' | 'fuzzy' };
+
+const AVOID_RANK = { exact: 0, prefix: 1, contains: 2, fuzzy: 3 } as const;
+
+/**
+ * Resolve an `avoid` item to a sight or a city. Both resolvers are tried; an exact hit beats a
+ * looser one, and at the same strength a sight name (the more specific reading) wins, except on a
+ * typo where a city name is the safer reading. A country name is not a city and matches neither.
+ */
+function resolveAvoidItem(
+  text: string,
+  dests: Destination[],
+  prefer: ReadonlySet<string>,
+): { match?: AvoidMatch; suggestions: string[] } {
+  const sight = resolveSight(text, dests, prefer);
+  const city = resolveDestination(text, dests);
+  const s: AvoidMatch | undefined = sight.match && sight.via ? { kind: 'sight', ...sight.match, via: sight.via } : undefined;
+  const c: AvoidMatch | undefined =
+    city.match && city.via && city.via !== 'country' && city.via !== undefined
+      ? { kind: 'city', dest: city.match, via: city.via as 'exact' | 'prefix' | 'contains' | 'fuzzy' }
+      : undefined;
+  const suggestions = [...new Set([...sight.suggestions, ...(c ? [] : city.suggestions)])].slice(0, 4);
+  if (s && c) {
+    if (AVOID_RANK[s.via] < AVOID_RANK[c.via]) return { match: s, suggestions: [] };
+    if (AVOID_RANK[c.via] < AVOID_RANK[s.via]) return { match: c, suggestions: [] };
+    return { match: s.via === 'fuzzy' ? c : s, suggestions: [] };
+  }
+  if (s) return { match: s, suggestions: [] };
+  if (c) return { match: c, suggestions: [] };
+  return { suggestions };
+}
+
 export function planTrip(input: PlanInput, dests: Destination[] = allDestinations()): Trip {
   const req = normalize(input);
   // 'temples', 'night life' and 'kids' mean the tags the data actually uses.
@@ -821,6 +876,8 @@ export function planTrip(input: PlanInput, dests: Destination[] = allDestination
   if (typed.dropped) warnings.push(`Only the first ${MAX_INTERESTS} interests were read; ${typed.dropped} more were left out.`);
   const askedMust = Array.isArray(input.mustSee) ? input.mustSee.filter((x) => typeof x === 'string' && x.trim()).length : 0;
   if (askedMust > MAX_MUST_SEE) warnings.push(`Only the first ${MAX_MUST_SEE} must-see sights were read; ${askedMust - MAX_MUST_SEE} more were left out.`);
+  const askedAvoid = Array.isArray(input.avoid) ? input.avoid.filter((x) => typeof x === 'string' && x.trim()).length : 0;
+  if (askedAvoid > MAX_AVOID) warnings.push(`Only the first ${MAX_AVOID} avoided items were read; ${askedAvoid - MAX_AVOID} more were left out.`);
   const unmatched = unmatchedInterests(req.interests, dests);
   if (unmatched.length) {
     const names = echoList(unmatched);
@@ -888,6 +945,50 @@ export function planTrip(input: PlanInput, dests: Destination[] = allDestination
     );
   }
 
+  // Avoid: sights never appear in a day, an avoided city is left out, and a city with every sight
+  // avoided goes too. Resolved before route ordering so the remaining cities are ordered afresh.
+  const avoidIds: string[] = [];
+  const avoidedSights = new Map<string, { dest: Destination; poi: Poi }>();
+  const avoidedCityIds = new Set<string>();
+  const leftOutCities: LeftOutCity[] = [];
+  if (req.avoid?.length) {
+    const avoidPrefer = new Set(stopsRaw.map((s) => s.dest.id));
+    const badAvoid: string[] = [];
+    const avoidSuggestions: string[] = [];
+    for (const text of req.avoid) {
+      const r = resolveAvoidItem(text, dests, avoidPrefer);
+      if (!r.match) {
+        badAvoid.push(text);
+        avoidSuggestions.push(...r.suggestions);
+        continue;
+      }
+      const m = r.match;
+      if (m.kind === 'city') {
+        if (avoidedCityIds.has(m.dest.id)) continue;
+        if (m.via === 'fuzzy') warnings.push(`Read "${clip(text)}" as ${m.dest.name}.`);
+        avoidedCityIds.add(m.dest.id);
+        avoidIds.push(m.dest.id);
+        continue;
+      }
+      if (avoidedSights.has(m.poi.id)) continue;
+      if (m.via === 'fuzzy') warnings.push(`Read "${clip(text)}" as ${m.poi.name} (${m.dest.name}).`);
+      avoidedSights.set(m.poi.id, { dest: m.dest, poi: m.poi });
+      avoidIds.push(m.poi.id);
+    }
+    if (badAvoid.length) {
+      const hint = avoidSuggestions.length ? ` Did you mean: ${[...new Set(avoidSuggestions)].slice(0, 4).join(', ')}?` : '';
+      throw new PlanError(`Avoid not in the TripCanvas dataset: ${echoList(badAvoid, { quote: false })}.${hint}`, [...new Set(avoidSuggestions)]);
+    }
+    req.avoid = avoidIds;
+    for (const id of avoidedCityIds) {
+      const at = stopsRaw.findIndex((s) => s.dest.id === id);
+      if (at < 0) continue;
+      const [gone] = stopsRaw.splice(at, 1);
+      warnings.push(`Left out ${gone.dest.name}: it was in avoid.`);
+      leftOutCities.push({ id: gone.dest.id, name: gone.dest.name, reason: 'avoided' });
+    }
+  }
+
   const stops = req.optimizeRoute ? orderRoute(stopsRaw) : stopsRaw;
   if (req.optimizeRoute && stops.some((s, i) => s !== stopsRaw[i])) {
     warnings.push(`Reordered stops to cut backtracking: ${stops.map((s) => s.dest.name).join(' → ')}.`);
@@ -921,6 +1022,15 @@ export function planTrip(input: PlanInput, dests: Destination[] = allDestination
         [...new Set(mustSuggestions)],
       );
     }
+    // A must-see that is also avoided, or lies in an avoided city, cannot be both: name it.
+    for (const { dest, poi } of resolvedMust) {
+      if (avoidedSights.has(poi.id)) {
+        throw new PlanError(`Both must-see and avoided: ${poi.name} (${dest.name}). Remove it from mustSee or from avoid.`);
+      }
+      if (avoidedCityIds.has(dest.id)) {
+        throw new PlanError(`Both must-see and avoided: ${poi.name} (${dest.name}) is a must-see, but its city ${dest.name} is avoided. Remove one of them.`);
+      }
+    }
     const added = new Map<string, { dest: Destination; names: string[] }>();
     for (const { dest, poi } of resolvedMust) {
       if (stops.some((s) => s.dest.id === dest.id)) continue;
@@ -946,6 +1056,17 @@ export function planTrip(input: PlanInput, dests: Destination[] = allDestination
       const pois = resolvedMust.filter((x) => x.dest.id === stop.dest.id).map((x) => x.poi);
       if (pois.length) requiredByCity.set(stop.dest.id, pois);
     }
+  }
+
+  // A city whose every sight was avoided has nothing left to see: drop it and say so.
+  const emptied = stops.filter((s) => s.dest.pois.length > 0 && s.dest.pois.every((p) => avoidedSights.has(p.id)));
+  for (const gone of emptied) {
+    stops.splice(stops.indexOf(gone), 1);
+    warnings.push(`Left out ${gone.dest.name}: every sight there was avoided.`);
+    leftOutCities.push({ id: gone.dest.id, name: gone.dest.name, reason: 'no-sights' });
+  }
+  if (!stops.length) {
+    throw new PlanError('Every city was left out by avoid; nothing is left to plan. Remove something from avoid or add another destination.');
   }
 
   const askedParty = given(input.travellers);
@@ -974,7 +1095,7 @@ export function planTrip(input: PlanInput, dests: Destination[] = allDestination
     const leg = buildLeg(cities[i].dest, c.dest, 'mid');
     return req.travelMode === 'train' ? preferTrain(leg) : leg;
   });
-  const exclude = new Set(req.excludePois);
+  const exclude = new Set([...req.excludePois, ...avoidedSights.keys()]);
   const start = parseDate(req.startDate);
   const ordered = new Map((req.order ?? []).map((o) => [o.city, o.days]));
   /** The custom order actually applied, per city, echoed so a re-plan keeps it. */
@@ -1179,6 +1300,13 @@ export function planTrip(input: PlanInput, dests: Destination[] = allDestination
     c.dest.tips.slice(0, perCity).map((tip) => (cities.length === 1 ? tip : `${c.dest.name}: ${tip}`)),
   );
 
+  // What avoid left out of the trip, for the caller and the text summary.
+  const finalCityIds = new Set(cities.map((c) => c.dest.id));
+  const leftOutSights: LeftOutSight[] = [...avoidedSights.values()]
+    .filter(({ dest }) => finalCityIds.has(dest.id))
+    .map(({ dest, poi }) => ({ id: poi.id, name: poi.name, city: dest.name, cityId: dest.id }));
+  for (const s of leftOutSights) warnings.push(`Left out ${s.name} (${s.city}): it was in avoid.`);
+
   // The order as given is replaced by the order applied (or none) in the echo.
   const { order: _given, ...kept } = req;
   const echoed: PlanRequest = { ...kept, ...(applied.length ? { order: applied } : {}) };
@@ -1203,6 +1331,7 @@ export function planTrip(input: PlanInput, dests: Destination[] = allDestination
     },
     tips,
     warnings,
+    ...(req.avoid?.length ? { avoid: req.avoid, leftOut: { cities: leftOutCities, sights: leftOutSights } } : {}),
     // Echo the resolved route so a re-plan from the UI keeps the same order and days.
     request: {
       ...echoed,

@@ -514,6 +514,16 @@ request did not name brings that city in at the end of the trip and says so in t
 not in the dataset is an error naming the text. A must-see closed on its only available day stays
 in with a clear note, and is moved to an open day when the city has one. One that cannot fit even
 on a day of its own adds a day in its city, and the notes say so.
+
+`plan_trip` and `export_trip` also take `avoid`, up to 24 sight names or ids and/or city names
+("Colosseum", "rome-colosseum", "Porto"): sights are matched like `mustSee` (accents, small typos
+and the parts of a combined name), cities like `destinations`. An avoided sight never appears in
+any day. An avoided city is left out of the trip and the notes say so; a city whose every sight
+was avoided is dropped too and said so. The text summary adds a `Left out:` line, and
+`structuredContent` carries `avoid` (the resolved sight and city ids, echoed in `request.avoid` for
+a re-plan) and `leftOut` (the cities and sights left out, each with a reason). Text that matches
+neither a sight nor a city is an error naming it, and a sight that is both `mustSee` and `avoid` is
+an error naming it too. With no `avoid` the output is byte-identical to before.
 `compare_trips` takes two `plan_trip` requests as `a` and `b` (both required) and plans each with
 the same engine, so its figures match what `plan_trip` answers for that request: each side reports
 its cities in order, days, the budget for each of the three tiers as a total and per person,
@@ -530,7 +540,10 @@ its `structuredContent`.
    common forms ("USA", "UK", "two weeks in Italy") work too: a country on its own with enough days
    becomes a tour of its cities. Everyday interest words ("temples", "kids") map onto the data's tags.
    Must-see sights (`mustSee`, up to 12) are matched against every sight the same way: a sight in a
-   city not named adds that city at the end of the trip, and an unknown sight is an error.
+   city not named adds that city at the end of the trip, and an unknown sight is an error. Things to
+   leave out (`avoid`, up to 24) are read as a sight or a city: an avoided city is left out, as is
+   a city whose every sight was avoided, and unknown text or a sight in both `mustSee` and `avoid`
+   is an error naming it.
 2. **Order** the stops: the first city stays first; the rest are ordered by nearest neighbour and
    2-opt to cut backtracking.
 3. **Allocate** days in proportion to each city's ideal stay.
