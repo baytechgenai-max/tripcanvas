@@ -50,7 +50,7 @@ checks live in `scripts/`. A fork that wants the engine as its own package can m
 - **`backend/src/index.ts`** is the entry point: stdio by default, `--http` for Streamable HTTP,
   and two subcommands that run and exit: `setup` (prints or writes a chat app's config, `setup.ts`)
   and `plan` (plans a trip in the terminal with the same engine, prints Markdown or `--json`, and
-  `--ics <file>` writes the calendar; `plan-cli.ts`).
+  `--ics <file>` writes the calendar and `--html <file>` the printable HTML page; `plan-cli.ts`).
 - **`frontend/`** renders `structuredContent` and calls back through the host. Every result passes
   `ui/model.ts` (`readModel`) first, which checks the shape the layouts read, within the server's
   limits; a malformed one keeps the current view and shows a toast. `main.ts` owns the

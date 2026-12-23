@@ -260,7 +260,7 @@ rest are estimates (see [About the data](#about-the-data)).
 - **Works from the keyboard.** Switches are radio groups (arrows, Home, End), focus survives every
   re-plan, and the globe turns with the arrow keys, zooms with plus and minus, and steps through the
   cities with N and P. Reduced motion stops the spin and the animations.
-- **Take it with you.** Export to your calendar (.ics: one all-day event per day, with that day's sights, times and travel in the description), as Markdown, or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons, by asking, or from the terminal with `plan ... --ics trip.ics`. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet.
+- **Take it with you.** Export to your calendar (.ics: one all-day event per day, with that day's sights, times and travel in the description), as Markdown, or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons, by asking, or from the terminal with `plan ... --ics trip.ics`. From the terminal there is also a printable page for paper or PDF: `plan ... --html trip.html`. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet.
 - **It thinks about time.** With a start date, days are reordered so museums are not planned on the
   day they are closed; day trips start on arrival; sunrise treks and night shows keep their hour.
 - **Small and testable.** The view is one 358 kB HTML file (105 kB gzipped), the server bundle is
@@ -339,11 +339,13 @@ the npm release. Use the `node .../backend/dist/index.js` line above.
 
 ### From the terminal (no chat client needed)
 
-The same engine runs as a one-shot `plan` command, and `--ics <file>` writes the trip as an
-iCalendar file you can import into any calendar app:
+The same engine runs as a one-shot `plan` command: `--ics <file>` writes the trip as an iCalendar
+file you can import into any calendar app, and `--html <file>` writes a single self-contained
+printable HTML page:
 
 ```bash
 node backend/dist/index.js plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --ics kyoto.ics
+node backend/dist/index.js plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --html kyoto.html
 node backend/dist/index.js plan Lisbon --days 4 --start-date 2027-05-10 --interests food --budget 2000
 node backend/dist/index.js plan Tokyo --days 3 --ics - > tokyo.ics
 node backend/dist/index.js plan --help
@@ -351,9 +353,14 @@ node backend/dist/index.js plan --help
 
 It prints the Markdown itinerary (the same text `export_trip` returns) to stdout; the calendar is
 written to the file named after `--ics` (or to stdout with `--ics -`), one all-day event per day,
-dated from `--start-date` (required for a calendar). Other flags: `--destinations` (or the cities
-as arguments), `--days`, `--start-date`, `--travelers`, `--style`, `--budget`, `--pace`,
-`--interests`, `--travel-mode`, `--month`, `--json`.
+dated from `--start-date` (required for a calendar). The printable page from `--html <file>` (or
+stdout with `--html -`) is one HTML file with no scripts and no external resources, the CSS inline
+and a light print stylesheet: one section per day with the city, the day's sights and their times
+and the journey between cities, plus the cost summary, the tips and the data-quality notes. It
+needs no start date, reads no clock (the same trip always gives the same bytes) and escapes every
+string from the trip or the caller. `--ics` and `--html` can be used together; at most one can go
+to stdout. Other flags: `--destinations` (or the cities as arguments), `--days`, `--start-date`,
+`--travelers`, `--style`, `--budget`, `--pace`, `--interests`, `--travel-mode`, `--month`, `--json`.
 
 ### Streamable HTTP
 

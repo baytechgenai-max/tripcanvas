@@ -21,8 +21,13 @@ First version.
   (no chat client needed), prints the Markdown itinerary (or `--json`), and `--ics <file>` writes
   the calendar as an iCalendar file — one all-day VEVENT per day, dated from `--start-date`, CRLF
   line endings, 75-octet folding, RFC 5545 TEXT escaping, fixed DTSTAMP — or prints it to stdout
-  with `--ics -`. Flags for destinations, days, start date, travelers, style, budget, pace,
-  interests, travel mode and month; `plan --help`.
+  with `--ics -`. `--html <file>` also writes a printable page — one self-contained HTML file, no
+  scripts and no external resources, CSS inline with a light print stylesheet, every string
+  HTML-escaped, one section per day with the city, sights and times, the journey between cities,
+  the cost summary and the same train-times and data-quality notes as the text output; deterministic
+  and no start date required — or prints it to stdout with `--html -`. Flags for destinations,
+  days, start date, travelers, style, budget, pace, interests, travel mode and month;
+  `plan --help`.
 - Prompts: `plan-a-trip`, `where-to-go`.
 - Transports: stdio and stateless Streamable HTTP with a Host header allow-list. `GET` and `DELETE`
   on `/mcp` answer 405 (they answered 404, and the MCP SDK client reported "Failed to open SSE

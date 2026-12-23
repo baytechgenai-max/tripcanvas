@@ -19,16 +19,22 @@ node /absolute/path/to/tripcanvas/backend/dist/index.js            # stdio, for 
 node /absolute/path/to/tripcanvas/backend/dist/index.js --http     # Streamable HTTP on 127.0.0.1:3001/mcp
 ```
 
-Plan a trip from the terminal, with no chat client, and write it as an iCalendar file:
+Plan a trip from the terminal, with no chat client, and write it as an iCalendar file or a
+printable HTML page:
 
 ```bash
 node /absolute/path/to/tripcanvas/backend/dist/index.js plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --ics kyoto.ics
+node /absolute/path/to/tripcanvas/backend/dist/index.js plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --html kyoto.html
 node /absolute/path/to/tripcanvas/backend/dist/index.js plan --help
 ```
 
 It prints the Markdown itinerary to stdout and, with `--ics <file>`, writes one all-day VEVENT per
-day (or prints the calendar to stdout with `--ics -`); a calendar needs `--start-date`. `--json`
-prints the whole trip as JSON. Other flags: `--destinations`, `--days`, `--travelers`, `--style`,
+day (or prints the calendar to stdout with `--ics -`); a calendar needs `--start-date`. With
+`--html <file>` it also writes a self-contained printable page (or prints it to stdout with
+`--html -`): no scripts, no external resources, CSS inline with a print stylesheet, every string
+HTML-escaped, one section per day with its sights, times, journey and the cost summary, plus the
+train-times and data-quality notes; it is deterministic and needs no start date. `--json` prints
+the whole trip as JSON. Other flags: `--destinations`, `--days`, `--travelers`, `--style`,
 `--budget`, `--pace`, `--interests`, `--travel-mode`, `--month`.
 
 Over HTTP the server is stateless: `POST /mcp` only (`GET` and `DELETE` answer 405, which MCP

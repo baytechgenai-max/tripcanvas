@@ -83,6 +83,19 @@ child.kill();
   for (const l of missing) console.log(`        ${l.slice(0, 160)}`);
   stale += missing.length;
 }
+
+// The printable page: `plan ... --html -` prints it to stdout. The inline <style> block is the
+// same on every export, so it is shortened to one line in docs/EXAMPLES.md and here.
+{
+  const cli = spawnSync(process.execPath, [join(root, 'backend', 'dist', 'index.js'), 'plan', 'Kyoto', '--days', '2', '--start-date', '2027-04-12', '--html', '-'], { encoding: 'utf8' });
+  if (cli.status !== 0) throw new Error(`plan --html - exited ${cli.status}: ${cli.stderr}`);
+  const short = cli.stdout.replace(/<style>[\s\S]*?<\/style>\n/, '<style>…</style>\n');
+  const lines = short.split('\n').slice(0, 22);
+  const missing = lines.filter((l) => l && !doc.includes(l));
+  console.log(`${missing.length ? 'STALE' : 'ok   '} plan --html -: ${lines.length} lines checked${missing.length ? `, ${missing.length} not on the page` : ''}`);
+  for (const l of missing) console.log(`        ${l.slice(0, 160)}`);
+  stale += missing.length;
+}
 if (stale) {
   console.error('\nEXAMPLES STALE: update docs/EXAMPLES.md with the output above.');
   process.exit(1);

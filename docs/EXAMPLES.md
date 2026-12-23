@@ -121,6 +121,41 @@ DESCRIPTION:09:00-11:30 Fushimi Inari Taisha: Thousands of vermilion torii
 END:VEVENT
 ```
 
+The printable page comes from the same CLI: `--html <file>` writes it beside the Markdown, and
+`--html -` prints it to stdout instead of the Markdown. It is one self-contained HTML file to
+print or save as PDF: no scripts, no external resources, the CSS inline in the page, every string
+from the trip or the caller HTML-escaped, one `<section class="day">` per day with the city, the
+day's sights and their times, the journey between cities, the cost summary, the warnings and tips
+and the same train-times and data-quality notes the Markdown ends with. It is a pure function of
+the trip (no clock is read, so the same trip always gives the same bytes). The start of
+`node backend/dist/index.js plan Kyoto --days 2 --start-date 2027-04-12 --html kyoto.html` (the
+inline stylesheet is shortened here):
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 days in Kyoto - TripCanvas itinerary</title>
+<style>…</style>
+</head>
+<body>
+<main>
+<header class="trip">
+<p class="kicker">TripCanvas itinerary</p>
+<h1>2 days in Kyoto</h1>
+<p class="facts">2027-04-12 to 2027-04-13 &middot; 2 travelers &middot; balanced pace &middot; mid budget</p>
+</header>
+<section class="budget" id="budget">
+<h2>Budget</h2>
+<p class="total"><strong>$570</strong> total, $285 per person, $143 per person per day.</p>
+<table>
+<thead><tr><th scope="col">Item</th><th scope="col" class="num">Estimate</th></tr></thead>
+<tbody>
+<tr><td>Stay</td><td class="num">$160</td></tr>
+```
+
 The rest of the file continues the day's sights in the same description, then day 2's event, and
 ends with `END:VCALENDAR`. `backend/test/golden/cli-plan-kyoto.ics` pins the whole file.
 
