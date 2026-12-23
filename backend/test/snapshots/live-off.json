@@ -643,6 +643,15 @@
           "maxLength": 200
          }
         },
+        "mustSee": {
+         "description": "Sights you must see, up to 12 names or ids such as \"Colosseum\" or \"rome-colosseum\". Accents and small typos are tolerated. Each one is scheduled in its city and flagged mustSee on its stop; a sight in a city the request did not name adds that city at the end of the trip and says so. A sight not in the dataset is an error naming it.",
+         "maxItems": 12,
+         "type": "array",
+         "items": {
+          "type": "string",
+          "maxLength": 200
+         }
+        },
         "order": {
          "description": "Your own order of days and stops per city, as the TripCanvas view sends it when the user moves a day or a stop. Leave it out to let the planner order them; keep it from the trip's echoed request to keep the user's order. Times, travel and the budget are re-planned for the new order.",
          "maxItems": 12,
@@ -808,6 +817,15 @@
         "excludePois": {
          "description": "Point-of-interest ids to leave out.",
          "maxItems": 200,
+         "type": "array",
+         "items": {
+          "type": "string",
+          "maxLength": 200
+         }
+        },
+        "mustSee": {
+         "description": "Sights you must see, up to 12 names or ids such as \"Colosseum\" or \"rome-colosseum\". Accents and small typos are tolerated. Each one is scheduled in its city and flagged mustSee on its stop; a sight in a city the request did not name adds that city at the end of the trip and says so. A sight not in the dataset is an error naming it.",
+         "maxItems": 12,
          "type": "array",
          "items": {
           "type": "string",
