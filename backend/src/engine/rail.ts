@@ -46,7 +46,14 @@
 // 3.8 h (direct AVE avoiding Madrid, 3 h 50 min), from English Wikivoyage and Wikipedia at recorded
 // revisions. Each replaces a slower route with a change (Berlin-Vienna was 8.8 h via Munich,
 // Frankfurt-Vienna 8.0 h via Munich, Berlin-Budapest 11.75 h via Prague or Munich, Florence-Naples
-// 3.3 h via Rome, Seville-Valencia 4.7 h via Madrid). A travel guide or an
+// 3.3 h via Rome, Seville-Valencia 4.7 h via Madrid). Five more came on 2026-12-23 (r27): two in Japan
+// (Tokyo-Hiroshima 3.8 h, about 3 h 45 min by Nozomi per Wikivoyage Hiroshima; Kyoto-Hiroshima 1.6 h,
+// 1 h 36 min per Seat61's Japan table) and three in Europe (Milan-Naples 4.1 h, 4 h 08 min on Italo and
+// "from 4 h 20 minutes" on Trenitalia; Venice-Naples 5 h, 4 h 59 min on Italo; Berlin-Paris 7.8 h, the
+// direct ICE 3 at 07:05-14:50, 7 h 45 min, on Seat61's 2027 Berlin page). Each replaces a slower route
+// with a change (Tokyo-Hiroshima was 4.6 h via Osaka, Kyoto-Hiroshima 2.6 h via Osaka, Milan-Naples
+// 5.0 h via Rome, Venice-Naples 5.6 h via Rome, Berlin-Paris 8.7 h via Frankfurt). Berlin-Zurich's direct
+// ICE is 8 h 34 min, slower than the graph's 8.3 h via Munich, so it is not carried. A travel guide or an
 // encyclopedia is not an operator timetable and some statements are years old, so read a sourced
 // time as "agrees with a citable statement", not as today's timetable. Change a link only with a
 // source, and update the record (backend/test/rail.test.ts holds the two in step; see
@@ -187,6 +194,9 @@ export const RAIL_LINKS: ReadonlyArray<readonly [string, string, number]> = [
   ['kyoto', 'tsuruga', 1],
   ['osaka', 'tsuruga', 1.3],
   ['tokyo', 'hakone', 1.4],
+  // Japan (r27): the two direct Sanyo/Tokaido Shinkansen links still missing between destinations
+  ['tokyo', 'hiroshima', 3.8], // Nozomi, about 3 h 45 min (Wikivoyage, Hiroshima); Seat61 table 4 h 01 min
+  ['kyoto', 'hiroshima', 1.6], // Nozomi, 1 h 36 min (Seat61, Japan)
   // Korea: KTX
   ['seoul', 'busan', 2.3],
   // China: Beijing-Shanghai high-speed line
@@ -333,6 +343,11 @@ export const RAIL_LINKS: ReadonlyArray<readonly [string, string, number]> = [
   ['berlin', 'budapest', 11], // one direct train via Brno, Prague and Dresden, 11 h (Wikivoyage, Budapest)
   ['florence', 'naples', 2.8], // direct Frecciarossa, 2 h 50 min (Wikivoyage, Florence)
   ['seville', 'valencia', 3.8], // direct AVE avoiding Madrid, 3 h 50 min (Wikipedia, High-speed rail in Spain)
+  // Europe (r27): direct services between cities already on the network, from the operators (Italo and
+  // Trenitalia) and Seat61's 2027 timetable
+  ['milan', 'naples', 4.1], // direct Frecciarossa/Italo, 4 h 08 min (Italo); Trenitalia "from 4 h 20 minutes"
+  ['venice', 'naples', 5], // direct Frecciarossa/Italo, 4 h 59 min (Italo)
+  ['berlin', 'paris', 7.8], // direct ICE 3, Berlin Hbf 07:05 -> Paris Gare de l'Est 14:50, 7 h 45 min (Seat61, 2027)
 ];
 
 /**

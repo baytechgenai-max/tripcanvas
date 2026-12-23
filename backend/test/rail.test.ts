@@ -82,6 +82,11 @@ test('time on the rails matches approximate timetables for direct and connecting
     ['berlin', 'budapest', 11, []], // one direct train via Brno, Prague and Dresden, 11 h (Wikivoyage, Budapest)
     ['florence', 'naples', 2.8, []], // direct Frecciarossa, 2 h 50 min (Wikivoyage, Florence)
     ['seville', 'valencia', 3.8, []], // direct AVE avoiding Madrid, 3 h 50 min (Wikipedia, High-speed rail in Spain)
+    ['tokyo', 'hiroshima', 3.8, []], // Nozomi about 3 h 45 min (Wikivoyage, Hiroshima); Seat61 table 4 h 01 min
+    ['kyoto', 'hiroshima', 1.6, []], // Nozomi 1 h 36 min (Seat61, Japan)
+    ['milan', 'naples', 4.1, []], // direct Italo 4 h 08 min; Trenitalia "from 4 h 20 minutes"
+    ['venice', 'naples', 5, []], // direct Italo 4 h 59 min
+    ['berlin', 'paris', 7.8, []], // direct ICE 3, Berlin Hbf 07:05 -> Paris Gare de l'Est 14:50, 7 h 45 min (Seat61, 2027)
   ];
   for (const [a, b, hours, via] of reference) {
     const r = railRoute(a, b)!;
@@ -329,6 +334,17 @@ test('the rail record keeps every other statement with its revision, and the not
     assert.equal(s.revision, revision, `${page}: revision`);
     assert.ok(s.quote.length > 20, `${page}: quote`);
   }
+  // Berlin-Zurich: the direct ICE takes 8 h 34 min, slower than the graph's route via Munich (4.0 + a change
+  // + 3.5 = 8.25 h, 8.3 h), so a direct 8.6 h link could never be chosen and it is not carried.
+  const bz = record.notCarried?.find((n) => n.from === 'berlin' && n.to === 'zurich');
+  assert.ok(bz, 'the direct Berlin-Zurich ICE is recorded under notCarried');
+  assert.equal(bz.status, 'not carried');
+  assert.equal(bz.hours, 8.57);
+  assert.equal(bz.source.url, 'https://www.seat61.com/international-trains/trains-from-Berlin.htm');
+  assert.match(bz.source.quote, /Berlin to Zurich 8h34/);
+  const bzVia = railRoute('berlin', 'zurich')!;
+  assert.deepEqual(bzVia.via, ['Munich']);
+  assert.ok(bz.hours > bzVia.hours, `the not-carried direct Berlin-Zurich ICE (${bz.hours} h) should be slower than the route via Munich (${bzVia.hours} h)`);
   // The five carried Vietnamese links are the Seat61-derived Reunification Express times.
   const vn = record.links.filter((l) => ['hanoi', 'hue', 'hoi-an', 'ho-chi-minh-city'].includes(l.from) && ['hanoi', 'hue', 'hoi-an', 'ho-chi-minh-city'].includes(l.to));
   assert.equal(vn.length, 5);
@@ -522,6 +538,78 @@ test('Europe has direct links between existing cities: Berlin-Vienna, Frankfurt-
   assert.equal(berlinBudapest.alternatives?.[0]?.mode, 'train');
   assert.equal(berlinBudapest.alternatives?.[0]?.hours, 11.5);
   assert.equal(berlinBudapest.alternatives?.[0]?.via, undefined);
+});
+
+test('Japan\'s remaining direct Shinkansen links: Tokyo-Hiroshima and Kyoto-Hiroshima', () => {
+  // Two direct Nozomi services that replace slower routes with a change at Osaka.
+  const th = railRoute('tokyo', 'hiroshima')!;
+  assert.equal(th.hours, 3.8);
+  assert.equal(th.verified, true);
+  assert.deepEqual(th.via, [], 'the direct Nozomi, not 2.5 + a change + 1.3 = 4.55 h via Osaka');
+  const kh = railRoute('kyoto', 'hiroshima')!;
+  assert.equal(kh.hours, 1.6);
+  assert.equal(kh.verified, true);
+  assert.deepEqual(kh.via, [], 'the direct Nozomi, not 0.5 + a change + 1.3 = 2.55 h via Osaka');
+  // Kanazawa still changes at Tsuruga: no direct Hokuriku Shinkansen to Kyoto or Osaka since 2024.
+  assert.deepEqual(railRoute('kyoto', 'kanazawa')!.via, ['Tsuruga']);
+  assert.equal(railRoute('kyoto', 'kanazawa')!.hours, 2.4);
+  // Tokyo-Hiroshima: 4.3 h door to door, inside the 7-hour threshold that leads by train, with the flight
+  // offered beside it; Kyoto-Hiroshima is 2.1 h door to door and leads by train.
+  const tokyo = planTrip({ destinations: ['Tokyo', 'Hiroshima'], days: 4 }).legs[0];
+  assert.equal(tokyo.mode, 'train');
+  assert.equal(tokyo.hours, 4.3);
+  assert.equal(tokyo.via, undefined);
+  assert.equal(tokyo.alternatives?.[0]?.mode, 'flight');
+  const kyoto = planTrip({ destinations: ['Kyoto', 'Hiroshima'], days: 4 }).legs[0];
+  assert.equal(kyoto.mode, 'train');
+  assert.equal(kyoto.hours, 2.1);
+  assert.equal(kyoto.via, undefined);
+  // Hiroshima-Hakone now goes through Tokyo: 3.8 + a change + 1.4 = 5.95 h, 6.0 h (was 6.7 h via Osaka and Tokyo).
+  const hakone = railRoute('hiroshima', 'hakone')!;
+  assert.equal(hakone.hours, 6);
+  assert.deepEqual(hakone.via, ['Tokyo']);
+});
+
+test('Europe gains direct Milan-Naples, Venice-Naples and Berlin-Paris', () => {
+  // Three direct services that replace a slower route with a change.
+  const mn = railRoute('milan', 'naples')!;
+  assert.equal(mn.hours, 4.1);
+  assert.equal(mn.verified, true);
+  assert.deepEqual(mn.via, [], 'the direct Italo/Frecciarossa, not 3.2 + a change + 1.0 = 4.95 h via Rome');
+  const vn = railRoute('venice', 'naples')!;
+  assert.equal(vn.hours, 5);
+  assert.equal(vn.verified, true);
+  assert.deepEqual(vn.via, [], 'the direct Italo/Frecciarossa, not 3.8 + a change + 1.0 = 5.55 h via Rome');
+  const bp = railRoute('berlin', 'paris')!;
+  assert.equal(bp.hours, 7.8);
+  assert.equal(bp.verified, true);
+  assert.deepEqual(bp.via, [], 'the direct ICE 3, not 4.1 + a change + 3.8 = 8.65 h via Frankfurt');
+  // Milan-Naples also shortens trips into Naples from Zurich, Geneva and Frankfurt, all changing at Milan.
+  assert.equal(railRoute('zurich', 'naples')!.hours, 8.2);
+  assert.deepEqual(railRoute('zurich', 'naples')!.via, ['Milan']);
+  assert.equal(railRoute('geneva', 'naples')!.hours, 9.3);
+  assert.deepEqual(railRoute('geneva', 'naples')!.via, ['Milan']);
+  assert.equal(railRoute('frankfurt', 'naples')!.hours, 12.8);
+  assert.deepEqual(railRoute('frankfurt', 'naples')!.via, ['Zurich', 'Milan']);
+  // Door to door: Milan-Naples 4.6 h and Venice-Naples 5.5 h lead by train with the flight beside them;
+  // Berlin-Paris 8.3 h is past the 7-hour threshold, so it flies by default with the direct train offered.
+  const milan = planTrip({ destinations: ['Milan', 'Naples'], days: 4 }).legs[0];
+  assert.equal(milan.mode, 'train');
+  assert.equal(milan.hours, 4.6);
+  assert.equal(milan.via, undefined);
+  assert.equal(milan.alternatives?.[0]?.mode, 'flight');
+  const venice = planTrip({ destinations: ['Venice', 'Naples'], days: 4 }).legs[0];
+  assert.equal(venice.mode, 'train');
+  assert.equal(venice.hours, 5.5);
+  assert.equal(venice.via, undefined);
+  const berlinParis = planTrip({ destinations: ['Berlin', 'Paris'], days: 4 }).legs[0];
+  assert.equal(berlinParis.mode, 'flight');
+  assert.equal(berlinParis.alternatives?.[0]?.mode, 'train');
+  assert.equal(berlinParis.alternatives?.[0]?.hours, 8.3);
+  assert.equal(berlinParis.alternatives?.[0]?.via, undefined);
+  // Berlin-Zurich: the direct ICE is 8 h 34 min, slower than the graph's 8.3 h via Munich, so it is not carried.
+  assert.equal(railRoute('berlin', 'zurich')!.hours, 8.3);
+  assert.deepEqual(railRoute('berlin', 'zurich')!.via, ['Munich']);
 });
 
 test('a route is verified only when every service on it has a source', () => {

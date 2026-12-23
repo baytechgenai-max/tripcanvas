@@ -16,11 +16,12 @@
   "Eighth pass (r22, 2026-12-23): three links added with India, the first rail graph there (Mumbai and Jaipur are the destinations; New Delhi is a hub until Delhi is a destination). Sourced from English Wikipedia read as wikitext through the MediaWiki API on 2026-12-23, at the stated revisions: Mumbai-Jaipur on the 12955/12956 Mumbai Central-Jaipur Superfast Express (16 h 55 min), Mumbai-New Delhi on the 12951/12952 Tejas Rajdhani Express (15 h 32 min), and New Delhi-Jaipur on the 20977 Ajmer-Chandigarh Vande Bharat (3 h 32 min, from the New Delhi-Jaipur main line article; the article marks that sentence citation needed, so it is cross-checked against Wikivoyage Jaipur's Shatabdi 06:05-10:30, 4 h 25 min, and Wikivoyage Delhi's 'about 4 hours', both recorded as slower statements). Indian Railways' long-distance trains are slow next to flights, so Mumbai-Jaipur (17.4 h door to door) and Mumbai-New Delhi (16 h) are beyond the 12-hour train limit and are not offered beside the flight; only Delhi-Jaipur is a same-day train.",
   "Ninth pass (r23, 2026-12-23): five links added with Morocco, its rail graph (Casablanca, Rabat, Fez and Marrakech are all destinations, as ONCF's network has all four, and Morocco is its own network). Sourced from English Wikipedia and English Wikivoyage read as wikitext through the MediaWiki API on 2026-12-23, at the stated revisions: Casablanca-Rabat 0.8 h (50 min) from Wikipedia's Rail transport in Morocco table (the 2018 Al Boraq column; its 2020 column's 30 min is a target for the high-speed track into Casablanca still under construction, recorded as disagreeing), also 'under an hour' on the TNR (Wikipedia) and 1 hr (Wikivoyage Rabat); Casablanca-Fez 3.5 h from Wikivoyage Fez; Rabat-Fez 2.8 h (2 h 45 min) from Wikivoyage Fez; Casablanca-Marrakech 2.7 h (2 h 39 min) from Wikivoyage Morocco; Rabat-Marrakech 4.0 h from Wikivoyage Rabat. Wikivoyage Fez and Marrakech time the direct Fez-Marrakech trains at 7 h via Casablanca Voyageurs, and the graph routes that way (Casablanca-Fez 3.5 + 0.75 change + Casablanca-Marrakech 2.7 = 6.95, 7.0 h) rather than carrying a direct Fez-Marrakech link that no route could beat. Every Moroccan pair is a same-day train (1.3 to 7.5 h door to door); Fez-Marrakech at 7.5 h is the only one over the 7-hour train-leads threshold.",
   "Tenth pass (r25, 2026-12-23): five links added with Vietnam, its rail graph (Hanoi, Hue, Hoi An and Ho Chi Minh City are all destinations, and Vietnam is its own network). Sourced from Seat61's Vietnam page (https://www.seat61.com/vietnam.htm, last updated 30 November 2026), whose southbound and northbound 2027 timetables list every Reunification Express train with departure and arrival times at Hanoi, Hue, Da Nang and Saigon; each link's hours are the fastest direct train in either direction, worked out from the timetable rows (derived), and cross-checked against English Wikivoyage at the stated revisions (Hue, Da Nang and Hoi An on the links; Ho Chi Minh City, Hanoi and Vietnam on the Hanoi-Ho Chi Minh City journey) and Wikipedia's North-South railway article, whose older figures are recorded as otherStatements. Hoi An has no station of its own: its node is Da Nang station, which Seat61's timetable labels 'Danang (for Hoi An)', 25.2 km from the old town straight line and 30 km by road; Tra Kieu, 13 km away, is served by only some trains. Hue-Hoi An (2.5 h, 3.0 h door to door) is the only pair inside the 7-hour train-leads threshold; every other pair is a sleeper past the 12-hour train limit, so it flies by default and is offered no train. The direct Hanoi-Ho Chi Minh City SE1 (32 h 45 min) is not carried as a link: the graph routes Hanoi-Ho Chi Minh City through Hoi An (Da Nang) in 15.1 + 0.75 + 16.5 = 32.35 h, 32.4 h, which the direct link could never beat (the same reason Fez-Marrakech is not carried); the direct SE1 is recorded under notCarried with its Seat61 row and the cross-checks.",
-  "Eleventh pass (r26, 2026-12-23): five links added extending the European network between cities already on it, from English Wikivoyage and English Wikipedia read as wikitext through the MediaWiki API on 2026-12-23 at the stated revisions. Berlin-Vienna 8 h (Wikivoyage Vienna: 'Berlin (8 hr) - two to three daily connections (DB/ÖBB)'; the direct ICE 92/93 Berolina via Erfurt, Nuremberg and Linz, and the Berlin-Prague-Vienna-Graz Railjet, cross-checked on Wikipedia's Vindobona and Railjet articles). Frankfurt-Vienna 6.5 h (Wikivoyage Vienna: 'Frankfurt (6.5 hr) - six daily connections (DB/ÖBB)'; the Railjet Express via Stuttgart and Innsbruck, cross-checked on Wikipedia's Railjet article; Frankfurt is a hub). Berlin-Budapest 11 h (Wikivoyage Budapest: 'one direct train (11 hr) from Budapest Nyugati via Brno, Prague and Dresden'; Wikivoyage Berlin confirms a direct daytime train). Florence-Naples 2.8 h (2 h 50 min; Wikivoyage Florence: 'Frequent direct trains connect Florence with Rome (90 min), Milan (1 hr 40 min), Venice (2 hr), Naples (2 hr 50 min)'; Wikipedia's Frecciarossa routes confirm direct trains). Seville-Valencia 3.8 h (3 h 50 min; Wikipedia High-speed rail in Spain: 'Direct AVE trains Valencia–Seville that do not make a stop in Madrid ... cover the whole distance in 3 hours and 50 minutes'). Each replaces a slower route with a change: Berlin-Vienna was 8.8 h via Munich, Frankfurt-Vienna 8.0 h via Munich, Berlin-Budapest 11.75 h via Prague or Munich, Florence-Naples 3.3 h via Rome, Seville-Valencia 4.7 h via Madrid. No candidate country without rail links was taken: Australia has Sydney and Melbourne on the XPT (11 h) but Cairns is 2,400 km north with no intercity rail to it; Thailand has only Bangkok-Chiang Mai (Phuket has no railway); Iran has Tehran-Isfahan only; Egypt, Turkey, Uzbekistan and South Africa have one destination each. Japan's remaining direct Shinkansen links between its seven destinations are Tokyo-Hiroshima and Kyoto-Hiroshima (two), and Kanazawa is no longer direct to Kyoto or Osaka since the Hokuriku Shinkansen reached Tsuruga in 2024 (the graph already changes at Tsuruga), so Europe gave five links."
+  "Eleventh pass (r26, 2026-12-23): five links added extending the European network between cities already on it, from English Wikivoyage and English Wikipedia read as wikitext through the MediaWiki API on 2026-12-23 at the stated revisions. Berlin-Vienna 8 h (Wikivoyage Vienna: 'Berlin (8 hr) - two to three daily connections (DB/ÖBB)'; the direct ICE 92/93 Berolina via Erfurt, Nuremberg and Linz, and the Berlin-Prague-Vienna-Graz Railjet, cross-checked on Wikipedia's Vindobona and Railjet articles). Frankfurt-Vienna 6.5 h (Wikivoyage Vienna: 'Frankfurt (6.5 hr) - six daily connections (DB/ÖBB)'; the Railjet Express via Stuttgart and Innsbruck, cross-checked on Wikipedia's Railjet article; Frankfurt is a hub). Berlin-Budapest 11 h (Wikivoyage Budapest: 'one direct train (11 hr) from Budapest Nyugati via Brno, Prague and Dresden'; Wikivoyage Berlin confirms a direct daytime train). Florence-Naples 2.8 h (2 h 50 min; Wikivoyage Florence: 'Frequent direct trains connect Florence with Rome (90 min), Milan (1 hr 40 min), Venice (2 hr), Naples (2 hr 50 min)'; Wikipedia's Frecciarossa routes confirm direct trains). Seville-Valencia 3.8 h (3 h 50 min; Wikipedia High-speed rail in Spain: 'Direct AVE trains Valencia–Seville that do not make a stop in Madrid ... cover the whole distance in 3 hours and 50 minutes'). Each replaces a slower route with a change: Berlin-Vienna was 8.8 h via Munich, Frankfurt-Vienna 8.0 h via Munich, Berlin-Budapest 11.75 h via Prague or Munich, Florence-Naples 3.3 h via Rome, Seville-Valencia 4.7 h via Madrid. No candidate country without rail links was taken: Australia has Sydney and Melbourne on the XPT (11 h) but Cairns is 2,400 km north with no intercity rail to it; Thailand has only Bangkok-Chiang Mai (Phuket has no railway); Iran has Tehran-Isfahan only; Egypt, Turkey, Uzbekistan and South Africa have one destination each. Japan's remaining direct Shinkansen links between its seven destinations are Tokyo-Hiroshima and Kyoto-Hiroshima (two), and Kanazawa is no longer direct to Kyoto or Osaka since the Hokuriku Shinkansen reached Tsuruga in 2024 (the graph already changes at Tsuruga), so Europe gave five links.",
+  "Twelfth pass (r27, 2026-12-23): five links added between cities already on the network, two in Japan and three in Europe. Japan: Tokyo-Hiroshima 3.8 h (Wikivoyage Hiroshima: 'Tokyo is around 3 hr 45 min away via Nozomi'; cross-checked on Seat61's Japan journey-time table, page last updated 2 September 2026, which gives 4 h 01 min by Nozomi and is within the match tolerance) and Kyoto-Hiroshima 1.6 h (Seat61's Japan table: Kyoto-Hiroshima 1 hour 36 min by Nozomi, every 15-30 minutes; Wikivoyage Hiroshima's 80-85 minutes from Shin-Osaka is consistent). Europe: Milan-Naples 4.1 h (Italo's operator page: 'Trip duration 4 hours and 8 minutes', 19 daily; cross-checked on Trenitalia's operator page: 'Naples-Milan from 4 h 20 minutes'), Venice-Naples 5.0 h (Italo's operator page: 'Trip duration 4 hours and 59 minutes', 9 daily) and Berlin-Paris 7.8 h (Seat61's 2027 Berlin page: the direct ICE3 leaves Berlin Hbf 07:05 and arrives Paris Gare de l'Est 14:50, 7 h 45 min, daily but suspended 14 August-11 December 2027; cross-checked on Wikipedia's Intercity Express article and Wikivoyage Berlin). Each replaces a slower route with a change: Tokyo-Hiroshima was 4.6 h via Osaka, Kyoto-Hiroshima 2.6 h via Osaka, Milan-Naples 5.0 h via Rome, Venice-Naples 5.6 h via Rome and Berlin-Paris 8.7 h via Frankfurt. Milan-Naples also shortens Zurich-Naples to 8.2 h, Geneva-Naples to 9.3 h and Frankfurt-Naples to 12.8 h; Tokyo-Hiroshima shortens Hiroshima-Hakone to 6.0 h. Berlin-Zurich's direct ICE (8 h 34 min) is recorded under notCarried because the graph's route via Munich (8.3 h) is faster. No new country was added: Korea's only pair (Seoul-Busan) is already a link, Uzbekistan has Samarkand only (Tashkent and Bukhara are not destinations) and Turkey has Istanbul only; Taiwan's remaining THSR/TRA links are between hubs that are not destinations yet."
  ],
  "summary": {
-  "links": 135,
-  "matches": 131,
+  "links": 140,
+  "matches": 136,
   "corrected": 4,
   "unverified": 0
  },
@@ -80,6 +81,31 @@
      "hours": 30,
      "disagrees": true,
      "note": "about 30 h, and an older table: SE1/SE2 33 h, SE3/SE4 33 h 40 min"
+    }
+   ]
+  },
+  {
+   "from": "berlin",
+   "to": "zurich",
+   "hours": 8.57,
+   "status": "not carried",
+   "source": {
+    "url": "https://www.seat61.com/international-trains/trains-from-Berlin.htm",
+    "retrieved": "2026-12-23",
+    "pageStated": "Trains from Berlin to other European cities; \"2027 times & tickets\"",
+    "quote": "Berlin-Basel takes 7h20 centre to centre, Berlin to Bern 8h27, Berlin to Zurich 8h34, a chill-out journey with a good book and perhaps lunch in the restaurant car.",
+    "hours": 8.57
+   },
+   "reason": "Not carried as a link: the direct ICE takes 8 h 34 min, slower than the graph's route via Munich (Berlin-Munich 4.0 + 0.75 + Munich-Zurich 3.5 = 8.25 h, 8.3 h), so a direct 8.6 h link could never be chosen (the same reason Fez-Marrakech and Hanoi-Ho Chi Minh City are not carried).",
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Berlin",
+     "revision": 5461771,
+     "revisionTime": "2026-12-16T15:55:23Z",
+     "retrieved": "2026-12-23",
+     "quote": "As of 2025, direct daytime trains serve Berlin from [[Amsterdam]], [[Paris]], [[Zurich|Zürich]], [[Interlaken]], [[Innsbruck]], [[Vienna]], [[Prague]], [[Bratislava]], [[Budapest]], [[Warsaw]], and [[Kraków]].",
+     "disagrees": false,
+     "note": "confirms a direct daytime train Berlin-Zurich; no duration stated"
     }
    ]
   }
@@ -3286,6 +3312,169 @@
    },
    "otherStatements": [],
    "note": "Direct AVE trains Valencia-Seville that do not stop in Madrid, 3 h 50 min (Wikipedia, High-speed rail in Spain, at the revision read). 4.3 h door to door, inside the 7-hour threshold that leads by train. The graph takes the direct link (3.8 h) over Seville-Madrid 2.3 + a change + Madrid-Valencia 1.6 = 4.65 h."
+  },
+  {
+   "from": "tokyo",
+   "to": "hiroshima",
+   "hours": 3.8,
+   "status": "matches",
+   "source": {
+    "url": "https://en.wikivoyage.org/wiki/Hiroshima",
+    "revision": 5462942,
+    "revisionTime": "2026-12-18T00:08:45Z",
+    "retrieved": "2026-12-23",
+    "quote": "[[Tokyo]] is around 3 hr 45 min away via ''Nozomi'' (¥19440).",
+    "hours": 3.75
+   },
+   "otherStatements": [
+    {
+     "url": "https://www.seat61.com/Japan.htm",
+     "retrieved": "2026-12-23",
+     "pageStated": "Train travel in Japan; page last updated 2 September 2026; \"Example journey times & prices\"",
+     "quote": "Example journey times & prices: Tokyo - Hiroshima 894km, 559 miles 4 hours 1 min 4 hours 49 min £19,240 Every 15-30 minutes (Time by Nozomi / Time by Hikari).",
+     "hours": 4.02,
+     "derived": true,
+     "disagrees": false,
+     "note": "Seat61's Nozomi table gives 4 h 01 min, 16 min longer than Wikivoyage's \"around 3 hr 45 min\"; both are within the 15-minute-or-10% match tolerance of the 3.8 h link"
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/Hiroshima",
+     "revision": 5462942,
+     "revisionTime": "2026-12-18T00:08:45Z",
+     "retrieved": "2026-12-23",
+     "quote": "With these trains you can travel from Tokyo to Hiroshima in approximately 4 hours 30 minutes.",
+     "hours": 4.5,
+     "disagrees": true,
+     "note": "Hikari with a change at Shin-Osaka, the slower Japan Rail Pass route; the Nozomi is the fastest regular direct service"
+    }
+   ],
+   "note": "Direct Nozomi Shinkansen trains Tokyo-Hiroshima, about 3 h 45 min (Wikivoyage Hiroshima; Seat61's Japan table gives 4 h 01 min by Nozomi). 4.3 h door to door, inside the 7-hour threshold that leads by train (flight 3.4 h offered beside it). The graph takes the direct link (3.8 h) over Tokyo-Osaka 2.5 + a change + Osaka-Hiroshima 1.3 = 4.55 h via Osaka (4.6 h); it also shortens Hiroshima-Hakone to 6.0 h via Tokyo (was 6.7 h)."
+  },
+  {
+   "from": "kyoto",
+   "to": "hiroshima",
+   "hours": 1.6,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/Japan.htm",
+    "retrieved": "2026-12-23",
+    "pageStated": "Train travel in Japan; page last updated 2 September 2026; \"Example journey times & prices\"",
+    "quote": "Example journey times & prices: Kyoto - Hiroshima 380km, 237 miles 1 hour 36 min 1 hour 59 min £11,420 Every 15-30 minutes (Time by Nozomi / Time by Hikari).",
+    "hours": 1.6,
+    "derived": true,
+    "derivation": "Not a stated total in prose: read from the journey-time table row (Kyoto-Hiroshima, Time by Nozomi, 1 hour 36 min)."
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Hiroshima",
+     "revision": 5462942,
+     "revisionTime": "2026-12-18T00:08:45Z",
+     "retrieved": "2026-12-23",
+     "quote": "On the fastest ''Nozomi'' and ''Mizuho'' trains, it is 35 minutes from [[Okayama]] (¥6350) and 80–85 minutes from Shin-[[Osaka]] (¥10630).",
+     "hours": 1.38,
+     "disagrees": false,
+     "note": "Shin-Osaka-Hiroshima 80-85 min; with Kyoto-Shin-Osaka (about 15 min, Tokaido Shinkansen) that is consistent with Seat61's 1 h 36 min Kyoto-Hiroshima"
+    }
+   ],
+   "note": "Direct Nozomi Shinkansen trains Kyoto-Hiroshima, 1 h 36 min (Seat61's Japan journey-time table, page last updated 2 September 2026). 2.1 h door to door, inside the 7-hour threshold that leads by train (flight 2.9 h offered beside it). The graph takes the direct link (1.6 h) over Kyoto-Osaka 0.5 + a change + Osaka-Hiroshima 1.3 = 2.55 h via Osaka (2.6 h)."
+  },
+  {
+   "from": "milan",
+   "to": "naples",
+   "hours": 4.1,
+   "status": "matches",
+   "source": {
+    "url": "https://www.italotreno.com/en/destinations-timetable/milan-naples-tickets",
+    "retrieved": "2026-12-23",
+    "operator": true,
+    "pageStated": "Italo (operator), Milan - Naples tickets: trip duration",
+    "quote": "From Milan to Naples by train: Trip duration 4 hours and 8 minutes; Distance 790 km; Daily trains 19. The Milan-Naples route is 790 km long and the journey with Italo takes 4 hours and 8 minutes.",
+    "hours": 4.13
+   },
+   "otherStatements": [
+    {
+     "url": "https://www.trenitalia.com/en/connections/to-naples-with-frecciarossa.html",
+     "retrieved": "2026-12-23",
+     "operator": true,
+     "pageStated": "Trenitalia (operator), Trains to Naples with Frecciarossa: main connections and minimum travel times",
+     "quote": "Numerous direct services from major Italian cities are available every day: Naples–Rome from 1 h 13 minutes; Naples–Bologna from 3 h 28 minutes; Naples–Milan from 4 h 20 minutes; Naples–Florence from 2 h 55 minutes.",
+     "hours": 4.33,
+     "disagrees": false,
+     "note": "Trenitalia's minimum Frecciarossa time is 4 h 20 min, 12 min slower than Italo's 4 h 08 min; both are within the tolerance of the 4.1 h link"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Frecciarossa",
+     "revision": 1392370903,
+     "revisionTime": "2026-12-19T10:39:18Z",
+     "retrieved": "2026-12-23",
+     "quote": "* Turin - Milan - Reggio Emilia AV - Bologna - Florence - Rome - Naples - Salerno",
+     "disagrees": false,
+     "note": "direct Frecciarossa route Milan-Naples; no duration stated"
+    }
+   ],
+   "note": "Direct high-speed trains Milan-Naples, 4 h 08 min on Italo (19 daily) and from 4 h 20 min on Trenitalia's Frecciarossa, both operators' own pages read 2026-12-23. 4.6 h door to door, inside the 7-hour threshold that leads by train (flight 3.3 h offered beside it). The graph takes the direct link (4.1 h) over Milan-Rome 3.2 + a change + Rome-Naples 1.0 = 4.95 h via Rome (5.0 h); it also shortens Zurich-Naples to 8.2 h, Geneva-Naples to 9.3 h and Frankfurt-Naples to 12.8 h, all via Milan."
+  },
+  {
+   "from": "venice",
+   "to": "naples",
+   "hours": 5,
+   "status": "matches",
+   "source": {
+    "url": "https://www.italotreno.com/en/destinations-timetable/venice-naples-tickets",
+    "retrieved": "2026-12-23",
+    "operator": true,
+    "pageStated": "Italo (operator), Venice - Naples tickets: trip duration",
+    "quote": "From Venice to Naples by train: Trip duration 4 hours and 59 minutes; Distance 737 km; Daily trains 9. The Venice-Naples route is 737 km long and the journey with Italo takes 4 hours and 59 minutes.",
+    "hours": 4.98
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Frecciarossa",
+     "revision": 1392370903,
+     "revisionTime": "2026-12-19T10:39:18Z",
+     "retrieved": "2026-12-23",
+     "quote": "* Venice - Padua - Bologna - Florence - Rome - Naples - Salerno",
+     "disagrees": false,
+     "note": "direct Frecciarossa route Venice-Naples; no duration stated"
+    }
+   ],
+   "note": "Direct high-speed trains Venice-Naples, 4 h 59 min on Italo (9 daily), the operator's own page read 2026-12-23. 5.5 h door to door, inside the 7-hour threshold that leads by train (flight 3.2 h offered beside it). The graph takes the direct link (5.0 h) over Venice-Rome 3.8 + a change + Rome-Naples 1.0 = 5.55 h via Rome (5.6 h; via Florence is 5.65 h)."
+  },
+  {
+   "from": "berlin",
+   "to": "paris",
+   "hours": 7.8,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/international-trains/trains-from-Berlin.htm",
+    "retrieved": "2026-12-23",
+    "pageStated": "How to travel by train from Berlin to other European cities; \"2027 times & tickets\"; \"Berlin to Paris from £59.99\"",
+    "quote": "Option 1, Berlin to Paris by daytime train: A direct ICE3 train normally links Berlin & Paris every day, leaving Berlin Hbf at 07:05, arriving Paris Gare de l'Est 14:50. From 6 February to 14 May 2027 it will leave a bit earlier, at 06:31. It won't run from 14 August to 11 December 2027. ... This new direct service started in December 2024.",
+    "hours": 7.75,
+    "derived": true,
+    "derivation": "Not a stated total: worked out from the timetable row. Berlin Hbf 07:05 to Paris Gare de l'Est 14:50 is 7 h 45 min."
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Intercity_Express",
+     "revision": 1386108598,
+     "revisionTime": "2026-11-17T00:06:40Z",
+     "retrieved": "2026-12-23",
+     "quote": "Since December 2024 direct ICE trains are running between Berlin Hbf and [[Gare de l'Est|Paris Est]] via Frankfurt Hbf, [[Karlsruhe Hauptbahnhof|Karlsruhe Hbf]] and [[Strasbourg-Ville station|Strasbourg-Ville]].",
+     "disagrees": false,
+     "note": "confirms the direct service; no duration stated"
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/Berlin",
+     "revision": 5461771,
+     "revisionTime": "2026-12-16T15:55:23Z",
+     "retrieved": "2026-12-23",
+     "quote": "As of 2025, direct daytime trains serve Berlin from [[Amsterdam]], [[Paris]], [[Zurich|Zürich]], [[Interlaken]], [[Innsbruck]], [[Vienna]], [[Prague]], [[Bratislava]], [[Budapest]], [[Warsaw]], and [[Kraków]].",
+     "disagrees": false,
+     "note": "confirms a direct daytime train Berlin-Paris; no duration stated"
+    }
+   ],
+   "note": "Direct ICE 3 train Berlin Hbf-Paris Gare de l'Est, 07:05-14:50, 7 h 45 min (Seat61's 2027 Berlin page; it runs daily but is suspended 14 August-11 December 2027). 8.3 h door to door, past the 7-hour threshold that leads by train, so the trip flies by default (3.6 h) with the direct train offered beside the flight. The graph takes the direct link (7.8 h) over Berlin-Frankfurt 4.1 + a change + Frankfurt-Paris 3.8 = 8.65 h via Frankfurt (8.7 h)."
   }
  ]
 }
