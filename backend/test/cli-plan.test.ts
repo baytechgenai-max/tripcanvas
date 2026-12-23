@@ -87,7 +87,7 @@ test('a snapshot fixture: the whole calendar for two days in Kyoto, byte for byt
   // Stored with LF like the other goldens; refresh on purpose with UPDATE_GOLDEN=1.
   const file = join(GOLDEN, 'cli-plan-kyoto.ics');
   if (process.env.UPDATE_GOLDEN) writeFileSync(file, r.out.replace(/\r\n/g, '\n'));
-  assert.equal(r.out.replace(/\r\n/g, '\n'), readFileSync(file, 'utf8'));
+  assert.equal(r.out.replace(/\r\n/g, '\n'), readFileSync(file, 'utf8').replace(/\r\n/g, '\n'));
 });
 
 test('positional cities, --destinations and -d all work; --json prints the whole trip', () => {
@@ -318,8 +318,8 @@ test('a snapshot fixture: the whole HTML page for two days in Kyoto, byte for by
   const r = run(['Kyoto', '--days', '2', '--start-date', '2027-04-12', '--html', '-']);
   assert.equal(r.code, 0, r.err);
   const file = join(GOLDEN, 'cli-plan-kyoto.html');
-  if (process.env.UPDATE_GOLDEN) writeFileSync(file, r.out);
-  assert.equal(r.out, readFileSync(file, 'utf8'));
+  if (process.env.UPDATE_GOLDEN) writeFileSync(file, r.out.replace(/\r\n/g, '\n'));
+  assert.equal(r.out.replace(/\r\n/g, '\n'), readFileSync(file, 'utf8').replace(/\r\n/g, '\n'));
 });
 
 test('--ics and --html can be written together; one may go to stdout; a write failure exits 1', () => {

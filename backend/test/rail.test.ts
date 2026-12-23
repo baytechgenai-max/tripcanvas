@@ -639,12 +639,12 @@ test('Europe gains direct Milan-Naples, Venice-Naples and Berlin-Paris', () => {
   // Berlin-Zurich: the direct ICE is 8 h 34 min, slower than the graph's 8.3 h via Munich, so it is not carried.
   assert.equal(railRoute('berlin', 'zurich')!.hours, 8.3);
   assert.deepEqual(railRoute('berlin', 'zurich')!.via, ['Munich']);
-  // Berlin-Basel: Basel is a destination and the graph routes it via Frankfurt in 7.9 h (the direct ICE is
-  // 7 h 20 min, 7.3 h, so a later round could add it); Berlin-Interlaken is 10.6 h via Frankfurt and Basel.
-  assert.equal(railRoute('berlin', 'basel')!.hours, 7.9);
-  assert.deepEqual(railRoute('berlin', 'basel')!.via, ['Frankfurt']);
-  assert.equal(railRoute('berlin', 'interlaken')!.hours, 10.6);
-  assert.deepEqual(railRoute('berlin', 'interlaken')!.via, ['Frankfurt', 'Basel']);
+  // Berlin-Basel: the direct ICE (7 h 20 min, 7.3 h) was added in round 28; Berlin-Interlaken now changes at
+  // Basel only, 10.1 h.
+  assert.equal(railRoute('berlin', 'basel')!.hours, 7.3);
+  assert.deepEqual(railRoute('berlin', 'basel')!.via, []);
+  assert.equal(railRoute('berlin', 'interlaken')!.hours, 10.1);
+  assert.deepEqual(railRoute('berlin', 'interlaken')!.via, ['Basel']);
 });
 
 test('Europe gains direct Berlin-Copenhagen, Berlin-Basel, Berlin-Bern, Copenhagen-Prague and Hamburg-Prague', () => {
