@@ -230,7 +230,7 @@ been recorded in a real host yet. [MP4](docs/screenshots/demo-clip.mp4); remake 
 `scripts/record-clip.mjs` and `scripts/cut-clip.sh`._
 
 
-The travel side is honest about its size: 195 cities and 2738 sights, of which 2724 are checked
+The travel side is honest about its size: 198 cities and 2783 sights, of which 2769 are checked
 against a source, and all 145 of its train connections timed from a published journey time; the
 rest are estimates (see [About the data](#about-the-data)).
 
@@ -241,7 +241,7 @@ rest are estimates (see [About the data](#about-the-data)).
   standard, made for hosts that support MCP Apps. So far the view has been tested in the official
   `AppBridge` in headless Chrome (see [the check](#check-your-mcp-app-in-one-command)) and run by a robot in MCP
   Inspector and Open WebUI; not yet in Claude, ChatGPT or VS Code.
-- **Zero setup.** 195 cities and 2738 points of interest ship in the repo as plain JSON. Nothing to
+- **Zero setup.** 198 cities and 2783 points of interest ship in the repo as plain JSON. Nothing to
   sign up for, nothing to rate-limit.
 - **The UI talks back.** Switch budget tier, pace or how you travel between cities (train or the
   quickest way), add or drop a day in a city, remove a stop, or filter destinations, and the view
@@ -568,7 +568,7 @@ Be aware of what this dataset is:
   bookable inventory.
 - The first version of the dataset was drafted with AI assistance. It passes automated checks and
   every coordinate sits on land, but it is **not yet verified line by line by people who know each
-  city**. Coordinates and closing days are being checked against outside sources: **2724 of 2738
+  city**. Coordinates and closing days are being checked against outside sources: **2769 of 2783
   sights (99%)** are checked so far, `npm run verification` prints the current coverage, and
   `data/verification/` holds a source per checked sight. The other sights ship as **estimates**.
 - The 20 cities added on 2026-12-21 (the Balkans, the Nordic and Baltic capitals, Berlin, Krakow,
@@ -597,7 +597,8 @@ Be aware of what this dataset is:
 - Port Moresby (Papua New Guinea), Apia (Samoa) and Antananarivo (Madagascar), the first cities of their countries, were added on 2026-12-23 ([data/sources/](data/sources/2026-12-23-r26-cities-next2.json), [log](logs/2026-12-23-r26-cities-next2.md)): 15 sights each; their centres come from Wikidata P625 and every sight's coordinates from its OpenStreetMap object (Overpass API), their climate from Open-Meteo ERA5, and their daily costs are anchor-city tiers scaled by the World Bank 2024 price level (Port Moresby from Suva at 1.726, Apia from Suva at 1.681, Antananarivo from Port Louis at 0.644); 13 of the 45 sight prices are estimates and 32 are free public places.
 - Tegucigalpa (Honduras), Yaoundé (Cameroon) and Dili (Timor-Leste), the first cities of their countries, were added on 2026-12-23 ([data/sources/](data/sources/2026-12-23-r27-cities-next3.json), [log](logs/2026-12-23-r27-cities-next3.md)): 15 sights each; their centres come from Wikidata P625 and every sight's coordinates from its OpenStreetMap object (Overpass API), their climate from Open-Meteo ERA5, and their daily costs are anchor-city tiers scaled by the World Bank 2024 price level (Tegucigalpa from San Salvador at 1.040, Yaoundé from Accra at 1.029, Dili from Bali at 1.415); 14 of the 45 sight prices are estimates and 31 are free public places.
 - Lomé (Togo), Malé (Maldives) and Castries (Saint Lucia), the first cities of their countries, were added on 2026-12-23 ([data/sources/](data/sources/2026-12-23-r28-cities-next4.json), [log](logs/2026-12-23-r28-cities-next4.md)): 15 sights each; their centres come from Wikidata P625 and every sight's coordinates from its OpenStreetMap object (Overpass API), their climate from Open-Meteo ERA5, and their daily costs are anchor-city tiers scaled by the World Bank 2024 price level (Lomé from Accra at 1.106, Malé from Kandy at 2.121, Castries from Port of Spain at 1.028); 14 of the 45 sight prices are estimates and 31 are free public places.
-- Train times come from a small graph of direct services. All 145 of its links take the fastest
+- Cotonou (Benin), San Marino and Roseau (Dominica), the first cities of their countries, were added on 2026-12-23 ([data/sources/](data/sources/2026-12-23-r29-cities-next5.json), [log](logs/2026-12-23-r29-cities-next5.md)): 15 sights each; their centres come from Wikidata P625 and every sight's coordinates from its OpenStreetMap object (Overpass API), their climate from Open-Meteo ERA5, and their daily costs are anchor-city tiers scaled by the World Bank 2024 price level (Cotonou from Lomé at 0.892, San Marino from Rome at 1.181, Roseau from Castries at 0.972); 13 of the 45 sight prices are estimates and 32 are free public places.
+- Train times come from a small graph of direct services. All 140 of its links take the fastest
   regular service's time from a published source (Wikivoyage, Wikipedia or Seat61, at a recorded
   page revision or date, or, for the Swiss links no guide times, the official Swiss timetable
   for a weekday in 2027, for Taiwan and Hong Kong the English Wikivoyage pages and Seat61, for
