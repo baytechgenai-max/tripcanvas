@@ -241,7 +241,7 @@ test('offline or slow services: the plan still comes back and says what is unava
   assert.ok(trip.live!.weather!.cities.every((c) => c.status === 'unavailable' && /did not answer/.test(c.note!)));
   assert.equal(trip.live!.fx!.status, 'unavailable');
   assert.match(text, /Live weather \(unavailable; Weather data by Open-Meteo\.com, CC BY 4\.0 \(free for non-commercial use\), https:\/\/open-meteo\.com\/\):/);
-  assert.match(text, /- Tokyo: unavailable \(api\.open-meteo\.com did not answer/);
+  assert.match(text, /- Tokyo: unavailable \((?:archive-)?api\.open-meteo\.com did not answer/);
   assert.match(text, /Live exchange rates \(unavailable; European Central Bank reference rates, via Frankfurter, https:\/\/frankfurter\.dev\/\):\n- api\.frankfurter\.dev did not answer/);
   // Within the minute after a failure the service is not asked again: the answer is immediate.
   const again = Date.now();
