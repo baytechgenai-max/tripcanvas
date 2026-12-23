@@ -17,11 +17,12 @@
   "Ninth pass (r23, 2026-12-23): five links added with Morocco, its rail graph (Casablanca, Rabat, Fez and Marrakech are all destinations, as ONCF's network has all four, and Morocco is its own network). Sourced from English Wikipedia and English Wikivoyage read as wikitext through the MediaWiki API on 2026-12-23, at the stated revisions: Casablanca-Rabat 0.8 h (50 min) from Wikipedia's Rail transport in Morocco table (the 2018 Al Boraq column; its 2020 column's 30 min is a target for the high-speed track into Casablanca still under construction, recorded as disagreeing), also 'under an hour' on the TNR (Wikipedia) and 1 hr (Wikivoyage Rabat); Casablanca-Fez 3.5 h from Wikivoyage Fez; Rabat-Fez 2.8 h (2 h 45 min) from Wikivoyage Fez; Casablanca-Marrakech 2.7 h (2 h 39 min) from Wikivoyage Morocco; Rabat-Marrakech 4.0 h from Wikivoyage Rabat. Wikivoyage Fez and Marrakech time the direct Fez-Marrakech trains at 7 h via Casablanca Voyageurs, and the graph routes that way (Casablanca-Fez 3.5 + 0.75 change + Casablanca-Marrakech 2.7 = 6.95, 7.0 h) rather than carrying a direct Fez-Marrakech link that no route could beat. Every Moroccan pair is a same-day train (1.3 to 7.5 h door to door); Fez-Marrakech at 7.5 h is the only one over the 7-hour train-leads threshold.",
   "Tenth pass (r25, 2026-12-23): five links added with Vietnam, its rail graph (Hanoi, Hue, Hoi An and Ho Chi Minh City are all destinations, and Vietnam is its own network). Sourced from Seat61's Vietnam page (https://www.seat61.com/vietnam.htm, last updated 30 November 2026), whose southbound and northbound 2027 timetables list every Reunification Express train with departure and arrival times at Hanoi, Hue, Da Nang and Saigon; each link's hours are the fastest direct train in either direction, worked out from the timetable rows (derived), and cross-checked against English Wikivoyage at the stated revisions (Hue, Da Nang and Hoi An on the links; Ho Chi Minh City, Hanoi and Vietnam on the Hanoi-Ho Chi Minh City journey) and Wikipedia's North-South railway article, whose older figures are recorded as otherStatements. Hoi An has no station of its own: its node is Da Nang station, which Seat61's timetable labels 'Danang (for Hoi An)', 25.2 km from the old town straight line and 30 km by road; Tra Kieu, 13 km away, is served by only some trains. Hue-Hoi An (2.5 h, 3.0 h door to door) is the only pair inside the 7-hour train-leads threshold; every other pair is a sleeper past the 12-hour train limit, so it flies by default and is offered no train. The direct Hanoi-Ho Chi Minh City SE1 (32 h 45 min) is not carried as a link: the graph routes Hanoi-Ho Chi Minh City through Hoi An (Da Nang) in 15.1 + 0.75 + 16.5 = 32.35 h, 32.4 h, which the direct link could never beat (the same reason Fez-Marrakech is not carried); the direct SE1 is recorded under notCarried with its Seat61 row and the cross-checks.",
   "Eleventh pass (r26, 2026-12-23): five links added extending the European network between cities already on it, from English Wikivoyage and English Wikipedia read as wikitext through the MediaWiki API on 2026-12-23 at the stated revisions. Berlin-Vienna 8 h (Wikivoyage Vienna: 'Berlin (8 hr) - two to three daily connections (DB/ÖBB)'; the direct ICE 92/93 Berolina via Erfurt, Nuremberg and Linz, and the Berlin-Prague-Vienna-Graz Railjet, cross-checked on Wikipedia's Vindobona and Railjet articles). Frankfurt-Vienna 6.5 h (Wikivoyage Vienna: 'Frankfurt (6.5 hr) - six daily connections (DB/ÖBB)'; the Railjet Express via Stuttgart and Innsbruck, cross-checked on Wikipedia's Railjet article; Frankfurt is a hub). Berlin-Budapest 11 h (Wikivoyage Budapest: 'one direct train (11 hr) from Budapest Nyugati via Brno, Prague and Dresden'; Wikivoyage Berlin confirms a direct daytime train). Florence-Naples 2.8 h (2 h 50 min; Wikivoyage Florence: 'Frequent direct trains connect Florence with Rome (90 min), Milan (1 hr 40 min), Venice (2 hr), Naples (2 hr 50 min)'; Wikipedia's Frecciarossa routes confirm direct trains). Seville-Valencia 3.8 h (3 h 50 min; Wikipedia High-speed rail in Spain: 'Direct AVE trains Valencia–Seville that do not make a stop in Madrid ... cover the whole distance in 3 hours and 50 minutes'). Each replaces a slower route with a change: Berlin-Vienna was 8.8 h via Munich, Frankfurt-Vienna 8.0 h via Munich, Berlin-Budapest 11.75 h via Prague or Munich, Florence-Naples 3.3 h via Rome, Seville-Valencia 4.7 h via Madrid. No candidate country without rail links was taken: Australia has Sydney and Melbourne on the XPT (11 h) but Cairns is 2,400 km north with no intercity rail to it; Thailand has only Bangkok-Chiang Mai (Phuket has no railway); Iran has Tehran-Isfahan only; Egypt, Turkey, Uzbekistan and South Africa have one destination each. Japan's remaining direct Shinkansen links between its seven destinations are Tokyo-Hiroshima and Kyoto-Hiroshima (two), and Kanazawa is no longer direct to Kyoto or Osaka since the Hokuriku Shinkansen reached Tsuruga in 2024 (the graph already changes at Tsuruga), so Europe gave five links.",
-  "Twelfth pass (r27, 2026-12-23): five links added between cities already on the network, two in Japan and three in Europe. Japan: Tokyo-Hiroshima 3.8 h (Wikivoyage Hiroshima: 'Tokyo is around 3 hr 45 min away via Nozomi'; cross-checked on Seat61's Japan journey-time table, page last updated 2 September 2026, which gives 4 h 01 min by Nozomi and is within the match tolerance) and Kyoto-Hiroshima 1.6 h (Seat61's Japan table: Kyoto-Hiroshima 1 hour 36 min by Nozomi, every 15-30 minutes; Wikivoyage Hiroshima's 80-85 minutes from Shin-Osaka is consistent). Europe: Milan-Naples 4.1 h (Italo's operator page: 'Trip duration 4 hours and 8 minutes', 19 daily; cross-checked on Trenitalia's operator page: 'Naples-Milan from 4 h 20 minutes'), Venice-Naples 5.0 h (Italo's operator page: 'Trip duration 4 hours and 59 minutes', 9 daily) and Berlin-Paris 7.8 h (Seat61's 2027 Berlin page: the direct ICE3 leaves Berlin Hbf 07:05 and arrives Paris Gare de l'Est 14:50, 7 h 45 min, daily but suspended 14 August-11 December 2027; cross-checked on Wikipedia's Intercity Express article and Wikivoyage Berlin). Each replaces a slower route with a change: Tokyo-Hiroshima was 4.6 h via Osaka, Kyoto-Hiroshima 2.6 h via Osaka, Milan-Naples 5.0 h via Rome, Venice-Naples 5.6 h via Rome and Berlin-Paris 8.7 h via Frankfurt. Milan-Naples also shortens Zurich-Naples to 8.2 h, Geneva-Naples to 9.3 h and Frankfurt-Naples to 12.8 h; Tokyo-Hiroshima shortens Hiroshima-Hakone to 6.0 h. Berlin-Zurich's direct ICE (8 h 34 min) is recorded under notCarried because the graph's route via Munich (8.3 h) is faster. No new country was added: Korea's only pair (Seoul-Busan) is already a link, Uzbekistan has Samarkand only (Tashkent and Bukhara are not destinations) and Turkey has Istanbul only; Taiwan's remaining THSR/TRA links are between hubs that are not destinations yet."
+  "Twelfth pass (r27, 2026-12-23): five links added between cities already on the network, two in Japan and three in Europe. Japan: Tokyo-Hiroshima 3.8 h (Wikivoyage Hiroshima: 'Tokyo is around 3 hr 45 min away via Nozomi'; cross-checked on Seat61's Japan journey-time table, page last updated 2 September 2026, which gives 4 h 01 min by Nozomi and is within the match tolerance) and Kyoto-Hiroshima 1.6 h (Seat61's Japan table: Kyoto-Hiroshima 1 hour 36 min by Nozomi, every 15-30 minutes; Wikivoyage Hiroshima's 80-85 minutes from Shin-Osaka is consistent). Europe: Milan-Naples 4.1 h (Italo's operator page: 'Trip duration 4 hours and 8 minutes', 19 daily; cross-checked on Trenitalia's operator page: 'Naples-Milan from 4 h 20 minutes'), Venice-Naples 5.0 h (Italo's operator page: 'Trip duration 4 hours and 59 minutes', 9 daily) and Berlin-Paris 7.8 h (Seat61's 2027 Berlin page: the direct ICE3 leaves Berlin Hbf 07:05 and arrives Paris Gare de l'Est 14:50, 7 h 45 min, daily but suspended 14 August-11 December 2027; cross-checked on Wikipedia's Intercity Express article and Wikivoyage Berlin). Each replaces a slower route with a change: Tokyo-Hiroshima was 4.6 h via Osaka, Kyoto-Hiroshima 2.6 h via Osaka, Milan-Naples 5.0 h via Rome, Venice-Naples 5.6 h via Rome and Berlin-Paris 8.7 h via Frankfurt. Milan-Naples also shortens Zurich-Naples to 8.2 h, Geneva-Naples to 9.3 h and Frankfurt-Naples to 12.8 h; Tokyo-Hiroshima shortens Hiroshima-Hakone to 6.0 h. Berlin-Zurich's direct ICE (8 h 34 min) is recorded under notCarried because the graph's route via Munich (8.3 h) is faster. No new country was added: Korea's only pair (Seoul-Busan) is already a link, Uzbekistan has Samarkand only (Tashkent and Bukhara are not destinations) and Turkey has Istanbul only; Taiwan's remaining THSR/TRA links are between hubs that are not destinations yet.",
+  "Thirteenth pass (r28, 2026-12-23): five links added between cities already on the network, from Seat61's 2027 pages for Berlin, Hamburg and Copenhagen (trains-from-Berlin.htm, trains-from-Hamburg.htm, trains-from-Copenhagen.htm; each page states 'Information current for 2027'), read with curl on 2026-12-23. Berlin-Copenhagen 7.1 h (two direct ComfortJet trains daily each way: Copenhagen 06:13 to Berlin Hbf 13:21 is 7 h 08 min, the fastest, and 10:13 to 17:22 is 7 h 09 min; the Berlin page's 10:37 to 17:47, 7 h 10 min, is the cross-check), Berlin-Basel 7.3 h ('Berlin-Basel takes 7h20 centre to centre', ICE every two hours), Berlin-Bern 8.5 h ('Berlin to Bern 8h27', direct ICE with 0 changes), Copenhagen-Prague 11.2 h (two direct ComfortJet trains daily, Copenhagen 06:13 to Prague Hlavni 17:25 and 10:13 to 21:25, 11 h 12 min each) and Hamburg-Prague 5.7 h (direct ComfortJet, Hamburg Hbf 09:34 to Prague Holesovice 15:15, 5 h 41 min, the fastest of the direct trains; the fastest to Prague Hlavni is 05:34 to 11:25, 5 h 51 min, recorded as an other statement). Each replaces a slower route with a change: Berlin-Copenhagen was 7.35 h via Hamburg, Berlin-Basel 7.85 h via Frankfurt, Berlin-Bern 9.5 h via Frankfurt and Basel, Copenhagen-Prague 12.4 h via Hamburg or Berlin and Hamburg-Prague 6.85 h via Berlin. Berlin-Basel and Berlin-Bern also shorten Berlin-Interlaken from 10.6 h to 10.1 h, Berlin-Lucerne from 9.6 h to 9.1 h, Berlin-Lausanne from 11.0 h to 10.5 h and Berlin-Zermatt from 12.55 h to 12.0 h (via Basel, and Visp for Zermatt), and Berlin-Geneva from 11.75 h to 11.2 h via Bern. Hamburg is a hub on the graph, not a destination (as Frankfurt is), so Hamburg-Prague is a hub link like Frankfurt-Vienna in r26. Hamburg-Prague (6.2 h door to door) is the one pair here inside the 7-hour threshold that leads by train; the other four fly by default with the direct train offered beside the flight (Copenhagen-Prague at 11.7 h door to door is inside the 12-hour train limit). Hamburg-Stockholm's direct Snalltaget day train (Hamburg Hbf 09:48 to Stockholm Central 21:17, 11 h 29 min) is recorded under notCarried because the graph's route via Copenhagen (4.8 + 0.75 + 5.0 = 10.55 h, 10.6 h) is faster. Checked and not available: Ljubljana-Venice has no direct train (Wikivoyage Ljubljana and Venice: the direct train was withdrawn; change at Trieste); Korea's only pair (Seoul-Busan) is already a link and Daegu is not a destination; Uzbekistan has Samarkand only (Tashkent and Bukhara are not destinations); Spain's Madrid-Barcelona, Madrid-Seville and Barcelona-Seville are already links; Turkey has Istanbul only; Italy's five destinations are all directly linked to each other; Japan's seven destinations have no direct Shinkansen pair left (Kanazawa changes at Tsuruga since 2024); Berlin-Zurich's direct ICE (8 h 34 min, 8.6 h) stays under notCarried."
  ],
  "summary": {
-  "links": 140,
-  "matches": 136,
+  "links": 145,
+  "matches": 141,
   "corrected": 4,
   "unverified": 0
  },
@@ -106,6 +107,33 @@
      "quote": "As of 2025, direct daytime trains serve Berlin from [[Amsterdam]], [[Paris]], [[Zurich|Zürich]], [[Interlaken]], [[Innsbruck]], [[Vienna]], [[Prague]], [[Bratislava]], [[Budapest]], [[Warsaw]], and [[Kraków]].",
      "disagrees": false,
      "note": "confirms a direct daytime train Berlin-Zurich; no duration stated"
+    }
+   ]
+  },
+  {
+   "from": "hamburg",
+   "to": "stockholm",
+   "hours": 11.48,
+   "status": "not carried",
+   "source": {
+    "url": "https://www.seat61.com/international-trains/trains-from-Hamburg.htm",
+    "retrieved": "2026-12-23",
+    "pageStated": "Trains from Hamburg to other European cities; information current for 2027",
+    "quote": "Snälltåget operates a daily train to Sweden, leaving Hamburg Hbf at 09:48, arriving Malmö Central 15:50 & Stockholm Central 21:17.",
+    "hours": 11.48,
+    "derived": true,
+    "derivation": "Not a stated total: worked out from the timetable row. Hamburg Hbf 09:48 to Stockholm Central 21:17 is 11 h 29 min."
+   },
+   "reason": "Not carried as a link: the graph routes Hamburg-Stockholm via Copenhagen in 4.8 + 0.75 + 5.0 = 10.55 h, 10.6 h, which the direct 11.5 h Snalltaget day train could never beat (the same reason Fez-Marrakech, Hanoi-Ho Chi Minh City and Berlin-Zurich are not carried).",
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Hamburg",
+     "revision": 5410580,
+     "revisionTime": "2026-10-30T14:27:02Z",
+     "retrieved": "2026-12-23",
+     "quote": "Direct service to or from Copenhagen and Aarhus (Denmark), Budapest (Hungary), Prague (Czech Republic), Vienna (Austria), Bratislava (Slovakia) (via Dresden) and Stockholm (Sweden).",
+     "disagrees": false,
+     "note": "confirms a direct daytime service Hamburg-Stockholm; no duration stated"
     }
    ]
   }
@@ -3475,6 +3503,139 @@
     }
    ],
    "note": "Direct ICE 3 train Berlin Hbf-Paris Gare de l'Est, 07:05-14:50, 7 h 45 min (Seat61's 2027 Berlin page; it runs daily but is suspended 14 August-11 December 2027). 8.3 h door to door, past the 7-hour threshold that leads by train, so the trip flies by default (3.6 h) with the direct train offered beside the flight. The graph takes the direct link (7.8 h) over Berlin-Frankfurt 4.1 + a change + Frankfurt-Paris 3.8 = 8.65 h via Frankfurt (8.7 h)."
+  },
+  {
+   "from": "berlin",
+   "to": "copenhagen",
+   "hours": 7.1,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/international-trains/trains-from-Copenhagen.htm",
+    "retrieved": "2026-12-23",
+    "pageStated": "Trains from Copenhagen to other European cities; information current for 2027",
+    "quote": "There are two direct Czech ComfortJet trains every day: Leave Copenhagen at 06:13, arriving Berlin Hbf 13:21. Leave Copenhagen at 10:13, arriving Berlin Hbf 17:22.",
+    "hours": 7.13,
+    "derived": true,
+    "derivation": "Not a stated total: worked out from the timetable rows. Copenhagen 06:13 to Berlin Hbf 13:21 is 7 h 08 min, the faster of the two; the 10:13 to 17:22 train is 7 h 09 min."
+   },
+   "otherStatements": [
+    {
+     "url": "https://www.seat61.com/international-trains/trains-from-Berlin.htm",
+     "retrieved": "2026-12-23",
+     "pageStated": "Trains from Berlin to other European cities; \"2027 times & tickets\"",
+     "quote": "Two direct ComfortJet trains link Berlin & Copenhagen every day: Leave Berlin Hbf at 10:37, arriving Copenhagen 17:47. Leave Berlin Hbf at 14:37, arriving Copenhagen 21:47. These swish Czech ComfortJet trains started running from 14 June 2026, they are en route from Prague to Copenhagen with restaurant car, power sockets at all seats & free WiFi.",
+     "hours": 7.17,
+     "derived": true,
+     "derivation": "Berlin Hbf 10:37 to Copenhagen 17:47 is 7 h 10 min; the 14:37 to 21:47 train is also 7 h 10 min.",
+     "disagrees": false,
+     "note": "agrees; the Copenhagen-bound trains are 2 min slower than the return workings"
+    },
+    {
+     "url": "https://en.wikivoyage.org/wiki/Copenhagen",
+     "revision": 5462198,
+     "revisionTime": "2026-12-17T06:03:31Z",
+     "retrieved": "2026-12-23",
+     "quote": "There are six fast connections to Hamburg and one to Berlin.",
+     "disagrees": false,
+     "note": "confirms a direct daytime train Copenhagen-Berlin; no duration stated"
+    }
+   ],
+   "note": "Two direct ComfortJet trains daily each way: Copenhagen 06:13 to Berlin Hbf 13:21 (7 h 08 min), 10:13 to 17:22 (7 h 09 min), and Berlin Hbf 10:37 to Copenhagen 17:47 and 14:37 to 21:47 (7 h 10 min each); the trains started on 14 June 2026. 7.6 h door to door, past the 7-hour threshold that leads by train, so the trip flies by default with the direct train offered beside the flight. The graph takes the direct link (7.1 h) over Berlin-Hamburg 1.8 + a change + Hamburg-Copenhagen 4.8 = 7.35 h via Hamburg (7.4 h)."
+  },
+  {
+   "from": "berlin",
+   "to": "basel",
+   "hours": 7.3,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/international-trains/trains-from-Berlin.htm",
+    "retrieved": "2026-12-23",
+    "pageStated": "Trains from Berlin to other European cities; \"2027 times & tickets\"",
+    "quote": "Comfortable German ICE trains link Berlin Hbf with Basel SBB every 2 hours between 04:30 and 16:30, with connections for cities all over Switzerland. Some of these continue to Bern, Interlaken Ost, Brig or Zurich. ... Berlin-Basel takes 7h20 centre to centre, Berlin to Bern 8h27, Berlin to Zurich 8h34, a chill-out journey with a good book and perhaps lunch in the restaurant car. ... Tip: In the search results, look for trains marked ICE with 0 changes if going to Basel, Zurich, Bern or Interlaken",
+    "hours": 7.33
+   },
+   "otherStatements": [],
+   "note": "Direct ICE trains Berlin Hbf-Basel SBB every 2 hours, 7 h 20 min centre to centre (Seat61's 2027 Berlin page). 7.8 h door to door, past the 7-hour threshold that leads by train, so the trip flies by default with the direct train offered beside the flight. The graph takes the direct link (7.3 h) over Berlin-Frankfurt 4.1 + a change + Frankfurt-Basel 3.0 = 7.85 h via Frankfurt (7.9 h); it also shortens Berlin-Interlaken from 10.6 h to 10.1 h, Berlin-Lucerne from 9.6 h to 9.1 h, Berlin-Lausanne from 11.0 h to 10.5 h and Berlin-Zermatt from 12.55 h to 12.0 h, all via Basel."
+  },
+  {
+   "from": "berlin",
+   "to": "bern",
+   "hours": 8.5,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/international-trains/trains-from-Berlin.htm",
+    "retrieved": "2026-12-23",
+    "pageStated": "Trains from Berlin to other European cities; \"2027 times & tickets\"",
+    "quote": "Some of these continue to Bern, Interlaken Ost, Brig or Zurich. ... Berlin-Basel takes 7h20 centre to centre, Berlin to Bern 8h27, Berlin to Zurich 8h34, a chill-out journey with a good book and perhaps lunch in the restaurant car. ... Tip: In the search results, look for trains marked ICE with 0 changes if going to Basel, Zurich, Bern or Interlaken",
+    "hours": 8.45
+   },
+   "otherStatements": [
+    {
+     "url": "https://en.wikivoyage.org/wiki/Berlin",
+     "revision": 5461771,
+     "revisionTime": "2026-12-16T15:55:23Z",
+     "retrieved": "2026-12-23",
+     "quote": "As of 2025, direct daytime trains serve Berlin from [[Amsterdam]], [[Paris]], [[Zurich|Zürich]], [[Interlaken]], [[Innsbruck]], [[Vienna]], [[Prague]], [[Bratislava]], [[Budapest]], [[Warsaw]], and [[Kraków]].",
+     "disagrees": false,
+     "note": "confirms a direct daytime train Berlin-Interlaken, which runs via Bern; Bern itself is not named and no duration is stated"
+    }
+   ],
+   "note": "Direct ICE trains with 0 changes, Berlin to Bern 8 h 27 min (Seat61's 2027 Berlin page). 9.0 h door to door, past the 7-hour threshold that leads by train, so the trip flies by default with the direct train offered beside the flight. The graph takes the direct link (8.5 h) over Berlin-Frankfurt 4.1 + a change + Frankfurt-Basel 3.0 + a change + Basel-Bern 0.9 = 9.5 h via Frankfurt and Basel; with the new Berlin-Basel link the route via Basel is 7.3 + 0.75 + 0.9 = 8.95 h (9.0 h), still with a change; the new link also shortens Berlin-Geneva from 11.75 h to 11.2 h via Bern."
+  },
+  {
+   "from": "copenhagen",
+   "to": "prague",
+   "hours": 11.2,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/international-trains/trains-from-Copenhagen.htm",
+    "retrieved": "2026-12-23",
+    "pageStated": "Trains from Copenhagen to other European cities; information current for 2027",
+    "quote": "Two direct ComfortJet trains link Copenhagen & Prague every day: Leave Copenhagen at 06:13, arriving Prague Hlavni 17:25. Leave Copenhagen at 10:13, arriving Prague Hlavni 21:25.",
+    "hours": 11.2,
+    "derived": true,
+    "derivation": "Not a stated total: worked out from the timetable rows. Copenhagen 06:13 to Prague Hlavni 17:25 is 11 h 12 min; the 10:13 to 21:25 train is also 11 h 12 min."
+   },
+   "otherStatements": [
+    {
+     "url": "https://www.seat61.com/international-trains/trains-from-Berlin.htm",
+     "retrieved": "2026-12-23",
+     "pageStated": "Trains from Berlin to other European cities; \"2027 times & tickets\"",
+     "quote": "These swish Czech ComfortJet trains started running from 14 June 2026, they are en route from Prague to Copenhagen with restaurant car, power sockets at all seats & free WiFi.",
+     "disagrees": false,
+     "note": "confirms a direct ComfortJet train Prague-Copenhagen since June 2026; no duration stated"
+    }
+   ],
+   "note": "Two direct ComfortJet trains daily, Copenhagen 06:13 to Prague Hlavni 17:25 and 10:13 to 21:25, 11 h 12 min each (Seat61's 2027 Copenhagen page; the direct trains run twice a day since June 2026). 11.7 h door to door, inside the 12-hour train limit but past the 7-hour threshold that leads by train, so the trip flies by default with the direct train offered beside the flight. The graph takes the direct link (11.2 h) over Copenhagen-Hamburg 4.8 + a change + Hamburg-Prague 5.7 = 11.25 h via Hamburg and Copenhagen-Berlin 7.1 + a change + Berlin-Prague 4.3 = 12.15 h (12.2 h) via Berlin (12.4 h via Hamburg or Berlin before this round)."
+  },
+  {
+   "from": "hamburg",
+   "to": "prague",
+   "hours": 5.7,
+   "status": "matches",
+   "source": {
+    "url": "https://www.seat61.com/international-trains/trains-from-Hamburg.htm",
+    "retrieved": "2026-12-23",
+    "pageStated": "Trains from Hamburg to other European cities; information current for 2027",
+    "quote": "Direct ComfortJet trains link Hamburg & Prague: Leave Hamburg Hbf 05:34, arriving Prague Hlavni 11:25. Leave Hamburg Hbf 07:33, arriving Prague Hlavni 13:25. Leave Hamburg Hbf 09:34, arriving Prague Holesovice 15:15. Leave Hamburg Hbf 11:33, arriving Prague Hlavni 17:25. Leave Hamburg Hbf 13:32, arriving Prague Holesovice 19:15. Leave Hamburg Hbf 15:33, arriving Prague Hlavni 21:25. Leave Hamburg Hbf 17:33, arriving Prague Hlavni 23:31.",
+    "hours": 5.68,
+    "derived": true,
+    "derivation": "Not a stated total: worked out from the timetable rows. Hamburg Hbf 09:34 to Prague Holesovice 15:15 is 5 h 41 min, the fastest of the direct trains; to Prague Hlavni the fastest is 05:34 to 11:25, 5 h 51 min."
+   },
+   "otherStatements": [
+    {
+     "url": "https://www.seat61.com/international-trains/trains-from-Copenhagen.htm",
+     "retrieved": "2026-12-23",
+     "pageStated": "Trains from Copenhagen to other European cities; information current for 2027",
+     "quote": "Leave Hamburg Hbf at 07:33, arriving Prague Hlavni 13:25. Leave Hamburg Hbf at 09:34, arriving Prague Holesovice 15:15. Leave Hamburg Hbf at 11:33, arriving Prague Hlavni 17:25.",
+     "hours": 5.87,
+     "derived": true,
+     "derivation": "Hamburg Hbf 09:34 to Prague Holesovice 15:15 is 5 h 41 min; the Hlavni trains are 5 h 52 min.",
+     "disagrees": false,
+     "note": "the same operator timetable rows repeated on Seat61's Copenhagen page"
+    }
+   ],
+   "note": "Direct ComfortJet trains Hamburg Hbf-Prague: 09:34 to Prague Holesovice 15:15 (5 h 41 min) is the fastest, and 05:34 to Prague Hlavni 11:25 (5 h 51 min) the fastest to the main station; both stations are Prague (Holesovice is about 3 km north of the centre). Hamburg is a hub on the graph, not a destination (as Frankfurt is). 6.2 h door to door, inside the 7-hour threshold that leads by train, with the flight offered beside it. The graph takes the direct link (5.7 h) over Hamburg-Berlin 1.8 + a change + Berlin-Prague 4.3 = 6.85 h via Berlin (6.9 h)."
   }
  ]
 }

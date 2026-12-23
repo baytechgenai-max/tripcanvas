@@ -231,7 +231,7 @@ been recorded in a real host yet. [MP4](docs/screenshots/demo-clip.mp4); remake 
 
 
 The travel side is honest about its size: 195 cities and 2738 sights, of which 2721 are checked
-against a source, and all 140 of its train connections timed from a published journey time; the
+against a source, and all 145 of its train connections timed from a published journey time; the
 rest are estimates (see [About the data](#about-the-data)).
 
 ### Why plan a trip with it
@@ -590,7 +590,7 @@ Be aware of what this dataset is:
 - Port Moresby (Papua New Guinea), Apia (Samoa) and Antananarivo (Madagascar), the first cities of their countries, were added on 2026-12-23 ([data/sources/](data/sources/2026-12-23-r26-cities-next2.json), [log](logs/2026-12-23-r26-cities-next2.md)): 15 sights each; their centres come from Wikidata P625 and every sight's coordinates from its OpenStreetMap object (Overpass API), their climate from Open-Meteo ERA5, and their daily costs are anchor-city tiers scaled by the World Bank 2024 price level (Port Moresby from Suva at 1.726, Apia from Suva at 1.681, Antananarivo from Port Louis at 0.644); 13 of the 45 sight prices are estimates and 32 are free public places.
 - Tegucigalpa (Honduras), Yaoundé (Cameroon) and Dili (Timor-Leste), the first cities of their countries, were added on 2026-12-23 ([data/sources/](data/sources/2026-12-23-r27-cities-next3.json), [log](logs/2026-12-23-r27-cities-next3.md)): 15 sights each; their centres come from Wikidata P625 and every sight's coordinates from its OpenStreetMap object (Overpass API), their climate from Open-Meteo ERA5, and their daily costs are anchor-city tiers scaled by the World Bank 2024 price level (Tegucigalpa from San Salvador at 1.040, Yaoundé from Accra at 1.029, Dili from Bali at 1.415); 14 of the 45 sight prices are estimates and 31 are free public places.
 - Lomé (Togo), Malé (Maldives) and Castries (Saint Lucia), the first cities of their countries, were added on 2026-12-23 ([data/sources/](data/sources/2026-12-23-r28-cities-next4.json), [log](logs/2026-12-23-r28-cities-next4.md)): 15 sights each; their centres come from Wikidata P625 and every sight's coordinates from its OpenStreetMap object (Overpass API), their climate from Open-Meteo ERA5, and their daily costs are anchor-city tiers scaled by the World Bank 2024 price level (Lomé from Accra at 1.106, Malé from Kandy at 2.121, Castries from Port of Spain at 1.028); 14 of the 45 sight prices are estimates and 31 are free public places.
-- Train times come from a small graph of direct services. All 140 of its links take the fastest
+- Train times come from a small graph of direct services. All 145 of its links take the fastest
   regular service's time from a published source (Wikivoyage, Wikipedia or Seat61, at a recorded
   page revision or date, or, for the Swiss links no guide times, the official Swiss timetable
   for a weekday in 2027, for Taiwan and Hong Kong the English Wikivoyage pages and Seat61, for
@@ -598,9 +598,11 @@ Be aware of what this dataset is:
   for Morocco (Casablanca, Rabat, Fez and Marrakech) English Wikipedia and Wikivoyage, and for
   Vietnam (Hanoi, Hue, Hoi An and Ho Chi Minh City) Seat61's 2027 timetable and English Wikivoyage,
   for Europe's five r26 direct links (Berlin-Vienna, Frankfurt-Vienna, Berlin-Budapest,
-  Florence-Naples, Seville-Valencia) English Wikivoyage and Wikipedia, and for the r27 links
+  Florence-Naples, Seville-Valencia) English Wikivoyage and Wikipedia, for the r27 links
   (Tokyo-Hiroshima, Kyoto-Hiroshima, Milan-Naples, Venice-Naples, Berlin-Paris) Wikivoyage,
-  Seat61's 2027 timetables and the operators Italo and Trenitalia:
+  Seat61's 2027 timetables and the operators Italo and Trenitalia, and for the r28 links
+  (Berlin-Copenhagen, Berlin-Basel, Berlin-Bern, Copenhagen-Prague, Hamburg-Prague) Seat61's 2027
+  Berlin, Hamburg and Copenhagen pages:
   [data/sources/](data/sources/2026-12-21-rail.json)); Madrid-Lisbon has no
   through train, so it is a rail trip with changes via Badajoz. A guide or an encyclopedia is not an operator's timetable: the times are good
   enough to choose between a train and a flight, not to catch a train.

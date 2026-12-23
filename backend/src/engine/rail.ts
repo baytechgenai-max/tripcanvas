@@ -53,7 +53,16 @@
 // direct ICE 3 at 07:05-14:50, 7 h 45 min, on Seat61's 2027 Berlin page). Each replaces a slower route
 // with a change (Tokyo-Hiroshima was 4.6 h via Osaka, Kyoto-Hiroshima 2.6 h via Osaka, Milan-Naples
 // 5.0 h via Rome, Venice-Naples 5.6 h via Rome, Berlin-Paris 8.7 h via Frankfurt). Berlin-Zurich's direct
-// ICE is 8 h 34 min, slower than the graph's 8.3 h via Munich, so it is not carried. A travel guide or an
+// ICE is 8 h 34 min, slower than the graph's 8.3 h via Munich, so it is not carried. Five more came on
+// 2026-12-23 (r28), from Seat61's 2027 Berlin, Hamburg and Copenhagen pages: Berlin-Copenhagen 7.1 h
+// (direct ComfortJet, 7 h 08 min), Berlin-Basel 7.3 h (direct ICE, 7 h 20 min), Berlin-Bern 8.5 h (direct
+// ICE, 8 h 27 min), Copenhagen-Prague 11.2 h (direct ComfortJet, 11 h 12 min) and Hamburg-Prague 5.7 h
+// (direct ComfortJet, Hamburg Hbf 09:34 to Prague Holesovice 15:15, 5 h 41 min; Hamburg is a hub). Each replaces
+// a slower route with a change (Berlin-Copenhagen was 7.35 h via Hamburg, Berlin-Basel 7.85 h via Frankfurt,
+// Berlin-Bern 9.5 h via Frankfurt and Basel, Copenhagen-Prague 12.4 h via Hamburg or Berlin, Hamburg-Prague
+// 6.85 h via Berlin), and Berlin-Basel and Berlin-Bern shorten Berlin-Interlaken 10.6 -> 10.05 h and
+// Berlin-Lucerne 9.6 -> 9.1 h. Hamburg-Stockholm's direct Snalltaget day train (11 h 29 min) is slower than
+// the graph's 10.55 h via Copenhagen, so it is not carried. A travel guide or an
 // encyclopedia is not an operator timetable and some statements are years old, so read a sourced
 // time as "agrees with a citable statement", not as today's timetable. Change a link only with a
 // source, and update the record (backend/test/rail.test.ts holds the two in step; see
@@ -348,6 +357,12 @@ export const RAIL_LINKS: ReadonlyArray<readonly [string, string, number]> = [
   ['milan', 'naples', 4.1], // direct Frecciarossa/Italo, 4 h 08 min (Italo); Trenitalia "from 4 h 20 minutes"
   ['venice', 'naples', 5], // direct Frecciarossa/Italo, 4 h 59 min (Italo)
   ['berlin', 'paris', 7.8], // direct ICE 3, Berlin Hbf 07:05 -> Paris Gare de l'Est 14:50, 7 h 45 min (Seat61, 2027)
+  // Europe (r28): direct services from Seat61's 2027 Berlin, Hamburg and Copenhagen pages (retrieved 2026-12-23)
+  ['berlin', 'copenhagen', 7.1], // direct ComfortJet, Copenhagen 06:13 -> Berlin Hbf 13:21, 7 h 08 min (Seat61, Copenhagen)
+  ['berlin', 'basel', 7.3], // direct ICE every 2 h, Berlin-Basel 7 h 20 min centre to centre (Seat61, Berlin)
+  ['berlin', 'bern', 8.5], // direct ICE with 0 changes, Berlin-Bern 8 h 27 min (Seat61, Berlin)
+  ['copenhagen', 'prague', 11.2], // direct ComfortJet, Copenhagen 06:13 -> Prague Hlavni 17:25, 11 h 12 min (Seat61, Copenhagen)
+  ['hamburg', 'prague', 5.7], // direct ComfortJet, Hamburg Hbf 09:34 -> Prague Holesovice 15:15, 5 h 41 min (Seat61, Hamburg)
 ];
 
 /**

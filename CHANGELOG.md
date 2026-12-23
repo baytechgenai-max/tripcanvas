@@ -103,8 +103,8 @@ First version.
   timetables, and Madrid-Lisbon is a rail trip with changes via Badajoz, not a through train). The record, with each URL, page
   revision and quote, is `data/sources/2026-12-21-rail.json`, and a test holds the graph to it
   (see `data/SCHEMA.md`, "Rail timetable").
-- Every tool result labels what is unverified: its text ends with "2721 of 2738 sights and 140 of
-  140 train connections are checked against a published source; the rest are unverified
+- Every tool result labels what is unverified: its text ends with "2721 of 2738 sights and 145 of
+  145 train connections are checked against a published source; the rest are unverified
   estimates", the Markdown export ends with the same note, and `structuredContent.dataQuality`
   carries `estimates`, `verifiedSights`, `totalSights`, `railLinksVerified`, `railLinksTotal` and
   `railTimesVerified`. A trip result (`plan_trip`, `export_trip`) also carries `trainTimes:
