@@ -1,336 +1,336 @@
 [
- {
-  "id": "tegucigalpa",
-  "name": "Tegucigalpa",
-  "aliases": [
-   "Honduras",
-   "Tegus"
-  ],
-  "country": "Honduras",
-  "countryCode": "HN",
-  "region": "americas",
-  "lat": 14.1058,
-  "lon": -87.2047,
-  "timezone": "America/Tegucigalpa",
-  "currency": "HNL",
-  "languages": [
-   "Spanish"
-  ],
-  "airport": "TGU",
-  "tagline": "Honduras's hill capital: colonial churches, national museums and pine-clad peaks.",
-  "tags": [
-   "city",
-   "culture",
-   "history",
-   "architecture",
-   "food",
-   "nature"
-  ],
-  "bestMonths": [
-   1,
-   2,
-   3,
-   4,
-   11,
-   12
-  ],
-  "climate": {
-   "avgHighC": [
-    26,
-    28,
-    30,
-    32,
-    30,
-    28,
-    28,
-    28,
-    28,
-    27,
-    25,
-    25
-   ],
-   "rainyDays": [
-    11,
-    7,
-    6,
-    9,
-    18,
-    26,
-    22,
-    24,
-    26,
-    25,
-    18,
-    12
-   ]
-  },
-  "dailyCostUSD": {
-   "budget": {
-    "stay": 46,
-    "food": 20,
-    "transport": 5,
-    "activities": 14
-   },
-   "mid": {
-    "stay": 146,
-    "food": 53,
-    "transport": 14,
-    "activities": 41
-   },
-   "luxury": {
-    "stay": 528,
-    "food": 146,
-    "transport": 46,
-    "activities": 106
-   }
-  },
-  "minDays": 2,
-  "idealDays": 4,
-  "tips": [
-   "The historic centre is compact and walkable by day; take a taxi or ride-hailing app after dark and to the hillside sights.",
-   "November to April is the dry season; afternoons in March and April can be hot, so plan museums and churches for midday.",
-   "The Museo para la Identidad Nacional and the Galería Nacional de Arte are the best introductions to Honduran history and art.",
-   "Carry small lempira notes for markets and small museums, and keep valuables out of sight in crowded markets."
-  ],
-  "pois": [
-   {
-    "id": "tegucigalpa-catedral-de-san-miguel-arcangel",
-    "name": "Catedral de San Miguel Arcángel",
-    "lat": 14.1055,
-    "lon": -87.2042,
-    "category": "landmark",
-    "durationHours": 0.5,
-    "costUSD": 0,
-    "bestTime": "morning",
-    "tags": [
-     "architecture",
-     "history"
+  {
+    "id": "tegucigalpa",
+    "name": "Tegucigalpa",
+    "aliases": [
+      "Honduras",
+      "Tegus"
     ],
-    "neighborhood": "Centro Histórico",
-    "blurb": "Tegucigalpa's baroque cathedral on Parque Central, the seat of the Archdiocese of Tegucigalpa."
-   },
-   {
-    "id": "tegucigalpa-museo-para-la-identidad-nacional",
-    "name": "Museo para la Identidad Nacional",
-    "lat": 14.1068,
-    "lon": -87.2081,
-    "category": "museum",
-    "durationHours": 2,
-    "costUSD": 3,
-    "bestTime": "morning",
-    "tags": [
-     "history",
-     "culture",
-     "art"
+    "country": "Honduras",
+    "countryCode": "HN",
+    "region": "americas",
+    "lat": 14.1058,
+    "lon": -87.2047,
+    "timezone": "America/Tegucigalpa",
+    "currency": "HNL",
+    "languages": [
+      "Spanish"
     ],
-    "neighborhood": "Centro Histórico",
-    "blurb": "National identity museum in the old Palacio de los Ministerios, walking visitors through Honduran history and art."
-   },
-   {
-    "id": "tegucigalpa-museo-del-hombre-hondureno",
-    "name": "Museo del Hombre Hondureño",
-    "lat": 14.1052,
-    "lon": -87.2023,
-    "category": "museum",
-    "durationHours": 1.5,
-    "costUSD": 2,
-    "bestTime": "morning",
+    "airport": "TGU",
+    "tagline": "Honduras's hill capital: colonial churches, national museums and pine-clad peaks.",
     "tags": [
-     "history",
-     "culture"
+      "city",
+      "culture",
+      "history",
+      "architecture",
+      "food",
+      "nature"
     ],
-    "neighborhood": "Centro Histórico",
-    "blurb": "Anthropology and history museum in the historic centre, tracing the peoples and cultures of Honduras."
-   },
-   {
-    "id": "tegucigalpa-galeria-nacional-de-arte",
-    "name": "Galería Nacional de Arte",
-    "lat": 14.1041,
-    "lon": -87.2045,
-    "category": "museum",
-    "durationHours": 1.5,
-    "costUSD": 2,
-    "bestTime": "morning",
-    "tags": [
-     "art",
-     "culture"
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      11,
+      12
     ],
-    "neighborhood": "Centro Histórico",
-    "blurb": "Honduras's national art gallery, in a restored building on Avenida La Merced."
-   },
-   {
-    "id": "tegucigalpa-museo-historico-de-la-republica",
-    "name": "Museo Histórico de la República",
-    "lat": 14.104,
-    "lon": -87.206,
-    "category": "museum",
-    "durationHours": 1.5,
-    "costUSD": 2,
-    "bestTime": "morning",
-    "tags": [
-     "history",
-     "architecture"
+    "climate": {
+      "avgHighC": [
+        26,
+        28,
+        30,
+        32,
+        30,
+        28,
+        28,
+        28,
+        28,
+        27,
+        25,
+        25
+      ],
+      "rainyDays": [
+        11,
+        7,
+        6,
+        9,
+        18,
+        26,
+        22,
+        24,
+        26,
+        25,
+        18,
+        12
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 46,
+        "food": 20,
+        "transport": 5,
+        "activities": 14
+      },
+      "mid": {
+        "stay": 146,
+        "food": 53,
+        "transport": 14,
+        "activities": 41
+      },
+      "luxury": {
+        "stay": 528,
+        "food": 146,
+        "transport": 46,
+        "activities": 106
+      }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "tips": [
+      "The historic centre is compact and walkable by day; take a taxi or ride-hailing app after dark and to the hillside sights.",
+      "November to April is the dry season; afternoons in March and April can be hot, so plan museums and churches for midday.",
+      "The Museo para la Identidad Nacional and the Galería Nacional de Arte are the best introductions to Honduran history and art.",
+      "Carry small lempira notes for markets and small museums, and keep valuables out of sight in crowded markets."
     ],
-    "neighborhood": "Centro Histórico",
-    "blurb": "Honduran history museum in the old presidential palace on Paseo Marco Aurelio Soto."
-   },
-   {
-    "id": "tegucigalpa-chiminike-museo-de-los-ninos",
-    "name": "Chiminike - Museo de los Niños",
-    "lat": 14.0716,
-    "lon": -87.2029,
-    "category": "museum",
-    "durationHours": 2,
-    "costUSD": 5,
-    "bestTime": "morning",
-    "tags": [
-     "family"
-    ],
-    "neighborhood": "Bulevar Fuerzas Armadas",
-    "blurb": "Hands-on children's museum with interactive science and culture exhibits on Bulevar Fuerzas Armadas."
-   },
-   {
-    "id": "tegucigalpa-basilica-de-nuestra-senora-de-suyapa",
-    "name": "Basílica de Nuestra Señora de Suyapa",
-    "lat": 14.0804,
-    "lon": -87.1573,
-    "category": "landmark",
-    "durationHours": 0.5,
-    "costUSD": 0,
-    "bestTime": "morning",
-    "tags": [
-     "architecture",
-     "history"
-    ],
-    "neighborhood": "Suyapa",
-    "blurb": "Minor basilica on Bulevar Suyapa that houses Honduras's patron saint, the Virgin of Suyapa."
-   },
-   {
-    "id": "tegucigalpa-iglesia-de-santa-maria-de-los-dolores",
-    "name": "Iglesia de Santa María de los Dolores",
-    "lat": 14.1082,
-    "lon": -87.2065,
-    "category": "landmark",
-    "durationHours": 0.5,
-    "costUSD": 0,
-    "bestTime": "morning",
-    "tags": [
-     "architecture",
-     "history"
-    ],
-    "neighborhood": "Centro Histórico",
-    "blurb": "Catholic church in the northern part of the historic centre, close to Parque Herrera."
-   },
-   {
-    "id": "tegucigalpa-iglesia-de-la-merced",
-    "name": "Iglesia de La Merced",
-    "lat": 14.1043,
-    "lon": -87.2045,
-    "category": "landmark",
-    "durationHours": 0.5,
-    "costUSD": 0,
-    "bestTime": "morning",
-    "tags": [
-     "architecture"
-    ],
-    "neighborhood": "Centro Histórico",
-    "blurb": "Colonial-era Catholic church on Avenida La Merced, beside the small Parque La Merced."
-   },
-   {
-    "id": "tegucigalpa-parque-la-leona",
-    "name": "Parque La Leona",
-    "lat": 14.1087,
-    "lon": -87.203,
-    "category": "nature",
-    "durationHours": 0.5,
-    "costUSD": 0,
-    "bestTime": "afternoon",
-    "tags": [
-     "city",
-     "family"
-    ],
-    "neighborhood": "Centro Histórico",
-    "blurb": "Shady city park on the edge of the historic centre, a quiet stop between the museums."
-   },
-   {
-    "id": "tegucigalpa-parque-espana",
-    "name": "Parque España",
-    "lat": 14.0949,
-    "lon": -87.1829,
-    "category": "nature",
-    "durationHours": 1,
-    "costUSD": 0,
-    "bestTime": "afternoon",
-    "tags": [
-     "family",
-     "city"
-    ],
-    "neighborhood": "Calle Eucarina",
-    "blurb": "Leafy neighbourhood park off Calle Eucarina, with lawns and play areas popular with local families."
-   },
-   {
-    "id": "tegucigalpa-cristo-del-picacho",
-    "name": "Cristo del Picacho",
-    "lat": 14.1187,
-    "lon": -87.1978,
-    "category": "viewpoint",
-    "durationHours": 1,
-    "costUSD": 0,
-    "bestTime": "any",
-    "tags": [
-     "photography",
-     "city"
-    ],
-    "neighborhood": "El Picacho",
-    "blurb": "Hilltop monument of Christ overlooking the capital from El Picacho, a landmark visible from much of the city."
-   },
-   {
-    "id": "tegucigalpa-mirador-cerro-el-picacho",
-    "name": "Mirador Cerro el Picacho",
-    "lat": 14.1206,
-    "lon": -87.1912,
-    "category": "viewpoint",
-    "durationHours": 0.5,
-    "costUSD": 0,
-    "bestTime": "afternoon",
-    "tags": [
-     "photography"
-    ],
-    "neighborhood": "El Picacho",
-    "blurb": "Lookout on the slopes of Cerro El Picacho with wide views over Tegucigalpa and its surrounding hills."
-   },
-   {
-    "id": "tegucigalpa-zoologico-rosy-walther",
-    "name": "Zoológico Rosy Walther",
-    "lat": 14.1225,
-    "lon": -87.1897,
-    "category": "nature",
-    "durationHours": 1.5,
-    "costUSD": 1,
-    "bestTime": "morning",
-    "tags": [
-     "wildlife",
-     "family"
-    ],
-    "neighborhood": "El Picacho",
-    "blurb": "Small zoo on Cerro El Picacho with native Honduran wildlife, birds and a walk through pine forest."
-   },
-   {
-    "id": "tegucigalpa-mercado-san-isidro",
-    "name": "Mercado San Isidro",
-    "lat": 14.1019,
-    "lon": -87.2091,
-    "category": "market",
-    "durationHours": 1,
-    "costUSD": 0,
-    "bestTime": "morning",
-    "tags": [
-     "food",
-     "shopping"
-    ],
-    "neighborhood": "Comayagüela",
-    "blurb": "Busy covered market in Comayagüela selling produce, meat and everyday goods across the river from the centre."
-   }
-  ]
- }
+    "pois": [
+      {
+        "id": "tegucigalpa-catedral-de-san-miguel-arcangel",
+        "name": "Catedral de San Miguel Arcángel",
+        "lat": 14.1055,
+        "lon": -87.2042,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Centro Histórico",
+        "blurb": "Tegucigalpa's baroque cathedral on Parque Central, the seat of the Archdiocese of Tegucigalpa."
+      },
+      {
+        "id": "tegucigalpa-museo-para-la-identidad-nacional",
+        "name": "Museo para la Identidad Nacional",
+        "lat": 14.1068,
+        "lon": -87.2081,
+        "category": "museum",
+        "durationHours": 2,
+        "costUSD": 3,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture",
+          "art"
+        ],
+        "neighborhood": "Centro Histórico",
+        "blurb": "National identity museum in the old Palacio de los Ministerios, walking visitors through Honduran history and art."
+      },
+      {
+        "id": "tegucigalpa-museo-del-hombre-hondureno",
+        "name": "Museo del Hombre Hondureño",
+        "lat": 14.1052,
+        "lon": -87.2023,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Centro Histórico",
+        "blurb": "Anthropology and history museum in the historic centre, tracing the peoples and cultures of Honduras."
+      },
+      {
+        "id": "tegucigalpa-galeria-nacional-de-arte",
+        "name": "Galería Nacional de Arte",
+        "lat": 14.1041,
+        "lon": -87.2045,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "art",
+          "culture"
+        ],
+        "neighborhood": "Centro Histórico",
+        "blurb": "Honduras's national art gallery, in a restored building on Avenida La Merced."
+      },
+      {
+        "id": "tegucigalpa-museo-historico-de-la-republica",
+        "name": "Museo Histórico de la República",
+        "lat": 14.104,
+        "lon": -87.206,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Centro Histórico",
+        "blurb": "Honduran history museum in the old presidential palace on Paseo Marco Aurelio Soto."
+      },
+      {
+        "id": "tegucigalpa-chiminike-museo-de-los-ninos",
+        "name": "Chiminike - Museo de los Niños",
+        "lat": 14.0716,
+        "lon": -87.2029,
+        "category": "museum",
+        "durationHours": 2,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "family"
+        ],
+        "neighborhood": "Bulevar Fuerzas Armadas",
+        "blurb": "Hands-on children's museum with interactive science and culture exhibits on Bulevar Fuerzas Armadas."
+      },
+      {
+        "id": "tegucigalpa-basilica-de-nuestra-senora-de-suyapa",
+        "name": "Basílica de Nuestra Señora de Suyapa",
+        "lat": 14.0804,
+        "lon": -87.1573,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Suyapa",
+        "blurb": "Minor basilica on Bulevar Suyapa that houses Honduras's patron saint, the Virgin of Suyapa."
+      },
+      {
+        "id": "tegucigalpa-iglesia-de-santa-maria-de-los-dolores",
+        "name": "Iglesia de Santa María de los Dolores",
+        "lat": 14.1082,
+        "lon": -87.2065,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Centro Histórico",
+        "blurb": "Catholic church in the northern part of the historic centre, close to Parque Herrera."
+      },
+      {
+        "id": "tegucigalpa-iglesia-de-la-merced",
+        "name": "Iglesia de La Merced",
+        "lat": 14.1043,
+        "lon": -87.2045,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture"
+        ],
+        "neighborhood": "Centro Histórico",
+        "blurb": "Colonial-era Catholic church on Avenida La Merced, beside the small Parque La Merced."
+      },
+      {
+        "id": "tegucigalpa-parque-la-leona",
+        "name": "Parque La Leona",
+        "lat": 14.1087,
+        "lon": -87.203,
+        "category": "nature",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "city",
+          "family"
+        ],
+        "neighborhood": "Centro Histórico",
+        "blurb": "Shady city park on the edge of the historic centre, a quiet stop between the museums."
+      },
+      {
+        "id": "tegucigalpa-parque-espana",
+        "name": "Parque España",
+        "lat": 14.0949,
+        "lon": -87.1829,
+        "category": "nature",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "family",
+          "city"
+        ],
+        "neighborhood": "Calle Eucarina",
+        "blurb": "Leafy neighbourhood park off Calle Eucarina, with lawns and play areas popular with local families."
+      },
+      {
+        "id": "tegucigalpa-cristo-del-picacho",
+        "name": "Cristo del Picacho",
+        "lat": 14.1187,
+        "lon": -87.1978,
+        "category": "viewpoint",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "photography",
+          "city"
+        ],
+        "neighborhood": "El Picacho",
+        "blurb": "Hilltop monument of Christ overlooking the capital from El Picacho, a landmark visible from much of the city."
+      },
+      {
+        "id": "tegucigalpa-mirador-cerro-el-picacho",
+        "name": "Mirador Cerro el Picacho",
+        "lat": 14.1206,
+        "lon": -87.1912,
+        "category": "viewpoint",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "photography"
+        ],
+        "neighborhood": "El Picacho",
+        "blurb": "Lookout on the slopes of Cerro El Picacho with wide views over Tegucigalpa and its surrounding hills."
+      },
+      {
+        "id": "tegucigalpa-zoologico-rosy-walther",
+        "name": "Zoológico Rosy Walther",
+        "lat": 14.1225,
+        "lon": -87.1897,
+        "category": "nature",
+        "durationHours": 1.5,
+        "costUSD": 1,
+        "bestTime": "morning",
+        "tags": [
+          "wildlife",
+          "family"
+        ],
+        "neighborhood": "El Picacho",
+        "blurb": "Small zoo on Cerro El Picacho with native Honduran wildlife, birds and a walk through pine forest."
+      },
+      {
+        "id": "tegucigalpa-mercado-san-isidro",
+        "name": "Mercado San Isidro",
+        "lat": 14.1019,
+        "lon": -87.2091,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "shopping"
+        ],
+        "neighborhood": "Comayagüela",
+        "blurb": "Busy covered market in Comayagüela selling produce, meat and everyday goods across the river from the centre."
+      }
+    ]
+  }
 ]

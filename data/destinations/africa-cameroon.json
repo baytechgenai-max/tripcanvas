@@ -1,334 +1,334 @@
 [
- {
-  "id": "yaounde",
-  "name": "Yaoundé",
-  "aliases": [
-   "Cameroon",
-   "Yaounde"
-  ],
-  "country": "Cameroon",
-  "countryCode": "CM",
-  "region": "africa",
-  "lat": 3.8578,
-  "lon": 11.5181,
-  "timezone": "Africa/Douala",
-  "currency": "XAF",
-  "languages": [
-   "French",
-   "English"
-  ],
-  "airport": "NSI",
-  "tagline": "Cameroon's green capital: monuments, markets and museums on seven hills.",
-  "tags": [
-   "city",
-   "culture",
-   "history",
-   "architecture",
-   "food",
-   "nature"
-  ],
-  "bestMonths": [
-   1,
-   2,
-   3,
-   12
-  ],
-  "climate": {
-   "avgHighC": [
-    30,
-    31,
-    30,
-    29,
-    28,
-    27,
-    27,
-    27,
-    27,
-    27,
-    27,
-    29
-   ],
-   "rainyDays": [
-    5,
-    8,
-    19,
-    23,
-    25,
-    26,
-    24,
-    25,
-    28,
-    29,
-    20,
-    7
-   ]
-  },
-  "dailyCostUSD": {
-   "budget": {
-    "stay": 48,
-    "food": 21,
-    "transport": 8,
-    "activities": 21
-   },
-   "mid": {
-    "stay": 149,
-    "food": 48,
-    "transport": 27,
-    "activities": 55
-   },
-   "luxury": {
-    "stay": 608,
-    "food": 135,
-    "transport": 81,
-    "activities": 135
-   }
-  },
-  "minDays": 2,
-  "idealDays": 3,
-  "tips": [
-   "The city spreads over seven hills: agree taxi fares before setting off, or use a ride-hailing app for longer hops.",
-   "December to February is the driest stretch; the long rains run from April to October, so carry a rain jacket year-round.",
-   "Markets such as Marché Mokolo and Marché Central are busiest in the morning; ask before photographing vendors.",
-   "Keep valuables out of sight and avoid walking after dark; ask your hotel which neighbourhoods are safe to explore."
-  ],
-  "pois": [
-   {
-    "id": "yaounde-reunification-monument",
-    "name": "Reunification Monument",
-    "lat": 3.8525,
-    "lon": 11.5134,
-    "category": "landmark",
-    "durationHours": 0.5,
-    "costUSD": 0,
-    "bestTime": "morning",
-    "tags": [
-     "history",
-     "architecture"
+  {
+    "id": "yaounde",
+    "name": "Yaoundé",
+    "aliases": [
+      "Cameroon",
+      "Yaounde"
     ],
-    "neighborhood": "Centre",
-    "blurb": "Concrete monument at the Place de la Réunification, built to mark the union of French and British Cameroon."
-   },
-   {
-    "id": "yaounde-musee-national",
-    "name": "Musée National",
-    "lat": 3.8605,
-    "lon": 11.5156,
-    "category": "museum",
-    "durationHours": 2,
-    "costUSD": 3,
-    "bestTime": "morning",
-    "tags": [
-     "history",
-     "culture"
+    "country": "Cameroon",
+    "countryCode": "CM",
+    "region": "africa",
+    "lat": 3.8578,
+    "lon": 11.5181,
+    "timezone": "Africa/Douala",
+    "currency": "XAF",
+    "languages": [
+      "French",
+      "English"
     ],
-    "neighborhood": "Centre",
-    "blurb": "National museum in the former presidential palace, with Cameroonian art, archaeology and ethnography."
-   },
-   {
-    "id": "yaounde-blackitude-museum",
-    "name": "Blackitude Museum",
-    "lat": 3.8643,
-    "lon": 11.5184,
-    "category": "museum",
-    "durationHours": 1,
-    "costUSD": 2,
-    "bestTime": "morning",
+    "airport": "NSI",
+    "tagline": "Cameroon's green capital: monuments, markets and museums on seven hills.",
     "tags": [
-     "art",
-     "culture"
+      "city",
+      "culture",
+      "history",
+      "architecture",
+      "food",
+      "nature"
     ],
-    "neighborhood": "Centre",
-    "blurb": "Private museum of Cameroonian art and royal court objects, in central Yaoundé."
-   },
-   {
-    "id": "yaounde-musee-ethnographique",
-    "name": "Musée Ethnographique et d'Histoire des Peuples de la Forêt d'Afrique Centrale",
-    "lat": 3.8713,
-    "lon": 11.5236,
-    "category": "museum",
-    "durationHours": 1.5,
-    "costUSD": 2,
-    "bestTime": "morning",
-    "tags": [
-     "culture",
-     "history"
+    "bestMonths": [
+      1,
+      2,
+      3,
+      12
     ],
-    "neighborhood": "Centre",
-    "blurb": "Ethnography museum of the forest peoples of Central Africa, with masks, tools and a library."
-   },
-   {
-    "id": "yaounde-mvog-betsi-zoo",
-    "name": "Mvog-Betsi Zoo-Botanical Garden",
-    "lat": 3.8649,
-    "lon": 11.4872,
-    "category": "nature",
-    "durationHours": 1.5,
-    "costUSD": 1,
-    "bestTime": "morning",
-    "tags": [
-     "wildlife",
-     "family"
+    "climate": {
+      "avgHighC": [
+        30,
+        31,
+        30,
+        29,
+        28,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        29
+      ],
+      "rainyDays": [
+        5,
+        8,
+        19,
+        23,
+        25,
+        26,
+        24,
+        25,
+        28,
+        29,
+        20,
+        7
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 48,
+        "food": 21,
+        "transport": 8,
+        "activities": 21
+      },
+      "mid": {
+        "stay": 149,
+        "food": 48,
+        "transport": 27,
+        "activities": 55
+      },
+      "luxury": {
+        "stay": 608,
+        "food": 135,
+        "transport": 81,
+        "activities": 135
+      }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "tips": [
+      "The city spreads over seven hills: agree taxi fares before setting off, or use a ride-hailing app for longer hops.",
+      "December to February is the driest stretch; the long rains run from April to October, so carry a rain jacket year-round.",
+      "Markets such as Marché Mokolo and Marché Central are busiest in the morning; ask before photographing vendors.",
+      "Keep valuables out of sight and avoid walking after dark; ask your hotel which neighbourhoods are safe to explore."
     ],
-    "neighborhood": "Mvog-Betsi",
-    "blurb": "Small zoo and botanical garden in Mvog-Betsi with lions, primates and native plants."
-   },
-   {
-    "id": "yaounde-cathedrale-notre-dame-des-victoires",
-    "name": "Cathédrale Notre-Dame des Victoires",
-    "lat": 3.8632,
-    "lon": 11.5211,
-    "category": "landmark",
-    "durationHours": 0.5,
-    "costUSD": 0,
-    "bestTime": "morning",
-    "tags": [
-     "architecture",
-     "history"
-    ],
-    "neighborhood": "Centre",
-    "blurb": "Mid-century Catholic cathedral with a modern facade and stained glass, the seat of the Archdiocese of Yaoundé."
-   },
-   {
-    "id": "yaounde-basilique-marie-reine-des-apotres",
-    "name": "Basilique Marie-Reine des Apôtres",
-    "lat": 3.8423,
-    "lon": 11.5077,
-    "category": "landmark",
-    "durationHours": 0.5,
-    "costUSD": 0,
-    "bestTime": "morning",
-    "tags": [
-     "architecture"
-    ],
-    "neighborhood": "Mvolyé",
-    "blurb": "Minor basilica in Mvolyé, a postmodern landmark with a tall concrete spire above the southern districts."
-   },
-   {
-    "id": "yaounde-jardin-public",
-    "name": "Jardin Public",
-    "lat": 3.8587,
-    "lon": 11.5201,
-    "category": "nature",
-    "durationHours": 0.5,
-    "costUSD": 0,
-    "bestTime": "afternoon",
-    "tags": [
-     "city",
-     "family"
-    ],
-    "neighborhood": "Centre",
-    "blurb": "Shaded public garden at Place Charles Atangana, a green pause in the middle of the administrative centre."
-   },
-   {
-    "id": "yaounde-bois-saint-anastasie",
-    "name": "Bois Saint-Anastasie",
-    "lat": 3.8707,
-    "lon": 11.5139,
-    "category": "nature",
-    "durationHours": 1,
-    "costUSD": 1,
-    "bestTime": "afternoon",
-    "tags": [
-     "nature",
-     "city"
-    ],
-    "neighborhood": "Centre",
-    "blurb": "Wooded city garden and grove near the centre, a cool escape from the traffic on a hot day."
-   },
-   {
-    "id": "yaounde-marche-central",
-    "name": "Marché Central",
-    "lat": 3.8663,
-    "lon": 11.5179,
-    "category": "market",
-    "durationHours": 1,
-    "costUSD": 0,
-    "bestTime": "morning",
-    "tags": [
-     "food",
-     "shopping"
-    ],
-    "neighborhood": "Centre",
-    "blurb": "The capital's main market, a warren of stalls selling produce, spices, fabric and household goods."
-   },
-   {
-    "id": "yaounde-marche-mokolo",
-    "name": "Marché Mokolo",
-    "lat": 3.8747,
-    "lon": 11.501,
-    "category": "market",
-    "durationHours": 1,
-    "costUSD": 0,
-    "bestTime": "morning",
-    "tags": [
-     "food",
-     "shopping"
-    ],
-    "neighborhood": "Mokolo",
-    "blurb": "One of Yaoundé's largest markets, known for fresh produce, fish and cheap street food."
-   },
-   {
-    "id": "yaounde-marche-artisanal",
-    "name": "Marché Artisanal",
-    "lat": 3.8712,
-    "lon": 11.518,
-    "category": "market",
-    "durationHours": 0.5,
-    "costUSD": 0,
-    "bestTime": "morning",
-    "tags": [
-     "shopping",
-     "art"
-    ],
-    "neighborhood": "Centre",
-    "blurb": "Craft market near the centre where woodcarvers and weavers sell masks, statues and textiles."
-   },
-   {
-    "id": "yaounde-monument-de-lindependance",
-    "name": "Monument de l'Indépendance",
-    "lat": 3.8728,
-    "lon": 11.5175,
-    "category": "landmark",
-    "durationHours": 0.5,
-    "costUSD": 0,
-    "bestTime": "any",
-    "tags": [
-     "history"
-    ],
-    "neighborhood": "Centre",
-    "blurb": "Independence monument in central Yaoundé, marking Cameroon's independence in 1960."
-   },
-   {
-    "id": "yaounde-monument-leclerc-eboue",
-    "name": "Monument Leclerc-Eboué",
-    "lat": 3.8611,
-    "lon": 11.5193,
-    "category": "landmark",
-    "durationHours": 0.5,
-    "costUSD": 0,
-    "bestTime": "any",
-    "tags": [
-     "history"
-    ],
-    "neighborhood": "Centre",
-    "blurb": "Memorial monument in the centre commemorating General Leclerc and Governor Eboué of Free France."
-   },
-   {
-    "id": "yaounde-parcours-vita",
-    "name": "Parcours Vita",
-    "lat": 3.9105,
-    "lon": 11.499,
-    "category": "nature",
-    "durationHours": 1,
-    "costUSD": 0,
-    "bestTime": "morning",
-    "tags": [
-     "hiking",
-     "family"
-    ],
-    "neighborhood": "Parcours Vita",
-    "blurb": "Forested fitness park north of the centre with running and exercise trails through the trees."
-   }
-  ]
- }
+    "pois": [
+      {
+        "id": "yaounde-reunification-monument",
+        "name": "Reunification Monument",
+        "lat": 3.8525,
+        "lon": 11.5134,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Centre",
+        "blurb": "Concrete monument at the Place de la Réunification, built to mark the union of French and British Cameroon."
+      },
+      {
+        "id": "yaounde-musee-national",
+        "name": "Musée National",
+        "lat": 3.8605,
+        "lon": 11.5156,
+        "category": "museum",
+        "durationHours": 2,
+        "costUSD": 3,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Centre",
+        "blurb": "National museum in the former presidential palace, with Cameroonian art, archaeology and ethnography."
+      },
+      {
+        "id": "yaounde-blackitude-museum",
+        "name": "Blackitude Museum",
+        "lat": 3.8643,
+        "lon": 11.5184,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "art",
+          "culture"
+        ],
+        "neighborhood": "Centre",
+        "blurb": "Private museum of Cameroonian art and royal court objects, in central Yaoundé."
+      },
+      {
+        "id": "yaounde-musee-ethnographique",
+        "name": "Musée Ethnographique et d'Histoire des Peuples de la Forêt d'Afrique Centrale",
+        "lat": 3.8713,
+        "lon": 11.5236,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "culture",
+          "history"
+        ],
+        "neighborhood": "Centre",
+        "blurb": "Ethnography museum of the forest peoples of Central Africa, with masks, tools and a library."
+      },
+      {
+        "id": "yaounde-mvog-betsi-zoo",
+        "name": "Mvog-Betsi Zoo-Botanical Garden",
+        "lat": 3.8649,
+        "lon": 11.4872,
+        "category": "nature",
+        "durationHours": 1.5,
+        "costUSD": 1,
+        "bestTime": "morning",
+        "tags": [
+          "wildlife",
+          "family"
+        ],
+        "neighborhood": "Mvog-Betsi",
+        "blurb": "Small zoo and botanical garden in Mvog-Betsi with lions, primates and native plants."
+      },
+      {
+        "id": "yaounde-cathedrale-notre-dame-des-victoires",
+        "name": "Cathédrale Notre-Dame des Victoires",
+        "lat": 3.8632,
+        "lon": 11.5211,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Centre",
+        "blurb": "Mid-century Catholic cathedral with a modern facade and stained glass, the seat of the Archdiocese of Yaoundé."
+      },
+      {
+        "id": "yaounde-basilique-marie-reine-des-apotres",
+        "name": "Basilique Marie-Reine des Apôtres",
+        "lat": 3.8423,
+        "lon": 11.5077,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "architecture"
+        ],
+        "neighborhood": "Mvolyé",
+        "blurb": "Minor basilica in Mvolyé, a postmodern landmark with a tall concrete spire above the southern districts."
+      },
+      {
+        "id": "yaounde-jardin-public",
+        "name": "Jardin Public",
+        "lat": 3.8587,
+        "lon": 11.5201,
+        "category": "nature",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "city",
+          "family"
+        ],
+        "neighborhood": "Centre",
+        "blurb": "Shaded public garden at Place Charles Atangana, a green pause in the middle of the administrative centre."
+      },
+      {
+        "id": "yaounde-bois-saint-anastasie",
+        "name": "Bois Saint-Anastasie",
+        "lat": 3.8707,
+        "lon": 11.5139,
+        "category": "nature",
+        "durationHours": 1,
+        "costUSD": 1,
+        "bestTime": "afternoon",
+        "tags": [
+          "nature",
+          "city"
+        ],
+        "neighborhood": "Centre",
+        "blurb": "Wooded city garden and grove near the centre, a cool escape from the traffic on a hot day."
+      },
+      {
+        "id": "yaounde-marche-central",
+        "name": "Marché Central",
+        "lat": 3.8663,
+        "lon": 11.5179,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "shopping"
+        ],
+        "neighborhood": "Centre",
+        "blurb": "The capital's main market, a warren of stalls selling produce, spices, fabric and household goods."
+      },
+      {
+        "id": "yaounde-marche-mokolo",
+        "name": "Marché Mokolo",
+        "lat": 3.8747,
+        "lon": 11.501,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "shopping"
+        ],
+        "neighborhood": "Mokolo",
+        "blurb": "One of Yaoundé's largest markets, known for fresh produce, fish and cheap street food."
+      },
+      {
+        "id": "yaounde-marche-artisanal",
+        "name": "Marché Artisanal",
+        "lat": 3.8712,
+        "lon": 11.518,
+        "category": "market",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "shopping",
+          "art"
+        ],
+        "neighborhood": "Centre",
+        "blurb": "Craft market near the centre where woodcarvers and weavers sell masks, statues and textiles."
+      },
+      {
+        "id": "yaounde-monument-de-lindependance",
+        "name": "Monument de l'Indépendance",
+        "lat": 3.8728,
+        "lon": 11.5175,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history"
+        ],
+        "neighborhood": "Centre",
+        "blurb": "Independence monument in central Yaoundé, marking Cameroon's independence in 1960."
+      },
+      {
+        "id": "yaounde-monument-leclerc-eboue",
+        "name": "Monument Leclerc-Eboué",
+        "lat": 3.8611,
+        "lon": 11.5193,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history"
+        ],
+        "neighborhood": "Centre",
+        "blurb": "Memorial monument in the centre commemorating General Leclerc and Governor Eboué of Free France."
+      },
+      {
+        "id": "yaounde-parcours-vita",
+        "name": "Parcours Vita",
+        "lat": 3.9105,
+        "lon": 11.499,
+        "category": "nature",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "hiking",
+          "family"
+        ],
+        "neighborhood": "Parcours Vita",
+        "blurb": "Forested fitness park north of the centre with running and exercise trails through the trees."
+      }
+    ]
+  }
 ]

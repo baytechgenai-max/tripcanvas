@@ -1,107 +1,107 @@
 [
- {
-  "id": "tegucigalpa-catedral-de-san-miguel-arcangel",
-  "checked": "2026-12-23",
-  "status": "confirmed",
-  "source": "https://www.openstreetmap.org/way/32482863",
-  "note": "OpenStreetMap way 32482863 \"Catedral de San Miguel Arcángel\" (amenity=place_of_worship, building=yes, denomination=catholic, religion=christian, addr:street=Avenida Miguel de Cervantes; OSM wikidata tag Q5758583) centre 14.10547, -87.20416, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
- },
- {
-  "id": "tegucigalpa-museo-para-la-identidad-nacional",
-  "checked": "2026-12-23",
-  "status": "confirmed",
-  "source": "https://www.openstreetmap.org/way/262914626",
-  "note": "OpenStreetMap way 262914626 \"Museo para la Identidad Nacional\" (tourism=museum, building=yes, addr:street=Avenida Cristóbal Colón; OSM wikidata tag Q6034587) centre 14.10677, -87.20810, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
- },
- {
-  "id": "tegucigalpa-museo-del-hombre-hondureno",
-  "checked": "2026-12-23",
-  "status": "confirmed",
-  "source": "https://www.openstreetmap.org/way/262962126",
-  "note": "OpenStreetMap way 262962126 \"Museo del Hombre Hondureño\" (tourism=museum, building=yes, museum=person; OSM wikidata tag Q6034448) centre 14.10524, -87.20233, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
- },
- {
-  "id": "tegucigalpa-galeria-nacional-de-arte",
-  "checked": "2026-12-23",
-  "status": "confirmed",
-  "source": "https://www.openstreetmap.org/relation/10984159",
-  "note": "OpenStreetMap relation 10984159 \"Galería Nacional de Arte\" (tourism=museum, building=yes, addr:street=Ave. La Merced; OSM wikidata tag Q17043107) centre 14.10413, -87.20454, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
- },
- {
-  "id": "tegucigalpa-museo-historico-de-la-republica",
-  "checked": "2026-12-23",
-  "status": "confirmed",
-  "source": "https://www.openstreetmap.org/relation/16255766",
-  "note": "OpenStreetMap relation 16255766 \"Museo Histórico de la República\" (tourism=museum, building=yes, museum=history, addr:street=Paseo Marco Aurelio Soto) centre 14.10400, -87.20604, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
- },
- {
-  "id": "tegucigalpa-chiminike-museo-de-los-ninos",
-  "checked": "2026-12-23",
-  "status": "confirmed",
-  "source": "https://www.openstreetmap.org/relation/2089981",
-  "note": "OpenStreetMap relation 2089981 \"Chiminike - Museo de los Niños\" (tourism=museum, building=yes, museum=children, addr:street=Bulevar Fuerzas Armadas; OSM wikidata tag Q98609658) centre 14.07163, -87.20292, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
- },
- {
-  "id": "tegucigalpa-basilica-de-nuestra-senora-de-suyapa",
-  "checked": "2026-12-23",
-  "status": "confirmed",
-  "source": "https://www.openstreetmap.org/way/1207066140",
-  "note": "OpenStreetMap way 1207066140 \"Basílica de Nuestra Señora de Suyapa\" (amenity=place_of_worship, building=yes, denomination=catholic, religion=christian, basilica=minor, addr:street=Bulevar Suyapa; OSM wikidata tag Q5722062) centre 14.08041, -87.15727, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
- },
- {
-  "id": "tegucigalpa-iglesia-de-santa-maria-de-los-dolores",
-  "checked": "2026-12-23",
-  "status": "confirmed",
-  "source": "https://www.openstreetmap.org/way/262914622",
-  "note": "OpenStreetMap way 262914622 \"Iglesia de Santa María de los Dolores\" (amenity=place_of_worship, building=church, denomination=catholic, religion=christian; OSM wikidata tag Q20921720) centre 14.10815, -87.20652, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
- },
- {
-  "id": "tegucigalpa-iglesia-de-la-merced",
-  "checked": "2026-12-23",
-  "status": "confirmed",
-  "source": "https://www.openstreetmap.org/way/262891703",
-  "note": "OpenStreetMap way 262891703 \"Iglesia de La Merced\" (amenity=place_of_worship, building=yes, denomination=catholic, religion=christian, addr:street=Avenida La Merced) centre 14.10433, -87.20448, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
- },
- {
-  "id": "tegucigalpa-parque-la-leona",
-  "checked": "2026-12-23",
-  "status": "confirmed",
-  "source": "https://www.openstreetmap.org/way/32482823",
-  "note": "OpenStreetMap way 32482823 \"Parque La Leona\" (leisure=park) centre 14.10868, -87.20296, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
- },
- {
-  "id": "tegucigalpa-parque-espana",
-  "checked": "2026-12-23",
-  "status": "confirmed",
-  "source": "https://www.openstreetmap.org/way/32406022",
-  "note": "OpenStreetMap way 32406022 \"Parque España\" (leisure=park, addr:street=Calle Eucarina; OSM wikidata tag Q100442902) centre 14.09487, -87.18291, about 3 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
- },
- {
-  "id": "tegucigalpa-cristo-del-picacho",
-  "checked": "2026-12-23",
-  "status": "confirmed",
-  "source": "https://www.openstreetmap.org/node/388490985",
-  "note": "OpenStreetMap node 388490985 \"Cristo del Picacho\" (historic=monument; OSM wikidata tag Q5821622) at 14.11872, -87.19784, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
- },
- {
-  "id": "tegucigalpa-mirador-cerro-el-picacho",
-  "checked": "2026-12-23",
-  "status": "confirmed",
-  "source": "https://www.openstreetmap.org/node/10292403809",
-  "note": "OpenStreetMap node 10292403809 \"Mirador Cerro el Picacho\" (tourism=viewpoint) at 14.12061, -87.19120, about 1 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
- },
- {
-  "id": "tegucigalpa-zoologico-rosy-walther",
-  "checked": "2026-12-23",
-  "status": "confirmed",
-  "source": "https://www.openstreetmap.org/node/13239712584",
-  "note": "OpenStreetMap node 13239712584 \"Zoológico Rosy Walther\" (tourism=zoo, fee=yes, charge=30 Lempiras) at 14.12251, -87.18966, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
- },
- {
-  "id": "tegucigalpa-mercado-san-isidro",
-  "checked": "2026-12-23",
-  "status": "confirmed",
-  "source": "https://www.openstreetmap.org/way/225113780",
-  "note": "OpenStreetMap way 225113780 \"Mercado San Isidro\" (amenity=marketplace, building=yes) centre 14.10185, -87.20913, about 6 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
- }
+  {
+    "id": "tegucigalpa-catedral-de-san-miguel-arcangel",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/32482863",
+    "note": "OpenStreetMap way 32482863 \"Catedral de San Miguel Arcángel\" (amenity=place_of_worship, building=yes, denomination=catholic, religion=christian, addr:street=Avenida Miguel de Cervantes; OSM wikidata tag Q5758583) centre 14.10547, -87.20416, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "tegucigalpa-museo-para-la-identidad-nacional",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/262914626",
+    "note": "OpenStreetMap way 262914626 \"Museo para la Identidad Nacional\" (tourism=museum, building=yes, addr:street=Avenida Cristóbal Colón; OSM wikidata tag Q6034587) centre 14.10677, -87.20810, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "tegucigalpa-museo-del-hombre-hondureno",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/262962126",
+    "note": "OpenStreetMap way 262962126 \"Museo del Hombre Hondureño\" (tourism=museum, building=yes, museum=person; OSM wikidata tag Q6034448) centre 14.10524, -87.20233, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "tegucigalpa-galeria-nacional-de-arte",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/10984159",
+    "note": "OpenStreetMap relation 10984159 \"Galería Nacional de Arte\" (tourism=museum, building=yes, addr:street=Ave. La Merced; OSM wikidata tag Q17043107) centre 14.10413, -87.20454, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "tegucigalpa-museo-historico-de-la-republica",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/16255766",
+    "note": "OpenStreetMap relation 16255766 \"Museo Histórico de la República\" (tourism=museum, building=yes, museum=history, addr:street=Paseo Marco Aurelio Soto) centre 14.10400, -87.20604, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "tegucigalpa-chiminike-museo-de-los-ninos",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/relation/2089981",
+    "note": "OpenStreetMap relation 2089981 \"Chiminike - Museo de los Niños\" (tourism=museum, building=yes, museum=children, addr:street=Bulevar Fuerzas Armadas; OSM wikidata tag Q98609658) centre 14.07163, -87.20292, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "tegucigalpa-basilica-de-nuestra-senora-de-suyapa",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/1207066140",
+    "note": "OpenStreetMap way 1207066140 \"Basílica de Nuestra Señora de Suyapa\" (amenity=place_of_worship, building=yes, denomination=catholic, religion=christian, basilica=minor, addr:street=Bulevar Suyapa; OSM wikidata tag Q5722062) centre 14.08041, -87.15727, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "tegucigalpa-iglesia-de-santa-maria-de-los-dolores",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/262914622",
+    "note": "OpenStreetMap way 262914622 \"Iglesia de Santa María de los Dolores\" (amenity=place_of_worship, building=church, denomination=catholic, religion=christian; OSM wikidata tag Q20921720) centre 14.10815, -87.20652, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "tegucigalpa-iglesia-de-la-merced",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/262891703",
+    "note": "OpenStreetMap way 262891703 \"Iglesia de La Merced\" (amenity=place_of_worship, building=yes, denomination=catholic, religion=christian, addr:street=Avenida La Merced) centre 14.10433, -87.20448, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "tegucigalpa-parque-la-leona",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/32482823",
+    "note": "OpenStreetMap way 32482823 \"Parque La Leona\" (leisure=park) centre 14.10868, -87.20296, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "tegucigalpa-parque-espana",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/32406022",
+    "note": "OpenStreetMap way 32406022 \"Parque España\" (leisure=park, addr:street=Calle Eucarina; OSM wikidata tag Q100442902) centre 14.09487, -87.18291, about 3 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "tegucigalpa-cristo-del-picacho",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/388490985",
+    "note": "OpenStreetMap node 388490985 \"Cristo del Picacho\" (historic=monument; OSM wikidata tag Q5821622) at 14.11872, -87.19784, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "tegucigalpa-mirador-cerro-el-picacho",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/10292403809",
+    "note": "OpenStreetMap node 10292403809 \"Mirador Cerro el Picacho\" (tourism=viewpoint) at 14.12061, -87.19120, about 1 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "tegucigalpa-zoologico-rosy-walther",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/13239712584",
+    "note": "OpenStreetMap node 13239712584 \"Zoológico Rosy Walther\" (tourism=zoo, fee=yes, charge=30 Lempiras) at 14.12251, -87.18966, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "tegucigalpa-mercado-san-isidro",
+    "checked": "2026-12-23",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/225113780",
+    "note": "OpenStreetMap way 225113780 \"Mercado San Isidro\" (amenity=marketplace, building=yes) centre 14.10185, -87.20913, about 6 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  }
 ]
