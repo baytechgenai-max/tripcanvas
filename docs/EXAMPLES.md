@@ -363,3 +363,26 @@ Climate figures are monthly averages from the offline dataset, not a forecast.
 ```
 
 The same figures are in `structuredContent` (`cities` as `{ name, country }`, and `months` as `{ month, name, score, cities: [{ name, avgHighC, rainyDays }] }`, best first; ties stay in calendar order). Without `months` all twelve are ranked; `days` (default 7) only frames the answer. An unknown city is an error with close matches.
+## `budget_breakdown`: Tokyo and Kyoto (6 days, April), mid tier
+
+```
+Budget breakdown (Mid tier): $2,067 total, $1,034 per person, $172 per person per day.
+
+| Category | Amount | % of total |
+|---|---:|---:|
+| Stay | $830 | 40.2% |
+| Food | $690 | 33.4% |
+| Activities | $297 | 14.4% |
+| Local transport | $144 | 7.0% |
+| Between cities | $106 | 5.1% |
+
+By city:
+- Tokyo: $1,083
+- Kyoto: $984
+
+Other tiers for the same trip:
+- Budget: $1,043 total
+- Luxury: $6,077 total
+```
+
+The same figures are in `structuredContent` (`tier`, `total`, `perPerson`, `perPersonPerDay`, `categories` as `{ name, amount, percent }` largest first, `byCity` as `{ name, total }`, and `alternatives`, the total in every tier). Pass `tier` (`budget`, `mid` or `luxury`) to override the tier `plan_trip` would pick from `style`, `budgetUSD` or its mid default; the text then lists the other two tiers. The categories always sum to the total and the per-city totals to the total.

@@ -36,6 +36,18 @@ First version.
   timetable for the first and last train (the graph has typical durations, not a timetable);
   `structuredContent` is `{ from, maxHours, trips }` plus `dataQuality`. Text only, read-only and
   closed-world.
+- `budget_breakdown`: where the money goes for a trip. Takes the same arguments as `plan_trip`
+  plus an optional `tier` (`budget`, `mid` or `luxury`; omit it for the tier `plan_trip` would
+  pick from `style`, `budgetUSD` or its mid default), plans the trip with the same engine and
+  reads its budget — the figures are never recomputed. Returns the total, `perPerson` and
+  `perPersonPerDay`, the five categories (`Stay`, `Food`, `Local transport`, `Activities`,
+  `Between cities`) with `amount` and `percent` of the total, sorted largest first (ties keep
+  that order), the per-city totals and `alternatives`, the total in every tier. The text is a
+  compact table (`| Category | Amount | % of total |`), one line per city and the other two
+  tiers; `structuredContent` is `{ tier, total, perPerson, perPersonPerDay, categories:
+  [{ name, amount, percent }], byCity: [{ name, total }], alternatives }` plus `dataQuality`.
+  Every `plan_trip` rule and error applies; an invalid tier is refused by the schema. Text only,
+  read-only and closed-world.
 - `find_sight`: find a sight anywhere in the dataset. Takes `query` (a sight name or id, or part
   of one, 1 to 60 characters) and optional `city` (a name, id or alias to narrow the search;
   unknown is an error with close matches). Searches every sight's name and id across all 198

@@ -51,6 +51,9 @@ checks live in `scripts/`. A fork that wants the engine as its own package can m
   protection and trip basics, each item with its `why`), rank the months for a city or a trip
   from the monthly climate (`bestmonths.ts`: 10 minus 0.5 per °C outside 18-26°C and 0.25 per
   rainy day, averaged across cities, best first with the per-city figures), export Markdown and iCalendar (`export.ts`) and the map formats KML, GPX 1.1 and GeoJSON (`maps.ts`: coordinates straight from the dataset, no I/O, no clock). `provenance.ts` holds the verified share and the data note that
+  protection and trip basics, each item with its `why`), break down a trip's budget into its
+  five categories, per-city totals and other tiers (`budget.ts`: reads the plan's own budget,
+  with an optional tier override), export Markdown and iCalendar (`export.ts`) and the map formats KML, GPX 1.1 and GeoJSON (`maps.ts`: coordinates straight from the dataset, no I/O, no clock). `provenance.ts` holds the verified share and the data note that
   closes every text result (`dataQuality` in `structuredContent`). The engine takes the dataset as an
   argument, so tests can pass a synthetic city.
 - **`backend/src/server.ts`** registers nine tools (two of them with the view attached), two prompts, and the

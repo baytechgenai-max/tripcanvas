@@ -271,6 +271,12 @@ rest are estimates (see [About the data](#about-the-data)).
   and fewer rainy days score higher, with every month's per-city average high and rainy days
   beside the score and the scoring rule in the answer. Pass `months` to rank only the months you
   can travel, or `days` (default 7) to frame the answer for your trip length.
+- **See where the money goes.** Ask "where does the budget go for Tokyo and Kyoto in April?"
+  and `budget_breakdown` plans the trip with the same engine and lays out its budget: the five
+  categories (stay, food, local transport, activities, between-cities travel) with their amount
+  and share of the total, largest first, the total for each city and what the same trip costs
+  in the other two tiers. Pass `tier` (`budget`, `mid` or `luxury`) to override the tier
+  `plan_trip` would pick from `style`, `budgetUSD` or its mid default.
 - **Take it with you.** Export to your calendar (.ics: one all-day event per day, with that day's sights, times and travel in the description), as Markdown, or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons, by asking, or from the terminal with `plan ... --ics trip.ics`. From the terminal there is also a printable page for paper or PDF: `plan ... --html trip.html`. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet.
 - **Compare two options.** Ask for two trips side by side — "Kyoto and Osaka for 6 days, or
   Lisbon and Porto for 5?" — and `compare_trips` plans both and puts them in one table: cities,
@@ -522,6 +528,7 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 | `find_sight` | Find a sight anywhere in the dataset by name or id (case, accents and small typos ignored), optionally narrowed to one `city`: up to 20 matches with id, name, city and country; close suggestions when nothing matches | Text only |
 | `packing_list` | A packing list from the climate of the months a trip covers: clothing layers by temperature band, rain gear, sun protection and trip basics, each item with the figures behind it (takes the same arguments as `plan_trip`) | Text only |
 | `best_months` | Rank the months for a city or a trip, best first, from the monthly climate: average high (18-26°C is comfortable) and rainy days, scored 0-10 with the per-city figures behind each score; optional `months` (1-12) and `days` (default 7) | Text only |
+| `budget_breakdown` | Where the money goes for a trip: the five budget categories with amount and % of the total (largest first), the total per person and per person per day, the per-city totals and the other two tiers (takes the same arguments as `plan_trip`, plus an optional `tier`) | Text only |
 
 Every tool also returns a plain-text summary, so hosts without MCP Apps support still get a useful
 answer. See [docs/EXAMPLES.md](docs/EXAMPLES.md) for real tool output.
@@ -602,6 +609,18 @@ plan: days, cities, pace and travellers. The answer is one bullet list, each ite
 `days`, `cities` (one `{ city, month, avgHighC, rainyDays }` per city and month covered) and
 `categories` (`{ name, items: [{ item, why }] }`). It needs a `startDate` or `month`; a month with
 no climate data is an error naming the city and the month. It has no view.
+`budget_breakdown` takes the same arguments as `plan_trip` plus an optional `tier` (`budget`,
+`mid` or `luxury`), plans the trip with the same engine and reads its budget — nothing is
+recomputed. Omit `tier` to use the tier `plan_trip` would pick (`style`, then the best tier
+`budgetUSD` covers, otherwise mid); give it to override that choice. It returns the total,
+`perPerson` and `perPersonPerDay`, the five categories with their `amount` and `percent` of the
+total sorted largest first (`Stay`, `Food`, `Local transport`, `Activities`, `Between cities`;
+ties keep that order), the per-city totals and `alternatives`, the total in every tier (the same
+map `plan_trip` returns). The text is a compact table (`| Category | Amount | % of total |`),
+one line per city and the other two tiers. `structuredContent` is `{ tier, total, perPerson,
+perPersonPerDay, categories: [{ name, amount, percent }], byCity: [{ name, total }],
+alternatives }`. Every `plan_trip` error and validation rule applies unchanged, and an unknown
+tier is refused. It has no view.
 
 `best_months` takes `cities` (1 to 6 city names or ids, as a list or text like "Tokyo and Kyoto",
 resolved like destinations; an unknown city is an error with close matches), optional `months`

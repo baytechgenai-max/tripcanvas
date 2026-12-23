@@ -5,6 +5,7 @@ Plan trips on a live globe inside your AI chat. A travel MCP App built on
 explore destinations, look up a city, export to a calendar, compare two trips side by side,
 list day trips by train, find a sight anywhere in the dataset, build a packing list from the trip's
 climate and rank the best months to go, plus an interactive globe view for hosts
+climate and break down a trip's budget, plus an interactive globe view for hosts
 that support MCP Apps. So far the view has been tested in the official `AppBridge` in headless Chrome,
 not yet in a real chat host.
 
@@ -78,6 +79,7 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup`
 | `find_sight` | Find a sight anywhere in the dataset by name or id (case, accents and small typos ignored), optionally narrowed to one `city`: up to 20 matches with id, name, city and country; close suggestions when nothing matches |
 | `packing_list` | A packing list from the climate of the months a trip covers: clothing layers by temperature band, rain gear, sun protection and trip basics, each item with the figures behind it; takes the same arguments as `plan_trip` |
 | `best_months` | Rank the months for 1 to 6 cities, best first, from the monthly climate: average high (18-26°C is comfortable) and rainy days, scored 0-10 with the per-city figures behind each score; optional `months` (1-12) and `days` (default 7) |
+| `budget_breakdown` | Where the money goes for a trip: the five budget categories with amount and % of the total (largest first), the total per person and per person per day, the per-city totals and the other two tiers; takes the same arguments as `plan_trip` plus an optional `tier` (`budget`, `mid` or `luxury`) |
 
 `compare_trips` takes `a` and `b`, both `plan_trip` requests, and returns the same numbers
 `plan_trip` gives for each (differences are A minus B). A plan error names the side that failed.
@@ -115,6 +117,13 @@ rainy day, averaged across the cities and rounded to one decimal. Months come ba
 month line and the rule, and `structuredContent` is `{ cities: [{ name, country }], months: [{
 month, name, score, cities: [{ name, avgHighC, rainyDays }] }] }`. An unknown city is an error
 with close matches.
+`budget_breakdown` takes the same arguments as `plan_trip` plus an optional `tier` (`budget`,
+`mid` or `luxury`; omit it for the tier `plan_trip` would pick), plans the trip with the same
+engine and reads its budget. It returns the total, `perPerson` and `perPersonPerDay`, the five
+categories (`Stay`, `Food`, `Local transport`, `Activities`, `Between cities`) with `amount` and
+`percent` of the total, sorted largest first, the per-city totals and `alternatives` (the total
+in every tier). The text is a compact table, one line per city and the other two tiers; an
+unknown tier is refused and every `plan_trip` error applies.
 
 Costs and times are planning estimates from an offline dataset, not live prices. `plan_trip` and
 `export_trip` take `travellers` (a whole number from 1 to 6) for the party the budget is priced

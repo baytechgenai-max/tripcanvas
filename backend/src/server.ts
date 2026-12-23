@@ -9,6 +9,7 @@ import {
   bestMonths,
   bestMonthsSummary,
 } from './engine/bestmonths.js';
+import { budgetBreakdown, budgetSummary } from './engine/budget.js';
 import { compareSummary, compareTrips } from './engine/compare.js';
 import { DAY_TRIP_DEFAULT_HOURS, DAY_TRIP_MAX_HOURS, dayTrips, dayTripsSummary } from './engine/daytrips.js';
 import { EXPORT_FORMATS, type ExportFormat, exportTrip } from './engine/export.js';
@@ -505,6 +506,23 @@ export function createServer(options: ServerOptions = {}): McpServer {
         content: [{ type: 'text' as const, text: findSightSummary(result) }],
         structuredContent: asStructured({ query: result.query, city: result.city, matches: result.matches }),
       };
+    }),
+  );
+
+  server.registerTool(
+    'budget_breakdown',
+    {
+      title: 'Budget breakdown',
+      description:
+        'Where the money goes for a trip: takes the same arguments as plan_trip and plans the trip with the same engine, then reads its budget. Returns the total, the cost per person and per person per day, the five categories (stay, food, local transport, activities and between-cities travel) with their amount and share of the total, largest first, the total for each city, and what the same trip costs in every tier. An optional tier (budget, mid or luxury) overrides the tier plan_trip would pick from style, budgetUSD or its mid default. The text is a compact table (category, amount, % of total), the per-city lines and the other two tiers.',
+      inputSchema: planInput.extend({
+        tier: Tier.optional().describe('Budget tier to break down: budget, mid or luxury. Omit to use the tier plan_trip would pick (style, budgetUSD, or mid).'),
+      }),
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    guarded(({ tier, ...args }: z.infer<typeof planInput> & { tier?: 'budget' | 'mid' | 'luxury' }) => {
+      const result = budgetBreakdown(args, tier);
+      return { content: [{ type: 'text' as const, text: budgetSummary(result) }], structuredContent: asStructured(result) };
     }),
   );
 

@@ -61,12 +61,12 @@ try {
   const { tools } = await request('tools/list', {});
   const names = tools.map((t) => t.name).sort();
   console.log(`tools: ${names.join(', ')}`);
-  assert.deepEqual(names, ['best_months', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'get_destination', 'packing_list', 'plan_trip']);
+  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'get_destination', 'packing_list', 'plan_trip']);
   for (const name of ['plan_trip', 'explore_destinations']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool._meta?.ui?.resourceUri, VIEW, `${name} must point at the view`);
   }
-  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months']) {
+  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months', 'budget_breakdown']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool.inputSchema?.type, 'object');
     assert.equal(tool.annotations?.readOnlyHint, true, `${name} should be read-only`);
@@ -169,6 +169,18 @@ try {
   assert.equal(badBestMonths.isError, true, 'an unknown city should be a tool error');
   assert.match(badBestMonths.content[0].text, /^Not in the TripCanvas dataset yet: Atlantis\. Did you mean: Athens/);
   console.log(`best_months: ${bestMonths.structuredContent.months.slice(0, 3).map((m) => `${m.name} ${m.score}`).join(', ')}`);
+  const breakdown = await request('tools/call', { name: 'budget_breakdown', arguments: { destinations: ['Tokyo', 'Kyoto'], days: 6, month: 4 } });
+  assert.ok(!breakdown.isError, breakdown.content?.[0]?.text);
+  assert.equal(breakdown.structuredContent.tier, 'mid');
+  assert.equal(breakdown.structuredContent.categories.length, 5);
+  assert.equal(breakdown.structuredContent.categories.reduce((n, c) => n + c.amount, 0), breakdown.structuredContent.total);
+  assert.equal(breakdown.structuredContent.byCity.reduce((n, c) => n + c.total, 0), breakdown.structuredContent.total);
+  const budgetTier = await request('tools/call', { name: 'budget_breakdown', arguments: { destinations: ['Tokyo', 'Kyoto'], days: 6, month: 4, tier: 'budget' } });
+  assert.ok(!budgetTier.isError, budgetTier.content?.[0]?.text);
+  assert.ok(budgetTier.structuredContent.total < breakdown.structuredContent.total, 'the budget tier costs less than mid');
+  const badTier = await request('tools/call', { name: 'budget_breakdown', arguments: { destinations: ['Tokyo'], tier: 'cheap' } });
+  assert.equal(badTier.isError, true, 'an unknown tier should be a tool error');
+  console.log(`budget_breakdown: mid $${breakdown.structuredContent.total}, budget $${budgetTier.structuredContent.total}, ${breakdown.structuredContent.categories.map((c) => `${c.name} ${c.percent}%`).join(', ')}`);
 
   // Country names and everyday interest words work on the built server too.
   const country = await request('tools/call', {

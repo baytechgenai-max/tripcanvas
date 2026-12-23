@@ -49,6 +49,9 @@ const gz = (f) => gzipSync(readFileSync(join(dir, f))).length / 1024;
 // 167.4 kB of its 175 kB budget); the ceiling stays 210 kB after round 33 added `packing_list`
 // (first load 208.5 kB; host.js 170.9 kB of its 175 kB budget), and stays 215 kB after round 34
 // added `best_months` (first load 211.5 kB; host.js 173.9 kB of its 175 kB budget).
+// host.js 170.7 kB of its 175 kB budget). Round 33's `packing_list` kept the 215 kB ceiling (first
+// load 208.5 kB; host.js 170.9 kB), and round 34's `budget_breakdown` stays within it (first load
+// 210.8 kB of 215; host.js 173.3 kB of 175).
 const budgets = { 'host.js': 175, 'dataset-index.js': 30, 'view.html': 115, 'index.html': 6 };
 const CHUNK_BUDGET = 16; // one country's chunk: the largest is ~11 kB (the USA, 9 cities); a country that outgrows this wants splitting
 const chunkFiles = readdirSync(join(dir, 'chunks')).filter((f) => f.endsWith('.js'));
@@ -144,7 +147,7 @@ try {
   await page.waitForFunction(() => window.host && window.HOST_SERVER);
   await page.evaluate(() => window.host.ready);
   const tools = await page.evaluate(async () => (await window.HOST_SERVER.listTools()).tools.map((t) => t.name).sort());
-  assert.deepEqual(tools, ['best_months', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'get_destination', 'packing_list', 'plan_trip']);
+  assert.deepEqual(tools, ['best_months', 'budget_breakdown', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'get_destination', 'packing_list', 'plan_trip']);
   assert.equal(datasetRequests, 1, 'the page should load dataset-index.js once, from its own folder');
   // Cloudflare Pages answers /view.html with a 308 to /view (its pretty URLs), so match either.
   const view = page.frames().find((f) => f.parentFrame() === page.mainFrame() && /\/view(\.html)?$/.test(new URL(f.url()).pathname));
