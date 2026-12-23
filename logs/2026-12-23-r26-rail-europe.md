@@ -48,8 +48,10 @@ Door to door (rail time plus 30 min to the stations):
   train-leads threshold, so the trip flies by default (3.2 h) with the direct train
   offered beside it; asked for the train it takes it with no change.
 - Frankfurt-Vienna: 6.5 h on the rails, 7.0 h door to door (599 km) — exactly on the
-  7-hour threshold, so the train leads. Frankfurt is a hub; the trip shows once Delhi or
-  Frankfurt is a destination.
+  7-hour threshold, so the train leads. Frankfurt is a hub, not a destination: the leg
+  itself appears once Frankfurt is a destination; until then the link shows in trips
+  that change at Frankfurt (Brussels-Vienna 10.3 h, Amsterdam-Vienna 11.3 h and
+  London-Vienna 13.0 h on the rails).
 - Berlin-Budapest: 11.0 h on the rails, 11.5 h door to door (690 km) — inside the 12-hour
   train limit so the direct train is offered beside the flight (3.4 h), but it flies by
   default.
