@@ -44,7 +44,10 @@ checks live in `scripts/`. A fork that wants the engine as its own package can m
   trips by train from one city within a one-way limit, with round-trip hours, routes and top
   sights (`daytrips.ts`), and find a sight anywhere in the dataset by name or id, optionally
   narrowed to one city, with exact, prefix and substring ranks and typo tolerance
-  (`findsight.ts`, sharing `resolveSight`'s keys and typo distance from `search.ts`),
+  (`findsight.ts`, sharing `resolveSight`'s keys and typo distance from `search.ts`), list the
+  sights of other covered cities within a straight-line radius of one city's centre, nearest
+  first, with the distance and the rail graph's hours where a link exists (`nearby.ts`, own
+  sights excluded),
   compare two planned trips side by side with their differences (`compare.ts`: A minus B, a plan
   error naming the side that failed, and the text table), build a packing list from the climate
   of the months a trip covers (`packing.ts`: layers by temperature band, rain gear, sun
@@ -56,7 +59,7 @@ checks live in `scripts/`. A fork that wants the engine as its own package can m
   with an optional tier override), export Markdown and iCalendar (`export.ts`) and the map formats KML, GPX 1.1 and GeoJSON (`maps.ts`: coordinates straight from the dataset, no I/O, no clock). `provenance.ts` holds the verified share and the data note that
   closes every text result (`dataQuality` in `structuredContent`). The engine takes the dataset as an
   argument, so tests can pass a synthetic city.
-- **`backend/src/server.ts`** registers nine tools (two of them with the view attached), two prompts, and the
+- **`backend/src/server.ts`** registers eleven tools (two of them with the view attached), two prompts, and the
   `ui://tripcanvas/view.html` resource. Every result carries a plain-text summary as well, so hosts
   without MCP Apps still work. Text a caller typed is only ever quoted back cleaned and capped
   (`engine/echo.ts`: control and reordering characters removed, 40 characters, five items and "N

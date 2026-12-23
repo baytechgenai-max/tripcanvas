@@ -332,6 +332,20 @@ Sights matching "Sacre Coeur" (2):
 ```
 
 The same matches are in `structuredContent` (`query`, `city`, `matches`: `id`, `name`, `city`, `country`). Case, accents and punctuation are ignored and small typos are tolerated; exact names come first, then prefix and substring hits, then by city name. Pass `city` to narrow the search to one city. With no match the text names up to 3 close suggestions instead (`No sight matches "Louvre Pyramid". Did you mean: ...?`).
+
+## `nearby_sights`: sights near Kyoto within 150 km (first 5)
+
+```
+Sights near Kyoto within 150 km from other cities, nearest first (showing 5 of 28):
+1. Minoo Park and Waterfall (osaka-minoo-park), Osaka, Japan. 32.2 km from Kyoto, 0.5 h by train.
+2. Heijō Palace (nara-heijo-palace), Nara, Japan. 35.7 km from Kyoto, 0.6 h by train.
+3. Tōdai-ji (nara-todai-ji), Nara, Japan. 36.4 km from Kyoto, 0.6 h by train.
+4. Mount Wakakusa (nara-mount-wakakusa), Nara, Japan. 36.5 km from Kyoto, 0.6 h by train.
+5. Isui-en (nara-isui-en), Nara, Japan. 36.8 km from Kyoto, 0.6 h by train.
+Distances are straight-line from the city centre to each sight; train hours are typical durations from the rail graph, not a timetable, and are shown only where a rail link exists.
+```
+
+The same figures are in `structuredContent` (`city` as `{ name, country }`, `radiusKm`, and `sights` as `{ id, name, city, country, distanceKm, trainHours? }`, nearest first). `radiusKm` defaults to 150 (1 to 1000) and `limit` to 15 (at most 50); the city's own sights are left out, and `trainHours` is omitted when the rail graph has no link between the two cities. Nothing in range is an empty list with a message (`No sights from other cities are within 1 km of Kyoto. Try a larger radius (up to 1000 km).`), not an error.
 ## `packing_list`: Tokyo and Kyoto (6 days, April)
 
 ```

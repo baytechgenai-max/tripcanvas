@@ -34,7 +34,8 @@
 // answer did; and again for round 33's `find_sight` tool: only the tools list gained that one
 // tool, no answer did; and again for round 33's `packing_list` tool: only the tools list gained
 // that one tool, no answer did; and again for round 34's `budget_breakdown` tool: only the tools
-// list gained that one tool, no answer did). Refresh it then with:
+// list gained that one tool, no answer did; and again for round 35's `nearby_sights` tool: only
+// the tools list gained that one tool, no answer did). Refresh it then with:
 //   UPDATE_SNAPSHOTS=1 node --import tsx --test backend/test/live-off.test.ts
 // and check in the diff that nothing live leaked in.
 import assert from 'node:assert/strict';

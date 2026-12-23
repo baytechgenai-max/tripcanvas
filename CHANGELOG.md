@@ -84,6 +84,16 @@ First version.
   best month line and the scoring rule; `structuredContent` is `{ cities: [{ name, country }],
   months: [{ month, name, score, cities: [{ name, avgHighC, rainyDays }] }] }` plus
   `dataQuality`. Ties stay in calendar order. Text only, read-only and closed-world.
+- `nearby_sights`: what else is near this city? Takes `city` (a name, id or alias, resolved like
+  destinations; unknown is an error with close matches), optional `radiusKm` (1 to 1000,
+  default 150) and optional `limit` (1 to 50, default 15). Lists the sights of every other
+  covered city within that straight-line (haversine) distance of this city's centre, nearest
+  first, with the city's own sights left out. Each sight carries `id`, `name`, `city`, `country`,
+  `distanceKm` (from the centre, to 0.1 km) and `trainHours`, the one-way time on the rail graph
+  when a link exists between the two cities (omitted when none does). The text is a numbered
+  list, closed by the distance note and disclaimer; `structuredContent` is `{ city: { name,
+  country }, radiusKm, sights }` plus `dataQuality`. Nothing in range is an empty list with a
+  message, not an error. Text only, read-only and closed-world.
 - `explore_destinations` answers "what can I reach from here by train?": `fromCity` (resolved like
   any city name, id or alias) keeps only the cities on that city's rail graph, and `maxHours`
   (0.5 to 48, door to door: rail time plus the 30-minute station allowance) limits them. Results

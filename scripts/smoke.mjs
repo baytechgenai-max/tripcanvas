@@ -61,12 +61,12 @@ try {
   const { tools } = await request('tools/list', {});
   const names = tools.map((t) => t.name).sort();
   console.log(`tools: ${names.join(', ')}`);
-  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'get_destination', 'packing_list', 'plan_trip']);
+  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'get_destination', 'nearby_sights', 'packing_list', 'plan_trip']);
   for (const name of ['plan_trip', 'explore_destinations']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool._meta?.ui?.resourceUri, VIEW, `${name} must point at the view`);
   }
-  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months', 'budget_breakdown']) {
+  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months', 'budget_breakdown', 'nearby_sights']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool.inputSchema?.type, 'object');
     assert.equal(tool.annotations?.readOnlyHint, true, `${name} should be read-only`);
@@ -169,6 +169,29 @@ try {
   assert.equal(badBestMonths.isError, true, 'an unknown city should be a tool error');
   assert.match(badBestMonths.content[0].text, /^Not in the TripCanvas dataset yet: Atlantis\. Did you mean: Athens/);
   console.log(`best_months: ${bestMonths.structuredContent.months.slice(0, 3).map((m) => `${m.name} ${m.score}`).join(', ')}`);
+  const nearby = await request('tools/call', { name: 'nearby_sights', arguments: { city: 'Kyoto' } });
+  assert.ok(!nearby.isError, nearby.content?.[0]?.text);
+  assert.deepEqual(nearby.structuredContent.city, { name: 'Kyoto', country: 'Japan' });
+  assert.equal(nearby.structuredContent.radiusKm, 150);
+  assert.equal(nearby.structuredContent.sights.length, 15);
+  assert.deepEqual(nearby.structuredContent.sights[0], {
+    id: 'osaka-minoo-park',
+    name: 'Minoo Park and Waterfall',
+    city: 'Osaka',
+    country: 'Japan',
+    distanceKm: 32.2,
+    trainHours: 0.5,
+  });
+  assert.ok(nearby.structuredContent.sights.every((s) => s.city !== 'Kyoto'), 'own sights are left out');
+  assert.match(nearby.content[0].text, /^Sights near Kyoto within 150 km from other cities, nearest first \(showing 15 of 28\):\n1\. Minoo Park and Waterfall \(osaka-minoo-park\), Osaka, Japan\. 32\.2 km from Kyoto, 0\.5 h by train\./);
+  const nearEmpty = await request('tools/call', { name: 'nearby_sights', arguments: { city: 'Kyoto', radiusKm: 1 } });
+  assert.ok(!nearEmpty.isError, 'no nearby sights is not an error');
+  assert.deepEqual(nearEmpty.structuredContent.sights, []);
+  assert.match(nearEmpty.content[0].text, /^No sights from other cities are within 1 km of Kyoto\./);
+  const badNearby = await request('tools/call', { name: 'nearby_sights', arguments: { city: 'Atlantis' } });
+  assert.equal(badNearby.isError, true, 'an unknown city should be a tool error');
+  assert.match(badNearby.content[0].text, /^Not in the TripCanvas dataset yet: Atlantis\. Did you mean: Athens/);
+  console.log(`nearby_sights: ${nearby.structuredContent.sights.length} sights near Kyoto, first ${nearby.structuredContent.sights[0].name} (${nearby.structuredContent.sights[0].distanceKm} km)`);
   const breakdown = await request('tools/call', { name: 'budget_breakdown', arguments: { destinations: ['Tokyo', 'Kyoto'], days: 6, month: 4 } });
   assert.ok(!breakdown.isError, breakdown.content?.[0]?.text);
   assert.equal(breakdown.structuredContent.tier, 'mid');
@@ -364,7 +387,7 @@ try {
     // The client opens its server stream in the background after the handshake: give it a moment.
     await new Promise((r) => setTimeout(r, 300));
     await client.close();
-    assert.equal(listed.tools.length, 10, 'the SDK client should list ten tools');
+    assert.equal(listed.tools.length, 11, 'the SDK client should list eleven tools');
     assert.ok(!called.isError, 'the SDK client tool call failed');
     assert.deepEqual(errors, [], 'the SDK client reported errors');
     // fetch() silently drops a custom Host header, so the check goes through node:http.

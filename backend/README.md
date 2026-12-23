@@ -1,11 +1,11 @@
 # tripcanvas-mcp
 
 Plan trips on a live globe inside your AI chat. A travel MCP App built on
-[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): nine tools plan an itinerary,
+[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): eleven tools plan an itinerary,
 explore destinations, look up a city, export to a calendar, compare two trips side by side,
-list day trips by train, find a sight anywhere in the dataset, build a packing list from the trip's
-climate and rank the best months to go, plus an interactive globe view for hosts
-climate and break down a trip's budget, plus an interactive globe view for hosts
+list day trips by train, find a sight anywhere in the dataset, list the sights near a city,
+build a packing list from the trip's climate, rank the best months to go and break down a trip's
+budget, plus an interactive globe view for hosts
 that support MCP Apps. So far the view has been tested in the official `AppBridge` in headless Chrome,
 not yet in a real chat host.
 
@@ -77,6 +77,7 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup`
 | `compare_trips` | Two `plan_trip` requests side by side: cities, days, the three budget tiers (total and per person), inter-city travel (mode and hours), sights and a first-city climate note, with a text table of the differences (A minus B) |
 | `day_trips` | Day trips by train from one city within `maxHours` one way (default 2, at most 6), fastest first: one-way and round-trip hours, the change cities on the route and the top 5 sights of each city |
 | `find_sight` | Find a sight anywhere in the dataset by name or id (case, accents and small typos ignored), optionally narrowed to one `city`: up to 20 matches with id, name, city and country; close suggestions when nothing matches |
+| `nearby_sights` | Sights of other covered cities within `radiusKm` straight-line kilometres of one city's centre (default 150, 1-1000), nearest first, up to `limit` (default 15, at most 50): id, name, city, country, distance in km and train hours where a rail link exists; the city's own sights are left out |
 | `packing_list` | A packing list from the climate of the months a trip covers: clothing layers by temperature band, rain gear, sun protection and trip basics, each item with the figures behind it; takes the same arguments as `plan_trip` |
 | `best_months` | Rank the months for 1 to 6 cities, best first, from the monthly climate: average high (18-26°C is comfortable) and rainy days, scored 0-10 with the per-city figures behind each score; optional `months` (1-12) and `days` (default 7) |
 | `budget_breakdown` | Where the money goes for a trip: the five budget categories with amount and % of the total (largest first), the total per person and per person per day, the per-city totals and the other two tiers; takes the same arguments as `plan_trip` plus an optional `tier` (`budget`, `mid` or `luxury`) |
@@ -100,6 +101,15 @@ hits, then typos, ties by city name. Up to 20 matches come back as a numbered li
 id, name, city and country; `structuredContent` is `{ query, city, matches }` (`city` is null when
 every city was searched). With no match the text names up to 3 close sights (from the city
 searched, or from the whole dataset labelled with the city when the city has none).
+
+`nearby_sights` takes `city` (a name, id or alias; unknown is an error with close matches),
+optional `radiusKm` (1 to 1000, default 150) and optional `limit` (1 to 50, default 15). It lists
+the sights of every other covered city within that straight-line (haversine) distance of this
+city's centre, nearest first, with the city's own sights left out. Each sight has `id`, `name`,
+`city`, `country`, `distanceKm` (to 0.1 km) and `trainHours`, the one-way time on the rail graph
+when a link exists between the two cities (omitted when none does). The text is a numbered list
+and `structuredContent` is `{ city: { name, country }, radiusKm, sights }`; nothing in range is
+an empty list with a message, not an error.
 `packing_list` takes the same arguments as `plan_trip`, plans the trip with the same engine and
 reads the dataset's monthly climate for the months each city's days fall in: clothing layers for
 the average highs (warm above 24°C, mild 14 to 24°C, cool 5 to 14°C, cold below 5°C), rain gear

@@ -16,6 +16,15 @@ import { EXPORT_FORMATS, type ExportFormat, exportTrip } from './engine/export.j
 import { FIND_SIGHT_QUERY_MAX, findSight, findSightSummary } from './engine/findsight.js';
 import { MAX_AVOID, MAX_CITIES, MAX_DAYS, MAX_MUST_SEE, MAX_ORDER_DAY_STOPS, MAX_ORDER_STOPS, MAX_TRAVELERS, MAX_TRAVELLERS, PlanError, planTrip } from './engine/planner.js';
 import { clip } from './engine/echo.js';
+import {
+  NEARBY_DEFAULT_LIMIT,
+  NEARBY_DEFAULT_RADIUS_KM,
+  NEARBY_MAX_LIMIT,
+  NEARBY_MAX_RADIUS_KM,
+  NEARBY_MIN_RADIUS_KM,
+  nearbySights,
+  nearbySightsSummary,
+} from './engine/nearby.js';
 import { packingList, packingSummary } from './engine/packing.js';
 import { DATA_QUALITY, DISCLAIMER, trainTimesNote, tripDataQuality } from './engine/provenance.js';
 import { dailyPerPerson, exploreDestinations, monthName, resolveDestination } from './engine/search.js';
@@ -209,6 +218,25 @@ const bestMonthsInput = z.object({
     .max(MAX_DAYS)
     .optional()
     .describe(`Trip length in days the answer is framed for (default ${BEST_MONTHS_DEFAULT_DAYS}). It does not change the monthly climate figures or the score.`),
+});
+
+const nearbySightsInput = z.object({
+  city: short().describe('City to look around, as a name, id or alias, for example Florence.'),
+  radiusKm: z
+    .number()
+    .min(NEARBY_MIN_RADIUS_KM)
+    .max(NEARBY_MAX_RADIUS_KM)
+    .optional()
+    .describe(
+      `Search radius in straight-line kilometres from the city centre, ${NEARBY_MIN_RADIUS_KM} to ${NEARBY_MAX_RADIUS_KM} (default ${NEARBY_DEFAULT_RADIUS_KM}).`,
+    ),
+  limit: z
+    .number()
+    .int()
+    .min(1)
+    .max(NEARBY_MAX_LIMIT)
+    .optional()
+    .describe(`Most sights to list, 1 to ${NEARBY_MAX_LIMIT} (default ${NEARBY_DEFAULT_LIMIT}), nearest first.`),
 });
 
 const findSightInput = z.object({
@@ -555,6 +583,24 @@ export function createServer(options: ServerOptions = {}): McpServer {
       return {
         content: [{ type: 'text' as const, text: bestMonthsSummary(result, days ?? BEST_MONTHS_DEFAULT_DAYS) }],
         structuredContent: asStructured(result),
+      };
+    }),
+  );
+
+  server.registerTool(
+    'nearby_sights',
+    {
+      title: 'Sights near a city',
+      description:
+        `What else is near this city: the sights of other covered cities within radiusKm straight-line (haversine) kilometres of this city's centre, nearest first, up to limit sights (default ${NEARBY_DEFAULT_LIMIT}, at most ${NEARBY_MAX_LIMIT}; radius default ${NEARBY_DEFAULT_RADIUS_KM} km, ${NEARBY_MIN_RADIUS_KM} to ${NEARBY_MAX_RADIUS_KM}). Each sight has its id, name, city and country, the distance in km from the centre and the train hours from this city when the rail graph links the two cities (omitted when there is no rail link). The city's own sights are left out. An unknown city is an error with close matches.`,
+      inputSchema: nearbySightsInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    guarded(({ city, radiusKm, limit }: { city: string; radiusKm?: number; limit?: number }) => {
+      const result = nearbySights({ city, radiusKm, limit });
+      return {
+        content: [{ type: 'text' as const, text: nearbySightsSummary(result) }],
+        structuredContent: asStructured({ city: result.city, radiusKm: result.radiusKm, sights: result.sights }),
       };
     }),
   );

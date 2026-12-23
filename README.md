@@ -293,6 +293,11 @@ rest are estimates (see [About the data](#about-the-data)).
   typos: exact names first, then prefix and substring hits, then by city name, up to 20 matches
   with the sight id (ready for `mustSee` or `avoid`), name, city and country. Pass `city` to narrow
   it; with no match it suggests up to three close sights.
+- **What else is near this city.** Ask "what else is near Kyoto?" and `nearby_sights` lists the
+  sights of other covered cities within a straight-line radius of the city's centre (default 150
+  km, 1 to 1000), nearest first, each with its distance in km and — where the rail graph links the
+  two cities — the train hours from here. Up to 15 sights by default (at most 50); the city's own
+  sights are left out, and nothing in range is a plain message, not an error.
 - **Take it with you.** Export to your calendar (.ics: one all-day event per day, with that day's sights, times and travel in the description), as Markdown, or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons, by asking, or from the terminal with `plan ... --ics trip.ics`. From the terminal there is also a printable page for paper or PDF: `plan ... --html trip.html`. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet. To hand someone the trip itself, `plan ... --share` prints a link with the whole request in its fragment (`view.html#t=...`, no account and no stored copy) that reopens the same days, dates, budget and interests in the view; `plan --from-share <link>` plans it again in the terminal.
 - **It thinks about time.** With a start date, days are reordered so museums are not planned on the
   day they are closed; day trips start on arrival; sunrise treks and night shows keep their hour.
@@ -526,6 +531,7 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 | `compare_trips` | Two trips side by side: cities, days, all three budget tiers (total and per person), inter-city travel (mode and hours), sights and a first-city climate note, with a table of the differences (A minus B) | Text only |
 | `day_trips` | Day trips by train from one city: every covered city within `maxHours` one way (default 2, at most 6), fastest first, with one-way and round-trip hours, the change cities on the route and the top 5 sights | Text only |
 | `find_sight` | Find a sight anywhere in the dataset by name or id (case, accents and small typos ignored), optionally narrowed to one `city`: up to 20 matches with id, name, city and country; close suggestions when nothing matches | Text only |
+| `nearby_sights` | Sights of other covered cities within `radiusKm` straight-line kilometres of one city's centre (default 150, 1-1000), nearest first, up to `limit` (default 15, at most 50): id, name, city, country, distance in km and train hours where a rail link exists; the city's own sights are left out | Text only |
 | `packing_list` | A packing list from the climate of the months a trip covers: clothing layers by temperature band, rain gear, sun protection and trip basics, each item with the figures behind it (takes the same arguments as `plan_trip`) | Text only |
 | `best_months` | Rank the months for a city or a trip, best first, from the monthly climate: average high (18-26°C is comfortable) and rainy days, scored 0-10 with the per-city figures behind each score; optional `months` (1-12) and `days` (default 7) | Text only |
 | `budget_breakdown` | Where the money goes for a trip: the five budget categories with amount and % of the total (largest first), the total per person and per person per day, the per-city totals and the other two tiers (takes the same arguments as `plan_trip`, plus an optional `tier`) | Text only |
@@ -598,6 +604,17 @@ With no match the text says so and names up to three close sights (`No sight mat
 Pyramid". Did you mean: ...?`); when the city has none, the suggestions come from the whole dataset
 and name the city. The dataset has no per-sight transit directions, so no "how to get there" hint
 is given.
+
+`nearby_sights` takes `city` (a name, id or alias, resolved like any city name; unknown is an
+error with close matches), optional `radiusKm` (1 to 1000, default 150) and optional `limit` (1
+to 50, default 15). It lists the sights of every other covered city within that straight-line
+(haversine) distance of this city's centre, nearest first, and leaves the city's own sights out.
+Each sight has `id`, `name`, `city`, `country`, `distanceKm` (straight-line from the centre, to
+0.1 km) and `trainHours`, the one-way time on the rail graph when a link exists between the two
+cities (omitted when none does). The text is a numbered list (`1. Minoo Park and Waterfall
+(osaka-minoo-park), Osaka, Japan. 32.2 km from Kyoto, 0.5 h by train.`), `structuredContent` is
+`{ city: { name, country }, radiusKm, sights }`, and nothing in range is an empty list with a
+message, not an error. It has no view.
 `packing_list` takes the same arguments as `plan_trip` and plans the trip with the same engine,
 then reads the dataset's monthly climate for the months each city's days fall in (a stay that
 crosses into a new month is read for both). Clothing layers follow the average high — warm above

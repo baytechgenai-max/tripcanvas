@@ -1458,6 +1458,41 @@
      "readOnlyHint": true,
      "openWorldHint": false
     }
+   },
+   {
+    "name": "nearby_sights",
+    "title": "Sights near a city",
+    "description": "What else is near this city: the sights of other covered cities within radiusKm straight-line (haversine) kilometres of this city's centre, nearest first, up to limit sights (default 15, at most 50; radius default 150 km, 1 to 1000). Each sight has its id, name, city and country, the distance in km from the centre and the train hours from this city when the rail graph links the two cities (omitted when there is no rail link). The city's own sights are left out. An unknown city is an error with close matches.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "city": {
+       "type": "string",
+       "maxLength": 200,
+       "description": "City to look around, as a name, id or alias, for example Florence."
+      },
+      "radiusKm": {
+       "description": "Search radius in straight-line kilometres from the city centre, 1 to 1000 (default 150).",
+       "type": "number",
+       "minimum": 1,
+       "maximum": 1000
+      },
+      "limit": {
+       "description": "Most sights to list, 1 to 50 (default 15), nearest first.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 50
+      }
+     },
+     "required": [
+      "city"
+     ],
+     "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "annotations": {
+     "readOnlyHint": true,
+     "openWorldHint": false
+    }
    }
   ]
  },
