@@ -6,7 +6,7 @@ explore destinations, look up a city, export to a calendar, a CSV spreadsheet or
 list day trips by train, find a sight anywhere in the dataset, list the sights near a city,
 build a packing list from the trip's climate, rank the best months to go, suggest where to go
 from a month and budget and break down a trip's budget, plus an interactive globe view for hosts
-that support MCP Apps. So far the view has been tested in the official `AppBridge` in headless Chrome,
+that support MCP Apps (plan, explore and suggest results). So far the view has been tested in the official `AppBridge` in headless Chrome,
 not yet in a real chat host.
 
 No API keys, no network calls: everything plans from the curated dataset bundled in this package.
@@ -145,8 +145,11 @@ cities (one, or two from 4 days when a train links one) for those days and trave
 filters out destinations that do not fit; if none fit, the cheapest come back marked over budget
 with a note. Up to 5 destinations come back, higher score first then by name; the text is a
 numbered list and `structuredContent` is `{ query, destinations: [{ id, name, country, region,
-score, bestMonth, bestMonths, estimatedCost, budgetFit, sights, cities, reason }] }`. An unknown
-month, bad input or an unknown region is an error with a clear message.
+score, bestMonth, bestMonths, estimatedCost, budgetFit, sights, cities, reason, lat, lon }] }`.
+The tool points at the view: the suggestions are drawn as destination cards on the globe, each
+with a Plan this trip button that calls `plan_trip` for that destination with the same days,
+party, month, interests and budget. An unknown month, bad input or an unknown region is an error
+with a clear message.
 `budget_breakdown` takes the same arguments as `plan_trip` plus an optional `tier` (`budget`,
 `mid` or `luxury`; omit it for the tier `plan_trip` would pick), plans the trip with the same
 engine and reads its budget. It returns the total, `perPerson` and `perPersonPerDay`, the five

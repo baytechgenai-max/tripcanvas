@@ -22,7 +22,7 @@ import {
   suggestTripSummary,
   type SuggestTripParams,
 } from '../src/engine/suggest.js';
-import { createServer } from '../src/server.js';
+import { VIEW_URI, createServer } from '../src/server.js';
 import type { Destination, SuggestTripResult } from '../src/types.js';
 
 const dests = allDestinations();
@@ -61,14 +61,14 @@ test('parseMonth reads numbers and month names, and refuses anything else', () =
   assert.throws(() => parseMonth(13), /whole number from 1 to 12/);
 });
 
-test('suggest_trip is registered read-only, closed-world and text only', async () => {
+test('suggest_trip is registered read-only, closed-world and points at the view', async () => {
   const { client, close } = await connect();
   try {
     const tool = (await client.listTools()).tools.find((t) => t.name === 'suggest_trip');
     assert.ok(tool, 'suggest_trip is registered');
     assert.equal(tool.annotations?.readOnlyHint, true);
     assert.equal(tool.annotations?.openWorldHint, false);
-    assert.equal(tool._meta?.ui, undefined, 'suggest_trip has no view');
+    assert.deepEqual(tool._meta?.ui, { resourceUri: VIEW_URI }, 'suggest_trip shows its results in the view');
     const props = tool.inputSchema.properties as Record<string, { description?: string }>;
     assert.deepEqual(Object.keys(props).sort(), ['budget', 'days', 'interests', 'month', 'region', 'travellers']);
     assert.deepEqual([...(tool.inputSchema.required ?? [])], ['month'], 'month is required');
@@ -282,6 +282,9 @@ test('MCP: text and structuredContent agree, and bad months come back as isError
       assert.equal(typeof d.bestMonth, 'boolean');
       assert.equal(typeof d.estimatedCost, 'number');
       assert.equal(d.budgetFit, true);
+      const city = byName.get(d.name)!;
+      assert.equal(d.lat, city.lat, `${d.name} carries its latitude for the globe`);
+      assert.equal(d.lon, city.lon, `${d.name} carries its longitude for the globe`);
       assert.ok(Array.isArray(d.sights) && d.sights.length > 0 && d.sights.length <= 3);
       assert.ok(Array.isArray(d.cities) && d.cities.length >= 1 && d.cities.length <= 2);
       assert.ok(d.reason.includes(`Estimated $${d.estimatedCost.toLocaleString('en-US')}`));

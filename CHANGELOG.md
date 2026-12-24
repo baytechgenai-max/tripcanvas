@@ -25,10 +25,11 @@ First version.
   for a best month (or shoulder month), matched interests and budget headroom. Each suggestion
   has `score`, `bestMonth`, `bestMonths`, `estimatedCost` (mid-tier `plan_trip` total for the
   suggested cities, one or two from 4 days, for those days and travellers), `budgetFit`
-  (true/false/null), `sights`, `cities` and `reason`. A budget filters out what does not fit; if
-  nothing fits, the cheapest come back marked over budget with a note. An unknown month, bad
-  input or an unknown region is a clear error. Text only, read-only and closed-world;
-  `structuredContent` is `{ query, destinations }` plus `dataQuality`.
+  (true/false/null), `sights`, `cities`, `reason`, and the destination's `lat` and `lon`. A budget
+  filters out what does not fit; if nothing fits, the cheapest come back marked over budget with a
+  note. An unknown month, bad input or an unknown region is a clear error. Read-only and
+  closed-world, with the view attached (`_meta.ui`); the plain-text summary stays for hosts
+  without MCP Apps. `structuredContent` is `{ query, destinations }` plus `dataQuality`.
 - `compare_trips`: two trip options side by side. Takes `a` and `b`, both `plan_trip` requests
   (both required, same arguments), plans each with the same engine and returns, per side: cities
   in order, days, all three budget tiers (total and per person), inter-city travel by mode and
@@ -297,6 +298,17 @@ First version.
 
 ### View
 
+- `suggest_trip` results render as destination cards in every layout, reusing the explore-card
+  pattern: `h1` "Where to go in <Month>", the query line, any notes, and one card per destination
+  (`id="s-<id>"`, pinned on the globe and turning it on hover and keyboard focus) with the name and
+  country, an estimated-cost chip, a Within budget / Over budget chip when a budget was given, the
+  reason, the top sights and a **Plan this trip** button. The button calls `plan_trip` for that
+  destination with the suggest call's days, travellers, month, interests and budget at the mid
+  tier (`ui/suggest.ts`: `suggestPlanArgs`, `suggestSubtitle`); the model context updates when the
+  trip lands, and a refused call says so in words ("plan 7 days in Lima") like the explore
+  buttons. `readModel` gates the suggest shape (a malformed payload is named and not rendered; at
+  most 5 destinations, 3 sights and 2 cities). The demo page gains a "Suggest a trip" button, and
+  `npm run web:check` exercises the cards, the plan button and a refusal.
 - A share link opens the trip it carries: on load the view reads `#t=<token>` from its own address
   and plans that trip with `plan_trip` instead of waiting for the model (`ui/share.ts`, the server's
   `share.ts` codec, so a link written by the CLI is read by the page). A damaged, cut-short or

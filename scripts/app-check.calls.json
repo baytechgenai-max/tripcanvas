@@ -1,4 +1,5 @@
 {
   "plan_trip": { "destinations": ["Lisbon", "Porto"], "days": 5, "month": 5, "interests": ["food", "history"] },
-  "explore_destinations": { "month": 10, "interests": ["food"] }
+  "explore_destinations": { "month": 10, "interests": ["food"] },
+  "suggest_trip": { "month": 10, "days": 7, "travellers": 2, "budget": 2500, "interests": ["food"] }
 }

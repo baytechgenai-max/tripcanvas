@@ -1558,6 +1558,12 @@
     "annotations": {
      "readOnlyHint": true,
      "openWorldHint": false
+    },
+    "_meta": {
+     "ui": {
+      "resourceUri": "ui://tripcanvas/view.html"
+     },
+     "ui/resourceUri": "ui://tripcanvas/view.html"
     }
    }
   ]

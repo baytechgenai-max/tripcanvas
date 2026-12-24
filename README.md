@@ -277,8 +277,12 @@ rest are estimates (see [About the data](#about-the-data)).
   interests such as beach or food. Each suggestion says whether the month is among the city's
   best months, the estimated mid-tier cost for the whole party (the same engine `plan_trip` uses),
   whether it fits the budget, its top sights, one or two suggested cities and a short reason.
-  A budget filters out what does not fit and lifts cheaper in-season options; if nothing fits,
-  the cheapest come back marked over budget. An unknown month or region is a clear error.
+  In the view each suggestion is a card on the globe: name and country, the cost and a within /
+  over budget chip, the reason, the top sights and a **Plan this trip** button that plans that
+  destination for the same days, party, month, interests and budget (or says in words what to ask
+  if the chat app refuses the call). A budget filters out what does not fit and lifts cheaper
+  in-season options; if nothing fits, the cheapest come back marked over budget. An unknown month
+  or region is a clear error.
 - **See where the money goes.** Ask "where does the budget go for Tokyo and Kyoto in April?"
   and `budget_breakdown` plans the trip with the same engine and lays out its budget: the five
   categories (stay, food, local transport, activities, between-cities travel) with their amount
@@ -310,7 +314,7 @@ rest are estimates (see [About the data](#about-the-data)).
 - **Take it with you.** Export to your calendar (.ics: one all-day event per day, with that day's sights, times and travel in the description), as Markdown, as a CSV spreadsheet (one row per stop: day, date, city, country, start and end time, sight id, name, category, mustSee; RFC 4180 quoting), or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons, by asking, or from the terminal with `plan ... --ics trip.ics` or `plan ... --csv trip.csv`. From the terminal there is also a printable page for paper or PDF: `plan ... --html trip.html`. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet. To hand someone the trip itself, `plan ... --share` prints a link with the whole request in its fragment (`view.html#t=...`, no account and no stored copy) that reopens the same days, dates, budget and interests in the view; `plan --from-share <link>` plans it again in the terminal.
 - **It thinks about time.** With a start date, days are reordered so museums are not planned on the
   day they are closed; day trips start on arrival; sunrise treks and night shows keep their hour.
-- **Small and testable.** The view is one 358 kB HTML file (105 kB gzipped), the server bundle is
+- **Small and testable.** The view is one 346 kB HTML file (104 kB gzipped), the server bundle is
   about 78 kB, the engine answers in well under a millisecond, and a settled globe redraws only its
   moving route.
 
@@ -549,7 +553,7 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 | `nearby_sights` | Sights of other covered cities within `radiusKm` straight-line kilometres of one city's centre (default 150, 1-1000), nearest first, up to `limit` (default 15, at most 50): id, name, city, country, distance in km and train hours where a rail link exists; the city's own sights are left out | Text only |
 | `packing_list` | A packing list from the climate of the months a trip covers: clothing layers by temperature band, rain gear, sun protection and trip basics, each item with the figures behind it (takes the same arguments as `plan_trip`) | Text only |
 | `best_months` | Rank the months for a city or a trip, best first, from the monthly climate: average high (18-26°C is comfortable) and rainy days, scored 0-10 with the per-city figures behind each score; optional `months` (1-12) and `days` (default 7) | Text only |
-| `suggest_trip` | Where should I go? Ranks up to 5 destinations for a month (1-12 or a name) and optional `days` (1-21, default 7), total `budget` in USD, `travellers` (1-6, default 2), `region` (continent, area or country) and `interests`: score, best-month match, estimated mid-tier cost for the party, budget fit, top sights, one or two suggested cities and a reason | Text only |
+| `suggest_trip` | Where should I go? Ranks up to 5 destinations for a month (1-12 or a name) and optional `days` (1-21, default 7), total `budget` in USD, `travellers` (1-6, default 2), `region` (continent, area or country) and `interests`: score, best-month match, estimated mid-tier cost for the party, budget fit, top sights, one or two suggested cities and a reason | Globe with pins and destination cards, each with a Plan this trip button |
 | `budget_breakdown` | Where the money goes for a trip: the five budget categories with amount and % of the total (largest first), the total per person and per person per day, the per-city totals and the other two tiers (takes the same arguments as `plan_trip`, plus an optional `tier`) | Text only |
 
 Every tool also returns a plain-text summary, so hosts without MCP Apps support still get a useful
@@ -679,9 +683,15 @@ for those days and travellers; from 4 days a second city joins when a train link
 filters out destinations that do not fit; if none fit, the cheapest come back marked over
 budget with a note. Up to 5 destinations come back, higher score first then by name, each with
 `id`, `name`, `country`, `region`, `score`, `bestMonth`, `bestMonths`, `estimatedCost`,
-`budgetFit` (true, false, or null without a budget), `sights`, `cities` and `reason`; the text is
-a numbered list that repeats the same reason. An unknown month, bad input or an unknown region
-is an error with a clear message. It has no view.
+`budgetFit` (true, false, or null without a budget), `sights`, `cities`, `reason` and the
+destination's `lat` and `lon`; the text is a numbered list that repeats the same reason. In the
+view the suggestions are cards pinned on the globe, one per destination, each with the name and
+country, an estimated-cost chip, a Within budget / Over budget chip when a budget was given, the
+reason, the top sights and a **Plan this trip** button. The button calls `plan_trip` for that
+destination with the suggest call's `days`, `travellers`, `month`, `interests` and `budget`
+(`budgetUSD`), at the `mid` tier the estimate was quoted at; if the chat app refuses the call the
+view says so and what to ask in the chat instead. An unknown month, bad input or an unknown
+region is an error with a clear message.
 
 ## How planning works
 

@@ -10,7 +10,7 @@ Three layouts ship today:
 |---|---|---|
 | `classic` | Classic | The original sidebar itinerary: controls row, budget card, day cards in a column. The default. |
 | `timeline` | Timeline | A reading-first vertical timeline with a connecting line, built to stay readable at 320 px. Picked automatically for frames 480 px wide or less (see below). |
-| `compact` | Compact | A one-screen summary for small inline frames: one-line days that open on demand, controls on one scrolling row, short explore cards in a grid. A 40-day trip is about 3,900 px tall at 390 px, against about 19,400 in Classic. |
+| `compact` | Compact | A one-screen summary for small inline frames: one-line days that open on demand, controls on one scrolling row, short explore and suggest cards in a grid. A 40-day trip is about 3,900 px tall at 390 px, against about 19,400 in Classic. |
 
 All three appear in the view's Layout picker (`select[aria-label="UI theme"]`), so switching never
 depends on one theme's markup.
@@ -58,7 +58,10 @@ change as `rail-<layout>-<scheme>-<width>-via.png`. Copy:
 ## The contract (`frontend/src/ui/types.ts`)
 
 ```ts
-type ViewModel = { kind: 'trip'; trip: Trip } | { kind: 'explore'; explore: ExploreResult };
+type ViewModel =
+  | { kind: 'trip'; trip: Trip }
+  | { kind: 'explore'; explore: ExploreResult }
+  | { kind: 'suggest'; suggest: SuggestTripResult };
 
 interface Theme extends ThemeInfo {
   id: string;          // stable id, also the data-theme-id value
@@ -74,12 +77,12 @@ A theme owns nothing else in the document.
 
 `ThemeActions` is the only way out of a theme:
 
-- `plan(args)` / `explore(args)` — ask the server to plan a trip or re-rank destinations.
+- `plan(args)` / `explore(args)` — ask the server to plan a trip (explore and suggest cards) or re-rank destinations.
 - `replan(patch)` — re-plan the current trip with a patch to its echoed request.
 - `exportTrip('markdown' | 'ics' | 'csv' | 'kml' | 'gpx' | 'geojson')`, `requestFullscreen()` — host features. Spread `exportButtons(actions)` (from `ui/dom.ts`) into the actions row for the six export buttons rather than writing them by hand: one list of labels, one download path.
 - `setTheme(id)` — switch layouts; `themePicker(actions)` calls this and main.ts remembers the choice.
-- `focusCity(lat, lon)` — turn the globe to a city. Explore cards call it on hover and when
-  keyboard focus enters the card: spread `showOnGlobe(actions, lat, lon)` (from `ui/dom.ts`) into
+- `focusCity(lat, lon)` — turn the globe to a city. Explore and suggest cards call it on hover and
+  when keyboard focus enters the card: spread `showOnGlobe(actions, lat, lon)` (from `ui/dom.ts`) into
   the card's props rather than wiring `onmouseenter` alone, which left keyboard users behind.
 - `scrollTo(id)` — jump to `city-<id>` / `x-<id>` (the city strip). It scrolls, opens the card if
   the layout folds it (a `<details>` that is a direct child of the card, as in Compact), and moves
@@ -100,8 +103,7 @@ A theme owns nothing else in the document.
 Themes never call the server, the globe or the MCP client directly, and never use `innerHTML`; all
 user-facing text is set as text nodes. A theme can trust the model's shape: `main.ts` hands it only
 results that pass `readModel` (`frontend/src/ui/model.ts`: every field a layout reads, finite
-numbers, known enum values, at most 60 days, 12 cities, 24 explore results and 2 000 characters per
-text). A field a new theme starts to read belongs in that check; `frontend/test/hostile-model.test.mjs`
+numbers, known enum values, at most 60 days, 12 cities, 24 explore results, 5 suggestions and 2 000 characters per text). A field a new theme starts to read belongs in that check; `frontend/test/hostile-model.test.mjs`
 renders seeded malformed and markup-laden results in every registered theme.
 
 ## Which theme loads (`frontend/src/ui/config.ts`)
@@ -214,7 +216,7 @@ destroyed. `main.ts` records it first and `pickFocus()` chooses where focus goes
 2. otherwise a control of the same element and classes at the same position: after removing a stop,
    the stop that took its place (or the previous one, if the next is inside a closed day); after
    `Undo`, the button now first in the actions row; `Full screen` becomes `Exit full screen`;
-3. otherwise the new view's `h1` (an explore card's plan button became a trip).
+3. otherwise the new view's `h1` (an explore or suggest card's plan button became a trip).
 
 Focus is read when the result lands, not when the call started, so a second key pressed while the
 first request was in flight is the one that counts. Focus never falls back to the document body.
@@ -225,7 +227,8 @@ the e2e's "keyboard flow" step drives every case with Enter or Space in all thre
 ## When the chat app refuses the view's calls (`frontend/src/ui/refused.ts`)
 
 Every control that reaches the server (a tier, pace or travel-mode switch, `+ day` / `− day`,
-removing a stop and `Undo`, a move, an explore filter or plan button, an export) goes through the
+removing a stop and `Undo`, a move, an explore filter or plan button, a suggest card's Plan this trip
+button, an export) goes through the
 host, and a host may refuse it: DeepSeek Harness with `dsh-mcp-apps` does by default
 (`allowAppToolCalls: deny`), and under `approve` once the model's turn is over. `isRefusedCall()`
 reads the thrown error: dsh-mcp-apps's wordings (`not permitted for this session`, `Cannot request
@@ -243,7 +246,7 @@ A refusal is said in the toast (the shared live region, `role="status"`), in eve
 
 The example names what was pressed (`replanAsk()`, `moveAsk()`, `exploreAsk()`: "re-plan at a
 Relaxed pace", "re-plan without Gion", "add a day in Osaka", "move Gion to stop 1 on day 2", "plan 4
-days in Kyoto", "show where to go in Europe in October", "export the trip as Markdown", "export the trip as a KML map file for Google My Maps"). The panel
+days in Kyoto", "plan 7 days in Lima" from a suggest card, "show where to go in Europe in October", "export the trip as Markdown", "export the trip as a KML map file for Google My Maps"). The panel
 is redrawn from the plan on screen, so a switch goes back to the tier that is really planned, and a
 request that was waiting for the refused one (a second arrow press, a held move) is dropped rather
 than sent; `#move-status` is cleared, so it no longer says "Moving … once the current change
@@ -397,12 +400,30 @@ they are in the DOM and day headings stay outside `<summary>`, where they keep t
   `actions.plan({ destinations: [id], days: idealDays, month, interests, style })`.
 - Footer disclaimer.
 
+**Suggest view** (`suggest_trip`)
+
+- `h1` `Where to go in <Month>`; `p.sub` with the days, party, `mid-tier cost`, the budget when
+  given, the region and the interests (`suggestSubtitle()` in `ui/suggest.ts`).
+- `themePicker(actions)` (Classic: in a `.controls` row; Timeline: in the `tl-head` pickrow;
+  Compact: in `cp-top`).
+- Optional `ul.warn` notes (an unknown interest, nothing within budget, no matches).
+- Cards as `section.day` (Compact: `cp-card`) with `id="s-<cityId>"` and
+  `...showOnGlobe(actions, lat, lon)`; `h2.cardtitle` `<City>, <Country>`; a `.chips` group with a
+  `.chip` for the estimated cost (`$X`) and, when the result has a budget, a `.chip.good`
+  `Within budget` or `.chip.bad` `Over budget`; `p.blurb` with the reason; a `p.blurb`
+  `Top sights: ...` line when there are sights; and `button.cta` reading `Plan this trip` with
+  `aria-label="Plan this trip: N days in <City>"` calling
+  `actions.plan(suggestPlanArgs(suggest, d))` — `{ destinations: [id], days, travellers, month,
+  interests, style: 'mid' }` plus `budgetUSD` when the suggest call had a budget.
+- Footer disclaimer. With no destinations there are no cards; the server's note explains why.
+
 `scripts/preview.mjs` writes one preview page per sample and layout (registered in
 `scripts/themes.mjs`: `trip.html`, `trip-timeline.html`, `trip-compact.html`, etc.) plus
 `empty.html`, the view before any result. The samples are `trip` (8 days in Japan), `explore`,
-`world` (40 days, 12 cities), `over` (over budget with one stop removed, so the red badge, the
-budget warning and the Undo button are scanned too) and `rail` (Edinburgh → Amsterdam → Paris →
-Madrid by train, two changes: the longest journey text). Open each with its `?theme=<id>`: without it, a remembered choice or the narrow-host rule
+`suggest` (April, 7 days, 2 travellers, $2,500, food), `world` (40 days, 12 cities), `over` (over
+budget with one stop removed, so the red badge, the budget warning and the Undo button are scanned
+too) and `rail` (Edinburgh → Amsterdam → Paris → Madrid by train, two changes: the longest journey
+text). Open each with its `?theme=<id>`: without it, a remembered choice or the narrow-host rule
 may pick another layout. `scripts/layout-check.mjs` and `scripts/a11y-check.mjs` visit every page in
 every layout and the placeholder; the layout check also asserts the narrow-host pick at each width.
 `scripts/e2e-host.mjs` switches layouts live and asserts the trip survives the switch.

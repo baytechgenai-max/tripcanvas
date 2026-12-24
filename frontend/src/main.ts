@@ -389,10 +389,12 @@ async function toggleFullscreen(): Promise<void> {
 
 // ---------- themes ----------
 
-/** The name of the explore card a plan button belongs to, for the words of a refusal. */
+/** The name of the explore or suggest card a plan button belongs to, for the words of a refusal. */
 function cityOf(args: Record<string, unknown>): string | undefined {
   const id = Array.isArray(args.destinations) ? args.destinations[0] : undefined;
-  return current?.kind === 'explore' ? current.explore.results.find((x) => x.id === id)?.name : undefined;
+  if (current?.kind === 'explore') return current.explore.results.find((x) => x.id === id)?.name;
+  if (current?.kind === 'suggest') return current.suggest.destinations.find((x) => x.id === id)?.name;
+  return undefined;
 }
 
 function buildActions(): ThemeActions {
@@ -458,21 +460,28 @@ function paint(): void {
       scrollTo(`city-${t.cities[i].id}`);
       if (source === 'key') globeStatus.textContent = `${t.cities[i].name}, city ${i + 1} of ${t.cities.length}`;
     };
-  } else {
+  } else if (current.kind === 'explore') {
     const r = current.explore;
     globe.set(r.results.map((x) => ({ lat: x.lat, lon: x.lon, label: x.name })), false);
     globe.onpick = (i, source) => {
       scrollTo(`x-${r.results[i].id}`);
       if (source === 'key') globeStatus.textContent = `${r.results[i].name}, ${i + 1} of ${r.results.length}`;
     };
+  } else {
+    const s = current.suggest;
+    globe.set(s.destinations.map((d) => ({ lat: d.lat, lon: d.lon, label: d.name })), false);
+    globe.onpick = (i, source) => {
+      scrollTo(`s-${s.destinations[i].id}`);
+      if (source === 'key') globeStatus.textContent = `${s.destinations[i].name}, ${i + 1} of ${s.destinations.length}`;
+    };
   }
   renderPanel();
 }
 
 /**
- * Show a tool result. Anything but a trip or an explore list is ignored; a malformed one (see
- * `readModel`) keeps what is on screen and says so, rather than throwing inside a layout and
- * leaving the placeholder spinning. Returns whether the result is now on screen.
+ * Show a tool result. Anything but a trip, an explore list or a suggest list is ignored; a
+ * malformed one (see `readModel`) keeps what is on screen and says so, rather than throwing inside
+ * a layout and leaving the placeholder spinning. Returns whether the result is now on screen.
  */
 function render(data: unknown): boolean {
   const model = readModel(data);

@@ -62,7 +62,7 @@ try {
   const names = tools.map((t) => t.name).sort();
   console.log(`tools: ${names.join(', ')}`);
   assert.deepEqual(names, ['best_months', 'budget_breakdown', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'get_destination', 'nearby_sights', 'packing_list', 'plan_trip', 'suggest_trip']);
-  for (const name of ['plan_trip', 'explore_destinations']) {
+  for (const name of ['plan_trip', 'explore_destinations', 'suggest_trip']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool._meta?.ui?.resourceUri, VIEW, `${name} must point at the view`);
   }

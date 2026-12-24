@@ -3,14 +3,18 @@ import type { Child } from '../ui/dom';
 import { exploreSubtitle, reachLine } from '../ui/legs';
 import { liveCard } from '../ui/live';
 import { dayDrag, dayMover, stopDrag, stopMover } from '../ui/reorder';
+import { budgetFitText, sightsLine, suggestPlanArgs, suggestSubtitle } from '../ui/suggest';
 import type { Theme, ThemeActions, ViewModel } from '../ui/types';
 import './timeline.css';
 
-// The trip and explore shapes come from the view model itself, so this theme depends on no
-// module beyond ../ui/dom, ../ui/legs, ../ui/live, ../ui/types, ../ui/reorder and its own stylesheet.
+// The trip, explore and suggest shapes come from the view model itself, so this theme depends on
+// no module beyond ../ui/dom, ../ui/legs, ../ui/live, ../ui/types, ../ui/reorder, ../ui/suggest and
+// its own stylesheet.
 type Trip = Extract<ViewModel, { kind: 'trip' }>['trip'];
 type ExploreResult = Extract<ViewModel, { kind: 'explore' }>['explore'];
 type ExploreItem = ExploreResult['results'][number];
+type SuggestResult = Extract<ViewModel, { kind: 'suggest' }>['suggest'];
+type SuggestItem = SuggestResult['destinations'][number];
 type DayPlan = Trip['days'][number];
 type BudgetTier = Trip['budget']['tier'];
 type Pace = Trip['pace'];
@@ -395,12 +399,72 @@ function buildExplore(r: ExploreResult, actions: ThemeActions): Child[] {
   return nodes;
 }
 
+// ---------- suggest ----------
+
+function suggestCard(d: SuggestItem, index: number, s: SuggestResult, actions: ThemeActions): HTMLElement {
+  const fit = budgetFitText(d);
+  const sights = sightsLine(d);
+  return h(
+    'section',
+    { class: 'day tl-day tl-x', id: `s-${d.id}`, ...showOnGlobe(actions, d.lat, d.lon) },
+    h('div', { class: 'tl-marker', 'aria-hidden': 'true' }, h('span', { class: 'n' }, String(index + 1))),
+    h(
+      'div',
+      { class: 'tl-body' },
+      h(
+        'div',
+        { class: 'dayhead' },
+        h('h2', { class: 'cardtitle' }, `${d.name}, ${d.country}`),
+        h(
+          'span',
+          { class: 'chips' },
+          h('span', { class: 'chip', title: `Estimated mid-tier cost for ${s.query.days} days for ${s.query.travellers} travellers` }, money(d.estimatedCost)),
+          fit ? h('span', { class: fit === 'Within budget' ? 'chip good' : 'chip bad' }, fit) : null,
+        ),
+      ),
+      h('p', { class: 'blurb' }, d.reason),
+      sights ? h('p', { class: 'blurb' }, sights) : null,
+      h(
+        'button',
+        {
+          type: 'button',
+          class: 'cta',
+          'aria-label': `Plan this trip: ${s.query.days} days in ${d.name}`,
+          onclick: () => actions.plan(suggestPlanArgs(s, d)),
+        },
+        'Plan this trip',
+      ),
+    ),
+  );
+}
+
+function buildSuggest(s: SuggestResult, actions: ThemeActions): Child[] {
+  const nodes: Child[] = [
+    h('h1', {}, `Where to go in ${s.query.monthName}`),
+    h('p', { class: 'sub' }, suggestSubtitle(s)),
+    h(
+      'div',
+      { class: 'tl-head tl-head-static' },
+      h('div', { class: 'tl-pickrow' }, h('span', { class: 'tl-kicker' }, 'Suggestions'), themePicker(actions)),
+    ),
+  ];
+  if (s.notes?.length) nodes.push(h('ul', { class: 'warn' }, ...s.notes.map((n) => h('li', {}, n))));
+  if (s.destinations.length) nodes.push(h('div', { class: 'tl' }, ...s.destinations.map((d, i) => suggestCard(d, i, s, actions))));
+  nodes.push(h('p', { class: 'foot' }, DISCLAIMER));
+  return nodes;
+}
+
 export const timelineTheme: Theme = {
   id: 'timeline',
   name: 'Timeline',
   description: 'A reading-first vertical timeline: one column, day markers on a left rail, and calm, large type.',
   render(container, model, actions) {
-    const nodes = model.kind === 'trip' ? buildTrip(model.trip, actions, container) : buildExplore(model.explore, actions);
+    const nodes =
+      model.kind === 'trip'
+        ? buildTrip(model.trip, actions, container)
+        : model.kind === 'explore'
+          ? buildExplore(model.explore, actions)
+          : buildSuggest(model.suggest, actions);
     container.replaceChildren(...nodes.filter((n): n is Node => n instanceof Node));
   },
 };

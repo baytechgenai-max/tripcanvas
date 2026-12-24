@@ -49,6 +49,8 @@
 :where(.panel[data-theme-id='timeline']) .filters { align-items: center; gap: 6px; }
 :where(.panel[data-theme-id='timeline']) select { font: inherit; font-size: 13px; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; max-width: 100%; }
 :where(.panel[data-theme-id='timeline']) .chip.good { background: var(--good); border-color: var(--good); color: var(--good-ink); }
+:where(.panel[data-theme-id='timeline']) .chip.bad { background: var(--bad); border-color: var(--bad); color: var(--bad-ink); }
+:where(.panel[data-theme-id='timeline']) .chips { display: inline-flex; flex: none; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
 :where(.panel[data-theme-id='timeline']) .chip.alt { background: transparent; color: var(--fg2); }
 :where(.panel[data-theme-id='timeline']) .chip.must { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 :where(.panel[data-theme-id='timeline']) .dayfoot { font-size: 12px; margin: 6px 0 0; padding-top: 6px; border-top: 1px dashed var(--line); }

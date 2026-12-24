@@ -7,6 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { allDestinations } from '../backend/src/data.ts';
 import { planTrip } from '../backend/src/engine/planner.ts';
 import { exploreDestinations } from '../backend/src/engine/search.ts';
+import { suggestTrip } from '../backend/src/engine/suggest.ts';
 import { themes } from './themes.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -28,6 +29,8 @@ const samples = {
     budgetUSD: 4000,
   }),
   explore: exploreDestinations({ month: 10, interests: ['food', 'history'], limit: 6 }, allDestinations()),
+  // Suggest cards: a budget fit, top sights and a plan button on each destination.
+  suggest: suggestTrip({ month: 4, days: 7, travellers: 2, budget: 2500, interests: ['food'] }, allDestinations()),
   // A long world trip: long title, many cities, all three transport modes.
   world: planTrip({
     destinations: ['Lisbon', 'Reykjavik', 'New York', 'Mexico City', 'Cusco', 'Rio de Janeiro', 'Cape Town', 'Dubai', 'Beijing', 'Sydney', 'Queenstown', 'Paris'],

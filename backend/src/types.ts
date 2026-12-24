@@ -388,6 +388,9 @@ export interface SuggestDestination {
   cities: string[];
   /** Short human-readable reason, the same text the summary prints. */
   reason: string;
+  /** The destination's coordinates, so the view can pin the suggestion on the globe. */
+  lat: number;
+  lon: number;
 }
 
 export interface SuggestTripResult {

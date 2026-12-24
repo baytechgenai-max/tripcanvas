@@ -295,6 +295,20 @@
   color: var(--good-ink);
 }
 
+.panel[data-theme-id='compact'] .chip.bad {
+  background: var(--bad);
+  border-color: var(--bad);
+  color: var(--bad-ink);
+}
+
+.panel[data-theme-id='compact'] .chips {
+  display: inline-flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
 .panel[data-theme-id='compact'] .chip.alt {
   background: transparent;
 }

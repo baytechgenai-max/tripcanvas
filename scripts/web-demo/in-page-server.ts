@@ -12,6 +12,8 @@
 //      run reads only loaded data. So the guess only saves round trips; it can never change an answer.
 //   3. explore_destinations ranks every city from the index and reads sight names only for the cities
 //      it shows, so it is run, then the chunks of the cities in its answer are loaded, then it is run again.
+//      suggest_trip scores every candidate and reads the top sights of each, so it needs every chunk
+//      loaded before it runs.
 import { Client } from '@modelcontextprotocol/client';
 import { InMemoryTransport } from '@modelcontextprotocol/server';
 import { resolveDestination } from '../../backend/src/engine/search.js';
@@ -83,6 +85,7 @@ async function run(params: Json): Promise<Json> {
   const args = (params.arguments ?? {}) as Json;
   const explore = name === 'explore_destinations';
   if (!explore) await loadCities(named(name, args));
+  if (name === 'suggest_trip') await loadAll();
   for (let round = 0; round < 12; round++) {
     takeNeeded();
     setLenient(explore);

@@ -3,7 +3,8 @@
 //   1. the leak scan (no local paths, secrets, source maps or personal identifiers) and size budgets;
 //   2. the folder served as static files with its own _headers (so the CSP is enforced), opened in
 //      headless Chrome: the MCP server in the page lists its twelve tools, the starter trip renders in
-//      the real view, the presets, Explore and a typed trip work, a switch inside the view re-plans
+//      the real view, the presets, Explore, Suggest (cards, a card's plan button and a refused call)
+//      and a typed trip work, a switch inside the view re-plans
 //      through the in-page server and updates the model's context, and nothing at all is fetched
 //      from anywhere but the page's own folder (no CSP violations, no page errors); a share link
 //      (view.html#t=...) plans the trip it names, and a bad token falls back to the starter trip.
@@ -214,6 +215,61 @@ try {
   await titled(/^5 days\b.*Lisbon/);
   console.log(`explore: ${cards} cards; typed trip: "${await h1()}"; chunks fetched in all: ${[...new Set(chunkRequests)].sort().join(' ')}`);
   assert.equal(new Set(chunkRequests).size, chunkRequests.length, `no chunk should be fetched twice, got ${chunkRequests.join(', ')}`);
+
+  // Suggest: where should I go? Cards render with their reason, cost, budget fit and sights; a
+  // card's Plan this trip button plans that destination with the request's days, party and budget;
+  // a refused call says so in the toast and leaves the list on screen.
+  {
+    await page.fill('#start', '2027-04-05');
+    await page.fill('#days', '7');
+    await page.fill('#trav', '2');
+    await page.fill('#budget', '2500');
+    await page.fill('#int', 'food');
+    await page.click('#suggest');
+    await titled(/^Where to go in April$/);
+    await notBusy();
+    const suggestCards = view.locator('section.day[id^="s-"]');
+    const count = await suggestCards.count();
+    assert.ok(count >= 1, `suggest should list destinations, got ${count}`);
+    const firstCard = suggestCards.first();
+    const heading = (await firstCard.locator('h2').textContent()) ?? '';
+    const destId = ((await firstCard.getAttribute('id')) ?? '').replace(/^s-/, '');
+    const destName = heading.split(',')[0].trim();
+    const cardText = (await firstCard.textContent()) ?? '';
+    assert.ok(destName && heading.includes(','), `a card names the destination and its country: "${heading}"`);
+    assert.match(cardText, /Estimated \$[\d,]+ for 7 days for 2 travellers at mid tier/);
+    assert.match(cardText, /(Within budget|Over budget)/, 'a budget fit is shown when a budget was given');
+    assert.match(cardText, /Top sights: /);
+    const cta = firstCard.locator('button.cta');
+    assert.equal(((await cta.textContent()) ?? '').trim(), 'Plan this trip');
+    const ctaLabel = (await cta.getAttribute('aria-label')) ?? '';
+    assert.equal(ctaLabel, `Plan this trip: 7 days in ${destName}`);
+    // Refused by the chat app: the toast says so, asks for the trip in words, and the list stays.
+    await page.evaluate(() => { window.HOST_REFUSE_CALLS = 'Tool "{name}" is not permitted for this session'; });
+    await cta.click();
+    await view.waitForFunction(() => /did not let this view call TripCanvas/.test(document.querySelector('.toast.show')?.textContent ?? ''));
+    const refusedToast = (await view.textContent('.toast')) ?? '';
+    assert.ok(refusedToast.includes(`Ask in the chat instead, for example "plan 7 days in ${destName}"`), `refusal asks in words: ${refusedToast}`);
+    await notBusy();
+    assert.equal(await h1(), 'Where to go in April', 'the suggest list stays after a refused call');
+    await page.evaluate(() => { window.HOST_REFUSE_CALLS = undefined; });
+    // Then the real plan: the destination, for the same days, party, month, interests and budget.
+    await cta.click();
+    await titled(new RegExp(`^7 days in ${destName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`));
+    await notBusy();
+    const planned = await page.evaluate(() => window.host.calls.at(-1));
+    assert.equal(planned.name, 'plan_trip');
+    assert.deepEqual(planned.arguments.destinations, [destId]);
+    assert.equal(planned.arguments.days, 7);
+    assert.equal(planned.arguments.travellers, 2);
+    assert.equal(planned.arguments.month, 4);
+    assert.equal(planned.arguments.style, 'mid');
+    assert.equal(planned.arguments.budgetUSD, 2500);
+    assert.ok(planned.arguments.interests.includes('food'), `interests carried over: ${JSON.stringify(planned.arguments.interests)}`);
+    await page.waitForFunction(() => /adjusted the plan/.test(document.getElementById('context-text').textContent));
+    assert.equal(new Set(chunkRequests).size, chunkRequests.length, `no chunk should be fetched twice after suggest, got ${chunkRequests.join(', ')}`);
+    console.log(`suggest: ${count} cards; "${ctaLabel}" refused -> list stays; planned "${await h1()}" from card ${destId}`);
+  }
 
   // A request the schema refuses comes back as an error the page and the view both show.
   // (The form splits on commas, so this is one 201-character city name: the per-name limit.)

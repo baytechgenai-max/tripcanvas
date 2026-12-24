@@ -1,9 +1,10 @@
-import type { BudgetTier, ExploreResult, Pace, Trip } from '../../../backend/src/types';
+import type { BudgetTier, ExploreResult, Pace, SuggestTripResult, Trip } from '../../../backend/src/types';
 import { DISCLAIMER, exportButtons, fmtDate, h, MAX_DAYS, money, monthName, partyNote, price, segmented, showOnGlobe, themePicker } from '../ui/dom';
 import type { Child } from '../ui/dom';
 import { exploreSubtitle, reachLine } from '../ui/legs';
 import { liveCard } from '../ui/live';
 import { dayDrag, dayMover, stopDrag, stopMover } from '../ui/reorder';
+import { budgetFitText, sightsLine, suggestPlanArgs, suggestSubtitle } from '../ui/suggest';
 import type { Theme, ThemeActions } from '../ui/types';
 import './classic.css';
 
@@ -348,6 +349,51 @@ function renderExplore(container: HTMLElement, r: ExploreResult, actions: ThemeA
   );
 }
 
+// ---------- suggest ----------
+
+/** A suggestion card: name and country, the cost and budget fit, the reason, top sights, and a button to plan it. */
+function renderSuggest(container: HTMLElement, s: SuggestTripResult, actions: ThemeActions): void {
+  const cards = s.destinations.map((d) => {
+    const fit = budgetFitText(d);
+    const sights = sightsLine(d);
+    return h(
+      'section',
+      { class: 'day', id: `s-${d.id}`, ...showOnGlobe(actions, d.lat, d.lon) },
+      h(
+        'div',
+        { class: 'dayhead' },
+        h('h2', { class: 'cardtitle' }, `${d.name}, ${d.country}`),
+        h(
+          'span',
+          { class: 'chips' },
+          h('span', { class: 'chip', title: `Estimated mid-tier cost for ${s.query.days} days for ${s.query.travellers} travellers` }, money(d.estimatedCost)),
+          fit ? h('span', { class: fit === 'Within budget' ? 'chip good' : 'chip bad' }, fit) : null,
+        ),
+      ),
+      h('p', { class: 'blurb' }, d.reason),
+      sights ? h('p', { class: 'blurb' }, sights) : null,
+      h(
+        'button',
+        {
+          type: 'button',
+          class: 'cta',
+          'aria-label': `Plan this trip: ${s.query.days} days in ${d.name}`,
+          onclick: () => actions.plan(suggestPlanArgs(s, d)),
+        },
+        'Plan this trip',
+      ),
+    );
+  });
+  container.replaceChildren(
+    h('h1', {}, `Where to go in ${s.query.monthName}`),
+    h('p', { class: 'sub' }, suggestSubtitle(s)),
+    h('div', { class: 'controls' }, themePicker(actions)),
+    ...(s.notes?.length ? [h('ul', { class: 'warn' }, ...s.notes.map((n) => h('li', {}, n)))] : []),
+    ...cards,
+    h('p', { class: 'foot' }, DISCLAIMER),
+  );
+}
+
 /**
  * The original layout: a sidebar-style itinerary beside the globe, with the budget card,
  * the actions bar and the city strip exactly where they have always been.
@@ -358,6 +404,7 @@ export const classicTheme: Theme = {
   description: 'Sidebar itinerary beside the globe',
   render(container, model, actions) {
     if (model.kind === 'trip') renderTrip(container, model.trip, actions);
-    else renderExplore(container, model.explore, actions);
+    else if (model.kind === 'explore') renderExplore(container, model.explore, actions);
+    else renderSuggest(container, model.suggest, actions);
   },
 };

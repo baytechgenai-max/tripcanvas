@@ -2,7 +2,7 @@
 // the AppBridge host (scripts/e2e/host.ts), and a panel showing what the model gets back.
 // Shared by `npm run demo` (the server runs in Node) and the static web demo
 // (scripts/build-web-demo.mjs: the server runs in the tab). The ids are read by scripts/e2e-host.mjs
-// and scripts/web-demo-check.mjs: keep #dest, #days, #japan, #october, #rail, #explore, #status, #view.
+// and scripts/web-demo-check.mjs: keep #dest, #days, #japan, #october, #rail, #explore, #suggest, #status, #view.
 
 /**
  * @param {{ inBrowser?: boolean, sights?: { verified: number, total: number }, rail?: { verified: number, total: number }, cities?: number, preload?: string[] }} [options]
@@ -70,6 +70,7 @@ export function demoPage({ inBrowser = false, sights, rail, cities, preload = []
     <div class="row">
       <button type="submit">Plan trip</button>
       <button type="button" class="alt" id="explore">Where should I go?</button>
+      <button type="button" class="alt" id="suggest">Suggest a trip</button>
       <button type="button" class="alt" id="japan">8 days in Japan</button>
       <button type="button" class="alt" id="october">October in Europe</button>
       <button type="button" class="alt" id="rail">Rail through Europe</button>
@@ -142,6 +143,17 @@ ${inBrowser ? preload.map((href) => `<link rel="modulepreload" href="${href}">\n
   el('explore').addEventListener('click', () => {
     const month = val('start') ? Number(val('start').slice(5, 7)) : new Date().getMonth() + 1;
     run('explore_destinations', { month, interests: list('int'), limit: 8 });
+  });
+  // Where should I go? for a month, length, party and budget: the view draws a card per
+  // suggestion and each card's Plan this trip button plans that destination.
+  el('suggest').addEventListener('click', () => {
+    const month = val('start') ? Number(val('start').slice(5, 7)) : new Date().getMonth() + 1;
+    const a = { month };
+    if (val('days')) a.days = Number(val('days'));
+    if (val('trav')) a.travellers = Number(val('trav'));
+    if (val('budget')) a.budget = Number(val('budget'));
+    if (list('int').length) a.interests = list('int');
+    run('suggest_trip', a);
   });
   // Starter buttons fill the form, plan at a good time of year, and adopt the day count.
   async function preset(cities, month, extra) {

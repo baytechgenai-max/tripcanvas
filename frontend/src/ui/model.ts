@@ -1,10 +1,11 @@
 // The one gate between a tool result and the layouts. `structuredContent` arrives from whatever
-// server or host is on the other end, and every layout reads it as a typed Trip or ExploreResult:
+// server or host is on the other end, and every layout reads it as a typed Trip, ExploreResult or
+// SuggestTripResult:
 // before round 3 (2026-12-12) a missing field or a null day threw inside the layout (all three,
 // 36 of 39 malformed cases), a string where a number belongs printed "$NaN", and nothing bounded
 // how many cards a result could ask for. `readModel` checks the shape the layouts read, with the
 // server's own limits as bounds, and says what is wrong instead.
-import type { ExploreResult, Trip } from '../../../backend/src/types';
+import type { ExploreResult, SuggestTripResult, Trip } from '../../../backend/src/types';
 import type { ViewModel } from './types';
 
 /** Returns a path to the first problem, or undefined when the value fits. */
@@ -18,6 +19,8 @@ const num: Check = (v, p) => (typeof v === 'number' && Number.isFinite(v) ? unde
 const bool: Check = (v, p) => (typeof v === 'boolean' ? undefined : p);
 const oneOf = (...values: string[]): Check => (v, p) => (typeof v === 'string' && values.includes(v) ? undefined : p);
 const opt = (c: Check): Check => (v, p) => (v === undefined ? undefined : c(v, p));
+/** A value that may be null (a suggest result's `budgetFit` is null without a budget). */
+const orNull = (c: Check): Check => (v, p) => (v === null ? undefined : c(v, p));
 const arr = (c: Check, max: number): Check => (v, p) => {
   if (!Array.isArray(v) || v.length > max) return p;
   for (let i = 0; i < v.length; i++) {
@@ -174,10 +177,44 @@ const explore = obj({
   notes: opt(arr(str, 10)),
 });
 
+// Bounds follow suggest_trip: 5 destinations, 3 top sights, 2 suggested cities, 21 days, 6 travellers.
+const suggest = obj({
+  kind: oneOf('suggest'),
+  query: obj({
+    month: num,
+    monthName: str,
+    days: num,
+    travellers: num,
+    budget: opt(num),
+    region: opt(str),
+    interests: arr(str, 24),
+  }),
+  destinations: arr(
+    obj({
+      id: str,
+      name: str,
+      country: str,
+      region: str,
+      score: num,
+      bestMonth: bool,
+      bestMonths: months,
+      estimatedCost: num,
+      budgetFit: orNull(bool),
+      sights: arr(str, 3),
+      cities: arr(str, 2),
+      reason: str,
+      lat: num,
+      lon: num,
+    }),
+    5,
+  ),
+  notes: opt(arr(str, 10)),
+});
+
 /**
  * What a tool result asks the view to show: a model the layouts can render, `undefined` for a
- * result that is not a trip or an explore list (nothing to draw), or `{ error }` naming the first
- * field that does not fit, for a result that claims to be one but is malformed.
+ * result that is not a trip, an explore list or a suggest list (nothing to draw), or `{ error }`
+ * naming the first field that does not fit, for a result that claims to be one but is malformed.
  */
 export function readModel(data: unknown): ViewModel | { error: string } | undefined {
   const kind = typeof data === 'object' && data !== null ? (data as { kind?: unknown }).kind : undefined;
@@ -188,6 +225,10 @@ export function readModel(data: unknown): ViewModel | { error: string } | undefi
   if (kind === 'explore') {
     const bad = explore(data, 'explore');
     return bad ? { error: bad } : { kind: 'explore', explore: data as ExploreResult };
+  }
+  if (kind === 'suggest') {
+    const bad = suggest(data, 'suggest');
+    return bad ? { error: bad } : { kind: 'suggest', suggest: data as SuggestTripResult };
   }
   return undefined;
 }

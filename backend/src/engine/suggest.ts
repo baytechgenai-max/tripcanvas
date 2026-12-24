@@ -377,6 +377,8 @@ export function suggestTrip(params: SuggestTripParams, dests: Destination[] = al
     sights: s.sights,
     cities: s.cities.map((c) => c.name),
     reason: s.reason,
+    lat: s.dest.lat,
+    lon: s.dest.lon,
   }));
 
   return {

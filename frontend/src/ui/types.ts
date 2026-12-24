@@ -1,9 +1,10 @@
-import type { ExploreResult, Leg, Trip } from '../../../backend/src/types';
+import type { ExploreResult, Leg, SuggestTripResult, Trip } from '../../../backend/src/types';
 
 /** What a theme renders. The globe and the MCP wiring stay outside every theme. */
 export type ViewModel =
   | { kind: 'trip'; trip: Trip }
-  | { kind: 'explore'; explore: ExploreResult };
+  | { kind: 'explore'; explore: ExploreResult }
+  | { kind: 'suggest'; suggest: SuggestTripResult };
 
 /**
  * The text for one journey between cities, the same in every layout. A layout shows `chip` on the
@@ -42,7 +43,7 @@ export interface ThemeInfo {
 export type ExportFormat = 'markdown' | 'ics' | 'csv' | 'kml' | 'gpx' | 'geojson';
 
 export interface ThemeActions {
-  /** Ask the server to plan a trip (used by explore cards). */
+  /** Ask the server to plan a trip (used by explore and suggest cards). */
   plan(args: Record<string, unknown>): void;
   /** Ask the server to rank destinations (used by explore filters). */
   explore(args: Record<string, unknown>): void;
@@ -51,7 +52,7 @@ export interface ThemeActions {
   exportTrip(format: ExportFormat): void;
   requestFullscreen(): void;
   setTheme(id: string): void;
-  /** Move the globe to a city (an explore card on hover or keyboard focus: `showOnGlobe()` in ui/dom.ts). */
+  /** Move the globe to a city (an explore or suggest card on hover or keyboard focus: `showOnGlobe()` in ui/dom.ts). */
   focusCity(lat: number, lon: number): void;
   /**
    * Jump to a card by id (the city strip): scrolls to it, opens it if the layout folds it (a

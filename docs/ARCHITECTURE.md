@@ -55,13 +55,13 @@ checks live in `scripts/`. A fork that wants the engine as its own package can m
   from the monthly climate (`bestmonths.ts`: 10 minus 0.5 per °C outside 18-26°C and 0.25 per
   rainy day, averaged across cities, best first with the per-city figures), suggest where to go
   for a month and constraints (`suggest.ts`: month fit from the same best-months and climate
-  rule, interests, region, mid-tier cost for the party, budget fit and top sights), export Markdown, iCalendar and CSV (`export.ts`) and the map formats KML, GPX 1.1 and GeoJSON (`maps.ts`: coordinates straight from the dataset, no I/O, no clock). `provenance.ts` holds the verified share and the data note that
+  rule, interests, region, mid-tier cost for the party, budget fit, top sights and the destination's coordinates for the globe), export Markdown, iCalendar and CSV (`export.ts`) and the map formats KML, GPX 1.1 and GeoJSON (`maps.ts`: coordinates straight from the dataset, no I/O, no clock). `provenance.ts` holds the verified share and the data note that
   protection and trip basics, each item with its `why`), break down a trip's budget into its
   five categories, per-city totals and other tiers (`budget.ts`: reads the plan's own budget,
   with an optional tier override), export Markdown, iCalendar and CSV (`export.ts`) and the map formats KML, GPX 1.1 and GeoJSON (`maps.ts`: coordinates straight from the dataset, no I/O, no clock). `provenance.ts` holds the verified share and the data note that
   closes every text result (`dataQuality` in `structuredContent`). The engine takes the dataset as an
   argument, so tests can pass a synthetic city.
-- **`backend/src/server.ts`** registers twelve tools (two of them with the view attached), two prompts, and the
+- **`backend/src/server.ts`** registers twelve tools (three of them with the view attached: `plan_trip`, `explore_destinations` and `suggest_trip`), two prompts, and the
   `ui://tripcanvas/view.html` resource. Every result carries a plain-text summary as well, so hosts
   without MCP Apps still work. Text a caller typed is only ever quoted back cleaned and capped
   (`engine/echo.ts`: control and reordering characters removed, 40 characters, five items and "N
@@ -83,8 +83,8 @@ checks live in `scripts/`. A fork that wants the engine as its own package can m
   limits; a malformed one keeps the current view and shows a toast. `main.ts` owns the
   host connection, the canvas globe (`globe.ts`), focus and toasts; the panel is drawn by one of
   three layouts (`themes/`: Classic, Timeline, Compact) behind the contract in `ui/types.ts`, and
-  shared wording such as journey text comes from `ui/` (`legs.ts`), so layouts never format it
-  themselves ([docs/UI.md](UI.md)). On load it reads a share link's `#t=` fragment (`ui/share.ts`,
+  shared wording such as journey text and suggestion-card arguments comes from `ui/` (`legs.ts`,
+  `suggest.ts`), so layouts never format it themselves ([docs/UI.md](UI.md)). On load it reads a share link's `#t=` fragment (`ui/share.ts`,
   the server's codec) and plans that trip instead of waiting for the model; a link that does not
   decode is ignored, and opened as a file on its own it hands the token to the demo page beside it,
   which hosts a server. It never uses `innerHTML`, and the single-file build has no
@@ -112,11 +112,11 @@ schedule and budget, which the test suite checks over 500 random trips.
 |---|---|---|
 | Engine | `backend/test/*.test.ts` | invariants across all 198 cities and every pace, a seeded fuzz test, closures, fixed hours, midnight, exports (golden files for the map formats, an XML well-formedness check, a 500-case map fuzz), an independent iCalendar parse |
 | Protocol | `scripts/smoke.mjs` | real MCP over stdio and HTTP: tools, prompts, resource, validation errors, Host header guard, GET/DELETE 405, the SDK client connecting without errors |
-| View units | `frontend/test/*.test.mjs` | theme resolution and the narrow rule, CSS scope per layout, contrast of colour tokens, where focus goes after a re-render, radio-group keys, journey text in every layout, explore cards (globe on hover and focus), globe pin picking |
+| View units | `frontend/test/*.test.mjs` | theme resolution and the narrow rule, CSS scope per layout, contrast of colour tokens, where focus goes after a re-render, radio-group keys, journey text in every layout, explore cards (globe on hover and focus), suggest cards (result parsing, plan-button arguments, refusal text, globe on hover and focus), globe pin picking |
 | View | `scripts/e2e-host.mjs` | the built view inside a real `AppBridge` host in headless Chrome: re-plan, export, full screen, refused download, layout switching, keyboard focus and radio groups in all three layouts, train changes, explore by keyboard with requests in flight, the globe's pick, keys and reduced motion, the narrow-host pick, no network requests, the browser demo |
-| Layout | `scripts/layout-check.mjs` | no horizontal overflow from 320 to 1100 px, light and dark, in every layout on five fixtures, plus the narrow-host pick |
-| Accessibility | `scripts/a11y-check.mjs` | axe-core with no violations, in every layout on five fixtures and the placeholder |
+| Layout | `scripts/layout-check.mjs` | no horizontal overflow from 320 to 1100 px, light and dark, in every layout on six fixtures, plus the narrow-host pick |
+| Accessibility | `scripts/a11y-check.mjs` | axe-core with no violations, in every layout on six fixtures and the placeholder |
 | Rendering | `scripts/ui-snapshot.mjs`, `scripts/view-timing.mjs` | render equivalence of the panel against a saved record; view timings and the settled globe's cost, A/B across builds |
 | Data | `scripts/validate-data.mjs`, `scripts/verification-status.mjs` | schema, land check, distances, tag limits, verification log integrity |
-| Web demo | `scripts/web-demo-check.mjs`, `scripts/test/leaks.test.mjs` | the static demo (`npm run web:build`: the MCP server runs in the page over the SDK's in-memory transport) leaks no local paths, keys or personal identifiers, stays under its size budgets, and works in headless Chrome under its own CSP (`connect-src 'none'`): starter trip, presets, a re-plan from inside the view, Explore, a typed trip, a refused oversized input, axe on the page; `--url` runs the same on the deployed copy |
+| Web demo | `scripts/web-demo-check.mjs`, `scripts/test/leaks.test.mjs` | the static demo (`npm run web:build`: the MCP server runs in the page over the SDK's in-memory transport) leaks no local paths, keys or personal identifiers, stays under its size budgets, and works in headless Chrome under its own CSP (`connect-src 'none'`): starter trip, presets, a re-plan from inside the view, Explore, Suggest (cards, a card's plan button, a refused call), a typed trip, a refused oversized input, axe on the page; `--url` runs the same on the deployed copy |
 | Fork skeleton | `scripts/skeleton-check.mjs`, `scripts/test/skeleton.test.mjs` | `scripts/make-skeleton.mjs` writes a minimal App with no travel code, and that App typechecks, builds, passes its MCP tests and its own AppBridge e2e |

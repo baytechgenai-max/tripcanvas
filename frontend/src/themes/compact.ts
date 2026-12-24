@@ -3,15 +3,18 @@ import type { Child } from '../ui/dom';
 import { exploreSubtitle, reachLine } from '../ui/legs';
 import { liveCard } from '../ui/live';
 import { dayDrag, dayMover, stopDrag, stopMover } from '../ui/reorder';
+import { budgetFitText, sightsLine, suggestPlanArgs, suggestSubtitle } from '../ui/suggest';
 import type { Theme, ThemeActions, ViewModel } from '../ui/types';
 import './compact.css';
 
 // Compact: a one-screen summary for small inline frames. The trip reads as a list of one-line
-// days whose details open on demand, the controls sit on one scrolling row, and explore cards
-// are short enough to show several at once. Like Timeline, it depends only on ../ui/dom,
-// ../ui/legs, ../ui/live, ../ui/types, ../ui/reorder and its own stylesheet, which carries the whole look (nothing is inherited).
+// days whose details open on demand, the controls sit on one scrolling row, and explore and
+// suggest cards are short enough to show several at once. Like Timeline, it depends only on
+// ../ui/dom, ../ui/legs, ../ui/live, ../ui/types, ../ui/reorder, ../ui/suggest and its own
+// stylesheet, which carries the whole look (nothing is inherited).
 type Trip = Extract<ViewModel, { kind: 'trip' }>['trip'];
 type ExploreResult = Extract<ViewModel, { kind: 'explore' }>['explore'];
+type SuggestResult = Extract<ViewModel, { kind: 'suggest' }>['suggest'];
 type DayPlan = Trip['days'][number];
 type BudgetTier = Trip['budget']['tier'];
 type Pace = Trip['pace'];
@@ -367,6 +370,49 @@ function renderExplore(container: HTMLElement, r: ExploreResult, actions: ThemeA
   );
 }
 
+// ---------- suggest ----------
+
+function renderSuggest(container: HTMLElement, s: SuggestResult, actions: ThemeActions): void {
+  const cards = s.destinations.map((d) => {
+    const fit = budgetFitText(d);
+    const sights = sightsLine(d);
+    return h(
+      'section',
+      { class: 'day cp-card', id: `s-${d.id}`, ...showOnGlobe(actions, d.lat, d.lon) },
+      h(
+        'div',
+        { class: 'dayhead' },
+        h('h2', { class: 'cardtitle' }, `${d.name}, ${d.country}`),
+        h(
+          'span',
+          { class: 'chips' },
+          h('span', { class: 'chip', title: `Estimated mid-tier cost for ${s.query.days} days for ${s.query.travellers} travellers` }, money(d.estimatedCost)),
+          fit ? h('span', { class: fit === 'Within budget' ? 'chip good' : 'chip bad' }, fit) : null,
+        ),
+      ),
+      h('p', { class: 'blurb' }, d.reason),
+      sights ? h('p', { class: 'blurb cp-why' }, sights) : null,
+      h(
+        'button',
+        {
+          type: 'button',
+          class: 'cta',
+          'aria-label': `Plan this trip: ${s.query.days} days in ${d.name}`,
+          onclick: () => actions.plan(suggestPlanArgs(s, d)),
+        },
+        'Plan this trip',
+      ),
+    );
+  });
+  container.replaceChildren(
+    h('div', { class: 'cp-top' }, h('h1', {}, `Where to go in ${s.query.monthName}`), themePicker(actions)),
+    h('p', { class: 'sub' }, suggestSubtitle(s)),
+    ...(s.notes?.length ? [h('ul', { class: 'warn' }, ...s.notes.map((n) => h('li', {}, n)))] : []),
+    h('div', { class: 'cp-grid' }, ...cards),
+    h('p', { class: 'foot' }, DISCLAIMER),
+  );
+}
+
 /** A one-screen summary for small inline frames: one-line days that open on demand. */
 export const compactTheme: Theme = {
   id: 'compact',
@@ -374,6 +420,7 @@ export const compactTheme: Theme = {
   description: 'One-screen summary for small frames; days open on demand',
   render(container, model, actions) {
     if (model.kind === 'trip') renderTrip(container, model.trip, actions);
-    else renderExplore(container, model.explore, actions);
+    else if (model.kind === 'explore') renderExplore(container, model.explore, actions);
+    else renderSuggest(container, model.suggest, actions);
   },
 };

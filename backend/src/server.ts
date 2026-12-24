@@ -635,7 +635,8 @@ export function createServer(options: ServerOptions = {}): McpServer {
   );
 
 
-  server.registerTool(
+  registerAppTool(
+    server,
     'suggest_trip',
     {
       title: 'Suggest a trip',
@@ -643,6 +644,7 @@ export function createServer(options: ServerOptions = {}): McpServer {
         `Where should I go? Ranks up to ${SUGGEST_MAX_RESULTS} destinations for a month (1-12 or a month name, required) and optional days (1 to ${SUGGEST_MAX_DAYS}, default ${SUGGEST_DEFAULT_DAYS}), total budget in USD, party size (1 to ${SUGGEST_MAX_TRAVELLERS}, default ${SUGGEST_DEFAULT_TRAVELLERS}), region or country text and interests. Destinations are scored from the month's climate (0-10, the best_months rule) with bonuses when the month is among the city's best months, for matched interests and for budget headroom; a budget filters out destinations that do not fit. Each suggestion has its score, whether the month is among its best months, the estimated mid-tier cost for the whole party for those days, whether it fits the budget, up to three top sights, one or two suggested cities and a short reason. Ordered by score, then name. An unknown month, bad input or an unknown region is an error with a clear message.`,
       inputSchema: suggestTripInput,
       annotations: { readOnlyHint: true, openWorldHint: false },
+      _meta: { ui: { resourceUri: VIEW_URI } },
     },
     guarded((args: z.infer<typeof suggestTripInput>) => {
       const result = suggestTrip(args);
