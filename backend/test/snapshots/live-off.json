@@ -1565,6 +1565,154 @@
      },
      "ui/resourceUri": "ui://tripcanvas/view.html"
     }
+   },
+   {
+    "name": "fit_budget",
+    "title": "Fit a trip to a budget",
+    "description": "Can I do this trip for $X, and what would it take? Takes the trip arguments of plan_trip (destinations, days, travellers, pace, interests, mustSee, avoid, returnToStart, startDate, month) plus a required budgetUSD, the target total for the whole group. Plans the trip at the balanced (mid) tier with the same engine: at or under the target it says so with the headroom (per person when there is more than one traveller). Over budget, it returns the gap and up to 5 concrete options that close it, each with the new total from plan_trip, whether it now fits and the saving: the budget tier for the same trip; the budget tier one day shorter (never below the cities' minimum days); the balanced tier with days dropped from the longest city one at a time; and the balanced tier with the most expensive optional paid sights left out through avoid until it fits or none are left. A cheaper month is not offered because the dataset has no month-by-month prices. Invalid budgets (zero, negative or not a number) and unknown cities are clear errors.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "destinations": {
+       "anyOf": [
+        {
+         "minItems": 1,
+         "maxItems": 12,
+         "type": "array",
+         "items": {
+          "anyOf": [
+           {
+            "type": "string",
+            "maxLength": 200
+           },
+           {
+            "type": "object",
+            "properties": {
+             "query": {
+              "type": "string",
+              "maxLength": 200
+             },
+             "days": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+             }
+            },
+            "required": [
+             "query"
+            ]
+           }
+          ]
+         }
+        },
+        {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 2000
+        }
+       ],
+       "description": "Cities to visit: names such as Tokyo, objects with a fixed number of days, or text like \"Tokyo, Kyoto and Osaka\". A country (\"Italy\", \"USA\") also works: alone with enough days it becomes a tour of its covered cities, otherwise its best-covered city is used and the result says which."
+      },
+      "days": {
+       "description": "Total trip length. Omit to use the ideal stay per city.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 60
+      },
+      "travellers": {
+       "description": "Party size the budget is priced for, a whole number from 1 to 6: a room is shared by two, food, local transport, activities and the journeys between cities are per person, and the three tiers are totals for the group. Same party as travelers; when both are given this one wins. Default 2.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 6
+      },
+      "travelers": {
+       "description": "Number of people, a whole number from 1 to 12. Default 2. travellers is the same party size (1-6) spelled the way the budget docs use; it wins when both are given.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 12
+      },
+      "pace": {
+       "type": "string",
+       "enum": [
+        "relaxed",
+        "balanced",
+        "packed"
+       ]
+      },
+      "interests": {
+       "description": "For example food, history, nature, art, nightlife, as a list or as text. Everyday words such as temples, museums, beaches or kids are understood; anything that matches no sight is reported in the warnings.",
+       "anyOf": [
+        {
+         "maxItems": 40,
+         "type": "array",
+         "items": {
+          "type": "string",
+          "maxLength": 200
+         }
+        },
+        {
+         "type": "string",
+         "minLength": 0,
+         "maxLength": 2000
+        }
+       ]
+      },
+      "startDate": {
+       "description": "First day as YYYY-MM-DD.",
+       "type": "string",
+       "maxLength": 200
+      },
+      "month": {
+       "description": "Travel month 1-12 when no start date is known.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 12
+      },
+      "returnToStart": {
+       "description": "Return to where you started: after the last city, travel back to the first city. The return leg joins the inter-city travel (legs, the between-cities budget, CO2 and distance) and the last day as returnTravel, and shows in the text summary and the Markdown, HTML and calendar exports. A single-city trip has nothing to return from and says so. Default false.",
+       "type": "boolean"
+      },
+      "mustSee": {
+       "description": "Sights you must see, up to 12 names or ids such as \"Colosseum\" or \"rome-colosseum\". Accents and small typos are tolerated. Each one is scheduled in its city and flagged mustSee on its stop; a sight in a city the request did not name adds that city at the end of the trip and says so. A sight not in the dataset is an error naming it.",
+       "maxItems": 12,
+       "type": "array",
+       "items": {
+        "type": "string",
+        "maxLength": 200
+       }
+      },
+      "avoid": {
+       "description": "Things to leave out, up to 24 sight names or ids and/or city names such as \"Colosseum\", \"rome-colosseum\" or \"Porto\". Accents and small typos are tolerated. Avoided sights never appear in any day; an avoided city is left out of the trip and the plan says so; a city with every sight avoided is dropped too. Unknown text, or a sight that is both mustSee and avoid, is an error naming it.",
+       "maxItems": 24,
+       "type": "array",
+       "items": {
+        "type": "string",
+        "maxLength": 200
+       }
+      },
+      "budgetUSD": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "string",
+         "maxLength": 200
+        }
+       ],
+       "description": "Target total for the whole group in US dollars, required: a positive number such as 2500 (a string like \"$2,500\" also works). The balanced (mid) plan total is compared with it."
+      }
+     },
+     "required": [
+      "destinations",
+      "budgetUSD"
+     ],
+     "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "annotations": {
+     "readOnlyHint": true,
+     "openWorldHint": false
+    }
    }
   ]
  },

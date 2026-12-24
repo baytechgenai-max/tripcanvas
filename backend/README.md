@@ -1,12 +1,12 @@
 # tripcanvas-mcp
 
 Plan trips on a live globe inside your AI chat. A travel MCP App built on
-[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): twelve tools plan an itinerary,
+[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): thirteen tools plan an itinerary,
 explore destinations, look up a city, export to a calendar, a CSV spreadsheet or a map, compare two trips side by side,
 list day trips by train, find a sight anywhere in the dataset, list the sights near a city,
 build a packing list from the trip's climate, rank the best months to go, suggest where to go
-from a month and budget and break down a trip's budget, plus an interactive globe view for hosts
-that support MCP Apps (plan, explore and suggest results). So far the view has been tested in the official `AppBridge` in headless Chrome,
+from a month and budget, fit a trip to a target budget and break down a trip's budget, plus an
+interactive globe view for hosts that support MCP Apps (plan, explore and suggest results). So far the view has been tested in the official `AppBridge` in headless Chrome,
 not yet in a real chat host.
 
 No API keys, no network calls: everything plans from the curated dataset bundled in this package.
@@ -86,6 +86,7 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup`
 | `packing_list` | A packing list from the climate of the months a trip covers: clothing layers by temperature band, rain gear, sun protection and trip basics, each item with the figures behind it; takes the same arguments as `plan_trip` |
 | `best_months` | Rank the months for 1 to 6 cities, best first, from the monthly climate: average high (18-26°C is comfortable) and rainy days, scored 0-10 with the per-city figures behind each score; optional `months` (1-12) and `days` (default 7) |
 | `suggest_trip` | Where should I go? Ranks up to 5 destinations for a month (1-12 or a name) and optional `days` (1-21, default 7), total `budget` in USD, `travellers` (1-6, default 2), `region` (continent, area or country) and `interests`: score, best-month match, estimated mid-tier cost for the party, budget fit, top sights, one or two suggested cities and a reason |
+| `fit_budget` | Can I do this trip for $X? Plans the trip at the balanced tier and compares the whole-party total with a required `budgetUSD`: headroom when it fits, or the gap and up to 5 options that close it (budget tier, budget tier one day shorter, balanced tier one day shorter at a time, balanced tier without the priciest optional sights), each with its new total, whether it fits and the saving; takes the trip arguments of `plan_trip` |
 | `budget_breakdown` | Where the money goes for a trip: the five budget categories with amount and % of the total (largest first), the total per person and per person per day, the per-city totals and the other two tiers; takes the same arguments as `plan_trip` plus an optional `tier` (`budget`, `mid` or `luxury`) |
 
 `compare_trips` takes `a` and `b`, both `plan_trip` requests, and returns the same numbers
@@ -150,6 +151,18 @@ The tool points at the view: the suggestions are drawn as destination cards on t
 with a Plan this trip button that calls `plan_trip` for that destination with the same days,
 party, month, interests and budget. An unknown month, bad input or an unknown region is an error
 with a clear message.
+`fit_budget` takes the trip arguments of `plan_trip` plus a required `budgetUSD` (the target
+total for the whole group; a positive number or text such as `"$2,500"`), plans the trip at the
+balanced tier and compares the total with the target. At or under it returns `fits: true`, the
+`headroom` (and `perPersonHeadroom`); over, the `gap` and up to 5 `options` that close it, each
+re-planned by `planTrip`: `budget-style`, `budget-shorter` (one day fewer, never below the
+cities' minimum days), `mid-shorter` (days dropped from the longest city one at a time) and
+`mid-drop-sights` (the priciest optional paid sights left out through `avoid`). Each option has
+`label`, `changes`, `total`, `perPerson`, `saving`, `perPersonSaving` and `fits`. A cheaper month
+is not offered (the dataset has no month-by-month prices) and a note says so.
+`structuredContent` is `{ kind, target, total, perPerson, gap, perPersonGap, headroom,
+perPersonHeadroom, fits, travellers, days, cities, options }`; invalid budgets and unknown cities
+are clear errors.
 `budget_breakdown` takes the same arguments as `plan_trip` plus an optional `tier` (`budget`,
 `mid` or `luxury`; omit it for the tier `plan_trip` would pick), plans the trip with the same
 engine and reads its budget. It returns the total, `perPerson` and `perPersonPerDay`, the five

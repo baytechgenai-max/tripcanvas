@@ -13,6 +13,7 @@ import { budgetBreakdown, budgetSummary } from './engine/budget.js';
 import { compareSummary, compareTrips } from './engine/compare.js';
 import { DAY_TRIP_DEFAULT_HOURS, DAY_TRIP_MAX_HOURS, dayTrips, dayTripsSummary } from './engine/daytrips.js';
 import { EXPORT_FORMATS, type ExportFormat, exportTrip } from './engine/export.js';
+import { FIT_MAX_OPTIONS, fitBudget, fitBudgetSummary } from './engine/fit.js';
 import { FIND_SIGHT_QUERY_MAX, findSight, findSightSummary } from './engine/findsight.js';
 import { MAX_AVOID, MAX_CITIES, MAX_DAYS, MAX_MUST_SEE, MAX_ORDER_DAY_STOPS, MAX_ORDER_STOPS, MAX_TRAVELERS, MAX_TRAVELLERS, PlanError, planTrip } from './engine/planner.js';
 import { clip } from './engine/echo.js';
@@ -168,6 +169,16 @@ const planInput = z.object({
       "Your own order of days and stops per city, as the TripCanvas view sends it when the user moves a day or a stop. Leave it out to let the planner order them; keep it from the trip's echoed request to keep the user's order. Times, travel and the budget are re-planned for the new order.",
     ),
 });
+
+const fitBudgetInput = planInput
+  .omit({ style: true, budgetUSD: true, optimizeRoute: true, travelMode: true, excludePois: true, order: true })
+  .extend({
+    budgetUSD: z
+      .union([z.number(), short()])
+      .describe(
+        'Target total for the whole group in US dollars, required: a positive number such as 2500 (a string like "$2,500" also works). The balanced (mid) plan total is compared with it.',
+      ),
+  });
 
 const exploreInput = z.object({
   month: z.number().int().min(1).max(12).optional(),
@@ -652,6 +663,21 @@ export function createServer(options: ServerOptions = {}): McpServer {
         content: [{ type: 'text' as const, text: suggestTripSummary(result) }],
         structuredContent: asStructured(result),
       };
+    }),
+  );
+
+  server.registerTool(
+    'fit_budget',
+    {
+      title: 'Fit a trip to a budget',
+      description:
+        `Can I do this trip for $X, and what would it take? Takes the trip arguments of plan_trip (destinations, days, travellers, pace, interests, mustSee, avoid, returnToStart, startDate, month) plus a required budgetUSD, the target total for the whole group. Plans the trip at the balanced (mid) tier with the same engine: at or under the target it says so with the headroom (per person when there is more than one traveller). Over budget, it returns the gap and up to ${FIT_MAX_OPTIONS} concrete options that close it, each with the new total from plan_trip, whether it now fits and the saving: the budget tier for the same trip; the budget tier one day shorter (never below the cities' minimum days); the balanced tier with days dropped from the longest city one at a time; and the balanced tier with the most expensive optional paid sights left out through avoid until it fits or none are left. A cheaper month is not offered because the dataset has no month-by-month prices. Invalid budgets (zero, negative or not a number) and unknown cities are clear errors.`,
+      inputSchema: fitBudgetInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    guarded((args: z.infer<typeof fitBudgetInput>) => {
+      const result = fitBudget(args);
+      return { content: [{ type: 'text' as const, text: fitBudgetSummary(result) }], structuredContent: asStructured(result) };
     }),
   );
 

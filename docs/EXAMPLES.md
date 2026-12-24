@@ -437,3 +437,19 @@ Costs are mid-tier planning estimates for the suggested cities for the whole par
 ```
 
 The same figures are in `structuredContent` (`query` as `{ month, monthName, days, travellers, budget?, region?, interests }`, and `destinations` as `{ id, name, country, region, score, bestMonth, bestMonths, estimatedCost, budgetFit, sights, cities, reason }`, higher score first, ties by name). `month` takes 1-12 or a month name; `days` defaults to 7 (1 to 21); `travellers` defaults to 2 (1 to 6); `region` takes a continent or area or a country (an interest word such as `beach` is read as an interest); `interests` takes a list or text. A `budget` keeps only destinations whose mid-tier estimate fits (and scores more headroom a little higher); when nothing fits, the cheapest come back with `budgetFit: false` and a note. An unknown month, bad input or an unknown region is an error with a clear message.
+
+## `fit_budget`: can Tokyo and Kyoto for 6 days be done for $1,900 for 2 travellers?
+
+```
+Budget fit: $1,900 target for 6 days in Tokyo and Kyoto (2 travellers, balanced tier).
+Total $2,067 — $167 over budget ($84 per person).
+Options to close the gap (each total is the whole party, from plan_trip):
+1. Switch to budget style: Use the budget tier instead of the balanced (mid) tier for the same cities and days. Total $1,043 (saves $1,024, $512 per person) — fits, $857 under budget ($429 per person).
+2. Budget style, 1 day shorter: Use the budget tier and drop 1 day from Kyoto (3 → 2 days). Total $916 (saves $1,151, $576 per person) — fits, $984 under budget ($492 per person).
+3. Balanced style, 1 day shorter: Drop 1 day from Kyoto (3 → 2 days). Total $1,759 (saves $308, $154 per person) — fits, $141 under budget ($71 per person).
+4. Balanced style, leave out the 5 priciest sights: Leave out 5 paid sights: Pontocho Alley ($40), Shinjuku Golden Gai ($25), Tsukiji Outer Market ($20), Nishiki Market ($15), Tokyo Skytree ($15). Total $1,885 (saves $182, $91 per person) — fits, $15 under budget ($8 per person).
+Totals are planning estimates from plan_trip for the whole party, including stay, food, local transport, activities and travel between cities.
+Months are not priced in the dataset (there are no month-by-month costs), so a different month is not offered as a saving.
+```
+
+The same figures are in `structuredContent` (`kind: "fit"`, `target`, `total`, `perPerson`, `gap`, `perPersonGap`, `headroom`, `perPersonHeadroom`, `fits`, `travellers`, `days`, `cities` as `{ id, name, days }`, and `options` as `{ kind, label, changes, total, perPerson, saving, perPersonSaving, fits }`, plus `notes` when over budget). `budgetUSD` is required and must be positive; a string such as `"$1,900"` also works. Each option's `total` is a `planTrip` total: `budget-style` is the `budget` tier for the same trip, `budget-shorter` the budget tier one day fewer (never below the cities' minimum days), `mid-shorter` the balanced tier with days dropped from the longest city one at a time until it fits or the minimums are reached, and `mid-drop-sights` the balanced tier with the priciest optional paid sights left out through `avoid` until it fits or none are left (must-see sights and the caller's `avoid` are kept). A cheaper month is not offered: the dataset has no month-by-month prices, and a note says so. When the balanced total is at or under the target, `fits` is true, `gap` is 0 and `options` is empty. Invalid budgets and unknown cities are errors with a clear message.

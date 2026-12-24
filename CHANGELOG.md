@@ -17,6 +17,21 @@ First version.
   before (snapshot tests) and no fetch happens. `npm run live:probe -- --yes` is the only real call,
   never in CI.
 - Tools: `plan_trip`, `explore_destinations`, `get_destination`, `export_trip` (Markdown, CSV with one row per stop — day, date, city, country, start and end time, sight id, name, category, mustSee; RFC 4180 quoting and CRLF, blank date without a start date, a trip with no stops refused with a message — iCalendar with one all-day event per day, and the map formats KML 2.2, GPX 1.1 and GeoJSON, RFC 7946: a numbered pin per stop, a route line per day, city centres, dataset coordinates; open them in Excel, Google Sheets or Numbers, Google My Maps, Google Earth, Organic Maps, Maps.me, OsmAnd or a GIS tool).
+- `fit_budget`: "can I do this trip for $X, and what would it take?" Takes the trip arguments of
+  `plan_trip` (`destinations`, `days`, `travellers`, `pace`, `interests`, `mustSee`, `avoid`,
+  `returnToStart`, `startDate`, `month`) plus a required `budgetUSD`, the target total for the
+  whole group. Plans the trip at the balanced (`mid`) tier with `planTrip`: at or under the target
+  it returns `fits: true`, the `headroom` and `perPersonHeadroom`; over, the `gap` and up to 5
+  `options`, each re-planned by `planTrip` with `label`, `changes`, `total`, `perPerson`,
+  `saving`, `perPersonSaving` and `fits`: the `budget` tier (`budget-style`), the budget tier one
+  day shorter (`budget-shorter`, never below the cities' minimum days), the balanced tier with
+  days dropped from the longest city one at a time (`mid-shorter`), and the balanced tier with
+  the priciest optional paid sights left out through `avoid` until it fits or none are left
+  (`mid-drop-sights`; must-see sights and the caller's `avoid` are kept). A cheaper month is not
+  offered because the dataset has no month-by-month prices; a note says so. Invalid budgets
+  (zero, negative or not a number) and unknown cities are clear errors. Text only, read-only and
+  closed-world; `structuredContent` is `{ kind, target, total, perPerson, gap, perPersonGap,
+  headroom, perPersonHeadroom, fits, travellers, days, cities, options }` plus `dataQuality`.
 - `suggest_trip`: "where should I go?" from constraints. Takes `month` (1-12 or a month name,
   required), optional `days` (1 to 21, default 7), total `budget` in USD for the whole trip,
   `travellers` (1 to 6, default 2), `region` (continent, area or country; an interest word such

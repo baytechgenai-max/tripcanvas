@@ -61,12 +61,12 @@ try {
   const { tools } = await request('tools/list', {});
   const names = tools.map((t) => t.name).sort();
   console.log(`tools: ${names.join(', ')}`);
-  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'get_destination', 'nearby_sights', 'packing_list', 'plan_trip', 'suggest_trip']);
+  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'packing_list', 'plan_trip', 'suggest_trip']);
   for (const name of ['plan_trip', 'explore_destinations', 'suggest_trip']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool._meta?.ui?.resourceUri, VIEW, `${name} must point at the view`);
   }
-  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months', 'budget_breakdown', 'nearby_sights', 'suggest_trip']) {
+  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months', 'budget_breakdown', 'nearby_sights', 'suggest_trip', 'fit_budget']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool.inputSchema?.type, 'object');
     assert.equal(tool.annotations?.readOnlyHint, true, `${name} should be read-only`);
@@ -215,6 +215,17 @@ try {
   assert.equal(badSuggest.isError, true, 'an unknown month should be a tool error');
   assert.match(badSuggest.content[0].text, /^Unknown month "Smarch"/);
   console.log(`suggest_trip: ${suggest.structuredContent.destinations.map((d) => `${d.name} ${d.score} ($${d.estimatedCost})`).join(', ')}`);
+  const fit = await request('tools/call', { name: 'fit_budget', arguments: { destinations: ['Tokyo', 'Kyoto'], days: 6, travellers: 2, budgetUSD: 1900 } });
+  assert.ok(!fit.isError, fit.content?.[0]?.text);
+  assert.equal(fit.structuredContent.kind, 'fit');
+  assert.equal(fit.structuredContent.fits, false);
+  assert.ok(fit.structuredContent.options.length > 0 && fit.structuredContent.options.length <= 5);
+  assert.ok(fit.structuredContent.options.some((o) => o.fits), 'at least one option fits the budget');
+  assert.match(fit.content[0].text, /^Budget fit: \$1,900 target for 6 days in Tokyo and Kyoto \(2 travellers, balanced tier\)\./);
+  const badFit = await request('tools/call', { name: 'fit_budget', arguments: { destinations: ['Tokyo'], budgetUSD: 0 } });
+  assert.equal(badFit.isError, true, 'a zero budget should be a tool error');
+  assert.match(badFit.content[0].text, /^budgetUSD must be a positive number/);
+  console.log(`fit_budget: $${fit.structuredContent.total} vs $${fit.structuredContent.target}, ${fit.structuredContent.options.length} options, ${fit.structuredContent.options.filter((o) => o.fits).length} fit`);
   // Country names and everyday interest words work on the built server too.
   const country = await request('tools/call', {
     name: 'plan_trip',
@@ -413,7 +424,7 @@ try {
     // The client opens its server stream in the background after the handshake: give it a moment.
     await new Promise((r) => setTimeout(r, 300));
     await client.close();
-    assert.equal(listed.tools.length, 12, 'the SDK client should list twelve tools');
+    assert.equal(listed.tools.length, 13, 'the SDK client should list thirteen tools');
     assert.ok(!called.isError, 'the SDK client tool call failed');
     assert.deepEqual(errors, [], 'the SDK client reported errors');
     // fetch() silently drops a custom Host header, so the check goes through node:http.

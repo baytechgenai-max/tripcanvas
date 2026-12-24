@@ -409,3 +409,46 @@ export interface SuggestTripResult {
   destinations: SuggestDestination[];
   notes?: string[];
 }
+
+// ---------- fit_budget ----------
+
+export interface FitBudgetOption {
+  /** Which change this is: budget-style, budget-shorter, mid-shorter or mid-drop-sights. */
+  kind: 'budget-style' | 'budget-shorter' | 'mid-shorter' | 'mid-drop-sights';
+  /** Short name, e.g. "Switch to budget style". */
+  label: string;
+  /** What changes, in one sentence. */
+  changes: string;
+  /** Whole-party total for this option, from plan_trip. */
+  total: number;
+  /** Whole-party total divided by travellers, rounded. */
+  perPerson: number;
+  /** Base balanced total minus this option's total (positive when cheaper). */
+  saving: number;
+  /** Saving divided by travellers, rounded. */
+  perPersonSaving: number;
+  /** Whether this option's total is at or under the target. */
+  fits: boolean;
+}
+
+export interface FitBudgetResult {
+  kind: 'fit';
+  /** The target total for the whole group, in USD. */
+  target: number;
+  /** The balanced (mid) plan's total for the whole group, in USD. */
+  total: number;
+  perPerson: number;
+  /** 0 when the balanced plan fits, else how far over the target it is. */
+  gap: number;
+  perPersonGap: number;
+  /** 0 when the balanced plan is over, else how far under the target it is. */
+  headroom: number;
+  perPersonHeadroom: number;
+  fits: boolean;
+  travellers: number;
+  days: number;
+  cities: Array<{ id: string; name: string; days: number }>;
+  /** Up to 5 options that close the gap, in the order: budget style, budget style one day shorter, balanced style one day shorter at a time, balanced style without the priciest optional sights. */
+  options: FitBudgetOption[];
+  notes?: string[];
+}
