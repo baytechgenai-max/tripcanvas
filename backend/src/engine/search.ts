@@ -94,6 +94,25 @@ const COUNTRY_ALIASES: Record<string, string> = {
   'czech republic': 'CZ',
 };
 
+const suffixCache = new WeakMap<Destination, string[]>();
+/**
+ * Ways to write a destination's country after the city name: the country code and the common
+ * aliases that mean it ('uk', 'usa', 'uae', 'holland', 'england' for London). 'Kyoto, Japan' and
+ * 'New York, USA' both read as one city.
+ */
+function countrySuffixes(d: Destination): string[] {
+  let out = suffixCache.get(d);
+  if (!out) {
+    const code = d.countryCode.toUpperCase();
+    const set = new Set<string>([d.countryCode.toLowerCase(), norm(d.country)]);
+    for (const [alias, target] of Object.entries(COUNTRY_ALIASES)) {
+      if (target.split('|').includes(code) || target === d.id) set.add(alias);
+    }
+    suffixCache.set(d, (out = [...set].filter(Boolean)));
+  }
+  return out;
+}
+
 /**
  * Cities for a query that names a country ('Japan', 'USA', 'two weeks in Italy'),
  * best-covered city first so the country is represented by its fullest entry.
@@ -161,12 +180,33 @@ export function resolveDestination(query: string, dests: Destination[]): Resolut
 
   for (const d of dests) if (keysOf(d).includes(q)) return { match: d, via: 'exact', suggestions: [] };
 
-  // 'kyoto japan' / 'paris france'
+  // 'kyoto japan' / 'paris france' / 'london uk' / 'new york usa' (country name, code or alias)
   for (const d of dests) {
-    const country = norm(d.country);
-    if (keysOf(d).some((k) => q === `${k} ${country}` || q === `${k} ${d.countryCode.toLowerCase()}`)) {
+    const suffixes = countrySuffixes(d);
+    if (keysOf(d).some((k) => suffixes.some((s) => q === `${k} ${s}`))) {
       return { match: d, via: 'exact', suggestions: [] };
     }
+  }
+
+  // A city with a small typo and its country: 'Barcelna, Spain' -> Barcelona. The trailing word
+  // must be the city's own country (name, code or alias), so 'Sapporo, Japan' stays unknown.
+  if (q.length >= 5) {
+    const hits: Array<{ d: Destination; dist: number; allowed: number }> = [];
+    for (const d of dests) {
+      for (const suffix of countrySuffixes(d)) {
+        if (!q.endsWith(` ${suffix}`)) continue;
+        const stem = q.slice(0, q.length - suffix.length - 1).trim();
+        if (stem.length < 4 || stem.includes(' ')) continue;
+        const cap = Math.max(3, stem.length / 2);
+        const dist = Math.min(Infinity, ...keysOf(d).filter((k) => k[0] === stem[0]).map((k) => typoDistance(stem, k, cap)));
+        const allowed = stem.length >= 10 ? 2 : stem.length >= 5 ? 1 : 0;
+        if (dist <= allowed) hits.push({ d, dist, allowed });
+      }
+    }
+    hits.sort((a, b) => a.dist - b.dist);
+    const first = hits[0];
+    const next = hits.find((h) => h.d.id !== first?.d.id);
+    if (first && (!next || next.dist > first.dist)) return { match: first.d, via: 'fuzzy', suggestions: [] };
   }
 
   const elsewhere = KNOWN_ELSEWHERE.has(q);
@@ -220,6 +260,97 @@ export function resolveDestination(query: string, dests: Destination[]): Resolut
   if (elsewhere) return { suggestions: [] };
 
   return { suggestions: ranked.slice(0, 3).filter((r) => r.dist <= cap).map((r) => r.d.name) };
+}
+
+/** Whether a piece of text names exactly one place: a city (with its country allowed) or a country. */
+function namesOnePlace(text: string, dests: Destination[]): boolean {
+  const r = resolveDestination(text, dests);
+  return r.match !== undefined && (r.via === 'exact' || r.via === 'country' || r.via === 'fuzzy');
+}
+
+const PLACE_SEPARATOR = /\s*(?:;|&|\+|\band\b)\s*/i;
+
+interface PlaceIndex {
+  /** Every country name, code and alias a 'City, Country' can end with (normalised). */
+  suffixes: Set<string>;
+  /** What follows the comma in a comma-bearing city name or alias: 'Washington, D.C.', 'Chicago, Illinois'. */
+  commaTails: Set<string>;
+  /** Countries whose name contains 'and' ('Trinidad and Tobago'), as their other words in order. */
+  andCountries: string[][];
+}
+
+const placeIndexCache = new WeakMap<Destination[], PlaceIndex>();
+
+/** Cheap checks so `splitPlaces` never runs the full resolver on text that cannot name one city. */
+function placeIndex(dests: Destination[]): PlaceIndex {
+  let idx = placeIndexCache.get(dests);
+  if (!idx) {
+    const suffixes = new Set<string>();
+    const commaTails = new Set<string>();
+    const andCountries: string[][] = [];
+    for (const d of dests) {
+      for (const s of countrySuffixes(d)) suffixes.add(s);
+      for (const text of [d.name, ...(d.aliases ?? [])]) {
+        const at = text.indexOf(',');
+        if (at >= 0) commaTails.add(norm(text.slice(at + 1)));
+      }
+      const country = norm(d.country);
+      if (country.includes(' and ')) {
+        const words = country.split(' ').filter((w) => w !== 'and');
+        if (!andCountries.some((w) => w.join(' ') === words.join(' '))) andCountries.push(words);
+      }
+    }
+    placeIndexCache.set(dests, (idx = { suffixes, commaTails, andCountries }));
+  }
+  return idx;
+}
+
+/**
+ * Split free text that names places into its places. Commas, 'and', '&', ';' and '+' separate
+ * places, but a comma or 'and' that belongs to a place name does not: 'Tokyo, Japan' and
+ * 'Washington, D.C.' stay one place each, 'Trinidad and Tobago' stays a country, and
+ * 'Kyoto, Japan and Osaka, Japan' is two. List input (items already separate) is not passed here.
+ */
+export function splitPlaces(text: string, dests: Destination[]): string[] {
+  const raw = text.trim();
+  if (!raw) return [];
+  if (namesOnePlace(raw, dests)) return [raw];
+  const idx = placeIndex(dests);
+  const chunks = raw.split(PLACE_SEPARATOR).map((x) => x.trim()).filter(Boolean);
+  const out: string[] = [];
+  for (let i = 0; i < chunks.length; ) {
+    // A country name can contain 'and' ('Trinidad and Tobago'): join those chunks back.
+    let take = 1;
+    for (const words of idx.andCountries) {
+      if (i + words.length <= chunks.length && words.every((w, k) => norm(chunks[i + k]) === w)) {
+        take = words.length;
+        break;
+      }
+    }
+    const phrase = chunks.slice(i, i + take).join(' and ');
+    i += take;
+    if (!phrase.includes(',') || namesOnePlace(phrase, dests)) {
+      out.push(phrase);
+      continue;
+    }
+    // A comma-separated 'City, Country' or 'City, Region' run stays together when it names one city.
+    const parts = phrase.split(',').map((x) => x.trim()).filter(Boolean);
+    for (let a = 0; a < parts.length; ) {
+      let n = 1;
+      for (let b = Math.min(parts.length, a + 4); b > a + 1; b--) {
+        const tail = norm(parts[b - 1]);
+        if (!idx.suffixes.has(tail) && !idx.commaTails.has(tail)) continue;
+        const r = resolveDestination(parts.slice(a, b).join(', '), dests);
+        if (r.match && (r.via === 'exact' || r.via === 'fuzzy')) {
+          n = b - a;
+          break;
+        }
+      }
+      out.push(parts.slice(a, a + n).join(', '));
+      a += n;
+    }
+  }
+  return out;
 }
 
 // ---------- sights (must-see) ----------

@@ -9,7 +9,7 @@ import type { Destination } from '../types.js';
 import { clip, echoList, plain } from './echo.js';
 import { MAX_DAYS, PlanError } from './planner.js';
 import { DISCLAIMER } from './provenance.js';
-import { monthName, resolveDestination } from './search.js';
+import { monthName, resolveDestination, splitPlaces } from './search.js';
 
 /** Most cities `best_months` scores at once. */
 export const BEST_MONTHS_MAX_CITIES = 6;
@@ -82,13 +82,6 @@ export function climateScore(avgHighC: number, rainyDays: number): number {
   return round1(rawClimateScore(avgHighC, rainyDays));
 }
 
-/** Split free text on commas, semicolons, ampersands, plus signs and the word "and". */
-const splitList = (s: string): string[] =>
-  s
-    .split(/\s*(?:,|;|&|\+|\band\b)\s*/i)
-    .map((x) => x.trim())
-    .filter(Boolean);
-
 const joinNames = (names: string[]): string =>
   names.length <= 1 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
 
@@ -102,7 +95,7 @@ const plural = (n: number, one: string, many = `${one}s`): string => `${n} ${n =
 export function bestMonths(params: BestMonthsParams, dests: Destination[] = allDestinations()): BestMonthsResult {
   const rawCities: string[] =
     typeof params.cities === 'string'
-      ? splitList(plain(params.cities))
+      ? splitPlaces(plain(params.cities), dests)
       : Array.isArray(params.cities)
         ? params.cities.filter((x): x is string => typeof x === 'string').map((x) => plain(x)).filter(Boolean)
         : [];

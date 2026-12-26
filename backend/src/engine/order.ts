@@ -11,7 +11,7 @@ import { clip, echoList, plain } from './echo.js';
 import { round } from './geo.js';
 import { MAX_DAYS, MAX_TRAVELLERS, PlanError, buildLeg } from './planner.js';
 import { DISCLAIMER } from './provenance.js';
-import { resolveDestination } from './search.js';
+import { resolveDestination, splitPlaces } from './search.js';
 
 /** Fewest cities whose order can be compared. */
 export const ORDER_MIN_CITIES = 2;
@@ -48,21 +48,14 @@ const hours = (h: number): string => `${h.toFixed(1)} h`;
 const joinNames = (names: string[]): string => (names.length <= 1 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);
 const sameOrder = (a: string[], b: string[]): boolean => a.length === b.length && a.every((x, i) => x === b[i]);
 
-/** Split free text on commas, semicolons, ampersands, plus signs and the word "and". */
-const splitList = (s: string): string[] =>
-  s
-    .split(/\s*(?:,|;|&|\+|\band\b)\s*/i)
-    .map((x) => x.trim())
-    .filter(Boolean);
-
-/** Read `cities` as a list of clean texts from a list or free text. */
-function readCityList(input: unknown): string[] {
-  if (typeof input === 'string') return splitList(plain(input));
+/**
+ * Read `cities` as a list of clean texts: free text is split into places (keeping 'Tokyo, Japan'
+ * and 'Washington, D.C.' whole), while a list item is one city as given, never split on its comma.
+ */
+function readCityList(input: unknown, dests: Destination[]): string[] {
+  if (typeof input === 'string') return splitPlaces(plain(input), dests);
   if (Array.isArray(input)) {
-    return input
-      .filter((x): x is string => typeof x === 'string')
-      .flatMap((x) => splitList(plain(x)))
-      .filter(Boolean);
+    return input.filter((x): x is string => typeof x === 'string').map((x) => plain(x)).filter(Boolean);
   }
   return [];
 }
@@ -117,12 +110,11 @@ interface Totals {
  * travellers or pace are PlanError with a clear message.
  */
 export function optimizeOrder(params: OptimizeOrderParams, dests: Destination[] = allDestinations()): OptimizeOrderResult {
-  const raw = readCityList(params.cities);
-  if (raw.length > ORDER_MAX_CITIES) {
-    throw new PlanError(
-      `Too many cities: optimize_order checks every order up to ${ORDER_MAX_CITIES} cities (${ORDER_MAX_PERMUTATIONS.toLocaleString('en-US')} orders at most); got ${raw.length}. Split the trip into groups of ${ORDER_MAX_CITIES} or fewer.`,
+  const tooMany = (n: number): PlanError =>
+    new PlanError(
+      `Too many cities: optimize_order checks every order up to ${ORDER_MAX_CITIES} cities (${ORDER_MAX_PERMUTATIONS.toLocaleString('en-US')} orders at most); got ${n}. Split the trip into groups of ${ORDER_MAX_CITIES} or fewer.`,
     );
-  }
+  const raw = readCityList(params.cities, dests);
   if (raw.length < ORDER_MIN_CITIES) {
     throw new PlanError(
       raw.length === 0
@@ -130,6 +122,8 @@ export function optimizeOrder(params: OptimizeOrderParams, dests: Destination[] 
         : `At least ${ORDER_MIN_CITIES} cities are needed to compare orders (got 1: ${clip(raw[0])}). Give 2 to ${ORDER_MAX_CITIES} cities, for example ["Lisbon", "Porto"].`,
     );
   }
+  // A guard on the raw list before resolving it (the 8-city limit itself is checked on different cities).
+  if (raw.length > ORDER_MAX_CITIES * 8) throw tooMany(raw.length);
 
   const notes: string[] = [];
   // Resolve every city the way plan_trip resolves destinations; an unknown one fails with suggestions.
@@ -153,6 +147,8 @@ export function optimizeOrder(params: OptimizeOrderParams, dests: Destination[] 
     }
     cities.push(r.match);
   }
+  // The limit counts different cities: a repeated name does not make the list too long.
+  if (cities.length > ORDER_MAX_CITIES) throw tooMany(cities.length);
   if (unknown.length) {
     const hint = suggestions.length ? ` Did you mean: ${[...new Set(suggestions)].join(', ')}?` : '';
     throw new PlanError(`Not in the TripCanvas dataset yet: ${echoList(unknown, { quote: false })}.${hint}`);

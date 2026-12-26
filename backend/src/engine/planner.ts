@@ -19,7 +19,7 @@ import type {
 import { centroid, haversineKm, round } from './geo.js';
 import { trainTrip } from './rail.js';
 import { clip, echoList, head, plain } from './echo.js';
-import { canonInterests, MAX_INTERESTS, monthName, readInterests, resolveDestination, resolveSight, unmatchedInterests, weatherFor } from './search.js';
+import { canonInterests, MAX_INTERESTS, monthName, readInterests, resolveDestination, resolveSight, splitPlaces, unmatchedInterests, weatherFor } from './search.js';
 
 /** A problem the caller (usually the model) can fix by changing the request. */
 export class PlanError extends Error {
@@ -112,11 +112,15 @@ const usd = (n: number): string => `$${Math.round(n).toLocaleString('en-US')}`;
 const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 function parseDate(s?: string): Date | undefined {
-  if (!s) return undefined;
+  if (typeof s !== 'string' || !s) return undefined;
   const m = DATE_RE.exec(s.trim());
   if (!m) return undefined;
-  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
-  return d.getUTCMonth() === Number(m[2]) - 1 ? d : undefined;
+  const year = Number(m[1]);
+  if (year < 1) return undefined;
+  const d = new Date(Date.UTC(year, Number(m[2]) - 1, Number(m[3])));
+  // Date.UTC reads years 0-99 as 1900-1999, so the year is checked as well as the month and day.
+  const ok = d.getUTCFullYear() === year && d.getUTCMonth() === Number(m[2]) - 1 && d.getUTCDate() === Number(m[3]);
+  return ok ? d : undefined;
 }
 const iso = (d: Date): string => d.toISOString().slice(0, 10);
 const addDays = (d: Date, n: number): Date => new Date(d.getTime() + n * 86_400_000);
@@ -142,16 +146,40 @@ const splitList = (s: string): string[] =>
     .map((x) => x.trim())
     .filter(Boolean);
 
-function normalize(input: PlanInput): PlanRequest {
+type RawStop = { query: string; days?: number };
+
+/** Read `destinations`: a list (each item one stop; blank or malformed items are dropped) or free text. */
+function readDestinations(input: unknown, dests: Destination[]): RawStop[] {
+  if (typeof input === 'string') return splitPlaces(plain(input), dests).map((query) => ({ query }));
+  if (!Array.isArray(input)) return [];
+  const out: RawStop[] = [];
+  for (const d of input) {
+    if (typeof d === 'string') {
+      const query = plain(d);
+      if (query) out.push({ query });
+    } else if (d && typeof d === 'object') {
+      const { query, days } = d as { query?: unknown; days?: unknown };
+      if (typeof query === 'string' && plain(query)) out.push({ query: plain(query), days: given(days as number | undefined) });
+    }
+  }
+  return out;
+}
+
+function normalize(input: PlanInput, dests: Destination[]): PlanRequest {
+  if (input.pace !== undefined && !Object.hasOwn(PACE, input.pace)) {
+    throw new PlanError(`pace must be one of ${Object.keys(PACE).join(', ')}.`);
+  }
+  if (input.style !== undefined && !TIERS.includes(input.style)) {
+    throw new PlanError(`style must be one of ${TIERS.join(', ')}.`);
+  }
   const start = parseDate(input.startDate);
   const month = start ? start.getUTCMonth() + 1 : input.month;
-  const rawDests =
-    typeof input.destinations === 'string'
-      ? splitList(input.destinations)
-      : Array.isArray(input.destinations)
-        ? input.destinations
-        : [];
-  const interests = typeof input.interests === 'string' ? splitList(input.interests) : (input.interests ?? []);
+  const rawDests = readDestinations(input.destinations, dests);
+  const interests = typeof input.interests === 'string'
+    ? splitList(input.interests)
+    : Array.isArray(input.interests)
+      ? input.interests.filter((t): t is string => typeof t === 'string')
+      : [];
   // Must-see sights: plain text, cut to the name limit; resolution against the dataset happens later.
   const mustSee = (Array.isArray(input.mustSee) ? input.mustSee : [])
     .filter((x): x is string => typeof x === 'string')
@@ -169,7 +197,7 @@ function normalize(input: PlanInput): PlanRequest {
   const party = given(input.travellers);
   const partyLegacy = given(input.travelers);
   return {
-    destinations: rawDests.map((d) => (typeof d === 'string' ? { query: d } : { query: d.query, days: given(d.days) })),
+    destinations: rawDests.map((d) => ({ query: d.query, days: d.days })),
     days: given(input.days) === undefined ? undefined : clampInt(input.days!, 1, MAX_DAYS),
     travelers: clampInt(party ?? partyLegacy ?? 2, 1, party !== undefined ? MAX_TRAVELLERS : MAX_TRAVELERS),
     style: input.style,
@@ -879,7 +907,7 @@ function resolveAvoidItem(
 }
 
 export function planTrip(input: PlanInput, dests: Destination[] = allDestinations()): Trip {
-  const req = normalize(input);
+  const req = normalize(input, dests);
   // 'temples', 'night life' and 'kids' mean the tags the data actually uses.
   const typed = readInterests(req.interests);
   req.interests = canonInterests(typed.list, dests);
@@ -1117,7 +1145,13 @@ export function planTrip(input: PlanInput, dests: Destination[] = allDestination
     return req.travelMode === 'train' ? preferTrain(leg) : leg;
   });
   const exclude = new Set([...req.excludePois, ...avoidedSights.keys()]);
-  const start = parseDate(req.startDate);
+  // A start date whose trip would run past 9999-12-31 cannot be written as YYYY-MM-DD dates, so
+  // the trip is planned undated (as for any other unusable start date) and the echo says the same.
+  let start = parseDate(req.startDate);
+  if (start && addDays(start, totalDays - 1).getUTCFullYear() > 9999) {
+    start = undefined;
+    req.startDate = undefined;
+  }
   const ordered = new Map((req.order ?? []).map((o) => [o.city, o.days]));
   /** The custom order actually applied, per city, echoed so a re-plan keeps it. */
   const applied: DayOrder[] = [];

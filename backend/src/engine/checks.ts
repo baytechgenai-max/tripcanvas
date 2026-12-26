@@ -45,8 +45,12 @@ const CODE_ORDER: Record<CheckCode, number> = {
 function weekdayOf(date: string): number | undefined {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
   if (!m) return undefined;
-  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
-  return d.getUTCMonth() === Number(m[2]) - 1 && d.getUTCDate() === Number(m[3]) ? d.getUTCDay() : undefined;
+  const year = Number(m[1]);
+  if (year < 1) return undefined;
+  const d = new Date(Date.UTC(year, Number(m[2]) - 1, Number(m[3])));
+  const ok =
+    d.getUTCFullYear() === year && d.getUTCMonth() === Number(m[2]) - 1 && d.getUTCDate() === Number(m[3]);
+  return ok ? d.getUTCDay() : undefined;
 }
 
 /**

@@ -12,7 +12,7 @@ import type { CollectionResult, CollectionSight, Destination, Poi } from '../typ
 import { clip, echoList, plain } from './echo.js';
 import { PlanError } from './planner.js';
 import { DISCLAIMER } from './provenance.js';
-import { norm, resolveDestination } from './search.js';
+import { norm, resolveDestination, splitPlaces } from './search.js';
 
 /** Most cities one collection searches. */
 export const COLLECTION_MAX_CITIES = 6;
@@ -81,13 +81,6 @@ export interface CollectionParams {
 const CATEGORY_SET: ReadonlySet<string> = new Set(COLLECTION_CATEGORIES);
 const INTEREST_SET: ReadonlySet<string> = new Set(COLLECTION_INTERESTS);
 
-/** Split free text on commas, semicolons, ampersands, plus signs and the word "and". */
-const splitList = (s: string): string[] =>
-  s
-    .split(/\s*(?:,|;|&|\+|\band\b)\s*/i)
-    .map((x) => x.trim())
-    .filter(Boolean);
-
 const joinNames = (names: string[]): string =>
   names.length <= 1 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
 
@@ -128,7 +121,7 @@ export function collection(params: CollectionParams, dests: Destination[] = allD
     params.cities === undefined
       ? undefined
       : typeof params.cities === 'string'
-        ? splitList(plain(params.cities))
+        ? splitPlaces(plain(params.cities), dests)
         : Array.isArray(params.cities)
           ? params.cities.filter((x): x is string => typeof x === 'string').map((x) => plain(x)).filter(Boolean)
           : [];
