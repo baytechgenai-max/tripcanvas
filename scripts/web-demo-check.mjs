@@ -61,9 +61,10 @@ const gz = (f) => gzipSync(readFileSync(join(dir, f))).length / 1024;
 // Round 37 added `fit_budget` to the server in host.js: host.js is 181.6 kB, so its own budget is
 // 194 kB and the first-load ceiling is 226 kB (219.2 kB). Round 38 added `check_trip`, `optimize_order`, `collection` and the
 // `html` export format: host.js is 190.8 kB (under 194 kB) and the first load is 228.3 kB, so the first-load ceiling is 232 kB.
-// Round 39 added `phrasebook`: its table data/phrases.json (20 kB gzipped) ships inside host.js, so host.js is
-// 211.9 kB (under 216 kB) and the first load is 249.4 kB, so the first-load ceiling is 254 kB.
-const budgets = { 'host.js': 216, 'dataset-index.js': 30, 'view.html': 115, 'index.html': 6 };
+// Round 39 added `phrasebook` (its table data/phrases.json, 20 kB gzipped, ships inside host.js),
+// `rail_options`, `compare_destinations`, `walking_tour` and `split_costs`: together host.js is
+// 223.7 kB and the first load is 261.9 kB, so host.js gets 228 kB and the first-load ceiling 266 kB.
+const budgets = { 'host.js': 228, 'dataset-index.js': 30, 'view.html': 115, 'index.html': 6 };
 const CHUNK_BUDGET = 16; // one country's chunk: the largest is ~11 kB (the USA, 9 cities); a country that outgrows this wants splitting
 const chunkFiles = readdirSync(join(dir, 'chunks')).filter((f) => f.endsWith('.js'));
 assert.ok(chunkFiles.length >= 10, `expected the data chunks in ${join(dir, 'chunks')}, found ${chunkFiles.length}`);
@@ -73,7 +74,7 @@ for (const f of chunkFiles) assert.ok(gz(`chunks/${f}`) <= CHUNK_BUDGET, `chunks
 const starterChunk = readFileSync(join(dir, 'index.html'), 'utf8').match(/<link rel="modulepreload" href="(chunks\/[^"?]+\.js)\?v=[0-9a-f]+">/)?.[1];
 assert.ok(starterChunk, "index.html should preload the starter trip's chunk");
 const firstLoad = gz('host.js') + gz('dataset-index.js') + gz(starterChunk);
-assert.ok(firstLoad <= 254, `first load (host.js + index + ${starterChunk}) is ${firstLoad.toFixed(1)} kB gzipped, over the 254 kB budget`);
+assert.ok(firstLoad <= 266, `first load (host.js + index + ${starterChunk}) is ${firstLoad.toFixed(1)} kB gzipped, over the 266 kB budget`);
 assert.equal(
   readFileSync(join(dir, 'view.html'), 'utf8'),
   readFileSync(join(root, 'frontend', 'dist', 'index.html'), 'utf8'),
