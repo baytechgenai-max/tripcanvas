@@ -36,6 +36,7 @@ const examples = [
   { name: 'collection', arguments: { cities: ['Kyoto', 'Tokyo'], category: 'temple' }, lines: 14 },
   { name: 'rail_options', arguments: { from: 'London', to: 'Paris' }, lines: 5 },
   { name: 'compare_destinations', arguments: { destinations: ['Berlin', 'Tokyo', 'Porto'] }, lines: 17 },
+  { name: 'walking_tour', arguments: { city: 'Rome' }, lines: 9 },
 ];
 
 const child = spawn(process.execPath, [join(root, 'backend', 'dist', 'index.js')], { stdio: ['pipe', 'pipe', 'inherit'] });

@@ -61,12 +61,12 @@ try {
   const { tools } = await request('tools/list', {});
   const names = tools.map((t) => t.name).sort();
   console.log(`tools: ${names.join(', ')}`);
-  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'plan_trip', 'rail_options', 'suggest_trip']);
+  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'plan_trip', 'rail_options', 'suggest_trip', 'walking_tour']);
   for (const name of ['plan_trip', 'explore_destinations', 'suggest_trip', 'compare_trips']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool._meta?.ui?.resourceUri, VIEW, `${name} must point at the view`);
   }
-  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months', 'budget_breakdown', 'nearby_sights', 'suggest_trip', 'fit_budget', 'check_trip', 'optimize_order', 'collection', 'rail_options', 'compare_destinations']) {
+  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months', 'budget_breakdown', 'nearby_sights', 'suggest_trip', 'fit_budget', 'check_trip', 'optimize_order', 'collection', 'rail_options', 'compare_destinations', 'walking_tour']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool.inputSchema?.type, 'object');
     assert.equal(tool.annotations?.readOnlyHint, true, `${name} should be read-only`);
@@ -317,6 +317,26 @@ try {
   assert.equal(dupDestCmp.isError, true, 'a duplicated destination that leaves one is a tool error');
   assert.match(dupDestCmp.content[0].text, /^Only one destination is left after removing duplicates \(Tokyo\)/);
   console.log(`compare_destinations: ${destCmp.structuredContent.destinations.map((d) => d.name).join(', ')}; cheapest ${destCmp.structuredContent.fits.cheapestPerDay.names.join(' / ')}`);
+  const walk = await request('tools/call', { name: 'walking_tour', arguments: { city: 'Rome' } });
+  assert.ok(!walk.isError, walk.content?.[0]?.text);
+  assert.deepEqual(walk.structuredContent.stops.map((s) => s.id), ['rome-trevi-fountain', 'rome-spanish-steps-pincio', 'rome-pantheon']);
+  assert.equal(walk.structuredContent.totals.sights, 3);
+  assert.equal(walk.structuredContent.totals.distanceKm, 4.31);
+  assert.equal(walk.structuredContent.returnLeg.walkKm, 1.68);
+  assert.ok(walk.structuredContent.totals.totalHours <= 3);
+  assert.match(walk.content[0].text, /^Walking tour of Rome, Italy: 3 sights, 4\.31 km on foot, 0\.86 h walking \+ 2 h at sights = 2\.86 h of a 3 h budget\./);
+  const cappedWalk = await request('tools/call', { name: 'walking_tour', arguments: { city: 'Rome', hours: 12 } });
+  assert.equal(cappedWalk.structuredContent.stops.length, 8, 'at most eight stops');
+  assert.ok(cappedWalk.structuredContent.leftOut.every((x) => x.reason === 'limit'));
+  assert.match(cappedWalk.content[0].text, /6 sights over the 8-sight cap/);
+  const tinyWalk = await request('tools/call', { name: 'walking_tour', arguments: { city: 'Kyoto', hours: 0.5 } });
+  assert.ok(!tinyWalk.isError, 'a budget too small for any sight is not an error');
+  assert.equal(tinyWalk.structuredContent.stops.length, 0);
+  assert.match(tinyWalk.content[0].text, /^No sight fits in the 0\.5 h budget for a loop from Kyoto centre\./);
+  const badWalk = await request('tools/call', { name: 'walking_tour', arguments: { city: 'Atlantis' } });
+  assert.equal(badWalk.isError, true, 'an unknown city should be a tool error');
+  assert.match(badWalk.content[0].text, /^Not in the TripCanvas dataset yet: Atlantis/);
+  console.log(`walking_tour: Rome 3 h = ${walk.structuredContent.totals.sights} sights, ${walk.structuredContent.totals.distanceKm} km, ${walk.structuredContent.totals.totalHours} h; 12 h capped at ${cappedWalk.structuredContent.stops.length}; tiny budget explains the minimum`);
   // Country names and everyday interest words work on the built server too.
   const country = await request('tools/call', {
     name: 'plan_trip',
