@@ -372,6 +372,7 @@ First version.
   revision and quote, is `data/sources/2026-12-21-rail.json`, and a test holds the graph to it
   (see `data/SCHEMA.md`, "Rail timetable").
 - Every tool result labels what is unverified: its text ends with "2770 of 2783 sights and 145 of
+- Every tool result labels what is unverified: its text ends with "2829 of 2843 sights and 145 of
   145 train connections are checked against a published source; the rest are unverified
   estimates", the Markdown export ends with the same note, and `structuredContent.dataQuality`
   carries `estimates`, `verifiedSights`, `totalSights`, `railLinksVerified`, `railLinksTotal` and

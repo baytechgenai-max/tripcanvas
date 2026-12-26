@@ -183,7 +183,7 @@ test('the free filter keeps only sights whose entry cost is $0', async () => {
     assert.ok(!res.isError, res.content[0].text);
     const sc = res.structuredContent!;
     assert.equal(sc.query.free, true);
-    assert.equal(sc.total, 58);
+    assert.equal(sc.total, 61);
     assert.equal(sc.count, 50);
     assert.equal(sc.total, expectedIds({ category: 'beach', free: true }).length);
     assert.ok(sc.sights.every((s) => s.price === 0));
@@ -213,7 +213,7 @@ test('limit: default 20, 1 to 50, applied after the ranking, and the total is ke
     const sc = def.structuredContent!;
     assert.equal(sc.count, COLLECTION_DEFAULT_LIMIT);
     assert.equal(sc.sights.length, 20);
-    assert.equal(sc.total, 2783, 'every sight in the dataset matches with no filters');
+    assert.equal(sc.total, 2843, 'every sight in the dataset matches with no filters');
     assert.equal(sc.query.limit, 20);
     assert.equal('cities' in sc.query, false, 'all cities leaves query.cities out');
     assert.equal(sc.query.free, false);
@@ -383,7 +383,7 @@ test('MCP: text equals the summary, structuredContent is { query, total, count, 
     const { dataQuality: dq, ...rest } = sc;
     assert.deepEqual(rest, { query: direct.query, total: direct.total, count: direct.count, sights: direct.sights });
     assert.equal(sc.dataQuality?.estimates, true);
-    assert.equal(sc.dataQuality?.totalSights, 2783);
+    assert.equal(sc.dataQuality?.totalSights, 2843);
     assert.deepEqual(Object.keys(sc).sort(), ['count', 'dataQuality', 'query', 'sights', 'total']);
     assert.deepEqual(Object.keys(sc.query).sort(), ['category', 'cities', 'free', 'limit']);
     assert.deepEqual(Object.keys(sc.sights[0]).sort(), ['category', 'city', 'country', 'description', 'id', 'mustSee', 'name', 'price']);

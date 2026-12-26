@@ -631,7 +631,7 @@ export function createServer(options: ServerOptions = {}): McpServer {
     {
       title: 'Find a sight',
       description:
-        'Find a sight anywhere in the dataset by name or id, across all 198 cities. Case, accents and punctuation are ignored and small typos are tolerated; exact names and ids come first, then prefix and substring hits, then by city name. Returns up to 20 matches, each with the sight id (for mustSee or avoid), name, city and country; an optional city narrows the search to one city. With no match the text names up to 3 close suggestions.',
+        'Find a sight anywhere in the dataset by name or id, across all 202 cities. Case, accents and punctuation are ignored and small typos are tolerated; exact names and ids come first, then prefix and substring hits, then by city name. Returns up to 20 matches, each with the sight id (for mustSee or avoid), name, city and country; an optional city narrows the search to one city. With no match the text names up to 3 close suggestions.',
       inputSchema: findSightInput,
       annotations: { readOnlyHint: true, openWorldHint: false },
     },

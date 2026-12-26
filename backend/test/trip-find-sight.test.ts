@@ -43,7 +43,7 @@ test('find_sight lists the tool as read-only, closed-world and text only', async
     assert.equal(props.query.minLength, 1, 'query cannot be empty');
     assert.equal(props.query.maxLength, FIND_SIGHT_QUERY_MAX, 'query is capped at 60 characters in the schema');
     assert.match(props.city.description ?? '', /city/i);
-    assert.match(tool.description ?? '', /198 cities/);
+    assert.match(tool.description ?? '', /202 cities/);
     assert.match(tool.description ?? '', /typos/);
   } finally {
     await close();
@@ -112,10 +112,10 @@ test('accents are ignored, in the data and in the query: "Sacre Coeur"', async (
 test('city narrows the search; an unknown city is a clear error', async () => {
   const { client, close } = await connect();
   try {
-    // Three "Sacred Heart Cathedral" sights in three cities without a city; one with it.
+    // Three "Sacred Heart Cathedral" sights and one "Sacred Heart Church" in five cities without a city; one with it.
     const all = (await client.callTool({ name: 'find_sight', arguments: { query: 'sacred heart' } })) as ToolResult;
     assert.ok(!all.isError, all.content[0].text);
-    assert.deepEqual(all.structuredContent!.matches.map((m) => m.city), ['Harare', 'Sarajevo', 'Suva']);
+    assert.deepEqual(all.structuredContent!.matches.map((m) => m.city), ['Harare', 'Koror', 'Sarajevo', 'South Tarawa', 'Suva']);
 
     for (const city of ['Sarajevo', 'sarajevo', 'Sarajev']) {
       const res = (await client.callTool({ name: 'find_sight', arguments: { query: 'sacred heart', city } })) as ToolResult;
@@ -307,9 +307,9 @@ test('an empty or overlong query is rejected', async () => {
   }
 });
 
-test('every query searches all 198 cities and every hit is a real sight', () => {
+test('every query searches all 202 cities and every hit is a real sight', () => {
   const cities = new Set(dests.map((d) => d.id));
-  assert.equal(cities.size, 198);
+  assert.equal(cities.size, 202);
   const byId = new Map(dests.flatMap((d) => d.pois.map((p) => [p.id, { poi: p, dest: d }] as const)));
   for (const query of ['louvre', 'sacre coeur', 'colosseum', 'tower', 'museum', 'park', 'cathedral', 'beach', 'market', 'e']) {
     const r = findSight({ query });

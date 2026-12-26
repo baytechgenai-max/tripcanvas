@@ -115,7 +115,7 @@ timetable for the first and last train.
 
 `find_sight` takes `query` (a sight name or id, 1 to 60 characters) and optional `city` (a name,
 id or alias; unknown is an error with close matches) and searches every sight's name and id in
-all 198 cities. Case, accents and punctuation are ignored and small typos are tolerated like
+all 202 cities. Case, accents and punctuation are ignored and small typos are tolerated like
 `mustSee`; exact names and ids come first, then the parts of a combined name, prefix and substring
 hits, then typos, ties by city name. Up to 20 matches come back as a numbered list with the sight
 id, name, city and country; `structuredContent` is `{ query, city, matches }` (`city` is null when
@@ -232,12 +232,12 @@ up to 12 sight names or ids (accents and small typos tolerated); each is schedul
 sight is an error naming it. `avoid` takes up to 24 sight names or ids and/or city names: an
 avoided sight never appears in any day, an avoided city is left out (and said so), a city with
 every sight avoided is dropped too, and an unknown item or a sight in both `mustSee` and `avoid`
-is an error naming it; `structuredContent` carries `avoid` and `leftOut`. 2770 of 2783 sights
+is an error naming it; `structuredContent` carries `avoid` and `leftOut`. 2829 of 2843 sights
 sight is an error naming it. `returnToStart` (boolean, default false) comes back to the first city:
 on two or more cities the leg from the last city to the first joins `legs` (flagged `return: true`),
 the between-cities budget and the last day as `returnTravel`, and shows in the text summary and the
 Markdown, HTML, calendar and KML exports; a single city has nothing to return from and says so in
-the notes. 2770 of 2783 sights
+the notes. 2829 of 2843 sights
 and 145 of 145 train connections are checked against a published source; the rest are unverified
 estimates. Every result says so in its text and in `structuredContent.dataQuality`; a planned trip
 also says which of its own train times are sourced (`trainTimes`, `railTimesVerified`).
