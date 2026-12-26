@@ -25,6 +25,19 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+// Options first: a mistyped flag must not fall through into npm install, the build and the servers.
+const ARGS = process.argv.slice(2);
+const USAGE = "Usage: node scripts/quickstart-check.mjs [--list]\n\nFollows the README quick start (install, build, servers, demo, checks).\n  --list  print the commands it would run and exit\n  -h, --help";
+if (ARGS.includes("-h") || ARGS.includes("--help")) {
+  console.log(USAGE);
+  process.exit(0);
+}
+const badArg = ARGS.find((a) => a !== "--list");
+if (badArg !== undefined) {
+  console.error(`quickstart-check: unknown option "${badArg}"\n\n${USAGE}`);
+  process.exit(2);
+}
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const readme = readFileSync(path.join(root, "README.md"), "utf8");
 const COMMAND_TIMEOUT_MS = 10 * 60_000;
@@ -212,7 +225,7 @@ async function main() {
   for (const command of Object.keys(SERVERS)) {
     if (!commands.includes(command)) throw new Error(`README quick start no longer has \`${command}\``);
   }
-  if (process.argv.includes("--list")) {
+  if (ARGS.includes("--list")) {
     for (const command of commands) console.log(`${SERVERS[command] ? "[server] " : ""}${command}`);
     return;
   }

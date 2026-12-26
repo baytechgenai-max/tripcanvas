@@ -1,11 +1,37 @@
 #!/usr/bin/env node
 // Reports how much of the dataset has been checked against an outside source.
 // Logs live in data/verification/<file>.json: [{ id, checked, status, source, note }].
-// Usage: node scripts/verification-status.mjs [--strict]   (--strict fails on malformed logs)
+// Usage: node scripts/verification-status.mjs [--strict] [--fix] [--list]
 // Duplicate ids are merged (a checked entry beats an unconfirmed one, then the latest date wins).
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+const USAGE = `Usage: node scripts/verification-status.mjs [--strict] [--fix] [--list]
+
+Reports how much of the dataset has been checked against an outside source.
+  --strict  exit 1 when a log is malformed or a file is unreadable (CI)
+  --fix     merge duplicate entries in the logs, in place
+  --list    also print the sight ids still to check, file by file
+  -h, --help
+Exit: 0 ok (without --strict, log problems are reported but do not fail), 1 with --strict,
+2 for an unknown option.`;
+
+const FLAGS = new Set(['--strict', '--fix', '--list']);
+const args = process.argv.slice(2);
+if (args.includes('-h') || args.includes('--help')) {
+  console.log(USAGE);
+  process.exit(0);
+}
+const badFlag = args.find((a) => !FLAGS.has(a));
+if (badFlag) {
+  // A typo such as --stirct must not silently run without --strict and exit 0.
+  console.error(`verification-status: unknown option "${badFlag}"\n\n${USAGE}`);
+  process.exit(2);
+}
+const strict = args.includes('--strict');
+const fix = args.includes('--fix');
+const listMode = args.includes('--list');
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dataDir = join(root, 'data', 'destinations');
@@ -20,28 +46,35 @@ function merge(entries) {
   return [...byId.values()];
 }
 
-const fix = process.argv.includes('--fix');
+/** A log file read without throwing: a missing file is empty, an unreadable or malformed one a problem. */
+function readLog(file) {
+  const logPath = join(logDir, file);
+  if (!existsSync(logPath)) return { log: [], problem: undefined, exists: false };
+  try {
+    const log = JSON.parse(readFileSync(logPath, 'utf8'));
+    if (!Array.isArray(log)) throw new Error('top level must be an array');
+    return { log: log.filter((x) => x && typeof x === 'object'), problem: undefined, exists: true };
+  } catch (e) {
+    return { log: [], problem: `${file}: cannot read log - ${e.message}`, exists: true };
+  }
+}
+
 const problems = [];
 const totals = { pois: 0, confirmed: 0, corrected: 0, unconfirmed: 0 };
 const rows = [];
+const dataFiles = readdirSync(dataDir).filter((f) => f.endsWith('.json')).sort();
 
-for (const file of readdirSync(dataDir).filter((f) => f.endsWith('.json')).sort()) {
+for (const file of dataFiles) {
   const dests = JSON.parse(readFileSync(join(dataDir, file), 'utf8'));
   const ids = new Set(dests.flatMap((d) => d.pois.map((p) => p.id)));
   const count = { confirmed: 0, corrected: 0, unconfirmed: 0 };
   const logPath = join(logDir, file);
-  if (existsSync(logPath)) {
-    let log = [];
-    try {
-      log = JSON.parse(readFileSync(logPath, 'utf8'));
-      if (!Array.isArray(log)) throw new Error('top level must be an array');
-    } catch (e) {
-      problems.push(`${file}: cannot read log - ${e.message}`);
-      log = [];
-    }
-    const merged = merge(log.filter((x) => x && ids.has(x.id)));
-    for (const entry of log) if (entry && !ids.has(entry.id)) problems.push(`${file}: log entry for unknown id '${entry?.id}'`);
-    if (merged.length !== log.filter((x) => x && ids.has(x.id)).length) {
+  const { log, problem, exists } = readLog(file);
+  if (problem) problems.push(problem);
+  if (exists) {
+    const merged = merge(log.filter((x) => ids.has(x.id)));
+    for (const entry of log) if (!ids.has(entry.id)) problems.push(`${file}: log entry for unknown id '${entry?.id}'`);
+    if (merged.length !== log.filter((x) => ids.has(x.id)).length) {
       if (fix) writeFileSync(logPath, `${JSON.stringify(merged, null, 1)}\n`);
       console.log(`${fix ? 'fixed' : 'note '}  ${file}: merged ${log.length - merged.length} duplicate log entries`);
     }
@@ -57,14 +90,13 @@ for (const file of readdirSync(dataDir).filter((f) => f.endsWith('.json')).sort(
   for (const k of STATUSES) totals[k] += count[k];
 }
 
-if (process.argv.includes('--list')) {
+if (listMode) {
   // Print the ids still to check, file by file, so a verification pass can work straight down the list.
   const list = [];
-  for (const file of readdirSync(dataDir).filter((f) => f.endsWith('.json')).sort()) {
+  for (const file of dataFiles) {
     const ids = JSON.parse(readFileSync(join(dataDir, file), 'utf8')).flatMap((d) => d.pois.map((p) => p.id));
-    const logPath = join(logDir, file);
-    const log = existsSync(logPath) ? merge(JSON.parse(readFileSync(logPath, 'utf8')).filter((x) => x?.id)) : [];
-    const done = new Set(log.filter((x) => x.status !== 'unconfirmed').map((x) => x.id));
+    const { log } = readLog(file);
+    const done = new Set(merge(log.filter((x) => typeof x.id === 'string')).filter((x) => x.status !== 'unconfirmed').map((x) => x.id));
     const open = ids.filter((id) => !done.has(id));
     if (open.length) list.push(`${file}: ${open.length} left\n  ${open.join(' ')}`);
   }
@@ -76,5 +108,5 @@ const verified = totals.confirmed + totals.corrected;
 console.log(`\nTOTAL ${verified} / ${totals.pois} points of interest verified against an outside source (${Math.round((100 * verified) / totals.pois)}%), ${totals.corrected} corrected.`);
 if (problems.length) {
   console.error(`\n${problems.map((p) => `  x ${p}`).join('\n')}`);
-  if (process.argv.includes('--strict')) process.exit(1);
+  if (strict) process.exit(1);
 }

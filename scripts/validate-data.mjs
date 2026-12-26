@@ -1,22 +1,39 @@
 #!/usr/bin/env node
 // Validates data/destinations/*.json against the TripCanvas schema (see data/SCHEMA.md).
-// Usage: node scripts/validate-data.mjs [file ...]
+// Usage: node scripts/validate-data.mjs [file ...]   (no files: every destination file)
+// Exit: 0 valid, 1 invalid data, 2 bad usage or a file that could not be read.
 import { readFileSync, readdirSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+const USAGE = `Usage: node scripts/validate-data.mjs [file ...]
+
+Validates data/destinations/*.json against the schema in data/SCHEMA.md; with file arguments,
+only those files. Exit: 0 valid, 1 invalid data or JSON that does not parse, 2 bad usage or a
+file that could not be read.`;
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = join(root, 'data', 'destinations');
+const rawArgs = process.argv.slice(2);
+if (rawArgs.includes('-h') || rawArgs.includes('--help')) {
+  console.log(USAGE);
+  process.exit(0);
+}
+const badFlag = rawArgs.find((a) => a.startsWith('-'));
+if (badFlag) {
+  console.error(`validate-data: unknown option "${badFlag}"\n\n${USAGE}`);
+  process.exit(2);
+}
 const vocab = JSON.parse(readFileSync(join(root, 'data', 'vocabulary.json'), 'utf8'));
-const args = process.argv.slice(2);
-const files = args.length
-  ? args.map((f) => resolve(f))
+const files = rawArgs.length
+  ? rawArgs.map((f) => resolve(f))
   : readdirSync(dir)
       .filter((f) => f.endsWith('.json'))
       .sort()
       .map((f) => join(dir, f));
 
 const errors = [];
+const unreadable = [];
 const seenDest = new Map();
 const seenPoi = new Map();
 let destCount = 0;
@@ -137,9 +154,17 @@ function checkDest(d, where) {
 
 for (const file of files) {
   const label = basename(file);
+  let text;
+  try {
+    text = readFileSync(file, 'utf8');
+  } catch (e) {
+    // Not checkable at all (missing file, a folder, no permission): a usage error, not bad data.
+    unreadable.push(`${label}: cannot read file - ${e.message}`);
+    continue;
+  }
   let json;
   try {
-    json = JSON.parse(readFileSync(file, 'utf8'));
+    json = JSON.parse(text);
   } catch (e) {
     errors.push(`${label}: cannot parse JSON - ${e.message}`);
     continue;
@@ -152,6 +177,11 @@ for (const file of files) {
   destCount += json.length;
 }
 
+if (unreadable.length) {
+  console.error(unreadable.map((e) => `  x ${e}`).join('\n'));
+  console.error(`\nFAILED: ${unreadable.length} file(s) could not be read.`);
+  process.exit(2);
+}
 if (errors.length) {
   console.error(errors.map((e) => `  x ${e}`).join('\n'));
   console.error(`\nFAILED: ${errors.length} problem(s) in ${files.length} file(s).`);

@@ -38,6 +38,29 @@ test('exit status: 0 when nothing failed, 1 on a failure, warnings fail only wit
   assert.equal(exitCodeFor({ fail: 1, warn: 0 }), 1);
 });
 
+test('a missing option value, or another option where the value belongs, is refused by name', () => {
+  assert.throws(() => parseArgs(['--calls', '--', 'node', 's.js']), /--calls wants a file name/);
+  assert.throws(() => parseArgs(['--url']), /--url wants an address/);
+  assert.throws(() => parseArgs(['--url', '--render']), /--url wants an address/);
+  assert.throws(() => parseArgs(['--output']), /--output wants a file name/);
+  assert.throws(() => parseArgs(['--output', '--strict', '--', 'node']), /--output wants a file name/);
+  const dir = mkdtempSync(join(tmpdir(), 'app-check-calls-'));
+  try {
+    assert.throws(() => parseArgs(['--calls', join(dir, 'missing.json'), '--', 'node']), /--calls .*missing\.json: no such file/);
+    assert.throws(() => parseArgs(['--calls', dir, '--', 'node']), /--calls .*: is a folder, not a file/);
+    const bad = join(dir, 'bad.json');
+    writeFileSync(bad, '{ not json');
+    assert.throws(() => parseArgs(['--calls', bad, '--', 'node']), /--calls .*bad\.json: not valid JSON/);
+    const good = join(dir, 'good.json');
+    writeFileSync(good, JSON.stringify({ show: { city: 'Lisbon' } }));
+    const opts = parseArgs(['--calls', good, '--', 'node', 's.js']);
+    assert.deepEqual(opts.calls, { show: { city: 'Lisbon' } });
+    assert.equal(opts.callSources.show, `--calls ${good}`);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('the JSON report has a stable, versioned shape', () => {
   const r = jsonReport({ target: { command: 'node', args: ['s.js'] }, server: { name: 'app', version: '1.0.0' }, options: { render: true, strict: false }, findings, seconds: 1.5 });
   // `coverage` added within version 1 (round 13, 2026-12-21): null when the report has none.

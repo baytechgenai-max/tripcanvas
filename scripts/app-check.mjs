@@ -104,12 +104,15 @@ export function parseArgs(argv) {
     }
     else if (a === '--output' || a === '-o') {
       opts.output = own[++i];
-      if (!opts.output) throw new Error(`${a} wants a file name`);
+      if (!opts.output || opts.output.startsWith('-')) throw new Error(`${a} wants a file name`);
     }
     else if (a === '--verbose') opts.verbose = true;
     else if (a === '--strict') opts.strict = true;
     else if (a === '--allow-destructive') opts.allowDestructive = true;
-    else if (a === '--url') opts.url = own[++i];
+    else if (a === '--url') {
+      opts.url = own[++i];
+      if (!opts.url || opts.url.startsWith('-')) throw new Error('--url wants an address, e.g. --url http://127.0.0.1:3001/mcp');
+    }
     else if (a === '--watch') {
       const [paths, used] = readWatchOption(own[i + 1]);
       opts.watch = [...(opts.watch ?? []), ...paths];
@@ -123,11 +126,17 @@ export function parseArgs(argv) {
     }
     else if (a === '--calls') {
       const file = own[++i];
+      if (!file || file.startsWith('-')) throw new Error('--calls wants a file name, e.g. --calls calls.json');
       let parsed;
       try {
         parsed = JSON.parse(readFileSync(file, 'utf8'));
       } catch (e) {
-        throw new Error(`--calls ${file}: ${e.code === 'ENOENT' ? 'no such file' : 'not valid JSON'}`);
+        const why =
+          e.code === 'ENOENT' ? 'no such file'
+          : e.code === 'EISDIR' ? 'is a folder, not a file'
+          : e instanceof SyntaxError ? 'not valid JSON'
+          : `cannot read (${e.code ?? e.message})`;
+        throw new Error(`--calls ${file}: ${why}`);
       }
       if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error(`--calls ${file}: want { "<tool>": { ...arguments } }`);
       Object.assign(opts.calls, parsed);
