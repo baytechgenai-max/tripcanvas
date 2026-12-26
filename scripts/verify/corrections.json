@@ -82,5 +82,9 @@
   {
     "id": "dhaka-sadarghat",
     "why": "The old point is English Wikipedia's whole-arc-minute point for Port of Dhaka (23.7, 90.41), about 450 m south of the Buriganga shore in the river; Wikidata Q7397575 'Port of Dhaka' P625 gives 23.7048, 90.4111 and OpenStreetMap way 332507445 'সদরঘাট' (Sadar Ghat, amenity=ferry_terminal, centre 23.70579, 90.40929) and node 13001984428 'BIWTA Dhaka River Port, Sadarghat' (23.70589, 90.40929) are 215-221 m from the Wikidata point and about 650 m north of the old one."
+  },
+  {
+    "id": "chisinau-cricova",
+    "why": "The old point is the whole-arc-minute town point 47°08′N 28°52′E (47.1333, 28.8667), 1.78 km south of the cellars' visitor entrance. The official Cricova site's contact-page map (WP Google Maps marker data, cricova.md/wp-json/wpgmza/v1/markers?map_id=1) marks 'Beciurile Cricova' (the cellars) at 47.148738, 28.860349, and its contact and excursions pages give the tourist complex as str. Chișinăului 124; OpenStreetMap way 687045959 'Cricova Wine Tour Start Point' (Strada Chișinău 126, tourism=attraction, website cricova.md) is 22 m away, with the Cricova entrance parking, the wine shop and the Regatul Vinului restaurant around it. Moved to the official marker point. The official site's JSON-LD coordinates (47.1381, 28.8617) and its other marker (47.138334, 28.855404) are the administrative building on str. Petru Ungureanu 1, 1.2 km south-west, where OSM's winery polygon relation 8269798 sits."
   }
 ]

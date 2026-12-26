@@ -2152,8 +2152,10 @@
     },
     "chisinau-cricova": {
      "coordinates": {
-      "source": "https://en.wikipedia.org/wiki/Cricova",
-      "retrieved": "2026-12-21"
+      "source": "https://cricova.md/en/contacte/",
+      "retrieved": "2026-12-26",
+      "previous": "https://en.wikipedia.org/wiki/Cricova",
+      "note": "moved by a reviewed correction (scripts/verify/corrections.json) on 2026-12-26: the old point was the whole-arc-minute town point (47.1333, 28.8667); the official site's contact-page map marks the cellars ('Beciurile Cricova') at 47.148738, 28.860349 and gives the tourist complex as str. Chișinăului 124, and OpenStreetMap way 687045959 'Cricova Wine Tour Start Point' is 22 m away"
      },
      "cost": {
       "source": "estimate",
