@@ -477,3 +477,18 @@ No problems found.
 ```
 
 The same facts are in `structuredContent`: `kind: "check"`, `ok` (true when there are no warnings; `info` issues do not fail the plan), `counts` as `{ warnings, info, total }`, and `issues`, each `{ severity, code, message }` with `day` when it is about a day and `sight` when it is about a sight. The codes are `too-packed` (more than 10 h of sightseeing, or more than 8 h at a relaxed pace), `early-start` (first stop before 07:00) and `late-end` (last stop after 22:00), `closed-sight` (a sight usually closed on the weekday it is planned; only checked when a `startDate` is given), `empty-day` (no sights that day), `travel-heavy` (more than 6 h of inter-city travel on one day), `duplicate-sight`, `must-see-unplaced` (a `mustSee` the planner could not place) and `over-budget` (the total over `budgetUSD` when given, planned as for `plan_trip`). `check_trip` takes the same arguments as `plan_trip`; unknown cities and bad input are errors as for `plan_trip`. Only what the dataset supports is checked: there are no opening hours beyond the closed weekdays, no ticket availability, no seasonal closures and no day-trip driving hours.
+
+## `optimize_order`: best order for Florence, Rome and Venice
+
+```
+Best order for Rome, Florence and Venice (7 days, 2 travellers, balanced pace, mid tier):
+Your order: Florence → Rome → Venice — 6.3 h, $184 for 2 travellers ($92 per person).
+Best order: Rome → Florence → Venice — 4.6 h, $142 for 2 travellers ($71 per person).
+Saving: 1.7 h and $42 ($21 per person).
+Legs of the best order (per person, mid tier):
+1. Rome → Florence: train, 2.0 h, $37.
+2. Florence → Venice: train, 2.6 h, $34.
+Travel hours and costs come from the same leg builder plan_trip uses (mid tier; leg costs per person, savings for the whole party). Every order of the cities is checked; ties go to the alphabetical order.
+```
+
+The same figures are in `structuredContent` (`kind: "order"`, `inputOrder`, `bestOrder`, `inputTravelHours`, `bestTravelHours`, `savingHours`, `savingCostUSD` for the party, `savingCostPerPersonUSD`, `inputCostUSD`, `bestCostUSD`, `legs` as the planner's leg objects with their per-person mid-tier `costUSD` and the round trip's return leg last and flagged `return`, `roundTrip`, `travellers`, `days`, `pace`, plus `start` and `notes` when they apply). `cities` takes 2 to 8 names or ids (a list or text like "Florence, Rome and Venice"), resolved like `plan_trip`; every order is checked (8! = 40,320 at most, 7! with a `start` city) and ties go to the alphabetically first order. When the given order is already the best (or as fast as the best) the text says so. Unknown cities, fewer than 2 or more than 8 cities and a `start` city not in the list are clear errors.

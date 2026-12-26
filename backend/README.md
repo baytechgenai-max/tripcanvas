@@ -1,12 +1,13 @@
 # tripcanvas-mcp
 
 Plan trips on a live globe inside your AI chat. A travel MCP App built on
-[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): fourteen tools plan an itinerary,
+[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): fifteen tools plan an itinerary,
 explore destinations, look up a city, export to a calendar, a CSV spreadsheet, a printable HTML page or a map, compare two trips side by side,
 list day trips by train, find a sight anywhere in the dataset, list the sights near a city,
 build a packing list from the trip's climate, rank the best months to go, suggest where to go
-from a month and budget, fit a trip to a target budget, check a planned trip for problems and break down a trip's budget, plus an
-interactive globe view for hosts that support MCP Apps (plan, explore and suggest results). So far the view has been tested in the official `AppBridge` in headless Chrome,
+from a month and budget, fit a trip to a target budget, check a planned trip for problems,
+find the best order to visit 2 to 8 cities and break down a trip's budget, plus an
+interactive globe view for hosts that support MCP Apps (plan, explore, suggest and compare results). So far the view has been tested in the official `AppBridge` in headless Chrome,
 not yet in a real chat host.
 
 No API keys, no network calls: everything plans from the curated dataset bundled in this package.
@@ -90,6 +91,7 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup`
 | `suggest_trip` | Where should I go? Ranks up to 5 destinations for a month (1-12 or a name) and optional `days` (1-21, default 7), total `budget` in USD, `travellers` (1-6, default 2), `region` (continent, area or country) and `interests`: score, best-month match, estimated mid-tier cost for the party, budget fit, top sights, one or two suggested cities and a reason |
 | `fit_budget` | Can I do this trip for $X? Plans the trip at the balanced tier and compares the whole-party total with a required `budgetUSD`: headroom when it fits, or the gap and up to 5 options that close it (budget tier, budget tier one day shorter, balanced tier one day shorter at a time, balanced tier without the priciest optional sights), each with its new total, whether it fits and the saving; takes the trip arguments of `plan_trip` |
 | `check_trip` | Does this plan actually work? Plans the trip with the same arguments as `plan_trip` and checks it: `too-packed`, `early-start`, `late-end`, `closed-sight` (with a start date), `empty-day`, `travel-heavy`, `duplicate-sight`, `must-see-unplaced` and `over-budget`, each with severity (warning or info), code and a message; `ok` is true with no warnings |
+| `optimize_order` | What is the best order to visit these cities? Takes 2 to 8 cities (names or ids, resolved like `plan_trip`), optional `days` (default 7), `travellers` (1-6, default 2), `start` (a city from the list to start at), `roundTrip` (default false) and `pace`. Costs every pair with the planner's leg builder (train, flight or drive; balanced mid-tier cost), checks every order (8! = 40,320 at most) and returns the least-total-travel-time order, ties broken alphabetically, against the order given: both orders' hours and cost, the saving in hours and for the party in USD (per person too), and each leg's mode and hours; says so when the given order is already the best |
 | `budget_breakdown` | Where the money goes for a trip: the five budget categories with amount and % of the total (largest first), the total per person and per person per day, the per-city totals and the other two tiers; takes the same arguments as `plan_trip` plus an optional `tier` (`budget`, `mid` or `luxury`) |
 
 `compare_trips` takes `a` and `b`, both `plan_trip` requests, and returns the same numbers
@@ -182,6 +184,19 @@ the dataset. The text starts with the one-line summary (`0 warnings, 0 info — 
 and lists the issues grouped by day; `structuredContent` is `{ kind, ok, counts: { warnings,
 info, total }, issues }` and `ok` is true when there are no warnings. A clean trip is `ok: true`
 with no issues; unknown cities and bad input are errors as for `plan_trip`.
+`optimize_order` takes `cities` (2 to 8 names or ids, a list or text, resolved like destinations),
+optional `days` (default 7, framing only), `travellers` (1 to 6, default 2), `start` (a city from
+the list the best order begins at), `roundTrip` (default false) and `pace` (framing only). Every
+pair is costed with `buildLeg` at the mid tier (the planner's train-or-flight choice), every order
+is checked (8! = 40,320 at most, 7! with a start city), and the least total travel time wins, ties
+broken alphabetically (then by id). When `start` is given the caller's order is rotated to begin
+there (with a note). The result compares the given order with the best: `inputTravelHours`,
+`bestTravelHours`, `savingHours`, `savingCostUSD` for the party (and `savingCostPerPersonUSD`,
+`inputCostUSD`, `bestCostUSD`), the best order's `legs` (per-person mid-tier `costUSD`, the round
+trip's return leg last and flagged `return`), `roundTrip`, `travellers`, `days`, `pace`, and
+`start` and `notes` when present. The text says whether the given order is already the best (or
+as fast as it), and lists each leg's mode, hours and cost. Unknown cities, fewer than 2 or more
+than 8 cities, a `start` outside the list and bad `days`, `travellers` or `pace` are clear errors.
 `budget_breakdown` takes the same arguments as `plan_trip` plus an optional `tier` (`budget`,
 `mid` or `luxury`; omit it for the tier `plan_trip` would pick), plans the trip with the same
 engine and reads its budget. It returns the total, `perPerson` and `perPersonPerDay`, the five

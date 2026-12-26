@@ -61,12 +61,12 @@ try {
   const { tools } = await request('tools/list', {});
   const names = tools.map((t) => t.name).sort();
   console.log(`tools: ${names.join(', ')}`);
-  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'check_trip', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'packing_list', 'plan_trip', 'suggest_trip']);
+  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'check_trip', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'plan_trip', 'suggest_trip']);
   for (const name of ['plan_trip', 'explore_destinations', 'suggest_trip', 'compare_trips']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool._meta?.ui?.resourceUri, VIEW, `${name} must point at the view`);
   }
-  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months', 'budget_breakdown', 'nearby_sights', 'suggest_trip', 'fit_budget', 'check_trip']) {
+  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months', 'budget_breakdown', 'nearby_sights', 'suggest_trip', 'fit_budget', 'check_trip', 'optimize_order']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool.inputSchema?.type, 'object');
     assert.equal(tool.annotations?.readOnlyHint, true, `${name} should be read-only`);
@@ -242,6 +242,23 @@ try {
   assert.equal(badCheck.isError, true, 'an unknown city should be a tool error for check_trip');
   assert.match(badCheck.content[0].text, /^Not in the TripCanvas dataset yet: Atlantis\./);
   console.log(`check_trip: ${check.structuredContent.counts.warnings} warnings, ${check.structuredContent.counts.info} info on Beijing; clean Rome trip ok ${cleanCheck.structuredContent.ok}`);
+  const order = await request('tools/call', { name: 'optimize_order', arguments: { cities: ['Florence', 'Rome', 'Venice'] } });
+  assert.ok(!order.isError, order.content?.[0]?.text);
+  assert.equal(order.structuredContent.kind, 'order');
+  assert.deepEqual(order.structuredContent.bestOrder, ['Rome', 'Florence', 'Venice']);
+  assert.equal(order.structuredContent.inputTravelHours, 6.3);
+  assert.equal(order.structuredContent.bestTravelHours, 4.6);
+  assert.equal(order.structuredContent.savingHours, 1.7);
+  assert.equal(order.structuredContent.savingCostUSD, 42);
+  assert.equal(order.structuredContent.legs.length, 2);
+  assert.match(order.content[0].text, /^Best order for Rome, Florence and Venice \(7 days, 2 travellers, balanced pace, mid tier\):/);
+  assert.match(order.content[0].text, /^Saving: 1\.7 h and \$42 \(\$21 per person\)\.$/m);
+  const bestOrder = await request('tools/call', { name: 'optimize_order', arguments: { cities: ['Lisbon', 'Madrid', 'Porto'] } });
+  assert.match(bestOrder.content[0].text, /Your order is already the best/);
+  const badOrder = await request('tools/call', { name: 'optimize_order', arguments: { cities: ['Atlantis', 'Madrid'] } });
+  assert.equal(badOrder.isError, true, 'an unknown city should be a tool error');
+  assert.match(badOrder.content[0].text, /^Not in the TripCanvas dataset yet: Atlantis/);
+  console.log(`optimize_order: ${order.structuredContent.bestOrder.join(' > ')} saves ${order.structuredContent.savingHours} h and $${order.structuredContent.savingCostUSD}; already-best order named`);
   // Country names and everyday interest words work on the built server too.
   const country = await request('tools/call', {
     name: 'plan_trip',

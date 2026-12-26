@@ -577,4 +577,36 @@ export interface CompareResult {
     moreSights: CompareWinner;
     longer: CompareWinner;
   };
+
+// ---------- optimize_order ----------
+
+export interface OptimizeOrderResult {
+  kind: 'order';
+  /** The order the caller gave, as resolved city names; rotated to begin at `start` when one was given. */
+  inputOrder: string[];
+  /** The order with the least total travel time; ties broken alphabetically. Begins at `start` when one was given. */
+  bestOrder: string[];
+  /** Total travel hours of the caller's order (one decimal). */
+  inputTravelHours: number;
+  /** Total travel hours of the best order (one decimal). */
+  bestTravelHours: number;
+  /** inputTravelHours minus bestTravelHours, never below 0. */
+  savingHours: number;
+  /** Whole-party travel cost saving at the balanced (mid) tier for the given travellers (negative when the same-time alphabetical pick costs more). */
+  savingCostUSD: number;
+  /** Per-person travel cost saving at the balanced (mid) tier (the leg costs minus each other). */
+  savingCostPerPersonUSD: number;
+  /** Whole-party travel cost of the caller's order at the balanced (mid) tier. */
+  inputCostUSD: number;
+  /** Whole-party travel cost of the best order at the balanced (mid) tier. */
+  bestCostUSD: number;
+  /** Legs of the best order, per person at the balanced (mid) tier; the return leg of a round trip is last and flagged return. */
+  legs: Leg[];
+  roundTrip: boolean;
+  travellers: number;
+  days: number;
+  pace: Pace;
+  /** The city the best order starts at, when the caller named one. */
+  start?: string;
+  notes?: string[];
 }

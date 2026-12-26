@@ -364,7 +364,12 @@ function legFigures(mode: LegMode, km: number, tier: BudgetTier, train?: Train):
   return mode === 'train' && train?.via.length ? { ...figures, via: train.via } : figures;
 }
 
-function buildLeg(a: Destination, b: Destination, tier: BudgetTier): Leg {
+/**
+ * The leg between two cities at a budget tier, with the mode the planner picks by default (train where
+ * one runs and leads, otherwise flight, or a drive on a short hop) and the figures behind it. Exported
+ * so `optimize_order` uses the planner's own leg builder.
+ */
+export function buildLeg(a: Destination, b: Destination, tier: BudgetTier): Leg {
   const km = haversineKm(a, b);
   const train = trainTrip(a, b, km);
   const mode = legMode(a, b, km, train);

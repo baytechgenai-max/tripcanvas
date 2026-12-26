@@ -16,6 +16,14 @@ import { DAY_TRIP_DEFAULT_HOURS, DAY_TRIP_MAX_HOURS, dayTrips, dayTripsSummary }
 import { EXPORT_FORMATS, type ExportFormat, exportTrip } from './engine/export.js';
 import { FIT_MAX_OPTIONS, fitBudget, fitBudgetSummary } from './engine/fit.js';
 import { FIND_SIGHT_QUERY_MAX, findSight, findSightSummary } from './engine/findsight.js';
+import {
+  ORDER_DEFAULT_DAYS,
+  ORDER_DEFAULT_TRAVELLERS,
+  ORDER_MAX_CITIES,
+  ORDER_MIN_CITIES,
+  optimizeOrder,
+  optimizeOrderSummary,
+} from './engine/order.js';
 import { MAX_AVOID, MAX_CITIES, MAX_DAYS, MAX_MUST_SEE, MAX_ORDER_DAY_STOPS, MAX_ORDER_STOPS, MAX_TRAVELERS, MAX_TRAVELLERS, PlanError, planTrip } from './engine/planner.js';
 import { clip } from './engine/echo.js';
 import {
@@ -180,6 +188,31 @@ const fitBudgetInput = planInput
         'Target total for the whole group in US dollars, required: a positive number such as 2500 (a string like "$2,500" also works). The balanced (mid) plan total is compared with it.',
       ),
   });
+
+const optimizeOrderInput = z.object({
+  cities: sized(list(short(), ORDER_MAX_CITIES).min(1), text(1)).describe(
+    `${ORDER_MIN_CITIES} to ${ORDER_MAX_CITIES} cities to put in the best order, as names or ids: a list such as ["Lisbon", "Porto", "Madrid"] or text like "Lisbon, Porto and Madrid". Resolved the same way as plan_trip's destinations; an unknown city is an error with close matches.`,
+  ),
+  days: z
+    .number()
+    .int()
+    .min(1)
+    .max(MAX_DAYS)
+    .optional()
+    .describe(`Total trip length in days (default ${ORDER_DEFAULT_DAYS}). Framing only: it does not change travel hours or the best order.`),
+  travellers: z
+    .number()
+    .int()
+    .min(1)
+    .max(MAX_TRAVELLERS)
+    .optional()
+    .describe(`Party size the travel cost saving is priced for, a whole number from 1 to ${MAX_TRAVELLERS} (default ${ORDER_DEFAULT_TRAVELLERS}).`),
+  start: short()
+    .optional()
+    .describe('A city from the list the best order must start at, as a name or id. Omit to let any city start the trip.'),
+  roundTrip: z.boolean().optional().describe('Return to the first city after the last: the last leg travels back to the start. Default false.'),
+  pace: z.enum(['relaxed', 'balanced', 'packed']).optional().describe('Trip pace, framing only (default balanced).'),
+});
 
 const exploreInput = z.object({
   month: z.number().int().min(1).max(12).optional(),
@@ -696,6 +729,21 @@ export function createServer(options: ServerOptions = {}): McpServer {
     guarded((args: z.infer<typeof planInput>) => {
       const result = checkTrip(args);
       return { content: [{ type: 'text' as const, text: checkTripSummary(result) }], structuredContent: asStructured(result) };
+    }),
+  );
+
+  server.registerTool(
+    'optimize_order',
+    {
+      title: 'Best order to visit cities',
+      description:
+        `What is the best order to visit a list of cities? Takes ${ORDER_MIN_CITIES} to ${ORDER_MAX_CITIES} cities (names or ids, resolved like plan_trip's destinations) and optional days (default ${ORDER_DEFAULT_DAYS}), travellers (1 to ${MAX_TRAVELLERS}, default ${ORDER_DEFAULT_TRAVELLERS}), start (a city from the list to start at), roundTrip (default false) and pace. Costs every pair of cities with the planner's own leg builder (train, flight or drive; balanced mid-tier cost), checks every permutation (${ORDER_MAX_CITIES}! = 40,320 at most, fewer with a start city) and returns the order with the least total travel time, ties broken alphabetically, against the order given: both orders' travel hours and cost, the saving in hours and for the party in US dollars, and each leg of the best order with its mode and hours. When the given order is already the best the text says so. An unknown city, fewer than ${ORDER_MIN_CITIES} or more than ${ORDER_MAX_CITIES} cities, or a start city not in the list is a clear error.`,
+      inputSchema: optimizeOrderInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    guarded((args: z.infer<typeof optimizeOrderInput>) => {
+      const result = optimizeOrder(args);
+      return { content: [{ type: 'text' as const, text: optimizeOrderSummary(result) }], structuredContent: asStructured(result) };
     }),
   );
 

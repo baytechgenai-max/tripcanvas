@@ -53,6 +53,23 @@ First version.
   (zero, negative or not a number) and unknown cities are clear errors. Text only, read-only and
   closed-world; `structuredContent` is `{ kind, target, total, perPerson, gap, perPersonGap,
   headroom, perPersonHeadroom, fits, travellers, days, cities, options }` plus `dataQuality`.
+- `optimize_order`: "what is the best order to visit these cities?" Takes `cities` (2 to 8 names
+  or ids, a list or text, resolved like `plan_trip`), optional `days` (default 7, framing only),
+  `travellers` (1 to 6, default 2, the party the cost saving is priced for), `start` (a city from
+  the list the best order must begin at), `roundTrip` (default false: the last leg returns to the
+  first city) and `pace` (framing only). Every ordered pair is costed with the planner's own leg
+  builder (`buildLeg` at the balanced mid tier: the same train-or-flight choice, hours and
+  per-person cost `plan_trip` uses), every permutation is checked (8! = 40,320 at most; 7! with a
+  start city) and the least total travel time wins, ties broken alphabetically so the answer is
+  deterministic. When `start` is given the caller's order is rotated to begin there, with a note.
+  The text and `structuredContent` compare the given order with the best: `inputOrder`,
+  `bestOrder`, `inputTravelHours`, `bestTravelHours`, `savingHours`, `savingCostUSD` for the
+  party (`savingCostPerPersonUSD`, `inputCostUSD`, `bestCostUSD`), `legs` (mode, hours and
+  per-person cost; the return leg last and flagged `return`), `roundTrip`, `travellers`, `days`,
+  `pace`, and `start`/`notes` when present. The text says so when the given order is already the
+  best (or as fast as the best) and lists each leg's mode and hours. Unknown cities, fewer than 2
+  or more than 8 cities, a start city not in the list and bad days, travellers or pace are clear
+  errors. Read-only, closed-world, text only; `structuredContent` carries `dataQuality`.
 - `suggest_trip`: "where should I go?" from constraints. Takes `month` (1-12 or a month name,
   required), optional `days` (1 to 21, default 7), total `budget` in USD for the whole trip,
   `travellers` (1 to 6, default 2), `region` (continent, area or country; an interest word such

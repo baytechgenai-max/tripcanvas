@@ -304,6 +304,15 @@ rest are estimates (see [About the data](#about-the-data)).
   `{ kind, ok, counts, issues }`, and `ok` is true when there are no warnings. Only what the dataset
   supports is checked: there are no opening hours beyond the closed weekdays, no ticket
   availability, no seasonal closures and no day-trip driving hours.
+- **Find the best order to visit cities.** Ask "what order should I visit Florence, Rome and
+  Venice?" and `optimize_order` costs every pair of 2 to 8 cities with the planner's own leg
+  builder (train, flight or drive, at the balanced tier) and checks every order (8! = 40,320 at
+  most; 7! when a `start` city is fixed). It returns the order with the least total travel time,
+  ties broken alphabetically, beside the order you gave: both orders' hours and cost, the saving
+  in hours and for the party in US dollars, and each leg of the best order with its mode, hours
+  and per-person cost. When your order is already the best it says so. Add `roundTrip` to return
+  to the first city, `travellers` (1 to 6, default 2) to price the saving, and `days` or `pace`
+  to frame the answer.
 - **See where the money goes.** Ask "where does the budget go for Tokyo and Kyoto in April?"
   and `budget_breakdown` plans the trip with the same engine and lays out its budget: the five
   categories (stay, food, local transport, activities, between-cities travel) with their amount
@@ -580,6 +589,7 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 | `suggest_trip` | Where should I go? Ranks up to 5 destinations for a month (1-12 or a name) and optional `days` (1-21, default 7), total `budget` in USD, `travellers` (1-6, default 2), `region` (continent, area or country) and `interests`: score, best-month match, estimated mid-tier cost for the party, budget fit, top sights, one or two suggested cities and a reason | Globe with pins and destination cards, each with a Plan this trip button |
 | `fit_budget` | Can I do this trip for $X? Plans the trip at the balanced tier and compares the total for the whole party with a required `budgetUSD`: headroom when it fits, or the gap and up to 5 options that close it (budget tier, budget tier one day shorter, balanced tier one day shorter at a time, balanced tier without the priciest optional sights), each with its new total, whether it fits and the saving (takes the trip arguments of `plan_trip`) | Text only |
 | `check_trip` | Does this plan actually work? Plans the trip with the same arguments as `plan_trip` and checks it: `too-packed` (over 10 h of sightseeing, over 8 h at a relaxed pace), `early-start` (before 07:00) and `late-end` (after 22:00), `closed-sight` (closed on its scheduled weekday, with a start date), `empty-day`, `travel-heavy` (over 6 h of inter-city travel in a day), `duplicate-sight`, `must-see-unplaced` and `over-budget` (over `budgetUSD` when given), each with a severity (warning or info) and a message; `ok` is true with no warnings | Text only |
+| `optimize_order` | What is the best order to visit these cities? Takes 2 to 8 cities (names or ids, resolved like `plan_trip`), optional `days` (default 7), `travellers` (1-6, default 2), `start` (a city from the list to start at), `roundTrip` (default false) and `pace`. Costs every pair with the planner's leg builder (train, flight or drive; balanced mid-tier cost), checks every order (8! = 40,320 at most) and returns the least-total-travel-time order, ties broken alphabetically, against the order given: both orders' hours and cost, the saving in hours and for the party in USD (per person too), and each leg's mode and hours; says so when the given order is already the best | Text only |
 | `budget_breakdown` | Where the money goes for a trip: the five budget categories with amount and % of the total (largest first), the total per person and per person per day, the per-city totals and the other two tiers (takes the same arguments as `plan_trip`, plus an optional `tier`) | Text only |
 
 Every tool also returns a plain-text summary, so hosts without MCP Apps support still get a useful
@@ -772,6 +782,30 @@ lists the issues grouped by day and a `Trip` group for the whole-trip ones, then
 code, message, day?, sight? }] }`, with `ok` true when there are no warnings (`info` issues do not
 fail the plan). A clean trip returns `ok: true`, an empty `issues` list and `counts` all zero.
 Unknown cities and bad input are errors as for `plan_trip`. It has no view.
+`optimize_order` answers "what is the best order to visit these cities?" It takes `cities` (2 to 8
+names or ids, as a list or text like "Florence, Rome and Venice", resolved like `plan_trip`),
+optional `days` (1 to 60, default 7, framing only), `travellers` (1 to 6, default 2, the party
+the cost saving is priced for), `start` (a city from the list the best order must begin at),
+`roundTrip` (boolean, default false: after the last city, travel back to the first) and `pace`
+(framing only, default balanced). Every ordered pair of cities is costed with the planner's own
+leg builder (`buildLeg` at the balanced tier: the same train-or-flight choice, hours and
+per-person cost `plan_trip` uses; a short hop by road). Every order is checked — at most 8! =
+40,320 for 8 cities, 7! = 5,040 with a `start` city — and the least total travel time wins, ties
+broken alphabetically (then by id), so the answer never depends on the order the cities were
+listed in. The order the caller gave is compared with it: when `start` is given and the caller's
+list does not begin there, the caller's order is rotated to begin at that city (the same cycle on
+a round trip) and a note says so. `inputTravelHours` and `bestTravelHours` are sums of the leg
+hours (one decimal), `savingHours` is their difference (never below 0), and `savingCostUSD` is
+the whole-party difference at the mid tier (`savingCostPerPersonUSD` per person; negative when the
+quicker order costs more). `legs` are the best order's legs with their `mode`, `hours` and
+per-person `costUSD`, the return leg of a round trip last and flagged `return`. The text gives
+both orders with hours and cost, the saving (or says the given order is already the best, or as
+fast as the best), each leg's mode, hours and cost, and the tie rule.
+`structuredContent` is `{ kind, inputOrder, bestOrder, inputTravelHours, bestTravelHours,
+savingHours, savingCostUSD, savingCostPerPersonUSD, inputCostUSD, bestCostUSD, legs, roundTrip,
+travellers, days, pace, start?, notes? }`. Unknown cities, fewer than 2 or more than 8 cities, a
+`start` city not in the list and out-of-range `days`, `travellers` or `pace` are clear errors. It
+has no view.
 
 ## How planning works
 
