@@ -48,8 +48,25 @@ const samples = {
   // Trains that change: Edinburgh -> Amsterdam via London, Paris -> Madrid via Barcelona, so the
   // longest journey text ("Train from Edinburgh via London · 9.7 h · ...") is in every check.
   rail: planTrip({ destinations: ['Edinburgh', 'Amsterdam', 'Paris', 'Madrid'], days: 10, startDate: '2027-05-03', optimizeRoute: false, travelMode: 'train' }),
+  // Long destination names on a 20-day trip with a large luxury budget: the longest title, city
+  // strip and budget switch labels a real request makes, so narrow-frame overflow is checked.
+  long: planTrip({
+    destinations: ['Bandar Seri Begawan', 'Antigua Guatemala', 'Washington, D.C.', 'Ho Chi Minh City', 'Luxembourg City', 'Rio de Janeiro'],
+    days: 20,
+    startDate: '2027-07-01',
+    travelers: 6,
+    style: 'luxury',
+    interests: ['food', 'history'],
+  }),
+  // The empty states: an explore filter that matches nothing, and a suggest query whose region and
+  // interest leave no destination (each still returns its note, which the view shows).
+  nothing: exploreDestinations({ month: 1, interests: ['nightlife', 'wellness'], maxDailyUSD: 1, limit: 6 }, allDestinations()),
+  none: suggestTrip({ month: 4, days: 7, region: 'Oceania', interests: ['luxury'] }, allDestinations()),
 };
 if (!samples.rail.legs.some((l) => l.via?.length)) throw new Error('the "rail" sample must have a train that changes');
+if (!samples.long.title.includes('Bandar Seri Begawan') || samples.long.totalDays !== 20) throw new Error('the "long" sample must be a 20-day trip with long city names');
+if (samples.nothing.results.length) throw new Error('the "nothing" sample must have no explore results');
+if (samples.none.destinations.length) throw new Error('the "none" sample must have no suggest destinations');
 
 mkdirSync(out, { recursive: true });
 const at = html.lastIndexOf('</body>');

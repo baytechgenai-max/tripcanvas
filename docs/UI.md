@@ -225,6 +225,38 @@ Themes get this for free as long as controls keep
 stable names and classes (the DOM contract below). `frontend/test/focus.test.mjs` covers the choice;
 the e2e's "keyboard flow" step drives every case with Enter or Space in all three layouts.
 
+A filter that re-queries Explore or Suggest re-renders the panel and returns focus to the filter,
+so the new list would otherwise change silently for a screen reader. `#result-status` is a polite
+live region (`role="status"`) filled by `resultSummary()` in `frontend/src/ui/announce.ts`:
+Explore's subtitle ("Top 6 of 53 matches", "No destinations match those filters.") or the names of
+the suggested destinations (or the server's no-match note). A trip result clears it, because the
+focused switch carries the change and reorder moves have their own `#move-status` line.
+
+## QA guards in `npm test` (`frontend/test/view-qa.test.mjs`)
+
+Alongside the browser checks, every layout is rendered in Node with the long and empty fixtures
+below and the stylesheets are read as source:
+
+- every button has an accessible name (`aria-label` or text) and `type="button"`; every `select`,
+  `nav`, `role="group"` and `role="radiogroup"` is labelled; a radio group has one checked option and
+  one tab stop; no positive `tabindex`; nothing focusable inside an `aria-hidden` subtree;
+- one `h1` per view and no skipped heading levels; Compact keeps every day heading outside `<summary>`;
+- the 20-day trip over Bandar Seri Begawan, Antigua Guatemala, Washington, D.C., Ho Chi Minh City,
+  Luxembourg City and Rio de Janeiro renders all 20 days and every stop, with a "Remove <sight>"
+  button per stop and named reorder controls (first stop's Earlier and last stop's Later disabled);
+- the empty Explore and Suggest results keep their filters and layout picker, show the no-match
+  line or the server's note, and draw no Plan button; `resultSummary()` says what each announces;
+- CSS: `.panel` wraps long unbroken words (`overflow-wrap: anywhere`), journey chips wrap and the
+  city strip scrolls sideways in every layout, the switch pill scrolls inside itself instead of
+  widening a narrow frame (Classic and Timeline on `.seg`, Compact on its scrolling `.controls` row),
+  the remove `×` keeps the secondary-text token at full opacity (AA in light and dark; it was
+  2.1:1 at 50% opacity), pressed switches have a forced-colours `Highlight` rule, focus rings on
+  controls inside a horizontal scroller (the switch pill, the city-strip chips) draw inside the
+  button (`outline-offset: -2px`; the chosen option takes the ink colour) so the scroller cannot
+  clip them, and every `animation` / `transition` has a matching `none` under
+  `@media (prefers-reduced-motion: reduce)` (the skeleton pulse, the busy dim and the toast fade
+  are the only motion).
+
 ## When the chat app refuses the view's calls (`frontend/src/ui/refused.ts`)
 
 Every control that reaches the server (a tier, pace or travel-mode switch, `+ day` / `− day`,
@@ -451,10 +483,15 @@ they are in the DOM and day headings stay outside `<summary>`, where they keep t
 must-see sight, against Lisbon and Porto, 5 days and 3 travellers, budget $2,500, with a must-see
 sight), `world` (40 days, 12 cities), `over` (over
 budget with one stop removed, so the red badge, the budget warning and the Undo button are scanned
-too) and `rail` (Edinburgh → Amsterdam → Paris → Madrid by train, two changes: the longest journey
-text). Open each with its `?theme=<id>`: without it, a remembered choice or the narrow-host rule
-may pick another layout. `scripts/layout-check.mjs` and `scripts/a11y-check.mjs` visit every page in
-every layout and the placeholder; the layout check also asserts the narrow-host pick at each width.
+too), `rail` (Edinburgh → Amsterdam → Paris → Madrid by train, two changes: the longest journey
+text), `long` (20 days for 6 travellers at the luxury tier over the dataset's longest city names —
+Bandar Seri Begawan, Antigua Guatemala, Washington, D.C., Ho Chi Minh City, Luxembourg City and Rio
+de Janeiro — so five-figure switch labels and long headings are checked at 320 px), `nothing`
+(Explore filtered to no matches) and `none` (Suggest for Oceania with the luxury interest: no
+destinations, one note). Open each with its `?theme=<id>`: without it, a remembered choice or the
+narrow-host rule may pick another layout. `scripts/layout-check.mjs` and `scripts/a11y-check.mjs`
+visit every page in every layout and the placeholder; the layout check also asserts the narrow-host
+pick at each width.
 `scripts/e2e-host.mjs` switches layouts live and asserts the trip survives the switch.
 
 ## Isolation rule

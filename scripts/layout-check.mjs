@@ -16,8 +16,10 @@ const shots = process.argv[2] ? resolve(process.argv[2]) : undefined;
 if (shots) mkdirSync(shots, { recursive: true });
 
 // `over` is an over-budget trip with a removed stop (badge, budget warning, Undo button);
-// `rail` has trains that change ("via London"), the longest journey text.
-const pages = ['trip', 'explore', 'suggest', 'compare', 'world', 'over', 'rail'];
+// `rail` has trains that change ("via London"), the longest journey text; `long` is a 20-day trip
+// with the dataset's longest city names and a large budget; `nothing` and `none` are the empty
+// explore and suggest states.
+const pages = ['trip', 'explore', 'suggest', 'compare', 'world', 'over', 'rail', 'long', 'nothing', 'none'];
 const widths = [320, 390, 768, 1100];
 // Classic opens the plain preview page; every other layout opens its variant page (which sets the
 // theme hook) and also passes ?theme=<id>, the highest-priority way to choose a theme.

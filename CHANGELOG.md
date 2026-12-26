@@ -470,6 +470,25 @@ First version.
 
 ### View
 
+- QA hardening of the view across all three layouts (round 39): the remove `×` button on a stop
+  now keeps the secondary-text token at full opacity (`--fg2`, 5.3:1 light and 6.8:1 dark) instead
+  of 50–60% opacity (2.1–2.4:1); long unbroken destination, sight and hostile names wrap inside
+  their column (`overflow-wrap: anywhere` on `.panel`, inherited by every layout); Classic's
+  budget/pace/travel switch pill scrolls inside itself on a narrow frame when five-figure prices
+  exceed the width (as Timeline's and Compact's already did) and its buttons no longer wrap their
+  labels; focus rings on the switch pill and on the scrolling city-strip chips draw inside the
+  control (`outline-offset: -2px`; the checked option takes the ink colour) so the scroller cannot
+  clip them; Compact's day and Interests `<summary>` disclosures are 44 px touch targets on phones
+  like its buttons; disclosure summaries get the shared accent focus ring; Classic's cost bar is
+  `aria-hidden` like the other layouts (the legend repeats its figures); the busy dim and toast
+  fade are `transition: none` under `prefers-reduced-motion: reduce` like the skeleton pulse; and
+  Explore and Suggest results announce themselves in a new polite live region `#result-status`
+  (`resultSummary()` in `ui/announce.ts`: the matches line, or the suggested destination names, or
+  the no-match note), because a filter re-query returns focus to the filter. New
+  `frontend/test/view-qa.test.mjs` (30 tests) renders every layout with a 20-day six-city trip
+  over the dataset's longest names and with the empty Explore and Suggest results, checks
+  accessible names, roles, heading order, the reorder movers and the stylesheet guards
+  (wrapping, scrolling pills, `×` contrast, forced colours, reduced motion, focus rings).
 - `compare_trips` results render as a side-by-side comparison table in every layout: `h1` "Trip
   comparison", the A-minus-B note and the layout picker, then `table.cmp-table` with a row per
   figure — trip titles, cities, days, sights, inter-city travel hours (with the leg summary),
