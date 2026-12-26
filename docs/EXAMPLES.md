@@ -613,7 +613,7 @@ The same phrases are in `structuredContent` (`destination` as `{ id, name, count
 ```
 No phrasebook entry for Thimphu, Bhutan yet: the table has no Dzongkha entry.
 Note: Dzongkha is the national language and English is widely used in tourism and education.
-The table covers 58 languages in 138 of the 140 countries in the dataset; it does not guess phrases for languages it lacks.
+The table covers 58 languages in 142 of the 144 countries in the dataset; it does not guess phrases for languages it lacks.
 ```
 
 `structuredContent` is `{ destination: { id, name, country }, country, covered: false, languages: [], notCovered: ["Dzongkha"], countryNote }` plus `dataQuality`: the table says what it lacks instead of guessing a phrase.

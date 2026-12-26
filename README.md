@@ -389,7 +389,7 @@ rest are estimates (see [About the data](#about-the-data)).
   you, yes, no, excuse me, sorry, goodbye, how much is this, where is the toilet, help, water,
   food — in the destination's main local language(s), each with the local script, a simplified
   romanised reading guide and the English meaning. It ships a small offline table of 58
-  languages covering 138 of the 140 countries in the dataset: multi-language countries list
+  languages covering 142 of the 144 countries in the dataset: multi-language countries list
   every language the table has (German, French and Italian for Switzerland; Arabic and French
   for Morocco) and say which local languages it lacks; a country with no entry (Bhutan,
   Ethiopia) answers "No phrasebook entry" with the languages it lacks instead of guessing.
@@ -642,7 +642,7 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 | `rail_options` | How do I get from city A to city B by rail? Direct train links first, then one-change routes via a hub, fastest first: hours on the rails (direct services plus 45 min per change), distance in km, legs and notes; `from` and `to` are destinations or rail hubs, optional `limit` (1-10, default 5) caps the one-change routes. Same city and no route are plain messages (with what is reachable); the fastest 2+ change route is returned as `fastest`; an unknown city is an error with close matches | Text only |
 | `compare_destinations` | 2 to 4 destinations side by side: country, per-person-per-day cost at the budget, mid and luxury tiers (room shared by two), best months, sight count, top 3 sights (category and entry price) and tags, as a Markdown table plus a "Which fits what" summary: cheapest per day (mid tier), most sights, most best months, best months shared by all, shared tags and tags only one carries; duplicates kept once with a note, unknown destination is an error with close matches, fewer than 2 or more than 4 refused | Text only |
 | `walking_tour` | A walking loop over one city's sights: `city` (name, id or alias) and optional `hours` budget (0.25-12, default 3) for walking at 5 km/h plus each sight's typical visit time. Starts and ends at the city centre; each step takes the nearest unvisited sight whose leg out, visit time and walk back still fit; at most 8 sights. Per stop: id, name, category, visit hours, leg km and walking minutes; return leg and totals (distance, walking hours, visit hours, total hours); left-out sights with reason (time, cap); the text names what was left out | Text only |
-| `phrasebook` | Essential phrases for a destination's main local language(s), from a small offline table (58 languages, 140 countries): 13 phrases (hello, please, thank you, yes, no, excuse me, sorry, goodbye, how much is this, where is the toilet, help, water, food) with local script, romanised reading guide and English meaning; takes `destination` (city name or id, or a country name) | Text only |
+| `phrasebook` | Essential phrases for a destination's main local language(s), from a small offline table (58 languages, 144 countries): 13 phrases (hello, please, thank you, yes, no, excuse me, sorry, goodbye, how much is this, where is the toilet, help, water, food) with local script, romanised reading guide and English meaning; takes `destination` (city name or id, or a country name) | Text only |
 | `packing_list` | A packing list from the climate of the months a trip covers: clothing layers by temperature band, rain gear, sun protection and trip basics, each item with the figures behind it (takes the same arguments as `plan_trip`) | Text only |
 | `best_months` | Rank the months for a city or a trip, best first, from the monthly climate: average high (18-26°C is comfortable) and rainy days, scored 0-10 with the per-city figures behind each score; optional `months` (1-12) and `days` (default 7) | Text only |
 | `suggest_trip` | Where should I go? Ranks up to 5 destinations for a month (1-12 or a name) and optional `days` (1-21, default 7), total `budget` in USD, `travellers` (1-6, default 2), `region` (continent, area or country) and `interests`: score, best-month match, estimated mid-tier cost for the party, budget fit, top sights, one or two suggested cities and a reason | Globe with pins and destination cards, each with a Plan this trip button |
@@ -840,7 +840,7 @@ name picks its best-covered city and the notes say so) and returns the table's e
 for that country's main local language(s): 13 phrases (hello, please, thank you, yes, no, excuse
 me, sorry, goodbye, how much is this, where is the toilet, help, water, food), each with the
 English meaning, the local script and a simplified romanised reading guide (a note flags register
-or dialect where it matters). The table is `data/phrases.json`: 58 languages, 140 countries, 138
+or dialect where it matters). The table is `data/phrases.json`: 58 languages, 144 countries, 142
 with an entry and 2 without (Bhutan and Ethiopia). Multi-language countries list every language
 the table has, primary first (`structuredContent.languages`: `{ code, name, nativeName, script,
 phrases: [{ id, english, local, romanization, note? }] }`), with the country's `countryNote` and
@@ -1137,7 +1137,7 @@ Be aware of what this dataset is:
   through train, so it is a rail trip with changes via Badajoz. A guide or an encyclopedia is not an operator's timetable: the times are good
   enough to choose between a train and a flight, not to catch a train.
 - The traveller phrases in `data/phrases.json` are a small editorial table (58 languages, 13
-  phrases each, in 138 of the 140 countries of the dataset; no entry for Bhutan or Ethiopia). They
+  phrases each, in 142 of the 144 countries of the dataset; no entry for Bhutan or Ethiopia). They
   are not checked against a published source line by line, the romanisation is a simplified
   reading guide, and a country whose main language the table lacks says so instead of guessing.
   Corrections are welcome.

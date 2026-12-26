@@ -21,7 +21,7 @@ First version.
   the smallest budget that works; an unknown city is an error with close matches. Text only,
   read-only and closed-world.
 - `phrasebook`: essential phrases for a destination's main local language(s), from the shipped
-  offline table `data/phrases.json` (58 languages, 140 countries: 138 with an entry, Bhutan and
+  offline table `data/phrases.json` (58 languages, 144 countries: 142 with an entry, Bhutan and
   Ethiopia without). Takes `destination` (a city name, id or alias, resolved like `plan_trip`;
   a country name picks its best-covered city and says so) and returns 13 phrases — hello,
   please, thank you, yes, no, excuse me, sorry, goodbye, how much is this, where is the toilet,
