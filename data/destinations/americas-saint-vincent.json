@@ -1,0 +1,348 @@
+[
+  {
+    "id": "kingstown",
+    "name": "Kingstown",
+    "aliases": [
+      "Saint Vincent and the Grenadines",
+      "St Vincent and the Grenadines",
+      "Saint Vincent",
+      "St. Vincent"
+    ],
+    "country": "Saint Vincent and the Grenadines",
+    "countryCode": "VC",
+    "region": "americas",
+    "lat": 13.1562,
+    "lon": -61.228,
+    "timezone": "America/St_Vincent",
+    "currency": "XCD",
+    "languages": [
+      "English"
+    ],
+    "airport": "SVD",
+    "tagline": "Saint Vincent's harbour capital: forts, old churches and rainforest trails above the Grenadines.",
+    "tags": [
+      "history",
+      "nature",
+      "culture",
+      "architecture",
+      "hiking",
+      "city"
+    ],
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "climate": {
+      "avgHighC": [
+        28,
+        28,
+        28,
+        29,
+        29,
+        29,
+        29,
+        29,
+        30,
+        30,
+        29,
+        28
+      ],
+      "rainyDays": [
+        16,
+        13,
+        15,
+        13,
+        15,
+        20,
+        23,
+        23,
+        20,
+        21,
+        23,
+        16
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 58,
+        "food": 24,
+        "transport": 6,
+        "activities": 17
+      },
+      "mid": {
+        "stay": 185,
+        "food": 68,
+        "transport": 17,
+        "activities": 51
+      },
+      "luxury": {
+        "stay": 669,
+        "food": 185,
+        "transport": 58,
+        "activities": 133
+      }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "tips": [
+      "Cruise-ship days fill Kingstown's markets and Fort Charlotte: visit the fort early or late afternoon for quieter views.",
+      "The Botanical Gardens and Fort Charlotte are a 15-minute uphill walk from the centre; taxis are easy to find on Halifax Street.",
+      "The East Caribbean dollar (XCD) is the currency; US dollars are accepted at hotels and tour operators but not everywhere.",
+      "To reach Fort Duvernette, take a boat from Villa or Indian Bay; agree the return fare and time before you leave."
+    ],
+    "pois": [
+      {
+        "id": "kingstown-fort-charlotte",
+        "name": "Fort Charlotte",
+        "lat": 13.158,
+        "lon": -61.2423,
+        "category": "landmark",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Fort Charlotte",
+        "blurb": "Hilltop fort above Kingstown with ramparts, old cannons and sweeping views over the harbour and the Grenadines."
+      },
+      {
+        "id": "kingstown-st-georges-cathedral",
+        "name": "St George's Cathedral",
+        "lat": 13.1574,
+        "lon": -61.2283,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Kingstown",
+        "blurb": "Anglican cathedral on Grenville Street, a short climb from the waterfront and the start of the walk up to Fort Charlotte."
+      },
+      {
+        "id": "kingstown-assumption-cathedral",
+        "name": "Assumption Cathedral",
+        "lat": 13.1576,
+        "lon": -61.229,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Kingstown",
+        "blurb": "Roman Catholic cathedral on Grenville Street, also known as St. Mary's, with colourful murals inside."
+      },
+      {
+        "id": "kingstown-botanical-gardens",
+        "name": "Botanical Gardens",
+        "lat": 13.1661,
+        "lon": -61.2268,
+        "category": "nature",
+        "durationHours": 1.5,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "family",
+          "photography",
+          "wildlife"
+        ],
+        "neighborhood": "Botanical Gardens",
+        "blurb": "Lush botanical garden north of town, famous for its breadfruit tree descended from Captain Bligh's 1793 voyage."
+      },
+      {
+        "id": "kingstown-old-public-library",
+        "name": "National Trust Old Public Library",
+        "lat": 13.1529,
+        "lon": -61.2231,
+        "category": "museum",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture",
+          "architecture"
+        ],
+        "neighborhood": "Kingstown",
+        "blurb": "Old public library building in central Kingstown, now home to the National Trust's local history collection."
+      },
+      {
+        "id": "kingstown-fort-duvernette",
+        "name": "Fort Duvernette",
+        "lat": 13.1279,
+        "lon": -61.2041,
+        "category": "landmark",
+        "durationHours": 1.5,
+        "costUSD": 10,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "adventure",
+          "photography"
+        ],
+        "neighborhood": "Villa",
+        "blurb": "Tiny 19th-century fort on a rock islet off Villa Beach, climbed by stairs and reached by a short boat ride."
+      },
+      {
+        "id": "kingstown-layou-petroglyphs",
+        "name": "Layou Petroglyphs",
+        "lat": 13.2098,
+        "lon": -61.2578,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Layou",
+        "blurb": "Pre-Columbian rock carvings beside the Layou River, left by the island's earliest Indigenous inhabitants."
+      },
+      {
+        "id": "kingstown-sharpes-petroglyphs",
+        "name": "Sharpes Petroglyphs",
+        "lat": 13.1644,
+        "lon": -61.2226,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Sharpes",
+        "blurb": "Carved rock faces near Sharpes on the Leeward coast, one of several petroglyph sites around Kingstown."
+      },
+      {
+        "id": "kingstown-indian-bay-petroglyphs",
+        "name": "Indian Bay Petroglyphs",
+        "lat": 13.1347,
+        "lon": -61.2035,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture",
+          "photography"
+        ],
+        "neighborhood": "Indian Bay",
+        "blurb": "Petroglyph rock at Indian Bay, a short drive south of Kingstown on the road to Villa Beach."
+      },
+      {
+        "id": "kingstown-war-memorial",
+        "name": "War Memorial (Iron Man)",
+        "lat": 13.1545,
+        "lon": -61.226,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history"
+        ],
+        "neighborhood": "Kingstown",
+        "blurb": "Bronze 'Iron Man' statue in the centre of town, raised to honour Vincentians who fought in the First World War."
+      },
+      {
+        "id": "kingstown-market",
+        "name": "Kingstown Market",
+        "lat": 13.1549,
+        "lon": -61.226,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "shopping",
+          "culture"
+        ],
+        "neighborhood": "Kingstown",
+        "blurb": "Open-air produce stalls in the middle of town, piled with breadfruit, plantain, mangoes and hot pepper sauce."
+      },
+      {
+        "id": "kingstown-indian-bay-beach",
+        "name": "Indian Bay Beach",
+        "lat": 13.1362,
+        "lon": -61.2069,
+        "category": "beach",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "beach",
+          "family",
+          "photography"
+        ],
+        "neighborhood": "Indian Bay",
+        "blurb": "Calm, sandy bay south of Kingstown with shallow water and a view out to Young Island and Fort Duvernette."
+      },
+      {
+        "id": "kingstown-villa-beach",
+        "name": "Villa Beach",
+        "lat": 13.1342,
+        "lon": -61.2021,
+        "category": "beach",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "beach",
+          "food",
+          "family"
+        ],
+        "neighborhood": "Villa",
+        "blurb": "Beach beside the marina at Villa, a short drive south of town and a good spot for a swim or seafood lunch."
+      },
+      {
+        "id": "kingstown-grand-bonhomme",
+        "name": "Grand Bonhomme",
+        "lat": 13.2223,
+        "lon": -61.2298,
+        "category": "nature",
+        "durationHours": 3,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "hiking",
+          "nature",
+          "adventure"
+        ],
+        "neighborhood": "Mesopotamia",
+        "blurb": "Steep forested peak above the Mesopotamia valley, a demanding climb rewarded with views over the Atlantic side."
+      },
+      {
+        "id": "kingstown-vermont-nature-trail",
+        "name": "Vermont Nature Trail",
+        "lat": 13.2142,
+        "lon": -61.2161,
+        "category": "nature",
+        "durationHours": 2.5,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "hiking",
+          "wildlife",
+          "nature"
+        ],
+        "neighborhood": "Vermont",
+        "blurb": "Rainforest trail in the Vermont valley, the island's best place to spot the endemic Saint Vincent parrot."
+      }
+    ]
+  }
+]

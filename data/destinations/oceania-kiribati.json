@@ -1,0 +1,341 @@
+[
+  {
+    "id": "south-tarawa",
+    "name": "South Tarawa",
+    "aliases": [
+      "Kiribati",
+      "Tarawa",
+      "Bairiki"
+    ],
+    "country": "Kiribati",
+    "countryCode": "KI",
+    "region": "oceania",
+    "lat": 1.3491,
+    "lon": 173.0387,
+    "timezone": "Pacific/Tarawa",
+    "currency": "AUD",
+    "languages": [
+      "Gilbertese",
+      "English"
+    ],
+    "airport": "TRW",
+    "tagline": "Kiribati's atoll capital: WWII landing beaches, maneaba meeting houses and a turquoise lagoon.",
+    "tags": [
+      "history",
+      "culture",
+      "beach",
+      "nature",
+      "city",
+      "photography"
+    ],
+    "bestMonths": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "climate": {
+      "avgHighC": [
+        28,
+        28,
+        28,
+        28,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        28
+      ],
+      "rainyDays": [
+        17,
+        18,
+        19,
+        20,
+        19,
+        18,
+        18,
+        12,
+        13,
+        10,
+        11,
+        16
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 59,
+        "food": 29,
+        "transport": 12,
+        "activities": 21
+      },
+      "mid": {
+        "stay": 162,
+        "food": 66,
+        "transport": 29,
+        "activities": 59
+      },
+      "luxury": {
+        "stay": 586,
+        "food": 177,
+        "transport": 88,
+        "activities": 177
+      }
+    },
+    "minDays": 2,
+    "idealDays": 3,
+    "tips": [
+      "South Tarawa is a long, narrow atoll: local minibuses and taxis run along the one main road between Bairiki, Betio and Bikenibeu.",
+      "Betio's WWII sites are spread across the islet; hire a taxi for a couple of hours and agree the fare before you start.",
+      "Bring cash in Australian dollars: there are few ATMs and card payments are rare outside the main hotels.",
+      "The maneaba meeting houses are community spaces; ask before photographing people or looking inside."
+    ],
+    "pois": [
+      {
+        "id": "south-tarawa-sacred-heart-cathedral",
+        "name": "Sacred Heart Cathedral",
+        "lat": 1.3326,
+        "lon": 173.0072,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "architecture",
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Bikenibeu",
+        "blurb": "Roman Catholic cathedral in Bikenibeu, seat of the Diocese of Tarawa and Nauru and a landmark on the main road."
+      },
+      {
+        "id": "south-tarawa-bairiki-square",
+        "name": "Bairiki Square",
+        "lat": 1.3297,
+        "lon": 172.9787,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "evening",
+        "tags": [
+          "culture",
+          "photography",
+          "family"
+        ],
+        "neighborhood": "Bairiki",
+        "blurb": "Open green square in Bairiki, the capital islet, used for gatherings, sport and national celebrations."
+      },
+      {
+        "id": "south-tarawa-bairiki-market",
+        "name": "Bairiki Market",
+        "lat": 1.3289,
+        "lon": 172.9784,
+        "category": "market",
+        "durationHours": 0.75,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "shopping",
+          "culture"
+        ],
+        "neighborhood": "Bairiki",
+        "blurb": "Small, lively market in Bairiki selling fish, breadfruit, pandanus and handicrafts from the outer islands."
+      },
+      {
+        "id": "south-tarawa-public-library",
+        "name": "Bairiki Public Library",
+        "lat": 1.3296,
+        "lon": 172.9792,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "culture",
+          "history"
+        ],
+        "neighborhood": "Bairiki",
+        "blurb": "Bairiki's public library, open weekday daytime, with a reading room to escape the heat."
+      },
+      {
+        "id": "south-tarawa-itoiningaina-handicraft-center",
+        "name": "Itoiningaina Handicraft Center",
+        "lat": 1.3331,
+        "lon": 173.0082,
+        "category": "market",
+        "durationHours": 0.75,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "shopping",
+          "art",
+          "culture"
+        ],
+        "neighborhood": "Bikenibeu",
+        "blurb": "Handicraft centre in Bikenibeu run by the Catholic diocese, selling woven mats, baskets and local crafts."
+      },
+      {
+        "id": "south-tarawa-tokatarawa-maneaba",
+        "name": "Tokatarawa Maneaba",
+        "lat": 1.3307,
+        "lon": 172.9789,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "culture",
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Bairiki",
+        "blurb": "Traditional Kiribati maneaba in Bairiki, where the community gathers for decisions, dance and ceremony."
+      },
+      {
+        "id": "south-tarawa-te-taobe-maneaba",
+        "name": "Te Taobe Maneaba",
+        "lat": 1.3329,
+        "lon": 173.0085,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "culture",
+          "architecture"
+        ],
+        "neighborhood": "Bikenibeu",
+        "blurb": "Meeting house in Bikenibeu, one of the maneaba that anchor community life on the atoll."
+      },
+      {
+        "id": "south-tarawa-st-pauls-millennium-church",
+        "name": "St. Paul's Millennium Church",
+        "lat": 1.356,
+        "lon": 172.9359,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "architecture",
+          "culture"
+        ],
+        "neighborhood": "Betio",
+        "blurb": "Church on Betio built for the millennium, a quiet stop while touring the island's WWII sites."
+      },
+      {
+        "id": "south-tarawa-beach-red-1",
+        "name": "Beach Red #1",
+        "lat": 1.3586,
+        "lon": 172.9226,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Betio",
+        "blurb": "Northern Betio beach that was the US landing zone on 20 November 1943; now a quiet stretch of lagoon shore."
+      },
+      {
+        "id": "south-tarawa-beach-red-2",
+        "name": "Beach Red #2",
+        "lat": 1.3585,
+        "lon": 172.9272,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Betio",
+        "blurb": "Second of the Red beaches on Betio's lagoon side, where US Marines landed in the first hours of the Battle of Tarawa."
+      },
+      {
+        "id": "south-tarawa-beach-green",
+        "name": "Beach Green",
+        "lat": 1.3567,
+        "lon": 172.9182,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "beach",
+          "photography"
+        ],
+        "neighborhood": "Betio",
+        "blurb": "Western landing beach on Betio, the one sector of the 1943 assault where US Marines got ashore with far fewer losses."
+      },
+      {
+        "id": "south-tarawa-us-marine-corps-memorial",
+        "name": "U.S. Marine Corps Memorial",
+        "lat": 1.3562,
+        "lon": 172.9277,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Betio",
+        "blurb": "Memorial on Betio to the US Marines and sailors killed in the 1943 Battle of Tarawa, a short walk from the landing beaches."
+      },
+      {
+        "id": "south-tarawa-nz-coastwatchers-memorial",
+        "name": "NZ Coastwatchers Memorial",
+        "lat": 1.3539,
+        "lon": 172.9227,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history"
+        ],
+        "neighborhood": "Betio",
+        "blurb": "Memorial to the New Zealand coastwatchers captured and executed on Tarawa during the Second World War."
+      },
+      {
+        "id": "south-tarawa-japanese-control-centre",
+        "name": "Japanese Control Centre",
+        "lat": 1.3576,
+        "lon": 172.9343,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history"
+        ],
+        "neighborhood": "Betio",
+        "blurb": "Concrete command post and memorial in Betio, a surviving piece of the Japanese defences from the Battle of Tarawa."
+      },
+      {
+        "id": "south-tarawa-wwii-bunker",
+        "name": "WWII Bunker",
+        "lat": 1.3482,
+        "lon": 172.9488,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history"
+        ],
+        "neighborhood": "Betio",
+        "blurb": "Low concrete bunker in central Betio, one of many Japanese strongpoints still standing beside the island's roads."
+      }
+    ]
+  }
+]

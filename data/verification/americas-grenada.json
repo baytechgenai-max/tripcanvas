@@ -1,0 +1,107 @@
+[
+  {
+    "id": "st-georges-grand-anse-beach",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/25583258",
+    "note": "OpenStreetMap way 25583258 \"Grand Anse Beach\" (name=Grand Anse Beach, natural=beach, tourism=attraction; OSM wikidata tag Q24679921) centre 12.02737, -61.76122, about 4 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "st-georges-fort-george",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/456184228",
+    "note": "OpenStreetMap way 456184228 \"Fort George\" (name=Fort George, place=neighbourhood, source=Bing, tourism=attraction) centre 12.04943, -61.75385, about 6 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "st-georges-underwater-sculpture-garden",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/1416537123",
+    "note": "OpenStreetMap node 1416537123 \"Underwater Sculpture Garden\" (artist:wikidata=Q1684006, artist_name=Jason deCaires Taylor, artwork_type=sculpture, name=Underwater Sculpture Garden, name:ko=수중 조각 정원, start_date=2006, tourism=artwork, website=https://underwatersculpture.com/projects/molinere-underwater-sculpture-park/?doing_wp_cron=1525984549.9457681179046630859375; OSM wikidata tag Q6896200) at 12.08311, -61.76309, about 2 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "st-georges-national-museum",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/649264324",
+    "note": "OpenStreetMap node 649264324 \"Grenada National Museum\" (name=Grenada National Museum, name:ko=그레나다 국립 박물관, source=KG Ground Survey 2015, tourism=museum, wikipedia=en:Grenada National Museum; OSM wikidata tag Q15222142) at 12.05058, -61.75262, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "st-georges-market-square",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/234715143",
+    "note": "OpenStreetMap way 234715143 \"Market Square\" (amenity=marketplace, building=yes, name=Market Square) centre 12.0526, -61.75341, about 1 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "st-georges-cathedral",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/383927620",
+    "note": "OpenStreetMap way 383927620 \"Cathedrale of the Immaculate Conception\" (amenity=place_of_worship, building=yes, name=Cathedrale of the Immaculate Conception, religion=christian, source=KG Ground Survey 2015, wikipedia=en:Immaculate Conception Cathedral, St. George's; OSM wikidata tag Q23831971) centre 12.05343, -61.7521, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "st-georges-fort-frederick",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/234434352",
+    "note": "OpenStreetMap way 234434352 \"Fort Frederick\" (building=yes, historic=fort, name=Fort Frederick, source=KG Ground Survey 2015, tourism=attraction; OSM wikidata tag Q65129630) centre 12.04799, -61.7373, about 1 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "st-georges-botanical-gardens",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/435997323",
+    "note": "OpenStreetMap way 435997323 \"Eric Gairy Botanical Gardens\" (leisure=park, name=Eric Gairy Botanical Gardens) centre 12.04676, -61.74462, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "st-georges-parish-church",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/234429430",
+    "note": "OpenStreetMap way 234429430 \"The Saint-George's Parish Church\" (amenity=place_of_worship, building=church, denomination=anglican, name=The Saint-George's Parish Church, ref:dove=14691, religion=christian) centre 12.0516, -61.7522, about 0 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "st-georges-christ-of-the-deep",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/640495867",
+    "note": "OpenStreetMap node 640495867 \"Christ of the Deep\" (historic=memorial, name=Christ of the Deep, name:ko=크라이스트 오브 더 딥) at 12.05234, -61.75023, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "st-georges-grand-etang-lake",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/25532699",
+    "note": "OpenStreetMap way 25532699 \"Grand Etang Lake\" (name=Grand Etang Lake, natural=water, tourism=attraction, water=lake, wikipedia=en:Grand Etang Lake; OSM wikidata tag Q5594534) centre 12.09716, -61.69603, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "st-georges-grand-etang-forest-reserve",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/1231903058",
+    "note": "OpenStreetMap way 1231903058 \"Grand Etang Forest Reserve\" (leisure=nature_reserve, name=Grand Etang Forest Reserve; OSM wikidata tag Q124804923) centre 12.10168, -61.69541, about 2 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "st-georges-annandale-falls",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/2437773865",
+    "note": "OpenStreetMap node 2437773865 \"Annandale Falls\" (name=Annandale Falls, tourism=attraction, waterway=waterfall; OSM wikidata tag Q24679850) at 12.08782, -61.71725, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "st-georges-concord-waterfalls",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/640501899",
+    "note": "OpenStreetMap node 640501899 \"Concord Waterfalls\" (name=Concord Waterfalls, source=KG Ground Survey 2015, tourism=attraction, waterway=waterfall, wikipedia=sv:Concord Falls; OSM wikidata tag Q24679879) at 12.11773, -61.71889, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "st-georges-seven-sisters-waterfalls",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/642380834",
+    "note": "OpenStreetMap node 642380834 \"Seven Sisters Waterfalls\" (name=Seven Sisters Waterfalls, tourism=attraction, waterway=waterfall; OSM wikidata tag Q66827019) at 12.09411, -61.68032, about 2 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  }
+]

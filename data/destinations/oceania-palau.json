@@ -1,0 +1,351 @@
+[
+  {
+    "id": "koror",
+    "name": "Koror",
+    "aliases": [
+      "Palau",
+      "Ngerulmud"
+    ],
+    "country": "Palau",
+    "countryCode": "PW",
+    "region": "oceania",
+    "lat": 7.3433,
+    "lon": 134.4767,
+    "timezone": "Pacific/Palau",
+    "currency": "USD",
+    "languages": [
+      "Palauan",
+      "English"
+    ],
+    "airport": "ROR",
+    "tagline": "Palau's harbour town, gateway to Jellyfish Lake, the Rock Islands and a shelf of WWII wrecks.",
+    "tags": [
+      "nature",
+      "beach",
+      "adventure",
+      "history",
+      "culture",
+      "city"
+    ],
+    "bestMonths": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
+    "climate": {
+      "avgHighC": [
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29
+      ],
+      "rainyDays": [
+        24,
+        22,
+        22,
+        25,
+        27,
+        29,
+        27,
+        27,
+        28,
+        28,
+        29,
+        27
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 61,
+        "food": 34,
+        "transport": 18,
+        "activities": 34
+      },
+      "mid": {
+        "stay": 230,
+        "food": 82,
+        "transport": 40,
+        "activities": 76
+      },
+      "luxury": {
+        "stay": 1169,
+        "food": 291,
+        "transport": 126,
+        "activities": 209
+      }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "tips": [
+      "Most sights outside Koror need a boat tour: book a Rock Islands or dive trip a day ahead and confirm which stops are included.",
+      "Jellyfish Lake and some Rock Islands sites require a permit; most organised tours include it, so check before you book.",
+      "Palau uses the US dollar; many places are cash-first, though larger hotels and dive shops accept cards.",
+      "Palau bans sunscreens that harm coral reefs; bring a reef-safe one and use it before you get in the water."
+    ],
+    "pois": [
+      {
+        "id": "koror-jellyfish-lake",
+        "name": "Jellyfish Lake",
+        "lat": 7.1612,
+        "lon": 134.3766,
+        "category": "nature",
+        "durationHours": 2.5,
+        "costUSD": 35,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "wildlife",
+          "adventure",
+          "photography"
+        ],
+        "neighborhood": "Rock Islands",
+        "blurb": "Marine lake in the Rock Islands where snorkellers float among countless golden jellyfish; reached by tour boat."
+      },
+      {
+        "id": "koror-belau-national-museum",
+        "name": "Belau National Museum",
+        "lat": 7.3366,
+        "lon": 134.4763,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "culture",
+          "history",
+          "art"
+        ],
+        "neighborhood": "Koror",
+        "blurb": "Palau's oldest museum: a traditional bai meeting house, storyboards, Palauan artefacts and island-life exhibits."
+      },
+      {
+        "id": "koror-etpison-museum",
+        "name": "Etpison Museum",
+        "lat": 7.3453,
+        "lon": 134.4832,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 10,
+        "bestTime": "afternoon",
+        "tags": [
+          "history",
+          "culture",
+          "art"
+        ],
+        "neighborhood": "Koror",
+        "blurb": "Private museum named for former president Ngiratkel Etpison, with Palauan storyboards, shell money, WWII relics and island craft."
+      },
+      {
+        "id": "koror-palau-aquarium",
+        "name": "Palau Aquarium",
+        "lat": 7.3385,
+        "lon": 134.4664,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 10,
+        "bestTime": "afternoon",
+        "tags": [
+          "wildlife",
+          "family",
+          "nature"
+        ],
+        "neighborhood": "Malakal",
+        "blurb": "Public aquarium run by the coral reef research centre, with mangrove, lagoon and reef tanks that explain Palau's marine life."
+      },
+      {
+        "id": "koror-sacred-heart-church",
+        "name": "Sacred Heart Church",
+        "lat": 7.3452,
+        "lon": 134.485,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "architecture",
+          "culture"
+        ],
+        "neighborhood": "Koror",
+        "blurb": "White Roman Catholic church in the middle of town, a quiet stop beside the harbour and the museum district."
+      },
+      {
+        "id": "koror-nanyo-shrine",
+        "name": "Nan'yō Shinto Shrine",
+        "lat": 7.3397,
+        "lon": 134.4969,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "culture",
+          "architecture"
+        ],
+        "neighborhood": "Koror",
+        "blurb": "Weathered Japanese-era Shinto shrine on a wooded hillside above town, a remnant of Palau's years under Japanese rule."
+      },
+      {
+        "id": "koror-ngarachamayong-cultural-center",
+        "name": "Ngarachamayong Cultural Center",
+        "lat": 7.3433,
+        "lon": 134.4681,
+        "category": "museum",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "culture",
+          "art",
+          "music"
+        ],
+        "neighborhood": "Koror",
+        "blurb": "Cultural centre by the harbour where Palauan weavers, carvers and dancers work and perform."
+      },
+      {
+        "id": "koror-belau-art-gallery",
+        "name": "Belau Art Gallery",
+        "lat": 7.3428,
+        "lon": 134.4751,
+        "category": "museum",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "art",
+          "culture",
+          "shopping"
+        ],
+        "neighborhood": "Koror",
+        "blurb": "Small gallery in central Koror showing Palauan painting, carvings and storyboards by local artists."
+      },
+      {
+        "id": "koror-airai-bai",
+        "name": "Airai Bai",
+        "lat": 7.3611,
+        "lon": 134.5603,
+        "category": "landmark",
+        "durationHours": 0.75,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "culture",
+          "history",
+          "architecture"
+        ],
+        "neighborhood": "Airai",
+        "blurb": "Ornately painted traditional men's meeting house in Airai, one of the oldest and best-preserved bai in Palau."
+      },
+      {
+        "id": "koror-milky-way",
+        "name": "Milky Way",
+        "lat": 7.265,
+        "lon": 134.4374,
+        "category": "experience",
+        "durationHours": 2,
+        "costUSD": 35,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "adventure",
+          "photography"
+        ],
+        "neighborhood": "Rock Islands",
+        "blurb": "Shallow Rock Islands bay with a pale limestone-mud bottom, a favourite snorkelling and swimming stop on lagoon tours."
+      },
+      {
+        "id": "koror-natural-arch",
+        "name": "Natural Arch",
+        "lat": 7.2596,
+        "lon": 134.3865,
+        "category": "nature",
+        "durationHours": 1.5,
+        "costUSD": 35,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "photography",
+          "adventure"
+        ],
+        "neighborhood": "Rock Islands",
+        "blurb": "Limestone arch rising from the lagoon in the Rock Islands, usually visited by boat alongside the Milky Way."
+      },
+      {
+        "id": "koror-jake-seaplane",
+        "name": "Jake SeaPlane",
+        "lat": 7.3692,
+        "lon": 134.4485,
+        "category": "experience",
+        "durationHours": 2,
+        "costUSD": 60,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "adventure",
+          "wildlife"
+        ],
+        "neighborhood": "Koror",
+        "blurb": "Japanese patrol seaplane sunk in shallow water off Koror, one of Palau's most accessible wreck dives."
+      },
+      {
+        "id": "koror-helmet-wreck",
+        "name": "Helmet Wreck",
+        "lat": 7.3279,
+        "lon": 134.4658,
+        "category": "experience",
+        "durationHours": 2.5,
+        "costUSD": 60,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "adventure"
+        ],
+        "neighborhood": "Malakal",
+        "blurb": "WWII Japanese supply wreck in Malakal Harbour, known for its depth charges, helmets and crockery; a boat dive for certified divers."
+      },
+      {
+        "id": "koror-chandelier-cave",
+        "name": "Chandelier Cave",
+        "lat": 7.3407,
+        "lon": 134.4507,
+        "category": "experience",
+        "durationHours": 2,
+        "costUSD": 60,
+        "bestTime": "morning",
+        "tags": [
+          "adventure",
+          "nature"
+        ],
+        "neighborhood": "Malakal",
+        "blurb": "Underwater cavern in Malakal Harbour with air-filled chambers and hanging stalactites, dived as an easy boat dive."
+      },
+      {
+        "id": "koror-lake-ngardok",
+        "name": "Lake Ngardok",
+        "lat": 7.5133,
+        "lon": 134.6031,
+        "category": "nature",
+        "durationHours": 1.5,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "wildlife"
+        ],
+        "neighborhood": "Melekeok",
+        "blurb": "Largest natural freshwater lake in Micronesia, inside the Ngardok reserve and home to a resident saltwater crocodile population."
+      }
+    ]
+  }
+]

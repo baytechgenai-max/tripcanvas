@@ -1,0 +1,350 @@
+[
+  {
+    "id": "st-georges",
+    "name": "St. George's",
+    "aliases": [
+      "Grenada",
+      "St George's",
+      "Saint George's"
+    ],
+    "country": "Grenada",
+    "countryCode": "GD",
+    "region": "americas",
+    "lat": 12.0535,
+    "lon": -61.7518,
+    "timezone": "America/Grenada",
+    "currency": "XCD",
+    "languages": [
+      "English"
+    ],
+    "airport": "GND",
+    "tagline": "Grenada's harbour capital: forts, a spice market, rainforest waterfalls and Grand Anse beach.",
+    "tags": [
+      "beach",
+      "history",
+      "nature",
+      "food",
+      "culture",
+      "city"
+    ],
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "climate": {
+      "avgHighC": [
+        27,
+        27,
+        28,
+        29,
+        29,
+        29,
+        28,
+        29,
+        29,
+        29,
+        28,
+        28
+      ],
+      "rainyDays": [
+        15,
+        13,
+        14,
+        13,
+        15,
+        21,
+        23,
+        23,
+        20,
+        21,
+        23,
+        19
+      ]
+    },
+    "dailyCostUSD": {
+      "budget": {
+        "stay": 57,
+        "food": 24,
+        "transport": 6,
+        "activities": 17
+      },
+      "mid": {
+        "stay": 185,
+        "food": 68,
+        "transport": 17,
+        "activities": 51
+      },
+      "luxury": {
+        "stay": 666,
+        "food": 185,
+        "transport": 57,
+        "activities": 133
+      }
+    },
+    "minDays": 2,
+    "idealDays": 4,
+    "tips": [
+      "St. George's is compact: the Carenage, museum, cathedral and Market Square are all within a 10-minute walk.",
+      "Roads to Grand Etang, Concord and the Seven Sisters are steep and narrow; hire a driver or join a tour rather than driving yourself.",
+      "The East Caribbean dollar (XCD) is the currency; US dollars are widely accepted, but change usually comes in EC dollars.",
+      "January to May is the driest window; June to November is hurricane season and several waterfall trails close after heavy rain."
+    ],
+    "pois": [
+      {
+        "id": "st-georges-grand-anse-beach",
+        "name": "Grand Anse Beach",
+        "lat": 12.0274,
+        "lon": -61.7612,
+        "category": "beach",
+        "durationHours": 2,
+        "costUSD": 0,
+        "bestTime": "afternoon",
+        "tags": [
+          "beach",
+          "family",
+          "photography"
+        ],
+        "neighborhood": "Grand Anse",
+        "blurb": "Long sweep of white sand and calm turquoise water just south of town, Grenada's best-loved beach."
+      },
+      {
+        "id": "st-georges-fort-george",
+        "name": "Fort George",
+        "lat": 12.0494,
+        "lon": -61.7539,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Fort George",
+        "blurb": "18th-century hilltop fort above the Carenage, still a police headquarters, with wide views over the harbour."
+      },
+      {
+        "id": "st-georges-underwater-sculpture-garden",
+        "name": "Underwater Sculpture Garden",
+        "lat": 12.0831,
+        "lon": -61.7631,
+        "category": "experience",
+        "durationHours": 2,
+        "costUSD": 30,
+        "bestTime": "morning",
+        "tags": [
+          "art",
+          "adventure",
+          "photography"
+        ],
+        "neighborhood": "Molinère Bay",
+        "blurb": "Jason deCaires Taylor's submerged sculpture park in Molinère Bay, visited by snorkel or dive boat from Grand Anse."
+      },
+      {
+        "id": "st-georges-national-museum",
+        "name": "Grenada National Museum",
+        "lat": 12.0506,
+        "lon": -61.7526,
+        "category": "museum",
+        "durationHours": 1.5,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "culture",
+          "art"
+        ],
+        "neighborhood": "Young Street",
+        "blurb": "National museum on Young Street in a former French barracks, covering Carib, colonial and spice-trade history."
+      },
+      {
+        "id": "st-georges-market-square",
+        "name": "Market Square",
+        "lat": 12.0526,
+        "lon": -61.7534,
+        "category": "market",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "food",
+          "shopping",
+          "culture"
+        ],
+        "neighborhood": "Market Square",
+        "blurb": "Busy produce and spice market near the Carenage, heaped with nutmeg, mace, cinnamon and island fruit."
+      },
+      {
+        "id": "st-georges-cathedral",
+        "name": "Cathedral of the Immaculate Conception",
+        "lat": 12.0534,
+        "lon": -61.7521,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "architecture",
+          "history",
+          "culture"
+        ],
+        "neighborhood": "Church Street",
+        "blurb": "Cast-iron Roman Catholic cathedral on Church Street, rebuilt in the 19th century after a fire, with a domed tower."
+      },
+      {
+        "id": "st-georges-fort-frederick",
+        "name": "Fort Frederick",
+        "lat": 12.048,
+        "lon": -61.7373,
+        "category": "landmark",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "history",
+          "photography"
+        ],
+        "neighborhood": "Richmond Hill",
+        "blurb": "French-built hilltop fort with panoramic views over town, the harbour, the airport and the south coast."
+      },
+      {
+        "id": "st-georges-botanical-gardens",
+        "name": "Eric Gairy Botanical Gardens",
+        "lat": 12.0468,
+        "lon": -61.7446,
+        "category": "nature",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "family",
+          "photography"
+        ],
+        "neighborhood": "Tanteen",
+        "blurb": "Shaded town garden a short walk from Fort Frederick, with spice trees and flowering shrubs."
+      },
+      {
+        "id": "st-georges-parish-church",
+        "name": "St. George's Parish Church",
+        "lat": 12.0516,
+        "lon": -61.7522,
+        "category": "temple",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "architecture",
+          "history"
+        ],
+        "neighborhood": "Church Street",
+        "blurb": "Anglican parish church on Church Street a few steps from the cathedral, in the heart of old St. George's."
+      },
+      {
+        "id": "st-georges-christ-of-the-deep",
+        "name": "Christ of the Deep",
+        "lat": 12.0523,
+        "lon": -61.7502,
+        "category": "landmark",
+        "durationHours": 0.5,
+        "costUSD": 0,
+        "bestTime": "any",
+        "tags": [
+          "history",
+          "photography",
+          "culture"
+        ],
+        "neighborhood": "Carenage",
+        "blurb": "Bronze statue of Christ on the Carenage waterfront, given in thanks for help after the 1961 Bianca C liner fire."
+      },
+      {
+        "id": "st-georges-grand-etang-lake",
+        "name": "Grand Etang Lake",
+        "lat": 12.0972,
+        "lon": -61.696,
+        "category": "nature",
+        "durationHours": 1,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "photography",
+          "family"
+        ],
+        "neighborhood": "Grand Etang",
+        "blurb": "Volcanic crater lake in the central rainforest, ringed by short trails and often wrapped in cloud."
+      },
+      {
+        "id": "st-georges-grand-etang-forest-reserve",
+        "name": "Grand Etang Forest Reserve",
+        "lat": 12.1017,
+        "lon": -61.6954,
+        "category": "nature",
+        "durationHours": 2,
+        "costUSD": 0,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "hiking",
+          "wildlife"
+        ],
+        "neighborhood": "Grand Etang",
+        "blurb": "Rainforest reserve around the crater lake and Mount Qua Qua, with trails to waterfalls and misty peaks."
+      },
+      {
+        "id": "st-georges-annandale-falls",
+        "name": "Annandale Falls",
+        "lat": 12.0878,
+        "lon": -61.7172,
+        "category": "nature",
+        "durationHours": 1,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "photography",
+          "family"
+        ],
+        "neighborhood": "Annandale",
+        "blurb": "Roadside waterfall that drops into a fern-fringed pool on the Grand Etang road, with a short path down to the water."
+      },
+      {
+        "id": "st-georges-concord-waterfalls",
+        "name": "Concord Waterfalls",
+        "lat": 12.1177,
+        "lon": -61.7189,
+        "category": "nature",
+        "durationHours": 1.5,
+        "costUSD": 2,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "hiking",
+          "photography"
+        ],
+        "neighborhood": "Concord",
+        "blurb": "Three-tiered waterfall above the village of Concord, reached by a short forest walk from the road."
+      },
+      {
+        "id": "st-georges-seven-sisters-waterfalls",
+        "name": "Seven Sisters Waterfalls",
+        "lat": 12.0941,
+        "lon": -61.6803,
+        "category": "nature",
+        "durationHours": 2.5,
+        "costUSD": 5,
+        "bestTime": "morning",
+        "tags": [
+          "nature",
+          "hiking",
+          "adventure"
+        ],
+        "neighborhood": "Grand Etang",
+        "blurb": "Chain of cascades and plunge pools off the Grand Etang road, reached by a steep rainforest trail."
+      }
+    ]
+  }
+]

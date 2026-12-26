@@ -1,0 +1,107 @@
+[
+  {
+    "id": "south-tarawa-sacred-heart-cathedral",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/90810971",
+    "note": "OpenStreetMap way 90810971 \"Sacred Heart Cathedral\" (amenity=place_of_worship, building=cathedral, denomination=roman_catholic, name=Sacred Heart Cathedral, religion=christian, source=Bing, tourism=attraction, wikipedia=de:Sacred Heart Cathedral (Kiribati); OSM wikidata tag Q2942914) centre 1.33259, 173.00722, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "south-tarawa-bairiki-square",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/223577425",
+    "note": "OpenStreetMap way 223577425 \"Bairiki Square\" (leisure=park, name=Bairiki Square) centre 1.32968, 172.97869, about 3 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "south-tarawa-bairiki-market",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/223373089",
+    "note": "OpenStreetMap way 223373089 \"Bairiki Market\" (amenity=marketplace, name=Bairiki Market) centre 1.32886, 172.97841, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "south-tarawa-public-library",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/222850789",
+    "note": "OpenStreetMap way 222850789 \"Public Library\" (amenity=library, building=yes, name=Public Library, opening_hours=Mo-Fr 09:00-17:15) centre 1.32958, 172.97922, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "south-tarawa-itoiningaina-handicraft-center",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/226718728",
+    "note": "OpenStreetMap way 226718728 \"Itoiningaina Handicraft Center\" (building=yes, name=Itoiningaina Handicraft Center, operator=Catholic Church (Diocease), tourism=attraction) centre 1.33308, 173.00821, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "south-tarawa-tokatarawa-maneaba",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/223577432",
+    "note": "OpenStreetMap way 223577432 \"Tokatarawa Maneaba\" (amenity=community_centre, building=yes, name=Tokatarawa Maneaba) centre 1.3307, 172.97893, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "south-tarawa-te-taobe-maneaba",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/335697924",
+    "note": "OpenStreetMap way 335697924 \"Te Taobe Maneaba\" (amenity=townhall, building=yes, name=Te Taobe Maneaba) centre 1.33289, 173.00851, about 2 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "south-tarawa-st-pauls-millennium-church",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/291432461",
+    "note": "OpenStreetMap way 291432461 \"St. Paul's Millennium Church\" (amenity=place_of_worship, building=church, name=St. Paul's Millennium Church, religion=christian) centre 1.35605, 172.9359, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "south-tarawa-beach-red-1",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/2202587553",
+    "note": "OpenStreetMap node 2202587553 \"Beach Red #1\" (historic=battlefield, name=Beach Red #1) at 1.35862, 172.92261, about 2 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "south-tarawa-beach-red-2",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/8446108321",
+    "note": "OpenStreetMap node 8446108321 \"Beach Red #2\" (historic=battlefield, name=Beach Red #2) at 1.35852, 172.92723, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "south-tarawa-beach-green",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/8446108320",
+    "note": "OpenStreetMap node 8446108320 \"Beach Green\" (historic=battlefield, name=Beach Green) at 1.35666, 172.91823, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "south-tarawa-us-marine-corps-memorial",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/5502503121",
+    "note": "OpenStreetMap node 5502503121 \"U.S. Marine Corps Memorial\" (name=U.S. Marine Corps Memorial, tourism=attraction) at 1.35623, 172.92775, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "south-tarawa-nz-coastwatchers-memorial",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/5502511422",
+    "note": "OpenStreetMap node 5502511422 \"NZ Coastwatchers Memorial\" (historic=memorial, name=NZ Coastwatchers Memorial) at 1.35388, 172.92265, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "south-tarawa-japanese-control-centre",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/3427824512",
+    "note": "OpenStreetMap node 3427824512 \"Japanese Control Centre1945\" (historic=memorial, name=Japanese Control Centre1945) at 1.35758, 172.93426, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "south-tarawa-wwii-bunker",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/472823276",
+    "note": "OpenStreetMap way 472823276 \"WWII Bunker\" (building=yes, historic=bunker, name=WWII Bunker) centre 1.34819, 172.94883, about 3 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  }
+]

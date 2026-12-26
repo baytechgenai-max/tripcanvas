@@ -1,0 +1,750 @@
+{
+  "about": "St. George's (Grenada), Kingstown (Saint Vincent and the Grenadines), Koror (Palau) and South Tarawa (Kiribati), the first cities of their countries in the dataset, added 2026-12-26 (round 39). Centres are the OpenStreetMap place node for each city (which carries the city's Wikidata QID: Q41547 St. George's, Q41474 Kingstown, Q527748 Koror, Q131233 South Tarawa; www.wikidata.org was unreachable from this machine on 2026-12-26, so the Wikidata P625 point could not be read). Every sight's coordinates are the point or centre of its OpenStreetMap object (Overpass API, out center tags, retrieved 2026-12-26; OSM data (c) OpenStreetMap contributors, ODbL), 0-7 m from the file point (rounded to 4 decimals). Climate from the Open-Meteo ERA5 archive at the city centre, 2015-2024. Daily costs: an anchor city's tiers scaled by the World Bank 2024 price level PA.NUS.PRVT.PP / PA.NUS.FCRF (St. George's from Castries, factor 1.061; Kingstown from Castries, factor 1.065; Koror from Malé, factor 1.617; South Tarawa from Suva, factor 1.510). Sight costs, durations, best times, tags, taglines, blurbs, tips and closing days are editorial estimates unless stated; no closed days are set. Koror, not the official capital Ngerulmud (population about 400, with almost no mapped sights), is the destination: it is Palau's largest town and the base for visitors, and Ngerulmud is an alias.",
+  "sources": {
+    "overpass": "https://overpass-api.de/api/interpreter and the mirrors https://maps.mail.ru/osm/tools/overpass/api/interpreter, https://overpass.private.coffee/api/interpreter and https://overpass.kumi.systems/api/interpreter (Overpass API; out center tags), with mirrors returning 429/504 on some queries, which were retried; OSM data (c) OpenStreetMap contributors, ODbL",
+    "openstreetmap": "https://www.openstreetmap.org/",
+    "wikidata": "https://www.wikidata.org/ (P625 of the city items; unreachable from this machine on 2026-12-26; the QIDs are recorded from the OSM place nodes, which tag wikidata=Q...)",
+    "climate": "https://archive-api.open-meteo.com/v1/archive (ERA5), retrieved 2026-12-26",
+    "worldBank": "https://api.worldbank.org/v2/country/{GRD,LCA,VCT,PLW,MDV,KIR,FJI}/indicator/{PA.NUS.PRVT.PP,PA.NUS.FCRF}?format=json&date=2024, retrieved 2026-12-26"
+  },
+  "priceLevelNote": "World Bank 2024 price level PA.NUS.PRVT.PP / PA.NUS.FCRF: Grenada 1.70258 / 2.7 = 0.6306; Saint Lucia 1.60520 / 2.7 = 0.5945; factor 1.061 (St. George's = Castries). Saint Vincent and the Grenadines 1.70945 / 2.7 = 0.6331; Saint Lucia 0.5945; factor 1.065 (Kingstown = Castries). Palau 0.99347 / 1 = 0.9935; Maldives 9.45390 / 15.38920 = 0.6143; factor 1.617 (Koror = Malé). Kiribati 0.93443 / 1.51536 = 0.6166; Fiji 0.92626 / 2.26830 = 0.4084; factor 1.510 (South Tarawa = Suva). The anchor tiers are themselves planning estimates; the raw PA.NUS.PRVT.PP ratio is not used (not comparable across currencies).",
+  "leftOut": [
+    "Screened and passed over: Kinshasa (DR Congo, 1,055 named objects of the kinds used here within 9 km, but travel advice for the DRC rules it out at this time); Bujumbura (Burundi), N'Djamena (Chad) and Bangui (Central African Republic) for travel-advice reasons; Libya and Ukraine likewise; Belarus (Minsk), Haiti, Mali, Niger, Burkina Faso and Myanmar were already passed over in earlier rounds. Earlier screenings stand: Libreville (Gabon, 231), Brazzaville (Congo, 413, many across the river in Kinshasa), Praia (Cabo Verde, 97), Monrovia (Liberia, 114), Moroni (Comoros, 113), Djibouti (94), Maseru (Lesotho, 91), Bissau (Guinea-Bissau), Malabo (Equatorial Guinea, 58), São Tomé (71), Banjul (Gambia, 38), Honiara (Solomon Islands, 50), Port Vila (Vanuatu, 156), Nuku'alofa (Tonga, 119), St John's (Antigua and Barbuda, 135); Pristina (Kosovo), Bridgetown (Barbados), Willemstad (Curaçao) and Oranjestad (Aruba) have no World Bank 2024 PPP conversion factor; Macao is a Special Administrative Region of China. With the four added here, no other country without a city in the dataset has both a World Bank 2024 price level and enough mapped sights.",
+    "St. George's: Mount Qua Qua, Grand Etang Forest Museum, View Crater Lake, Beausejour Lookout, Quarantine Point Park, Camerhogne Park, Clarke's Court Rum Distillery, Westerhall Rum Estate, Spice Basket, Laura Herb and Spice Garden, Mount Hartman National Park and Dove Sanctuary, Fort Jeudy Blowhole, St Andrews Church, Mount Maitland, Mount Sinai, Mount Melville, Mount Airy and Bay Gardens have OSM objects but were left out to keep 15 sights.",
+    "Kingstown: Buccament Petroglyphs, Petit Bonhomme, Mount Saint Andrew, Kings Hill Forest Reserve, Montreal Estate Gardens, Buccament Beach, Brighton Salt Pond Beach, Argyle Beach, Mt. Pleasant Beach, Cannash Beach, Methodist Church, Victoria Park Playing Field, Rillin Hill, Kingstown Baptist Church and the other town churches have OSM objects but were left out to keep 15 sights.",
+    "Koror: the Palau International Coral Reef Centre office and Palau Public Library, Asahi Baseball Field, Icebox Park, Long Island Park, Fish Market, Mother and Child Stone, Skylight cave, Cathedral Cave, Tarzan cave, the other WWII wrecks in the lagoon (Chuyo Maru, Ryuko Maru, Amatsu Maru, Urakami Maru, Hafa Adai, LST, Raizan Maru and others), Kokusai Communication Station, Japanese Pineapple Factory, Melekeok Bai, Meteu 'L Klechem, Bisbusech War Canoe, Ngardok Nature Reserve, Stone platform, Tomb Malsol, Blue Devil Beach, Long Beach, Paradies Corner, Kaigun Sho and the many limestone lakes and peaks have OSM objects but were left out to keep 15 sights; hotels and guest houses were not screened.",
+    "South Tarawa: Galloping Gus (a B-24 bomber wreck below the surface, position approximate), the Church of Jesus Christ of Latter-day Saints chapels, Kaotitaeka Church, SDA Betio Church, Betio Town Council, the other maneaba (Tenimanraoi Maneaba, Betio Maneaba and others), WWII Defensive Positions, WWII Defensive Bunker, the numbered World War II Gun Batteries and Pillboxes, Beach Red #3, Beach Black #1 and #2, Miss Bee Haven, Probable USMC Landing Craft, Domestic Ferry Pier and the Tourism Authority of Kiribati have OSM objects but were left out to keep 15 sights."
+  ],
+  "cities": {
+    "st-georges": {
+      "centre": {
+        "source": "https://www.openstreetmap.org/node/246514396",
+        "retrieved": "2026-12-26",
+        "osm": "node/246514396",
+        "wikidata": "Q41547",
+        "label": "St. George's",
+        "point": [
+          12.0535,
+          -61.7518
+        ],
+        "note": "The OSM place node for the town, which carries the Wikidata QID. www.wikidata.org was unreachable from this machine on 2026-12-26, so the Wikidata P625 point could not be read; the node point is used instead."
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=12.0535&longitude=-61.7518&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-26",
+        "gridElevationM": 49,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "castries",
+        "factor": 1.061,
+        "note": "Castries's tiers scaled by the World Bank 2024 price level (PA.NUS.PRVT.PP / PA.NUS.FCRF): Grenada 1.70258 / 2.7 = 0.6306 against Saint Lucia 1.60520 / 2.7 = 0.5945, factor 1.061. The anchor tiers are themselves planning estimates."
+      },
+      "sights": {
+        "st-georges-grand-anse-beach": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/25583258",
+            "retrieved": "2026-12-26",
+            "osm": "way/25583258",
+            "wikidata": "Q24679921"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "st-georges-fort-george": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/456184228",
+            "retrieved": "2026-12-26",
+            "osm": "way/456184228"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "st-georges-underwater-sculpture-garden": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/1416537123",
+            "retrieved": "2026-12-26",
+            "osm": "node/1416537123",
+            "wikidata": "Q6896200"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "st-georges-national-museum": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/649264324",
+            "retrieved": "2026-12-26",
+            "osm": "node/649264324",
+            "wikidata": "Q15222142"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "st-georges-market-square": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/234715143",
+            "retrieved": "2026-12-26",
+            "osm": "way/234715143"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "st-georges-cathedral": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/383927620",
+            "retrieved": "2026-12-26",
+            "osm": "way/383927620",
+            "wikidata": "Q23831971"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "st-georges-fort-frederick": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/234434352",
+            "retrieved": "2026-12-26",
+            "osm": "way/234434352",
+            "wikidata": "Q65129630"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "st-georges-botanical-gardens": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/435997323",
+            "retrieved": "2026-12-26",
+            "osm": "way/435997323"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "st-georges-parish-church": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/234429430",
+            "retrieved": "2026-12-26",
+            "osm": "way/234429430"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "st-georges-christ-of-the-deep": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/640495867",
+            "retrieved": "2026-12-26",
+            "osm": "node/640495867"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "st-georges-grand-etang-lake": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/25532699",
+            "retrieved": "2026-12-26",
+            "osm": "way/25532699",
+            "wikidata": "Q5594534"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "st-georges-grand-etang-forest-reserve": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/1231903058",
+            "retrieved": "2026-12-26",
+            "osm": "way/1231903058",
+            "wikidata": "Q124804923"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "st-georges-annandale-falls": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/2437773865",
+            "retrieved": "2026-12-26",
+            "osm": "node/2437773865",
+            "wikidata": "Q24679850"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "st-georges-concord-waterfalls": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/640501899",
+            "retrieved": "2026-12-26",
+            "osm": "node/640501899",
+            "wikidata": "Q24679879"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "st-georges-seven-sisters-waterfalls": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/642380834",
+            "retrieved": "2026-12-26",
+            "osm": "node/642380834",
+            "wikidata": "Q66827019"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        }
+      }
+    },
+    "kingstown": {
+      "centre": {
+        "source": "https://www.openstreetmap.org/node/246514507",
+        "retrieved": "2026-12-26",
+        "osm": "node/246514507",
+        "wikidata": "Q41474",
+        "label": "Kingstown",
+        "point": [
+          13.1562,
+          -61.228
+        ],
+        "note": "The OSM place node for the town, which carries the Wikidata QID. www.wikidata.org was unreachable from this machine on 2026-12-26, so the Wikidata P625 point could not be read; the node point is used instead."
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=13.1562&longitude=-61.228&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-26",
+        "gridElevationM": 7,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "castries",
+        "factor": 1.065,
+        "note": "Castries's tiers scaled by the World Bank 2024 price level (PA.NUS.PRVT.PP / PA.NUS.FCRF): Saint Vincent and the Grenadines 1.70945 / 2.7 = 0.6331 against Saint Lucia 1.60520 / 2.7 = 0.5945, factor 1.065. The anchor tiers are themselves planning estimates."
+      },
+      "sights": {
+        "kingstown-fort-charlotte": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/850584945",
+            "retrieved": "2026-12-26",
+            "osm": "way/850584945",
+            "wikidata": "Q28448431"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "kingstown-st-georges-cathedral": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/384773635",
+            "retrieved": "2026-12-26",
+            "osm": "way/384773635",
+            "wikidata": "Q63400636"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "kingstown-assumption-cathedral": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/386076226",
+            "retrieved": "2026-12-26",
+            "osm": "way/386076226",
+            "wikidata": "Q28653599"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "kingstown-botanical-gardens": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/384984931",
+            "retrieved": "2026-12-26",
+            "osm": "way/384984931"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "kingstown-old-public-library": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/396046350",
+            "retrieved": "2026-12-26",
+            "osm": "way/396046350"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "kingstown-fort-duvernette": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/4038458873",
+            "retrieved": "2026-12-26",
+            "osm": "node/4038458873"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "kingstown-layou-petroglyphs": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/10809097912",
+            "retrieved": "2026-12-26",
+            "osm": "node/10809097912"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "kingstown-sharpes-petroglyphs": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/5597358921",
+            "retrieved": "2026-12-26",
+            "osm": "node/5597358921"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "kingstown-indian-bay-petroglyphs": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/401650915",
+            "retrieved": "2026-12-26",
+            "osm": "way/401650915"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "kingstown-war-memorial": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/3821135831",
+            "retrieved": "2026-12-26",
+            "osm": "node/3821135831"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "kingstown-market": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/570050294",
+            "retrieved": "2026-12-26",
+            "osm": "way/570050294"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "kingstown-indian-bay-beach": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/265516872",
+            "retrieved": "2026-12-26",
+            "osm": "way/265516872"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "kingstown-villa-beach": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/331222675",
+            "retrieved": "2026-12-26",
+            "osm": "way/331222675"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "kingstown-grand-bonhomme": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/11770341252",
+            "retrieved": "2026-12-26",
+            "osm": "node/11770341252",
+            "wikidata": "Q5594324"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "kingstown-vermont-nature-trail": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/385029457",
+            "retrieved": "2026-12-26",
+            "osm": "way/385029457"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        }
+      }
+    },
+    "koror": {
+      "centre": {
+        "source": "https://www.openstreetmap.org/node/21447751",
+        "retrieved": "2026-12-26",
+        "osm": "node/21447751",
+        "wikidata": "Q527748",
+        "label": "Koror",
+        "point": [
+          7.3433,
+          134.4767
+        ],
+        "note": "The OSM place node for the town, which carries the Wikidata QID. www.wikidata.org was unreachable from this machine on 2026-12-26, so the Wikidata P625 point could not be read; the node point is used instead."
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=7.3433&longitude=134.4767&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-26",
+        "gridElevationM": 8,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "male",
+        "factor": 1.617,
+        "note": "Malé's tiers scaled by the World Bank 2024 price level (PA.NUS.PRVT.PP / PA.NUS.FCRF): Palau 0.99347 / 1 = 0.9935 against Maldives 9.45390 / 15.38920 = 0.6143, factor 1.617. The anchor tiers are themselves planning estimates."
+      },
+      "sights": {
+        "koror-jellyfish-lake": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/100703979",
+            "retrieved": "2026-12-26",
+            "osm": "way/100703979",
+            "wikidata": "Q263422"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "koror-belau-national-museum": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/436679166",
+            "retrieved": "2026-12-26",
+            "osm": "way/436679166",
+            "wikidata": "Q4881995"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "koror-etpison-museum": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/437871132",
+            "retrieved": "2026-12-26",
+            "osm": "way/437871132",
+            "wikidata": "Q55668993"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "koror-palau-aquarium": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/4411044392",
+            "retrieved": "2026-12-26",
+            "osm": "node/4411044392"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "koror-sacred-heart-church": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/436679168",
+            "retrieved": "2026-12-26",
+            "osm": "way/436679168",
+            "wikidata": "Q28740160"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "koror-nanyo-shrine": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/9530465481",
+            "retrieved": "2026-12-26",
+            "osm": "node/9530465481",
+            "wikidata": "Q712958"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "koror-ngarachamayong-cultural-center": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/436679193",
+            "retrieved": "2026-12-26",
+            "osm": "way/436679193"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "koror-belau-art-gallery": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/4411097501",
+            "retrieved": "2026-12-26",
+            "osm": "node/4411097501"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "koror-airai-bai": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/4031085076",
+            "retrieved": "2026-12-26",
+            "osm": "node/4031085076",
+            "wikidata": "Q19871758"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "koror-milky-way": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/3900552603",
+            "retrieved": "2026-12-26",
+            "osm": "node/3900552603"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "koror-natural-arch": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/3900552604",
+            "retrieved": "2026-12-26",
+            "osm": "node/3900552604"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "koror-jake-seaplane": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/6463626906",
+            "retrieved": "2026-12-26",
+            "osm": "node/6463626906"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "koror-helmet-wreck": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/6457176737",
+            "retrieved": "2026-12-26",
+            "osm": "node/6457176737"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "koror-chandelier-cave": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/4031041873",
+            "retrieved": "2026-12-26",
+            "osm": "node/4031041873"
+          },
+          "cost": {
+            "source": "estimate"
+          }
+        },
+        "koror-lake-ngardok": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/421458481",
+            "retrieved": "2026-12-26",
+            "osm": "way/421458481",
+            "wikidata": "Q1813703"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        }
+      }
+    },
+    "south-tarawa": {
+      "centre": {
+        "source": "https://www.openstreetmap.org/node/703437318",
+        "retrieved": "2026-12-26",
+        "osm": "node/703437318",
+        "wikidata": "Q131233",
+        "label": "South Tarawa",
+        "point": [
+          1.3491,
+          173.0387
+        ],
+        "note": "The OSM place node for the town, which carries the Wikidata QID. www.wikidata.org was unreachable from this machine on 2026-12-26, so the Wikidata P625 point could not be read; the node point is used instead."
+      },
+      "climate": {
+        "source": "https://archive-api.open-meteo.com/v1/archive?latitude=1.3491&longitude=173.0387&start_date=2015-01-01&end_date=2024-12-31&daily=temperature_2m_max,precipitation_sum&timezone=GMT",
+        "retrieved": "2026-12-26",
+        "gridElevationM": 8,
+        "note": "ERA5 daily precipitation_sum, 2015-2024: mean daily maximum per month and mean days with at least 1 mm per month (the count scaled to a 30.4375-day month)."
+      },
+      "dailyCost": {
+        "anchor": "suva",
+        "factor": 1.51,
+        "note": "Suva's tiers scaled by the World Bank 2024 price level (PA.NUS.PRVT.PP / PA.NUS.FCRF): Kiribati 0.93443 / 1.51536 = 0.6166 against Fiji 0.92626 / 2.26830 = 0.4084, factor 1.510. The anchor tiers are themselves planning estimates."
+      },
+      "sights": {
+        "south-tarawa-sacred-heart-cathedral": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/90810971",
+            "retrieved": "2026-12-26",
+            "osm": "way/90810971",
+            "wikidata": "Q2942914"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "south-tarawa-bairiki-square": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/223577425",
+            "retrieved": "2026-12-26",
+            "osm": "way/223577425"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "south-tarawa-bairiki-market": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/223373089",
+            "retrieved": "2026-12-26",
+            "osm": "way/223373089"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "south-tarawa-public-library": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/222850789",
+            "retrieved": "2026-12-26",
+            "osm": "way/222850789"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "south-tarawa-itoiningaina-handicraft-center": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/226718728",
+            "retrieved": "2026-12-26",
+            "osm": "way/226718728"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "south-tarawa-tokatarawa-maneaba": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/223577432",
+            "retrieved": "2026-12-26",
+            "osm": "way/223577432"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "south-tarawa-te-taobe-maneaba": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/335697924",
+            "retrieved": "2026-12-26",
+            "osm": "way/335697924"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "south-tarawa-st-pauls-millennium-church": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/291432461",
+            "retrieved": "2026-12-26",
+            "osm": "way/291432461"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "south-tarawa-beach-red-1": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/2202587553",
+            "retrieved": "2026-12-26",
+            "osm": "node/2202587553"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "south-tarawa-beach-red-2": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/8446108321",
+            "retrieved": "2026-12-26",
+            "osm": "node/8446108321"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "south-tarawa-beach-green": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/8446108320",
+            "retrieved": "2026-12-26",
+            "osm": "node/8446108320"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "south-tarawa-us-marine-corps-memorial": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/5502503121",
+            "retrieved": "2026-12-26",
+            "osm": "node/5502503121"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "south-tarawa-nz-coastwatchers-memorial": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/5502511422",
+            "retrieved": "2026-12-26",
+            "osm": "node/5502511422"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "south-tarawa-japanese-control-centre": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/node/3427824512",
+            "retrieved": "2026-12-26",
+            "osm": "node/3427824512"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        },
+        "south-tarawa-wwii-bunker": {
+          "coordinates": {
+            "source": "https://www.openstreetmap.org/way/472823276",
+            "retrieved": "2026-12-26",
+            "osm": "way/472823276"
+          },
+          "cost": {
+            "source": "free public place"
+          }
+        }
+      }
+    }
+  }
+}

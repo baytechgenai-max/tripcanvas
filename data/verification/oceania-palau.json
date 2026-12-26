@@ -1,0 +1,107 @@
+[
+  {
+    "id": "koror-jellyfish-lake",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/100703979",
+    "note": "OpenStreetMap way 100703979 \"Ongeim'l Tketau\" (access=customers, fee=yes, name=Ongeim'l Tketau, name:en=Jellyfish Lake, name:pau=Ongeim'l Tketau, name:ru=озеро Медуз, natural=water, salt=yes, source=Bing, tourism=attraction, water=lake, wikipedia=en:Jellyfish Lake; OSM wikidata tag Q263422) centre 7.16119, 134.37658, about 3 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "koror-belau-national-museum",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/436679166",
+    "note": "OpenStreetMap way 436679166 \"Belau National Museum\" (addr:postcode=96940, building=yes, ele=7, email=bnm@palaunet.com, gnis:feature_id=1945764, gnis:reviewed=no, name=Belau National Museum, opening_hours=Mo-Fr 09:00-17:00; Sa 10:00-17:00; Su 13:00-17:00, phone=(680)488-2265, source=USGS Geonames, tourism=museum, website=http://www.belaunationalmuseum.net/; OSM wikidata tag Q4881995) centre 7.33658, 134.47634, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "koror-etpison-museum",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/437871132",
+    "note": "OpenStreetMap way 437871132 \"Etpison Museum\" (building=yes, fax=+680 488 4718, name=Etpison Museum, opening_hours=Mo-Sa 09:00-17:00, phone=+680 488 6730, subject=history;arts, tourism=museum, website=https://www.etpisonmuseum.org/; OSM wikidata tag Q55668993) centre 7.34528, 134.48316, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "koror-palau-aquarium",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/4411044392",
+    "note": "OpenStreetMap node 4411044392 \"Palau Aquarium\" (charge=10 USD, fee=yes, name=Palau Aquarium, tourism=aquarium, website=https://picrc.org/picrcpage/palau-aquarium-2/) at 7.3385, 134.46636, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "koror-sacred-heart-church",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/436679168",
+    "note": "OpenStreetMap way 436679168 \"Sacred Heart Church\" (amenity=place_of_worship, building=church, denomination=roman_catholic, name=Sacred Heart Church, religion=christian; OSM wikidata tag Q28740160) centre 7.34522, 134.48495, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "koror-nanyo-shrine",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/9530465481",
+    "note": "OpenStreetMap node 9530465481 \"Nan'yō Shinto Shrine\" (amenity=place_of_worship, name=Nan'yō Shinto Shrine, religion=shinto; OSM wikidata tag Q712958) at 7.33966, 134.49687, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "koror-ngarachamayong-cultural-center",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/436679193",
+    "note": "OpenStreetMap way 436679193 \"Ngarachamayong Cultural Center\" (amenity=arts_centre, building=yes, name=Ngarachamayong Cultural Center) centre 7.34335, 134.46815, about 7 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "koror-belau-art-gallery",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/4411097501",
+    "note": "OpenStreetMap node 4411097501 \"Belau Art Gallery\" (name=Belau Art Gallery, tourism=gallery) at 7.34278, 134.47506, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "koror-airai-bai",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/4031085076",
+    "note": "OpenStreetMap node 4031085076 \"Airai Bai\" (name=Airai Bai, tourism=attraction; OSM wikidata tag Q19871758) at 7.36115, 134.56028, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "koror-milky-way",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/3900552603",
+    "note": "OpenStreetMap node 3900552603 \"Milky Way\" (name=Milky Way, name:pl=wyspa z wapienna woda, tourism=attraction) at 7.26505, 134.43742, about 6 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "koror-natural-arch",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/3900552604",
+    "note": "OpenStreetMap node 3900552604 \"Natural Arch\" (name=Natural Arch, tourism=attraction) at 7.25964, 134.38651, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "koror-jake-seaplane",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/6463626906",
+    "note": "OpenStreetMap node 6463626906 \"Jake SeaPlane\" (access=yes, historic=wreck, name=Jake SeaPlane, scuba_diving:depth=12, scuba_diving:divespot=yes, scuba_diving:type:wreck=yes, seamark:type=wreck, seamark:wreck:category=non-dangerous, sport=scuba_diving, wreck:visible_at_high_tide=no, wreck:visible_at_low_tide=no) at 7.36915, 134.44846, about 7 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "koror-helmet-wreck",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/6457176737",
+    "note": "OpenStreetMap node 6457176737 \"Helmet Wreck\" (description=Also known as Depth Charge Wreck, historic=wreck, name=Helmet Wreck, scuba_diving:depth=18, scuba_diving:maxdepth=30, scuba_diving:type=wreck, seamark:type=wreck, wreck:visible_at_high_tide=no, wreck:visible_at_low_tide=no) at 7.32787, 134.4658, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "koror-chandelier-cave",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/4031041873",
+    "note": "OpenStreetMap node 4031041873 \"Chandelier Cave\" (name=Chandelier Cave, natural=cave_entrance, scuba_diving:divespot=yes, scuba_diving:entry:boat=yes, scuba_diving:type:ambiance=yes, scuba_diving:type:cave=yes, sport=scuba_diving) at 7.3407, 134.45065, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "koror-lake-ngardok",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/421458481",
+    "note": "OpenStreetMap way 421458481 \"Lake Ngardok\" (name=Lake Ngardok, natural=water, water=lake; OSM wikidata tag Q1813703) centre 7.51329, 134.60307, about 4 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  }
+]

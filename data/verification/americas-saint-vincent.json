@@ -1,0 +1,107 @@
+[
+  {
+    "id": "kingstown-fort-charlotte",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/850584945",
+    "note": "OpenStreetMap way 850584945 \"Fort Charlotte\" (building=yes, historic=fort, name=Fort Charlotte, wikipedia=en:Fort Charlotte, Saint Vincent; OSM wikidata tag Q28448431) centre 13.15797, -61.24227, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "kingstown-st-georges-cathedral",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/384773635",
+    "note": "OpenStreetMap way 384773635 \"St George's Cathedral\" (amenity=place_of_worship, building=yes, building:levels=1, denomination=anglican, name=St George's Cathedral, religion=christian, website=http://stgeorgescathedralsvg.com/; OSM wikidata tag Q63400636) centre 13.15739, -61.22828, about 2 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "kingstown-assumption-cathedral",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/386076226",
+    "note": "OpenStreetMap way 386076226 \"Assumption Cathedral\" (alt_name=St. Mary's Cathedral;Catholic Cathedral of Kingstown;Cathedral of Our Lady of the Assumption, amenity=place_of_worship, building=yes, denomination=catholic, name=Assumption Cathedral, religion=christian, source=KG Ground Survey 2015, wikipedia=en:Assumption Cathedral, Kingstown; OSM wikidata tag Q28653599) centre 13.15761, -61.22904, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "kingstown-botanical-gardens",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/384984931",
+    "note": "OpenStreetMap way 384984931 \"Botanical Gardens\" (garden:type=botanical, leisure=garden, name=Botanical Gardens) centre 13.16614, -61.22678, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "kingstown-old-public-library",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/396046350",
+    "note": "OpenStreetMap way 396046350 \"National Trust/Old Public Library\" (building=yes, name=National Trust/Old Public Library, tourism=museum) centre 13.15292, -61.22306, about 5 m from the file point; within the 400 m tolerance for a single site. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "kingstown-fort-duvernette",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/4038458873",
+    "note": "OpenStreetMap node 4038458873 \"Fort Duvernette\" (name=Fort Duvernette, tourism=attraction) at 13.12788, -61.20409, about 2 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "kingstown-layou-petroglyphs",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/10809097912",
+    "note": "OpenStreetMap node 10809097912 \"Layou Petroglyphs\" (archaeological_site=petroglyph, historic=archaeological_site, name=Layou Petroglyphs, tourism=attraction) at 13.20978, -61.25782, about 3 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "kingstown-sharpes-petroglyphs",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/5597358921",
+    "note": "OpenStreetMap node 5597358921 \"Sharpes Petroglyphs\" (archaeological_site=petroglyph, historic=archaeological_site, name=Sharpes Petroglyphs, tourism=attraction) at 13.1644, -61.22257, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "kingstown-indian-bay-petroglyphs",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/401650915",
+    "note": "OpenStreetMap way 401650915 \"Indian Bay Petroglyphs\" (archaeological_site=petroglyph, historic=archaeological_site, name=Indian Bay Petroglyphs, tourism=attraction) centre 13.13468, -61.20351, about 3 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "kingstown-war-memorial",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/3821135831",
+    "note": "OpenStreetMap node 3821135831 \"World War I Memorial - Iron Man\" (historic=memorial, name=World War I Memorial - Iron Man) at 13.15447, -61.22598, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "kingstown-market",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/570050294",
+    "note": "OpenStreetMap way 570050294 \"Outdoor Vendors (Vegetable Vendors)\" (amenity=marketplace, name=Outdoor Vendors (Vegetable Vendors)) centre 13.15493, -61.22595, about 6 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "kingstown-indian-bay-beach",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/265516872",
+    "note": "OpenStreetMap way 265516872 \"Indian Bay Beach\" (name=Indian Bay Beach, natural=beach, surface=sand) centre 13.1362, -61.20685, about 5 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "kingstown-villa-beach",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/331222675",
+    "note": "OpenStreetMap way 331222675 \"Villa Beach\" (name=Villa Beach, natural=beach) centre 13.13419, -61.20209, about 2 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "kingstown-grand-bonhomme",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/node/11770341252",
+    "note": "OpenStreetMap node 11770341252 \"Grand Bonhomme\" (name=Grand Bonhomme, natural=peak, wikipedia=en:Grand Bonhomme; OSM wikidata tag Q5594324) at 13.22229, -61.22976, about 4 m from the file point; within the 400 m tolerance for a single site. The point is the OSM node. Data (c) OpenStreetMap contributors, ODbL."
+  },
+  {
+    "id": "kingstown-vermont-nature-trail",
+    "checked": "2026-12-26",
+    "status": "confirmed",
+    "source": "https://www.openstreetmap.org/way/385029457",
+    "note": "OpenStreetMap way 385029457 \"Vermont Nature trail\" (leisure=park, name=Vermont Nature trail) centre 13.21422, -61.21609, about 3 m from the file point; within the 1000 m tolerance for an area. The point is the OSM object's centre. Data (c) OpenStreetMap contributors, ODbL."
+  }
+]
