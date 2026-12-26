@@ -18,6 +18,7 @@ const { readModel } = await import('../src/ui/model.ts');
 const { planTrip } = await import('../../backend/src/engine/planner.ts');
 const { exploreDestinations } = await import('../../backend/src/engine/search.ts');
 const { suggestTrip } = await import('../../backend/src/engine/suggest.ts');
+const { compareTrips } = await import('../../backend/src/engine/compare.ts');
 const { allDestinations } = await import('../../backend/src/data.ts');
 
 const dests = allDestinations();
@@ -74,8 +75,12 @@ const count = (panel) => [...panel.all()].length;
 const sampleTrip = planTrip({ destinations: ['Edinburgh', 'Amsterdam', 'Kyoto'], days: 9, startDate: '2027-04-05', travelMode: 'train', budgetUSD: 2000 });
 const sampleExplore = exploreDestinations({ month: 10, interests: ['food', 'nope'], maxDailyUSD: 200, limit: 24 }, dests);
 const sampleSuggest = suggestTrip({ month: 4, days: 7, travellers: 2, budget: 2500, interests: ['food'] }, dests);
+const sampleCompare = compareTrips(
+  { destinations: ['Tokyo', 'Kyoto'], days: 6, startDate: '2027-04-12', interests: ['food'], mustSee: ['Fushimi Inari Taisha'] },
+  { destinations: ['Lisbon', 'Porto'], days: 5, month: 5, travellers: 3, budgetUSD: 2500 },
+);
 
-test('every real plan, explore and suggest result passes the gate', () => {
+test('every real plan, explore, suggest and compare result passes the gate', () => {
   const rand = rng(20261212);
   const int = (n) => Math.floor(rand() * n);
   const pick = (xs) => xs[int(xs.length)];
@@ -104,9 +109,15 @@ test('every real plan, explore and suggest result passes the gate', () => {
   for (const args of [{ month: 4 }, { month: 10, days: 5, travellers: 3, budget: 2500, interests: ['food'] }, { month: 1, region: 'Japan', budget: 100 }]) {
     assert.equal(readModel(JSON.parse(JSON.stringify(suggestTrip(args, dests))))?.kind, 'suggest', JSON.stringify(args));
   }
+  const pairs = [
+    [{ destinations: ['Tokyo', 'Kyoto'], days: 6, startDate: '2027-04-12', interests: ['food'] }, { destinations: ['Lisbon', 'Porto'], days: 5, month: 5, travellers: 3, budgetUSD: 2500 }],
+    [{ destinations: ['Hanoi'], days: 3, travellers: 4 }, { destinations: ['Paris', 'London', 'Edinburgh'], days: 9, travelMode: 'train', startDate: '2027-06-01', style: 'luxury' }],
+    [{ destinations: ['Rome'], days: 3 }, { destinations: ['Rome'], days: 3, style: 'mid' }],
+  ];
+  for (const [a, b] of pairs) assert.equal(readModel(JSON.parse(JSON.stringify(compareTrips(a, b, dests))))?.kind, 'comparison', JSON.stringify([a, b]));
 });
 
-test('results that are not a trip, an explore list or a suggest list are left alone', () => {
+test('results that are not a trip, an explore list, a suggest list or a comparison are left alone', () => {
   for (const v of [undefined, null, 1, 'trip', [], {}, { kind: 'destination' }, { kind: 'export' }]) assert.equal(readModel(v), undefined);
 });
 
@@ -122,6 +133,9 @@ test('malformed results are named, not thrown', () => {
     [{ ...sampleExplore, results: [null] }, 'explore.results[0]'],
     [{ kind: 'suggest' }, 'suggest.query'],
     [{ ...sampleSuggest, destinations: [null] }, 'suggest.destinations[0]'],
+    [{ kind: 'comparison' }, 'comparison.a'],
+    [{ ...sampleCompare, a: { ...sampleCompare.a, budget: undefined } }, 'comparison.a.budget'],
+    [{ ...sampleCompare, differences: { ...sampleCompare.differences, cheaperPerDay: 'c' } }, 'comparison.differences.cheaperPerDay'],
   ];
   for (const [data, path] of cases) assert.deepEqual(readModel(data), { error: path });
 });
@@ -131,6 +145,8 @@ test('oversized results are turned away, so the DOM stays bounded', () => {
   assert.equal(readModel({ ...sampleTrip, days: Array.from({ length: 10_000 }, () => day) }).error, 'trip.days');
   assert.equal(readModel({ ...sampleExplore, results: Array.from({ length: 10_000 }, () => sampleExplore.results[0]) }).error, 'explore.results');
   assert.equal(readModel({ ...sampleSuggest, destinations: Array.from({ length: 10_000 }, () => sampleSuggest.destinations[0]) }).error, 'suggest.destinations');
+  assert.equal(readModel({ ...sampleCompare, a: { ...sampleCompare.a, cities: Array.from({ length: 10_000 }, () => 'Rome') } }).error, 'comparison.a.cities');
+  assert.equal(readModel({ ...sampleCompare, b: { ...sampleCompare.b, mustSee: Array.from({ length: 10_000 }, () => 'x') } }).error, 'comparison.b.mustSee');
   assert.equal(readModel({ ...sampleTrip, title: 'x'.repeat(1_000_000) }).error, 'trip.title');
   // The largest real trip renders in a bounded number of elements in every layout.
   const big = planTrip({ destinations: dests.slice(0, 12).map((d) => d.id), days: 60, pace: 'packed' });
@@ -150,34 +166,43 @@ for (const theme of themes) {
     const pick = (xs) => xs[int(xs.length)];
     const odd = [undefined, null, Number.NaN, -1, 1e308, '', 'x', '<b>', [], {}, [null], { length: 3 }, true];
     // (The string 'NaN' is left out: shown as given, it is text, not a broken number.)
-    let rendered = 0;
-    for (let i = 0; i < 600; i++) {
-      const base = structuredClone(i % 3 === 0 ? sampleTrip : i % 3 === 1 ? sampleExplore : sampleSuggest);
-      const all = paths(base);
-      for (let n = 1 + int(3); n > 0; n--) {
-        const p = pick(all);
-        let o = base;
-        for (const k of p.slice(0, -1)) o = o?.[k];
-        if (o && typeof o === 'object') {
-          if (rand() < 0.3) delete o[p.at(-1)];
-          else o[p.at(-1)] = pick(odd);
+    const sweep = (base, iterations) => {
+      let rendered = 0;
+      for (let i = 0; i < iterations; i++) {
+        const mutated = structuredClone(base);
+        const all = paths(mutated);
+        for (let n = 1 + int(3); n > 0; n--) {
+          const p = pick(all);
+          let o = mutated;
+          for (const k of p.slice(0, -1)) o = o?.[k];
+          if (o && typeof o === 'object') {
+            if (rand() < 0.3) delete o[p.at(-1)];
+            else o[p.at(-1)] = pick(odd);
+          }
         }
+        const m = readModel(mutated);
+        if (!m || 'error' in m) continue;
+        rendered++;
+        const panel = renderIn(theme, m);
+        const text = panel.textContent;
+        assert.ok(!GARBAGE.test(text), `${theme.id} mutation ${i}: ${text.match(/.{0,40}(NaN|undefined|\[object|Infinity).{0,20}/)?.[0]}`);
       }
-      const m = readModel(base);
-      if (!m || 'error' in m) continue;
-      rendered++;
-      const panel = renderIn(theme, m);
-      const text = panel.textContent;
-      assert.ok(!GARBAGE.test(text), `${theme.id} mutation ${i}: ${text.match(/.{0,40}(NaN|undefined|\[object|Infinity).{0,20}/)?.[0]}`);
-    }
+      return rendered;
+    };
+    // A comparison is checked deeply (every field), so many mutations are turned away by the gate:
+    // the mixed sweep keeps the four kinds in rotation and the second sweep exercises comparison
+    // mutations on their own, with a lower bar for how many reach a layout.
+    const rendered = [sampleTrip, sampleExplore, sampleSuggest, sampleCompare].reduce((n, base) => n + sweep(base, 150), 0);
     assert.ok(rendered > 20, `only ${rendered} mutations got past the gate, too few to tell anything`);
+    const renderedCompare = sweep(sampleCompare, 400);
+    assert.ok(renderedCompare > 5, `only ${renderedCompare} comparison mutations got past the gate`);
   });
 
   test(`${theme.id}: markup and Markdown in every text field render as text`, () => {
     const HOSTILE = '<img src=x onerror=alert(1)><script>alert(2)</script>[x](javascript:alert(3))\u202e';
     const poison = (v) =>
-      typeof v === 'string' && !/^(\d{4}-\d\d-\d\d|\d\d:\d\d)$/.test(v) ? `${v}${HOSTILE}` : Array.isArray(v) ? v.map(poison) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, ['kind', 'pace', 'tier', 'mode', 'slot', 'style', 'travelMode'].includes(k) ? x : poison(x)])) : v;
-    for (const data of [poison(sampleTrip), poison(sampleExplore), poison(sampleSuggest)]) {
+      typeof v === 'string' && !/^(\d{4}-\d\d-\d\d|\d\d:\d\d)$/.test(v) ? `${v}${HOSTILE}` : Array.isArray(v) ? v.map(poison) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, ['kind', 'pace', 'tier', 'mode', 'slot', 'style', 'travelMode', 'cheaperPerDay', 'cheaperTotal', 'moreTravel', 'moreSights', 'longer'].includes(k) ? x : poison(x)])) : v;
+    for (const data of [poison(sampleTrip), poison(sampleExplore), poison(sampleSuggest), poison(sampleCompare)]) {
       const m = readModel(data);
       assert.ok(m && !('error' in m), JSON.stringify(m));
       const panel = renderIn(theme, m);

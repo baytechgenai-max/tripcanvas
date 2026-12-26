@@ -2,7 +2,7 @@
 // the AppBridge host (scripts/e2e/host.ts), and a panel showing what the model gets back.
 // Shared by `npm run demo` (the server runs in Node) and the static web demo
 // (scripts/build-web-demo.mjs: the server runs in the tab). The ids are read by scripts/e2e-host.mjs
-// and scripts/web-demo-check.mjs: keep #dest, #days, #japan, #october, #rail, #explore, #suggest, #status, #view.
+// and scripts/web-demo-check.mjs: keep #dest, #days, #japan, #october, #rail, #explore, #suggest, #compare, #status, #view.
 
 /**
  * @param {{ inBrowser?: boolean, sights?: { verified: number, total: number }, rail?: { verified: number, total: number }, cities?: number, preload?: string[] }} [options]
@@ -71,6 +71,7 @@ export function demoPage({ inBrowser = false, sights, rail, cities, preload = []
       <button type="submit">Plan trip</button>
       <button type="button" class="alt" id="explore">Where should I go?</button>
       <button type="button" class="alt" id="suggest">Suggest a trip</button>
+      <button type="button" class="alt" id="compare">Compare two trips</button>
       <button type="button" class="alt" id="japan">8 days in Japan</button>
       <button type="button" class="alt" id="october">October in Europe</button>
       <button type="button" class="alt" id="rail">Rail through Europe</button>
@@ -154,6 +155,16 @@ ${inBrowser ? preload.map((href) => `<link rel="modulepreload" href="${href}">\n
     if (val('budget')) a.budget = Number(val('budget'));
     if (list('int').length) a.interests = list('int');
     run('suggest_trip', a);
+  });
+  // Compare two trips: the form's trip (A) against the same cities for two days fewer on the
+  // budget tier (B). The view draws both side by side, A minus B, with the differences highlighted.
+  el('compare').addEventListener('click', () => {
+    const a = planArgs();
+    const b = { destinations: a.destinations, travellers: a.travelers, style: 'budget' };
+    if (a.days) b.days = Math.max(1, a.days - 2);
+    if (a.startDate) b.startDate = a.startDate;
+    if (a.interests) b.interests = a.interests;
+    run('compare_trips', { a, b });
   });
   // Starter buttons fill the form, plan at a good time of year, and adopt the day count.
   async function preset(cities, month, extra) {

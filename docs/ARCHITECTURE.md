@@ -48,8 +48,9 @@ checks live in `scripts/`. A fork that wants the engine as its own package can m
   sights of other covered cities within a straight-line radius of one city's centre, nearest
   first, with the distance and the rail graph's hours where a link exists (`nearby.ts`, own
   sights excluded),
-  compare two planned trips side by side with their differences (`compare.ts`: A minus B, a plan
-  error naming the side that failed, and the text table), build a packing list from the climate
+  compare two planned trips side by side with their differences (`compare.ts`: A minus B, the
+  must-see sights each request listed, a plan error naming the side that failed, and the text
+  table; the view draws the same figures from `structuredContent`), build a packing list from the climate
   of the months a trip covers (`packing.ts`: layers by temperature band, rain gear, sun
   protection and trip basics, each item with its `why`), rank the months for a city or a trip
   from the monthly climate (`bestmonths.ts`: 10 minus 0.5 per °C outside 18-26°C and 0.25 per
@@ -61,7 +62,7 @@ checks live in `scripts/`. A fork that wants the engine as its own package can m
   with an optional tier override), export Markdown, iCalendar and CSV (`export.ts`) and the map formats KML, GPX 1.1 and GeoJSON (`maps.ts`: coordinates straight from the dataset, no I/O, no clock). `provenance.ts` holds the verified share and the data note that
   closes every text result (`dataQuality` in `structuredContent`). The engine takes the dataset as an
   argument, so tests can pass a synthetic city.
-- **`backend/src/server.ts`** registers fourteen tools (three of them with the view attached: `plan_trip`, `explore_destinations` and `suggest_trip`), two prompts, and the
+- **`backend/src/server.ts`** registers fourteen tools (four of them with the view attached: `plan_trip`, `explore_destinations`, `suggest_trip` and `compare_trips`), two prompts, and the
   `ui://tripcanvas/view.html` resource. Every result carries a plain-text summary as well, so hosts
   without MCP Apps still work. Text a caller typed is only ever quoted back cleaned and capped
   (`engine/echo.ts`: control and reordering characters removed, 40 characters, five items and "N
@@ -112,7 +113,7 @@ schedule and budget, which the test suite checks over 500 random trips.
 |---|---|---|
 | Engine | `backend/test/*.test.ts` | invariants across all 198 cities and every pace, a seeded fuzz test, closures, fixed hours, midnight, exports (golden files for the map formats, an XML well-formedness check, a 500-case map fuzz), an independent iCalendar parse |
 | Protocol | `scripts/smoke.mjs` | real MCP over stdio and HTTP: tools, prompts, resource, validation errors, Host header guard, GET/DELETE 405, the SDK client connecting without errors |
-| View units | `frontend/test/*.test.mjs` | theme resolution and the narrow rule, CSS scope per layout, contrast of colour tokens, where focus goes after a re-render, radio-group keys, journey text in every layout, explore cards (globe on hover and focus), suggest cards (result parsing, plan-button arguments, refusal text, globe on hover and focus), globe pin picking |
+| View units | `frontend/test/*.test.mjs` | theme resolution and the narrow rule, CSS scope per layout, contrast of colour tokens, where focus goes after a re-render, radio-group keys, journey text in every layout, explore cards (globe on hover and focus), suggest cards (result parsing, plan-button arguments, refusal text, globe on hover and focus), the compare table (result parsing, ties, an older result without `mustSee`, differences highlighted in every layout), globe pin picking |
 | View | `scripts/e2e-host.mjs` | the built view inside a real `AppBridge` host in headless Chrome: re-plan, export, full screen, refused download, layout switching, keyboard focus and radio groups in all three layouts, train changes, explore by keyboard with requests in flight, the globe's pick, keys and reduced motion, the narrow-host pick, no network requests, the browser demo |
 | Layout | `scripts/layout-check.mjs` | no horizontal overflow from 320 to 1100 px, light and dark, in every layout on six fixtures, plus the narrow-host pick |
 | Accessibility | `scripts/a11y-check.mjs` | axe-core with no violations, in every layout on six fixtures and the placeholder |

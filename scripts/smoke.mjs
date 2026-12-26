@@ -62,7 +62,7 @@ try {
   const names = tools.map((t) => t.name).sort();
   console.log(`tools: ${names.join(', ')}`);
   assert.deepEqual(names, ['best_months', 'budget_breakdown', 'check_trip', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'packing_list', 'plan_trip', 'suggest_trip']);
-  for (const name of ['plan_trip', 'explore_destinations', 'suggest_trip']) {
+  for (const name of ['plan_trip', 'explore_destinations', 'suggest_trip', 'compare_trips']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool._meta?.ui?.resourceUri, VIEW, `${name} must point at the view`);
   }
@@ -107,6 +107,7 @@ try {
   assert.equal(compare.structuredContent.kind, 'comparison');
   assert.deepEqual(compare.structuredContent.a.cities, ['Tokyo', 'Kyoto']);
   assert.equal(compare.structuredContent.a.days, 6);
+  assert.deepEqual(compare.structuredContent.a.mustSee, [], 'must-see sights travel on each side (empty when none requested)');
   assert.match(compare.content[0].text, /\| \| A \| B \| A - B \|/);
   const badCompare = await request('tools/call', {
     name: 'compare_trips',

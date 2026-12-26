@@ -313,9 +313,12 @@ rest are estimates (see [About the data](#about-the-data)).
 - **Take it with you.** Export to your calendar (.ics: one all-day event per day, with that day's sights, times and travel in the description), as Markdown, as a CSV spreadsheet (one row per stop: day, date, city, country, start and end time, sight id, name, category, mustSee; RFC 4180 quoting), or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons, by asking, or from the terminal with `plan ... --ics trip.ics` or `plan ... --csv trip.csv`. From the terminal there is also a printable page for paper or PDF: `plan ... --html trip.html`. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet.
 - **Compare two options.** Ask for two trips side by side — "Kyoto and Osaka for 6 days, or
   Lisbon and Porto for 5?" — and `compare_trips` plans both and puts them in one table: cities,
-  days, all three budget tiers (total and per person), inter-city travel (mode and hours), sights
-  and a climate note for the first city, with which is cheaper per day and in total and which
-  spends longer on the road. Differences are always A minus B.
+  days, all three budget tiers (total and per person), inter-city travel (mode and hours), sights,
+  the must-see sights the request listed and best months and climate for the first city, with
+  which is cheaper per day and in total and which spends longer on the road. In the view a
+  comparison is a side-by-side table (Trip A, Trip B, A minus B) with the differences highlighted:
+  signed difference cells, a **Lower** tag on the cheaper side of each price row, and the headline
+  differences listed under the table. Differences are always A minus B.
 - **Day trips by train.** Ask "what can I do as a day trip from Florence?" and `day_trips` lists
   every covered city the rail graph reaches within a one-way limit (default 2 h, at most 6),
   fastest first: the hours on the rails, the round-trip hours (two one-way legs, a same-day return
@@ -335,7 +338,7 @@ rest are estimates (see [About the data](#about-the-data)).
 - **Take it with you.** Export to your calendar (.ics: one all-day event per day, with that day's sights, times and travel in the description), as Markdown, as a CSV spreadsheet (one row per stop: day, date, city, country, start and end time, sight id, name, category, mustSee; RFC 4180 quoting), or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons, by asking, or from the terminal with `plan ... --ics trip.ics` or `plan ... --csv trip.csv`. From the terminal there is also a printable page for paper or PDF: `plan ... --html trip.html`. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet. To hand someone the trip itself, `plan ... --share` prints a link with the whole request in its fragment (`view.html#t=...`, no account and no stored copy) that reopens the same days, dates, budget and interests in the view; `plan --from-share <link>` plans it again in the terminal.
 - **It thinks about time.** With a start date, days are reordered so museums are not planned on the
   day they are closed; day trips start on arrival; sunrise treks and night shows keep their hour.
-- **Small and testable.** The view is one 346 kB HTML file (104 kB gzipped), the server bundle is
+- **Small and testable.** The view is one 357 kB HTML file (106 kB gzipped), the server bundle is
   about 78 kB, the engine answers in well under a millisecond, and a settled globe redraws only its
   moving route.
 
@@ -568,7 +571,7 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 | `explore_destinations` | Ranks destinations by month, interests, region and daily cost; with `fromCity` and `maxHours`, the cities reachable by train from there, fastest first | Globe with pins, cards and filters |
 | `get_destination` | Full details for one city: climate, costs, sights, tips | Text only |
 | `export_trip` | The itinerary as Markdown, a CSV spreadsheet (a header row and one row per stop: day, date, city, country, start and end time, sight id, name, category, mustSee; RFC 4180 quoting, CRLF), an iCalendar file with one all-day event per day (the day's sights in the description), or a map file (KML, GPX 1.1 or GeoJSON) with a pin per stop and a route per day | Text only; also behind the view's buttons |
-| `compare_trips` | Two trips side by side: cities, days, all three budget tiers (total and per person), inter-city travel (mode and hours), sights and a first-city climate note, with a table of the differences (A minus B) | Text only |
+| `compare_trips` | Two trips side by side: cities, days, all three budget tiers (total and per person), inter-city travel (mode and hours), sights, the must-see sights requested and first-city best months and climate, with a table of the differences (A minus B) | Side-by-side table with the differences highlighted (Classic, Timeline, Compact) |
 | `day_trips` | Day trips by train from one city: every covered city within `maxHours` one way (default 2, at most 6), fastest first, with one-way and round-trip hours, the change cities on the route and the top 5 sights | Text only |
 | `find_sight` | Find a sight anywhere in the dataset by name or id (case, accents and small typos ignored), optionally narrowed to one `city`: up to 20 matches with id, name, city and country; close suggestions when nothing matches | Text only |
 | `nearby_sights` | Sights of other covered cities within `radiusKm` straight-line kilometres of one city's centre (default 150, 1-1000), nearest first, up to `limit` (default 15, at most 50): id, name, city, country, distance in km and train hours where a rail link exists; the city's own sights are left out | Text only |
@@ -617,12 +620,15 @@ in the notes; the view does not draw the return leg but echoes `returnToStart` s
 `compare_trips` takes two `plan_trip` requests as `a` and `b` (both required) and plans each with
 the same engine, so its figures match what `plan_trip` answers for that request: each side reports
 its cities in order, days, the budget for each of the three tiers as a total and per person,
-inter-city travel (mode and hours), the number of sights and a short best-month and climate note
-for the first city. Differences are A minus B — a negative budget difference means A is cheaper —
-and the headline picks who is cheaper per person per day (mid tier) and in total, who has more
-inter-city travel time and more sights. If one side cannot be planned, the error names it (`Trip A:`
-or `Trip B:`); validation errors point at `a` or `b`. It has no view: the answer is the table and
-its `structuredContent`.
+inter-city travel (mode and hours), the number of sights, the must-see sights the request listed
+(`mustSee`, names, additive and empty when none were asked for) and a short best-month and climate
+note for the first city. Differences are A minus B — a negative budget difference means A is
+cheaper — and the headline picks who is cheaper per person per day (mid tier) and in total, who
+has more inter-city travel time and more sights. If one side cannot be planned, the error names it
+(`Trip A:` or `Trip B:`); validation errors point at `a` or `b`. The tool points at the view: the
+comparison is drawn as a side-by-side table with the differences highlighted (signed difference
+cells, a Lower tag on the cheaper side of each price row, the headline differences, the first-city
+notes) in all three layouts; the plain-text table stays for hosts without MCP Apps.
 
 `day_trips` takes `city` (a name, id or alias, resolved like any city name; a name not in the
 dataset is an error with close matches) and optional `maxHours`, the longest one-way train time in

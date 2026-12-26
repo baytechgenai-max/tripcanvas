@@ -5,6 +5,7 @@
 // 36 of 39 malformed cases), a string where a number belongs printed "$NaN", and nothing bounded
 // how many cards a result could ask for. `readModel` checks the shape the layouts read, with the
 // server's own limits as bounds, and says what is wrong instead.
+import type { CompareResult } from '../../../backend/src/types';
 import type { ExploreResult, SuggestTripResult, Trip } from '../../../backend/src/types';
 import type { ViewModel } from './types';
 
@@ -211,10 +212,62 @@ const suggest = obj({
   notes: opt(arr(str, 10)),
 });
 
+// Bounds follow compare_trips: two plan_trip sides (60 days, 12 cities), three tiers.
+const winner = oneOf('a', 'b', 'tie');
+const tierFigures = obj({ total: num, perPerson: num, perPersonPerDay: num });
+const compareSide = obj({
+  title: str,
+  cities: arr(str, 12),
+  days: num,
+  budget: obj({
+    tier,
+    travelers: num,
+    tiers: obj({ budget: tierFigures, mid: tierFigures, luxury: tierFigures }),
+    chosen: tierFigures,
+  }),
+  travel: obj({
+    legs: arr(obj({ from: str, to: str, mode, hours: num }), 12),
+    totalHours: num,
+    modes: arr(obj({ mode, hours: num }), 3),
+    summary: str,
+  }),
+  sights: num,
+  // Added in round 38; an older result without it still renders (the row reads "None requested").
+  mustSee: opt(arr(str, 12)),
+  firstCity: obj({
+    id: str,
+    name: str,
+    country: str,
+    bestMonths: months,
+    bestMonthsText: str,
+    avgHighC: arr(num, 12),
+    rainyDays: arr(num, 12),
+    travelMonth: opt(obj({ month: num, name: str, avgHighC: num, rainyDays: num })),
+    note: str,
+  }),
+});
+const comparison = obj({
+  kind: oneOf('comparison'),
+  a: compareSide,
+  b: compareSide,
+  differences: obj({
+    days: num,
+    sights: num,
+    travelHours: num,
+    budget: obj({ budget: tierFigures, mid: tierFigures, luxury: tierFigures }),
+    cheaperPerDay: winner,
+    cheaperTotal: winner,
+    moreTravel: winner,
+    moreSights: winner,
+    longer: winner,
+  }),
+});
+
 /**
  * What a tool result asks the view to show: a model the layouts can render, `undefined` for a
- * result that is not a trip, an explore list or a suggest list (nothing to draw), or `{ error }`
- * naming the first field that does not fit, for a result that claims to be one but is malformed.
+ * result that is not a trip, an explore list, a suggest list or a comparison (nothing to draw), or
+ * `{ error }` naming the first field that does not fit, for a result that claims to be one but is
+ * malformed.
  */
 export function readModel(data: unknown): ViewModel | { error: string } | undefined {
   const kind = typeof data === 'object' && data !== null ? (data as { kind?: unknown }).kind : undefined;
@@ -229,6 +282,10 @@ export function readModel(data: unknown): ViewModel | { error: string } | undefi
   if (kind === 'suggest') {
     const bad = suggest(data, 'suggest');
     return bad ? { error: bad } : { kind: 'suggest', suggest: data as SuggestTripResult };
+  }
+  if (kind === 'comparison') {
+    const bad = comparison(data, 'comparison');
+    return bad ? { error: bad } : { kind: 'comparison', comparison: data as CompareResult };
   }
   return undefined;
 }

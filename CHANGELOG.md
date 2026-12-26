@@ -68,11 +68,15 @@ First version.
 - `compare_trips`: two trip options side by side. Takes `a` and `b`, both `plan_trip` requests
   (both required, same arguments), plans each with the same engine and returns, per side: cities
   in order, days, all three budget tiers (total and per person), inter-city travel by mode and
-  hours, the number of sights and a short best-month/climate note for the first city. The text is
+  hours, the number of sights, the must-see sights the request listed (`mustSee`, names, in
+  planning order; empty when none were asked for) and a short best-month/climate note for the first
+  city. The text is
   a compact table (A, B, A minus B) with the headline differences: cheaper per person per day and
   in total at the mid tier, more inter-city travel time, more sights, longer trip. Plan errors name
-  the side that failed (`Trip A:` or `Trip B:`), and validation errors point at `a` or `b`. Text
-  only, read-only and closed-world; `structuredContent` carries the same figures plus `dataQuality`.
+  the side that failed (`Trip A:` or `Trip B:`), and validation errors point at `a` or `b`.
+  Read-only and closed-world, with the view attached (`_meta.ui`); the plain-text table stays for
+  hosts without MCP Apps, and `structuredContent` carries the same figures plus `dataQuality` and
+  `mustSee`.
 - `day_trips`: "what can I do as a day trip from Florence?" Takes `city` (a name, id or alias) and
   optional `maxHours`, the longest one-way train time in hours (0.5 to 6; default 2). Uses the
   same rail graph as `explore_destinations` reach mode and lists every covered city reachable
@@ -333,6 +337,22 @@ First version.
 
 ### View
 
+- `compare_trips` results render as a side-by-side comparison table in every layout: `h1` "Trip
+  comparison", the A-minus-B note and the layout picker, then `table.cmp-table` with a row per
+  figure — trip titles, cities, days, sights, inter-city travel hours (with the leg summary),
+  total and per-person cost for the budget, mid and luxury tiers, first-city best months and the
+  must-see sights requested — showing Trip A, Trip B and the signed difference (A minus B). The
+  differences are highlighted: a non-zero difference cell is marked `.cmp-different` and a tie
+  `.cmp-same`, and the cheaper side of each price row carries `.cmp-lower` and a **Lower** tag in
+  words. Under the table the headline differences (`ul.cmp-verdicts`, the same wording as the
+  plain-text table) and the first cities' climate notes. `ui/compare.ts` holds the rows, the
+  headline, the formatters and the shared table/verdict builders; `readModel` gates the comparison
+  shape (`kind: 'comparison'`, both sides, the differences; `mustSee` optional so an older result
+  still renders, reading `None requested`). A malformed comparison is named and not rendered, and
+  the table on screen stays. The demo page gains a `#compare` button ("Compare two trips": the
+  form's trip against the same cities two days fewer on the budget tier), the in-page server loads
+  both sides' data chunks, and `npm run web:check` exercises the table, the highlighted
+  differences and a malformed comparison ignored.
 - `suggest_trip` results render as destination cards in every layout, reusing the explore-card
   pattern: `h1` "Where to go in <Month>", the query line, any notes, and one card per destination
   (`id="s-<id>"`, pinned on the globe and turning it on hover and keyboard focus) with the name and

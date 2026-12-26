@@ -40,6 +40,9 @@
 // and check in the diff that nothing live leaked in. Refreshed again for round 35's CSV export
 // format: only the export_trip description and its format enum changed, no answer did. Refreshed
 // for round 37: only the suggest_trip tool gained its view pointer (_meta.ui), no answer did.
+// Refreshed for round 38: only compare_trips gained its view pointer (_meta.ui) and its
+// description names the must-see sights and the view; no recorded answer changed (the snapshot's
+// calls do not include compare_trips).
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

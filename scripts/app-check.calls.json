@@ -1,5 +1,6 @@
 {
   "plan_trip": { "destinations": ["Lisbon", "Porto"], "days": 5, "month": 5, "interests": ["food", "history"] },
   "explore_destinations": { "month": 10, "interests": ["food"] },
-  "suggest_trip": { "month": 10, "days": 7, "travellers": 2, "budget": 2500, "interests": ["food"] }
+  "suggest_trip": { "month": 10, "days": 7, "travellers": 2, "budget": 2500, "interests": ["food"] },
+  "compare_trips": { "a": { "destinations": ["Tokyo", "Kyoto"], "days": 6, "month": 4, "mustSee": ["Fushimi Inari Taisha"] }, "b": { "destinations": ["Lisbon", "Porto"], "days": 5, "month": 5, "travellers": 3, "budgetUSD": 2500 } }
 }

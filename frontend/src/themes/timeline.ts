@@ -3,18 +3,20 @@ import type { Child } from '../ui/dom';
 import { exploreSubtitle, reachLine } from '../ui/legs';
 import { liveCard } from '../ui/live';
 import { dayDrag, dayMover, stopDrag, stopMover } from '../ui/reorder';
+import { COMPARE_SUBTITLE, compareClimates, compareHeadline, compareRows, compareTable, compareVerdicts } from '../ui/compare';
 import { budgetFitText, sightsLine, suggestPlanArgs, suggestSubtitle } from '../ui/suggest';
 import type { Theme, ThemeActions, ViewModel } from '../ui/types';
 import './timeline.css';
 
-// The trip, explore and suggest shapes come from the view model itself, so this theme depends on
-// no module beyond ../ui/dom, ../ui/legs, ../ui/live, ../ui/types, ../ui/reorder, ../ui/suggest and
-// its own stylesheet.
+// The trip, explore, suggest and comparison shapes come from the view model itself, so this theme
+// depends on no module beyond ../ui/dom, ../ui/legs, ../ui/live, ../ui/types, ../ui/reorder,
+// ../ui/compare, ../ui/suggest and its own stylesheet.
 type Trip = Extract<ViewModel, { kind: 'trip' }>['trip'];
 type ExploreResult = Extract<ViewModel, { kind: 'explore' }>['explore'];
 type ExploreItem = ExploreResult['results'][number];
 type SuggestResult = Extract<ViewModel, { kind: 'suggest' }>['suggest'];
 type SuggestItem = SuggestResult['destinations'][number];
+type CompareResult = Extract<ViewModel, { kind: 'comparison' }>['comparison'];
 type DayPlan = Trip['days'][number];
 type BudgetTier = Trip['budget']['tier'];
 type Pace = Trip['pace'];
@@ -454,6 +456,32 @@ function buildSuggest(s: SuggestResult, actions: ThemeActions): Child[] {
   return nodes;
 }
 
+// ---------- compare ----------
+
+/** A compare_trips result as one timeline card: the side-by-side table, the headline differences, the climate notes. */
+function buildCompare(r: CompareResult, actions: ThemeActions): Child[] {
+  return [
+    h('h1', {}, 'Trip comparison'),
+    h('p', { class: 'sub' }, COMPARE_SUBTITLE),
+    h(
+      'div',
+      { class: 'tl-head tl-head-static' },
+      h('div', { class: 'tl-pickrow' }, h('span', { class: 'tl-kicker' }, 'Side by side'), themePicker(actions)),
+    ),
+    h(
+      'div',
+      { class: 'tl' },
+      h(
+        'section',
+        { class: 'day tl-day tl-x cmp', id: 'compare' },
+        h('div', { class: 'tl-marker', 'aria-hidden': 'true' }, h('span', { class: 'n' }, 'vs')),
+        h('div', { class: 'tl-body' }, compareTable(compareRows(r)), compareVerdicts(compareHeadline(r)), compareClimates(r)),
+      ),
+    ),
+    h('p', { class: 'foot' }, DISCLAIMER),
+  ];
+}
+
 export const timelineTheme: Theme = {
   id: 'timeline',
   name: 'Timeline',
@@ -464,7 +492,9 @@ export const timelineTheme: Theme = {
         ? buildTrip(model.trip, actions, container)
         : model.kind === 'explore'
           ? buildExplore(model.explore, actions)
-          : buildSuggest(model.suggest, actions);
+          : model.kind === 'suggest'
+            ? buildSuggest(model.suggest, actions)
+            : buildCompare(model.comparison, actions);
     container.replaceChildren(...nodes.filter((n): n is Node => n instanceof Node));
   },
 };

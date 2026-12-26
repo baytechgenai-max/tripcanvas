@@ -1,10 +1,12 @@
+import type { CompareResult } from '../../../backend/src/types';
 import type { ExploreResult, Leg, SuggestTripResult, Trip } from '../../../backend/src/types';
 
 /** What a theme renders. The globe and the MCP wiring stay outside every theme. */
 export type ViewModel =
   | { kind: 'trip'; trip: Trip }
   | { kind: 'explore'; explore: ExploreResult }
-  | { kind: 'suggest'; suggest: SuggestTripResult };
+  | { kind: 'suggest'; suggest: SuggestTripResult }
+  | { kind: 'comparison'; comparison: CompareResult };
 
 /**
  * The text for one journey between cities, the same in every layout. A layout shows `chip` on the

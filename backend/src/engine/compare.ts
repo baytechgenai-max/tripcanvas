@@ -1,18 +1,18 @@
 // Trip comparison (round 31): two `plan_trip` requests side by side. Each side is planned by the
 // same engine and dataset, so every figure reported here is the figure `plan_trip` gives for that
 // request: cities in the order planned, days, the three budget tiers (total and per person), the
-// inter-city legs (mode and hours), the number of planned sights and the first city's climate.
+// inter-city legs (mode and hours), the number of planned sights, the must-see sights the request
+// listed (names) and the first city's climate.
 // Differences are always A minus B, so a negative budget difference means A is cheaper.
 import { allDestinations } from '../data.js';
 import type { BudgetTier, Destination, LegMode, Trip } from '../types.js';
+import type { CompareResult, CompareSide, CompareSideKey, CompareTierFigures, CompareWinner } from '../types.js';
+export type { CompareFirstCity, CompareLeg, CompareResult, CompareSide, CompareSideKey, CompareTierFigures, CompareTravelMonth, CompareWinner } from '../types.js';
 import { round } from './geo.js';
 import { PlanError, planTrip, type PlanInput } from './planner.js';
 import { DISCLAIMER } from './provenance.js';
 import { monthName, weatherFor } from './search.js';
 
-export type CompareSideKey = 'a' | 'b';
-/** Which side wins a headline comparison; 'tie' when the two figures are equal. */
-export type CompareWinner = CompareSideKey | 'tie';
 export const COMPARE_TIERS: readonly BudgetTier[] = ['budget', 'mid', 'luxury'];
 
 /** A trip that could not be planned, naming the side (A or B) that failed. */
@@ -23,85 +23,6 @@ export class CompareError extends PlanError {
     this.name = 'CompareError';
     this.side = side;
   }
-}
-
-/** One budget tier for the trip's party: the group total and the split per person. */
-export interface CompareTierFigures {
-  total: number;
-  perPerson: number;
-  perPersonPerDay: number;
-}
-
-export interface CompareLeg {
-  from: string;
-  to: string;
-  mode: LegMode;
-  hours: number;
-}
-
-export interface CompareTravelMonth {
-  month: number;
-  name: string;
-  avgHighC: number;
-  rainyDays: number;
-}
-
-export interface CompareFirstCity {
-  id: string;
-  name: string;
-  country: string;
-  bestMonths: number[];
-  bestMonthsText: string;
-  avgHighC: number[];
-  rainyDays: number[];
-  travelMonth?: CompareTravelMonth;
-  /** Short best-month/climate sentence, the same one the text table shows. */
-  note: string;
-}
-
-export interface CompareSide {
-  title: string;
-  cities: string[];
-  days: number;
-  budget: {
-    /** The tier the plan chose (style, budgetUSD, or mid). */
-    tier: BudgetTier;
-    /** Party size the figures are priced for. */
-    travelers: number;
-    tiers: Record<BudgetTier, CompareTierFigures>;
-    /** The chosen tier's figures, the same as plan_trip's budget.total/perPerson/perPersonPerDay. */
-    chosen: CompareTierFigures;
-  };
-  travel: {
-    legs: CompareLeg[];
-    /** Sum of the legs' hours, one decimal. */
-    totalHours: number;
-    /** Hours by mode, in the order the modes first appear. */
-    modes: Array<{ mode: LegMode; hours: number }>;
-    summary: string;
-  };
-  sights: number;
-  firstCity: CompareFirstCity;
-}
-
-export interface CompareResult {
-  kind: 'comparison';
-  a: CompareSide;
-  b: CompareSide;
-  /** Every figure is A minus B. */
-  differences: {
-    days: number;
-    sights: number;
-    travelHours: number;
-    budget: Record<BudgetTier, CompareTierFigures>;
-    /** Same named tier on both sides (mid): lower is cheaper. */
-    cheaperPerDay: CompareWinner;
-    cheaperTotal: CompareWinner;
-    /** More inter-city hours. */
-    moreTravel: CompareWinner;
-    moreSights: CompareWinner;
-    longer: CompareWinner;
-  };
 }
 
 const winner = (a: number, b: number): CompareWinner => (a < b ? 'a' : a > b ? 'b' : 'tie');
@@ -181,6 +102,7 @@ function compareSide(t: Trip, dests: readonly Destination[]): CompareSide {
     budget: { tier: t.budget.tier, travelers, tiers, chosen },
     travel: travelFacts(t),
     sights: t.totals.stops,
+    mustSee: [...new Set(t.days.flatMap((d) => d.stops).filter((s) => s.mustSee).map((s) => s.name))],
     firstCity: firstCityFacts(t, dests),
   };
 }

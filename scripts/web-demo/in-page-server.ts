@@ -49,15 +49,23 @@ const connected = loadIndex().then(() => Promise.all([createServer().connect(ser
 
 const strings = (v: unknown): string[] => (typeof v === 'string' ? [v] : []);
 
-/** The cities a plan_trip / export_trip / get_destination request names, as far as the engine's own resolver can tell from the index. */
+/** City queries in one plan_trip-shaped request (also one side of compare_trips). */
+function planQueries(args: Json): string[] {
+  const queries: string[] = [];
+  const d = args.destinations;
+  if (typeof d === 'string') queries.push(d, ...d.split(/\s*(?:,|;|&|\band\b)\s*/i));
+  else if (Array.isArray(d)) for (const x of d.slice(0, 40)) queries.push(...strings(x), ...strings((x as Json | null)?.query));
+  if (Array.isArray(args.order)) for (const o of args.order.slice(0, 40)) queries.push(...strings((o as Json | null)?.city));
+  return queries;
+}
+
+/** The cities a plan_trip / export_trip / compare_trips / get_destination request names, as far as the engine's own resolver can tell from the index. */
 function named(name: string, args: Json): string[] {
   const queries: string[] = [];
+  const sides: Json[] = name === 'compare_trips' ? [args.a, args.b].filter((x): x is Json => Boolean(x) && typeof x === 'object') : [args];
   if (name === 'get_destination') queries.push(...strings(args.name));
-  else if (name === 'plan_trip' || name === 'export_trip') {
-    const d = args.destinations;
-    if (typeof d === 'string') queries.push(d, ...d.split(/\s*(?:,|;|&|\band\b)\s*/i));
-    else if (Array.isArray(d)) for (const x of d.slice(0, 40)) queries.push(...strings(x), ...strings((x as Json | null)?.query));
-    if (Array.isArray(args.order)) for (const o of args.order.slice(0, 40)) queries.push(...strings((o as Json | null)?.city));
+  else if (name === 'plan_trip' || name === 'export_trip' || name === 'compare_trips') {
+    for (const side of sides) queries.push(...planQueries(side));
   }
   const dests = allDestinations();
   const ids = new Set<string>();
@@ -67,8 +75,9 @@ function named(name: string, args: Json): string[] {
     if (r.via === 'country') for (const n of r.suggestions) for (const d of dests) if (d.name === n) ids.add(d.id);
   }
   // A sight id starts with its city's id: the planner checks `excludePois` against every sight of the cities that could own them.
-  if (Array.isArray(args.excludePois)) {
-    for (const s of args.excludePois.slice(0, 500)) for (const id of cityIds()) if (typeof s === 'string' && s.startsWith(`${id}-`)) ids.add(id);
+  for (const side of sides) {
+    if (!Array.isArray(side.excludePois)) continue;
+    for (const s of side.excludePois.slice(0, 500)) for (const id of cityIds()) if (typeof s === 'string' && s.startsWith(`${id}-`)) ids.add(id);
   }
   return [...ids];
 }

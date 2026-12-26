@@ -9,7 +9,7 @@ import { InMemoryTransport } from '@modelcontextprotocol/server';
 import { allDestinations } from '../src/data.js';
 import { COMPARE_TIERS, CompareError, compareSummary, compareTrips, type CompareResult } from '../src/engine/compare.js';
 import { PlanError, planTrip, type PlanInput } from '../src/engine/planner.js';
-import { createServer } from '../src/server.js';
+import { createServer, VIEW_URI } from '../src/server.js';
 
 async function connect() {
   const server = createServer();
@@ -28,18 +28,42 @@ type ToolResult = {
 const A: PlanInput = { destinations: ['Tokyo', 'Kyoto'], days: 6, startDate: '2027-04-12', interests: ['food'] };
 const B: PlanInput = { destinations: ['Lisbon', 'Porto'], days: 5, month: 5, travellers: 3, budgetUSD: 2500 };
 
-test('compare_trips lists the tool as read-only, closed-world and text only', async () => {
+test('compare_trips lists the tool as read-only, closed-world and attached to the view', async () => {
   const { client, close } = await connect();
   try {
     const tool = (await client.listTools()).tools.find((t) => t.name === 'compare_trips');
     assert.ok(tool, 'compare_trips is registered');
     assert.equal(tool.annotations?.readOnlyHint, true);
     assert.equal(tool.annotations?.openWorldHint, false);
-    assert.equal(tool._meta?.ui, undefined, 'compare_trips has no view');
+    assert.deepEqual(tool._meta?.ui, { resourceUri: VIEW_URI }, 'compare_trips shows its results in the view (round 38)');
     const props = tool.inputSchema.properties as Record<string, { required?: string[] }>;
     assert.deepEqual(Object.keys(props).sort(), ['a', 'b']);
     assert.deepEqual([...(tool.inputSchema.required ?? [])].sort(), ['a', 'b'], 'both requests are required');
     assert.deepEqual([...(props.a.required ?? [])], ['destinations'], 'each side has the plan_trip shape');
+  } finally {
+    await close();
+  }
+});
+
+test('each side carries the must-see sights the request listed, in planning order (round 38)', async () => {
+  const { client, close } = await connect();
+  try {
+    const withMust: PlanInput = { ...A, mustSee: ['Fushimi Inari Taisha', 'Senso-ji Temple'] };
+    const withMustB: PlanInput = { ...B, mustSee: ['Belem Tower'] };
+    const res = (await client.callTool({ name: 'compare_trips', arguments: { a: withMust, b: withMustB } })) as ToolResult;
+    assert.ok(!res.isError, res.content[0].text);
+    const sc = res.structuredContent!;
+    const ta = planTrip(withMust);
+    const tb = planTrip(withMustB);
+    const ordered = (t: ReturnType<typeof planTrip>) => [...new Set(t.days.flatMap((d) => d.stops).filter((s) => s.mustSee).map((s) => s.name))];
+    assert.deepEqual(sc.a.mustSee, ordered(ta));
+    assert.deepEqual(sc.b.mustSee, ordered(tb));
+    assert.ok(sc.a.mustSee.includes('Fushimi Inari Taisha') && sc.a.mustSee.includes('Senso-ji Temple'), JSON.stringify(sc.a.mustSee));
+    assert.deepEqual(sc.b.mustSee, ['Belem Tower']);
+    // Without mustSee in the request the field is still there, empty (additive, backward compatible).
+    const plain = ((await client.callTool({ name: 'compare_trips', arguments: { a: A, b: B } })) as ToolResult).structuredContent!;
+    assert.deepEqual(plain.a.mustSee, []);
+    assert.deepEqual(plain.b.mustSee, []);
   } finally {
     await close();
   }

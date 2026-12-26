@@ -3,7 +3,8 @@
 //   1. the leak scan (no local paths, secrets, source maps or personal identifiers) and size budgets;
 //   2. the folder served as static files with its own _headers (so the CSP is enforced), opened in
 //      headless Chrome: the MCP server in the page lists its fourteen tools, the starter trip renders in
-//      the real view, the presets, Explore, Suggest (cards, a card's plan button and a refused call)
+//      the real view, the presets, Explore, Suggest (cards, a card's plan button and a refused call),
+//      Compare (the side-by-side table, highlighted differences, a malformed result ignored)
 //      and a typed trip work, a switch inside the view re-plans
 //      through the in-page server and updates the model's context, and nothing at all is fetched
 //      from anywhere but the page's own folder (no CSP violations, no page errors); a share link
@@ -272,6 +273,64 @@ try {
     await page.waitForFunction(() => /adjusted the plan/.test(document.getElementById('context-text').textContent));
     assert.equal(new Set(chunkRequests).size, chunkRequests.length, `no chunk should be fetched twice after suggest, got ${chunkRequests.join(', ')}`);
     console.log(`suggest: ${count} cards; "${ctaLabel}" refused -> list stays; planned "${await h1()}" from card ${destId}`);
+  }
+
+  // Compare: two trips side by side. The #compare button asks for the form's trip (A) and the same
+  // cities two days fewer on the budget tier (B); the view draws the comparison table (both sides,
+  // the three tiers, travel hours, best months, must-see sights) with the differences highlighted,
+  // and a malformed comparison sent by the host is ignored (toast, table stays).
+  {
+    await page.fill('#dest', 'Tokyo, Kyoto');
+    await page.fill('#start', '2027-04-05');
+    await page.fill('#days', '7');
+    await page.fill('#trav', '2');
+    await page.fill('#budget', '4000');
+    await page.fill('#int', 'food');
+    await page.click('#compare');
+    await titled(/^Trip comparison$/);
+    await notBusy();
+    // What the model sees: the compare_trips table of the request the button composed.
+    await page.waitForFunction(() => /^compare_trips: text [\d.]+ kB, structuredContent [\d.]+ kB/.test(document.getElementById('model-meta').textContent));
+    const compareText = await page.textContent('#model-text');
+    assert.match(compareText, /^Trip comparison \(A = 7 days in Tokyo & Kyoto; B = 5 days in Tokyo & Kyoto\)\. Differences are A minus B\./);
+    const compareTable = view.locator('table.cmp-table');
+    assert.equal(await compareTable.count(), 1, 'the comparison table renders');
+    const row = (key) => view.locator(`table.cmp-table tr[data-row="${key}"]`);
+    const cell = async (key, cls) => ((await row(key).locator(`td.${cls}`).textContent()) ?? '').replace(/\s*Lower\s*$/, '').replace(/\s+/g, ' ').trim();
+    const cols = await compareTable.locator('thead th').allTextContents();
+    assert.deepEqual(cols.map((c) => c.trim()), ['Measure', 'Trip A', 'Trip B', 'A minus B']);
+    assert.equal(await cell('cities', 'cmp-a'), 'Tokyo, Kyoto', 'Trip A names its cities');
+    assert.equal(await cell('cities', 'cmp-b'), 'Tokyo, Kyoto', 'Trip B names its cities');
+    assert.equal(await cell('days', 'cmp-a'), '7');
+    assert.equal(await cell('days', 'cmp-b'), '5');
+    assert.equal(await cell('days', 'cmp-diff'), '+2', 'the day difference is A minus B');
+    assert.equal(await row('days').locator('td.cmp-diff.cmp-different').count(), 1);
+    for (const key of ['budget-total', 'budget-per-person', 'mid-total', 'mid-per-person', 'luxury-total', 'luxury-per-person']) {
+      for (const side of ['cmp-a', 'cmp-b', 'cmp-diff']) assert.match(await cell(key, side), /^[+-]?\$[\d,]+/, `${key} ${side} shows a dollar figure`);
+    }
+    const midA = await cell('mid-total', 'cmp-a');
+    const midB = await cell('mid-total', 'cmp-b');
+    assert.notEqual(midA, midB, 'the two mid totals differ');
+    const midDiff = await cell('mid-total', 'cmp-diff');
+    const cheaper = (v) => Number(v.replace(/[$,]/g, ''));
+    assert.equal(midDiff, cheaper(midA) < cheaper(midB) ? `-$${(cheaper(midB) - cheaper(midA)).toLocaleString('en-US')}` : `+$${(cheaper(midA) - cheaper(midB)).toLocaleString('en-US')}`);
+    assert.equal(await row('mid-total').locator('td.cmp-lower .cmp-tag').textContent(), 'Lower', 'the cheaper side is tagged Lower');
+    assert.equal(await row('mid-total').locator('td.cmp-lower').count(), 1);
+    assert.match(await cell('travel', 'cmp-a'), /^\d+(\.\d+)? h/, 'travel hours are shown');
+    assert.match(await cell('best-months', 'cmp-a'), /^Tokyo: /);
+    assert.match(await cell('best-months', 'cmp-b'), /^Tokyo: /);
+    assert.equal(await cell('must-see', 'cmp-a'), 'None requested');
+    assert.equal(await cell('must-see', 'cmp-b'), 'None requested');
+    const verdicts = await view.locator('ul.cmp-verdicts li').allTextContents();
+    assert.equal(verdicts.length, 5, 'five headline differences');
+    assert.ok(verdicts.some((v) => /^Cheaper per person per day \(mid tier\): /.test(v)) && verdicts.some((v) => /^Cheaper in total \(mid tier\): /.test(v)));
+    // A malformed comparison from the host is ignored: the toast says so and the table stays.
+    await page.evaluate(() => window.host.result({ kind: 'comparison', a: { title: 'Broken' }, b: null, differences: {} }));
+    await view.waitForFunction(() => /could not be shown/.test(document.querySelector('.toast.show')?.textContent ?? ''));
+    await notBusy();
+    assert.equal(await h1(), 'Trip comparison', 'the table stays after a malformed comparison');
+    assert.equal(await view.locator('table.cmp-table tr[data-row]').count(), 13, 'all rows are still there');
+    console.log(`compare: mid total ${midA} vs ${midB} (${midDiff}); cheaper per day and total shown; malformed comparison ignored`);
   }
 
   // A request the schema refuses comes back as an error the page and the view both show.

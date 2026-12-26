@@ -1,3 +1,4 @@
+import { COMPARE_SUBTITLE, compareClimates, compareHeadline, compareRows, compareTable, compareVerdicts } from '../ui/compare';
 import { DISCLAIMER, exportButtons, fmtDate, h, MAX_DAYS, money, monthName, partyNote, price, segmented, showOnGlobe, themePicker } from '../ui/dom';
 import type { Child } from '../ui/dom';
 import { exploreSubtitle, reachLine } from '../ui/legs';
@@ -10,11 +11,12 @@ import './compact.css';
 // Compact: a one-screen summary for small inline frames. The trip reads as a list of one-line
 // days whose details open on demand, the controls sit on one scrolling row, and explore and
 // suggest cards are short enough to show several at once. Like Timeline, it depends only on
-// ../ui/dom, ../ui/legs, ../ui/live, ../ui/types, ../ui/reorder, ../ui/suggest and its own
-// stylesheet, which carries the whole look (nothing is inherited).
+// ../ui/dom, ../ui/legs, ../ui/live, ../ui/types, ../ui/reorder, ../ui/compare, ../ui/suggest and
+// its own stylesheet, which carries the whole look (nothing is inherited).
 type Trip = Extract<ViewModel, { kind: 'trip' }>['trip'];
 type ExploreResult = Extract<ViewModel, { kind: 'explore' }>['explore'];
 type SuggestResult = Extract<ViewModel, { kind: 'suggest' }>['suggest'];
+type CompareResult = Extract<ViewModel, { kind: 'comparison' }>['comparison'];
 type DayPlan = Trip['days'][number];
 type BudgetTier = Trip['budget']['tier'];
 type Pace = Trip['pace'];
@@ -413,6 +415,22 @@ function renderSuggest(container: HTMLElement, s: SuggestResult, actions: ThemeA
   );
 }
 
+// ---------- compare ----------
+
+/** A compare_trips result: a compact card holding the side-by-side table, the differences and the climate notes. */
+function renderCompare(container: HTMLElement, r: CompareResult, actions: ThemeActions): void {
+  container.replaceChildren(
+    h('div', { class: 'cp-top' }, h('h1', {}, 'Trip comparison'), themePicker(actions)),
+    h('p', { class: 'sub' }, COMPARE_SUBTITLE),
+    h(
+      'div',
+      { class: 'cp-grid' },
+      h('section', { class: 'day cp-card cmp' }, compareTable(compareRows(r)), compareVerdicts(compareHeadline(r)), compareClimates(r)),
+    ),
+    h('p', { class: 'foot' }, DISCLAIMER),
+  );
+}
+
 /** A one-screen summary for small inline frames: one-line days that open on demand. */
 export const compactTheme: Theme = {
   id: 'compact',
@@ -421,6 +439,7 @@ export const compactTheme: Theme = {
   render(container, model, actions) {
     if (model.kind === 'trip') renderTrip(container, model.trip, actions);
     else if (model.kind === 'explore') renderExplore(container, model.explore, actions);
-    else renderSuggest(container, model.suggest, actions);
+    else if (model.kind === 'suggest') renderSuggest(container, model.suggest, actions);
+    else renderCompare(container, model.comparison, actions);
   },
 };

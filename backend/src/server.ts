@@ -527,17 +527,19 @@ export function createServer(options: ServerOptions = {}): McpServer {
     }),
   );
 
-  server.registerTool(
+  registerAppTool(
+    server,
     'compare_trips',
     {
       title: 'Compare two trips',
       description:
-        'Compare two trip options side by side, without choosing for the user. Takes two plan_trip requests as a and b and plans both with the same engine. For each: cities in order, days, all three budget tiers (total and per person), inter-city travel by mode and hours, the number of sights and a short best-month/climate note for the first city. Returns a compact text table with the differences (A minus B) and which is cheaper per day, cheaper in total, has more travel time and more sights. If one request cannot be planned the error names that side (Trip A or Trip B).',
+        'Compare two trip options side by side, without choosing for the user, shown as a comparison table in the interactive view. Takes two plan_trip requests as a and b and plans both with the same engine. For each: cities in order, days, all three budget tiers (total and per person), inter-city travel by mode and hours, the number of sights, the must-see sights the request listed and a short best-month/climate note for the first city. Returns a compact text table with the differences (A minus B) and which is cheaper per day, cheaper in total, has more travel time and more sights. If one request cannot be planned the error names that side (Trip A or Trip B).',
       inputSchema: z.object({
         a: planInput.describe('Trip A: the same arguments as plan_trip.'),
         b: planInput.describe('Trip B: the same arguments as plan_trip.'),
       }),
       annotations: { readOnlyHint: true, openWorldHint: false },
+      _meta: { ui: { resourceUri: VIEW_URI } },
     },
     guarded(({ a, b }: { a: z.infer<typeof planInput>; b: z.infer<typeof planInput> }) => {
       const comparison = compareTrips(a, b);

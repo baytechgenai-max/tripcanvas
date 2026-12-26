@@ -86,6 +86,7 @@ if (embedded) panel.setAttribute('aria-busy', 'true');
 
 /** Names what the model asked for, from the tool's arguments, while the result is on its way. */
 function describeInput(args: Record<string, unknown> | undefined): string {
+  if (args && typeof args.a === 'object' && args.a && typeof args.b === 'object' && args.b) return 'Comparing two trips…';
   const list = Array.isArray(args?.destinations) ? (args.destinations as unknown[]) : [];
   const names = list
     .map((d) => (typeof d === 'string' ? d : typeof d === 'object' && d && 'query' in d ? String((d as { query: unknown }).query) : ''))
@@ -467,21 +468,26 @@ function paint(): void {
       scrollTo(`x-${r.results[i].id}`);
       if (source === 'key') globeStatus.textContent = `${r.results[i].name}, ${i + 1} of ${r.results.length}`;
     };
-  } else {
+  } else if (current.kind === 'suggest') {
     const s = current.suggest;
     globe.set(s.destinations.map((d) => ({ lat: d.lat, lon: d.lon, label: d.name })), false);
     globe.onpick = (i, source) => {
       scrollTo(`s-${s.destinations[i].id}`);
       if (source === 'key') globeStatus.textContent = `${s.destinations[i].name}, ${i + 1} of ${s.destinations.length}`;
     };
+  } else {
+    // A comparison carries no coordinates, so the globe rests with no pins.
+    globe.set([], false);
+    globe.onpick = () => {};
   }
   renderPanel();
 }
 
 /**
- * Show a tool result. Anything but a trip, an explore list or a suggest list is ignored; a
- * malformed one (see `readModel`) keeps what is on screen and says so, rather than throwing inside
- * a layout and leaving the placeholder spinning. Returns whether the result is now on screen.
+ * Show a tool result. Anything but a trip, an explore list, a suggest list or a comparison is
+ * ignored; a malformed one (see `readModel`) keeps what is on screen and says so, rather than
+ * throwing inside a layout and leaving the placeholder spinning. Returns whether the result is now
+ * on screen.
  */
 function render(data: unknown): boolean {
   const model = readModel(data);

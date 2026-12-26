@@ -61,7 +61,8 @@ change as `rail-<layout>-<scheme>-<width>-via.png`. Copy:
 type ViewModel =
   | { kind: 'trip'; trip: Trip }
   | { kind: 'explore'; explore: ExploreResult }
-  | { kind: 'suggest'; suggest: SuggestTripResult };
+  | { kind: 'suggest'; suggest: SuggestTripResult }
+  | { kind: 'comparison'; comparison: CompareResult };
 
 interface Theme extends ThemeInfo {
   id: string;          // stable id, also the data-theme-id value
@@ -103,7 +104,7 @@ A theme owns nothing else in the document.
 Themes never call the server, the globe or the MCP client directly, and never use `innerHTML`; all
 user-facing text is set as text nodes. A theme can trust the model's shape: `main.ts` hands it only
 results that pass `readModel` (`frontend/src/ui/model.ts`: every field a layout reads, finite
-numbers, known enum values, at most 60 days, 12 cities, 24 explore results, 5 suggestions and 2 000 characters per text). A field a new theme starts to read belongs in that check; `frontend/test/hostile-model.test.mjs`
+numbers, known enum values, at most 60 days, 12 cities, 24 explore results, 5 suggestions, a comparison of two trips and 2 000 characters per text). A field a new theme starts to read belongs in that check; `frontend/test/hostile-model.test.mjs`
 renders seeded malformed and markup-laden results in every registered theme.
 
 ## Which theme loads (`frontend/src/ui/config.ts`)
@@ -417,10 +418,38 @@ they are in the DOM and day headings stay outside `<summary>`, where they keep t
   interests, style: 'mid' }` plus `budgetUSD` when the suggest call had a budget.
 - Footer disclaimer. With no destinations there are no cards; the server's note explains why.
 
+**Compare view** (`compare_trips`)
+
+- `h1` `Trip comparison`; `p.sub` `Differences are A minus B; a negative budget means A is
+  cheaper.` (`COMPARE_SUBTITLE` in `ui/compare.ts`).
+- `themePicker(actions)` (Classic: in a `.controls` row; Timeline: in the `tl-head` pickrow with a
+  `Side by side` kicker; Compact: in `cp-top`). A comparison has no server actions, so no buttons.
+- One `section.day.cmp` (Timeline: `tl-day tl-x` inside `.tl`, with a `vs` marker and
+  `id="compare"`; Compact: `cp-card cmp`) holding the shared pieces from `ui/compare.ts`:
+  - `table.cmp-table` with a `caption.sr-only` and a `thead` row of `th[scope="col"]`:
+    `Measure` (inside `.sr-only`), `Trip A`, `Trip B`, `A minus B`. One `tr[data-row="<key>"]` per
+    figure: `trip`, `cities`, `days`, `sights`, `travel` (both `totalHours`, the leg summary as a
+    `small.cmp-note` under each), `budget-total` / `budget-per-person`, `mid-total` /
+    `mid-per-person`, `luxury-total` / `luxury-per-person`, `best-months` (`<First city>: <best
+    months>`) and `must-see` (the names the request listed, or `None requested`). Each row has
+    `th[scope="row"]` with the label and three `td.cmp-val` cells: `.cmp-a`, `.cmp-b`, and
+    `.cmp-diff` showing the signed A minus B (`+2`, `-$380`, `-0.7 h`, `0`/`$0`/`0 h` for a tie, `—`
+    for a text row). A non-zero difference carries `.cmp-different`, a zero one `.cmp-same`; on
+    each price row the lower side carries `.cmp-lower` and a `span.cmp-tag` reading `Lower`, and a
+    tie marks neither.
+  - `ul.cmp-verdicts` (`aria-label="Differences"`): the headline lines, the same wording as the
+    plain-text table (`compareHeadline()`): cheaper per person per day and in total (mid tier),
+    inter-city travel time, sights, and length when the days differ.
+  - `ul.cmp-climate`: the first-city climate note per side (`Trip A: ...`, `Trip B: ...`).
+- Footer disclaimer. With no `mustSee` in the result (an older server) both cells read
+  `None requested`. The globe rests with no pins (the result carries no coordinates).
+
 `scripts/preview.mjs` writes one preview page per sample and layout (registered in
 `scripts/themes.mjs`: `trip.html`, `trip-timeline.html`, `trip-compact.html`, etc.) plus
 `empty.html`, the view before any result. The samples are `trip` (8 days in Japan), `explore`,
-`suggest` (April, 7 days, 2 travellers, $2,500, food), `world` (40 days, 12 cities), `over` (over
+`suggest` (April, 7 days, 2 travellers, $2,500, food), `compare` (Tokyo and Kyoto, 6 days, with a
+must-see sight, against Lisbon and Porto, 5 days and 3 travellers, budget $2,500, with a must-see
+sight), `world` (40 days, 12 cities), `over` (over
 budget with one stop removed, so the red badge, the budget warning and the Undo button are scanned
 too) and `rail` (Edinburgh → Amsterdam → Paris → Madrid by train, two changes: the longest journey
 text). Open each with its `?theme=<id>`: without it, a remembered choice or the narrow-host rule

@@ -492,4 +492,89 @@ export interface CheckTripResult {
   counts: CheckCounts;
   /** In the order the text prints them: by day, then the whole-trip issues. */
   issues: CheckIssue[];
+
+// ---------- compare_trips ----------
+
+export type CompareSideKey = 'a' | 'b';
+/** Which side wins a headline comparison; 'tie' when the two figures are equal. */
+export type CompareWinner = CompareSideKey | 'tie';
+/** One budget tier for the trip's party: the group total and the split per person. */
+export interface CompareTierFigures {
+  total: number;
+  perPerson: number;
+  perPersonPerDay: number;
+}
+
+export interface CompareLeg {
+  from: string;
+  to: string;
+  mode: LegMode;
+  hours: number;
+}
+
+export interface CompareTravelMonth {
+  month: number;
+  name: string;
+  avgHighC: number;
+  rainyDays: number;
+}
+
+export interface CompareFirstCity {
+  id: string;
+  name: string;
+  country: string;
+  bestMonths: number[];
+  bestMonthsText: string;
+  avgHighC: number[];
+  rainyDays: number[];
+  travelMonth?: CompareTravelMonth;
+  /** Short best-month/climate sentence, the same one the text table shows. */
+  note: string;
+}
+
+export interface CompareSide {
+  title: string;
+  cities: string[];
+  days: number;
+  budget: {
+    /** The tier the plan chose (style, budgetUSD, or mid). */
+    tier: BudgetTier;
+    /** Party size the figures are priced for. */
+    travelers: number;
+    tiers: Record<BudgetTier, CompareTierFigures>;
+    /** The chosen tier's figures, the same as plan_trip's budget.total/perPerson/perPersonPerDay. */
+    chosen: CompareTierFigures;
+  };
+  travel: {
+    legs: CompareLeg[];
+    /** Sum of the legs' hours, one decimal. */
+    totalHours: number;
+    /** Hours by mode, in the order the modes first appear. */
+    modes: Array<{ mode: LegMode; hours: number }>;
+    summary: string;
+  };
+  sights: number;
+  /** Names of the must-see sights the request listed (round 38), in the order they are planned. */
+  mustSee: string[];
+  firstCity: CompareFirstCity;
+}
+
+export interface CompareResult {
+  kind: 'comparison';
+  a: CompareSide;
+  b: CompareSide;
+  /** Every figure is A minus B. */
+  differences: {
+    days: number;
+    sights: number;
+    travelHours: number;
+    budget: Record<BudgetTier, CompareTierFigures>;
+    /** Same named tier on both sides (mid): lower is cheaper. */
+    cheaperPerDay: CompareWinner;
+    cheaperTotal: CompareWinner;
+    /** More inter-city hours. */
+    moreTravel: CompareWinner;
+    moreSights: CompareWinner;
+    longer: CompareWinner;
+  };
 }

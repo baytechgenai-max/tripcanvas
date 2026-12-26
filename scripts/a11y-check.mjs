@@ -13,7 +13,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const axePath = join(root, 'node_modules', 'axe-core', 'axe.min.js');
 // `over` is an over-budget trip with a removed stop (badge, budget warning, Undo button);
 // `rail` has trains that change ("via London"), the longest journey text.
-const pages = ['trip', 'explore', 'suggest', 'world', 'over', 'rail'];
+const pages = ['trip', 'explore', 'suggest', 'compare', 'world', 'over', 'rail'];
 // Classic opens the plain preview page; every other layout opens its variant page (which sets the
 // theme hook) and also passes ?theme=<id>, the highest-priority way to choose a theme.
 const cases = pages.flatMap((page) =>

@@ -5,6 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { allDestinations } from '../backend/src/data.ts';
+import { compareTrips } from '../backend/src/engine/compare.ts';
 import { planTrip } from '../backend/src/engine/planner.ts';
 import { exploreDestinations } from '../backend/src/engine/search.ts';
 import { suggestTrip } from '../backend/src/engine/suggest.ts';
@@ -31,6 +32,11 @@ const samples = {
   explore: exploreDestinations({ month: 10, interests: ['food', 'history'], limit: 6 }, allDestinations()),
   // Suggest cards: a budget fit, top sights and a plan button on each destination.
   suggest: suggestTrip({ month: 4, days: 7, travellers: 2, budget: 2500, interests: ['food'] }, allDestinations()),
+  // Two trips side by side: the compare table, with a must-see sight on each side.
+  compare: compareTrips(
+    { destinations: ['Tokyo', 'Kyoto'], days: 6, startDate: '2027-04-12', interests: ['food'], mustSee: ['Fushimi Inari Taisha'] },
+    { destinations: ['Lisbon', 'Porto'], days: 5, month: 5, travellers: 3, budgetUSD: 2500, mustSee: ['Belem Tower'] },
+  ),
   // A long world trip: long title, many cities, all three transport modes.
   world: planTrip({
     destinations: ['Lisbon', 'Reykjavik', 'New York', 'Mexico City', 'Cusco', 'Rio de Janeiro', 'Cape Town', 'Dubai', 'Beijing', 'Sydney', 'Queenstown', 'Paris'],

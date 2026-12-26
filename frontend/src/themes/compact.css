@@ -471,6 +471,25 @@
   margin-top: 8px;
 }
 
+/* ---------- compare: the side-by-side table and the headline differences ---------- */
+
+.panel[data-theme-id='compact'] .cmp-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 12.5px; }
+.panel[data-theme-id='compact'] .cmp-table th,
+.panel[data-theme-id='compact'] .cmp-table td { text-align: left; vertical-align: top; padding: 4px 5px 4px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.panel[data-theme-id='compact'] .cmp-table tr:last-child > * { border-bottom: 0; }
+.panel[data-theme-id='compact'] .cmp-table thead th { font-size: 11px; color: var(--fg2); font-weight: 600; }
+.panel[data-theme-id='compact'] .cmp-table thead th:last-child { text-align: right; }
+.panel[data-theme-id='compact'] .cmp-table tbody th { font-weight: 500; color: var(--fg2); }
+.panel[data-theme-id='compact'] .cmp-table td.cmp-diff { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; background: var(--bg2); padding: 4px 5px; border-radius: 5px; }
+.panel[data-theme-id='compact'] .cmp-table td.cmp-diff.cmp-same,
+.panel[data-theme-id='compact'] .cmp-table td.cmp-diff.cmp-none { color: var(--fg2); font-weight: 400; }
+.panel[data-theme-id='compact'] .cmp-table td.cmp-lower { font-weight: 600; }
+.panel[data-theme-id='compact'] .cmp-note { display: block; font-size: 10.5px; font-weight: 400; color: var(--fg2); margin-top: 1px; }
+.panel[data-theme-id='compact'] .cmp-tag { display: inline-block; margin-top: 2px; font-size: 10.5px; font-weight: 600; padding: 0 5px; border-radius: 999px; background: var(--good); color: var(--good-ink); }
+.panel[data-theme-id='compact'] .cmp-verdicts { margin: 8px 0 0; padding-left: 16px; font-size: 12px; }
+.panel[data-theme-id='compact'] .cmp-verdicts li { margin: 2px 0; }
+.panel[data-theme-id='compact'] .cmp-climate { margin: 6px 0 0; padding: 0; list-style: none; font-size: 11.5px; color: var(--fg2); }
+
 /* ---------- print: drop the controls; closed days print their one-line digest ---------- */
 
 @media print {

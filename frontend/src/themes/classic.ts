@@ -1,4 +1,6 @@
+import type { CompareResult } from '../../../backend/src/types';
 import type { BudgetTier, ExploreResult, Pace, SuggestTripResult, Trip } from '../../../backend/src/types';
+import { COMPARE_SUBTITLE, compareClimates, compareHeadline, compareRows, compareTable, compareVerdicts } from '../ui/compare';
 import { DISCLAIMER, exportButtons, fmtDate, h, MAX_DAYS, money, monthName, partyNote, price, segmented, showOnGlobe, themePicker } from '../ui/dom';
 import type { Child } from '../ui/dom';
 import { exploreSubtitle, reachLine } from '../ui/legs';
@@ -405,6 +407,20 @@ export const classicTheme: Theme = {
   render(container, model, actions) {
     if (model.kind === 'trip') renderTrip(container, model.trip, actions);
     else if (model.kind === 'explore') renderExplore(container, model.explore, actions);
-    else renderSuggest(container, model.suggest, actions);
+    else if (model.kind === 'suggest') renderSuggest(container, model.suggest, actions);
+    else renderCompare(container, model.comparison, actions);
   },
 };
+
+// ---------- compare ----------
+
+/** A compare_trips result: the side-by-side table, the headline differences and the first-city notes. */
+function renderCompare(container: HTMLElement, r: CompareResult, actions: ThemeActions): void {
+  container.replaceChildren(
+    h('h1', {}, 'Trip comparison'),
+    h('p', { class: 'sub' }, COMPARE_SUBTITLE),
+    h('div', { class: 'controls' }, themePicker(actions)),
+    h('section', { class: 'day cmp' }, compareTable(compareRows(r)), compareVerdicts(compareHeadline(r)), compareClimates(r)),
+    h('p', { class: 'foot' }, DISCLAIMER),
+  );
+}
