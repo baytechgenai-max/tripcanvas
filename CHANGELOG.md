@@ -96,6 +96,23 @@ First version.
   carries and which places the rail graph reaches from each end) or `same-city` (a plain message,
   not an error). Every leg is a link of the rail graph with its sourced hours; nothing is
   invented. Text only, read-only and closed-world.
+- `split_costs`: split a trip cost among travellers in integer cents. Take `total` (a number or
+  text such as "$1,200.50", 0 to $10,000,000, at most two decimal places) or `categories` (1 to
+  20 `{ name?, amount }` parts whose amounts are added up), not both; `travellers` as names (a
+  list or text like "Ana, Ben and Cy") or a count (numbered Traveller 1, ...; 20 at most; names
+  must be different, case and spacing ignored when matching the maps); optional `shares` custom
+  weights by name (0 to 1,000,000 with at most six decimal places; unlisted count as 1, weight 0
+  pays nothing) and optional `paidBy` amounts by name (unlisted pay 0; they must add up to the
+  total). Each share is `floor(total × weight / sum of weights)` in integer cents (BigInt), the
+  leftover cents going to the largest fractional remainders, ties to the earlier traveller, so
+  the shares always add up to the total. `structuredContent` is `{ totalCents, totalUSD,
+  categories?, travellers: [{ name, weight, shareCents, paidCents, balanceCents, status }],
+  paymentsRecorded, transfers: [{ from, to, cents }] }` plus `dataQuality`, with `status` owes,
+  owed or settled. With `paidBy` the answer adds the settle-up transfers (largest debtor pays
+  largest creditor first, at most one fewer than travellers with a balance); without it nobody
+  has paid and `transfers` is empty. Bad amounts, duplicate names, unknown map names, all-zero
+  weights and `paidBy` that does not add up to the total are clear errors. Text only, read-only
+  and closed-world.
 - `fit_budget`: "can I do this trip for $X, and what would it take?" Takes the trip arguments of
   `plan_trip` (`destinations`, `days`, `travellers`, `pace`, `interests`, `mustSee`, `avoid`,
   `returnToStart`, `startDate`, `month`) plus a required `budgetUSD`, the target total for the

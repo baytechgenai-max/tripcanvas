@@ -379,6 +379,15 @@ rest are estimates (see [About the data](#about-the-data)).
   cap are named as left out. A tiny budget is an empty tour whose note names the quickest round
   trip and the smallest budget that works; an unknown city is an error with close matches.
 >>>>>>> bc7290c (Document walking_tour: README, examples, architecture, status and log)
+- **Split the bill.** Ask "split $1,200 among Ana, Ben and Cy; Ana paid $650" and `split_costs`
+  divides a trip cost among travellers in integer cents: one `total` or a list of named
+  `categories` that add up to it, travellers as names or a count, optional custom weights
+  (`shares`: a traveller not listed counts as 1, so `{"Ana": 2}` is a 2:1:1 split) and optional
+  who paid what (`paidBy`, which must add up to the total). Every traveller gets their share,
+  what they paid and whether they owe or are owed; with `paidBy` it adds the settle-up
+  transfers. Leftover cents go to the largest fractional remainders, ties to the earlier
+  traveller, so the shares always add up to the total.
+- **Take it with you.** Export to your calendar (.ics: one all-day event per day, with that day's sights, times and travel in the description), as Markdown, as a CSV spreadsheet (one row per stop: day, date, city, country, start and end time, sight id, name, category, mustSee; RFC 4180 quoting), or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons, by asking, or from the terminal with `plan ... --ics trip.ics` or `plan ... --csv trip.csv`. From the terminal there is also a printable page for paper or PDF: `plan ... --html trip.html`. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet. To hand someone the trip itself, `plan ... --share` prints a link with the whole request in its fragment (`view.html#t=...`, no account and no stored copy) that reopens the same days, dates, budget and interests in the view; `plan --from-share <link>` plans it again in the terminal.
 - **It thinks about time.** With a start date, days are reordered so museums are not planned on the
   day they are closed; day trips start on arrival; sunrise treks and night shows keep their hour.
 - **Small and testable.** The view is one 357 kB HTML file (106 kB gzipped), the server bundle is
@@ -635,6 +644,7 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 | `check_trip` | Does this plan actually work? Plans the trip with the same arguments as `plan_trip` and checks it: `too-packed` (over 10 h of sightseeing, over 8 h at a relaxed pace), `early-start` (before 07:00) and `late-end` (after 22:00), `closed-sight` (closed on its scheduled weekday, with a start date), `empty-day`, `travel-heavy` (over 6 h of inter-city travel in a day), `duplicate-sight`, `must-see-unplaced` and `over-budget` (over `budgetUSD` when given), each with a severity (warning or info) and a message; `ok` is true with no warnings | Text only |
 | `optimize_order` | What is the best order to visit these cities? Takes 2 to 8 cities (names or ids, resolved like `plan_trip`), optional `days` (default 7), `travellers` (1-6, default 2), `start` (a city from the list to start at), `roundTrip` (default false) and `pace`. Costs every pair with the planner's leg builder (train, flight or drive; balanced mid-tier cost), checks every order (8! = 40,320 at most) and returns the least-total-travel-time order, ties broken alphabetically, against the order given: both orders' hours and cost, the saving in hours and for the party in USD (per person too), and each leg's mode and hours; says so when the given order is already the best | Text only |
 | `budget_breakdown` | Where the money goes for a trip: the five budget categories with amount and % of the total (largest first), the total per person and per person per day, the per-city totals and the other two tiers (takes the same arguments as `plan_trip`, plus an optional `tier`) | Text only |
+| `split_costs` | Split a trip cost among travellers in integer cents: a `total` or a list of named `categories` (summed), `travellers` as names (list or text) or a count (numbered Traveller 1, Traveller 2, ...), optional custom weights `shares` (unlisted count as 1, weight 0 pays nothing) and optional `paidBy` (who paid how much; must add up to the total). Each traveller's share, paid and balance (owes, is owed or settled) plus the settle-up transfers (largest debtor to largest creditor first, at most one fewer than travellers with a balance); leftover cents go to the largest fractional remainders, ties to the earlier traveller | Text only |
 
 Every tool also returns a plain-text summary, so hosts without MCP Apps support still get a useful
 answer. See [docs/EXAMPLES.md](docs/EXAMPLES.md) for real tool output.
@@ -795,6 +805,30 @@ returnLeg?, totals, leftOut, notes? }`. A city with no sights is an empty tour w
 budget too small for any sight is an empty tour whose note names the quickest round trip and the
 smallest budget that works, not an error. It has no view.
 
+`split_costs` divides a trip cost among travellers in integer cents. Give the cost as `total` (a
+number or text such as "$1,200.50", 0 to $10,000,000, at most two decimal places) or as
+`categories` (1 to 20 `{ name?, amount }` parts whose amounts are added up), not both; give
+`travellers` as names (a list or text like "Ana, Ben and Cy") or a count (numbered Traveller 1,
+Traveller 2, ...; 20 at most; names must be different, and case and spacing are ignored when
+matching the maps). Optional `shares` sets custom weights by traveller name (0 to 1,000,000 with
+at most six decimal places; a traveller not listed counts as 1, weight 0 pays nothing), so
+`{"Ana": 2}` is a 2:1:1 split and `{"Ana": 50, "Ben": 30, "Cy": 20}` is 50/30/20. Optional
+`paidBy` says how much each traveller has already paid (unlisted pay 0) and must add up to the
+total — anything else is an error showing both amounts and the gap. Every share is `floor(total ×
+weight / sum of weights)` in integer cents (BigInt arithmetic, exact to the cent even at the
+$10,000,000 cap), and the leftover cents go one each to the largest fractional remainders, ties
+to the earlier traveller in the list, so the shares always add up to the total: $100 among three
+is $33.34, $33.33 and $33.33. `structuredContent` is `{ totalCents, totalUSD, categories?:
+[{ name, cents }], travellers: [{ name, weight, shareCents, paidCents, balanceCents, status }],
+paymentsRecorded, transfers: [{ from, to, cents }] }` plus `dataQuality`; `balanceCents` is
+`paidCents - shareCents` (negative owes, positive is owed, 0 settled) and `status` is `owes`,
+`owed` or `settled`. With `paidBy` the answer adds the settle-up transfers: while anyone owes,
+the largest debtor pays the largest creditor (ties to the earlier traveller) until one is
+cleared — at most one transfer fewer than travellers with a balance. Without `paidBy` nobody has
+paid: each traveller owes their share and `transfers` is empty. The text lists the header (total,
+travellers, "equal shares" or the weights), the categories when given, one line per traveller
+(`- Ben: share $33.33, paid $0 — owes $33.33`), the transfers (`- Ben pays Ana $33.33`) or why
+there are none, and the note on cents. It has no view.
 `packing_list` takes the same arguments as `plan_trip` and plans the trip with the same engine,
 then reads the dataset's monthly climate for the months each city's days fall in (a stay that
 crosses into a new month is read for both). Clothing layers follow the average high — warm above

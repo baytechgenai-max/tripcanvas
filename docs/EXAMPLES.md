@@ -567,3 +567,20 @@ Costs and times are planning estimates from an offline dataset, not live prices.
 ```
 
 The same figures are in `structuredContent` (`city` as `{ id, name, country }`, `hours`, `speedKmh`, `start` and `end` as `{ name, lat, lon }` of the city centre, `stops` as `{ id, name, category, visitHours, walkKm, walkMinutes }`, `returnLeg` as `{ walkKm, walkMinutes }` when there are stops, `totals` as `{ sights, distanceKm, walkHours, visitHours, totalHours }`, `leftOut` as `{ id, name, reason }` with reason `time`, `limit` or `no-coordinates`, and `notes` when they apply, plus `dataQuality`). `city` resolves like `plan_trip`'s destinations (names, ids, aliases, small typos); an unknown city is an error with close matches. `hours` is the budget for the whole loop, 0.25 to 12 (default 3): starting and ending at the city centre, each step goes to the nearest unvisited sight whose leg out, typical visit time (the sight's `durationHours`) and walk back still fit. At most 8 sights; any others are named as left out (not enough time, or over the cap). A sight with no usable coordinates is left out as `no-coordinates`, and a city with no sights is an empty tour with a note. A budget too small for any sight is an empty tour whose note names the quickest round trip and the smallest budget that works — not an error. Distances are straight-line (haversine) at 5 km/h, so real streets are longer; there are no opening hours, transit or road-following directions.
+## `split_costs`: $100 among Ana, Ben and Cy, Ana paid it all
+
+```
+Split of $100 among 3 travellers, equal shares:
+
+- Ana: share $33.34, paid $100 — is owed $66.66
+- Ben: share $33.33, paid $0 — owes $33.33
+- Cy: share $33.33, paid $0 — owes $33.33
+
+Settle up in 2 transfers:
+- Ben pays Ana $33.33
+- Cy pays Ana $33.33
+
+Amounts are in US dollars. All arithmetic is in whole cents: leftover cents go to the largest fractional remainders, ties to the earlier traveller in the list, so the shares always add up to the total.
+```
+
+The same figures are in `structuredContent` (`totalCents`, `totalUSD`, `categories?` as `{ name, cents }`, `travellers` as `{ name, weight, shareCents, paidCents, balanceCents, status }`, `paymentsRecorded` and `transfers` as `{ from, to, cents }`, plus `dataQuality`). Every amount is in integer cents: the hundred dollars here is `totalCents: 10000`, the three shares are `3334`, `3333` and `3333` — the leftover cent goes to the largest fractional remainder, ties to the earlier traveller in the list — and the balances `6666`, `-3333`, `-3333` add up to zero. `status` is `owes`, `owed` or `settled`; `balanceCents` is `paidCents - shareCents`. `total` (a number or text such as `"$1,200.50"`) and `categories` (1 to 20 `{ name?, amount }` parts that are added up) are alternatives, not both. `travellers` is a list of names, text like `"Ana, Ben and Cy"`, or a count (numbered Traveller 1, Traveller 2, ...); names must be different. Optional `shares` gives custom weights by name (`{"Ana": 2}` means a 2:1:1 split; a traveller not listed counts as 1 and weight 0 pays nothing) and optional `paidBy` gives who paid how much by name (unlisted travellers paid 0; the amounts must add up to the total). Without `paidBy` nobody has paid: each traveller owes their share and `transfers` is empty. With `paidBy` the settle-up transfers clear the largest debtor against the largest creditor first (ties to the earlier traveller), at most one transfer fewer than travellers with a balance.

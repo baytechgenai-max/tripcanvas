@@ -8,6 +8,8 @@ list day trips by train, find a sight anywhere in the dataset, list the sights n
 collect a themed shortlist of sights across cities, list the rail routes between two cities, build a packing list from the trip's climate, rank the best months to go, suggest where to go
 from a month and budget, fit a trip to a target budget, check a planned trip for problems,
 find the best order to visit 2 to 8 cities, build a walking tour of one city and break down a trip's budget, plus an
+find the best order to visit 2 to 8 cities, break down a trip's budget and split a trip cost
+among travellers, plus an
 interactive globe view for hosts that support MCP Apps (plan, explore, suggest and compare results). So far the view has been tested in the official `AppBridge` in headless Chrome,
 not yet in a real chat host.
 
@@ -102,6 +104,7 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup`
 | `check_trip` | Does this plan actually work? Plans the trip with the same arguments as `plan_trip` and checks it: `too-packed`, `early-start`, `late-end`, `closed-sight` (with a start date), `empty-day`, `travel-heavy`, `duplicate-sight`, `must-see-unplaced` and `over-budget`, each with severity (warning or info), code and a message; `ok` is true with no warnings |
 | `optimize_order` | What is the best order to visit these cities? Takes 2 to 8 cities (names or ids, resolved like `plan_trip`), optional `days` (default 7), `travellers` (1-6, default 2), `start` (a city from the list to start at), `roundTrip` (default false) and `pace`. Costs every pair with the planner's leg builder (train, flight or drive; balanced mid-tier cost), checks every order (8! = 40,320 at most) and returns the least-total-travel-time order, ties broken alphabetically, against the order given: both orders' hours and cost, the saving in hours and for the party in USD (per person too), and each leg's mode and hours; says so when the given order is already the best |
 | `budget_breakdown` | Where the money goes for a trip: the five budget categories with amount and % of the total (largest first), the total per person and per person per day, the per-city totals and the other two tiers; takes the same arguments as `plan_trip` plus an optional `tier` (`budget`, `mid` or `luxury`) |
+| `split_costs` | Split a trip cost among travellers in integer cents: a `total` or a list of named `categories` (summed), `travellers` as names or a count, optional custom weights `shares` (unlisted count as 1, weight 0 pays nothing) and optional `paidBy` (must add up to the total): each traveller's share, paid and balance (owes, is owed or settled) plus the settle-up transfers; leftover cents go to the largest fractional remainders, ties to the earlier traveller |
 
 `compare_trips` takes `a` and `b`, both `plan_trip` requests, and returns the same numbers
 `plan_trip` gives for each (differences are A minus B), plus `mustSee` on each side: the names of
@@ -145,6 +148,16 @@ optional `free` (only $0 entry where the data has a price) and optional `limit` 
 name and sight name; each sight has `id`, `name`, `city`, `country`, `category`, `description`,
 `price` and `mustSee`. The text is grouped by city; `structuredContent` is `{ query: { cities?,
 category?, interest?, free, limit }, total, count, sights }`. No match is a `No sights match`
+`split_costs` divides a trip cost among travellers in integer cents. Give `total` (a number or
+text such as "$1,200.50") or `categories` (1 to 20 `{ name?, amount }` parts that are added up),
+not both; `travellers` as names (a list or text) or a count (numbered Traveller 1, ...; 20 at
+most); optional `shares` weights by name (unlisted count as 1, weight 0 pays nothing) and optional
+`paidBy` amounts by name (unlisted pay 0; they must add up to the total). Every share is
+`floor(total × weight / sum of weights)` in integer cents, leftover cents to the largest
+fractional remainders, ties to the earlier traveller; with `paidBy` the settle-up transfers pay
+the largest creditor from the largest debtor first (at most n-1). `structuredContent` is `{
+totalCents, totalUSD, categories?, travellers: [{ name, weight, shareCents, paidCents,
+balanceCents, status }], paymentsRecorded, transfers: [{ from, to, cents }] }`. Text only.
 message, not an error.
 `rail_options` answers "how do I get from city A to city B by rail?" from the shipped rail
 graph (145 sourced direct links). `from` and `to` take a destination name, id or alias, or a rail
