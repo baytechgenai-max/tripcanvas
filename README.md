@@ -362,6 +362,15 @@ rest are estimates (see [About the data](#about-the-data)).
   multi-change fastest route or no route at all (across rail networks, or off the network) is
   explained honestly with what is reachable from each end.
 - **Take it with you.** Export to your calendar (.ics: one all-day event per day, with that day's sights, times and travel in the description), as Markdown, as a CSV spreadsheet (one row per stop: day, date, city, country, start and end time, sight id, name, category, mustSee; RFC 4180 quoting), or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons, by asking, or from the terminal with `plan ... --ics trip.ics` or `plan ... --csv trip.csv`. From the terminal there is also a printable page for paper or PDF: `plan ... --html trip.html`. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet. To hand someone the trip itself, `plan ... --share` prints a link with the whole request in its fragment (`view.html#t=...`, no account and no stored copy) that reopens the same days, dates, budget and interests in the view; `plan --from-share <link>` plans it again in the terminal.
+- **Compare destinations.** Ask "Berlin, Tokyo or Porto — which should I pick?" and
+  `compare_destinations` puts 2 to 4 destinations side by side from the offline dataset: country,
+  per-person-per-day cost at the budget, mid and luxury tiers (a room shared by two), best months,
+  sight count, the first three sights the dataset lists for each (with category and entry price)
+  and tags. A short "Which fits what" summary names the cheapest per person per day (mid tier),
+  the most sights, the most best months, the best months all of them share, shared tags and tags
+  only one carries. Ids, names and aliases all resolve like `plan_trip`; a destination listed
+  twice is kept once with a note, and an unknown one is an error with close matches.
+>>>>>>> dc8e2fe (Document compare_destinations and expect seventeen tools)
 - **It thinks about time.** With a start date, days are reordered so museums are not planned on the
   day they are closed; day trips start on arrival; sunrise treks and night shows keep their hour.
 - **Small and testable.** The view is one 357 kB HTML file (106 kB gzipped), the server bundle is
@@ -609,6 +618,7 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 | `nearby_sights` | Sights of other covered cities within `radiusKm` straight-line kilometres of one city's centre (default 150, 1-1000), nearest first, up to `limit` (default 15, at most 50): id, name, city, country, distance in km and train hours where a rail link exists; the city's own sights are left out | Text only |
 | `collection` | A themed shortlist of sights across cities: optional `cities` (1-6, default all), `category` or `interest` (the dataset's sight categories and tags), `free` (only $0 entry) and `limit` (1-50, default 20), ranked must-see first then by city and sight name: id, name, city, country, category, a one-line why, entry price and mustSee, grouped by city in the text | Text only |
 | `rail_options` | How do I get from city A to city B by rail? Direct train links first, then one-change routes via a hub, fastest first: hours on the rails (direct services plus 45 min per change), distance in km, legs and notes; `from` and `to` are destinations or rail hubs, optional `limit` (1-10, default 5) caps the one-change routes. Same city and no route are plain messages (with what is reachable); the fastest 2+ change route is returned as `fastest`; an unknown city is an error with close matches | Text only |
+| `compare_destinations` | 2 to 4 destinations side by side: country, per-person-per-day cost at the budget, mid and luxury tiers (room shared by two), best months, sight count, top 3 sights (category and entry price) and tags, as a Markdown table plus a "Which fits what" summary: cheapest per day (mid tier), most sights, most best months, best months shared by all, shared tags and tags only one carries; duplicates kept once with a note, unknown destination is an error with close matches, fewer than 2 or more than 4 refused | Text only |
 | `packing_list` | A packing list from the climate of the months a trip covers: clothing layers by temperature band, rain gear, sun protection and trip basics, each item with the figures behind it (takes the same arguments as `plan_trip`) | Text only |
 | `best_months` | Rank the months for a city or a trip, best first, from the monthly climate: average high (18-26°C is comfortable) and rainy days, scored 0-10 with the per-city figures behind each score; optional `months` (1-12) and `days` (default 7) | Text only |
 | `suggest_trip` | Where should I go? Ranks up to 5 destinations for a month (1-12 or a name) and optional `days` (1-21, default 7), total `budget` in USD, `travellers` (1-6, default 2), `region` (continent, area or country) and `interests`: score, best-month match, estimated mid-tier cost for the party, budget fit, top sights, one or two suggested cities and a reason | Globe with pins and destination cards, each with a Plan this trip button |
@@ -738,6 +748,24 @@ every direct or one-change route (for example Munich to Naples: two changes via 
 in 11.2 h against one change at Venice in 14.8 h), `fastest` carries it and the notes say so. An
 unknown city is a clear error with close matches. Every leg is a link in the rail graph with its
 sourced duration; nothing is invented. It has no view.
+`compare_destinations` puts 2 to 4 destinations side by side. `destinations` takes names or ids, a
+list or text like "Berlin, Tokyo and Porto" (split on commas, semicolons, ampersands, plus signs
+and "and"), each resolved with `resolveDestination` like `plan_trip`: ids, names, aliases and small
+typos work, a typo or a country (which resolves to its best-covered city) is noted, and an unknown
+destination is an error with close matches (`Not in the TripCanvas dataset yet: Atlantis. Did you
+mean: Athens, Lucerne, Tunis?`). A destination given twice (by name, id, alias or country) is kept
+once with a note; if fewer than 2 different ones remain that is an error, and fewer than 2 or more
+than 4 inputs are clear errors. For each destination it reports `id`, `name`, `country`, `region`,
+`perPersonPerDayUSD` (`budget`, `mid` and `luxury`; the `dailyPerPerson` figure `get_destination`
+shows, a room shared by two plus any nightly visitor fee), `bestMonths`, `bestMonthsText`,
+`sightCount`, `topSights` (the first three sights the dataset lists for it, each with `id`,
+`name`, `category` and `price` when the data has one — the same top-three rule `suggest_trip` and
+`collection` use) and `tags`. The text is a Markdown table (one column per destination, a pipe in
+a name escaped) and a "Which fits what" summary: the cheapest per person per day at mid tier
+(ties named), the most sights, the most best months, the best months shared by all, shared tags
+and the tags only one destination carries. `structuredContent` is `{ kind:
+"compare-destinations", destinations, fits: { cheapestPerDay, mostSights, mostBestMonths,
+sharedBestMonths, sharedTags, uniqueTags }, notes? }`. It has no view.
 `packing_list` takes the same arguments as `plan_trip` and plans the trip with the same engine,
 then reads the dataset's monthly climate for the months each city's days fall in (a stay that
 crosses into a new month is read for both). Clothing layers follow the average high — warm above

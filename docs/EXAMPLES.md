@@ -526,3 +526,29 @@ Costs and times are planning estimates from an offline dataset, not live prices.
 ```
 
 The same figures are in `structuredContent` (`kind: "rail-options"`, `status`, `from` and `to` as `{ id, name, country? }` or `{ id, name, hub: true }` for a rail hub, `limit`, `options`, `totalOneChange`, `fastest` when the graph's fastest route needs two or more changes, and `notes`, plus `dataQuality`). Each option has `changes` (0 or 1), `via` (the change cities), `legs` (`{ from, to, hours, km }`), `hours` (direct services plus 45 min per change), `km` (the legs' straight-line distances summed) and `notes` (where to change, how much faster or slower than the direct service, whether the change is a hub). `from` and `to` take destination names, ids and aliases, or a rail hub (Frankfurt, Verona, Hamburg, Vigo, Visp, Tsuruga, Delhi, Taichung, Tainan, Kaohsiung, Hualien); an unknown city is an error with close matches. `limit` is 1 to 10 (default 5) and caps the one-change routes only; direct links are always listed. Same city is a plain message, not an error (`status: "same-city"`). With no direct link and no one-change route the text gives the fastest route on the rail graph when it needs more changes (`status: "changes-only"`, `fastest`); with no route at all (different rail networks, or a city not on the rail network) it says what the dataset carries and which places the rail graph reaches from each end (`status: "no-route"`). Every leg is a shipped direct link with its sourced hours; nothing is invented.
+## `compare_destinations`: Berlin, Tokyo and Porto side by side
+
+```
+Destination comparison: Berlin (Germany), Tokyo (Japan) and Porto (Portugal).
+
+|  | Berlin | Tokyo | Porto |
+|---|---|---|---|
+| Country | Germany | Japan | Portugal |
+| Per person per day, budget / mid / luxury | $80 / $197 / $520 | $73 / $187 / $595 | $57.50 / $135 / $345 |
+| Best months | May, June, July, August, September | March, April, May, October, November | April, May, June, September, October |
+| Sights | 16 | 14 | 12 |
+| Top sights | Brandenburg Gate (landmark), Reichstag Building (landmark), Memorial to the Murdered Jews of Europe (landmark) | Senso-ji Temple (temple), Shibuya Crossing (landmark), Meiji Shrine (temple) | Ribeira (neighborhood), Dom Luis I Bridge (landmark), Livraria Lello (experience) |
+| Tags | history, art, culture, nightlife, food, city | food, culture, city, shopping, nightlife, architecture, family | food, culture, history, architecture, city, photography, budget |
+
+Which fits what:
+- Cheapest per person per day (mid tier): Porto at $135 (Berlin $197, Tokyo $187).
+- Most sights: Berlin (16).
+- Most best months: Berlin, Tokyo and Porto, tied at 5.
+- Best months for all of them: May.
+- Shared tags: culture, food, city.
+- Tags only one destination has: Berlin — art; Tokyo — shopping, family; Porto — photography, budget.
+Costs are per person per day in USD with a room shared by two. Top sights are the first three sights the dataset lists for each destination.
+Costs and times are planning estimates from an offline dataset, not live prices. 2769 of 2783 sights and 145 of 145 train connections are checked against a published source; the rest are unverified estimates.
+```
+
+The same figures are in `structuredContent` (`kind: "compare-destinations"`, `destinations` and `fits`, plus `dataQuality`). `destinations` takes 2 to 4 names or ids (a list or text like "Berlin, Tokyo and Porto"), resolved like `plan_trip`: ids, names, aliases and small typos work; a repeated destination is kept once with a note; an unknown one is a `PlanError` with close matches (`Not in the TripCanvas dataset yet: Atlantis. Did you mean: Athens, Lucerne, Tunis?`); fewer than 2 or more than 4 destinations are clear errors (the schema also refuses a list of more than 4 or a name over 200 characters). Each destination carries `id`, `name`, `country`, `region`, `perPersonPerDayUSD` (`{ budget, mid, luxury }`, the `dailyPerPerson` figures `get_destination` shows: a room shared by two, plus any nightly visitor fee), `bestMonths` (1-12), `bestMonthsText`, `sightCount`, `topSights` (the first three sights the dataset lists for it, each `{ id, name, category, price? }`, the same top-three rule `suggest_trip` and `collection` use) and `tags`. `fits` holds `cheapestPerDay` (`{ names, perPersonPerDayUSD, tier: "mid" }`, ties kept), `mostSights` (`{ names, count }`), `mostBestMonths` (`{ names, count }`), `sharedBestMonths`, `sharedTags` and `uniqueTags` (`[{ name, tags }]`, tags only that one destination carries). The table escapes any pipe in a name, and the text closes with the same costs note and disclaimer every tool ends with.

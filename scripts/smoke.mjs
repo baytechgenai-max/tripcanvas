@@ -61,12 +61,12 @@ try {
   const { tools } = await request('tools/list', {});
   const names = tools.map((t) => t.name).sort();
   console.log(`tools: ${names.join(', ')}`);
-  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'plan_trip', 'rail_options', 'suggest_trip']);
+  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'plan_trip', 'rail_options', 'suggest_trip']);
   for (const name of ['plan_trip', 'explore_destinations', 'suggest_trip', 'compare_trips']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool._meta?.ui?.resourceUri, VIEW, `${name} must point at the view`);
   }
-  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months', 'budget_breakdown', 'nearby_sights', 'suggest_trip', 'fit_budget', 'check_trip', 'optimize_order', 'collection', 'rail_options']) {
+  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months', 'budget_breakdown', 'nearby_sights', 'suggest_trip', 'fit_budget', 'check_trip', 'optimize_order', 'collection', 'rail_options', 'compare_destinations']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool.inputSchema?.type, 'object');
     assert.equal(tool.annotations?.readOnlyHint, true, `${name} should be read-only`);
@@ -298,6 +298,25 @@ try {
   assert.equal(badRail.isError, true, 'an unknown city should be a tool error');
   assert.match(badRail.content[0].text, /^Not in the TripCanvas dataset yet: Frankfort\. Did you mean: Frankfurt\?$/);
   console.log(`rail_options: London to Paris, ${railParis.structuredContent.options.length} options; Amsterdam to Rome fastest ${railMulti.structuredContent.fastest.hours} h with ${railMulti.structuredContent.fastest.changes} changes`);
+  const destCmp = await request('tools/call', { name: 'compare_destinations', arguments: { destinations: ['Berlin', 'Tokyo', 'Porto'] } });
+  assert.ok(!destCmp.isError, destCmp.content?.[0]?.text);
+  assert.deepEqual(destCmp.structuredContent.destinations.map((d) => d.id), ['berlin', 'tokyo', 'porto']);
+  assert.equal(destCmp.structuredContent.destinations[0].sightCount, 16);
+  assert.equal(destCmp.structuredContent.destinations[0].topSights.length, 3);
+  assert.deepEqual(destCmp.structuredContent.fits.cheapestPerDay.names, ['Porto']);
+  assert.deepEqual(destCmp.structuredContent.fits.mostSights.names, ['Berlin']);
+  assert.match(destCmp.content[0].text, /^Destination comparison: Berlin \(Germany\), Tokyo \(Japan\) and Porto \(Portugal\)\./);
+  assert.match(destCmp.content[0].text, /- Cheapest per person per day \(mid tier\): Porto at \$135/);
+  const badDestCmp = await request('tools/call', { name: 'compare_destinations', arguments: { destinations: ['Tokyo', 'Atlantis'] } });
+  assert.equal(badDestCmp.isError, true, 'an unknown destination should be a tool error');
+  assert.match(badDestCmp.content[0].text, /^Not in the TripCanvas dataset yet: Atlantis\. Did you mean: Athens, Lucerne, Tunis\?/);
+  const oneDestCmp = await request('tools/call', { name: 'compare_destinations', arguments: { destinations: ['Tokyo'] } });
+  assert.equal(oneDestCmp.isError, true, 'one destination should be a tool error');
+  assert.match(oneDestCmp.content[0].text, /^At least 2 destinations are needed to compare/);
+  const dupDestCmp = await request('tools/call', { name: 'compare_destinations', arguments: { destinations: ['Tokyo', 'tokyo'] } });
+  assert.equal(dupDestCmp.isError, true, 'a duplicated destination that leaves one is a tool error');
+  assert.match(dupDestCmp.content[0].text, /^Only one destination is left after removing duplicates \(Tokyo\)/);
+  console.log(`compare_destinations: ${destCmp.structuredContent.destinations.map((d) => d.name).join(', ')}; cheapest ${destCmp.structuredContent.fits.cheapestPerDay.names.join(' / ')}`);
   // Country names and everyday interest words work on the built server too.
   const country = await request('tools/call', {
     name: 'plan_trip',

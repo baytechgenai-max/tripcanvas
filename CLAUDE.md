@@ -17,6 +17,7 @@ what the user changed back to the model.
   - `export.ts` Markdown, iCalendar, CSV and printable HTML output; `maps.ts` KML, GPX and GeoJSON (golden files in `backend/test/golden/`, refresh with `UPDATE_GOLDEN=1`).
   - `collection.ts` `collection`: a themed shortlist of sights across cities by category, interest and free entry.
   - `railoptions.ts` `rail_options`: rail routes between two cities — direct links first, then one-change routes via a hub, fastest first, from the shipped rail graph; multi-change fastest route and honest no-route notes.
+  - `comparedestinations.ts` `compare_destinations`: 2 to 4 destinations side by side (cost per day by tier, best months, sight count, top sights, tags) with a which-fits-what summary.
 - `backend/src/server.ts` tool registration and the `ui://tripcanvas/view.html` resource.
 - `backend/src/index.ts` stdio (default) and `--http` Streamable HTTP entry point.
 - `frontend/src/` the view. `main.ts` cables the host, the globe and the theme actions; `globe.ts`

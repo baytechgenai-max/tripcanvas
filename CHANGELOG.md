@@ -38,6 +38,19 @@ First version.
   closed weekdays, no ticket availability, no seasonal closures and no day-trip driving hours.
   Text only, read-only and closed-world.
 - Tools: `plan_trip`, `explore_destinations`, `get_destination`, `export_trip` (Markdown, CSV with one row per stop — day, date, city, country, start and end time, sight id, name, category, mustSee; RFC 4180 quoting and CRLF, blank date without a start date, a trip with no stops refused with a message — a self-contained printable HTML page, `format: "html"`: inline CSS and a print stylesheet, no scripts and no external resources, every string HTML-escaped, the title and dates, the totals, per person and travel hours, the cost breakdown by category, one section per day with its sights, times, categories and notes, tips and the data-quality footer, no start date needed — iCalendar with one all-day event per day, and the map formats KML 2.2, GPX 1.1 and GeoJSON, RFC 7946: a numbered pin per stop, a route line per day, city centres, dataset coordinates; open them in Excel, Google Sheets or Numbers, Google My Maps, Google Earth, Organic Maps, Maps.me, OsmAnd or a GIS tool).
+- `compare_destinations`: 2 to 4 destinations side by side. `destinations` takes names or ids,
+  a list or text like "Berlin, Tokyo and Porto", resolved like `plan_trip`; a small typo or a
+  country (its best-covered city) is noted, a destination given twice is kept once with a note,
+  an unknown one is an error with close matches, and fewer than 2 or more than 4 are clear errors.
+  For each destination: `id`, `name`, `country`, `region`, `perPersonPerDayUSD` (`budget`, `mid`,
+  `luxury`: a room shared by two plus any nightly visitor fee), `bestMonths`, `bestMonthsText`,
+  `sightCount`, `topSights` (the first three sights the dataset lists for it, each with `id`,
+  `name`, `category` and `price` when the data has one) and `tags`. The text is a Markdown table
+  (one column per destination) plus "Which fits what": cheapest per person per day at mid tier,
+  most sights, most best months, best months shared by all, shared tags and the tags only one
+  destination carries (ties named). `structuredContent` is `{ kind: "compare-destinations",
+  destinations, fits: { cheapestPerDay, mostSights, mostBestMonths, sharedBestMonths, sharedTags,
+  uniqueTags }, notes? }` plus `dataQuality`. Text only, read-only and closed-world.
 - `collection`: a themed shortlist of sights across cities. Optional `cities` (1 to 6 names or
   ids; omit for all cities), `category` (the dataset's sight categories: landmark, museum, food,
   nature, viewpoint, neighborhood, market, experience, nightlife, beach, temple) or `interest`

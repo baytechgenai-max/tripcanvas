@@ -3,6 +3,7 @@
 Plan trips on a live globe inside your AI chat. A travel MCP App built on
 [MCP Apps](https://github.com/modelcontextprotocol/ext-apps): seventeen tools plan an itinerary,
 explore destinations, look up a city, export to a calendar, a CSV spreadsheet, a printable HTML page or a map, compare two trips side by side,
+explore destinations, look up a city, export to a calendar, a CSV spreadsheet, a printable HTML page or a map, compare two trips side by side, compare 2 to 4 destinations side by side,
 list day trips by train, find a sight anywhere in the dataset, list the sights near a city,
 collect a themed shortlist of sights across cities, list the rail routes between two cities, build a packing list from the trip's climate, rank the best months to go, suggest where to go
 from a month and budget, fit a trip to a target budget, check a planned trip for problems,
@@ -92,6 +93,7 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup`
 | `nearby_sights` | Sights of other covered cities within `radiusKm` straight-line kilometres of one city's centre (default 150, 1-1000), nearest first, up to `limit` (default 15, at most 50): id, name, city, country, distance in km and train hours where a rail link exists; the city's own sights are left out |
 | `collection` | A themed shortlist of sights across cities: optional `cities` (1-6, default all), `category` or `interest` (the dataset's sight categories and tags), `free` (only $0 entry) and `limit` (1-50, default 20), ranked must-see first then by city and sight name: id, name, city, country, category, a one-line why, entry price and mustSee; grouped by city in the text |
 | `rail_options` | Rail routes between two cities: direct links first, then one-change routes via a hub, fastest first — hours on the rails (45 min per change), distance in km, legs and notes; `from` and `to` are destinations or rail hubs, `limit` (1-10, default 5) caps the one-change routes; same city and no route are plain messages, a multi-change fastest route is `fastest`, unknown cities are errors |
+| `compare_destinations` | 2 to 4 destinations side by side: country, per-person-per-day cost at the budget, mid and luxury tiers (room shared by two), best months, sight count, top 3 sights (category and entry price) and tags; a text table plus a "Which fits what" summary (cheapest per day at mid tier, most sights, most best months, best months shared by all, shared tags, tags only one carries); duplicates kept once with a note, unknown destination errors with close matches, fewer than 2 or more than 4 refused |
 | `packing_list` | A packing list from the climate of the months a trip covers: clothing layers by temperature band, rain gear, sun protection and trip basics, each item with the figures behind it; takes the same arguments as `plan_trip` |
 | `best_months` | Rank the months for 1 to 6 cities, best first, from the monthly climate: average high (18-26°C is comfortable) and rainy days, scored 0-10 with the per-city figures behind each score; optional `months` (1-12) and `days` (default 7) |
 | `suggest_trip` | Where should I go? Ranks up to 5 destinations for a month (1-12 or a name) and optional `days` (1-21, default 7), total `budget` in USD, `travellers` (1-6, default 2), `region` (continent, area or country) and `interests`: score, best-month match, estimated mid-tier cost for the party, budget fit, top sights, one or two suggested cities and a reason |
@@ -156,6 +158,19 @@ graph's fastest route needs two or more changes: it is `fastest`), `no-route` (d
 networks or off the network: the notes say what is carried and what the rail graph reaches from
 each end) or `same-city` (not an error). Every leg is a link in the rail graph; nothing is
 invented.
+`compare_destinations` compares 2 to 4 destinations side by side. `destinations` takes names or
+ids, a list or text (split on commas, semicolons, ampersands, plus signs and "and"), resolved like
+`plan_trip`; a small typo or a country (read as its best-covered city) is noted, a destination
+given twice is kept once with a note, an unknown one is an error with close matches, and fewer
+than 2 or more than 4 are clear errors. Each destination has `id`, `name`, `country`, `region`,
+`perPersonPerDayUSD` (`budget`, `mid`, `luxury`; a room shared by two plus any nightly visitor
+fee), `bestMonths`, `bestMonthsText`, `sightCount`, `topSights` (the first three sights in the
+data, with `id`, `name`, `category` and `price` when the data has one) and `tags`. The text is a
+Markdown table one column per destination, then "Which fits what": cheapest per person per day
+(mid tier), most sights, most best months, best months shared by all, shared tags and the tags
+only one destination carries. `structuredContent` is `{ kind: "compare-destinations",
+destinations, fits: { cheapestPerDay, mostSights, mostBestMonths, sharedBestMonths, sharedTags,
+uniqueTags }, notes? }`.
 `packing_list` takes the same arguments as `plan_trip`, plans the trip with the same engine and
 reads the dataset's monthly climate for the months each city's days fall in: clothing layers for
 the average highs (warm above 24°C, mild 14 to 24°C, cool 5 to 14°C, cold below 5°C), rain gear
