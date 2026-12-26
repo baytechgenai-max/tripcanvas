@@ -37,6 +37,7 @@ First version.
   `plan_trip`. Only what the dataset supports is checked: there are no opening hours beyond the
   closed weekdays, no ticket availability, no seasonal closures and no day-trip driving hours.
   Text only, read-only and closed-world.
+- Tools: `plan_trip`, `explore_destinations`, `get_destination`, `export_trip` (Markdown, CSV with one row per stop — day, date, city, country, start and end time, sight id, name, category, mustSee; RFC 4180 quoting and CRLF, blank date without a start date, a trip with no stops refused with a message — a self-contained printable HTML page, `format: "html"`: inline CSS and a print stylesheet, no scripts and no external resources, every string HTML-escaped, the title and dates, the totals, per person and travel hours, the cost breakdown by category, one section per day with its sights, times, categories and notes, tips and the data-quality footer, no start date needed — iCalendar with one all-day event per day, and the map formats KML 2.2, GPX 1.1 and GeoJSON, RFC 7946: a numbered pin per stop, a route line per day, city centres, dataset coordinates; open them in Excel, Google Sheets or Numbers, Google My Maps, Google Earth, Organic Maps, Maps.me, OsmAnd or a GIS tool).
 - `fit_budget`: "can I do this trip for $X, and what would it take?" Takes the trip arguments of
   `plan_trip` (`destinations`, `days`, `travellers`, `pace`, `interests`, `mustSee`, `avoid`,
   `returnToStart`, `startDate`, `month`) plus a required `budgetUSD`, the target total for the
@@ -162,9 +163,11 @@ First version.
   row per stop, RFC 4180 quoting, CRLF, no start date needed — or prints it to stdout with
   `--csv -`. `--html <file>` also writes a printable page — one self-contained HTML file, no
   scripts and no external resources, CSS inline with a light print stylesheet, every string
-  HTML-escaped, one section per day with the city, sights and times, the journey between cities,
-  the cost summary and the same train-times and data-quality notes as the text output; deterministic
-  and no start date required — or prints it to stdout with `--html -`. Flags for destinations,
+  HTML-escaped, the title and dates, the totals, per person and travel hours, the cost summary,
+  one section per day with the city, sights, times, categories and notes and the journey between
+  cities, and the same train-times and data-quality notes as the text output; now the same bytes
+  `export_trip` returns for `format: "html"`; deterministic and no start date required — or prints
+  it to stdout with `--html -`. Flags for destinations,
   days, start date, travelers, style, budget, pace, interests, travel mode and month;
   `plan --help`. `--share` prints a share link instead of the itinerary
   (`https://tripcanvas-30u.pages.dev/view.html#t=<token>`, or `--base <url>`), and
@@ -353,6 +356,10 @@ First version.
   form's trip against the same cities two days fewer on the budget tier), the in-page server loads
   both sides' data chunks, and `npm run web:check` exercises the table, the highlighted
   differences and a malformed comparison ignored.
+- A **Printable page (.html)** export button beside the other export buttons in every layout: it
+  downloads the same self-contained page `export_trip` returns for `format: "html"`, for paper or
+  PDF. The export buttons now number seven (`Calendar (.ics)`, `Markdown`, `Spreadsheet (.csv)`,
+  `Printable page (.html)`, `Map (.kml)`, `Route (.gpx)`, `GeoJSON`).
 - `suggest_trip` results render as destination cards in every layout, reusing the explore-card
   pattern: `h1` "Where to go in <Month>", the query line, any notes, and one card per destination
   (`id="s-<id>"`, pinned on the globe and turning it on hover and keyboard focus) with the name and

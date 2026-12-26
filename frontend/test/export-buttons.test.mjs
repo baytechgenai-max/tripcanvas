@@ -1,5 +1,5 @@
-// The export buttons in every layout: the calendar, Markdown, the CSV spreadsheet and the three map
-// files (KML, GPX, GeoJSON), in one order and in the same words, each calling the one `exportTrip`
+// The export buttons in every layout: the calendar, Markdown, the CSV spreadsheet, the printable
+// HTML page and the three map files (KML, GPX, GeoJSON), in one order and in the same words, each calling the one `exportTrip`
 // action with its format (the one download path in main.ts). Built through `h`, so no innerHTML: a
 // throwing setter would fail the test if one were used.
 import assert from 'node:assert/strict';
@@ -23,13 +23,14 @@ const { planTrip } = await import('../../backend/src/engine/planner.ts');
 
 const trip = JSON.parse(JSON.stringify(planTrip({ destinations: ['Tokyo', 'Kyoto', 'Osaka'], days: 6, startDate: '2027-04-05' })));
 
-test('the export buttons are one list of six formats with the words the docs give', () => {
+test('the export buttons are one list of seven formats with the words the docs give', () => {
   assert.deepEqual(
     EXPORT_BUTTONS.map((b) => [b.format, b.label]),
     [
       ['ics', 'Calendar (.ics)'],
       ['markdown', 'Markdown'],
       ['csv', 'Spreadsheet (.csv)'],
+      ['html', 'Printable page (.html)'],
       ['kml', 'Map (.kml)'],
       ['gpx', 'Route (.gpx)'],
       ['geojson', 'GeoJSON'],
@@ -39,7 +40,7 @@ test('the export buttons are one list of six formats with the words the docs giv
 });
 
 for (const theme of themes) {
-  test(`${theme.id}: six export buttons, each asks for its own format`, () => {
+  test(`${theme.id}: seven export buttons, each asks for its own format`, () => {
     const asked = [];
     const actions = {
       plan() {}, explore() {}, replan() {}, requestFullscreen() {}, setTheme() {}, focusCity() {}, scrollTo() {},
@@ -61,6 +62,6 @@ for (const theme of themes) {
       assert.ok((b.getAttribute('title') ?? '').length > 10, `${b.textContent} has a title`);
       b.fire('click');
     }
-    assert.deepEqual(asked, ['ics', 'markdown', 'csv', 'kml', 'gpx', 'geojson']);
+    assert.deepEqual(asked, ['ics', 'markdown', 'csv', 'html', 'kml', 'gpx', 'geojson']);
   });
 }

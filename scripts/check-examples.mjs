@@ -63,6 +63,7 @@ const request = (method, params) =>
   });
 
 let stale = 0;
+let toolHtml = '';
 try {
   await request('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'check-examples', version: '0.0.0' } });
   send({ jsonrpc: '2.0', method: 'notifications/initialized' });
@@ -78,6 +79,13 @@ try {
     for (const l of missing) console.log(`        ${l.slice(0, 160)}`);
     stale += missing.length;
   }
+  // export_trip format=html: the same printable page the CLI block below shows.
+  const htmlResult = await request('tools/call', {
+    name: 'export_trip',
+    arguments: { destinations: ['Kyoto'], days: 2, startDate: '2027-04-12', format: 'html' },
+  });
+  if (htmlResult.isError) throw new Error(`export_trip html returned an error: ${htmlResult.content[0].text}`);
+  toolHtml = htmlResult.content[0].text;
 } catch (e) {
   console.error(`\nEXAMPLES CHECK FAILED: ${e.message}`);
   child.kill();
@@ -118,6 +126,13 @@ child.kill();
   console.log(`${missing.length ? 'STALE' : 'ok   '} plan --html -: ${lines.length} lines checked${missing.length ? `, ${missing.length} not on the page` : ''}`);
   for (const l of missing) console.log(`        ${l.slice(0, 160)}`);
   stale += missing.length;
+  // The MCP tool's html format returns the same page for the same trip as the CLI.
+  if (toolHtml !== cli.stdout) {
+    console.log('        export_trip html differs from plan --html -');
+    stale += 1;
+  } else {
+    console.log(`ok   export_trip html: same page as plan --html - (${lines.length} lines checked)`);
+  }
 }
 
 // The share link: `plan ... --share` prints the link and nothing else. Its token depends on the

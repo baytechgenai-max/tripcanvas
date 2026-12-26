@@ -4,8 +4,9 @@
 // before the live card landed (refreshed 2026-12-21: the explore result's match count changed with
 // the 20 new cities; again 2026-12-23: the budget card now names the party, `party of N`, and
 // nothing else changed; again 2026-12-24 for round 35: one more export button, `Spreadsheet
-// (.csv)`, in every trip layout and nothing else). Refresh it (only when a layout or the dataset
-// changes on purpose) with:
+// (.csv)`, in every trip layout and nothing else; again 2026-12-26 for round 38: one more export
+// button, `Printable page (.html)`, in every trip layout and nothing else). Refresh it (only when a
+// layout or the dataset changes on purpose) with:
 //   UPDATE_SNAPSHOTS=1 node --import tsx --test frontend/test/live-off.test.mjs
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';

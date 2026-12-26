@@ -506,11 +506,11 @@ export function createServer(options: ServerOptions = {}): McpServer {
     {
       title: 'Export a trip',
       description:
-        'Export an itinerary as Markdown, a CSV spreadsheet (a header row and one row per stop: day, date, city, country, start time, end time, sight id, sight name, category, mustSee; RFC 4180 quoting, CRLF), an iCalendar (.ics) file (one all-day event per day), or a map file: KML (Google My Maps, Google Earth), GPX (Organic Maps, Maps.me, OsmAnd) or GeoJSON (GIS tools). Takes the same arguments as plan_trip plus a format. The calendar needs a startDate; the map and CSV files do not (the CSV date column is blank without one). A trip with no stops cannot be exported as CSV and says so. A map file has a numbered pin for every stop, a route line per day in visit order, and the city centres, with coordinates from the offline dataset.',
+        'Export an itinerary as Markdown, a CSV spreadsheet (a header row and one row per stop: day, date, city, country, start time, end time, sight id, sight name, category, mustSee; RFC 4180 quoting, CRLF), a self-contained printable HTML page (one file with inline CSS, no scripts or external resources, every string escaped: title, dates, totals and travel hours, the cost breakdown, the day-by-day plan with times, sights, categories and notes, tips and the data-quality footer), an iCalendar (.ics) file (one all-day event per day), or a map file: KML (Google My Maps, Google Earth), GPX (Organic Maps, Maps.me, OsmAnd) or GeoJSON (GIS tools). Takes the same arguments as plan_trip plus a format. The calendar needs a startDate; the maps, CSV and HTML do not (the CSV date column is blank without one, and the page shows no dates). A trip with no stops cannot be exported as CSV and says so. A map file has a numbered pin for every stop, a route line per day in visit order, and the city centres, with coordinates from the offline dataset.',
       inputSchema: planSchema.extend({
         format: z
           .enum(EXPORT_FORMATS)
-          .describe('markdown for a readable document, ics for a calendar file, kml for Google My Maps or Google Earth, gpx for Organic Maps, Maps.me or OsmAnd, geojson for GIS tools, csv for a spreadsheet with one row per stop.'),
+          .describe('markdown for a readable document, ics for a calendar file, kml for Google My Maps or Google Earth, gpx for Organic Maps, Maps.me or OsmAnd, geojson for GIS tools, csv for a spreadsheet with one row per stop, html for a self-contained printable page.'),
       }),
       annotations: { readOnlyHint: true, openWorldHint: false },
     },

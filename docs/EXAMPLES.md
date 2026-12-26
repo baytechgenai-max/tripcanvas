@@ -1,6 +1,6 @@
 # What the text looks like
 
-These are real outputs from the built server, captured through MCP calls on 2026-12-03 (the map-format blocks of `export_trip` added on 2026-12-21, the CSV block added on 2026-12-24, the `explore_destinations` block refreshed on 2026-12-21, when 20 cities were added and again when 14 more were and on 2026-12-22 when 15 more were, then 5 more, then when Thimphu's nightly fee was counted and 5 more were added, then when Moscow was added, then when Tehran, Isfahan and Baghdad were added, then when Lusaka, Harare and Maputo were added, then when San Juan and Managua were added, then when Luanda, Gaborone and Suva were added, then when Port Moresby, Apia and Antananarivo were added, then when Tegucigalpa, Yaoundé and Dili were added, then when Lomé, Malé and Castries were added, then when Cotonou, San Marino and Roseau were added, and the train block's last lines on 2026-12-21, when the train times were sourced; the `check_trip` block added on 2026-12-26). They are
+These are real outputs from the built server, captured through MCP calls on 2026-12-03 (the map-format blocks of `export_trip` added on 2026-12-21, the CSV block added on 2026-12-24, the printable HTML page also reachable as `export_trip` with `format: "html"` since 2026-12-26, the `explore_destinations` block refreshed on 2026-12-21, when 20 cities were added and again when 14 more were and on 2026-12-22 when 15 more were, then 5 more, then when Thimphu's nightly fee was counted and 5 more were added, then when Moscow was added, then when Tehran, Isfahan and Baghdad were added, then when Lusaka, Harare and Maputo were added, then when San Juan and Managua were added, then when Luanda, Gaborone and Suva were added, then when Port Moresby, Apia and Antananarivo were added, then when Tegucigalpa, Yaoundé and Dili were added, then when Lomé, Malé and Castries were added, then when Cotonou, San Marino and Roseau were added, and the train block's last lines on 2026-12-21, when the train times were sourced; the `check_trip` block added on 2026-12-26). They are
 what a host shows when it does no rendering at all; with MCP Apps the same data drives the globe and
 itinerary view. Costs and times are planning estimates, not live prices. Each text result ends with
 a one-line note saying so (2769 of 2783 sights and 145 of 145 train connections checked against a
@@ -132,15 +132,19 @@ DESCRIPTION:09:00-11:30 Fushimi Inari Taisha: Thousands of vermilion torii
 END:VEVENT
 ```
 
-The printable page comes from the same CLI: `--html <file>` writes it beside the Markdown, and
+The printable page is `export_trip` with `format: "html"` (and the view's **Printable page
+(.html)** button), or from the same CLI: `--html <file>` writes it beside the Markdown, and
 `--html -` prints it to stdout instead of the Markdown. It is one self-contained HTML file to
 print or save as PDF: no scripts, no external resources, the CSS inline in the page, every string
-from the trip or the caller HTML-escaped, one `<section class="day">` per day with the city, the
-day's sights and their times, the journey between cities, the cost summary, the warnings and tips
-and the same train-times and data-quality notes the Markdown ends with. It is a pure function of
-the trip (no clock is read, so the same trip always gives the same bytes). The start of
-`node backend/dist/index.js plan Kyoto --days 2 --start-date 2027-04-12 --html kyoto.html` (the
-inline stylesheet is shortened here):
+from the trip or the caller HTML-escaped, the title and dates, the summary facts (travelers,
+pace, budget tier, hours travelling between cities, CO2e), the cost summary (total, per person,
+per person per day, breakdown by category, by city), one `<section class="day">` per day with the
+city, the day's sights with their times, names, categories and notes, the journey between cities,
+the warnings and tips and the same train-times and data-quality notes the Markdown ends with. It
+is a pure function of the trip (no clock is read, so the same trip always gives the same bytes).
+The start of `node backend/dist/index.js plan Kyoto --days 2 --start-date 2027-04-12 --html
+kyoto.html` (the same bytes as `export_trip` with `format: "html"`; the inline stylesheet is
+shortened here):
 
 ```html
 <!doctype html>

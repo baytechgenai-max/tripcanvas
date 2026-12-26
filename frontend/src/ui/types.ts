@@ -41,8 +41,8 @@ export interface ThemeInfo {
  * Everything a theme may ask the app to do. Themes never call the server or touch the globe
  * directly; they go through these actions, which keeps every layout a pure view.
  */
-/** What `export_trip` writes: Markdown, a calendar, a CSV spreadsheet, and the map files for Google My Maps / Earth (kml), Organic Maps / OsmAnd (gpx) and GIS tools (geojson). */
-export type ExportFormat = 'markdown' | 'ics' | 'csv' | 'kml' | 'gpx' | 'geojson';
+/** What `export_trip` writes: Markdown, a calendar, a CSV spreadsheet, a printable HTML page, and the map files for Google My Maps / Earth (kml), Organic Maps / OsmAnd (gpx) and GIS tools (geojson). */
+export type ExportFormat = 'markdown' | 'ics' | 'csv' | 'html' | 'kml' | 'gpx' | 'geojson';
 
 export interface ThemeActions {
   /** Ask the server to plan a trip (used by explore and suggest cards). */

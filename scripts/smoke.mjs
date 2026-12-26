@@ -351,7 +351,7 @@ try {
 
   // The map formats: right file name and MIME type, a start date not needed, coordinates as lon,lat.
   const exportTool = tools.find((t) => t.name === 'export_trip');
-  assert.deepEqual(exportTool.inputSchema.properties.format.enum, ['markdown', 'ics', 'kml', 'gpx', 'geojson', 'csv']);
+  assert.deepEqual(exportTool.inputSchema.properties.format.enum, ['markdown', 'ics', 'kml', 'gpx', 'geojson', 'csv', 'html']);
   const maps = {};
   for (const [format, mime, ext] of [
     ['kml', 'application/vnd.google-earth.kml+xml', '.kml'],
@@ -388,6 +388,22 @@ try {
   assert.ok(csvLines.every((l) => l.split(',').length >= 10 || l.includes('"')), 'ten columns per row');
   assert.ok(!/[^\r]\n/.test(csv.structuredContent.text), 'CSV is CRLF only');
   console.log(`export_trip csv: ${csv.structuredContent.filename}, ${csvLines.length - 1} stops`);
+
+  // HTML: one self-contained printable page, no start date needed, no scripts or external resources.
+  const html = await request('tools/call', {
+    name: 'export_trip',
+    arguments: { destinations: ['Tokyo', 'Kyoto'], days: 4, format: 'html' },
+  });
+  assert.ok(!html.isError, 'export_trip html should succeed without a start date');
+  assert.equal(html.structuredContent.mimeType, 'text/html');
+  assert.ok(html.structuredContent.filename.endsWith('.html'), html.structuredContent.filename);
+  assert.equal(html.content[0].text, html.structuredContent.text);
+  const page = html.structuredContent.text;
+  assert.ok(page.startsWith('<!doctype html>') && page.endsWith('</html>\n'));
+  assert.ok(!/<script/i.test(page) && !/https?:\/\//i.test(page), 'no scripts and no web addresses');
+  assert.equal((page.match(/<section class="day"/g) ?? []).length, 4, 'one section per day');
+  assert.ok(page.includes('Senso-ji') || page.includes('Fushimi Inari'), 'a known sight on the page');
+  console.log(`export_trip html: ${html.structuredContent.filename}, ${page.length} chars, 4 days`);
 
   const { prompts } = await request('prompts/list', {});
   assert.deepEqual(prompts.map((p) => p.name).sort(), ['plan-a-trip', 'where-to-go']);

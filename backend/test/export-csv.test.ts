@@ -204,7 +204,7 @@ test('tool: export_trip format=csv returns the CSV in the text and structuredCon
     const tools = (await client.listTools()).tools;
     const tool = tools.find((t) => t.name === 'export_trip')!;
     const props = tool.inputSchema.properties as Record<string, { enum?: string[] }>;
-    assert.deepEqual(props.format?.enum, ['markdown', 'ics', 'kml', 'gpx', 'geojson', 'csv']);
+    assert.deepEqual(props.format?.enum, ['markdown', 'ics', 'kml', 'gpx', 'geojson', 'csv', 'html']);
     assert.match(tool.description ?? '', /CSV/);
     const res = (await client.callTool({
       name: 'export_trip',

@@ -331,6 +331,7 @@ const EXPORT_ASK: Record<ExportFormat, string> = {
   markdown: 'Markdown',
   ics: 'a calendar file',
   csv: 'a CSV spreadsheet',
+  html: 'a printable HTML page',
   kml: 'a KML map file for Google My Maps',
   gpx: 'a GPX file for Organic Maps',
   geojson: 'a GeoJSON file',

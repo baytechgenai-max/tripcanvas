@@ -2,7 +2,7 @@
 
 Plan trips on a live globe inside your AI chat. A travel MCP App built on
 [MCP Apps](https://github.com/modelcontextprotocol/ext-apps): fourteen tools plan an itinerary,
-explore destinations, look up a city, export to a calendar, a CSV spreadsheet or a map, compare two trips side by side,
+explore destinations, look up a city, export to a calendar, a CSV spreadsheet, a printable HTML page or a map, compare two trips side by side,
 list day trips by train, find a sight anywhere in the dataset, list the sights near a city,
 build a packing list from the trip's climate, rank the best months to go, suggest where to go
 from a month and budget, fit a trip to a target budget, check a planned trip for problems and break down a trip's budget, plus an
@@ -41,9 +41,11 @@ header row and one row per stop (day, date, city, country, start time, end time,
 name, category, mustSee), RFC 4180 quoting for commas, quotes and line breaks, CRLF row endings,
 and a blank date column without `--start-date`. With
 `--html <file>` it also writes a self-contained printable page (or prints it to stdout with
-`--html -`): no scripts, no external resources, CSS inline with a print stylesheet, every string
-HTML-escaped, one section per day with its sights, times, journey and the cost summary, plus the
-train-times and data-quality notes; it is deterministic and needs no start date. `--json` prints
+`--html -`, the same bytes `export_trip` returns for `format: "html"`): no scripts, no external
+resources, CSS inline with a print stylesheet, every string HTML-escaped, the title and dates,
+totals, per person and travel hours, the cost breakdown, one section per day with its sights,
+times, categories, notes and journey, plus the train-times and data-quality notes; it is
+deterministic and needs no start date. `--json` prints
 the whole trip as JSON. `--share` prints only the link, `https://tripcanvas-30u.pages.dev/view.html#t=<token>`
 (`--base <url>` for another host): the token is the trip request in one versioned, checksummed
 base64url string (`src/share.ts`), so no server or account is involved; `--from-share` takes a
@@ -78,7 +80,7 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup`
 | `plan_trip` | Day-by-day itinerary with route, timings, opening-day awareness and a three-tier budget |
 | `explore_destinations` | Rank cities by month, interests, region and daily cost; with `fromCity` and `maxHours`, the cities reachable by train from there, fastest first |
 | `get_destination` | Details for one city: climate, costs, sights, tips |
-| `export_trip` | Markdown, CSV (one row per stop), iCalendar, KML, GPX or GeoJSON output |
+| `export_trip` | Markdown, CSV (one row per stop), printable HTML page, iCalendar, KML, GPX or GeoJSON output |
 | `compare_trips` | Two `plan_trip` requests side by side: cities, days, the three budget tiers (total and per person), inter-city travel (mode and hours), sights, the must-see sights requested and first-city best months and climate, with a text table of the differences (A minus B); the view draws it as a side-by-side table |
 | `day_trips` | Day trips by train from one city within `maxHours` one way (default 2, at most 6), fastest first: one-way and round-trip hours, the change cities on the route and the top 5 sights of each city |
 | `find_sight` | Find a sight anywhere in the dataset by name or id (case, accents and small typos ignored), optionally narrowed to one `city`: up to 20 matches with id, name, city and country; close suggestions when nothing matches |

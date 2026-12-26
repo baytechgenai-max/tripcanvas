@@ -5,8 +5,8 @@ import { DISCLAIMER, trainTimesNote } from './provenance.js';
 
 export { tripToGeoJson, tripToGpx, tripToKml } from './maps.js';
 
-/** Every format `export_trip` writes: documents (markdown, csv), a calendar (ics) and maps (kml, gpx, geojson). */
-export const EXPORT_FORMATS = ['markdown', 'ics', 'kml', 'gpx', 'geojson', 'csv'] as const;
+/** Every format `export_trip` writes: documents (markdown, csv, html), a calendar (ics) and maps (kml, gpx, geojson). */
+export const EXPORT_FORMATS = ['markdown', 'ics', 'kml', 'gpx', 'geojson', 'csv', 'html'] as const;
 export type ExportFormat = (typeof EXPORT_FORMATS)[number];
 
 export interface ExportFile {
@@ -240,6 +240,8 @@ li.stop:first-child { border-top: 0; }
 .stop-head { margin: 0; }
 .time { font-variant-numeric: tabular-nums; font-weight: 600; color: #1f6f6b; white-space: nowrap; }
 .name { margin: 0 .35rem; }
+.category { font-size: .78rem; padding: .05rem .4rem; border-radius: 999px; border: 1px solid #d9e1e8; color: #4a5868; white-space: nowrap; }
+.must { font-size: .78rem; font-weight: 700; color: #8a4b00; white-space: nowrap; }
 .cost { font-size: .8rem; padding: .05rem .4rem; border-radius: 999px; background: #eef2f5; color: #33414f; white-space: nowrap; }
 .cost.free { background: #e7f4ec; color: #1e6b3a; }
 .blurb { margin: .2rem 0 0; color: #33414f; }
@@ -270,8 +272,8 @@ footer p { margin: .4rem 0; }
  * caller is HTML-escaped before it reaches the page. One <section class="day"> per day carries the
  * city, the day's sights with the plan's own times and costs and the journey between cities; the
  * page also has the cost summary, the warnings and tips, and the same data-quality notes the
- * Markdown export ends with. (CLI `plan --html`; not an `export_trip` format, so the tool schema and
- * its snapshots stay as they are.)
+ * Markdown export ends with. `exportTrip(t, 'html')`, the MCP tool's `html` format and CLI
+ * `plan --html` all return this same page.
  */
 export function tripToHtml(t: Trip): string {
   const h = htmlEsc;
@@ -289,11 +291,13 @@ export function tripToHtml(t: Trip): string {
     '<main>',
   ];
 
+  const travelHours = Math.round((t.legs.reduce((n, l) => n + l.hours, 0) + Number.EPSILON) * 10) / 10;
   const facts = [
     t.startDate && t.endDate ? `${h(t.startDate)} to ${h(t.endDate)}` : null,
     `${t.travelers} traveler${t.travelers === 1 ? '' : 's'}`,
     `${h(t.pace)} pace`,
     `${h(b.tier)} budget`,
+    t.legs.length ? `about ${travelHours} h travelling between cities` : null,
     t.legs.length ? `about ${Math.round(t.totals.co2Kg)} kg CO2e between cities` : null,
   ].filter((x): x is string => x !== null);
   out.push(
@@ -345,7 +349,7 @@ export function tripToHtml(t: Trip): string {
         const cost = s.costUSD > 0 ? price(s.costUSD) : 'free';
         out.push(
           '<li class="stop">',
-          `<p class="stop-head"><span class="time">${h(s.start)}–${h(s.end)}</span> <strong class="name">${h(s.name)}</strong>${s.mustSee ? ' <span class="must">Must-see</span>' : ''} <span class="cost${s.costUSD > 0 ? '' : ' free'}">${h(cost)}</span></p>`,
+          `<p class="stop-head"><span class="time">${h(s.start)}–${h(s.end)}</span> <strong class="name">${h(s.name)}</strong>${s.mustSee ? ' <span class="must">Must-see</span>' : ''}${s.category ? ` <span class="category">${h(s.category)}</span>` : ''} <span class="cost${s.costUSD > 0 ? '' : ' free'}">${h(cost)}</span></p>`,
           `<p class="blurb">${h(s.blurb)}</p>`,
           '</li>',
         );
@@ -440,6 +444,7 @@ export function exportTrip(t: Trip, format: ExportFormat): ExportFile {
     if (!t.days.some((d) => d.stops.length)) throw new PlanError('This trip has no stops to export as CSV.');
     return { filename: `${slug(t.title)}.csv`, mimeType: 'text/csv', text: tripToCsv(t) };
   }
+  if (format === 'html') return { filename: `${slug(t.title)}.html`, mimeType: 'text/html', text: tripToHtml(t) };
   if (format === 'ics') {
     if (!t.startDate) throw new PlanError('A calendar export needs a start date. Pass startDate as YYYY-MM-DD.');
     return { filename: `${slug(t.title)}.ics`, mimeType: 'text/calendar', text: tripToIcs(t) };

@@ -58,8 +58,8 @@ const gz = (f) => gzipSync(readFileSync(join(dir, f))).length / 1024;
 // 215 kB (first load about 213 kB). Round 36 added `suggest_trip` to the server in host.js:
 // host.js is 182.7 kB, so its own budget is 188 kB and the first-load ceiling is 220 kB (216.6 kB).
 // Round 37 added `fit_budget` to the server in host.js: host.js is 181.6 kB, so its own budget is
-// 194 kB and the first-load ceiling is 226 kB (219.2 kB). Round 38 added `check_trip`: host.js is
-// 183.5 kB of 194 and the first load 221.1 kB of 226, so the budgets stay.
+// 194 kB and the first-load ceiling is 226 kB (219.2 kB). Round 38 added `check_trip` and the `html`
+// export format to `export_trip`: host.js is 184.1 kB of 194 kB and the first load 221.7 kB of 226 kB.
 const budgets = { 'host.js': 194, 'dataset-index.js': 30, 'view.html': 115, 'index.html': 6 };
 const CHUNK_BUDGET = 16; // one country's chunk: the largest is ~11 kB (the USA, 9 cities); a country that outgrows this wants splitting
 const chunkFiles = readdirSync(join(dir, 'chunks')).filter((f) => f.endsWith('.js'));

@@ -14,6 +14,7 @@ what the user changed back to the model.
   - `fit.ts` `fit_budget`: can this trip be done for a target budget, and what changes close the gap.
   - `checks.ts` `check_trip`: does the planned trip work (too-packed, early/late days, closed sights, empty days, long travel days, duplicate sights, unplaced must-see, over budget).
   - `export.ts` Markdown, iCalendar and CSV output; `maps.ts` KML, GPX and GeoJSON (golden files in `backend/test/golden/`, refresh with `UPDATE_GOLDEN=1`).
+  - `export.ts` Markdown, iCalendar, CSV and printable HTML output; `maps.ts` KML, GPX and GeoJSON (golden files in `backend/test/golden/`, refresh with `UPDATE_GOLDEN=1`).
 - `backend/src/server.ts` tool registration and the `ui://tripcanvas/view.html` resource.
 - `backend/src/index.ts` stdio (default) and `--http` Streamable HTTP entry point.
 - `frontend/src/` the view. `main.ts` cables the host, the globe and the theme actions; `globe.ts`
