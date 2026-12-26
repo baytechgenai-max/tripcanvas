@@ -117,7 +117,7 @@ under `--json` still one JSON error object). A composite GitHub Action runs it f
 package (`uses: baytechgenai-max/tripcanvas/tools/mcp-app-check@<commit sha>`); the copy-paste
 workflow is in [tools/mcp-app-check](tools/mcp-app-check/README.md#in-github-actions). TripCanvas runs the check on itself (`npm run check:app`,
 which builds the server first when `backend/dist` is missing or older than its sources: 30 of 30
-pass on 2026-12-26 after round 38, 4 of 16 tools called, about 10 s; 21 of 21 on 2026-12-20), and the fork skeleton ships it.
+pass on 2026-12-27 after round 40, 4 of 22 tools called, about 5 s; 21 of 21 on 2026-12-20), and the fork skeleton ships it.
 
 **How it compares.** It is not the only checker. [`mcp-app-debug`](https://www.npmjs.com/package/mcp-app-debug)
 renders the view through App Bridge in a browser with 8 PASS/FAIL checks (real CSP header,
@@ -402,8 +402,8 @@ rest are estimates (see [About the data](#about-the-data)).
   Ethiopia) answers "No phrasebook entry" with the languages it lacks instead of guessing.
 - **It thinks about time.** With a start date, days are reordered so museums are not planned on the
   day they are closed; day trips start on arrival; sunrise treks and night shows keep their hour.
-- **Small and testable.** The view is one 357 kB HTML file (106 kB gzipped), the server bundle is
-  about 400 kB (112 kB gzipped), the engine answers in well under a millisecond, and a settled globe redraws only its
+- **Small and testable.** The view is one 359 kB HTML file (106 kB gzipped), the server bundle is
+  about 492 kB (136 kB gzipped), the engine answers in well under a millisecond, and a settled globe redraws only its
   moving route.
 
 ## Quick start
@@ -744,7 +744,7 @@ cities (omitted when none does). The text is a numbered list (`1. Minoo Park and
 message, not an error. It has no view.
 
 `collection` builds a themed shortlist of sights across cities. It takes optional `cities` (1 to
-6 names or ids as a list or text, resolved like destinations; omit for all 198 cities), optional
+6 names or ids as a list or text, resolved like destinations; omit for all 202 cities), optional
 `category` (one of the dataset's sight categories) or `interest` (one of its tags) — case and a
 simple plural are accepted, anything outside the vocabulary is an error listing the accepted
 words — optional `free` (only sights whose entry cost is $0 where the data has a price) and

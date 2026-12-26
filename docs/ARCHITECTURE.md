@@ -56,8 +56,38 @@ checks live in `scripts/`. A fork that wants the engine as its own package can m
   from the monthly climate (`bestmonths.ts`: 10 minus 0.5 per °C outside 18-26°C and 0.25 per
   rainy day, averaged across cities, best first with the per-city figures), suggest where to go
   for a month and constraints (`suggest.ts`: month fit from the same best-months and climate
-  rule, interests, region, mid-tier cost for the party, budget fit, top sights and the destination's coordinates for the globe), fit a trip to a target budget (`fit.ts`: balanced `planTrip` total against the target, headroom or gap, and up to five changes re-planned by `planTrip`), check a planned trip for problems (`checks.ts`: `planTrip`, then too-packed, early-start and late-end days, closed sights, empty days, travel-heavy days, duplicate sights, an unplaced must-see and an over-budget total, each a warning or info with a day or sight), find the best order to visit a list of cities (`order.ts`: every pair costed with the planner's `buildLeg`, every permutation checked up to 8!, least total travel time with alphabetical ties, the saving over the order given), collect a themed shortlist of sights across cities (`collection.ts`: cities, category, interest and free filters, must-see first then by city and sight name), answer rail routes between two cities (`railoptions.ts`: direct links first then every one-change route via a hub from the shipped rail graph, fastest first, 45 min per change, the fastest multi-change route, honest no-route notes), compare 2 to 4 destinations side by side (`comparedestinations.ts`: per-person-per-day cost at each tier, best months, sight count, top three sights and tags, plus cheapest per day, most sights, most best months, shared and unique tags, and shared best months), build a walking loop over one city's sights within an hours budget (`walk.ts`: nearest fitting sight first from the city centre, straight-line legs at 5 km/h plus each sight's visit time, a return leg, totals, the 8-sight cap and the sights left out), lay out one day hour by hour (`dayplan.ts`: day N of a trip or a city day, the planner's own stop times re-timed with its legs, lunch and dinner slots and opening-hours notes, closed sights dropped and replaced from the same city, sights past midnight dropped), split a cost among travellers in integer cents (`split.ts`: one total or named categories, custom weights, who paid, shares by largest fractional remainder with ties to the earlier traveller, and the greedy largest-debtor-to-largest-creditor settle-up), give a destination's essential phrases in its main local language(s) (`phrasebook.ts`: the offline table `data/phrases.json`, multi-language countries and honest gaps), export Markdown, iCalendar, CSV and the printable HTML page (`export.ts`) and the map formats KML, GPX 1.1 and GeoJSON (`maps.ts`: coordinates straight from the dataset, no I/O, no clock). `provenance.ts` holds the verified share and the data note that
-  argument, so tests can pass a synthetic city.
+  rule, interests, region, mid-tier cost for the party, budget fit, top sights and the
+  destination's coordinates for the globe), fit a trip to a target budget (`fit.ts`: balanced
+  `planTrip` total against the target, headroom or gap, and up to five changes re-planned by
+  `planTrip`), check a planned trip for problems (`checks.ts`: `planTrip`, then too-packed,
+  early-start and late-end days, closed sights, empty days, travel-heavy days, duplicate sights,
+  an unplaced must-see and an over-budget total, each a warning or info with a day or sight),
+  find the best order to visit a list of cities (`order.ts`: every pair costed with the planner's
+  `buildLeg`, every permutation checked up to 8!, least total travel time with alphabetical ties,
+  the saving over the order given), collect a themed shortlist of sights across cities
+  (`collection.ts`: cities, category, interest and free filters, must-see first then by city and
+  sight name), answer rail routes between two cities (`railoptions.ts`: direct links first then
+  every one-change route via a hub from the shipped rail graph, fastest first, 45 min per change,
+  the fastest multi-change route, honest no-route notes), compare 2 to 4 destinations side by
+  side (`comparedestinations.ts`: per-person-per-day cost at each tier, best months, sight count,
+  top three sights and tags, plus cheapest per day, most sights, most best months, shared and
+  unique tags, and shared best months), build a walking loop over one city's sights within an
+  hours budget (`walk.ts`: nearest fitting sight first from the city centre, straight-line legs
+  at 5 km/h plus each sight's visit time, a return leg, totals, the 8-sight cap and the sights
+  left out), lay out one day hour by hour (`dayplan.ts`: day N of a trip or a city day, the
+  planner's own stop times re-timed with its legs, lunch and dinner slots and opening-hours
+  notes, closed sights dropped and replaced from the same city, sights past midnight dropped),
+  split a cost among travellers in integer cents (`split.ts`: one total or named categories,
+  custom weights, who paid, shares by largest fractional remainder with ties to the earlier
+  traveller, and the greedy largest-debtor-to-largest-creditor settle-up), give a destination's
+  essential phrases in its main local language(s) (`phrasebook.ts`: the offline table
+  `data/phrases.json`, multi-language countries and honest gaps), break down a trip's budget
+  into its five categories, per-city totals and other tiers (`budget.ts`: reads the plan's own
+  budget, with an optional tier override), export Markdown, iCalendar, CSV and the printable
+  HTML page (`export.ts`) and the map formats KML, GPX 1.1 and GeoJSON (`maps.ts`: coordinates
+  straight from the dataset, no I/O, no clock). `provenance.ts` holds the verified share and the
+  data note that closes every text result (`dataQuality` in `structuredContent`). The engine
+  takes the dataset as an argument, so tests can pass a synthetic city.
 - **`backend/src/server.ts`** registers twenty-two tools (four of them with the view attached: `plan_trip`, `explore_destinations`, `suggest_trip` and `compare_trips`), two prompts, and the
   `ui://tripcanvas/view.html` resource. Every result carries a plain-text summary as well, so hosts
   without MCP Apps still work. Text a caller typed is only ever quoted back cleaned and capped
@@ -111,8 +141,8 @@ schedule and budget, which the test suite checks over 500 random trips.
 | Protocol | `scripts/smoke.mjs` | real MCP over stdio and HTTP: tools, prompts, resource, validation errors, Host header guard, GET/DELETE 405, the SDK client connecting without errors |
 | View units | `frontend/test/*.test.mjs` | theme resolution and the narrow rule, CSS scope per layout, contrast of colour tokens, where focus goes after a re-render, radio-group keys, journey text in every layout, explore cards (globe on hover and focus), suggest cards (result parsing, plan-button arguments, refusal text, globe on hover and focus), the compare table (result parsing, ties, an older result without `mustSee`, differences highlighted in every layout), globe pin picking |
 | View | `scripts/e2e-host.mjs` | the built view inside a real `AppBridge` host in headless Chrome: re-plan, export, full screen, refused download, layout switching, keyboard focus and radio groups in all three layouts, train changes, explore by keyboard with requests in flight, the globe's pick, keys and reduced motion, the narrow-host pick, no network requests, the browser demo |
-| Layout | `scripts/layout-check.mjs` | no horizontal overflow from 320 to 1100 px, light and dark, in every layout on six fixtures, plus the narrow-host pick |
-| Accessibility | `scripts/a11y-check.mjs` | axe-core with no violations, in every layout on six fixtures and the placeholder |
+| Layout | `scripts/layout-check.mjs` | no horizontal overflow from 320 to 1100 px, light and dark, in every layout on ten preview pages and the placeholder (with the reorder switch on and off), plus the narrow-host pick |
+| Accessibility | `scripts/a11y-check.mjs` | axe-core with no violations, light and dark at 390 px, in every layout on ten preview pages and the placeholder, plus the forced-colours check that a chosen switch stays distinguishable |
 | Rendering | `scripts/ui-snapshot.mjs`, `scripts/view-timing.mjs` | render equivalence of the panel against a saved record; view timings and the settled globe's cost, A/B across builds |
 | Data | `scripts/validate-data.mjs`, `scripts/verification-status.mjs` | schema, unique ids/names/aliases, country consistency, 4-decimal coordinates and ranges, distances, tag limits, sights shared across cities (within 100 m), verification logs: one entry per sight, dates, statuses, sources, corrected old -> new notes (tests in `scripts/test/validate-data.test.mjs`) |
 | Web demo | `scripts/web-demo-check.mjs`, `scripts/test/leaks.test.mjs` | the static demo (`npm run web:build`: the MCP server runs in the page over the SDK's in-memory transport) leaks no local paths, keys or personal identifiers, stays under its size budgets, and works in headless Chrome under its own CSP (`connect-src 'none'`): starter trip, presets, a re-plan from inside the view, Explore, Suggest (cards, a card's plan button, a refused call), a typed trip, a refused oversized input, axe on the page; `--url` runs the same on the deployed copy |

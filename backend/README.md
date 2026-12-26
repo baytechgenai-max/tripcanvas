@@ -2,17 +2,17 @@
 
 Plan trips on a live globe inside your AI chat. A travel MCP App built on
 [MCP Apps](https://github.com/modelcontextprotocol/ext-apps): twenty-two tools plan an itinerary,
-explore destinations, look up a city, export to a calendar, a CSV spreadsheet, a printable HTML page or a map, compare two trips side by side,
-explore destinations, look up a city, export to a calendar, a CSV spreadsheet, a printable HTML page or a map, compare two trips side by side, compare 2 to 4 destinations side by side,
-list day trips by train, find a sight anywhere in the dataset, list the sights near a city,
-collect a themed shortlist of sights across cities, list the rail routes between two cities, build a packing list from the trip's climate, rank the best months to go, suggest where to go
-collect a themed shortlist of sights across cities, look up traveller phrases for a destination's language, build a packing list from the trip's climate, rank the best months to go, suggest where to go
-from a month and budget, fit a trip to a target budget, check a planned trip for problems,
-find the best order to visit 2 to 8 cities, build a walking tour of one city and break down a trip's budget, plus an
-find the best order to visit 2 to 8 cities, break down a trip's budget and split a trip cost
-among travellers, plus an
-interactive globe view for hosts that support MCP Apps (plan, explore, suggest and compare results). So far the view has been tested in the official `AppBridge` in headless Chrome,
-not yet in a real chat host.
+explore destinations, look up a city, export to a calendar, a CSV spreadsheet, a printable HTML
+page or a map, compare two trips side by side, compare 2 to 4 destinations side by side, list day
+trips by train, find a sight anywhere in the dataset, list the sights near a city, collect a
+themed shortlist of sights across cities, list the rail routes between two cities, look up
+traveller phrases for a destination's language, build a packing list from the trip's climate, rank
+the best months to go, suggest where to go from a month and budget, fit a trip to a target budget,
+check a planned trip for problems, find the best order to visit 2 to 8 cities, plan one day hour
+by hour, build a walking tour of one city, break down a trip's budget and split a trip cost among
+travellers, plus an interactive globe view for hosts that support MCP Apps (plan, explore, suggest
+and compare results). So far the view has been tested in the official `AppBridge` in headless
+Chrome, not yet in a real chat host.
 
 No API keys, no network calls: everything plans from the curated dataset bundled in this package.
 
@@ -151,6 +151,7 @@ optional `free` (only $0 entry where the data has a price) and optional `limit` 
 name and sight name; each sight has `id`, `name`, `city`, `country`, `category`, `description`,
 `price` and `mustSee`. The text is grouped by city; `structuredContent` is `{ query: { cities?,
 category?, interest?, free, limit }, total, count, sights }`. No match is a `No sights match`
+message, not an error.
 `split_costs` divides a trip cost among travellers in integer cents. Give `total` (a number or
 text such as "$1,200.50") or `categories` (1 to 20 `{ name?, amount }` parts that are added up),
 not both; `travellers` as names (a list or text) or a count (numbered Traveller 1, ...; 20 at
@@ -161,7 +162,6 @@ fractional remainders, ties to the earlier traveller; with `paidBy` the settle-u
 the largest creditor from the largest debtor first (at most n-1). `structuredContent` is `{
 totalCents, totalUSD, categories?, travellers: [{ name, weight, shareCents, paidCents,
 balanceCents, status }], paymentsRecorded, transfers: [{ from, to, cents }] }`. Text only.
-message, not an error.
 `rail_options` answers "how do I get from city A to city B by rail?" from the shipped rail
 graph (145 sourced direct links). `from` and `to` take a destination name, id or alias, or a rail
 hub (Frankfurt, Verona, Hamburg, Vigo, Visp, Tsuruga, Delhi, Taichung, Tainan, Kaohsiung,
@@ -315,8 +315,7 @@ up to 12 sight names or ids (accents and small typos tolerated); each is schedul
 sight is an error naming it. `avoid` takes up to 24 sight names or ids and/or city names: an
 avoided sight never appears in any day, an avoided city is left out (and said so), a city with
 every sight avoided is dropped too, and an unknown item or a sight in both `mustSee` and `avoid`
-is an error naming it; `structuredContent` carries `avoid` and `leftOut`. 2831 of 2843 sights
-sight is an error naming it. `returnToStart` (boolean, default false) comes back to the first city:
+is an error naming it; `structuredContent` carries `avoid` and `leftOut`. `returnToStart` (boolean, default false) comes back to the first city:
 on two or more cities the leg from the last city to the first joins `legs` (flagged `return: true`),
 the between-cities budget and the last day as `returnTravel`, and shows in the text summary and the
 Markdown, HTML, calendar and KML exports; a single city has nothing to return from and says so in
