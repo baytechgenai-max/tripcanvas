@@ -61,12 +61,12 @@ try {
   const { tools } = await request('tools/list', {});
   const names = tools.map((t) => t.name).sort();
   console.log(`tools: ${names.join(', ')}`);
-  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'plan_trip', 'rail_options', 'suggest_trip', 'walking_tour']);
+  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'plan_trip', 'split_costs', 'walking_tour', 'rail_options', 'suggest_trip']);
   for (const name of ['plan_trip', 'explore_destinations', 'suggest_trip', 'compare_trips']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool._meta?.ui?.resourceUri, VIEW, `${name} must point at the view`);
   }
-  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months', 'budget_breakdown', 'nearby_sights', 'suggest_trip', 'fit_budget', 'check_trip', 'optimize_order', 'collection', 'rail_options', 'compare_destinations', 'walking_tour']) {
+  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_destinations', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months', 'budget_breakdown', 'nearby_sights', 'rail_options', 'suggest_trip', 'fit_budget', 'check_trip', 'optimize_order', 'collection', 'split_costs', 'walking_tour']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool.inputSchema?.type, 'object');
     assert.equal(tool.annotations?.readOnlyHint, true, `${name} should be read-only`);
@@ -337,6 +337,21 @@ try {
   assert.equal(badWalk.isError, true, 'an unknown city should be a tool error');
   assert.match(badWalk.content[0].text, /^Not in the TripCanvas dataset yet: Atlantis/);
   console.log(`walking_tour: Rome 3 h = ${walk.structuredContent.totals.sights} sights, ${walk.structuredContent.totals.distanceKm} km, ${walk.structuredContent.totals.totalHours} h; 12 h capped at ${cappedWalk.structuredContent.stops.length}; tiny budget explains the minimum`);
+  const split = await request('tools/call', { name: 'split_costs', arguments: { total: 100, travellers: ['Ana', 'Ben', 'Cy'], paidBy: { Ana: 100 } } });
+  assert.ok(!split.isError, split.content?.[0]?.text);
+  assert.deepEqual(split.structuredContent.travellers.map((p) => p.shareCents), [3334, 3333, 3333]);
+  assert.equal(split.structuredContent.travellers.reduce((n, p) => n + p.shareCents, 0), split.structuredContent.totalCents);
+  assert.deepEqual(split.structuredContent.transfers, [{ from: 'Ben', to: 'Ana', cents: 3333 }, { from: 'Cy', to: 'Ana', cents: 3333 }]);
+  assert.match(split.content[0].text, /^Split of \$100 among 3 travellers, equal shares:/);
+  assert.match(split.content[0].text, /- Ben pays Ana \$33\.33/);
+  const splitWeighted = await request('tools/call', { name: 'split_costs', arguments: { categories: [{ name: 'Stay', amount: 600 }, { name: 'Food', amount: 360 }], travellers: 'Ana, Ben and Cy', shares: { Ana: 2 } } });
+  assert.ok(!splitWeighted.isError, splitWeighted.content?.[0]?.text);
+  assert.deepEqual(splitWeighted.structuredContent.travellers.map((p) => p.shareCents), [48000, 24000, 24000]);
+  assert.equal(splitWeighted.structuredContent.transfers.length, 0);
+  const badSplit = await request('tools/call', { name: 'split_costs', arguments: { total: 100, travellers: ['Ana', 'Ben'], paidBy: { Ana: 40 } } });
+  assert.equal(badSplit.isError, true, 'paidBy that does not add up to the total should be a tool error');
+  assert.match(badSplit.content[0].text, /^paidBy adds up to \$40 but the total is \$100/);
+  console.log(`split_costs: $${split.structuredContent.totalUSD} among 3, ${split.structuredContent.transfers.length} transfers; weighted $${splitWeighted.structuredContent.totalUSD} at 2:1:1`);
   // Country names and everyday interest words work on the built server too.
   const country = await request('tools/call', {
     name: 'plan_trip',
