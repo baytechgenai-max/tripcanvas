@@ -232,6 +232,11 @@
   white-space: nowrap;
 }
 
+/* The strip scrolls, so an outside ring would be clipped at its edge: draw it inside the chip. */
+.panel[data-theme-id='compact'] .citystrip button:focus-visible {
+  outline-offset: -2px;
+}
+
 .panel[data-theme-id='compact'] .warn {
   margin: 8px 0 0;
   padding: 6px 10px 6px 24px;
@@ -382,6 +387,7 @@
   font-size: 12px;
 }
 
+/* Full secondary-text contrast (5.3:1 light, 6.8:1 dark): at 60% opacity the × read 2.4:1. */
 .panel[data-theme-id='compact'] .x {
   border: 0;
   background: transparent;
@@ -391,11 +397,10 @@
   cursor: pointer;
   padding: 1px 6px;
   border-radius: 6px;
-  opacity: 0.6;
 }
 
 .panel[data-theme-id='compact'] .x:hover {
-  opacity: 1;
+  color: var(--fg);
   background: var(--bg2);
 }
 
@@ -510,8 +515,10 @@
   }
 }
 
-/* Phones (and any touch screen): every button and menu in the panel is a 44 px touch target. */
+/* Phones (and any touch screen): every button, menu and disclosure summary in the panel is a
+   44 px touch target (the day folds and the Interests disclosure are <summary> elements). */
 @media (max-width: 520px), (pointer: coarse) {
   .panel[data-theme-id='compact'] button,
-  .panel[data-theme-id='compact'] select { min-height: 44px; min-width: 44px; }
+  .panel[data-theme-id='compact'] select,
+  .panel[data-theme-id='compact'] summary { min-height: 44px; min-width: 44px; }
 }

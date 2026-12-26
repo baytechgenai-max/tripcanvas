@@ -105,8 +105,9 @@ test('style.css styles only tokens, chrome, focus rings and the shared ui/dom.ts
   const foreign = list.filter((s) => (s.match(/\.[\w-]+/g) ?? []).some((c) => !shared.has(c.slice(1))));
   assert.deepEqual(foreign, [], 'style.css styles classes a theme owns: move these rules into themes/<id>.css');
   // Bare element selectors would reach into every theme's markup; only page-level ones are allowed
-  // (`button` appears only in the print rule that keeps every control off paper).
-  const elements = list.filter((s) => /^[a-z][\w-]*(\s|$)/.test(s) && !/^(body|a|button)$/.test(s) && !/^(button|select):focus-visible$/.test(s));
+  // (`button` appears only in the print rule that keeps every control off paper; the focus rings
+  // are shared chrome and cover Compact's <summary> disclosures too).
+  const elements = list.filter((s) => /^[a-z][\w-]*(\s|$)/.test(s) && !/^(body|a|button)$/.test(s) && !/^(button|select|summary):focus-visible$/.test(s));
   assert.deepEqual(elements, [], 'style.css styles theme markup by element');
 });
 

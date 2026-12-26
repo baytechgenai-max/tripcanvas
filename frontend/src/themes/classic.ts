@@ -21,7 +21,8 @@ function budgetCard(t: Trip): HTMLElement {
     ['Activities', b.breakdown.activities],
     ['Between cities', b.breakdown.intercity],
   ];
-  const bar = h('div', { class: 'bar' });
+  // Decorative: the legend under it repeats every figure as text (as in Timeline and Compact).
+  const bar = h('div', { class: 'bar', 'aria-hidden': 'true' });
   const legend = h('div', { class: 'legend' });
   parts.forEach(([name, value], i) => {
     if (value <= 0) return;

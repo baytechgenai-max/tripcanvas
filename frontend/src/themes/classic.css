@@ -13,6 +13,10 @@
 :where(.panel[data-theme-id='classic']) .foot { font-size: 12px; margin-top: 14px; }
 
 :where(.panel[data-theme-id='classic']) .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+/* A long trip's prices (a 20-day luxury tier is five figures) scroll inside the pill instead of
+   widening the panel at 320 px. Same rule as Timeline's sheet. */
+.panel[data-theme-id='classic'] .seg { max-width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+.panel[data-theme-id='classic'] .seg button { flex: none; }
 
 /* ---------- budget card ---------- */
 
@@ -47,8 +51,9 @@
 :where(.panel[data-theme-id='classic']) .stop .body { flex: 1; min-width: 0; }
 :where(.panel[data-theme-id='classic']) .stop .name { font-weight: 600; }
 :where(.panel[data-theme-id='classic']) .stop .name .chip { margin-left: 6px; font-weight: 400; }
-:where(.panel[data-theme-id='classic']) .x { border: 0; background: transparent; color: var(--fg2); font-size: 18px; line-height: 1; cursor: pointer; padding: 2px 6px; border-radius: 6px; opacity: 0.5; }
-:where(.panel[data-theme-id='classic']) .x:hover { opacity: 1; background: var(--bg2); }
+/* Full secondary-text contrast (5.3:1 light, 6.8:1 dark): at 50% opacity the × read 2.1:1. */
+:where(.panel[data-theme-id='classic']) .x { border: 0; background: transparent; color: var(--fg2); font-size: 18px; line-height: 1; cursor: pointer; padding: 2px 6px; border-radius: 6px; }
+:where(.panel[data-theme-id='classic']) .x:hover { background: var(--bg2); color: var(--fg); }
 :where(.panel[data-theme-id='classic']) .cta { margin-top: 8px; border: 0; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 600; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
 
 /* ---------- actions, city strip, small controls ---------- */
@@ -57,6 +62,8 @@
 :where(.panel[data-theme-id='classic']) .bycity { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
 :where(.panel[data-theme-id='classic']) .citystrip { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 2px; scrollbar-width: thin; }
 :where(.panel[data-theme-id='classic']) .citystrip .mini { white-space: nowrap; flex: none; }
+/* The strip scrolls, so an outside ring would be clipped at its edge: draw it inside the chip. */
+:where(.panel[data-theme-id='classic']) .citystrip button:focus-visible { outline-offset: -2px; }
 :where(.panel[data-theme-id='classic']) .ghost { border: 1px solid var(--line); background: transparent; color: var(--fg); font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
 :where(.panel[data-theme-id='classic']) .ghost:hover { background: var(--bg2); }
 :where(.panel[data-theme-id='classic']) .cityline { margin: 6px 0 2px; }

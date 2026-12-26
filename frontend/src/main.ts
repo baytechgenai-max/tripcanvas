@@ -4,6 +4,7 @@ import './style.css';
 import { App, applyDocumentTheme, applyHostFonts, applyHostStyleVariables } from '@modelcontextprotocol/ext-apps';
 import type { McpUiHostContext } from '@modelcontextprotocol/ext-apps';
 import { Globe } from './globe';
+import { resultSummary } from './ui/announce';
 import { isAutomatic, rememberTheme, reorderEnabled, resolveTheme } from './ui/config';
 import { h, money } from './ui/dom';
 import { kindOf, markOf, pickFocus } from './ui/focus';
@@ -36,7 +37,9 @@ const toastEl = h('div', { class: 'toast', role: 'status' });
 const globeStatus = h('p', { class: 'sr-only', role: 'status' });
 // Says where a moved stop or day landed, once the re-planned trip is on screen (reorder switch).
 const moveStatus = h('p', { class: 'sr-only', role: 'status', id: 'move-status' });
-root.append(canvas, panel, toastEl, globeStatus, moveStatus);
+// Says what an explore or suggest result now lists, after a filter re-queries it (ui/announce.ts).
+const resultStatus = h('p', { class: 'sr-only', role: 'status', id: 'result-status' });
+root.append(canvas, panel, toastEl, globeStatus, moveStatus, resultStatus);
 /** The reorder switch, read once: off by default (ui/config.ts). */
 const reorder = reorderEnabled();
 
@@ -505,6 +508,7 @@ function render(data: unknown): boolean {
   }
   current = model;
   paint();
+  resultStatus.textContent = resultSummary(model);
   return true;
 }
 
