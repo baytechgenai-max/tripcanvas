@@ -3,8 +3,10 @@
 // it reports the headroom; over, it reports the gap and up to five concrete changes, each re-planned
 // and costed by planTrip (no new math): the budget tier, the budget tier one day shorter, the
 // balanced tier with days dropped from the longest city one at a time, and the balanced tier with
-// the most expensive optional paid sights left out through `avoid`. A cheaper month is not offered:
-// the dataset has no month-by-month prices (best_months scores climate only). Pure logic, no I/O.
+// the most expensive optional paid sights left out through `avoid` (only when that costs less than
+// the balanced plan: leaving a sight out can let a pricier one take its place). A cheaper month is
+// not offered: the dataset has no month-by-month prices (best_months scores climate only). Pure
+// logic, no I/O.
 import { allDestinations } from '../data.js';
 import type { BudgetTier, Destination, FitBudgetOption, FitBudgetResult, Trip } from '../types.js';
 import { clip, plain } from './echo.js';
@@ -204,20 +206,30 @@ export function fitBudget(params: FitBudgetParams, dests: Destination[] = allDes
     }
     candidates.sort((a, b) => b.costUSD - a.costUSD || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
     const pool = candidates.slice(0, room);
-    let lastGood: { total: number; removed: typeof pool } | undefined;
+    // Try leaving out the 1, 2, ... priciest sights. Leaving a sight out can let a lower-ranked
+    // but pricier sight take its place (or move the route), so a step is not always a saving: take
+    // the first step that fits the target, otherwise the cheapest step tried, and offer it only
+    // when it costs less than the balanced plan.
+    const tried: Array<{ total: number; removed: typeof pool }> = [];
     for (let k = 1; k <= pool.length; k++) {
       const removed = pool.slice(0, k);
       let trip: Trip;
       try {
         trip = planTrip({ ...rest, style: FIT_STYLE, avoid: [...existingAvoid, ...removed.map((c) => c.id)] }, dests);
       } catch (e) {
-        // Leaving out this sight leaves nothing to plan; stop at the last option that worked.
+        // Leaving out this sight leaves nothing to plan; stop at the last step that worked.
         if (e instanceof PlanError) break;
         throw e;
       }
-      lastGood = { total: trip.budget.total, removed };
+      tried.push({ total: trip.budget.total, removed });
       if (trip.budget.total <= target) break;
     }
+    const fitting = tried.find((t) => t.total <= target);
+    let lastGood = fitting;
+    if (!lastGood) {
+      for (const t of tried) if (!lastGood || t.total < lastGood.total) lastGood = t;
+    }
+    if (lastGood && lastGood.total >= baseTotal) lastGood = undefined;
     let sightsOption: FitBudgetOption | undefined;
     if (lastGood) {
       const n = lastGood.removed.length;
