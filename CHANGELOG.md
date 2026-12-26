@@ -20,6 +20,20 @@ First version.
   a budget too small for any sight is an empty tour whose note names the quickest round trip and
   the smallest budget that works; an unknown city is an error with close matches. Text only,
   read-only and closed-world.
+- `phrasebook`: essential phrases for a destination's main local language(s), from the shipped
+  offline table `data/phrases.json` (58 languages, 140 countries: 138 with an entry, Bhutan and
+  Ethiopia without). Takes `destination` (a city name, id or alias, resolved like `plan_trip`;
+  a country name picks its best-covered city and says so) and returns 13 phrases — hello,
+  please, thank you, yes, no, excuse me, sorry, goodbye, how much is this, where is the toilet,
+  help, water and food — each with the English meaning, the local script and a simplified
+  romanised reading guide (notes flag register and dialect where they matter). Multi-language
+  countries list every language the table has, primary first (German, French and Italian for
+  Switzerland; Arabic and French for Morocco), with a note and the `notCovered` local languages
+  it lacks; a country without an entry returns `covered: false` with its `notCovered` languages
+  instead of guessing. `structuredContent` is `{ destination: { id, name, country }, country,
+  covered, languages: [{ code, name, nativeName, script, phrases }], notCovered?, countryNote?,
+  notes? }` plus `dataQuality`. An unknown destination is an error with close matches. Text
+  only, read-only and closed-world.
 - Optional live adapters, off by default: `--live weather,fx` (or `TRIPCANVAS_LIVE`) adds live
   weather (Open-Meteo: the forecast within 16 days, otherwise the same dates averaged over the last
   three years of records) and exchange rates (ECB reference rates via Frankfurter: every city's

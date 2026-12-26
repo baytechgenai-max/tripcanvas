@@ -38,6 +38,8 @@ const examples = [
   { name: 'compare_destinations', arguments: { destinations: ['Berlin', 'Tokyo', 'Porto'] }, lines: 17 },
   { name: 'walking_tour', arguments: { city: 'Rome' }, lines: 9 },
   { name: 'split_costs', arguments: { total: 100, travellers: ['Ana', 'Ben', 'Cy'], paidBy: { Ana: 100 } }, lines: 8 },
+  { name: 'phrasebook', arguments: { destination: 'Kyoto' }, lines: 16 },
+  { name: 'phrasebook', arguments: { destination: 'Thimphu' }, lines: 3 },
 ];
 
 const child = spawn(process.execPath, [join(root, 'backend', 'dist', 'index.js')], { stdio: ['pipe', 'pipe', 'inherit'] });

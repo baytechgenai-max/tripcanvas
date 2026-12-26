@@ -3,6 +3,7 @@
 //   1. the leak scan (no local paths, secrets, source maps or personal identifiers) and size budgets;
 //   2. the folder served as static files with its own _headers (so the CSP is enforced), opened in
 //      headless Chrome: the MCP server in the page lists its seventeen tools, the starter trip renders in
+//      headless Chrome: the MCP server in the page lists every tool, the starter trip renders in
 //      the real view, the presets, Explore, Suggest (cards, a card's plan button and a refused call),
 //      Compare (the side-by-side table, highlighted differences, a malformed result ignored)
 //      and a typed trip work, a switch inside the view re-plans
@@ -156,7 +157,7 @@ try {
   await page.waitForFunction(() => window.host && window.HOST_SERVER);
   await page.evaluate(() => window.host.ready);
   const tools = await page.evaluate(async () => (await window.HOST_SERVER.listTools()).tools.map((t) => t.name).sort());
-  assert.deepEqual(tools, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'plan_trip', 'split_costs', 'walking_tour', 'rail_options', 'suggest_trip']);
+  assert.deepEqual(tools, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'phrasebook', 'plan_trip', 'rail_options', 'split_costs', 'suggest_trip', 'walking_tour']);
   assert.equal(datasetRequests, 1, 'the page should load dataset-index.js once, from its own folder');
   // Cloudflare Pages answers /view.html with a 308 to /view (its pretty URLs), so match either.
   const view = page.frames().find((f) => f.parentFrame() === page.mainFrame() && /\/view(\.html)?$/.test(new URL(f.url()).pathname));

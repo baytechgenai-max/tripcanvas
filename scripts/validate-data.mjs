@@ -444,7 +444,64 @@ export function validateDataset({ rootDir = root, files, today } = {}) {
     }
   }
 
-  return { errors, unreadable, notes, destCount, poiCount, fileCount: list.length };
+
+  // The phrasebook table (data/phrases.json) is checked on a full run: every language carries the
+  // 13 phrases with local script and romanisation, and its country list is exactly the dataset's.
+  const PHRASE_IDS = ['hello', 'please', 'thank_you', 'yes', 'no', 'excuse_me', 'sorry', 'goodbye', 'how_much', 'where_is', 'help', 'water', 'food'];
+  let phraseSummary = '';
+  if (fullDataset) {
+    const perr = (m) => errors.push(`phrases.json: ${m}`);
+    let book;
+    try {
+      book = JSON.parse(readFileSync(join(rootDir, 'data', 'phrases.json'), 'utf8'));
+    } catch (e) {
+      perr(`cannot parse JSON - ${e.message}`);
+    }
+    if (book) {
+      if (!book || typeof book !== 'object' || book.version !== 1) perr('version must be 1');
+      if (!Array.isArray(book.phrases) || book.phrases.map((p) => p?.id).join(',') !== PHRASE_IDS.join(',')) {
+        perr(`phrases must list ${PHRASE_IDS.join(', ')} in order`);
+      }
+      const langs = book.languages && typeof book.languages === 'object' ? book.languages : {};
+      const used = new Set();
+      for (const [code, lang] of Object.entries(langs)) {
+        if (!isStr(lang?.name, 60) || !isStr(lang?.nativeName, 80) || !isStr(lang?.script, 80)) perr(`language ${code}: name, nativeName and script are required`);
+        const keys = Object.keys(lang?.phrases ?? {});
+        if (keys.length !== PHRASE_IDS.length || PHRASE_IDS.some((id) => !keys.includes(id))) perr(`language ${code}: needs exactly ${PHRASE_IDS.length} phrases (${PHRASE_IDS.join(', ')})`);
+        for (const id of PHRASE_IDS) {
+          const p = lang?.phrases?.[id];
+          if (!p || !isStr(p.local, 200) || !isStr(p.romanization, 200)) perr(`language ${code}.${id}: local and romanization are required`);
+          if (p && p.note !== undefined && !isStr(p.note, 300)) perr(`language ${code}.${id}: note must be a non-empty string`);
+        }
+      }
+      const countries = book.countries && typeof book.countries === 'object' ? book.countries : {};
+      const datasetCountries = new Set();
+      for (const e of loaded) if (e && e.d && typeof e.d.country === 'string') datasetCountries.add(e.d.country);
+      for (const c of datasetCountries) if (!countries[c]) perr(`country "${c}" from the destinations is missing`);
+      for (const [c, entry] of Object.entries(countries)) {
+        if (!datasetCountries.has(c)) perr(`country "${c}" is not in the destinations`);
+        if (!Array.isArray(entry?.languages)) {
+          perr(`country ${c}: languages must be an array`);
+          continue;
+        }
+        if (!entry.languages.length && !isStr(entry.note, 400)) perr(`country ${c}: a country with no entry needs a note saying why`);
+        for (const code of entry.languages) {
+          if (!langs[code]) perr(`country ${c}: unknown language "${code}"`);
+          used.add(code);
+        }
+        if (entry.notCovered !== undefined && !(Array.isArray(entry.notCovered) && entry.notCovered.length && entry.notCovered.every((x) => isStr(x, 60)))) {
+          perr(`country ${c}: notCovered must be non-empty strings`);
+        }
+        if (entry.note !== undefined && !isStr(entry.note, 400)) perr(`country ${c}: note must be a non-empty string`);
+      }
+      for (const code of Object.keys(langs)) if (!used.has(code)) perr(`language ${code} is not used by any country`);
+      const total = Object.keys(countries).length;
+      const covered = Object.values(countries).filter((x) => x?.languages?.length).length;
+      phraseSummary = `, a phrasebook of ${Object.keys(langs).length} languages in ${covered} of ${total} countries (${total - covered} with no entry)`;
+    }
+  }
+
+  return { errors, unreadable, notes, destCount, poiCount, phraseSummary, fileCount: list.length };
 }
 
 function main() {
@@ -471,7 +528,7 @@ function main() {
     console.error(`\nFAILED: ${result.errors.length} problem(s) in ${result.fileCount} file(s).`);
     process.exit(1);
   }
-  console.log(`OK: ${result.destCount} destinations, ${result.poiCount} points of interest in ${result.fileCount} file(s).`);
+  console.log(`OK: ${result.destCount} destinations, ${result.poiCount} points of interest in ${result.fileCount} file(s)${result.phraseSummary}.`);
 }
 
 const direct = (() => {

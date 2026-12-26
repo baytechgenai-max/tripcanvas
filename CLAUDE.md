@@ -20,6 +20,7 @@ what the user changed back to the model.
   - `comparedestinations.ts` `compare_destinations`: 2 to 4 destinations side by side (cost per day by tier, best months, sight count, top sights, tags) with a which-fits-what summary.
   - `walk.ts` `walking_tour`: a walking loop over one city's sights within an hours budget (nearest fitting sight first, 5 km/h, return leg, totals, cap and left-out).
   - `split.ts` `split_costs`: split a trip cost among travellers in integer cents, with custom weights, who paid, balances and settle-up transfers.
+  - `phrasebook.ts` `phrasebook`: 13 essential phrases for a destination's main local language(s) from `data/phrases.json` (multi-language countries and honest gaps).
 - `backend/src/server.ts` tool registration and the `ui://tripcanvas/view.html` resource.
 - `backend/src/index.ts` stdio (default) and `--http` Streamable HTTP entry point.
 - `frontend/src/` the view. `main.ts` cables the host, the globe and the theme actions; `globe.ts`
@@ -28,7 +29,8 @@ what the user changed back to the model.
   `timeline.ts`) and their scoped CSS. The build is a single self-contained HTML file; it must stay
   free of network requests.
 - `data/destinations/*.json` the dataset (schema in `data/SCHEMA.md`, vocabulary in
-  `data/vocabulary.json`, verification logs in `data/verification/`).
+  `data/vocabulary.json`, verification logs in `data/verification/`); `data/phrases.json` the
+  phrasebook table (languages, 13 phrases each, and a country map).
 - `scripts/` data validator, build, smoke, e2e, demo, layout check, preview, verification report.
 - `infra/` Dockerfile, compose file and CI workflow (copy `infra/github/workflows/ci.yml` to
   `.github/workflows/` to enable).

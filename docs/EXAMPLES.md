@@ -1,6 +1,7 @@
 # What the text looks like
 
 These are real outputs from the built server, captured through MCP calls on 2026-12-03 (the map-format blocks of `export_trip` added on 2026-12-21, the CSV block added on 2026-12-24, the printable HTML page also reachable as `export_trip` with `format: "html"` since 2026-12-26, the `explore_destinations` block refreshed on 2026-12-21, when 20 cities were added and again when 14 more were and on 2026-12-22 when 15 more were, then 5 more, then when Thimphu's nightly fee was counted and 5 more were added, then when Moscow was added, then when Tehran, Isfahan and Baghdad were added, then when Lusaka, Harare and Maputo were added, then when San Juan and Managua were added, then when Luanda, Gaborone and Suva were added, then when Port Moresby, Apia and Antananarivo were added, then when Tegucigalpa, Yaoundé and Dili were added, then when Lomé, Malé and Castries were added, then when Cotonou, San Marino and Roseau were added, then when St. George's, Kingstown, Koror and South Tarawa were added, and the train block's last lines on 2026-12-21, when the train times were sourced; the `check_trip` block added on 2026-12-26). They are
+These are real outputs from the built server, captured through MCP calls on 2026-12-03 (the map-format blocks of `export_trip` added on 2026-12-21, the CSV block added on 2026-12-24, the printable HTML page also reachable as `export_trip` with `format: "html"` since 2026-12-26, the `explore_destinations` block refreshed on 2026-12-21, when 20 cities were added and again when 14 more were and on 2026-12-22 when 15 more were, then 5 more, then when Thimphu's nightly fee was counted and 5 more were added, then when Moscow was added, then when Tehran, Isfahan and Baghdad were added, then when Lusaka, Harare and Maputo were added, then when San Juan and Managua were added, then when Luanda, Gaborone and Suva were added, then when Port Moresby, Apia and Antananarivo were added, then when Tegucigalpa, Yaoundé and Dili were added, then when Lomé, Malé and Castries were added, then when Cotonou, San Marino and Roseau were added, and the train block's last lines on 2026-12-21, when the train times were sourced; the `check_trip` block added on 2026-12-26, the `phrasebook` blocks added on 2026-12-26). They are
 what a host shows when it does no rendering at all; with MCP Apps the same data drives the globe and
 itinerary view. Costs and times are planning estimates, not live prices. Each text result ends with
 a one-line note saying so (2829 of 2843 sights and 145 of 145 train connections checked against a
@@ -584,3 +585,36 @@ Amounts are in US dollars. All arithmetic is in whole cents: leftover cents go t
 ```
 
 The same figures are in `structuredContent` (`totalCents`, `totalUSD`, `categories?` as `{ name, cents }`, `travellers` as `{ name, weight, shareCents, paidCents, balanceCents, status }`, `paymentsRecorded` and `transfers` as `{ from, to, cents }`, plus `dataQuality`). Every amount is in integer cents: the hundred dollars here is `totalCents: 10000`, the three shares are `3334`, `3333` and `3333` — the leftover cent goes to the largest fractional remainder, ties to the earlier traveller in the list — and the balances `6666`, `-3333`, `-3333` add up to zero. `status` is `owes`, `owed` or `settled`; `balanceCents` is `paidCents - shareCents`. `total` (a number or text such as `"$1,200.50"`) and `categories` (1 to 20 `{ name?, amount }` parts that are added up) are alternatives, not both. `travellers` is a list of names, text like `"Ana, Ben and Cy"`, or a count (numbered Traveller 1, Traveller 2, ...); names must be different. Optional `shares` gives custom weights by name (`{"Ana": 2}` means a 2:1:1 split; a traveller not listed counts as 1 and weight 0 pays nothing) and optional `paidBy` gives who paid how much by name (unlisted travellers paid 0; the amounts must add up to the total). Without `paidBy` nobody has paid: each traveller owes their share and `transfers` is empty. With `paidBy` the settle-up transfers clear the largest debtor against the largest creditor first (ties to the earlier traveller), at most one transfer fewer than travellers with a balance.
+## `phrasebook`: 13 phrases for Kyoto, Japan
+
+```
+Essential phrases for Kyoto, Japan: Japanese (日本語), 13 phrases.
+- Hello — こんにちは (konnichiwa)
+- Please — お願いします (onegaishimasu)
+- Thank you — ありがとうございます (arigatō gozaimasu)
+- Yes — はい (hai)
+- No — いいえ (iie)
+- Excuse me — すみません (sumimasen)
+- Sorry — すみません (sumimasen)
+  Sumimasen covers both "sorry" and "excuse me"; ごめんなさい (gomen nasai) is a more direct apology.
+- Goodbye — さようなら (sayōnara)
+- How much is this? — いくらですか？ (ikura desu ka?)
+- Where is the toilet? — トイレはどこですか？ (toire wa doko desu ka?)
+- Help! — 助けてください！ (tasukete kudasai!)
+- Water — 水 (mizu)
+- Food — 食べ物 (tabemono)
+
+Phrases come from a short offline traveller table (13 per language). Romanisation is a simplified reading guide: for languages written in Latin letters it repeats the phrase, and a note flags the main exceptions. Check a phrasebook or a local speaker before relying on a phrase for anything important.
+```
+
+The same phrases are in `structuredContent` (`destination` as `{ id, name, country }`, `country`, `covered`, and `languages` as `{ code, name, nativeName, script, phrases: [{ id, english, local, romanization, note? }] }`, plus `dataQuality`). `destination` takes a city name, id or alias, resolved like destinations; a country name picks its best-covered city and a note says so. Multi-language countries list every language the table has, primary first (German, French and Italian for Switzerland; Arabic and French for Morocco), with a `countryNote` and any `notCovered` local languages the table lacks; a country with no entry returns `covered: false`, `languages: []` and its `notCovered` languages, not an error. Unknown destinations are errors with close matches.
+
+## `phrasebook`: a country with no entry (Thimphu, Bhutan)
+
+```
+No phrasebook entry for Thimphu, Bhutan yet: the table has no Dzongkha entry.
+Note: Dzongkha is the national language and English is widely used in tourism and education.
+The table covers 58 languages in 138 of the 140 countries in the dataset; it does not guess phrases for languages it lacks.
+```
+
+`structuredContent` is `{ destination: { id, name, country }, country, covered: false, languages: [], notCovered: ["Dzongkha"], countryNote }` plus `dataQuality`: the table says what it lacks instead of guessing a phrase.

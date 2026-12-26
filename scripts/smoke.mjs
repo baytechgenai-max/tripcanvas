@@ -61,12 +61,12 @@ try {
   const { tools } = await request('tools/list', {});
   const names = tools.map((t) => t.name).sort();
   console.log(`tools: ${names.join(', ')}`);
-  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'plan_trip', 'split_costs', 'walking_tour', 'rail_options', 'suggest_trip']);
+  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'phrasebook', 'plan_trip', 'rail_options', 'split_costs', 'suggest_trip', 'walking_tour']);
   for (const name of ['plan_trip', 'explore_destinations', 'suggest_trip', 'compare_trips']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool._meta?.ui?.resourceUri, VIEW, `${name} must point at the view`);
   }
-  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_destinations', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months', 'budget_breakdown', 'nearby_sights', 'rail_options', 'suggest_trip', 'fit_budget', 'check_trip', 'optimize_order', 'collection', 'split_costs', 'walking_tour']) {
+  for (const name of ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'nearby_sights', 'optimize_order', 'packing_list', 'phrasebook', 'plan_trip', 'rail_options', 'split_costs', 'suggest_trip', 'walking_tour']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool.inputSchema?.type, 'object');
     assert.equal(tool.annotations?.readOnlyHint, true, `${name} should be read-only`);
@@ -352,6 +352,20 @@ try {
   assert.equal(badSplit.isError, true, 'paidBy that does not add up to the total should be a tool error');
   assert.match(badSplit.content[0].text, /^paidBy adds up to \$40 but the total is \$100/);
   console.log(`split_costs: $${split.structuredContent.totalUSD} among 3, ${split.structuredContent.transfers.length} transfers; weighted $${splitWeighted.structuredContent.totalUSD} at 2:1:1`);
+  const phrases = await request('tools/call', { name: 'phrasebook', arguments: { destination: 'Kyoto' } });
+  assert.ok(!phrases.isError, phrases.content?.[0]?.text);
+  assert.equal(phrases.structuredContent.covered, true);
+  assert.equal(phrases.structuredContent.languages[0].code, 'ja');
+  assert.equal(phrases.structuredContent.languages[0].phrases.length, 13);
+  assert.match(phrases.content[0].text, /^Essential phrases for Kyoto, Japan: Japanese \(日本語\), 13 phrases\./);
+  const noPhrases = await request('tools/call', { name: 'phrasebook', arguments: { destination: 'Thimphu' } });
+  assert.ok(!noPhrases.isError, 'no phrasebook entry is not an error');
+  assert.equal(noPhrases.structuredContent.covered, false);
+  assert.deepEqual(noPhrases.structuredContent.notCovered, ['Dzongkha']);
+  assert.match(noPhrases.content[0].text, /^No phrasebook entry for Thimphu, Bhutan yet/);
+  const badPhrases = await request('tools/call', { name: 'phrasebook', arguments: { destination: 'Atlantis' } });
+  assert.equal(badPhrases.isError, true, 'an unknown destination should be a tool error');
+  console.log(`phrasebook: Kyoto, Japan ${phrases.structuredContent.languages[0].phrases.length} phrases; Thimphu, Bhutan no entry (${noPhrases.structuredContent.notCovered.join(', ')})`);
   // Country names and everyday interest words work on the built server too.
   const country = await request('tools/call', {
     name: 'plan_trip',

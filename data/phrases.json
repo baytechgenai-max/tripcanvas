@@ -3831,6 +3831,11 @@
         "el"
       ]
     },
+    "Grenada": {
+      "languages": [
+        "en"
+      ]
+    },
     "Guatemala": {
       "languages": [
         "es"
@@ -3952,6 +3957,15 @@
         "en"
       ],
       "note": "Swahili and English are both official; Swahili is the main everyday language and English the language of business and tourism."
+    },
+    "Kiribati": {
+      "languages": [
+        "en"
+      ],
+      "notCovered": [
+        "Gilbertese"
+      ],
+      "note": "Gilbertese (Kiribati) is the main language; English is an official language and is widely used in administration and tourism."
     },
     "Kuwait": {
       "languages": [
@@ -4151,6 +4165,15 @@
       ],
       "note": "Urdu is the national language and English is official; Punjabi, Sindhi, Pashto and Saraiki are widely spoken at home."
     },
+    "Palau": {
+      "languages": [
+        "en"
+      ],
+      "notCovered": [
+        "Palauan"
+      ],
+      "note": "Palauan and English are the official languages; English is widely used in tourism and government."
+    },
     "Panama": {
       "languages": [
         "es"
@@ -4236,6 +4259,11 @@
         "Saint Lucian Creole (Kwéyòl)"
       ],
       "note": "English is the official language; Saint Lucian Creole (French-based) is widely spoken."
+    },
+    "Saint Vincent and the Grenadines": {
+      "languages": [
+        "en"
+      ]
     },
     "Samoa": {
       "languages": [
