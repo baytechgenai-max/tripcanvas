@@ -1722,7 +1722,6 @@
     }
    },
    {
-<<<<<<< HEAD
     "name": "check_trip",
     "title": "Check a trip",
     "description": "Does this plan actually work? Takes the same arguments as plan_trip (destinations, days, startDate, month, pace, travellers, interests, mustSee, avoid, and the rest, including budgetUSD) and plans the trip with the same engine, then checks the plan for the problems a traveller should know before booking. Each issue has a severity (warning or info), a code and a short message naming the day or sight: too-packed (more than 10 h of sightseeing, or more than 8 h at a relaxed pace), early-start (first stop before 07:00) and late-end (last stop after 22:00), closed-sight (a sight usually closed on its scheduled weekday, when a startDate is given), empty-day (a day with no sights), travel-heavy (more than 6 h of inter-city travel on one day), duplicate-sight, must-see-unplaced (a mustSee the planner could not place), and over-budget (the total over budgetUSD when given). Only what the dataset supports is checked: there are no opening hours beyond the closed weekdays, no ticket availability and no seasonal closures. Returns ok (true when there are no warnings), counts and the issues grouped by day: an empty list and ok true mean the plan works. Bad input and unknown cities are errors as for plan_trip.",
@@ -1814,19 +1813,6 @@
        "anyOf": [
         {
          "maxItems": 40,
-=======
-    "name": "optimize_order",
-    "title": "Best order to visit cities",
-    "description": "What is the best order to visit a list of cities? Takes 2 to 8 cities (names or ids, resolved like plan_trip's destinations) and optional days (default 7), travellers (1 to 6, default 2), start (a city from the list to start at), roundTrip (default false) and pace. Costs every pair of cities with the planner's own leg builder (train, flight or drive; balanced mid-tier cost), checks every permutation (8! = 40,320 at most, fewer with a start city) and returns the order with the least total travel time, ties broken alphabetically, against the order given: both orders' travel hours and cost, the saving in hours and for the party in US dollars, and each leg of the best order with its mode and hours. When the given order is already the best the text says so. An unknown city, fewer than 2 or more than 8 cities, or a start city not in the list is a clear error.",
-    "inputSchema": {
-     "type": "object",
-     "properties": {
-      "cities": {
-       "anyOf": [
-        {
-         "minItems": 1,
-         "maxItems": 8,
->>>>>>> 6c788fb (Add optimize_order: best order to visit 2 to 8 cities)
          "type": "array",
          "items": {
           "type": "string",
@@ -1835,7 +1821,6 @@
         },
         {
          "type": "string",
-<<<<<<< HEAD
          "minLength": 0,
          "maxLength": 2000
         }
@@ -1930,7 +1915,34 @@
      },
      "required": [
       "destinations"
-=======
+     ],
+     "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "annotations": {
+     "readOnlyHint": true,
+     "openWorldHint": false
+    }
+   },
+   {
+    "name": "optimize_order",
+    "title": "Best order to visit cities",
+    "description": "What is the best order to visit a list of cities? Takes 2 to 8 cities (names or ids, resolved like plan_trip's destinations) and optional days (default 7), travellers (1 to 6, default 2), start (a city from the list to start at), roundTrip (default false) and pace. Costs every pair of cities with the planner's own leg builder (train, flight or drive; balanced mid-tier cost), checks every permutation (8! = 40,320 at most, fewer with a start city) and returns the order with the least total travel time, ties broken alphabetically, against the order given: both orders' travel hours and cost, the saving in hours and for the party in US dollars, and each leg of the best order with its mode and hours. When the given order is already the best the text says so. An unknown city, fewer than 2 or more than 8 cities, or a start city not in the list is a clear error.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "cities": {
+       "anyOf": [
+        {
+         "minItems": 1,
+         "maxItems": 8,
+         "type": "array",
+         "items": {
+          "type": "string",
+          "maxLength": 200
+         }
+        },
+        {
+         "type": "string",
          "minLength": 1,
          "maxLength": 2000
         }
@@ -1970,7 +1982,6 @@
      },
      "required": [
       "cities"
->>>>>>> 6c788fb (Add optimize_order: best order to visit 2 to 8 cities)
      ],
      "$schema": "https://json-schema.org/draft/2020-12/schema"
     },
