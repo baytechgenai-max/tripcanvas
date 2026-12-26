@@ -52,6 +52,7 @@ import {
   nearbySightsSummary,
 } from './engine/nearby.js';
 import { packingList, packingSummary } from './engine/packing.js';
+import { PHRASEBOOK_NOTE, phrasebook, phrasebookSummary } from './engine/phrasebook.js';
 import { DATA_QUALITY, DISCLAIMER, trainTimesNote, tripDataQuality } from './engine/provenance.js';
 import { RAIL_LINKS_TOTAL } from './engine/rail.js';
 import {
@@ -932,6 +933,28 @@ export function createServer(options: ServerOptions = {}): McpServer {
       const result = compareDestinations(args);
       return {
         content: [{ type: 'text' as const, text: compareDestinationsSummary(result) }],
+        structuredContent: asStructured(result),
+      };
+    }),
+  );
+
+  server.registerTool(
+    'phrasebook',
+    {
+      title: 'Traveller phrasebook',
+      description:
+        `Essential phrases for a destination's main local language(s), from a small offline table: 13 phrases (hello, please, thank you, yes, no, excuse me, sorry, goodbye, how much, where is the toilet, help, water, food), each with the local script, a simplified romanised reading guide and the English meaning. Takes a destination (a city name or id, resolved like plan_trip; a country name picks its best-covered city and says so). Multi-language countries list every language the table has for them (for example German, French and Italian for Switzerland) with a note on the ones it lacks; a country the table has no entry for returns "No phrasebook entry" with the languages it lacks, not a guess. ${PHRASEBOOK_NOTE} An unknown destination is an error with close matches.`,
+      inputSchema: z.object({
+        destination: short()
+          .min(1)
+          .describe('City name or id to get phrases for, for example Kyoto or kyoto. A country name ("Japan") picks its best-covered city.'),
+      }),
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    guarded(({ destination }: { destination: string }) => {
+      const result = phrasebook({ destination });
+      return {
+        content: [{ type: 'text' as const, text: phrasebookSummary(result) }],
         structuredContent: asStructured(result),
       };
     }),

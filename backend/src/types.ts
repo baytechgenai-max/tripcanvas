@@ -861,3 +861,73 @@ export interface SplitCostsResult {
   transfers: SplitTransfer[];
   notes?: string[];
 }
+
+// ---------- phrasebook ----------
+
+/** One phrase in the shipped table (data/phrases.json): local script, reading guide and an optional note. */
+export interface PhrasebookPhraseData {
+  local: string;
+  romanization: string;
+  note?: string;
+}
+
+/** One language in data/phrases.json. */
+export interface PhrasebookLanguageData {
+  name: string;
+  nativeName: string;
+  script: string;
+  phrases: Record<string, PhrasebookPhraseData>;
+}
+
+/** One country in data/phrases.json: the table's languages for it, primary first, and the local languages it lacks. */
+export interface PhrasebookCountryData {
+  /** Language codes in data/phrases.json's `languages`, primary first; empty when the table has no entry. */
+  languages: string[];
+  /** Main local languages the table has no phrases for, when the listed languages are not the main everyday ones. */
+  notCovered?: string[];
+  note?: string;
+}
+
+/** data/phrases.json: a small closed-world phrase table. */
+export interface PhrasebookData {
+  version: number;
+  note?: string;
+  /** The phrases every language has, in the order they are shown. */
+  phrases: Array<{ id: string; english: string }>;
+  languages: Record<string, PhrasebookLanguageData>;
+  countries: Record<string, PhrasebookCountryData>;
+}
+
+export interface PhrasebookPhrase {
+  id: string;
+  /** English meaning, e.g. "Where is the toilet?". */
+  english: string;
+  /** The phrase in the local script. */
+  local: string;
+  /** A simplified reading guide; repeats `local` for Latin-script languages. */
+  romanization: string;
+  /** Usage note when the phrase has one (register, polite particle, dialect). */
+  note?: string;
+}
+
+export interface PhrasebookLanguage {
+  code: string;
+  name: string;
+  nativeName: string;
+  script: string;
+  phrases: PhrasebookPhrase[];
+}
+
+export interface PhrasebookResult {
+  destination: { id: string; name: string; country: string };
+  country: string;
+  /** True when the table has at least one language for this country; false is a plain "no entry" answer, not an error. */
+  covered: boolean;
+  languages: PhrasebookLanguage[];
+  /** Main local languages the table has no entry for (always set when covered is false). */
+  notCovered?: string[];
+  /** The country's note on its languages, when the data has one. */
+  countryNote?: string;
+  /** Resolution notes: a country name read as its best-covered city, a language missing from the table. */
+  notes?: string[];
+}

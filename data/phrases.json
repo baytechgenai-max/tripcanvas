@@ -1,0 +1,4498 @@
+{
+  "version": 1,
+  "note": "A small offline traveller phrase table: 13 phrases in each language. The romanisation is a simplified reading guide; for languages written in Latin letters it repeats the phrase, with notes for the main exceptions. Countries with a local language the table lacks say so (notCovered) instead of guessing; a country with no entry has an empty language list.",
+  "phrases": [
+    {
+      "id": "hello",
+      "english": "Hello"
+    },
+    {
+      "id": "please",
+      "english": "Please"
+    },
+    {
+      "id": "thank_you",
+      "english": "Thank you"
+    },
+    {
+      "id": "yes",
+      "english": "Yes"
+    },
+    {
+      "id": "no",
+      "english": "No"
+    },
+    {
+      "id": "excuse_me",
+      "english": "Excuse me"
+    },
+    {
+      "id": "sorry",
+      "english": "Sorry"
+    },
+    {
+      "id": "goodbye",
+      "english": "Goodbye"
+    },
+    {
+      "id": "how_much",
+      "english": "How much is this?"
+    },
+    {
+      "id": "where_is",
+      "english": "Where is the toilet?"
+    },
+    {
+      "id": "help",
+      "english": "Help!"
+    },
+    {
+      "id": "water",
+      "english": "Water"
+    },
+    {
+      "id": "food",
+      "english": "Food"
+    }
+  ],
+  "languages": {
+    "en": {
+      "name": "English",
+      "nativeName": "English",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Hello",
+          "romanization": "Hello"
+        },
+        "please": {
+          "local": "Please",
+          "romanization": "Please"
+        },
+        "thank_you": {
+          "local": "Thank you",
+          "romanization": "Thank you"
+        },
+        "yes": {
+          "local": "Yes",
+          "romanization": "Yes"
+        },
+        "no": {
+          "local": "No",
+          "romanization": "No"
+        },
+        "excuse_me": {
+          "local": "Excuse me",
+          "romanization": "Excuse me"
+        },
+        "sorry": {
+          "local": "Sorry",
+          "romanization": "Sorry"
+        },
+        "goodbye": {
+          "local": "Goodbye",
+          "romanization": "Goodbye"
+        },
+        "how_much": {
+          "local": "How much is this?",
+          "romanization": "How much is this?"
+        },
+        "where_is": {
+          "local": "Where is the toilet?",
+          "romanization": "Where is the toilet?"
+        },
+        "help": {
+          "local": "Help!",
+          "romanization": "Help!"
+        },
+        "water": {
+          "local": "Water",
+          "romanization": "Water"
+        },
+        "food": {
+          "local": "Food",
+          "romanization": "Food"
+        }
+      }
+    },
+    "ja": {
+      "name": "Japanese",
+      "nativeName": "日本語",
+      "script": "Japanese (hiragana, katakana, kanji)",
+      "phrases": {
+        "hello": {
+          "local": "こんにちは",
+          "romanization": "konnichiwa"
+        },
+        "please": {
+          "local": "お願いします",
+          "romanization": "onegaishimasu"
+        },
+        "thank_you": {
+          "local": "ありがとうございます",
+          "romanization": "arigatō gozaimasu"
+        },
+        "yes": {
+          "local": "はい",
+          "romanization": "hai"
+        },
+        "no": {
+          "local": "いいえ",
+          "romanization": "iie"
+        },
+        "excuse_me": {
+          "local": "すみません",
+          "romanization": "sumimasen"
+        },
+        "sorry": {
+          "local": "すみません",
+          "romanization": "sumimasen",
+          "note": "Sumimasen covers both \"sorry\" and \"excuse me\"; ごめんなさい (gomen nasai) is a more direct apology."
+        },
+        "goodbye": {
+          "local": "さようなら",
+          "romanization": "sayōnara"
+        },
+        "how_much": {
+          "local": "いくらですか？",
+          "romanization": "ikura desu ka?"
+        },
+        "where_is": {
+          "local": "トイレはどこですか？",
+          "romanization": "toire wa doko desu ka?"
+        },
+        "help": {
+          "local": "助けてください！",
+          "romanization": "tasukete kudasai!"
+        },
+        "water": {
+          "local": "水",
+          "romanization": "mizu"
+        },
+        "food": {
+          "local": "食べ物",
+          "romanization": "tabemono"
+        }
+      }
+    },
+    "zh": {
+      "name": "Mandarin Chinese (Simplified)",
+      "nativeName": "简体中文",
+      "script": "Simplified Chinese",
+      "phrases": {
+        "hello": {
+          "local": "你好",
+          "romanization": "nǐ hǎo"
+        },
+        "please": {
+          "local": "请",
+          "romanization": "qǐng"
+        },
+        "thank_you": {
+          "local": "谢谢",
+          "romanization": "xièxie"
+        },
+        "yes": {
+          "local": "是",
+          "romanization": "shì"
+        },
+        "no": {
+          "local": "不是",
+          "romanization": "bú shì"
+        },
+        "excuse_me": {
+          "local": "请问",
+          "romanization": "qǐngwèn",
+          "note": "Qǐngwèn is the polite opener before asking a question (\"excuse me, may I ask\")."
+        },
+        "sorry": {
+          "local": "对不起",
+          "romanization": "duìbuqǐ"
+        },
+        "goodbye": {
+          "local": "再见",
+          "romanization": "zàijiàn"
+        },
+        "how_much": {
+          "local": "多少钱？",
+          "romanization": "duōshǎo qián?"
+        },
+        "where_is": {
+          "local": "洗手间在哪里？",
+          "romanization": "xǐshǒujiān zài nǎlǐ?"
+        },
+        "help": {
+          "local": "救命！",
+          "romanization": "jiùmìng!"
+        },
+        "water": {
+          "local": "水",
+          "romanization": "shuǐ"
+        },
+        "food": {
+          "local": "食物",
+          "romanization": "shíwù"
+        }
+      }
+    },
+    "zh-hant": {
+      "name": "Mandarin Chinese (Traditional)",
+      "nativeName": "繁體中文",
+      "script": "Traditional Chinese",
+      "phrases": {
+        "hello": {
+          "local": "你好",
+          "romanization": "nǐ hǎo"
+        },
+        "please": {
+          "local": "請",
+          "romanization": "qǐng"
+        },
+        "thank_you": {
+          "local": "謝謝",
+          "romanization": "xièxie"
+        },
+        "yes": {
+          "local": "是",
+          "romanization": "shì"
+        },
+        "no": {
+          "local": "不是",
+          "romanization": "bú shì"
+        },
+        "excuse_me": {
+          "local": "請問",
+          "romanization": "qǐngwèn",
+          "note": "Qǐngwèn is the polite opener before asking a question (\"excuse me, may I ask\")."
+        },
+        "sorry": {
+          "local": "對不起",
+          "romanization": "duìbuqǐ"
+        },
+        "goodbye": {
+          "local": "再見",
+          "romanization": "zàijiàn"
+        },
+        "how_much": {
+          "local": "多少錢？",
+          "romanization": "duōshǎo qián?"
+        },
+        "where_is": {
+          "local": "洗手間在哪裡？",
+          "romanization": "xǐshǒujiān zài nǎlǐ?"
+        },
+        "help": {
+          "local": "救命！",
+          "romanization": "jiùmìng!"
+        },
+        "water": {
+          "local": "水",
+          "romanization": "shuǐ"
+        },
+        "food": {
+          "local": "食物",
+          "romanization": "shíwù"
+        }
+      }
+    },
+    "yue": {
+      "name": "Cantonese",
+      "nativeName": "廣東話",
+      "script": "Traditional Chinese (Cantonese)",
+      "phrases": {
+        "hello": {
+          "local": "你好",
+          "romanization": "nei5 hou2"
+        },
+        "please": {
+          "local": "唔該",
+          "romanization": "m4 goi1",
+          "note": "唔該 is the everyday \"please / thank you\" for a service; 請 (cing2) is the formal \"please\"."
+        },
+        "thank_you": {
+          "local": "多謝",
+          "romanization": "do1 ze6",
+          "note": "多謝 is thanks for a gift or compliment; 唔該 (m4 goi1) is thanks for a service."
+        },
+        "yes": {
+          "local": "係",
+          "romanization": "hai6"
+        },
+        "no": {
+          "local": "唔係",
+          "romanization": "m4 hai6"
+        },
+        "excuse_me": {
+          "local": "唔好意思",
+          "romanization": "m4 hou2 ji3 si1"
+        },
+        "sorry": {
+          "local": "對唔住",
+          "romanization": "deoi3 m4 zyu6"
+        },
+        "goodbye": {
+          "local": "再見",
+          "romanization": "zoi3 gin3"
+        },
+        "how_much": {
+          "local": "幾多錢？",
+          "romanization": "gei2 do1 cin2?"
+        },
+        "where_is": {
+          "local": "洗手間喺邊度？",
+          "romanization": "sai2 sau2 gaan1 hai2 bin1 dou6?"
+        },
+        "help": {
+          "local": "救命！",
+          "romanization": "gau3 meng6!"
+        },
+        "water": {
+          "local": "水",
+          "romanization": "seoi2"
+        },
+        "food": {
+          "local": "食物",
+          "romanization": "sik6 mat6"
+        }
+      }
+    },
+    "ko": {
+      "name": "Korean",
+      "nativeName": "한국어",
+      "script": "Hangul",
+      "phrases": {
+        "hello": {
+          "local": "안녕하세요",
+          "romanization": "annyeonghaseyo"
+        },
+        "please": {
+          "local": "주세요",
+          "romanization": "juseyo",
+          "note": "Add 주세요 to a noun to ask for it, for example 물 주세요 (\"water, please\")."
+        },
+        "thank_you": {
+          "local": "감사합니다",
+          "romanization": "gamsahamnida"
+        },
+        "yes": {
+          "local": "네",
+          "romanization": "ne"
+        },
+        "no": {
+          "local": "아니요",
+          "romanization": "aniyo"
+        },
+        "excuse_me": {
+          "local": "실례합니다",
+          "romanization": "sillyehamnida"
+        },
+        "sorry": {
+          "local": "죄송합니다",
+          "romanization": "joesonghamnida"
+        },
+        "goodbye": {
+          "local": "안녕히 가세요",
+          "romanization": "annyeonghi gaseyo",
+          "note": "Said to someone who is staying behind."
+        },
+        "how_much": {
+          "local": "얼마예요?",
+          "romanization": "eolmayeyo?"
+        },
+        "where_is": {
+          "local": "화장실이 어디예요?",
+          "romanization": "hwajangsil-i eodiyeyo?"
+        },
+        "help": {
+          "local": "도와주세요!",
+          "romanization": "dowajuseyo!"
+        },
+        "water": {
+          "local": "물",
+          "romanization": "mul"
+        },
+        "food": {
+          "local": "음식",
+          "romanization": "eumsik"
+        }
+      }
+    },
+    "th": {
+      "name": "Thai",
+      "nativeName": "ไทย",
+      "script": "Thai",
+      "phrases": {
+        "hello": {
+          "local": "สวัสดี",
+          "romanization": "sawatdi",
+          "note": "Men add ครับ (khrap) and women add ค่ะ (kha) at the end of a polite sentence."
+        },
+        "please": {
+          "local": "กรุณา",
+          "romanization": "karuna",
+          "note": "The everyday polite request is the particle ครับ (khrap, men) or ค่ะ (kha, women) at the end of a sentence."
+        },
+        "thank_you": {
+          "local": "ขอบคุณ",
+          "romanization": "khob khun"
+        },
+        "yes": {
+          "local": "ใช่",
+          "romanization": "chai"
+        },
+        "no": {
+          "local": "ไม่ใช่",
+          "romanization": "mai chai"
+        },
+        "excuse_me": {
+          "local": "ขอโทษ",
+          "romanization": "kho thot"
+        },
+        "sorry": {
+          "local": "ขอโทษ",
+          "romanization": "kho thot"
+        },
+        "goodbye": {
+          "local": "ลาก่อน",
+          "romanization": "la kon"
+        },
+        "how_much": {
+          "local": "ราคาเท่าไหร่?",
+          "romanization": "rakha thao rai?"
+        },
+        "where_is": {
+          "local": "ห้องน้ำอยู่ที่ไหน?",
+          "romanization": "hong nam yu thi nai?"
+        },
+        "help": {
+          "local": "ช่วยด้วย!",
+          "romanization": "chuay duay!"
+        },
+        "water": {
+          "local": "น้ำ",
+          "romanization": "nam"
+        },
+        "food": {
+          "local": "อาหาร",
+          "romanization": "ahan"
+        }
+      }
+    },
+    "vi": {
+      "name": "Vietnamese",
+      "nativeName": "Tiếng Việt",
+      "script": "Latin (Vietnamese)",
+      "phrases": {
+        "hello": {
+          "local": "Xin chào",
+          "romanization": "sin chao"
+        },
+        "please": {
+          "local": "Làm ơn",
+          "romanization": "lam un"
+        },
+        "thank_you": {
+          "local": "Cảm ơn",
+          "romanization": "kam un"
+        },
+        "yes": {
+          "local": "Vâng",
+          "romanization": "vung",
+          "note": "Vâng is polite; Dạ (dah) is common in the south."
+        },
+        "no": {
+          "local": "Không",
+          "romanization": "khong"
+        },
+        "excuse_me": {
+          "local": "Xin lỗi",
+          "romanization": "sin loy"
+        },
+        "sorry": {
+          "local": "Xin lỗi",
+          "romanization": "sin loy"
+        },
+        "goodbye": {
+          "local": "Tạm biệt",
+          "romanization": "tam biet"
+        },
+        "how_much": {
+          "local": "Bao nhiêu tiền?",
+          "romanization": "bao nhieu tien"
+        },
+        "where_is": {
+          "local": "Nhà vệ sinh ở đâu?",
+          "romanization": "nha ve sinh o dau"
+        },
+        "help": {
+          "local": "Giúp tôi!",
+          "romanization": "zhup toy"
+        },
+        "water": {
+          "local": "Nước",
+          "romanization": "nuoc"
+        },
+        "food": {
+          "local": "Đồ ăn",
+          "romanization": "do an"
+        }
+      }
+    },
+    "id": {
+      "name": "Indonesian",
+      "nativeName": "Bahasa Indonesia",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Halo",
+          "romanization": "ha-lo"
+        },
+        "please": {
+          "local": "Tolong",
+          "romanization": "to-long"
+        },
+        "thank_you": {
+          "local": "Terima kasih",
+          "romanization": "te-ri-ma ka-sih"
+        },
+        "yes": {
+          "local": "Ya",
+          "romanization": "ya"
+        },
+        "no": {
+          "local": "Tidak",
+          "romanization": "ti-dak"
+        },
+        "excuse_me": {
+          "local": "Permisi",
+          "romanization": "per-mi-si"
+        },
+        "sorry": {
+          "local": "Maaf",
+          "romanization": "ma-af"
+        },
+        "goodbye": {
+          "local": "Selamat tinggal",
+          "romanization": "se-la-mat ting-gal"
+        },
+        "how_much": {
+          "local": "Berapa harganya?",
+          "romanization": "be-ra-pa har-ga-nya"
+        },
+        "where_is": {
+          "local": "Di mana toilet?",
+          "romanization": "di ma-na toi-let"
+        },
+        "help": {
+          "local": "Tolong bantu!",
+          "romanization": "to-long ban-tu"
+        },
+        "water": {
+          "local": "Air",
+          "romanization": "a-ir"
+        },
+        "food": {
+          "local": "Makanan",
+          "romanization": "ma-ka-nan"
+        }
+      }
+    },
+    "ms": {
+      "name": "Malay",
+      "nativeName": "Bahasa Melayu",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Helo",
+          "romanization": "he-lo",
+          "note": "Selamat pagi (\"good morning\") and Selamat sejahtera (\"greetings\") are more formal."
+        },
+        "please": {
+          "local": "Tolong",
+          "romanization": "to-long"
+        },
+        "thank_you": {
+          "local": "Terima kasih",
+          "romanization": "te-ri-ma ka-sih"
+        },
+        "yes": {
+          "local": "Ya",
+          "romanization": "ya"
+        },
+        "no": {
+          "local": "Tidak",
+          "romanization": "ti-dak"
+        },
+        "excuse_me": {
+          "local": "Maafkan saya",
+          "romanization": "ma-af-kan sa-ya",
+          "note": "Tumpang tanya (\"may I ask\") gets a stranger's attention."
+        },
+        "sorry": {
+          "local": "Maaf",
+          "romanization": "ma-af"
+        },
+        "goodbye": {
+          "local": "Selamat tinggal",
+          "romanization": "se-la-mat ting-gal"
+        },
+        "how_much": {
+          "local": "Berapa harganya?",
+          "romanization": "be-ra-pa har-ga-nya"
+        },
+        "where_is": {
+          "local": "Di mana tandas?",
+          "romanization": "di ma-na tan-das"
+        },
+        "help": {
+          "local": "Tolong!",
+          "romanization": "to-long"
+        },
+        "water": {
+          "local": "Air",
+          "romanization": "a-ir"
+        },
+        "food": {
+          "local": "Makanan",
+          "romanization": "ma-ka-nan"
+        }
+      }
+    },
+    "fil": {
+      "name": "Filipino",
+      "nativeName": "Filipino",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Kumusta",
+          "romanization": "ku-mus-ta",
+          "note": "Magandang araw (\"good day\") is more formal."
+        },
+        "please": {
+          "local": "Pakiusap",
+          "romanization": "pa-ki-u-sap",
+          "note": "Paki- added to a verb is the everyday \"please\": pakiabot (\"please pass\")."
+        },
+        "thank_you": {
+          "local": "Salamat",
+          "romanization": "sa-la-mat",
+          "note": "Salamat po adds respect."
+        },
+        "yes": {
+          "local": "Oo",
+          "romanization": "o-o"
+        },
+        "no": {
+          "local": "Hindi",
+          "romanization": "hin-di"
+        },
+        "excuse_me": {
+          "local": "Paumanhin",
+          "romanization": "pa-u-man-hin",
+          "note": "Makikiraan po is \"excuse me, may I pass\"."
+        },
+        "sorry": {
+          "local": "Paumanhin",
+          "romanization": "pa-u-man-hin"
+        },
+        "goodbye": {
+          "local": "Paalam",
+          "romanization": "pa-a-lam"
+        },
+        "how_much": {
+          "local": "Magkano ito?",
+          "romanization": "mag-ka-no i-to"
+        },
+        "where_is": {
+          "local": "Saan ang banyo?",
+          "romanization": "sa-an ang ban-yo"
+        },
+        "help": {
+          "local": "Tulong!",
+          "romanization": "tu-long"
+        },
+        "water": {
+          "local": "Tubig",
+          "romanization": "tu-big"
+        },
+        "food": {
+          "local": "Pagkain",
+          "romanization": "pag-ka-in"
+        }
+      }
+    },
+    "km": {
+      "name": "Khmer",
+      "nativeName": "ខ្មែរ",
+      "script": "Khmer",
+      "phrases": {
+        "hello": {
+          "local": "ជំរាបសួរ",
+          "romanization": "chum reap suor"
+        },
+        "please": {
+          "local": "សូម",
+          "romanization": "som"
+        },
+        "thank_you": {
+          "local": "អរគុណ",
+          "romanization": "aw kohn"
+        },
+        "yes": {
+          "local": "បាទ",
+          "romanization": "baat",
+          "note": "បាទ (baat) for men, ចាស់ (chas) for women."
+        },
+        "no": {
+          "local": "ទេ",
+          "romanization": "te"
+        },
+        "excuse_me": {
+          "local": "សូមទោស",
+          "romanization": "som tos"
+        },
+        "sorry": {
+          "local": "សូមទោស",
+          "romanization": "som tos"
+        },
+        "goodbye": {
+          "local": "លាហើយ",
+          "romanization": "lea heuy"
+        },
+        "how_much": {
+          "local": "ថ្លៃប៉ុន្មាន?",
+          "romanization": "tlay bonman?"
+        },
+        "where_is": {
+          "local": "បន្ទប់ទឹកនៅឯណា?",
+          "romanization": "bantob teuk nov ae na?"
+        },
+        "help": {
+          "local": "ជួយផង!",
+          "romanization": "chuoy phong!"
+        },
+        "water": {
+          "local": "ទឹក",
+          "romanization": "teuk"
+        },
+        "food": {
+          "local": "អាហារ",
+          "romanization": "aahaa"
+        }
+      }
+    },
+    "lo": {
+      "name": "Lao",
+      "nativeName": "ລາວ",
+      "script": "Lao",
+      "phrases": {
+        "hello": {
+          "local": "ສະບາຍດີ",
+          "romanization": "sabaidee"
+        },
+        "please": {
+          "local": "ກະລຸນາ",
+          "romanization": "kaluna"
+        },
+        "thank_you": {
+          "local": "ຂອບໃຈ",
+          "romanization": "khop jai"
+        },
+        "yes": {
+          "local": "ແມ່ນ",
+          "romanization": "maen"
+        },
+        "no": {
+          "local": "ບໍ່",
+          "romanization": "bo"
+        },
+        "excuse_me": {
+          "local": "ຂໍໂທດ",
+          "romanization": "kho thot"
+        },
+        "sorry": {
+          "local": "ຂໍໂທດ",
+          "romanization": "kho thot"
+        },
+        "goodbye": {
+          "local": "ລາກ່ອນ",
+          "romanization": "la kon"
+        },
+        "how_much": {
+          "local": "ອັນນີ້ເທົ່າໃດ?",
+          "romanization": "an ni thao dai?"
+        },
+        "where_is": {
+          "local": "ຫ້ອງນ້ຳຢູ່ໃສ?",
+          "romanization": "hong nam yu sai?"
+        },
+        "help": {
+          "local": "ຊ່ວຍ!",
+          "romanization": "suay!"
+        },
+        "water": {
+          "local": "ນ້ຳ",
+          "romanization": "nam"
+        },
+        "food": {
+          "local": "ອາຫານ",
+          "romanization": "ahan"
+        }
+      }
+    },
+    "hi": {
+      "name": "Hindi",
+      "nativeName": "हिन्दी",
+      "script": "Devanagari",
+      "phrases": {
+        "hello": {
+          "local": "नमस्ते",
+          "romanization": "namaste"
+        },
+        "please": {
+          "local": "कृपया",
+          "romanization": "kripya"
+        },
+        "thank_you": {
+          "local": "धन्यवाद",
+          "romanization": "dhanyavaad"
+        },
+        "yes": {
+          "local": "हाँ",
+          "romanization": "haan"
+        },
+        "no": {
+          "local": "नहीं",
+          "romanization": "nahin"
+        },
+        "excuse_me": {
+          "local": "माफ़ कीजिए",
+          "romanization": "maaf kijiye"
+        },
+        "sorry": {
+          "local": "माफ़ कीजिए",
+          "romanization": "maaf kijiye"
+        },
+        "goodbye": {
+          "local": "अलविदा",
+          "romanization": "alvida",
+          "note": "Namaste is also used to say goodbye."
+        },
+        "how_much": {
+          "local": "यह कितने का है?",
+          "romanization": "yah kitne ka hai?"
+        },
+        "where_is": {
+          "local": "शौचालय कहाँ है?",
+          "romanization": "shauchalay kahaan hai?"
+        },
+        "help": {
+          "local": "मदद!",
+          "romanization": "madad!"
+        },
+        "water": {
+          "local": "पानी",
+          "romanization": "paani"
+        },
+        "food": {
+          "local": "खाना",
+          "romanization": "khaana"
+        }
+      }
+    },
+    "bn": {
+      "name": "Bengali",
+      "nativeName": "বাংলা",
+      "script": "Bengali",
+      "phrases": {
+        "hello": {
+          "local": "নমস্কার",
+          "romanization": "nomoskar",
+          "note": "আসসালামু আলাইকুম (assalamu alaikum) is the common greeting among Muslims."
+        },
+        "please": {
+          "local": "অনুগ্রহ করে",
+          "romanization": "onugroho kore"
+        },
+        "thank_you": {
+          "local": "ধন্যবাদ",
+          "romanization": "dhonnobad"
+        },
+        "yes": {
+          "local": "হ্যাঁ",
+          "romanization": "hyan"
+        },
+        "no": {
+          "local": "না",
+          "romanization": "na"
+        },
+        "excuse_me": {
+          "local": "মাফ করবেন",
+          "romanization": "maaf korben"
+        },
+        "sorry": {
+          "local": "দুঃখিত",
+          "romanization": "dukkhito"
+        },
+        "goodbye": {
+          "local": "বিদায়",
+          "romanization": "biday"
+        },
+        "how_much": {
+          "local": "এটার দাম কত?",
+          "romanization": "etar dam koto?"
+        },
+        "where_is": {
+          "local": "টয়লেট কোথায়?",
+          "romanization": "toilet kothay?"
+        },
+        "help": {
+          "local": "সাহায্য করুন!",
+          "romanization": "shahajjo korun!"
+        },
+        "water": {
+          "local": "পানি",
+          "romanization": "pani"
+        },
+        "food": {
+          "local": "খাবার",
+          "romanization": "khabar"
+        }
+      }
+    },
+    "ur": {
+      "name": "Urdu",
+      "nativeName": "اردو",
+      "script": "Arabic script (Urdu)",
+      "phrases": {
+        "hello": {
+          "local": "السلام علیکم",
+          "romanization": "assalam-o-alaikum"
+        },
+        "please": {
+          "local": "براہ کرم",
+          "romanization": "barah-e-karam"
+        },
+        "thank_you": {
+          "local": "شکریہ",
+          "romanization": "shukriya"
+        },
+        "yes": {
+          "local": "جی ہاں",
+          "romanization": "ji haan"
+        },
+        "no": {
+          "local": "نہیں",
+          "romanization": "nahin"
+        },
+        "excuse_me": {
+          "local": "معاف کیجیے",
+          "romanization": "maaf kijiye"
+        },
+        "sorry": {
+          "local": "معاف کیجیے",
+          "romanization": "maaf kijiye"
+        },
+        "goodbye": {
+          "local": "خدا حافظ",
+          "romanization": "khuda hafiz"
+        },
+        "how_much": {
+          "local": "یہ کتنا ہے؟",
+          "romanization": "yeh kitna hai?"
+        },
+        "where_is": {
+          "local": "بیت الخلاء کہاں ہے؟",
+          "romanization": "bait-ul-khala kahan hai?"
+        },
+        "help": {
+          "local": "مدد!",
+          "romanization": "madad!"
+        },
+        "water": {
+          "local": "پانی",
+          "romanization": "paani"
+        },
+        "food": {
+          "local": "کھانا",
+          "romanization": "khana"
+        }
+      }
+    },
+    "ne": {
+      "name": "Nepali",
+      "nativeName": "नेपाली",
+      "script": "Devanagari",
+      "phrases": {
+        "hello": {
+          "local": "नमस्ते",
+          "romanization": "namaste"
+        },
+        "please": {
+          "local": "कृपया",
+          "romanization": "kripaya"
+        },
+        "thank_you": {
+          "local": "धन्यवाद",
+          "romanization": "dhanyabad"
+        },
+        "yes": {
+          "local": "हो",
+          "romanization": "ho"
+        },
+        "no": {
+          "local": "होइन",
+          "romanization": "hoina"
+        },
+        "excuse_me": {
+          "local": "माफ गर्नुहोस्",
+          "romanization": "maaf garnuhos"
+        },
+        "sorry": {
+          "local": "माफ गर्नुहोस्",
+          "romanization": "maaf garnuhos"
+        },
+        "goodbye": {
+          "local": "बिदाइ",
+          "romanization": "bidai",
+          "note": "फेरि भेटौंला (feri bhetaunla) means \"see you again\"."
+        },
+        "how_much": {
+          "local": "कति हो?",
+          "romanization": "kati ho?"
+        },
+        "where_is": {
+          "local": "शौचालय कहाँ छ?",
+          "romanization": "shauchalay kahan chha?"
+        },
+        "help": {
+          "local": "मद्दत!",
+          "romanization": "madat!"
+        },
+        "water": {
+          "local": "पानी",
+          "romanization": "pani"
+        },
+        "food": {
+          "local": "खाना",
+          "romanization": "khana"
+        }
+      }
+    },
+    "ar": {
+      "name": "Arabic",
+      "nativeName": "العربية",
+      "script": "Arabic script",
+      "phrases": {
+        "hello": {
+          "local": "مرحباً",
+          "romanization": "marhaban",
+          "note": "أهلاً وسهلاً (ahlan wa sahlan, \"welcome\") is also common; everyday dialects differ from this Modern Standard Arabic."
+        },
+        "please": {
+          "local": "من فضلك",
+          "romanization": "min fadlik"
+        },
+        "thank_you": {
+          "local": "شكراً",
+          "romanization": "shukran"
+        },
+        "yes": {
+          "local": "نعم",
+          "romanization": "na'am"
+        },
+        "no": {
+          "local": "لا",
+          "romanization": "la"
+        },
+        "excuse_me": {
+          "local": "عفواً",
+          "romanization": "afwan",
+          "note": "لو سمحت (law samaht, \"if you please\") is used to get attention."
+        },
+        "sorry": {
+          "local": "آسف",
+          "romanization": "asif"
+        },
+        "goodbye": {
+          "local": "مع السلامة",
+          "romanization": "ma'a as-salama"
+        },
+        "how_much": {
+          "local": "كم ثمن هذا؟",
+          "romanization": "kam thaman hadha?"
+        },
+        "where_is": {
+          "local": "أين الحمام؟",
+          "romanization": "ayna al-hammam?"
+        },
+        "help": {
+          "local": "مساعدة!",
+          "romanization": "musa'ada!"
+        },
+        "water": {
+          "local": "ماء",
+          "romanization": "ma'"
+        },
+        "food": {
+          "local": "طعام",
+          "romanization": "ta'am"
+        }
+      }
+    },
+    "he": {
+      "name": "Hebrew",
+      "nativeName": "עברית",
+      "script": "Hebrew",
+      "phrases": {
+        "hello": {
+          "local": "שלום",
+          "romanization": "shalom"
+        },
+        "please": {
+          "local": "בבקשה",
+          "romanization": "bevakasha"
+        },
+        "thank_you": {
+          "local": "תודה",
+          "romanization": "toda"
+        },
+        "yes": {
+          "local": "כן",
+          "romanization": "ken"
+        },
+        "no": {
+          "local": "לא",
+          "romanization": "lo"
+        },
+        "excuse_me": {
+          "local": "סליחה",
+          "romanization": "slikha"
+        },
+        "sorry": {
+          "local": "סליחה",
+          "romanization": "slikha"
+        },
+        "goodbye": {
+          "local": "להתראות",
+          "romanization": "lehitraot"
+        },
+        "how_much": {
+          "local": "כמה זה עולה?",
+          "romanization": "kama ze ole?"
+        },
+        "where_is": {
+          "local": "איפה השירותים?",
+          "romanization": "eifo hasherutim?"
+        },
+        "help": {
+          "local": "עזרה!",
+          "romanization": "ezra!"
+        },
+        "water": {
+          "local": "מים",
+          "romanization": "mayim"
+        },
+        "food": {
+          "local": "אוכל",
+          "romanization": "okhel"
+        }
+      }
+    },
+    "fa": {
+      "name": "Persian",
+      "nativeName": "فارسی",
+      "script": "Persian (Arabic script)",
+      "phrases": {
+        "hello": {
+          "local": "سلام",
+          "romanization": "salam"
+        },
+        "please": {
+          "local": "لطفاً",
+          "romanization": "lotfan"
+        },
+        "thank_you": {
+          "local": "ممنون",
+          "romanization": "mamnoon",
+          "note": "متشکرم (motshakeram) is the more formal \"thank you\"."
+        },
+        "yes": {
+          "local": "بله",
+          "romanization": "bale"
+        },
+        "no": {
+          "local": "نه",
+          "romanization": "na",
+          "note": "خیر (kheyr) is the formal \"no\"."
+        },
+        "excuse_me": {
+          "local": "ببخشید",
+          "romanization": "bebakhshid"
+        },
+        "sorry": {
+          "local": "ببخشید",
+          "romanization": "bebakhshid"
+        },
+        "goodbye": {
+          "local": "خداحافظ",
+          "romanization": "khodahafez"
+        },
+        "how_much": {
+          "local": "این چند است؟",
+          "romanization": "in chand ast?"
+        },
+        "where_is": {
+          "local": "دستشویی کجاست؟",
+          "romanization": "dastshooi kojast?"
+        },
+        "help": {
+          "local": "کمک!",
+          "romanization": "komak!"
+        },
+        "water": {
+          "local": "آب",
+          "romanization": "ab"
+        },
+        "food": {
+          "local": "غذا",
+          "romanization": "ghaza"
+        }
+      }
+    },
+    "tr": {
+      "name": "Turkish",
+      "nativeName": "Türkçe",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Merhaba",
+          "romanization": "mer-ha-ba"
+        },
+        "please": {
+          "local": "Lütfen",
+          "romanization": "lyut-fen"
+        },
+        "thank_you": {
+          "local": "Teşekkür ederim",
+          "romanization": "te-shek-kur e-de-rim"
+        },
+        "yes": {
+          "local": "Evet",
+          "romanization": "e-vet"
+        },
+        "no": {
+          "local": "Hayır",
+          "romanization": "ha-yuhr"
+        },
+        "excuse_me": {
+          "local": "Affedersiniz",
+          "romanization": "af-fe-der-si-niz"
+        },
+        "sorry": {
+          "local": "Üzgünüm",
+          "romanization": "uy-zgu-num",
+          "note": "Kusura bakmayın (\"excuse me / forgive me\") is a common apology."
+        },
+        "goodbye": {
+          "local": "Hoşça kalın",
+          "romanization": "hosh-cha ka-lun"
+        },
+        "how_much": {
+          "local": "Bu ne kadar?",
+          "romanization": "bu ne ka-dar"
+        },
+        "where_is": {
+          "local": "Tuvalet nerede?",
+          "romanization": "tu-va-let ne-re-de"
+        },
+        "help": {
+          "local": "Yardım edin!",
+          "romanization": "yar-dum e-din"
+        },
+        "water": {
+          "local": "Su",
+          "romanization": "su"
+        },
+        "food": {
+          "local": "Yemek",
+          "romanization": "ye-mek"
+        }
+      }
+    },
+    "el": {
+      "name": "Greek",
+      "nativeName": "Ελληνικά",
+      "script": "Greek",
+      "phrases": {
+        "hello": {
+          "local": "Γεια σας",
+          "romanization": "ya sas"
+        },
+        "please": {
+          "local": "Παρακαλώ",
+          "romanization": "pa-ra-ka-LO"
+        },
+        "thank_you": {
+          "local": "Ευχαριστώ",
+          "romanization": "ef-cha-ri-STO"
+        },
+        "yes": {
+          "local": "Ναι",
+          "romanization": "ne"
+        },
+        "no": {
+          "local": "Όχι",
+          "romanization": "O-chi"
+        },
+        "excuse_me": {
+          "local": "Συγγνώμη",
+          "romanization": "si-GHNO-mi"
+        },
+        "sorry": {
+          "local": "Συγγνώμη",
+          "romanization": "si-GHNO-mi"
+        },
+        "goodbye": {
+          "local": "Αντίο",
+          "romanization": "an-DI-o"
+        },
+        "how_much": {
+          "local": "Πόσο κάνει αυτό;",
+          "romanization": "PO-so KA-ni af-TO"
+        },
+        "where_is": {
+          "local": "Πού είναι η τουαλέτα;",
+          "romanization": "pu I-ne i tu-a-LE-ta"
+        },
+        "help": {
+          "local": "Βοήθεια!",
+          "romanization": "vo-I-thi-a"
+        },
+        "water": {
+          "local": "Νερό",
+          "romanization": "ne-RO"
+        },
+        "food": {
+          "local": "Φαγητό",
+          "romanization": "fa-yi-TO"
+        }
+      }
+    },
+    "sq": {
+      "name": "Albanian",
+      "nativeName": "Shqip",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Përshëndetje",
+          "romanization": "per-shen-DET-ye",
+          "note": "Tungjatjeta (tung-YA-tye-ta) is also common."
+        },
+        "please": {
+          "local": "Ju lutem",
+          "romanization": "yu LU-tem"
+        },
+        "thank_you": {
+          "local": "Faleminderit",
+          "romanization": "fa-le-min-DE-rit"
+        },
+        "yes": {
+          "local": "Po",
+          "romanization": "po"
+        },
+        "no": {
+          "local": "Jo",
+          "romanization": "yo"
+        },
+        "excuse_me": {
+          "local": "Më falni",
+          "romanization": "me FAL-ni"
+        },
+        "sorry": {
+          "local": "Më vjen keq",
+          "romanization": "me vyen kech"
+        },
+        "goodbye": {
+          "local": "Mirupafshim",
+          "romanization": "mi-ru-paf-SHIM"
+        },
+        "how_much": {
+          "local": "Sa kushton kjo?",
+          "romanization": "sa kush-TOHN kyo"
+        },
+        "where_is": {
+          "local": "Ku është tualeti?",
+          "romanization": "ku USH-te tu-a-LE-ti"
+        },
+        "help": {
+          "local": "Ndihmë!",
+          "romanization": "n-DEEH-me"
+        },
+        "water": {
+          "local": "Ujë",
+          "romanization": "U-ye"
+        },
+        "food": {
+          "local": "Ushqim",
+          "romanization": "ush-CHIM"
+        }
+      }
+    },
+    "hr": {
+      "name": "Croatian",
+      "nativeName": "Hrvatski",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Zdravo",
+          "romanization": "zdra-vo",
+          "note": "Dobar dan (DO-bar dan) is the formal \"good day\"."
+        },
+        "please": {
+          "local": "Molim",
+          "romanization": "mo-lim"
+        },
+        "thank_you": {
+          "local": "Hvala",
+          "romanization": "hva-la"
+        },
+        "yes": {
+          "local": "Da",
+          "romanization": "da"
+        },
+        "no": {
+          "local": "Ne",
+          "romanization": "ne"
+        },
+        "excuse_me": {
+          "local": "Oprostite",
+          "romanization": "o-pro-sti-te"
+        },
+        "sorry": {
+          "local": "Žao mi je",
+          "romanization": "zhao mi ye"
+        },
+        "goodbye": {
+          "local": "Doviđenja",
+          "romanization": "do-vi-JE-nya"
+        },
+        "how_much": {
+          "local": "Koliko košta ovo?",
+          "romanization": "ko-li-ko koshta o-vo"
+        },
+        "where_is": {
+          "local": "Gdje je toalet?",
+          "romanization": "gdye ye to-a-let"
+        },
+        "help": {
+          "local": "Pomoć!",
+          "romanization": "po-moch"
+        },
+        "water": {
+          "local": "Voda",
+          "romanization": "vo-da"
+        },
+        "food": {
+          "local": "Hrana",
+          "romanization": "hra-na"
+        }
+      }
+    },
+    "sr": {
+      "name": "Serbian",
+      "nativeName": "Српски",
+      "script": "Cyrillic",
+      "phrases": {
+        "hello": {
+          "local": "Здраво",
+          "romanization": "zdravo",
+          "note": "Добар дан (dobar dan) is the formal \"good day\"."
+        },
+        "please": {
+          "local": "Молим",
+          "romanization": "molim"
+        },
+        "thank_you": {
+          "local": "Хвала",
+          "romanization": "hvala"
+        },
+        "yes": {
+          "local": "Да",
+          "romanization": "da"
+        },
+        "no": {
+          "local": "Не",
+          "romanization": "ne"
+        },
+        "excuse_me": {
+          "local": "Извините",
+          "romanization": "izvinite"
+        },
+        "sorry": {
+          "local": "Жао ми је",
+          "romanization": "žao mi je"
+        },
+        "goodbye": {
+          "local": "Довиђења",
+          "romanization": "doviđenja"
+        },
+        "how_much": {
+          "local": "Колико кошта ово?",
+          "romanization": "koliko košta ovo?"
+        },
+        "where_is": {
+          "local": "Где је тоалет?",
+          "romanization": "gde je toalet?"
+        },
+        "help": {
+          "local": "Помоћ!",
+          "romanization": "pomoć!"
+        },
+        "water": {
+          "local": "Вода",
+          "romanization": "voda"
+        },
+        "food": {
+          "local": "Храна",
+          "romanization": "hrana"
+        }
+      }
+    },
+    "sl": {
+      "name": "Slovenian",
+      "nativeName": "Slovenščina",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Živjo",
+          "romanization": "zhiv-yo",
+          "note": "Dober dan (DO-ber dan) is the formal \"good day\"."
+        },
+        "please": {
+          "local": "Prosim",
+          "romanization": "pro-sim"
+        },
+        "thank_you": {
+          "local": "Hvala",
+          "romanization": "hva-la"
+        },
+        "yes": {
+          "local": "Ja",
+          "romanization": "ya"
+        },
+        "no": {
+          "local": "Ne",
+          "romanization": "ne"
+        },
+        "excuse_me": {
+          "local": "Oprostite",
+          "romanization": "o-pro-sti-te"
+        },
+        "sorry": {
+          "local": "Oprostite",
+          "romanization": "o-pro-sti-te",
+          "note": "Žal mi je (\"I am sorry\") is a more direct apology."
+        },
+        "goodbye": {
+          "local": "Nasvidenje",
+          "romanization": "na-svi-de-nye"
+        },
+        "how_much": {
+          "local": "Koliko stane to?",
+          "romanization": "ko-li-ko sta-ne to"
+        },
+        "where_is": {
+          "local": "Kje je stranišče?",
+          "romanization": "kye ye stra-ni-shche"
+        },
+        "help": {
+          "local": "Na pomoč!",
+          "romanization": "na po-moch"
+        },
+        "water": {
+          "local": "Voda",
+          "romanization": "vo-da"
+        },
+        "food": {
+          "local": "Hrana",
+          "romanization": "hra-na"
+        }
+      }
+    },
+    "mk": {
+      "name": "Macedonian",
+      "nativeName": "Македонски",
+      "script": "Cyrillic",
+      "phrases": {
+        "hello": {
+          "local": "Здраво",
+          "romanization": "zdravo"
+        },
+        "please": {
+          "local": "Ве молам",
+          "romanization": "ve molam"
+        },
+        "thank_you": {
+          "local": "Благодарам",
+          "romanization": "blagodaram"
+        },
+        "yes": {
+          "local": "Да",
+          "romanization": "da"
+        },
+        "no": {
+          "local": "Не",
+          "romanization": "ne"
+        },
+        "excuse_me": {
+          "local": "Извинете",
+          "romanization": "izvinete"
+        },
+        "sorry": {
+          "local": "Извинете",
+          "romanization": "izvinete"
+        },
+        "goodbye": {
+          "local": "Довидување",
+          "romanization": "doviduvanje"
+        },
+        "how_much": {
+          "local": "Колку чини ова?",
+          "romanization": "kolku čini ova?"
+        },
+        "where_is": {
+          "local": "Каде е тоалетот?",
+          "romanization": "kade e toaletot?"
+        },
+        "help": {
+          "local": "Помош!",
+          "romanization": "pomoš!"
+        },
+        "water": {
+          "local": "Вода",
+          "romanization": "voda"
+        },
+        "food": {
+          "local": "Храна",
+          "romanization": "hrana"
+        }
+      }
+    },
+    "ro": {
+      "name": "Romanian",
+      "nativeName": "Română",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Bună ziua",
+          "romanization": "bu-na zi-ua",
+          "note": "Bună (BU-na) is the casual \"hi\"."
+        },
+        "please": {
+          "local": "Vă rog",
+          "romanization": "va rog"
+        },
+        "thank_you": {
+          "local": "Mulțumesc",
+          "romanization": "mul-tsu-MESK"
+        },
+        "yes": {
+          "local": "Da",
+          "romanization": "da"
+        },
+        "no": {
+          "local": "Nu",
+          "romanization": "nu"
+        },
+        "excuse_me": {
+          "local": "Scuzați-mă",
+          "romanization": "sku-ZA-tsi-ma"
+        },
+        "sorry": {
+          "local": "Îmi pare rău",
+          "romanization": "umi PA-re RUH"
+        },
+        "goodbye": {
+          "local": "La revedere",
+          "romanization": "la re-ve-DE-re"
+        },
+        "how_much": {
+          "local": "Cât costă asta?",
+          "romanization": "kut KOS-ta as-ta"
+        },
+        "where_is": {
+          "local": "Unde este toaleta?",
+          "romanization": "UN-de ES-te to-a-LE-ta"
+        },
+        "help": {
+          "local": "Ajutor!",
+          "romanization": "a-zhu-TOR"
+        },
+        "water": {
+          "local": "Apă",
+          "romanization": "A-pa"
+        },
+        "food": {
+          "local": "Mâncare",
+          "romanization": "mun-KA-re"
+        }
+      }
+    },
+    "hu": {
+      "name": "Hungarian",
+      "nativeName": "Magyar",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Jó napot",
+          "romanization": "yo NA-pot"
+        },
+        "please": {
+          "local": "Kérem",
+          "romanization": "KE-rem"
+        },
+        "thank_you": {
+          "local": "Köszönöm",
+          "romanization": "KO-sso-nom"
+        },
+        "yes": {
+          "local": "Igen",
+          "romanization": "I-gen"
+        },
+        "no": {
+          "local": "Nem",
+          "romanization": "nem"
+        },
+        "excuse_me": {
+          "local": "Elnézést",
+          "romanization": "el-NE-zest"
+        },
+        "sorry": {
+          "local": "Bocsánat",
+          "romanization": "BO-cha-not",
+          "note": "Sajnálom (SHY-na-lom) is \"I am sorry\"."
+        },
+        "goodbye": {
+          "local": "Viszontlátásra",
+          "romanization": "vi-szont-LA-tash-ra"
+        },
+        "how_much": {
+          "local": "Mennyibe kerül ez?",
+          "romanization": "MEN-yi-be KE-rul ez"
+        },
+        "where_is": {
+          "local": "Hol van a mosdó?",
+          "romanization": "hol von o MOSH-do"
+        },
+        "help": {
+          "local": "Segítség!",
+          "romanization": "SHE-git-sheg"
+        },
+        "water": {
+          "local": "Víz",
+          "romanization": "vees"
+        },
+        "food": {
+          "local": "Étel",
+          "romanization": "E-tel"
+        }
+      }
+    },
+    "cs": {
+      "name": "Czech",
+      "nativeName": "Čeština",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Dobrý den",
+          "romanization": "DO-bree den"
+        },
+        "please": {
+          "local": "Prosím",
+          "romanization": "pro-seem"
+        },
+        "thank_you": {
+          "local": "Děkuji",
+          "romanization": "DYE-ku-yi"
+        },
+        "yes": {
+          "local": "Ano",
+          "romanization": "a-no"
+        },
+        "no": {
+          "local": "Ne",
+          "romanization": "ne"
+        },
+        "excuse_me": {
+          "local": "Promiňte",
+          "romanization": "PRO-min-te"
+        },
+        "sorry": {
+          "local": "Promiňte",
+          "romanization": "PRO-min-te",
+          "note": "Je mi to líto (\"I am sorry\") is a more direct apology."
+        },
+        "goodbye": {
+          "local": "Na shledanou",
+          "romanization": "na SKHLE-da-nou"
+        },
+        "how_much": {
+          "local": "Kolik to stojí?",
+          "romanization": "KO-lik to STO-yee"
+        },
+        "where_is": {
+          "local": "Kde je toaleta?",
+          "romanization": "gde ye to-a-LE-ta"
+        },
+        "help": {
+          "local": "Pomoc!",
+          "romanization": "PO-mots"
+        },
+        "water": {
+          "local": "Voda",
+          "romanization": "vo-da"
+        },
+        "food": {
+          "local": "Jídlo",
+          "romanization": "YEE-dlo"
+        }
+      }
+    },
+    "sk": {
+      "name": "Slovak",
+      "nativeName": "Slovenčina",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Dobrý deň",
+          "romanization": "DO-bree dyeñ"
+        },
+        "please": {
+          "local": "Prosím",
+          "romanization": "PRO-seem"
+        },
+        "thank_you": {
+          "local": "Ďakujem",
+          "romanization": "DYA-ku-yem"
+        },
+        "yes": {
+          "local": "Áno",
+          "romanization": "AA-no"
+        },
+        "no": {
+          "local": "Nie",
+          "romanization": "nye"
+        },
+        "excuse_me": {
+          "local": "Prepáčte",
+          "romanization": "PRE-pach-te"
+        },
+        "sorry": {
+          "local": "Prepáčte",
+          "romanization": "PRE-pach-te"
+        },
+        "goodbye": {
+          "local": "Dovidenia",
+          "romanization": "do-vi-DE-ni-a"
+        },
+        "how_much": {
+          "local": "Koľko to stojí?",
+          "romanization": "KOL-ko to STO-yee"
+        },
+        "where_is": {
+          "local": "Kde je toaleta?",
+          "romanization": "gde ye to-a-LE-ta"
+        },
+        "help": {
+          "local": "Pomoc!",
+          "romanization": "PO-mots"
+        },
+        "water": {
+          "local": "Voda",
+          "romanization": "vo-da"
+        },
+        "food": {
+          "local": "Jedlo",
+          "romanization": "YED-lo"
+        }
+      }
+    },
+    "pl": {
+      "name": "Polish",
+      "nativeName": "Polski",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Dzień dobry",
+          "romanization": "jen DO-bry"
+        },
+        "please": {
+          "local": "Proszę",
+          "romanization": "PRO-she"
+        },
+        "thank_you": {
+          "local": "Dziękuję",
+          "romanization": "jen-KOO-ye"
+        },
+        "yes": {
+          "local": "Tak",
+          "romanization": "tak"
+        },
+        "no": {
+          "local": "Nie",
+          "romanization": "nye"
+        },
+        "excuse_me": {
+          "local": "Przepraszam",
+          "romanization": "pshe-PRA-sham"
+        },
+        "sorry": {
+          "local": "Przepraszam",
+          "romanization": "pshe-PRA-sham"
+        },
+        "goodbye": {
+          "local": "Do widzenia",
+          "romanization": "do vi-DZE-nya"
+        },
+        "how_much": {
+          "local": "Ile to kosztuje?",
+          "romanization": "I-le to kosh-TOO-ye"
+        },
+        "where_is": {
+          "local": "Gdzie jest toaleta?",
+          "romanization": "gdje yest to-a-LE-ta"
+        },
+        "help": {
+          "local": "Pomocy!",
+          "romanization": "po-MO-tsy"
+        },
+        "water": {
+          "local": "Woda",
+          "romanization": "vo-da"
+        },
+        "food": {
+          "local": "Jedzenie",
+          "romanization": "ye-DZE-nye"
+        }
+      }
+    },
+    "bg": {
+      "name": "Bulgarian",
+      "nativeName": "Български",
+      "script": "Cyrillic",
+      "phrases": {
+        "hello": {
+          "local": "Здравейте",
+          "romanization": "zdraveyte"
+        },
+        "please": {
+          "local": "Моля",
+          "romanization": "molya"
+        },
+        "thank_you": {
+          "local": "Благодаря",
+          "romanization": "blagodarya"
+        },
+        "yes": {
+          "local": "Да",
+          "romanization": "da"
+        },
+        "no": {
+          "local": "Не",
+          "romanization": "ne"
+        },
+        "excuse_me": {
+          "local": "Извинете",
+          "romanization": "izvinete"
+        },
+        "sorry": {
+          "local": "Съжалявам",
+          "romanization": "sazhalyavam"
+        },
+        "goodbye": {
+          "local": "Довиждане",
+          "romanization": "dovizhdane"
+        },
+        "how_much": {
+          "local": "Колко струва това?",
+          "romanization": "kolko struva tova?"
+        },
+        "where_is": {
+          "local": "Къде е тоалетната?",
+          "romanization": "kade e toaletnata?"
+        },
+        "help": {
+          "local": "Помощ!",
+          "romanization": "pomosht!"
+        },
+        "water": {
+          "local": "Вода",
+          "romanization": "voda"
+        },
+        "food": {
+          "local": "Храна",
+          "romanization": "hrana"
+        }
+      }
+    },
+    "ru": {
+      "name": "Russian",
+      "nativeName": "Русский",
+      "script": "Cyrillic",
+      "phrases": {
+        "hello": {
+          "local": "Здравствуйте",
+          "romanization": "zdravstvuyte"
+        },
+        "please": {
+          "local": "Пожалуйста",
+          "romanization": "pozhaluysta"
+        },
+        "thank_you": {
+          "local": "Спасибо",
+          "romanization": "spasibo"
+        },
+        "yes": {
+          "local": "Да",
+          "romanization": "da"
+        },
+        "no": {
+          "local": "Нет",
+          "romanization": "net"
+        },
+        "excuse_me": {
+          "local": "Извините",
+          "romanization": "izvinite"
+        },
+        "sorry": {
+          "local": "Извините",
+          "romanization": "izvinite",
+          "note": "Простите (prostite) is a more direct apology."
+        },
+        "goodbye": {
+          "local": "До свидания",
+          "romanization": "do svidaniya"
+        },
+        "how_much": {
+          "local": "Сколько это стоит?",
+          "romanization": "skolko eto stoit?"
+        },
+        "where_is": {
+          "local": "Где туалет?",
+          "romanization": "gde tualet?"
+        },
+        "help": {
+          "local": "Помогите!",
+          "romanization": "pomogite!"
+        },
+        "water": {
+          "local": "Вода",
+          "romanization": "voda"
+        },
+        "food": {
+          "local": "Еда",
+          "romanization": "yeda"
+        }
+      }
+    },
+    "et": {
+      "name": "Estonian",
+      "nativeName": "Eesti",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Tere",
+          "romanization": "TE-re"
+        },
+        "please": {
+          "local": "Palun",
+          "romanization": "PA-lun"
+        },
+        "thank_you": {
+          "local": "Aitäh",
+          "romanization": "AI-tah"
+        },
+        "yes": {
+          "local": "Jah",
+          "romanization": "yah"
+        },
+        "no": {
+          "local": "Ei",
+          "romanization": "ei"
+        },
+        "excuse_me": {
+          "local": "Vabandage",
+          "romanization": "VA-ban-da-ge"
+        },
+        "sorry": {
+          "local": "Vabandust",
+          "romanization": "VA-ban-dust"
+        },
+        "goodbye": {
+          "local": "Head aega",
+          "romanization": "head A-e-ga"
+        },
+        "how_much": {
+          "local": "Kui palju see maksab?",
+          "romanization": "kui PAL-yu se MAK-sab"
+        },
+        "where_is": {
+          "local": "Kus on tualett?",
+          "romanization": "kus on tu-a-LETT"
+        },
+        "help": {
+          "local": "Appi!",
+          "romanization": "AP-i"
+        },
+        "water": {
+          "local": "Vesi",
+          "romanization": "VE-si"
+        },
+        "food": {
+          "local": "Toit",
+          "romanization": "toit"
+        }
+      }
+    },
+    "lv": {
+      "name": "Latvian",
+      "nativeName": "Latviešu",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Sveiki",
+          "romanization": "SVEY-ki",
+          "note": "Labdien (LAB-dyen) is the formal \"good day\"."
+        },
+        "please": {
+          "local": "Lūdzu",
+          "romanization": "LOO-dzu"
+        },
+        "thank_you": {
+          "local": "Paldies",
+          "romanization": "PAL-dyes"
+        },
+        "yes": {
+          "local": "Jā",
+          "romanization": "yaa"
+        },
+        "no": {
+          "local": "Nē",
+          "romanization": "neh"
+        },
+        "excuse_me": {
+          "local": "Atvainojiet",
+          "romanization": "at-VAI-no-yiet"
+        },
+        "sorry": {
+          "local": "Atvainojiet",
+          "romanization": "at-VAI-no-yiet"
+        },
+        "goodbye": {
+          "local": "Uz redzēšanos",
+          "romanization": "uz re-DZE-sha-nos"
+        },
+        "how_much": {
+          "local": "Cik tas maksā?",
+          "romanization": "tsik tas MAK-sa"
+        },
+        "where_is": {
+          "local": "Kur ir tualete?",
+          "romanization": "kur ir tu-a-LE-te"
+        },
+        "help": {
+          "local": "Palīgā!",
+          "romanization": "pa-LEE-ga"
+        },
+        "water": {
+          "local": "Ūdens",
+          "romanization": "OO-dens"
+        },
+        "food": {
+          "local": "Ēdiens",
+          "romanization": "EH-diens"
+        }
+      }
+    },
+    "lt": {
+      "name": "Lithuanian",
+      "nativeName": "Lietuvių",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Sveiki",
+          "romanization": "SVEY-ki",
+          "note": "Laba diena (LA-ba DYE-na) is the formal \"good day\"."
+        },
+        "please": {
+          "local": "Prašau",
+          "romanization": "pra-SHAU"
+        },
+        "thank_you": {
+          "local": "Ačiū",
+          "romanization": "A-choo"
+        },
+        "yes": {
+          "local": "Taip",
+          "romanization": "taip"
+        },
+        "no": {
+          "local": "Ne",
+          "romanization": "ne"
+        },
+        "excuse_me": {
+          "local": "Atsiprašau",
+          "romanization": "at-si-pra-SHAU"
+        },
+        "sorry": {
+          "local": "Atsiprašau",
+          "romanization": "at-si-pra-SHAU"
+        },
+        "goodbye": {
+          "local": "Viso gero",
+          "romanization": "VI-so GE-ro"
+        },
+        "how_much": {
+          "local": "Kiek tai kainuoja?",
+          "romanization": "kyek tai kai-NUO-ya"
+        },
+        "where_is": {
+          "local": "Kur yra tualetas?",
+          "romanization": "kur EE-ra tu-a-LE-tas"
+        },
+        "help": {
+          "local": "Padėkite!",
+          "romanization": "pa-DE-ki-te"
+        },
+        "water": {
+          "local": "Vanduo",
+          "romanization": "VAN-duo"
+        },
+        "food": {
+          "local": "Maistas",
+          "romanization": "MAIS-tas"
+        }
+      }
+    },
+    "nl": {
+      "name": "Dutch",
+      "nativeName": "Nederlands",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Hallo",
+          "romanization": "ha-LO"
+        },
+        "please": {
+          "local": "Alstublieft",
+          "romanization": "als-tu-BLEEFT"
+        },
+        "thank_you": {
+          "local": "Dank u wel",
+          "romanization": "dank u wel"
+        },
+        "yes": {
+          "local": "Ja",
+          "romanization": "ya"
+        },
+        "no": {
+          "local": "Nee",
+          "romanization": "nee"
+        },
+        "excuse_me": {
+          "local": "Pardon",
+          "romanization": "par-DON"
+        },
+        "sorry": {
+          "local": "Sorry",
+          "romanization": "SO-ree"
+        },
+        "goodbye": {
+          "local": "Tot ziens",
+          "romanization": "tot zeens"
+        },
+        "how_much": {
+          "local": "Hoeveel kost dit?",
+          "romanization": "hoo-VEEL kost dit"
+        },
+        "where_is": {
+          "local": "Waar is het toilet?",
+          "romanization": "vaar is het toi-LET"
+        },
+        "help": {
+          "local": "Help!",
+          "romanization": "help"
+        },
+        "water": {
+          "local": "Water",
+          "romanization": "VA-ter"
+        },
+        "food": {
+          "local": "Eten",
+          "romanization": "E-ten"
+        }
+      }
+    },
+    "de": {
+      "name": "German",
+      "nativeName": "Deutsch",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Hallo",
+          "romanization": "ha-LO"
+        },
+        "please": {
+          "local": "Bitte",
+          "romanization": "BI-te"
+        },
+        "thank_you": {
+          "local": "Danke schön",
+          "romanization": "DAN-ke shern",
+          "note": "Vielen Dank (FEE-len dank) is \"many thanks\"."
+        },
+        "yes": {
+          "local": "Ja",
+          "romanization": "ya"
+        },
+        "no": {
+          "local": "Nein",
+          "romanization": "nine"
+        },
+        "excuse_me": {
+          "local": "Entschuldigung",
+          "romanization": "ent-SHUL-di-gung"
+        },
+        "sorry": {
+          "local": "Entschuldigung",
+          "romanization": "ent-SHUL-di-gung",
+          "note": "Es tut mir leid (\"I am sorry\") is a more direct apology."
+        },
+        "goodbye": {
+          "local": "Auf Wiedersehen",
+          "romanization": "auf VEE-der-zay-en"
+        },
+        "how_much": {
+          "local": "Wie viel kostet das?",
+          "romanization": "vee feel KOS-tet das"
+        },
+        "where_is": {
+          "local": "Wo ist die Toilette?",
+          "romanization": "vo ist dee toi-LET-te"
+        },
+        "help": {
+          "local": "Hilfe!",
+          "romanization": "HIL-fe"
+        },
+        "water": {
+          "local": "Wasser",
+          "romanization": "VA-ser"
+        },
+        "food": {
+          "local": "Essen",
+          "romanization": "E-sen"
+        }
+      }
+    },
+    "fr": {
+      "name": "French",
+      "nativeName": "Français",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Bonjour",
+          "romanization": "bon-ZHOOR"
+        },
+        "please": {
+          "local": "S'il vous plaît",
+          "romanization": "seel voo PLEH"
+        },
+        "thank_you": {
+          "local": "Merci",
+          "romanization": "mair-SEE"
+        },
+        "yes": {
+          "local": "Oui",
+          "romanization": "wee"
+        },
+        "no": {
+          "local": "Non",
+          "romanization": "noh"
+        },
+        "excuse_me": {
+          "local": "Excusez-moi",
+          "romanization": "eks-ku-ZAY mwa"
+        },
+        "sorry": {
+          "local": "Désolé",
+          "romanization": "day-zo-LAY",
+          "note": "Désolée if you are female."
+        },
+        "goodbye": {
+          "local": "Au revoir",
+          "romanization": "oh re-VWAR"
+        },
+        "how_much": {
+          "local": "Combien ça coûte ?",
+          "romanization": "kom-BYAN sa KOOT"
+        },
+        "where_is": {
+          "local": "Où sont les toilettes ?",
+          "romanization": "oo son lay twa-LET"
+        },
+        "help": {
+          "local": "À l'aide !",
+          "romanization": "a LED"
+        },
+        "water": {
+          "local": "Eau",
+          "romanization": "oh"
+        },
+        "food": {
+          "local": "Nourriture",
+          "romanization": "noo-ri-TYUR",
+          "note": "À manger (a mon-ZHAY) is \"food to eat\"."
+        }
+      }
+    },
+    "it": {
+      "name": "Italian",
+      "nativeName": "Italiano",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Buongiorno",
+          "romanization": "bwon-JOR-no",
+          "note": "Ciao (chow) is the casual \"hi / bye\"."
+        },
+        "please": {
+          "local": "Per favore",
+          "romanization": "per fa-VO-re"
+        },
+        "thank_you": {
+          "local": "Grazie",
+          "romanization": "GRA-tsye"
+        },
+        "yes": {
+          "local": "Sì",
+          "romanization": "see"
+        },
+        "no": {
+          "local": "No",
+          "romanization": "no"
+        },
+        "excuse_me": {
+          "local": "Scusi",
+          "romanization": "SKOO-zi"
+        },
+        "sorry": {
+          "local": "Mi dispiace",
+          "romanization": "mi dis-PYA-che"
+        },
+        "goodbye": {
+          "local": "Arrivederci",
+          "romanization": "ar-ri-ve-DER-chi"
+        },
+        "how_much": {
+          "local": "Quanto costa?",
+          "romanization": "KWAN-to KOS-ta"
+        },
+        "where_is": {
+          "local": "Dov'è il bagno?",
+          "romanization": "do-VEH eel BA-nyo"
+        },
+        "help": {
+          "local": "Aiuto!",
+          "romanization": "a-YU-to"
+        },
+        "water": {
+          "local": "Acqua",
+          "romanization": "AK-kwa"
+        },
+        "food": {
+          "local": "Cibo",
+          "romanization": "CHEE-bo"
+        }
+      }
+    },
+    "es": {
+      "name": "Spanish",
+      "nativeName": "Español",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Hola",
+          "romanization": "O-la",
+          "note": "Buenos días (BWE-nos DEE-as) is \"good morning\"."
+        },
+        "please": {
+          "local": "Por favor",
+          "romanization": "por fa-VOR"
+        },
+        "thank_you": {
+          "local": "Gracias",
+          "romanization": "GRA-syas"
+        },
+        "yes": {
+          "local": "Sí",
+          "romanization": "see"
+        },
+        "no": {
+          "local": "No",
+          "romanization": "no"
+        },
+        "excuse_me": {
+          "local": "Disculpe",
+          "romanization": "dis-KUL-pe"
+        },
+        "sorry": {
+          "local": "Lo siento",
+          "romanization": "lo SYEN-to"
+        },
+        "goodbye": {
+          "local": "Adiós",
+          "romanization": "a-DYOS"
+        },
+        "how_much": {
+          "local": "¿Cuánto cuesta?",
+          "romanization": "KWAN-to KWES-ta"
+        },
+        "where_is": {
+          "local": "¿Dónde está el baño?",
+          "romanization": "DON-de es-TA el BA-nyo"
+        },
+        "help": {
+          "local": "¡Ayuda!",
+          "romanization": "a-YU-da"
+        },
+        "water": {
+          "local": "Agua",
+          "romanization": "A-gwa"
+        },
+        "food": {
+          "local": "Comida",
+          "romanization": "ko-MI-da"
+        }
+      }
+    },
+    "pt": {
+      "name": "Portuguese",
+      "nativeName": "Português",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Olá",
+          "romanization": "o-LA",
+          "note": "Bom dia (bom DEE-a) is \"good morning\"."
+        },
+        "please": {
+          "local": "Por favor",
+          "romanization": "por fa-VOR"
+        },
+        "thank_you": {
+          "local": "Obrigado",
+          "romanization": "o-bri-GA-do",
+          "note": "Obrigada if you are female."
+        },
+        "yes": {
+          "local": "Sim",
+          "romanization": "seen"
+        },
+        "no": {
+          "local": "Não",
+          "romanization": "nowng"
+        },
+        "excuse_me": {
+          "local": "Com licença",
+          "romanization": "kom li-SEN-sa"
+        },
+        "sorry": {
+          "local": "Desculpe",
+          "romanization": "desh-KUL-pe"
+        },
+        "goodbye": {
+          "local": "Adeus",
+          "romanization": "a-DEH-oosh"
+        },
+        "how_much": {
+          "local": "Quanto custa?",
+          "romanization": "KWAN-to KOOSH-ta"
+        },
+        "where_is": {
+          "local": "Onde fica o banheiro?",
+          "romanization": "ON-de FEE-ka o ba-NYAY-ro",
+          "note": "In Portugal the toilet is a casa de banho (KA-za de BA-nyo); banheiro is Brazilian."
+        },
+        "help": {
+          "local": "Socorro!",
+          "romanization": "so-KO-ro"
+        },
+        "water": {
+          "local": "Água",
+          "romanization": "A-gwa"
+        },
+        "food": {
+          "local": "Comida",
+          "romanization": "ko-MI-da"
+        }
+      }
+    },
+    "sv": {
+      "name": "Swedish",
+      "nativeName": "Svenska",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Hej",
+          "romanization": "hey"
+        },
+        "please": {
+          "local": "Snälla",
+          "romanization": "SNE-la",
+          "note": "Varsågod (VAR-shoh-goo) is \"here you are / please\"."
+        },
+        "thank_you": {
+          "local": "Tack",
+          "romanization": "tak"
+        },
+        "yes": {
+          "local": "Ja",
+          "romanization": "ya"
+        },
+        "no": {
+          "local": "Nej",
+          "romanization": "ney"
+        },
+        "excuse_me": {
+          "local": "Ursäkta",
+          "romanization": "UR-shek-ta"
+        },
+        "sorry": {
+          "local": "Förlåt",
+          "romanization": "fur-LOT"
+        },
+        "goodbye": {
+          "local": "Hej då",
+          "romanization": "hey do"
+        },
+        "how_much": {
+          "local": "Hur mycket kostar det?",
+          "romanization": "hoor MYK-ke KOS-tar det"
+        },
+        "where_is": {
+          "local": "Var är toaletten?",
+          "romanization": "var ar to-a-LET-ten"
+        },
+        "help": {
+          "local": "Hjälp!",
+          "romanization": "yelp"
+        },
+        "water": {
+          "local": "Vatten",
+          "romanization": "VA-ten"
+        },
+        "food": {
+          "local": "Mat",
+          "romanization": "mat"
+        }
+      }
+    },
+    "no": {
+      "name": "Norwegian",
+      "nativeName": "Norsk",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Hei",
+          "romanization": "hay"
+        },
+        "please": {
+          "local": "Vær så snill",
+          "romanization": "var sho snil"
+        },
+        "thank_you": {
+          "local": "Takk",
+          "romanization": "tak"
+        },
+        "yes": {
+          "local": "Ja",
+          "romanization": "ya"
+        },
+        "no": {
+          "local": "Nei",
+          "romanization": "nay"
+        },
+        "excuse_me": {
+          "local": "Unnskyld",
+          "romanization": "UN-skyll"
+        },
+        "sorry": {
+          "local": "Beklager",
+          "romanization": "be-KLA-ger"
+        },
+        "goodbye": {
+          "local": "Ha det",
+          "romanization": "ha de"
+        },
+        "how_much": {
+          "local": "Hvor mye koster dette?",
+          "romanization": "vor MY-e KOS-ter DE-te"
+        },
+        "where_is": {
+          "local": "Hvor er toalettet?",
+          "romanization": "vor ar to-a-LET-te"
+        },
+        "help": {
+          "local": "Hjelp!",
+          "romanization": "yelp"
+        },
+        "water": {
+          "local": "Vann",
+          "romanization": "van"
+        },
+        "food": {
+          "local": "Mat",
+          "romanization": "mat"
+        }
+      }
+    },
+    "da": {
+      "name": "Danish",
+      "nativeName": "Dansk",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Hej",
+          "romanization": "hi"
+        },
+        "please": {
+          "local": "Venligst",
+          "romanization": "VEN-list",
+          "note": "Vær så venlig (var sho VEN-li) is \"please be so kind\"."
+        },
+        "thank_you": {
+          "local": "Tak",
+          "romanization": "tak"
+        },
+        "yes": {
+          "local": "Ja",
+          "romanization": "ya"
+        },
+        "no": {
+          "local": "Nej",
+          "romanization": "nay"
+        },
+        "excuse_me": {
+          "local": "Undskyld",
+          "romanization": "UN-skyl"
+        },
+        "sorry": {
+          "local": "Undskyld",
+          "romanization": "UN-skyl"
+        },
+        "goodbye": {
+          "local": "Farvel",
+          "romanization": "fa-VEL",
+          "note": "Hej hej is a casual bye."
+        },
+        "how_much": {
+          "local": "Hvor meget koster det?",
+          "romanization": "vor MY-eth KOS-ter de"
+        },
+        "where_is": {
+          "local": "Hvor er toilettet?",
+          "romanization": "vor ar toi-LET-tet"
+        },
+        "help": {
+          "local": "Hjælp!",
+          "romanization": "yelp"
+        },
+        "water": {
+          "local": "Vand",
+          "romanization": "van"
+        },
+        "food": {
+          "local": "Mad",
+          "romanization": "math"
+        }
+      }
+    },
+    "fi": {
+      "name": "Finnish",
+      "nativeName": "Suomi",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Hei",
+          "romanization": "hey",
+          "note": "Hyvää päivää (HU-vaa PAI-vaa) is the formal \"good day\"."
+        },
+        "please": {
+          "local": "Ole hyvä",
+          "romanization": "O-le HU-va",
+          "note": "Kiitos (KEE-tos) is also said while handing something over."
+        },
+        "thank_you": {
+          "local": "Kiitos",
+          "romanization": "KEE-tos"
+        },
+        "yes": {
+          "local": "Kyllä",
+          "romanization": "KUL-la"
+        },
+        "no": {
+          "local": "Ei",
+          "romanization": "ey"
+        },
+        "excuse_me": {
+          "local": "Anteeksi",
+          "romanization": "AN-teek-si"
+        },
+        "sorry": {
+          "local": "Anteeksi",
+          "romanization": "AN-teek-si"
+        },
+        "goodbye": {
+          "local": "Näkemiin",
+          "romanization": "NA-ke-meen"
+        },
+        "how_much": {
+          "local": "Paljonko tämä maksaa?",
+          "romanization": "PAL-yon-ko TA-ma MAK-sa"
+        },
+        "where_is": {
+          "local": "Missä on vessa?",
+          "romanization": "MIS-sa on VES-sa"
+        },
+        "help": {
+          "local": "Apua!",
+          "romanization": "A-pu-a"
+        },
+        "water": {
+          "local": "Vesi",
+          "romanization": "VE-si"
+        },
+        "food": {
+          "local": "Ruoka",
+          "romanization": "RUO-ka"
+        }
+      }
+    },
+    "is": {
+      "name": "Icelandic",
+      "nativeName": "Íslenska",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Halló",
+          "romanization": "hal-LO",
+          "note": "Góðan daginn (GO-than DA-yin) is \"good day\"."
+        },
+        "please": {
+          "local": "Vinsamlegast",
+          "romanization": "VIN-sam-le-gast"
+        },
+        "thank_you": {
+          "local": "Takk",
+          "romanization": "tak"
+        },
+        "yes": {
+          "local": "Já",
+          "romanization": "yow"
+        },
+        "no": {
+          "local": "Nei",
+          "romanization": "nay"
+        },
+        "excuse_me": {
+          "local": "Afsakið",
+          "romanization": "AF-sa-kith"
+        },
+        "sorry": {
+          "local": "Fyrirgefðu",
+          "romanization": "fi-rir-GEV-thu"
+        },
+        "goodbye": {
+          "local": "Bless",
+          "romanization": "bles"
+        },
+        "how_much": {
+          "local": "Hvað kostar þetta?",
+          "romanization": "kvath KOS-tar THE-ta"
+        },
+        "where_is": {
+          "local": "Hvar er klósettið?",
+          "romanization": "kvar er KLO-se-tith"
+        },
+        "help": {
+          "local": "Hjálp!",
+          "romanization": "hyalp"
+        },
+        "water": {
+          "local": "Vatn",
+          "romanization": "vatn"
+        },
+        "food": {
+          "local": "Matur",
+          "romanization": "MA-tur"
+        }
+      }
+    },
+    "ka": {
+      "name": "Georgian",
+      "nativeName": "ქართული",
+      "script": "Georgian",
+      "phrases": {
+        "hello": {
+          "local": "გამარჯობა",
+          "romanization": "gamarjoba"
+        },
+        "please": {
+          "local": "გთხოვთ",
+          "romanization": "gtkhovt"
+        },
+        "thank_you": {
+          "local": "მადლობა",
+          "romanization": "madloba"
+        },
+        "yes": {
+          "local": "დიახ",
+          "romanization": "diakh"
+        },
+        "no": {
+          "local": "არა",
+          "romanization": "ara"
+        },
+        "excuse_me": {
+          "local": "უკაცრავად",
+          "romanization": "ukatsravad"
+        },
+        "sorry": {
+          "local": "ბოდიში",
+          "romanization": "bodishi"
+        },
+        "goodbye": {
+          "local": "ნახვამდის",
+          "romanization": "nakhvamdis"
+        },
+        "how_much": {
+          "local": "რამდენი ღირს?",
+          "romanization": "ramdeni ghirs?"
+        },
+        "where_is": {
+          "local": "სად არის ტუალეტი?",
+          "romanization": "sad aris tualeti?"
+        },
+        "help": {
+          "local": "დახმარება!",
+          "romanization": "dakhmareba!"
+        },
+        "water": {
+          "local": "წყალი",
+          "romanization": "ts'q'ali"
+        },
+        "food": {
+          "local": "საკვები",
+          "romanization": "sakvebi"
+        }
+      }
+    },
+    "hy": {
+      "name": "Armenian",
+      "nativeName": "Հայերեն",
+      "script": "Armenian",
+      "phrases": {
+        "hello": {
+          "local": "Բարև",
+          "romanization": "barev"
+        },
+        "please": {
+          "local": "Խնդրում եմ",
+          "romanization": "khndrum em"
+        },
+        "thank_you": {
+          "local": "Շնորհակալություն",
+          "romanization": "shnorhakalutyun"
+        },
+        "yes": {
+          "local": "Այո",
+          "romanization": "ayo"
+        },
+        "no": {
+          "local": "Ոչ",
+          "romanization": "voch"
+        },
+        "excuse_me": {
+          "local": "Կներեք",
+          "romanization": "knerek"
+        },
+        "sorry": {
+          "local": "Կներեք",
+          "romanization": "knerek",
+          "note": "Ներողություն (neroghutyun) is \"apologies\"."
+        },
+        "goodbye": {
+          "local": "Ցտեսություն",
+          "romanization": "ts'tesutyun"
+        },
+        "how_much": {
+          "local": "Ինչքա՞ն արժե սա։",
+          "romanization": "inchkan arzhe sa"
+        },
+        "where_is": {
+          "local": "Զուգարանը որտե՞ղ է։",
+          "romanization": "zugaranə vortegh e"
+        },
+        "help": {
+          "local": "Օգնություն!",
+          "romanization": "ognutyun!"
+        },
+        "water": {
+          "local": "Ջուր",
+          "romanization": "jur"
+        },
+        "food": {
+          "local": "Ուտելիք",
+          "romanization": "utelik"
+        }
+      }
+    },
+    "az": {
+      "name": "Azerbaijani",
+      "nativeName": "Azərbaycanca",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Salam",
+          "romanization": "sa-LAM"
+        },
+        "please": {
+          "local": "Zəhmət olmasa",
+          "romanization": "zah-mat ol-ma-SA"
+        },
+        "thank_you": {
+          "local": "Təşəkkür edirəm",
+          "romanization": "te-shek-KUR e-di-rem"
+        },
+        "yes": {
+          "local": "Bəli",
+          "romanization": "ba-LI"
+        },
+        "no": {
+          "local": "Xeyr",
+          "romanization": "kheyr"
+        },
+        "excuse_me": {
+          "local": "Bağışlayın",
+          "romanization": "ba-ghish-la-YIN"
+        },
+        "sorry": {
+          "local": "Üzr istəyirəm",
+          "romanization": "uzr is-te-YI-rem"
+        },
+        "goodbye": {
+          "local": "Sağ olun",
+          "romanization": "sa-gh ol-un",
+          "note": "Əlvida (el-vi-DA) is a formal goodbye."
+        },
+        "how_much": {
+          "local": "Bu nə qədərdir?",
+          "romanization": "bu ne ga-DER-dir"
+        },
+        "where_is": {
+          "local": "Tualet haradadır?",
+          "romanization": "tu-a-LET ha-ra-DA-dir"
+        },
+        "help": {
+          "local": "Kömək edin!",
+          "romanization": "ko-MEK e-din"
+        },
+        "water": {
+          "local": "Su",
+          "romanization": "su"
+        },
+        "food": {
+          "local": "Yemək",
+          "romanization": "ye-MEK"
+        }
+      }
+    },
+    "kk": {
+      "name": "Kazakh",
+      "nativeName": "Қазақша",
+      "script": "Cyrillic",
+      "phrases": {
+        "hello": {
+          "local": "Сәлеметсіз бе",
+          "romanization": "sälemetsiz be"
+        },
+        "please": {
+          "local": "Өтінемін",
+          "romanization": "ötinemin"
+        },
+        "thank_you": {
+          "local": "Рақмет",
+          "romanization": "raqmet"
+        },
+        "yes": {
+          "local": "Иә",
+          "romanization": "ïä"
+        },
+        "no": {
+          "local": "Жоқ",
+          "romanization": "joq"
+        },
+        "excuse_me": {
+          "local": "Кешіріңіз",
+          "romanization": "keşiriñiz"
+        },
+        "sorry": {
+          "local": "Кешіріңіз",
+          "romanization": "keşiriñiz"
+        },
+        "goodbye": {
+          "local": "Сау болыңыз",
+          "romanization": "sau bolıñız"
+        },
+        "how_much": {
+          "local": "Бұл қанша тұрады?",
+          "romanization": "bul qanşa turadı?"
+        },
+        "where_is": {
+          "local": "Дәретхана қайда?",
+          "romanization": "däretxana qayda?"
+        },
+        "help": {
+          "local": "Көмектесіңіз!",
+          "romanization": "kömektesiñiz!"
+        },
+        "water": {
+          "local": "Су",
+          "romanization": "su"
+        },
+        "food": {
+          "local": "Тамақ",
+          "romanization": "tamaq"
+        }
+      }
+    },
+    "ky": {
+      "name": "Kyrgyz",
+      "nativeName": "Кыргызча",
+      "script": "Cyrillic",
+      "phrases": {
+        "hello": {
+          "local": "Салам",
+          "romanization": "salam"
+        },
+        "please": {
+          "local": "Сураныч",
+          "romanization": "suranıç"
+        },
+        "thank_you": {
+          "local": "Рахмат",
+          "romanization": "rahmat"
+        },
+        "yes": {
+          "local": "Ооба",
+          "romanization": "ooba"
+        },
+        "no": {
+          "local": "Жок",
+          "romanization": "jok"
+        },
+        "excuse_me": {
+          "local": "Кечиресиз",
+          "romanization": "keçiresiz"
+        },
+        "sorry": {
+          "local": "Кечиресиз",
+          "romanization": "keçiresiz"
+        },
+        "goodbye": {
+          "local": "Кош болуңуз",
+          "romanization": "qoş boluñuz"
+        },
+        "how_much": {
+          "local": "Бул канча турат?",
+          "romanization": "bul kança turat?"
+        },
+        "where_is": {
+          "local": "Даараткана кайда?",
+          "romanization": "daaratkana qayda?"
+        },
+        "help": {
+          "local": "Жардам бериңиз!",
+          "romanization": "jardam beriñiz!"
+        },
+        "water": {
+          "local": "Суу",
+          "romanization": "suu"
+        },
+        "food": {
+          "local": "Тамак",
+          "romanization": "tamak"
+        }
+      }
+    },
+    "uz": {
+      "name": "Uzbek",
+      "nativeName": "Oʻzbekcha",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Salom",
+          "romanization": "sa-LOM"
+        },
+        "please": {
+          "local": "Iltimos",
+          "romanization": "il-ti-MOS"
+        },
+        "thank_you": {
+          "local": "Rahmat",
+          "romanization": "rah-MAT"
+        },
+        "yes": {
+          "local": "Ha",
+          "romanization": "ha"
+        },
+        "no": {
+          "local": "Yoʻq",
+          "romanization": "yoq"
+        },
+        "excuse_me": {
+          "local": "Kechirasiz",
+          "romanization": "ke-chi-ra-SIZ"
+        },
+        "sorry": {
+          "local": "Kechirasiz",
+          "romanization": "ke-chi-ra-SIZ"
+        },
+        "goodbye": {
+          "local": "Xayr",
+          "romanization": "khayr"
+        },
+        "how_much": {
+          "local": "Bu qancha turadi?",
+          "romanization": "bu QAN-cha tu-ra-di"
+        },
+        "where_is": {
+          "local": "Hojatxona qayerda?",
+          "romanization": "ho-jat-kho-NA ka-YER-da"
+        },
+        "help": {
+          "local": "Yordam bering!",
+          "romanization": "yor-DAM be-ring"
+        },
+        "water": {
+          "local": "Suv",
+          "romanization": "suv"
+        },
+        "food": {
+          "local": "Ovqat",
+          "romanization": "ov-qat"
+        }
+      }
+    },
+    "tg": {
+      "name": "Tajik",
+      "nativeName": "Тоҷикӣ",
+      "script": "Cyrillic",
+      "phrases": {
+        "hello": {
+          "local": "Салом",
+          "romanization": "salom"
+        },
+        "please": {
+          "local": "Лутфан",
+          "romanization": "lutfan"
+        },
+        "thank_you": {
+          "local": "Ташаккур",
+          "romanization": "tashakkur"
+        },
+        "yes": {
+          "local": "Бале",
+          "romanization": "bale"
+        },
+        "no": {
+          "local": "Не",
+          "romanization": "ne"
+        },
+        "excuse_me": {
+          "local": "Бубахшед",
+          "romanization": "bubakhshed"
+        },
+        "sorry": {
+          "local": "Бубахшед",
+          "romanization": "bubakhshed"
+        },
+        "goodbye": {
+          "local": "Хайр",
+          "romanization": "khayr"
+        },
+        "how_much": {
+          "local": "Ин чанд пул аст?",
+          "romanization": "in chand pul ast?"
+        },
+        "where_is": {
+          "local": "Ҳоҷатхона дар куҷост?",
+          "romanization": "hojatkhona dar kujost?"
+        },
+        "help": {
+          "local": "Кӯмак!",
+          "romanization": "kumak!"
+        },
+        "water": {
+          "local": "Об",
+          "romanization": "ob"
+        },
+        "food": {
+          "local": "Хӯрок",
+          "romanization": "khurok"
+        }
+      }
+    },
+    "mn": {
+      "name": "Mongolian",
+      "nativeName": "Монгол",
+      "script": "Cyrillic",
+      "phrases": {
+        "hello": {
+          "local": "Сайн байна уу",
+          "romanization": "sain baina uu"
+        },
+        "please": {
+          "local": "Гуйя",
+          "romanization": "guiya"
+        },
+        "thank_you": {
+          "local": "Баярлалаа",
+          "romanization": "bayarlalaa"
+        },
+        "yes": {
+          "local": "Тийм",
+          "romanization": "tiim"
+        },
+        "no": {
+          "local": "Үгүй",
+          "romanization": "ugui"
+        },
+        "excuse_me": {
+          "local": "Уучлаарай",
+          "romanization": "uuchlaarai"
+        },
+        "sorry": {
+          "local": "Уучлаарай",
+          "romanization": "uuchlaarai"
+        },
+        "goodbye": {
+          "local": "Баяртай",
+          "romanization": "bayartai"
+        },
+        "how_much": {
+          "local": "Энэ хэд вэ?",
+          "romanization": "ene khed ve?"
+        },
+        "where_is": {
+          "local": "Ариун цэврийн өрөө хаана байна?",
+          "romanization": "ariun tsevriin öröö khaana baina?"
+        },
+        "help": {
+          "local": "Туслаач!",
+          "romanization": "tuslaach!"
+        },
+        "water": {
+          "local": "Ус",
+          "romanization": "us"
+        },
+        "food": {
+          "local": "Хоол",
+          "romanization": "khol"
+        }
+      }
+    },
+    "sw": {
+      "name": "Swahili",
+      "nativeName": "Kiswahili",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Habari",
+          "romanization": "ha-BA-ri",
+          "note": "Jambo (JAM-bo) is the casual \"hello\"."
+        },
+        "please": {
+          "local": "Tafadhali",
+          "romanization": "ta-fa-DHA-li"
+        },
+        "thank_you": {
+          "local": "Asante",
+          "romanization": "a-SAN-te",
+          "note": "Asante sana is \"thank you very much\"."
+        },
+        "yes": {
+          "local": "Ndiyo",
+          "romanization": "n-DEE-yo"
+        },
+        "no": {
+          "local": "Hapana",
+          "romanization": "ha-PA-na"
+        },
+        "excuse_me": {
+          "local": "Samahani",
+          "romanization": "sa-ma-HA-ni"
+        },
+        "sorry": {
+          "local": "Samahani",
+          "romanization": "sa-ma-HA-ni"
+        },
+        "goodbye": {
+          "local": "Kwaheri",
+          "romanization": "kwa-HE-ri"
+        },
+        "how_much": {
+          "local": "Hii ni bei gani?",
+          "romanization": "hee nee beh GA-nee"
+        },
+        "where_is": {
+          "local": "Choo kiko wapi?",
+          "romanization": "cho ko KEE-ko WA-pi"
+        },
+        "help": {
+          "local": "Msaada!",
+          "romanization": "m-sa-A-da"
+        },
+        "water": {
+          "local": "Maji",
+          "romanization": "MA-ji"
+        },
+        "food": {
+          "local": "Chakula",
+          "romanization": "cha-KU-la"
+        }
+      }
+    },
+    "af": {
+      "name": "Afrikaans",
+      "nativeName": "Afrikaans",
+      "script": "Latin",
+      "phrases": {
+        "hello": {
+          "local": "Hallo",
+          "romanization": "ha-LO"
+        },
+        "please": {
+          "local": "Asseblief",
+          "romanization": "A-se-bleef"
+        },
+        "thank_you": {
+          "local": "Dankie",
+          "romanization": "DAN-ki"
+        },
+        "yes": {
+          "local": "Ja",
+          "romanization": "ya"
+        },
+        "no": {
+          "local": "Nee",
+          "romanization": "nee"
+        },
+        "excuse_me": {
+          "local": "Verskoon my",
+          "romanization": "fer-SKONE may"
+        },
+        "sorry": {
+          "local": "Jammer",
+          "romanization": "YAM-mer"
+        },
+        "goodbye": {
+          "local": "Totsiens",
+          "romanization": "tot-SEENS"
+        },
+        "how_much": {
+          "local": "Hoeveel kos dit?",
+          "romanization": "hoo-FEEL kos dit"
+        },
+        "where_is": {
+          "local": "Waar is die toilet?",
+          "romanization": "vaar is dee toi-LET"
+        },
+        "help": {
+          "local": "Help!",
+          "romanization": "help"
+        },
+        "water": {
+          "local": "Water",
+          "romanization": "VA-ter"
+        },
+        "food": {
+          "local": "Kos",
+          "romanization": "kos"
+        }
+      }
+    }
+  },
+  "countries": {
+    "Albania": {
+      "languages": [
+        "sq"
+      ]
+    },
+    "Algeria": {
+      "languages": [
+        "ar",
+        "fr"
+      ],
+      "note": "Arabic (Algerian dialect, which differs from the Modern Standard Arabic shown) is the main language; French is widely used in tourism and business."
+    },
+    "Angola": {
+      "languages": [
+        "pt"
+      ],
+      "note": "Portuguese is the official language; Umbundu, Kimbundu and Kikongo are widely spoken at home."
+    },
+    "Argentina": {
+      "languages": [
+        "es"
+      ]
+    },
+    "Armenia": {
+      "languages": [
+        "hy"
+      ],
+      "note": "Russian is also widely understood."
+    },
+    "Australia": {
+      "languages": [
+        "en"
+      ],
+      "note": "English is the main language; Aboriginal and Torres Strait Islander languages are spoken in some communities."
+    },
+    "Austria": {
+      "languages": [
+        "de"
+      ],
+      "note": "Austrian German is used; the phrases are standard German, understood everywhere."
+    },
+    "Azerbaijan": {
+      "languages": [
+        "az"
+      ],
+      "note": "Russian is widely understood in the cities."
+    },
+    "Bahamas": {
+      "languages": [
+        "en"
+      ]
+    },
+    "Bahrain": {
+      "languages": [
+        "ar"
+      ],
+      "note": "English is widely used in hotels and business."
+    },
+    "Bangladesh": {
+      "languages": [
+        "bn"
+      ],
+      "note": "Bengali (Bangla) is the national language; English is also used in business and tourism."
+    },
+    "Belgium": {
+      "languages": [
+        "fr",
+        "nl"
+      ],
+      "note": "Belgium has three official languages: Dutch (Flanders), French (Wallonia and Brussels) and German (a small area). French and Dutch are both shown."
+    },
+    "Belize": {
+      "languages": [
+        "en",
+        "es"
+      ],
+      "note": "English is the official language; Spanish is widely spoken and is the main language in much of the west."
+    },
+    "Benin": {
+      "languages": [
+        "fr"
+      ],
+      "notCovered": [
+        "Fon",
+        "Yoruba"
+      ],
+      "note": "French is the official language; Fon and Yoruba are the most widely spoken home languages."
+    },
+    "Bhutan": {
+      "languages": [],
+      "notCovered": [
+        "Dzongkha"
+      ],
+      "note": "Dzongkha is the national language and English is widely used in tourism and education."
+    },
+    "Bolivia": {
+      "languages": [
+        "es"
+      ],
+      "note": "Spanish is the main language; Quechua, Aymara and Guaraní are also official languages and widely spoken."
+    },
+    "Bosnia and Herzegovina": {
+      "languages": [
+        "hr"
+      ],
+      "note": "Bosnian is mutually intelligible with Croatian; the same phrases apply (Latin script), and Serbian (Cyrillic) is also used in parts of the country."
+    },
+    "Botswana": {
+      "languages": [
+        "en"
+      ],
+      "notCovered": [
+        "Setswana"
+      ],
+      "note": "English is the official language; Setswana is the main home language."
+    },
+    "Brazil": {
+      "languages": [
+        "pt"
+      ],
+      "note": "Brazilian Portuguese; the toilet is o banheiro in Brazil, a casa de banho in Portugal."
+    },
+    "Brunei": {
+      "languages": [
+        "ms"
+      ],
+      "note": "Malay is the official language; English is widely used in business and tourism."
+    },
+    "Bulgaria": {
+      "languages": [
+        "bg"
+      ]
+    },
+    "Cambodia": {
+      "languages": [
+        "km"
+      ]
+    },
+    "Cameroon": {
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "note": "French is the main official language; English is official in the North-West and South-West regions."
+    },
+    "Canada": {
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "note": "English is the main language outside Quebec; French is the main language in Quebec and is official nationwide."
+    },
+    "Chile": {
+      "languages": [
+        "es"
+      ]
+    },
+    "China": {
+      "languages": [
+        "zh"
+      ],
+      "note": "Mandarin uses Simplified characters on the mainland; Cantonese (a different spoken language) is shown for Hong Kong."
+    },
+    "Colombia": {
+      "languages": [
+        "es"
+      ]
+    },
+    "Costa Rica": {
+      "languages": [
+        "es"
+      ]
+    },
+    "Croatia": {
+      "languages": [
+        "hr"
+      ]
+    },
+    "Cuba": {
+      "languages": [
+        "es"
+      ]
+    },
+    "Cyprus": {
+      "languages": [
+        "el",
+        "tr"
+      ],
+      "note": "Greek is spoken in the south and Turkish in the north; both are official."
+    },
+    "Czechia": {
+      "languages": [
+        "cs"
+      ]
+    },
+    "Denmark": {
+      "languages": [
+        "da"
+      ],
+      "note": "English is widely spoken."
+    },
+    "Dominica": {
+      "languages": [
+        "en"
+      ],
+      "notCovered": [
+        "Dominican Creole"
+      ],
+      "note": "English is the official language; Dominican Creole (French-based) is widely spoken."
+    },
+    "Dominican Republic": {
+      "languages": [
+        "es"
+      ]
+    },
+    "Ecuador": {
+      "languages": [
+        "es"
+      ],
+      "note": "Spanish is the main language; Quechua and Shuar are also official in their regions."
+    },
+    "Egypt": {
+      "languages": [
+        "ar"
+      ],
+      "note": "Modern Standard Arabic is shown; Egyptian Arabic is the everyday spoken form. English is common in tourism."
+    },
+    "El Salvador": {
+      "languages": [
+        "es"
+      ]
+    },
+    "Estonia": {
+      "languages": [
+        "et"
+      ],
+      "note": "Russian is also widely understood."
+    },
+    "Ethiopia": {
+      "languages": [],
+      "notCovered": [
+        "Amharic",
+        "Oromo",
+        "Somali",
+        "Tigrinya"
+      ],
+      "note": "Amharic, Oromo, Somali and Tigrinya are widely spoken and English is used in tourism."
+    },
+    "Fiji": {
+      "languages": [
+        "en"
+      ],
+      "notCovered": [
+        "Fijian",
+        "Fiji Hindi"
+      ],
+      "note": "English is an official language and widely used; Fijian and Fiji Hindi are the main home languages."
+    },
+    "Finland": {
+      "languages": [
+        "fi"
+      ],
+      "note": "Finnish is the main language and Swedish is also official; English is widely spoken."
+    },
+    "France": {
+      "languages": [
+        "fr"
+      ]
+    },
+    "Georgia": {
+      "languages": [
+        "ka"
+      ],
+      "note": "Georgian has its own alphabet; Russian is also widely understood."
+    },
+    "Germany": {
+      "languages": [
+        "de"
+      ]
+    },
+    "Ghana": {
+      "languages": [
+        "en"
+      ],
+      "notCovered": [
+        "Twi",
+        "Ewe",
+        "Ga"
+      ],
+      "note": "English is the official language; Twi, Ewe, Ga and other languages are widely spoken."
+    },
+    "Greece": {
+      "languages": [
+        "el"
+      ]
+    },
+    "Guatemala": {
+      "languages": [
+        "es"
+      ],
+      "notCovered": [
+        "Kʼicheʼ and other Mayan languages"
+      ],
+      "note": "Spanish is the official language; Kʼicheʼ and other Mayan languages are widely spoken at home."
+    },
+    "Honduras": {
+      "languages": [
+        "es"
+      ]
+    },
+    "Hong Kong": {
+      "languages": [
+        "yue",
+        "en"
+      ],
+      "note": "Cantonese is the main spoken language; English is also official. Mandarin is less widely understood than on the mainland."
+    },
+    "Hungary": {
+      "languages": [
+        "hu"
+      ]
+    },
+    "Iceland": {
+      "languages": [
+        "is"
+      ],
+      "note": "English is widely spoken."
+    },
+    "India": {
+      "languages": [
+        "hi",
+        "en"
+      ],
+      "note": "Hindi is the most widely spoken language and English is an associate official language; many states use other languages (Tamil, Bengali, Marathi, Gujarati and more)."
+    },
+    "Indonesia": {
+      "languages": [
+        "id"
+      ],
+      "note": "Indonesian is the national language; Javanese, Balinese and hundreds of local languages are spoken at home."
+    },
+    "Iran": {
+      "languages": [
+        "fa"
+      ],
+      "note": "Persian (Farsi) is the official language, written in Persian script."
+    },
+    "Iraq": {
+      "languages": [
+        "ar"
+      ],
+      "note": "Modern Standard Arabic is shown; Iraqi Arabic is the everyday spoken form. Kurdish is official in the north."
+    },
+    "Ireland": {
+      "languages": [
+        "en"
+      ],
+      "notCovered": [
+        "Irish (Gaeilge)"
+      ],
+      "note": "Irish is the first official language, but English is the everyday language and is spoken everywhere."
+    },
+    "Israel": {
+      "languages": [
+        "he",
+        "ar"
+      ],
+      "note": "Hebrew is the main language and Arabic is also official; English is widely understood."
+    },
+    "Italy": {
+      "languages": [
+        "it"
+      ]
+    },
+    "Ivory Coast": {
+      "languages": [
+        "fr"
+      ],
+      "notCovered": [
+        "Dioula",
+        "Baoulé"
+      ],
+      "note": "French is the official language; Dioula, Baoulé and other languages are widely spoken at home."
+    },
+    "Jamaica": {
+      "languages": [
+        "en"
+      ],
+      "notCovered": [
+        "Jamaican Patois"
+      ],
+      "note": "English is the official language; Jamaican Patois is widely spoken."
+    },
+    "Japan": {
+      "languages": [
+        "ja"
+      ]
+    },
+    "Jordan": {
+      "languages": [
+        "ar"
+      ],
+      "note": "Modern Standard Arabic is shown; Levantine Arabic is the everyday spoken form, and English is common in tourism."
+    },
+    "Kazakhstan": {
+      "languages": [
+        "kk",
+        "ru"
+      ],
+      "note": "Kazakh and Russian are both official; Russian is the everyday language of most cities."
+    },
+    "Kenya": {
+      "languages": [
+        "sw",
+        "en"
+      ],
+      "note": "Swahili and English are both official; Swahili is the main everyday language and English the language of business and tourism."
+    },
+    "Kuwait": {
+      "languages": [
+        "ar"
+      ],
+      "note": "English is widely used in hotels and business."
+    },
+    "Kyrgyzstan": {
+      "languages": [
+        "ky",
+        "ru"
+      ],
+      "note": "Kyrgyz is the state language and Russian is also official."
+    },
+    "Laos": {
+      "languages": [
+        "lo"
+      ],
+      "note": "Lao is the official language; English is common in tourism and Thai is widely understood."
+    },
+    "Latvia": {
+      "languages": [
+        "lv"
+      ],
+      "note": "Russian is also widely spoken."
+    },
+    "Lebanon": {
+      "languages": [
+        "ar",
+        "fr"
+      ],
+      "note": "Arabic (Lebanese dialect) is the main language; French and English are widely used in tourism and business."
+    },
+    "Lithuania": {
+      "languages": [
+        "lt"
+      ]
+    },
+    "Luxembourg": {
+      "languages": [
+        "fr",
+        "de"
+      ],
+      "notCovered": [
+        "Luxembourgish"
+      ],
+      "note": "Luxembourgish is the national language; French, German and Luxembourgish are all official. French and German are shown."
+    },
+    "Madagascar": {
+      "languages": [
+        "fr"
+      ],
+      "notCovered": [
+        "Malagasy"
+      ],
+      "note": "Malagasy is the main everyday language; French is also official and widely used in tourism."
+    },
+    "Malaysia": {
+      "languages": [
+        "ms",
+        "en"
+      ],
+      "note": "Malay is the official language; English is widely used in business and tourism, and Chinese dialects and Tamil are spoken by many."
+    },
+    "Maldives": {
+      "languages": [
+        "en"
+      ],
+      "notCovered": [
+        "Dhivehi"
+      ],
+      "note": "Dhivehi is the national language; English is widely used in tourism and is the language of the resorts."
+    },
+    "Malta": {
+      "languages": [
+        "en"
+      ],
+      "notCovered": [
+        "Maltese"
+      ],
+      "note": "Maltese is the national language and English is also official; English is widely spoken everywhere."
+    },
+    "Mauritius": {
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "notCovered": [
+        "Mauritian Creole"
+      ],
+      "note": "English and French are official and widely used; Mauritian Creole is the main home language."
+    },
+    "Mexico": {
+      "languages": [
+        "es"
+      ],
+      "note": "Spanish is the main language; 68 indigenous languages are also recognised nationally."
+    },
+    "Moldova": {
+      "languages": [
+        "ro"
+      ],
+      "note": "Romanian (called Moldovan in the constitution) is the official language; Russian is widely understood."
+    },
+    "Mongolia": {
+      "languages": [
+        "mn"
+      ],
+      "note": "Mongolian is written in Cyrillic; Russian is widely understood in tourism."
+    },
+    "Montenegro": {
+      "languages": [
+        "hr"
+      ],
+      "note": "Montenegrin is mutually intelligible with Croatian and Serbian; Latin script is shown (Cyrillic is also used)."
+    },
+    "Morocco": {
+      "languages": [
+        "ar",
+        "fr"
+      ],
+      "note": "Arabic (Moroccan Darija, which differs from the Modern Standard Arabic shown) is the main language; French is widely used in tourism and business."
+    },
+    "Mozambique": {
+      "languages": [
+        "pt"
+      ],
+      "note": "Portuguese is the official language; Makhuwa and Changana are widely spoken at home."
+    },
+    "Namibia": {
+      "languages": [
+        "en",
+        "af",
+        "de"
+      ],
+      "note": "English is the official language; Afrikaans is widely used as a common language and German is spoken in many tourism towns. Oshiwambo and other languages are the most common at home."
+    },
+    "Nepal": {
+      "languages": [
+        "ne"
+      ],
+      "note": "Nepali is the official language; English is common in tourism."
+    },
+    "Netherlands": {
+      "languages": [
+        "nl"
+      ],
+      "note": "Dutch is the official language; English is widely spoken."
+    },
+    "New Zealand": {
+      "languages": [
+        "en"
+      ],
+      "notCovered": [
+        "te reo Māori"
+      ],
+      "note": "English is the main language; te reo Māori is also official and is used in greetings such as Kia ora."
+    },
+    "Nicaragua": {
+      "languages": [
+        "es"
+      ]
+    },
+    "Nigeria": {
+      "languages": [
+        "en"
+      ],
+      "notCovered": [
+        "Hausa",
+        "Yoruba",
+        "Igbo and many others"
+      ],
+      "note": "English is the official language; Hausa, Yoruba, Igbo and over 500 other languages are spoken at home."
+    },
+    "North Macedonia": {
+      "languages": [
+        "mk"
+      ],
+      "note": "Albanian is also official in areas where it is widely spoken."
+    },
+    "Norway": {
+      "languages": [
+        "no"
+      ],
+      "note": "English is widely spoken; Norwegian Bokmål forms are shown."
+    },
+    "Oman": {
+      "languages": [
+        "ar"
+      ],
+      "note": "English is widely used in hotels and business."
+    },
+    "Pakistan": {
+      "languages": [
+        "ur",
+        "en"
+      ],
+      "note": "Urdu is the national language and English is official; Punjabi, Sindhi, Pashto and Saraiki are widely spoken at home."
+    },
+    "Panama": {
+      "languages": [
+        "es"
+      ]
+    },
+    "Papua New Guinea": {
+      "languages": [
+        "en"
+      ],
+      "notCovered": [
+        "Tok Pisin and many local languages"
+      ],
+      "note": "English is official; Tok Pisin is the most widely spoken language and Hiri Motu and many local languages are used."
+    },
+    "Paraguay": {
+      "languages": [
+        "es"
+      ],
+      "note": "Spanish is the main language; Guaraní is also official and most people speak it at home."
+    },
+    "Peru": {
+      "languages": [
+        "es"
+      ],
+      "note": "Spanish is the main language; Quechua and Aymara are also official and widely spoken in the Andes."
+    },
+    "Philippines": {
+      "languages": [
+        "fil",
+        "en"
+      ],
+      "note": "Filipino (Tagalog-based) and English are both official; English is widely used in cities and tourism."
+    },
+    "Poland": {
+      "languages": [
+        "pl"
+      ]
+    },
+    "Portugal": {
+      "languages": [
+        "pt"
+      ]
+    },
+    "Puerto Rico": {
+      "languages": [
+        "es",
+        "en"
+      ],
+      "note": "Spanish is the main language and English is also official; English is widely spoken in tourism."
+    },
+    "Qatar": {
+      "languages": [
+        "ar"
+      ],
+      "note": "English is widely used in hotels and business."
+    },
+    "Romania": {
+      "languages": [
+        "ro"
+      ],
+      "note": "English is common among younger people."
+    },
+    "Russia": {
+      "languages": [
+        "ru"
+      ]
+    },
+    "Rwanda": {
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "notCovered": [
+        "Kinyarwanda"
+      ],
+      "note": "Kinyarwanda is the main everyday language and, with English and French, is official; English and French are shown."
+    },
+    "Saint Lucia": {
+      "languages": [
+        "en"
+      ],
+      "notCovered": [
+        "Saint Lucian Creole (Kwéyòl)"
+      ],
+      "note": "English is the official language; Saint Lucian Creole (French-based) is widely spoken."
+    },
+    "Samoa": {
+      "languages": [
+        "en"
+      ],
+      "notCovered": [
+        "Samoan"
+      ],
+      "note": "Samoan is the main language and English is also official; English is widely used in tourism and business."
+    },
+    "San Marino": {
+      "languages": [
+        "it"
+      ]
+    },
+    "Saudi Arabia": {
+      "languages": [
+        "ar"
+      ],
+      "note": "English is widely used in hotels and business."
+    },
+    "Senegal": {
+      "languages": [
+        "fr"
+      ],
+      "notCovered": [
+        "Wolof"
+      ],
+      "note": "French is the official language; Wolof is the most widely spoken language."
+    },
+    "Serbia": {
+      "languages": [
+        "sr"
+      ],
+      "note": "Serbian is written in Cyrillic and Latin; Cyrillic is shown."
+    },
+    "Seychelles": {
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "notCovered": [
+        "Seychellois Creole"
+      ],
+      "note": "English and French are official and widely used; Seychellois Creole is the main home language."
+    },
+    "Singapore": {
+      "languages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "note": "English is the main language of business and everyday life; Mandarin Chinese, Malay and Tamil are also official."
+    },
+    "Slovakia": {
+      "languages": [
+        "sk"
+      ]
+    },
+    "Slovenia": {
+      "languages": [
+        "sl"
+      ],
+      "note": "English is commonly spoken in tourism."
+    },
+    "South Africa": {
+      "languages": [
+        "en",
+        "af"
+      ],
+      "notCovered": [
+        "Zulu",
+        "Xhosa and other official languages"
+      ],
+      "note": "English is the language of government and travel; South Africa has 12 official languages, and Zulu, Xhosa and Afrikaans are the most common home languages."
+    },
+    "South Korea": {
+      "languages": [
+        "ko"
+      ]
+    },
+    "Spain": {
+      "languages": [
+        "es"
+      ],
+      "notCovered": [
+        "Catalan",
+        "Galician",
+        "Basque"
+      ],
+      "note": "Spanish is the official language; Catalan, Galician and Basque are co-official in their regions (Catalan in Barcelona and the Balearics)."
+    },
+    "Sri Lanka": {
+      "languages": [
+        "en"
+      ],
+      "notCovered": [
+        "Sinhala",
+        "Tamil"
+      ],
+      "note": "Sinhala and Tamil are the main languages and English is the link language used in tourism and government."
+    },
+    "Suriname": {
+      "languages": [
+        "nl"
+      ],
+      "notCovered": [
+        "Sranan Tongo"
+      ],
+      "note": "Dutch is the official language; Sranan Tongo is the lingua franca and English is widely used in tourism."
+    },
+    "Sweden": {
+      "languages": [
+        "sv"
+      ],
+      "note": "English is widely spoken."
+    },
+    "Switzerland": {
+      "languages": [
+        "de",
+        "fr",
+        "it"
+      ],
+      "notCovered": [
+        "Romansh"
+      ],
+      "note": "Switzerland has four national languages: German (most widely spoken), French, Italian and Romansh. Standard German, French and Italian are shown."
+    },
+    "Taiwan": {
+      "languages": [
+        "zh-hant"
+      ],
+      "notCovered": [
+        "Taiwanese Hokkien"
+      ],
+      "note": "Mandarin Chinese written in Traditional characters; Taiwanese Hokkien is also widely spoken."
+    },
+    "Tajikistan": {
+      "languages": [
+        "tg"
+      ],
+      "note": "Russian is widely understood in the cities."
+    },
+    "Tanzania": {
+      "languages": [
+        "sw",
+        "en"
+      ],
+      "note": "Swahili and English are both official; Swahili is the main everyday language and English the language of business and tourism."
+    },
+    "Thailand": {
+      "languages": [
+        "th"
+      ]
+    },
+    "Timor-Leste": {
+      "languages": [
+        "pt"
+      ],
+      "notCovered": [
+        "Tetum"
+      ],
+      "note": "Tetum is the main everyday language; Portuguese is also official and English is a working language. Portuguese is shown."
+    },
+    "Togo": {
+      "languages": [
+        "fr"
+      ],
+      "notCovered": [
+        "Ewe",
+        "Kabye"
+      ],
+      "note": "French is the official language; Ewe and Kabye are widely spoken at home."
+    },
+    "Trinidad and Tobago": {
+      "languages": [
+        "en"
+      ],
+      "notCovered": [
+        "Trinidadian English Creole"
+      ],
+      "note": "English is the official language; Trinidadian English Creole is widely spoken."
+    },
+    "Tunisia": {
+      "languages": [
+        "ar",
+        "fr"
+      ],
+      "note": "Arabic (Tunisian dialect, which differs from the Modern Standard Arabic shown) is the main language; French is widely used in tourism and business."
+    },
+    "Turkey": {
+      "languages": [
+        "tr"
+      ]
+    },
+    "Uganda": {
+      "languages": [
+        "en",
+        "sw"
+      ],
+      "notCovered": [
+        "Luganda"
+      ],
+      "note": "English is the official language and Swahili is the national language; Luganda is widely spoken in the south."
+    },
+    "United Arab Emirates": {
+      "languages": [
+        "ar"
+      ],
+      "note": "Arabic is the official language; English is the main language of business, hotels and tourism."
+    },
+    "United Kingdom": {
+      "languages": [
+        "en"
+      ]
+    },
+    "United States": {
+      "languages": [
+        "en"
+      ],
+      "note": "English is the main language; Spanish is widely spoken, especially in the south-west and in Miami."
+    },
+    "Uruguay": {
+      "languages": [
+        "es"
+      ]
+    },
+    "Uzbekistan": {
+      "languages": [
+        "uz"
+      ],
+      "note": "Uzbek is the official language; Russian is widely used in the cities."
+    },
+    "Vietnam": {
+      "languages": [
+        "vi"
+      ]
+    },
+    "Zambia": {
+      "languages": [
+        "en"
+      ],
+      "notCovered": [
+        "Bemba",
+        "Nyanja"
+      ],
+      "note": "English is the official language; Bemba, Nyanja and other languages are widely spoken at home."
+    },
+    "Zimbabwe": {
+      "languages": [
+        "en"
+      ],
+      "notCovered": [
+        "Shona",
+        "Ndebele"
+      ],
+      "note": "English is the official language; Shona and Ndebele are the most widely spoken home languages."
+    }
+  }
+}

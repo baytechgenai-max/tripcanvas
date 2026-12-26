@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { Destination } from './types.js';
+import type { Destination, PhrasebookData } from './types.js';
 
 // Works from source (backend/src), from the bundle (backend/dist) and from the published
 // npm package (dist + assets), so the repo's live data always wins when it is present.
@@ -63,4 +63,39 @@ export function getDestinationById(id: string): Destination | undefined {
 /** For tests. */
 export function resetDataCache(): void {
   cache = undefined;
+}
+
+/**
+ * The shipped phrase table, data/phrases.json (next to the destinations directory in the repo and
+ * in the packaged assets). `TRIPCANVAS_PHRASES_FILE` points at another copy, and
+ * `TRIPCANVAS_DATA_DIR` also looks beside the destinations directory it names.
+ */
+export function phrasebookPath(): string {
+  const env = process.env.TRIPCANVAS_PHRASES_FILE;
+  const dataEnv = process.env.TRIPCANVAS_DATA_DIR;
+  const found = firstExisting([
+    ...(env ? [resolve(env)] : []),
+    ...(dataEnv ? [resolve(dirname(resolve(dataEnv)), 'phrases.json')] : []),
+    resolve(here, '../../data/phrases.json'),
+    resolve(here, '../assets/data/phrases.json'),
+  ]);
+  if (!found) throw new Error('TripCanvas phrasebook data/phrases.json not found. Set TRIPCANVAS_PHRASES_FILE.');
+  return found;
+}
+
+let bookCache: PhrasebookData | undefined;
+
+export function phrasebookData(): PhrasebookData {
+  if (bookCache) return bookCache;
+  const parsed: unknown = JSON.parse(readFileSync(phrasebookPath(), 'utf8'));
+  if (!parsed || typeof parsed !== 'object' || !Array.isArray((parsed as PhrasebookData).phrases)) {
+    throw new Error('data/phrases.json: expected an object with a phrases list');
+  }
+  bookCache = parsed as PhrasebookData;
+  return bookCache;
+}
+
+/** For tests. */
+export function resetPhrasebookCache(): void {
+  bookCache = undefined;
 }
