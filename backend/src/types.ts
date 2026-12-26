@@ -703,3 +703,54 @@ export interface RailOptionsResult {
   fastest?: RailOption;
   notes?: string[];
 }
+
+// ---------- compare_destinations ----------
+
+export interface CompareDestinationSight {
+  id: string;
+  name: string;
+  category: string;
+  /** Per-person entry price in USD when the data has one; 0 means free. */
+  price?: number;
+}
+
+export interface CompareDestination {
+  id: string;
+  name: string;
+  country: string;
+  region: string;
+  /** Per person per day in USD by tier: a room shared by two, plus any nightly visitor fee. */
+  perPersonPerDayUSD: Record<BudgetTier, number>;
+  bestMonths: number[];
+  /** Month names joined with commas, for example "Mar, Apr, May, Oct, Nov". */
+  bestMonthsText: string;
+  /** How many sights the dataset lists for this destination. */
+  sightCount: number;
+  /** The first three sights the dataset lists for it (its most iconic), with category and price. */
+  topSights: CompareDestinationSight[];
+  /** Destination tags (the dataset's vocabulary). */
+  tags: string[];
+}
+
+export interface CompareDestinationsFits {
+  /** Destinations tied for the lowest mid-tier cost per person per day. */
+  cheapestPerDay: { names: string[]; perPersonPerDayUSD: number; tier: BudgetTier };
+  /** Destinations tied for the most sights listed. */
+  mostSights: { names: string[]; count: number };
+  /** Destinations tied for the most best months. */
+  mostBestMonths: { names: string[]; count: number };
+  /** Months that are among the best months of every destination compared, in calendar order. */
+  sharedBestMonths: number[];
+  /** Tags every destination carries, in the first destination's tag order. */
+  sharedTags: string[];
+  /** Tags only one compared destination carries, in the order compared; destinations with none are left out. */
+  uniqueTags: Array<{ name: string; tags: string[] }>;
+}
+
+export interface CompareDestinationsResult {
+  kind: 'compare-destinations';
+  /** The destinations compared, in the order given (duplicates kept once). */
+  destinations: CompareDestination[];
+  fits: CompareDestinationsFits;
+  notes?: string[];
+}

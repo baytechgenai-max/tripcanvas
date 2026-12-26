@@ -21,6 +21,13 @@ import {
   collectionSummary,
 } from './engine/collection.js';
 import { compareSummary, compareTrips } from './engine/compare.js';
+import {
+  COMPARE_DEST_MAX,
+  COMPARE_DEST_MIN,
+  COMPARE_DEST_TOP_SIGHTS,
+  compareDestinations,
+  compareDestinationsSummary,
+} from './engine/comparedestinations.js';
 import { DAY_TRIP_DEFAULT_HOURS, DAY_TRIP_MAX_HOURS, dayTrips, dayTripsSummary } from './engine/daytrips.js';
 import { EXPORT_FORMATS, type ExportFormat, exportTrip } from './engine/export.js';
 import { FIT_MAX_OPTIONS, fitBudget, fitBudgetSummary } from './engine/fit.js';
@@ -334,6 +341,12 @@ const railOptionsInput = z.object({
     .max(RAIL_OPTIONS_MAX_LIMIT)
     .optional()
     .describe(`Most one-change routes to list, 1 to ${RAIL_OPTIONS_MAX_LIMIT} (default ${RAIL_OPTIONS_DEFAULT_LIMIT}), fastest first. Direct links are always listed.`),
+});
+
+const compareDestinationsInput = z.object({
+  destinations: sized(list(short(), COMPARE_DEST_MAX).min(1), text(1)).describe(
+    `${COMPARE_DEST_MIN} to ${COMPARE_DEST_MAX} destinations to compare side by side, as names or ids: a list such as ["Tokyo", "Kyoto", "Lisbon"] or text like "Tokyo, Kyoto and Lisbon". Resolved like plan_trip's destinations; an unknown destination is an error with close matches, a repeated one is kept once, and fewer than ${COMPARE_DEST_MIN} or more than ${COMPARE_DEST_MAX} are refused.`,
+  ),
 });
 
 const suggestTripInput = z.object({
@@ -828,6 +841,24 @@ export function createServer(options: ServerOptions = {}): McpServer {
     guarded(({ from, to, limit }: { from: string; to: string; limit?: number }) => {
       const result = railOptions({ from, to, limit });
       return { content: [{ type: 'text' as const, text: railOptionsSummary(result) }], structuredContent: asStructured(result) };
+    }),
+  );
+
+  server.registerTool(
+    'compare_destinations',
+    {
+      title: 'Compare destinations',
+      description:
+        `Compare ${COMPARE_DEST_MIN} to ${COMPARE_DEST_MAX} destinations side by side from the offline dataset. Takes 2 to 4 names or ids (a list or text like "Tokyo, Kyoto and Lisbon"), resolved like plan_trip's destinations. For each: country, per-person-per-day cost in USD at the budget, mid and luxury tiers (a room shared by two), best months, sight count, the first ${COMPARE_DEST_TOP_SIGHTS} sights the dataset lists for it (its most iconic, the top-three rule suggest_trip uses) with category and entry price, and tags. The text is a Markdown table plus a short "Which fits what" summary: the cheapest per person per day (mid tier), the most sights, the most best months, the best months shared by all, shared tags and tags only one destination carries. A destination listed twice is kept once with a note; an unknown one is an error with close matches; fewer than ${COMPARE_DEST_MIN} or more than ${COMPARE_DEST_MAX} destinations are clear errors.`,
+      inputSchema: compareDestinationsInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    guarded((args: z.infer<typeof compareDestinationsInput>) => {
+      const result = compareDestinations(args);
+      return {
+        content: [{ type: 'text' as const, text: compareDestinationsSummary(result) }],
+        structuredContent: asStructured(result),
+      };
     }),
   );
 

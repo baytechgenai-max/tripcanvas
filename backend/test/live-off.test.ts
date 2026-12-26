@@ -43,6 +43,7 @@
 // Refreshed for round 38: compare_trips gained its view pointer and description; export_trip gained the html
 // format; check_trip, optimize_order and collection were added to the tools list. No recorded answer changed.
 // Refreshed for round 39: rail_options was added to the tools list. No recorded answer changed.
+// Refreshed for round 39: compare_destinations was added to the tools list; no recorded answer changed.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
