@@ -3841,7 +3841,7 @@
         "es"
       ],
       "notCovered": [
-        "Kʼicheʼ and other Mayan languages"
+        "Kʼicheʼ"
       ],
       "note": "Spanish is the official language; Kʼicheʼ and other Mayan languages are widely spoken at home."
     },
@@ -4136,7 +4136,7 @@
       "notCovered": [
         "Hausa",
         "Yoruba",
-        "Igbo and many others"
+        "Igbo"
       ],
       "note": "English is the official language; Hausa, Yoruba, Igbo and over 500 other languages are spoken at home."
     },
@@ -4184,7 +4184,7 @@
         "en"
       ],
       "notCovered": [
-        "Tok Pisin and many local languages"
+        "Tok Pisin"
       ],
       "note": "English is official; Tok Pisin is the most widely spoken language and Hiri Motu and many local languages are used."
     },
@@ -4336,7 +4336,7 @@
       ],
       "notCovered": [
         "Zulu",
-        "Xhosa and other official languages"
+        "Xhosa"
       ],
       "note": "English is the language of government and travel; South Africa has 12 official languages, and Zulu, Xhosa and Afrikaans are the most common home languages."
     },
