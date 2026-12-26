@@ -587,7 +587,7 @@ test('every leg is a shipped link: all 633 same-network destination pairs build 
 
 test('every destination pair across networks or off the network is no-route and never invents an option', () => {
   const offRail = dests.filter((d) => railNeighbours(d.id).length === 0);
-  assert.equal(offRail.length, 198 - onRail.length);
+  assert.equal(offRail.length, dests.length - onRail.length);
   let checked = 0;
   for (const a of dests) {
     for (const b of dests) {

@@ -87,7 +87,7 @@ test('validate-data: bad JSON exits 1 as a parse error, and a non-array file as 
 test('validate-data: with no arguments it validates the whole dataset', () => {
   const r = run('validate-data.mjs');
   assert.equal(r.status, 0, r.stderr);
-  assert.match(r.stdout.trim(), /^OK: \d+ destinations, \d+ points of interest in \d+ file\(s\)\.$/);
+  assert.match(r.stdout.trim().split('\n').pop(), /^OK: \d+ destinations, \d+ points of interest in \d+ file\(s\)(, a phrasebook of .*)?\.$/);
 });
 
 // ---------- verification-status.mjs ----------

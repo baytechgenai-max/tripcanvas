@@ -541,7 +541,7 @@ test('CLI: the real dataset validates and a broken file exits 1 with the record 
   const cli = join(repoRoot, 'scripts', 'validate-data.mjs');
   const ok = spawnSync(process.execPath, [cli], { cwd: repoRoot, encoding: 'utf8' });
   assert.equal(ok.status, 0, ok.stderr);
-  assert.match(ok.stdout, /OK: \d+ destinations, \d+ points of interest in \d+ file\(s\)\./);
+  assert.match(ok.stdout, /OK: \d+ destinations, \d+ points of interest in \d+ file\(s\)(?:, a phrasebook of .*)?\./);
 
   const tmp = mkdtempSync(join(tmpdir(), 'tripcanvas-validate-cli-'));
   roots.push(tmp);

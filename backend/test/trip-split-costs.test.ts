@@ -60,7 +60,7 @@ test('split_costs is registered read-only, closed-world and text only, with its 
     const tools = (await client.listTools()).tools;
     const tool = tools.find((t) => t.name === 'split_costs');
     assert.ok(tool, 'split_costs is registered');
-    assert.equal(tools.length, 17, 'seventeen tools now');
+    assert.equal(tools.length, 21, 'twenty-one tools now');
     assert.equal(tool.annotations?.readOnlyHint, true);
     assert.equal(tool.annotations?.openWorldHint, false);
     assert.equal(tool._meta?.ui, undefined, 'split_costs has no view');

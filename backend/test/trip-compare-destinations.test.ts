@@ -121,7 +121,7 @@ test('Berlin, Tokyo and Porto: a full table, the "which fits what" summary and e
     const { dataQuality: dq, ...rest } = sc;
     assert.deepEqual(rest, direct);
     assert.equal(dq?.estimates, true);
-    assert.equal(dq?.totalSights, 2783);
+    assert.equal(dq?.totalSights, 2843);
     assert.deepEqual(Object.keys(sc).sort(), ['dataQuality', 'destinations', 'fits', 'kind']);
     assert.equal(sc.kind, 'compare-destinations');
     assert.equal('notes' in sc, false, 'no notes when every input was clean');

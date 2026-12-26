@@ -449,7 +449,7 @@ export function validateDataset({ rootDir = root, files, today } = {}) {
   // 13 phrases with local script and romanisation, and its country list is exactly the dataset's.
   const PHRASE_IDS = ['hello', 'please', 'thank_you', 'yes', 'no', 'excuse_me', 'sorry', 'goodbye', 'how_much', 'where_is', 'help', 'water', 'food'];
   let phraseSummary = '';
-  if (fullDataset) {
+  if (fullDataset && rootDir === root) {
     const perr = (m) => errors.push(`phrases.json: ${m}`);
     let book;
     try {

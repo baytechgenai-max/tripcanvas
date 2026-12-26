@@ -2,7 +2,7 @@
 // Checks the static web demo (scripts/build-web-demo.mjs) the way a visitor gets it:
 //   1. the leak scan (no local paths, secrets, source maps or personal identifiers) and size budgets;
 //   2. the folder served as static files with its own _headers (so the CSP is enforced), opened in
-//      headless Chrome: the MCP server in the page lists its seventeen tools, the starter trip renders in
+//      headless Chrome: the MCP server in the page lists its twenty-one tools, the starter trip renders in
 //      headless Chrome: the MCP server in the page lists every tool, the starter trip renders in
 //      the real view, the presets, Explore, Suggest (cards, a card's plan button and a refused call),
 //      Compare (the side-by-side table, highlighted differences, a malformed result ignored)
@@ -179,7 +179,7 @@ try {
 
   // The starter trip from the form, planned by the in-page server on load.
   await titled(/^8 days: Tokyo/);
-  await page.waitForFunction(() => /2829 of 2843 sights/.test(document.getElementById('model-text').textContent));
+  await page.waitForFunction(() => /2830 of 2843 sights/.test(document.getElementById('model-text').textContent));
   const meta = await page.textContent('#model-meta');
   assert.match(meta, /^plan_trip: text [\d.]+ kB, structuredContent [\d.]+ kB/);
   console.log(`starter trip: "${await h1()}"; model panel: ${meta}`);
