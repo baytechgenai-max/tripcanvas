@@ -157,7 +157,21 @@ cities, fastest first, each with hours on the rails, distance in km and notes. N
 
 ## Gates (from `~/.cache/vibe-r13/r39-trip-rail-options`, Node 24.22.0, at nice 19)
 
-GATES_PLACEHOLDER
+- `npm run build`: frontend view 357.41 kB (106.13 kB gzip); backend `dist/index.js` 410.4 kB.
+- `npm run typecheck`: backend and frontend `tsc --noEmit` clean.
+- `node --import tsx --test backend/test/*.test.ts`: 586 tests, 586 pass, 0 fail (26.9 s; 19
+  new: 13 in `rail-options.test.ts`, 6 in `trip-rail-options.test.ts`). Adjacent suites re-run on
+  their own: `rail.test.ts`, `rail-reach.test.ts`, `short-rail.test.ts`, `live-off.test.ts`,
+  `limits.test.ts`, `provenance.test.ts` — 41 pass, 0 fail.
+- `npm run validate:data`: `OK: 198 destinations, 2783 points of interest in 65 file(s).`
+- `node scripts/smoke.mjs`: `SMOKE OK` (17 tools; `rail_options: London to Paris, 3 options;
+  Amsterdam to Rome fastest 15.2 h with 2 changes`; same city, no route and the Frankfort error
+  asserted; HTTP SDK client lists 17 tools).
+- `node scripts/check-examples.mjs`: `EXAMPLES OK` (`rail_options: 5 lines checked`).
+- Not re-measured: `npm run web:build` / `web:demo-check` (no browser run; the new tool adds
+  about 1.6 kB of description and schema to `host.js`, which was 190.8 kB of its 194 kB gzip
+  budget and 228.3 kB of the 232 kB first-load ceiling after round 38) and the frontend, scripts
+  and Worker suites (no frontend file changed; none of those tests lists the tools).
 
 ## Not changed, on purpose
 

@@ -275,12 +275,12 @@ try {
   assert.ok(!noneColl.isError, 'no matching sights is not an error');
   assert.match(noneColl.content[0].text, /^No sights match: category museum, free only, in Rome\./);
   console.log(`collection: temple in Kyoto and Tokyo, ${coll.structuredContent.total} sights, ${coll.structuredContent.sights.filter((s) => s.mustSee).length} must-see`);
-  const rail = await request('tools/call', { name: 'rail_options', arguments: { from: 'London', to: 'Paris' } });
-  assert.ok(!rail.isError, rail.content?.[0]?.text);
-  assert.equal(rail.structuredContent.status, 'ok');
-  assert.equal(rail.structuredContent.totalOneChange, 2);
-  assert.deepEqual(rail.structuredContent.options.map((o) => [o.changes, o.via, o.hours, o.km]), [[0, [], 2.3, 344], [1, ['Brussels'], 4.2, 582], [1, ['Amsterdam'], 8.1, 788]]);
-  assert.match(rail.content[0].text, /^Rail options from London to Paris, direct links first, then one-change routes, fastest first:\n1\. Direct: London to Paris, 2\.3 h, 344 km\. No change of train\./);
+  const railParis = await request('tools/call', { name: 'rail_options', arguments: { from: 'London', to: 'Paris' } });
+  assert.ok(!railParis.isError, railParis.content?.[0]?.text);
+  assert.equal(railParis.structuredContent.status, 'ok');
+  assert.equal(railParis.structuredContent.totalOneChange, 2);
+  assert.deepEqual(railParis.structuredContent.options.map((o) => [o.changes, o.via, o.hours, o.km]), [[0, [], 2.3, 344], [1, ['Brussels'], 4.2, 582], [1, ['Amsterdam'], 8.1, 788]]);
+  assert.match(railParis.content[0].text, /^Rail options from London to Paris, direct links first, then one-change routes, fastest first:\n1\. Direct: London to Paris, 2\.3 h, 344 km\. No change of train\./);
   const railMulti = await request('tools/call', { name: 'rail_options', arguments: { from: 'Amsterdam', to: 'Rome' } });
   assert.ok(!railMulti.isError, 'no direct or one-change route is not an error');
   assert.equal(railMulti.structuredContent.status, 'changes-only');
@@ -297,7 +297,7 @@ try {
   const badRail = await request('tools/call', { name: 'rail_options', arguments: { from: 'Frankfort', to: 'Berlin' } });
   assert.equal(badRail.isError, true, 'an unknown city should be a tool error');
   assert.match(badRail.content[0].text, /^Not in the TripCanvas dataset yet: Frankfort\. Did you mean: Frankfurt\?$/);
-  console.log(`rail_options: London to Paris, ${rail.structuredContent.options.length} options; Amsterdam to Rome fastest ${railMulti.structuredContent.fastest.hours} h with ${railMulti.structuredContent.fastest.changes} changes`);
+  console.log(`rail_options: London to Paris, ${railParis.structuredContent.options.length} options; Amsterdam to Rome fastest ${railMulti.structuredContent.fastest.hours} h with ${railMulti.structuredContent.fastest.changes} changes`);
   // Country names and everyday interest words work on the built server too.
   const country = await request('tools/call', {
     name: 'plan_trip',
