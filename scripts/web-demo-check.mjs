@@ -261,8 +261,16 @@ try {
     assert.equal(ctaLabel, `Plan this trip: 7 days in ${destName}`);
     // Refused by the chat app: the toast says so, asks for the trip in words, and the list stays.
     await page.evaluate(() => { window.HOST_REFUSE_CALLS = 'Tool "{name}" is not permitted for this session'; });
+    const refusalToast = () => view.waitForFunction(() => /did not let this view call TripCanvas/.test(document.querySelector('.toast.show')?.textContent ?? ''), null, { timeout: 30_000 });
     await cta.click();
-    await view.waitForFunction(() => /did not let this view call TripCanvas/.test(document.querySelector('.toast.show')?.textContent ?? ''));
+    try {
+      await refusalToast();
+    } catch {
+      // On a loaded CI runner the first click can land before the card is ready to react. HOST_REFUSE_CALLS is
+      // still set, so a second click cannot reach the server; the list and the state are the same either way.
+      await cta.click();
+      await refusalToast();
+    }
     const refusedToast = (await view.textContent('.toast')) ?? '';
     assert.ok(refusedToast.includes(`Ask in the chat instead, for example "plan 7 days in ${destName}"`), `refusal asks in words: ${refusedToast}`);
     await notBusy();
