@@ -40,7 +40,7 @@ async function connect() {
 
 type ToolResult = {
   isError?: boolean;
-  content: Array<{ type: string; text?: string }>;
+  content: Array<{ type: string; text: string }>;
   structuredContent?: SplitCostsResult & { dataQuality?: typeof DATA_QUALITY };
 };
 
@@ -274,8 +274,10 @@ test('custom shares: ratios, percentages, defaults of 1, zero weights and fracti
   for (let k = 0; k < 200; k++) {
     const n = 1 + Math.floor(rnd() * 8);
     const total = Math.floor(rnd() * 10_000_000);
-    const ws = Array.from({ length: n }, () => Math.floor(rnd() * 500_000) / 1000);
-    if (ws.every((w) => w === 0)) ws[0] = 1;
+    const ws: number[] = Array.from({ length: n }, () => Math.floor(rnd() * 500_000) / 1000);
+    let anyPositive = false;
+    for (const w of ws) if (w > 0) anyPositive = true;
+    if (!anyPositive) ws[0] = 1;
     const names = ws.map((_, i) => `P${i}`);
     const shares = Object.fromEntries(names.map((name, i) => [name, ws[i]]));
     const r = splitCosts({ total: total / 100, travellers: names, shares });
@@ -705,7 +707,7 @@ test('MCP: split_costs returns the summary as text and the result as structuredC
 test('MCP: bad input and PlanErrors come back as tool errors with plain messages', async () => {
   const { client, close } = await connect();
   try {
-    const cases: Array<[Record<string, unknown>, RegExp]> = [
+    const cases: Array<[Record<string, unknown>, RegExp, string]> = [
       [{ total: 100 }, /Input validation error.*travellers/, 'missing travellers'],
       [{ total: 100, travellers: 0 }, /Input validation error.*travellers/, 'zero travellers'],
       [{ total: 100, travellers: 21 }, /Input validation error.*travellers/, 'too many travellers'],
