@@ -2043,6 +2043,41 @@
      "readOnlyHint": true,
      "openWorldHint": false
     }
+   },
+   {
+    "name": "rail_options",
+    "title": "Rail routes between two cities",
+    "description": "How do I get from city A to city B by rail? Lists the direct train links in the dataset first, then every one-change route via a hub with a direct link to both cities, fastest first. Each option has hours on the rails (the direct services plus 45 min per change), distance in km (straight-line city-centre distances along the route), its legs and notes (where to change, and how much faster or slower it is than the direct service). Routes are built only from the 145 sourced links of the rail graph; nothing is invented. A city is a destination name, id or alias, or a rail hub on the graph (Frankfurt, Verona, Hamburg, Vigo, Visp, Tsuruga, Delhi, Taichung, Tainan, Kaohsiung, Hualien); an unknown one is an error with close matches. limit (1 to 10, default 5) caps the one-change routes; direct links are always listed. Same city is a plain message, not an error. When the graph's fastest route needs two or more changes it is returned as fastest; when there is no route (different rail networks, or a city not on the rail network) the text says what the dataset carries and which cities are reachable by rail from each end.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "from": {
+       "type": "string",
+       "maxLength": 200,
+       "description": "City to start from: a destination name, id or alias (London, paris, NYC) or a rail hub on the graph (Frankfurt, Verona, Hamburg, Vigo, Visp, Tsuruga, Delhi, Taichung, Tainan, Kaohsiung, Hualien)."
+      },
+      "to": {
+       "type": "string",
+       "maxLength": 200,
+       "description": "City to travel to, in the same forms as from."
+      },
+      "limit": {
+       "description": "Most one-change routes to list, 1 to 10 (default 5), fastest first. Direct links are always listed.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 10
+      }
+     },
+     "required": [
+      "from",
+      "to"
+     ],
+     "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "annotations": {
+     "readOnlyHint": true,
+     "openWorldHint": false
+    }
    }
   ]
  },

@@ -46,6 +46,14 @@ import {
 } from './engine/nearby.js';
 import { packingList, packingSummary } from './engine/packing.js';
 import { DATA_QUALITY, DISCLAIMER, trainTimesNote, tripDataQuality } from './engine/provenance.js';
+import { RAIL_LINKS_TOTAL } from './engine/rail.js';
+import {
+  RAIL_CHANGE_MINUTES,
+  RAIL_OPTIONS_DEFAULT_LIMIT,
+  RAIL_OPTIONS_MAX_LIMIT,
+  railOptions,
+  railOptionsSummary,
+} from './engine/railoptions.js';
 import { dailyPerPerson, exploreDestinations, monthName, resolveDestination } from './engine/search.js';
 import { SUGGEST_DEFAULT_DAYS, SUGGEST_DEFAULT_TRAVELLERS, SUGGEST_MAX_DAYS, SUGGEST_MAX_RESULTS, SUGGEST_MAX_TRAVELLERS, SUGGEST_MIN_DAYS, suggestTrip, suggestTripSummary } from './engine/suggest.js';
 import type { Destination, ExploreResult, LiveAdapters, LiveTripInput, Trip } from './types.js';
@@ -314,6 +322,18 @@ const collectionInput = z.object({
     .max(COLLECTION_MAX_LIMIT)
     .optional()
     .describe(`Most sights to list, 1 to ${COLLECTION_MAX_LIMIT} (default ${COLLECTION_DEFAULT_LIMIT}), must-see first, then by city name and sight name.`),
+});
+
+const railOptionsInput = z.object({
+  from: short().describe('City to start from: a destination name, id or alias (London, paris, NYC) or a rail hub on the graph (Frankfurt, Verona, Hamburg, Vigo, Visp, Tsuruga, Delhi, Taichung, Tainan, Kaohsiung, Hualien).'),
+  to: short().describe('City to travel to, in the same forms as from.'),
+  limit: z
+    .number()
+    .int()
+    .min(1)
+    .max(RAIL_OPTIONS_MAX_LIMIT)
+    .optional()
+    .describe(`Most one-change routes to list, 1 to ${RAIL_OPTIONS_MAX_LIMIT} (default ${RAIL_OPTIONS_DEFAULT_LIMIT}), fastest first. Direct links are always listed.`),
 });
 
 const suggestTripInput = z.object({
@@ -793,6 +813,21 @@ export function createServer(options: ServerOptions = {}): McpServer {
         content: [{ type: 'text' as const, text: collectionSummary(result) }],
         structuredContent: asStructured({ query: result.query, total: result.total, count: result.count, sights: result.sights }),
       };
+    }),
+  );
+
+  server.registerTool(
+    'rail_options',
+    {
+      title: 'Rail routes between two cities',
+      description:
+        `How do I get from city A to city B by rail? Lists the direct train links in the dataset first, then every one-change route via a hub with a direct link to both cities, fastest first. Each option has hours on the rails (the direct services plus ${RAIL_CHANGE_MINUTES} min per change), distance in km (straight-line city-centre distances along the route), its legs and notes (where to change, and how much faster or slower it is than the direct service). Routes are built only from the ${RAIL_LINKS_TOTAL} sourced links of the rail graph; nothing is invented. A city is a destination name, id or alias, or a rail hub on the graph (Frankfurt, Verona, Hamburg, Vigo, Visp, Tsuruga, Delhi, Taichung, Tainan, Kaohsiung, Hualien); an unknown one is an error with close matches. limit (1 to ${RAIL_OPTIONS_MAX_LIMIT}, default ${RAIL_OPTIONS_DEFAULT_LIMIT}) caps the one-change routes; direct links are always listed. Same city is a plain message, not an error. When the graph's fastest route needs two or more changes it is returned as fastest; when there is no route (different rail networks, or a city not on the rail network) the text says what the dataset carries and which cities are reachable by rail from each end.`,
+      inputSchema: railOptionsInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    guarded(({ from, to, limit }: { from: string; to: string; limit?: number }) => {
+      const result = railOptions({ from, to, limit });
+      return { content: [{ type: 'text' as const, text: railOptionsSummary(result) }], structuredContent: asStructured(result) };
     }),
   );
 

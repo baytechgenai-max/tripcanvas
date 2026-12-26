@@ -397,7 +397,9 @@ export interface RailRoute {
 // of addition, so A to B and B to A could round to different tenths (19.3 h one way, 19.4 h back).
 const CHANGE_MINUTES = Math.round(CHANGE_HOURS * 60);
 const adjacency = new Map<string, Array<{ to: string; minutes: number }>>();
+const linkHours = new Map<string, number>();
 for (const [a, b, hours] of RAIL_LINKS) {
+  linkHours.set(railLinkKey(a, b), hours);
   for (const [x, y] of [[a, b], [b, a]] as const) {
     if (!adjacency.has(x)) adjacency.set(x, []);
     adjacency.get(x)!.push({ to: y, minutes: Math.round(hours * 60) });
@@ -405,7 +407,32 @@ for (const [a, b, hours] of RAIL_LINKS) {
 }
 
 const routeCache = new Map<string, RailRoute | null>();
+const pathCache = new Map<string, string[]>();
 const reachCache = new Map<string, RailReach[]>();
+
+/** Hours of the direct link between two nodes, or undefined when the graph has no direct link. */
+export function railLinkHours(a: string, b: string): number | undefined {
+  return linkHours.get(railLinkKey(a, b));
+}
+
+/** Node ids with a direct link to `id`, in the order RAIL_LINKS lists them (empty off the graph). */
+export function railNeighbours(id: string): readonly string[] {
+  return (adjacency.get(id) ?? []).map((e) => e.to);
+}
+
+/** "brussels" -> "Brussels": node ids are city slugs. */
+export const railNodeName = (id: string): string => id.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+
+/** Node ids along the fastest route between two nodes, start to end, or undefined when none exists. */
+export function railPath(fromId: string, toId: string): string[] | undefined {
+  if (fromId === toId || !adjacency.has(fromId) || !adjacency.has(toId)) return undefined;
+  if (fromId > toId) {
+    const there = railPath(toId, fromId);
+    return there && [...there].reverse();
+  }
+  railRoute(fromId, toId);
+  return pathCache.get(`${fromId}>${toId}`);
+}
 
 /** Fastest route on the rail graph between two node ids, or undefined when none exists. */
 export function railRoute(fromId: string, toId: string): RailRoute | undefined {
@@ -444,6 +471,7 @@ function dijkstra(from: string, to: string): RailRoute | null {
   }
   const path = [to];
   while (path[0] !== from) path.unshift(prev.get(path[0])!);
+  pathCache.set(`${from}>${to}`, path);
   let km = 0;
   for (let i = 1; i < path.length; i++) km += haversineKm(RAIL_NODES[path[i - 1]], RAIL_NODES[path[i]]);
   // Minutes to tenths of an hour, rounding halves up in both directions alike.
@@ -452,13 +480,10 @@ function dijkstra(from: string, to: string): RailRoute | null {
   return {
     hours: Math.round(best.get(to)! / 6) / 10,
     km: Math.max(km, haversineKm(RAIL_NODES[from], RAIL_NODES[to])),
-    via: path.slice(1, -1).map(nodeName),
+    via: path.slice(1, -1).map(railNodeName),
     verified,
   };
 }
-
-/** "brussels" -> "Brussels": node ids are city slugs. */
-const nodeName = (id: string): string => id.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
 
 export interface RailReach {
   /** Node id of the city reached. */
@@ -521,7 +546,7 @@ function reachAll(from: string): RailReach[] {
       id: to,
       hours: Math.round(minutes / 6) / 10,
       km: Math.max(km, haversineKm(RAIL_NODES[from], RAIL_NODES[to])),
-      via: path.slice(1, -1).map(nodeName),
+      via: path.slice(1, -1).map(railNodeName),
       verified,
     });
   }

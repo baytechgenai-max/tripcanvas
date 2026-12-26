@@ -649,3 +649,57 @@ export interface CollectionResult {
   sights: CollectionSight[];
   notes?: string[];
 }
+
+// ---------- rail_options ----------
+
+/** One end of a rail query: a destination city, or a rail-graph hub that is not a destination. */
+export interface RailPlace {
+  /** Rail node id: the destination's id, or the hub's slug (delhi, frankfurt, verona ...). */
+  id: string;
+  name: string;
+  /** Country of the destination; absent for a hub that is not a destination in the dataset. */
+  country?: string;
+  /** True when the place is only a rail-graph hub (not a destination in the dataset). */
+  hub?: boolean;
+}
+
+export interface RailOptionLeg {
+  from: string;
+  to: string;
+  /** Hours of the direct link, one decimal (straight from the rail graph). */
+  hours: number;
+  /** Straight-line (haversine) km between the two city centres, whole km. */
+  km: number;
+}
+
+export interface RailOption {
+  /** Changes of train: 0 for a direct link, 1 for a one-change route; `fastest` can have 2 or more. */
+  changes: number;
+  /** Where the trip changes trains, in order (empty for a direct link). */
+  via: string[];
+  /** The direct services in order: one for a direct link, two for one change, more in `fastest`. */
+  legs: RailOptionLeg[];
+  /** Hours on the rails: services plus CHANGE_HOURS per change; no station access. */
+  hours: number;
+  /** Route length in km: the sum of the legs' straight-line distances (never less than the direct line). */
+  km: number;
+  notes: string[];
+}
+
+export type RailOptionsStatus = 'ok' | 'same-city' | 'changes-only' | 'no-route';
+
+export interface RailOptionsResult {
+  kind: 'rail-options';
+  status: RailOptionsStatus;
+  from: RailPlace;
+  to: RailPlace;
+  /** The one-change limit that was applied. */
+  limit: number;
+  /** Direct links first, then up to `limit` one-change routes via a hub, fastest first. */
+  options: RailOption[];
+  /** How many one-change routes the rail graph has between the two cities, before `limit`. */
+  totalOneChange: number;
+  /** The rail graph's fastest route when it needs two or more changes (never listed in `options`). */
+  fastest?: RailOption;
+  notes?: string[];
+}
