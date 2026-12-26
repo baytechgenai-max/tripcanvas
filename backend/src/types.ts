@@ -754,3 +754,67 @@ export interface CompareDestinationsResult {
   fits: CompareDestinationsFits;
   notes?: string[];
 }
+
+// ---------- walking_tour ----------
+
+export interface WalkingTourStop {
+  id: string;
+  name: string;
+  category: string;
+  /** Typical time spent at this sight from the dataset, in hours. */
+  visitHours: number;
+  /** Straight-line kilometres from the previous point (the city centre for the first stop), to 0.01 km. */
+  walkKm: number;
+  /** Whole minutes for that leg at the walking speed (5 km/h). */
+  walkMinutes: number;
+}
+
+export interface WalkingTourLeg {
+  /** Straight-line kilometres of the leg, to 0.01 km. */
+  walkKm: number;
+  /** Whole minutes for the leg at the walking speed. */
+  walkMinutes: number;
+}
+
+export interface WalkingTourPoint {
+  name: string;
+  lat: number;
+  lon: number;
+}
+
+export interface WalkingTourLeftOut {
+  id: string;
+  name: string;
+  /** Why the sight is not on the tour. */
+  reason: 'time' | 'limit' | 'no-coordinates';
+}
+
+export interface WalkingTourResult {
+  city: { id: string; name: string; country: string };
+  /** The hours budget that was applied. */
+  hours: number;
+  /** Walking speed the times use, in km/h. */
+  speedKmh: number;
+  /** Where the loop starts (the city centre from the dataset). */
+  start: WalkingTourPoint;
+  /** Where the loop ends: the same point as `start`. */
+  end: WalkingTourPoint;
+  /** Sights in visiting order, nearest fitting sight from the current point first. */
+  stops: WalkingTourStop[];
+  /** The walk from the last stop back to the start; absent when there are no stops. */
+  returnLeg?: WalkingTourLeg;
+  totals: {
+    sights: number;
+    /** Walking distance of the whole loop, including the return leg, to 0.01 km. */
+    distanceKm: number;
+    /** Hours on foot for `distanceKm` at `speedKmh`, to 0.01 h. */
+    walkHours: number;
+    /** Hours at the sights (the sum of their visitHours), to 0.01 h. */
+    visitHours: number;
+    /** walkHours plus visitHours, to 0.01 h. */
+    totalHours: number;
+  };
+  /** Sights not on the tour, with the reason: `time` (did not fit the budget), `limit` (the sight cap) or `no-coordinates`. */
+  leftOut: WalkingTourLeftOut[];
+  notes?: string[];
+}

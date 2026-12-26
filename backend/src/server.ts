@@ -63,6 +63,15 @@ import {
 } from './engine/railoptions.js';
 import { dailyPerPerson, exploreDestinations, monthName, resolveDestination } from './engine/search.js';
 import { SUGGEST_DEFAULT_DAYS, SUGGEST_DEFAULT_TRAVELLERS, SUGGEST_MAX_DAYS, SUGGEST_MAX_RESULTS, SUGGEST_MAX_TRAVELLERS, SUGGEST_MIN_DAYS, suggestTrip, suggestTripSummary } from './engine/suggest.js';
+import {
+  WALK_DEFAULT_HOURS,
+  WALK_MAX_HOURS,
+  WALK_MAX_SIGHTS,
+  WALK_MIN_HOURS,
+  WALK_SPEED_KMH,
+  walkingTour,
+  walkingTourSummary,
+} from './engine/walk.js';
 import type { Destination, ExploreResult, LiveAdapters, LiveTripInput, Trip } from './types.js';
 
 export const VERSION = '0.1.0';
@@ -347,6 +356,18 @@ const compareDestinationsInput = z.object({
   destinations: sized(list(short(), COMPARE_DEST_MAX).min(1), text(1)).describe(
     `${COMPARE_DEST_MIN} to ${COMPARE_DEST_MAX} destinations to compare side by side, as names or ids: a list such as ["Tokyo", "Kyoto", "Lisbon"] or text like "Tokyo, Kyoto and Lisbon". Resolved like plan_trip's destinations; an unknown destination is an error with close matches, a repeated one is kept once, and fewer than ${COMPARE_DEST_MIN} or more than ${COMPARE_DEST_MAX} are refused.`,
   ),
+});
+
+const walkingTourInput = z.object({
+  city: short().describe('City to walk around, as a name, id or alias, for example Rome.'),
+  hours: z
+    .number()
+    .min(WALK_MIN_HOURS)
+    .max(WALK_MAX_HOURS)
+    .optional()
+    .describe(
+      `Hours budget for the whole loop, ${WALK_MIN_HOURS} to ${WALK_MAX_HOURS} (default ${WALK_DEFAULT_HOURS}): walking at ${WALK_SPEED_KMH} km/h plus each sight's typical visit time from the dataset, including the walk back to the start.`,
+    ),
 });
 
 const suggestTripInput = z.object({
@@ -857,6 +878,24 @@ export function createServer(options: ServerOptions = {}): McpServer {
       const result = compareDestinations(args);
       return {
         content: [{ type: 'text' as const, text: compareDestinationsSummary(result) }],
+        structuredContent: asStructured(result),
+      };
+    }),
+  );
+
+  server.registerTool(
+    'walking_tour',
+    {
+      title: 'Walking tour',
+      description:
+        `Build a walking loop over one city's sights from the dataset's shipped coordinates. Takes a city (name, id or alias) and an optional hours budget (${WALK_MIN_HOURS} to ${WALK_MAX_HOURS}, default ${WALK_DEFAULT_HOURS}). Starting and ending at the city centre, it repeats: from the current point, go to the nearest unvisited sight whose leg out, typical visit time (the sight's durationHours) and walk back still fit the budget. At most ${WALK_MAX_SIGHTS} sights; the rest are listed as left out (not enough time, or over the cap). Each stop gives the sight id, name, category, visit hours, and the straight-line kilometres and walking minutes (at ${WALK_SPEED_KMH} km/h) from the previous point; the return leg and totals (distance, walking hours, visit hours, total hours) are included. An unknown city is an error with close matches; a city with no sights or a budget too small for any sight is an empty tour with a note.`,
+      inputSchema: walkingTourInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    guarded(({ city, hours }: { city: string; hours?: number }) => {
+      const result = walkingTour({ city, hours });
+      return {
+        content: [{ type: 'text' as const, text: walkingTourSummary(result) }],
         structuredContent: asStructured(result),
       };
     }),

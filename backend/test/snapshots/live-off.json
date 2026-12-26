@@ -2045,34 +2045,26 @@
     }
    },
    {
-    "name": "compare_destinations",
-    "title": "Compare destinations",
-    "description": "Compare 2 to 4 destinations side by side from the offline dataset. Takes 2 to 4 names or ids (a list or text like \"Tokyo, Kyoto and Lisbon\"), resolved like plan_trip's destinations. For each: country, per-person-per-day cost in USD at the budget, mid and luxury tiers (a room shared by two), best months, sight count, the first 3 sights the dataset lists for it (its most iconic, the top-three rule suggest_trip uses) with category and entry price, and tags. The text is a Markdown table plus a short \"Which fits what\" summary: the cheapest per person per day (mid tier), the most sights, the most best months, the best months shared by all, shared tags and tags only one destination carries. A destination listed twice is kept once with a note; an unknown one is an error with close matches; fewer than 2 or more than 4 destinations are clear errors.",
+    "name": "walking_tour",
+    "title": "Walking tour",
+    "description": "Build a walking loop over one city's sights from the dataset's shipped coordinates. Takes a city (name, id or alias) and an optional hours budget (0.25 to 12, default 3). Starting and ending at the city centre, it repeats: from the current point, go to the nearest unvisited sight whose leg out, typical visit time (the sight's durationHours) and walk back still fit the budget. At most 8 sights; the rest are listed as left out (not enough time, or over the cap). Each stop gives the sight id, name, category, visit hours, and the straight-line kilometres and walking minutes (at 5 km/h) from the previous point; the return leg and totals (distance, walking hours, visit hours, total hours) are included. An unknown city is an error with close matches; a city with no sights or a budget too small for any sight is an empty tour with a note.",
     "inputSchema": {
      "type": "object",
      "properties": {
-      "destinations": {
-       "anyOf": [
-        {
-         "minItems": 1,
-         "maxItems": 4,
-         "type": "array",
-         "items": {
-          "type": "string",
-          "maxLength": 200
-         }
-        },
-        {
-         "type": "string",
-         "minLength": 1,
-         "maxLength": 2000
-        }
-       ],
-       "description": "2 to 4 destinations to compare side by side, as names or ids: a list such as [\"Tokyo\", \"Kyoto\", \"Lisbon\"] or text like \"Tokyo, Kyoto and Lisbon\". Resolved like plan_trip's destinations; an unknown destination is an error with close matches, a repeated one is kept once, and fewer than 2 or more than 4 are refused."
+      "city": {
+       "type": "string",
+       "maxLength": 200,
+       "description": "City to walk around, as a name, id or alias, for example Rome."
+      },
+      "hours": {
+       "description": "Hours budget for the whole loop, 0.25 to 12 (default 3): walking at 5 km/h plus each sight's typical visit time from the dataset, including the walk back to the start.",
+       "type": "number",
+       "minimum": 0.25,
+       "maximum": 12
       }
      },
      "required": [
-      "destinations"
+      "city"
      ],
      "$schema": "https://json-schema.org/draft/2020-12/schema"
     },
