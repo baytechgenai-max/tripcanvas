@@ -486,6 +486,21 @@ First version.
 
 ### View
 
+- QA of the view for keyboard and assistive-technology use with the round-39 tools (round 40):
+  a `compare_trips` result is now announced once in the `#result-status` live region as "Trip
+  comparison of <A> (A) and <B> (B). <first headline difference>" (it arrives from the host with
+  no control focused, so before this the replaced view was silent); the comparison's
+  `ul.cmp-climate` list is labelled "First-city climate"; the round-39 text-only tools
+  (`rail_options`, `walking_tour`, `split_costs`, `phrasebook`, `compare_destinations`) have no
+  view and their results are turned away by `readModel` with nothing announced. QA found no
+  other defect: there are no dialogs in the view (Escape only cancels a reorder drag), themes draw
+  no live region of their own (the shell owns five `role="status"` regions), and axe reports 0
+  violations across every preview page in all three layouts, light and dark. New tests in
+  `frontend/test/view-qa.test.mjs` (10 more, 40 total): the comparison announcement, the round-39
+  results ignored, Tab order in every layout (picker and one stop per switch group first, closed
+  Compact days out of the order until opened, a comparison's only stop is the picker), no dialog
+  or theme live region in any view, the five shell live regions, and the globe / focused-heading
+  focus rings.
 - QA hardening of the view across all three layouts (round 39): the remove `×` button on a stop
   now keeps the secondary-text token at full opacity (`--fg2`, 5.3:1 light and 6.8:1 dark) instead
   of 50–60% opacity (2.1–2.4:1); long unbroken destination, sight and hostile names wrap inside

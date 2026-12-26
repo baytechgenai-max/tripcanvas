@@ -228,9 +228,18 @@ the e2e's "keyboard flow" step drives every case with Enter or Space in all thre
 A filter that re-queries Explore or Suggest re-renders the panel and returns focus to the filter,
 so the new list would otherwise change silently for a screen reader. `#result-status` is a polite
 live region (`role="status"`) filled by `resultSummary()` in `frontend/src/ui/announce.ts`:
-Explore's subtitle ("Top 6 of 53 matches", "No destinations match those filters.") or the names of
-the suggested destinations (or the server's no-match note). A trip result clears it, because the
-focused switch carries the change and reorder moves have their own `#move-status` line.
+Explore's subtitle ("Top 6 of 53 matches", "No destinations match those filters."), the names of
+the suggested destinations (or the server's no-match note), or for a comparison both trip titles
+and the first headline difference ("Trip comparison of 6 days in Tokyo & Kyoto (A) and 5 days in
+Lisbon & Porto (B). Cheaper per person per day (mid tier): B, ...") — a comparison arrives from the
+host with no control focused, so that line is its only announcement. A trip result clears it,
+because the focused switch carries the change and reorder moves have their own `#move-status`
+line. The shell (`main.ts`) owns every live region — toast, globe pick, move, result and the
+placeholder caption; a layout draws none, so one event is never announced twice. The round-39
+tools `rail_options`, `walking_tour`, `split_costs`, `phrasebook` and `compare_destinations` are
+text only (no `_meta.ui`, so no view opens for them); should a host pass one of their results to
+an open view, `readModel` turns it away (its `kind` is not a view model, or it has none), the view
+on screen stays and nothing is announced.
 
 ## QA guards in `npm test` (`frontend/test/view-qa.test.mjs`)
 
@@ -241,6 +250,12 @@ below and the stylesheets are read as source:
   `nav`, `role="group"` and `role="radiogroup"` is labelled; a radio group has one checked option and
   one tab stop; no positive `tabindex`; nothing focusable inside an `aria-hidden` subtree;
 - one `h1` per view and no skipped heading levels; Compact keeps every day heading outside `<summary>`;
+- tab order (round 40): the first four Tab stops of a trip are the layout picker and the checked
+  option of each switch group (Classic: picker last in its controls row; Timeline and Compact:
+  picker first), every stop is a named enabled control, each city chip is a stop; Compact's closed
+  days contribute only their `<summary>` until opened; a comparison's only stop is the picker;
+  no layout draws a `<dialog>`, a dialog role or its own live region, and the shell owns exactly
+  five `role="status"` regions with `resultSummary()` called from one place;
 - the 20-day trip over Bandar Seri Begawan, Antigua Guatemala, Washington, D.C., Ho Chi Minh City,
   Luxembourg City and Rio de Janeiro renders all 20 days and every stop, with a "Remove <sight>"
   button per stop and named reorder controls (first stop's Earlier and last stop's Later disabled);
@@ -255,7 +270,12 @@ below and the stylesheets are read as source:
   button (`outline-offset: -2px`; the chosen option takes the ink colour) so the scroller cannot
   clip them, and every `animation` / `transition` has a matching `none` under
   `@media (prefers-reduced-motion: reduce)` (the skeleton pulse, the busy dim and the toast fade
-  are the only motion).
+  are the only motion);
+- focus rings in `style.css` cover the globe (`[tabindex]` canvas), headings main.ts focuses with
+  `tabindex="-1"` (the city-strip jump, a new view), buttons, selects and `<summary>`;
+- `resultSummary()` for a comparison: both trip titles and the first headline difference, the
+  table's `cmp-climate` list labelled, and the round-39 text-only results (`rail-options`,
+  `walking-tour`, `split-costs`, `phrasebook`, `compare-destinations`) ignored by `readModel`.
 
 ## When the chat app refuses the view's calls (`frontend/src/ui/refused.ts`)
 
@@ -472,7 +492,8 @@ they are in the DOM and day headings stay outside `<summary>`, where they keep t
   - `ul.cmp-verdicts` (`aria-label="Differences"`): the headline lines, the same wording as the
     plain-text table (`compareHeadline()`): cheaper per person per day and in total (mid tier),
     inter-city travel time, sights, and length when the days differ.
-  - `ul.cmp-climate`: the first-city climate note per side (`Trip A: ...`, `Trip B: ...`).
+  - `ul.cmp-climate` (`aria-label="First-city climate"`): the first-city climate note per side
+    (`Trip A: ...`, `Trip B: ...`).
 - Footer disclaimer. With no `mustSee` in the result (an older server) both cells read
   `None requested`. The globe rests with no pins (the result carries no coordinates).
 

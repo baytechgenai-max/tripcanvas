@@ -232,7 +232,7 @@ export function compareClimates(r: CompareResult): HTMLElement {
   const notes = compareClimateNotes(r);
   return h(
     'ul',
-    { class: 'cmp-climate' },
+    { class: 'cmp-climate', 'aria-label': 'First-city climate' },
     h('li', {}, `Trip A: ${notes.a}`),
     h('li', {}, `Trip B: ${notes.b}`),
   );

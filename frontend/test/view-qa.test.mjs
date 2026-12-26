@@ -8,7 +8,11 @@
 //    remove button named "Remove <sight>" for each; the reorder switch's movers are named too;
 //  - the empty explore and suggest results say why they are empty, keep their filters and picker,
 //    and offer no plan button;
-//  - `resultSummary()` what a filter re-query announces to a screen reader;
+//  - `resultSummary()` what a filter re-query announces to a screen reader (and the one line a
+//    comparison result announces: both trips and the headline difference), the round-39 text-only
+//    tools ignored with no announcement, and the shell owning every live region (none in a theme);
+//  - Tab order (round 40): the picker and one stop per switch group first, closed Compact days out
+//    of the order until opened, a comparison with the picker as its only stop, no dialogs;
 //  - the stylesheets: long text wraps, the switch pills scroll instead of widening a narrow frame,
 //    the remove × keeps AA text contrast (no opacity on .x), forced-colour rules exist, and every
 //    animation/transition has a `prefers-reduced-motion: reduce` stand-in.
@@ -29,6 +33,12 @@ const { planTrip } = await import('../../backend/src/engine/planner.ts');
 const { exploreDestinations } = await import('../../backend/src/engine/search.ts');
 const { suggestTrip } = await import('../../backend/src/engine/suggest.ts');
 const { compareTrips } = await import('../../backend/src/engine/compare.ts');
+const { railOptions } = await import('../../backend/src/engine/railoptions.ts');
+const { walkingTour } = await import('../../backend/src/engine/walk.ts');
+const { splitCosts } = await import('../../backend/src/engine/split.ts');
+const { phrasebook } = await import('../../backend/src/engine/phrasebook.ts');
+const { compareDestinations } = await import('../../backend/src/engine/comparedestinations.ts');
+const { compareHeadline, COMPARE_SUBTITLE } = await import('../src/ui/compare.ts');
 const { allDestinations } = await import('../../backend/src/data.ts');
 
 const dests = allDestinations();
@@ -271,10 +281,155 @@ test('resultSummary says what an explore or suggest result now lists', () => {
   assert.equal(resultSummary(samples.nothing), 'No destinations match those filters.');
   assert.equal(resultSummary(samples.suggest), 'Suggested 5 destinations for April: ' + samples.suggest.suggest.destinations.map((d) => d.name).join(', ') + '.');
   assert.equal(resultSummary(samples.none), samples.none.suggest.notes[0]);
-  // A trip and a comparison carry their own headings and focus; moves have #move-status.
+  // A trip has its own heading and focused control; moves have #move-status.
   assert.equal(resultSummary(samples.trip), '');
   assert.equal(resultSummary(samples.long), '');
-  assert.equal(resultSummary(samples.compare), '');
+});
+
+test('resultSummary announces a comparison: both trips and the headline difference, once', () => {
+  const r = samples.compare.comparison;
+  const text = resultSummary(samples.compare);
+  // The same figures the table and the verdict list show, in one polite line.
+  assert.equal(text, `Trip comparison of ${r.a.title} (A) and ${r.b.title} (B). ${compareHeadline(r)[0]}`);
+  assert.ok(text.includes(r.a.title) && text.includes(r.b.title), 'names both trips');
+  assert.match(text, /Cheaper per person per day \(mid tier\): [AB], /, 'leads with who is cheaper per day');
+  assert.notEqual(text, 'Trip comparison', 'more than the h1 alone, which a reader never hears on a replaced DOM');
+  assert.ok(!text.includes(COMPARE_SUBTITLE), 'does not repeat the subtitle word for word');
+  assert.ok(!/[\r\n]/.test(text));
+  // Every view result kind has one announcement (or deliberately none, a trip); none is silent
+  // when it replaces the panel with no focused control to carry it.
+  for (const name of ['explore', 'nothing', 'suggest', 'none', 'compare']) assert.ok(resultSummary(samples[name]).length > 0, `${name} must be announced`);
+  assert.deepEqual(MODELS.filter((name) => !resultSummary(samples[name])), ['long', 'trip'], 'only the two trips are silent');
+  assert.equal(new Set(MODELS.filter((name) => resultSummary(samples[name])).map((name) => resultSummary(samples[name]))).size, MODELS.length - 2, 'no two view results share a line');
+});
+
+test('round-39 text-only tools have no view: their results are ignored and announce nothing', () => {
+  // rail_options, walking_tour, split_costs, phrasebook and compare_destinations are plain text
+  // tools (no _meta.ui, so no host opens the view for them). If a host ever passes one of their
+  // results to the open view, the model gate turns it away and the trip on screen stays; nothing
+  // is announced, so the model's own reply is the only thing a screen reader hears.
+  const results = [
+    railOptions({ from: 'London', to: 'Paris' }),
+    walkingTour({ city: 'Rome', hours: 3 }),
+    splitCosts({ total: 1200, travellers: ['Ana', 'Ben', 'Cy'] }),
+    phrasebook({ destination: 'Kyoto' }),
+    compareDestinations({ destinations: ['Tokyo', 'Lisbon'] }),
+  ];
+  for (const r of results) {
+    const payload = plain({ ...r, dataQuality: 'test' });
+    assert.equal(readModel(payload), undefined, `${r.kind ?? Object.keys(r).slice(0, 2).join('+')} is not a view model`);
+  }
+  // The four view kinds are still the only ones accepted.
+  for (const name of ['trip', 'explore', 'suggest', 'compare']) assert.ok(!('error' in samples[name]));
+});
+
+// ---------- keyboard: tab order, dialogs, live regions ----------
+
+// Elements reachable with Tab, depth first in document order. A <details> contributes its
+// <summary> but, when closed, hides everything after it (Compact's folded days); radio options
+// with tabindex="-1" are reached with the arrow keys instead (one tab stop per group).
+function tabStops(panel) {
+  const out = [];
+  const walk = (el, hidden) => {
+    let afterSummary = false;
+    for (const c of el.children) {
+      if (!(c instanceof FakeElement)) continue;
+      const isSummary = el.tagName === 'DETAILS' && c.tagName === 'SUMMARY';
+      const hiddenHere = hidden || (el.tagName === 'DETAILS' && afterSummary && !el.attrs.has('open'));
+      if (isSummary) afterSummary = true;
+      if (!hiddenHere) {
+        const native = c.tagName === 'BUTTON' || c.tagName === 'SELECT' || c.tagName === 'SUMMARY';
+        if (native ? !c.attrs.has('disabled') && c.getAttribute('tabindex') !== '-1' : c.getAttribute('tabindex') === '0') out.push(c);
+      }
+      walk(c, hiddenHere);
+    }
+  };
+  walk(panel, false);
+  return out;
+}
+
+for (const theme of themes) {
+  test(`${theme.id}: the trip's Tab order starts with the layout picker and one stop per switch group, then the actions`, () => {
+    const panel = renderIn(theme, samples.trip);
+    const stops = tabStops(panel);
+    const picker = stops.find((e) => e.tagName === 'SELECT' && e.getAttribute('aria-label') === 'UI theme');
+    assert.ok(picker, 'the layout picker is a Tab stop');
+    const radios = ['Budget tier', 'Pace', 'Between cities'].map((label) => {
+      const group = pick(panel, (e) => e.getAttribute('role') === 'radiogroup' && e.getAttribute('aria-label') === label);
+      assert.equal(group.length, 1, `${theme.id}: one ${label} group`);
+      const checked = group[0].children.find((b) => b.getAttribute('aria-checked') === 'true');
+      assert.ok(stops.includes(checked), `${theme.id}: the checked ${label} option is the group's Tab stop`);
+      // The other options in the group are not Tab stops.
+      for (const b of group[0].children) if (b !== checked) assert.ok(!stops.includes(b));
+      return stops.indexOf(checked);
+    });
+    // The first four stops are the picker and the checked option of each switch group: Classic
+    // puts the picker at the end of its controls row, Timeline and Compact above the switches.
+    const top = [stops.indexOf(picker), ...radios].sort((a, b) => a - b);
+    assert.deepEqual(top, [0, 1, 2, 3], `${theme.id}: top of the tab order is the picker and the three switches`);
+    if (theme.id === 'classic') assert.equal(stops.indexOf(picker), 3, 'Classic: the picker closes the controls row');
+    else assert.equal(stops.indexOf(picker), 0, `${theme.id}: the picker comes first`);
+    assert.ok(radios[0] < radios[1] && radios[1] < radios[2], 'tier, then pace, then travel mode');
+    // Every stop has a name, is enabled and is a real control.
+    for (const s of stops) {
+      assert.ok(['BUTTON', 'SELECT', 'SUMMARY'].includes(s.tagName), `${theme.id}: unexpected Tab stop ${s.tagName}.${s.className}`);
+      assert.ok(!s.attrs.has('disabled'));
+      assert.ok((s.getAttribute('aria-label') ?? s.textContent).trim().length > 0, `${theme.id}: unnamed Tab stop ${s.tagName}.${s.className}`);
+    }
+    // The actions row and the city strip follow: +1 day, seven exports, full screen; then each city.
+    const actions = pick(panel, (e) => hasClass(e, 'actions'))[0];
+    const firstAction = pick(actions, (e) => e.tagName === 'BUTTON')[0];
+    assert.ok(stops.indexOf(firstAction) > Math.max(...radios), 'the actions come after the switches');
+    const strip = pick(panel, (e) => e.tagName === 'NAV' && hasClass(e, 'citystrip'))[0];
+    assert.equal(pick(strip, (e) => e.tagName === 'BUTTON').filter((b) => stops.includes(b)).length, samples.trip.trip.cities.length, 'each city chip is a Tab stop');
+  });
+
+  test(`${theme.id}: a comparison has one Tab stop, the layout picker; no dialogs and no extra live regions`, () => {
+    const panels = MODELS.map((name) => [name, renderIn(theme, samples[name])]);
+    const compare = panels.find(([name]) => name === 'compare')[1];
+    const stops = tabStops(compare);
+    assert.deepEqual(stops.map((e) => e.tagName), ['SELECT'], `${theme.id}: a comparison has no actions, only the picker`);
+    assert.equal(stops[0].getAttribute('aria-label'), 'UI theme');
+    for (const [name, panel] of panels) {
+      for (const el of all(panel)) {
+        assert.notEqual(el.tagName, 'DIALOG');
+        assert.ok(!['dialog', 'alertdialog'].includes(el.getAttribute('role') ?? ''), `${theme.id} ${name}: a dialog role`);
+        assert.equal(el.getAttribute('aria-modal'), null);
+        // The shell (main.ts) owns all five live regions (toast, globe, move, result, placeholder);
+        // a theme drawing its own would let one event be announced twice.
+        assert.ok(!['status', 'alert', 'log'].includes(el.getAttribute('role') ?? ''), `${theme.id} ${name}: theme live region role=${el.getAttribute('role')}`);
+        assert.equal(el.getAttribute('aria-live'), null, `${theme.id} ${name}: theme aria-live`);
+      }
+    }
+  });
+}
+
+test('compact: a closed day stays out of the Tab order until it is opened', () => {
+  const theme = themes.find((t) => t.id === 'compact');
+  const panel = renderIn(theme, samples.trip);
+  const details = pick(panel, (e) => e.tagName === 'DETAILS' && e.getAttribute('data-day') !== null);
+  assert.ok(details.length >= 2, 'days are folded in <details>');
+  const closed = details.filter((d) => !d.attrs.has('open'));
+  assert.ok(closed.length >= 1, 'the later days start closed');
+  const before = tabStops(panel);
+  for (const d of closed) {
+    const summary = d.children.find((c) => c instanceof FakeElement && c.tagName === 'SUMMARY');
+    assert.ok(before.includes(summary), 'a closed day is still opened by its summary');
+    for (const b of pick(d, (e) => e.tagName === 'BUTTON')) assert.ok(!before.includes(b), 'controls inside a closed day are not Tab stops');
+  }
+  // Opening a day makes its controls reachable.
+  closed[0].setAttribute('open', '');
+  const after = tabStops(panel);
+  assert.ok(pick(closed[0], (e) => e.tagName === 'BUTTON').some((b) => after.includes(b)), 'opening the day adds its controls to the Tab order');
+});
+
+test('the shell owns every live region and writes each from one place', () => {
+  const main = readFileSync(join(src, 'main.ts'), 'utf8');
+  assert.equal((main.match(/role: 'status'/g) ?? []).length, 5, 'toast, globe, move, result and placeholder captions');
+  assert.equal(readFileSync(join(src, 'ui', 'announce.ts'), 'utf8').includes('role'), false, 'announce.ts only returns text');
+  assert.equal((main.match(/resultStatus\.textContent = resultSummary\(model\)/g) ?? []).length, 1, 'render writes #result-status once');
+  assert.equal((main.match(/resultSummary\(/g) ?? []).length, 1, 'resultSummary is called from one place');
+  assert.match(readFileSync(join(src, 'ui', 'reorder.ts'), 'utf8'), /ev\.key !== 'Escape'/, 'Escape only cancels a reorder drag');
 });
 
 // ---------- stylesheets ----------
@@ -381,10 +536,12 @@ test('every animation and transition is turned off under prefers-reduced-motion:
   assert.match(readFileSync(join(src, 'globe.ts'), 'utf8'), /prefers-reduced-motion: reduce/);
 });
 
-test('focus rings: buttons, selects and disclosure summaries all get the shared accent ring', () => {
+test('focus rings: buttons, selects, disclosure summaries, the globe and focused headings get the shared accent ring', () => {
   const ring = sheets['style.css'].filter((r) => /:focus-visible/.test(r.selector) && /outline\s*:/.test(r.body));
   const covered = new Set(ring.flatMap((r) => selectorsOf(r)));
-  for (const s of ['button:focus-visible', 'select:focus-visible', 'summary:focus-visible']) assert.ok(covered.has(s), `style.css has no focus ring for ${s}`);
+  for (const s of ['button:focus-visible', 'select:focus-visible', 'summary:focus-visible', '.globe:focus-visible', ".panel [tabindex='-1']:focus-visible"]) {
+    assert.ok(covered.has(s), `style.css has no focus ring for ${s}`);
+  }
 });
 
 test('focus inside scrollers: the switch ring and the city-strip chip ring draw inside, so nothing clips them', () => {
