@@ -16,6 +16,7 @@ what the user changed back to the model.
   - `order.ts` `optimize_order`: best order to visit 2 to 8 cities (exact search with `buildLeg`, least travel time, alphabetical ties).
   - `export.ts` Markdown, iCalendar, CSV and printable HTML output; `maps.ts` KML, GPX and GeoJSON (golden files in `backend/test/golden/`, refresh with `UPDATE_GOLDEN=1`).
   - `collection.ts` `collection`: a themed shortlist of sights across cities by category, interest and free entry.
+  - `railoptions.ts` `rail_options`: rail routes between two cities — direct links first, then one-change routes via a hub, fastest first, from the shipped rail graph; multi-change fastest route and honest no-route notes.
 - `backend/src/server.ts` tool registration and the `ui://tripcanvas/view.html` resource.
 - `backend/src/index.ts` stdio (default) and `--http` Streamable HTTP entry point.
 - `frontend/src/` the view. `main.ts` cables the host, the globe and the theme actions; `globe.ts`

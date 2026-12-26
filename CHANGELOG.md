@@ -53,6 +53,22 @@ First version.
   count, sights }` plus `dataQuality`. An unknown city, category or interest is a clear error
   listing the accepted vocabulary; no matches is a `No sights match` message, not an error. Text
   only, read-only and closed-world.
+- `rail_options`: how do I get from city A to city B by rail? Takes `from` and `to` (a destination
+  name, id or alias, or a rail hub on the graph: Frankfurt, Verona, Hamburg, Vigo, Visp, Tsuruga,
+  Delhi, Taichung, Tainan, Kaohsiung, Hualien) and optional `limit` (1 to 10, default 5), which
+  caps the one-change routes and never the direct links. `options` holds the direct train links
+  first, then every one-change route via a hub with a direct link to both cities, fastest first
+  (ties by hub name); each has `changes` (0 or 1), `via`, `legs` (`{ from, to, hours, km }`),
+  `hours` (the direct services plus 45 min per change), `km` (the legs' straight-line distances
+  summed) and `notes` (where to change, how much faster or slower than the direct service, and
+  whether the change is a hub). The text is one numbered line per option, then the notes and the
+  rail caveat; `structuredContent` is `{ kind: "rail-options", status, from, to, limit, options,
+  totalOneChange, fastest?, notes? }` plus `dataQuality`. `status` is `ok`, `changes-only` (the
+  graph's fastest route needs two or more changes and is returned as `fastest`), `no-route`
+  (different rail networks or a city not on the rail network: the notes say what the dataset
+  carries and which places the rail graph reaches from each end) or `same-city` (a plain message,
+  not an error). Every leg is a link of the rail graph with its sourced hours; nothing is
+  invented. Text only, read-only and closed-world.
 - `fit_budget`: "can I do this trip for $X, and what would it take?" Takes the trip arguments of
   `plan_trip` (`destinations`, `days`, `travellers`, `pace`, `interests`, `mustSee`, `avoid`,
   `returnToStart`, `startDate`, `month`) plus a required `budgetUSD`, the target total for the

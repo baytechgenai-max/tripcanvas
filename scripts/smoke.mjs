@@ -61,12 +61,12 @@ try {
   const { tools } = await request('tools/list', {});
   const names = tools.map((t) => t.name).sort();
   console.log(`tools: ${names.join(', ')}`);
-  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'plan_trip', 'suggest_trip']);
+  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'plan_trip', 'rail_options', 'suggest_trip']);
   for (const name of ['plan_trip', 'explore_destinations', 'suggest_trip', 'compare_trips']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool._meta?.ui?.resourceUri, VIEW, `${name} must point at the view`);
   }
-  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months', 'budget_breakdown', 'nearby_sights', 'suggest_trip', 'fit_budget', 'check_trip', 'optimize_order', 'collection']) {
+  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months', 'budget_breakdown', 'nearby_sights', 'suggest_trip', 'fit_budget', 'check_trip', 'optimize_order', 'collection', 'rail_options']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool.inputSchema?.type, 'object');
     assert.equal(tool.annotations?.readOnlyHint, true, `${name} should be read-only`);
@@ -275,6 +275,29 @@ try {
   assert.ok(!noneColl.isError, 'no matching sights is not an error');
   assert.match(noneColl.content[0].text, /^No sights match: category museum, free only, in Rome\./);
   console.log(`collection: temple in Kyoto and Tokyo, ${coll.structuredContent.total} sights, ${coll.structuredContent.sights.filter((s) => s.mustSee).length} must-see`);
+  const rail = await request('tools/call', { name: 'rail_options', arguments: { from: 'London', to: 'Paris' } });
+  assert.ok(!rail.isError, rail.content?.[0]?.text);
+  assert.equal(rail.structuredContent.status, 'ok');
+  assert.equal(rail.structuredContent.totalOneChange, 2);
+  assert.deepEqual(rail.structuredContent.options.map((o) => [o.changes, o.via, o.hours, o.km]), [[0, [], 2.3, 344], [1, ['Brussels'], 4.2, 582], [1, ['Amsterdam'], 8.1, 788]]);
+  assert.match(rail.content[0].text, /^Rail options from London to Paris, direct links first, then one-change routes, fastest first:\n1\. Direct: London to Paris, 2\.3 h, 344 km\. No change of train\./);
+  const railMulti = await request('tools/call', { name: 'rail_options', arguments: { from: 'Amsterdam', to: 'Rome' } });
+  assert.ok(!railMulti.isError, 'no direct or one-change route is not an error');
+  assert.equal(railMulti.structuredContent.status, 'changes-only');
+  assert.deepEqual(railMulti.structuredContent.fastest.via, ['Paris', 'Milan']);
+  assert.equal(railMulti.structuredContent.fastest.hours, 15.2);
+  const railSame = await request('tools/call', { name: 'rail_options', arguments: { from: 'Tokyo', to: 'Tokyo' } });
+  assert.ok(!railSame.isError, 'same city is not an error');
+  assert.equal(railSame.structuredContent.status, 'same-city');
+  assert.match(railSame.content[0].text, /^Same city: both names are Tokyo/);
+  const railNone = await request('tools/call', { name: 'rail_options', arguments: { from: 'Tokyo', to: 'Paris' } });
+  assert.ok(!railNone.isError, 'no route across networks is not an error');
+  assert.equal(railNone.structuredContent.status, 'no-route');
+  assert.match(railNone.content[0].text, /^No rail route from Tokyo to Paris in the dataset\./);
+  const badRail = await request('tools/call', { name: 'rail_options', arguments: { from: 'Frankfort', to: 'Berlin' } });
+  assert.equal(badRail.isError, true, 'an unknown city should be a tool error');
+  assert.match(badRail.content[0].text, /^Not in the TripCanvas dataset yet: Frankfort\. Did you mean: Frankfurt\?$/);
+  console.log(`rail_options: London to Paris, ${rail.structuredContent.options.length} options; Amsterdam to Rome fastest ${railMulti.structuredContent.fastest.hours} h with ${railMulti.structuredContent.fastest.changes} changes`);
   // Country names and everyday interest words work on the built server too.
   const country = await request('tools/call', {
     name: 'plan_trip',
@@ -489,7 +512,7 @@ try {
     // The client opens its server stream in the background after the handshake: give it a moment.
     await new Promise((r) => setTimeout(r, 300));
     await client.close();
-    assert.equal(listed.tools.length, 16, 'the SDK client should list sixteen tools');
+    assert.equal(listed.tools.length, 17, 'the SDK client should list seventeen tools');
     assert.ok(!called.isError, 'the SDK client tool call failed');
     assert.deepEqual(errors, [], 'the SDK client reported errors');
     // fetch() silently drops a custom Host header, so the check goes through node:http.

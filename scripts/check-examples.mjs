@@ -34,6 +34,7 @@ const examples = [
   { name: 'check_trip', arguments: { destinations: ['Beijing'], days: 3, startDate: '2026-03-02', pace: 'packed' }, lines: 4 },
   { name: 'optimize_order', arguments: { cities: ['Florence', 'Rome', 'Venice'] }, lines: 8 },
   { name: 'collection', arguments: { cities: ['Kyoto', 'Tokyo'], category: 'temple' }, lines: 14 },
+  { name: 'rail_options', arguments: { from: 'London', to: 'Paris' }, lines: 5 },
 ];
 
 const child = spawn(process.execPath, [join(root, 'backend', 'dist', 'index.js')], { stdio: ['pipe', 'pipe', 'inherit'] });
