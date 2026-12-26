@@ -466,8 +466,12 @@ and travel hours, the cost breakdown by category, one section per day with the c
 sights with their times, names, categories and notes and the journey between cities, the tips and
 the data-quality footer. It needs no start date, reads no clock (the same trip always gives the
 same bytes) and escapes every string from the trip or the caller. `--ics`, `--csv` and `--html` can be used together; at most one can go
-to stdout. Other flags: `--destinations` (or the cities as arguments), `--days`, `--start-date`,
+to stdout. Other flags: `--destinations` (or `-d`, or the cities as arguments), `--days`, `--start-date`,
 `--travelers`, `--style`, `--budget`, `--pace`, `--interests`, `--travel-mode`, `--month`, `--json`.
+A value flag followed by another option (`--ics --share`) is a missing value and says so. The exit
+status is 0 when the plan was printed (or the link made), 1 when a file could not be written and 2
+for a bad option or a trip that cannot be planned; `--ics -` needs `--start-date` just like
+`--ics <file>`.
 
 `--share` prints `https://tripcanvas-30u.pages.dev/view.html#t=<token>` instead of the itinerary
 (`--base <url>` points it at another host). The token is the trip request — the resolved city ids

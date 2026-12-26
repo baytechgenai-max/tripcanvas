@@ -207,7 +207,15 @@ First version.
   request — resolved city ids and days, dates, travelers, budget, interests, travel mode — as one
   version byte, compact JSON and a CRC-32 in base64url (`share.ts`): no account, no stored copy,
   the same request always the same token. Versions, checksums, size and every field are checked on
-  the way back, and a link someone typed or cut short returns an error instead of throwing.
+  the way back, and a link someone typed or cut short returns an error instead of throwing. Exit
+  status: 0 when the plan was printed (or the link made), 1 when a file could not be written, 2 for
+  a bad option or a trip that cannot be planned. `--ics -` needs `--start-date` exactly as
+  `--ics <file>` does (it used to print an empty VCALENDAR and exit 0). A value flag followed by
+  another option (`--ics --share`, `--days --json`, `--from-share --json`) is a missing value and
+  names the option instead of taking it as the value (which wrote a file named `--share`); `--json`
+  beside `--ics -`, `--csv -` or `--html -` is refused rather than silently ignored; `--budget`
+  accepts plain dollars only (`0x10` and `1e3` are refused). `plan --help` documents `-d` and the
+  exit codes.
 - Prompts: `plan-a-trip`, `where-to-go`.
 - Transports: stdio and stateless Streamable HTTP with a Host header allow-list. `GET` and `DELETE`
   on `/mcp` answer 405 (they answered 404, and the MCP SDK client reported "Failed to open SSE
@@ -554,6 +562,20 @@ First version.
 
 ### Tooling
 
+- Command-line hardening across the scripts (round 39, 2026-12-26): `scripts/validate-data.mjs`
+  gains `--help`/`-h` (exit 0) and refuses an unknown option with exit 2 and the usage (it used to
+  treat `--nope` as a file name and report `cannot parse JSON - ENOENT`); a file it cannot read
+  (missing, a folder, no permission) is reported as `cannot read file` with exit 2, separate from
+  invalid JSON (exit 1). `scripts/verification-status.mjs` gains `--help` and refuses unknown
+  options with exit 2 (a mistyped `--stirct` used to run unstrict and exit 0), documents `--fix`
+  and `--list` in its usage, and `--list` no longer crashes with a stack trace on a malformed or
+  non-array log (it is reported like the other modes, and fails only with `--strict`).
+  `scripts/quickstart-check.mjs` answers `--help`/`--list` and refuses an unknown option with
+  exit 2 before it can start an install or build. `scripts/app-check.mjs` names the missing value
+  for `--calls`, `--url` and `--output` instead of taking the next option as the value, and says
+  when a `--calls` file is a folder, unreadable or not valid JSON. Tests in
+  `scripts/test/data-cli.test.mjs` (12) and `scripts/test/app-check-output.test.mjs` (1); backend
+  CLI tests in `backend/test/cli-plan.test.ts`. [Log](logs/2026-12-26-r39-trip-qa-cli.md).
 - `--format sarif` for the MCP App check (round 18, 2026-12-21, the same change as the standalone
   mcp-app-check): the findings as SARIF 2.1.0 for GitHub code scanning (one rule per check with the
   fix as its help, one result per warning, failure or skip: `error` / `warning` / `note`, passes are

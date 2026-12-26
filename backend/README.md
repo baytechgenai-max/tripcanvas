@@ -51,8 +51,12 @@ the whole trip as JSON. `--share` prints only the link, `https://tripcanvas-30u.
 (`--base <url>` for another host): the token is the trip request in one versioned, checksummed
 base64url string (`src/share.ts`), so no server or account is involved; `--from-share` takes a
 token, its `#t=` fragment or the whole link and plans that trip with no other flags. Other flags:
-`--destinations`, `--days`, `--travelers`, `--style`, `--budget`, `--pace`, `--interests`,
-`--travel-mode`, `--month`.
+`--destinations` (or `-d`), `--days`, `--travelers`, `--style`, `--budget`, `--pace`, `--interests`,
+`--travel-mode`, `--month`. Exit status: 0 when the plan was printed (or the link made), 1 when a
+file could not be written, 2 for a bad option or a trip that cannot be planned (the message says
+why, then the usage). A value flag followed by another option (`--ics --share`) is a missing value,
+`--json` cannot share stdout with `--ics -`, `--csv -` or `--html -`, and a calendar needs
+`--start-date` whether it is written to a file or printed with `--ics -`.
 
 Over HTTP the server is stateless: `POST /mcp` only (`GET` and `DELETE` answer 405, which MCP
 clients take as "no server stream, no session").
