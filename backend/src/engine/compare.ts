@@ -6,7 +6,7 @@
 // Differences are always A minus B, so a negative budget difference means A is cheaper.
 import { allDestinations } from '../data.js';
 import type { BudgetTier, Destination, LegMode, Trip } from '../types.js';
-import type { CompareResult, CompareSide, CompareSideKey, CompareTierFigures, CompareWinner } from '../types.js';
+import type { CompareFirstCity, CompareLeg, CompareResult, CompareSide, CompareSideKey, CompareTierFigures, CompareTravelMonth, CompareWinner } from '../types.js';
 export type { CompareFirstCity, CompareLeg, CompareResult, CompareSide, CompareSideKey, CompareTierFigures, CompareTravelMonth, CompareWinner } from '../types.js';
 import { round } from './geo.js';
 import { PlanError, planTrip, type PlanInput } from './planner.js';

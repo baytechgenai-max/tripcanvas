@@ -492,6 +492,7 @@ export interface CheckTripResult {
   counts: CheckCounts;
   /** In the order the text prints them: by day, then the whole-trip issues. */
   issues: CheckIssue[];
+}
 
 // ---------- compare_trips ----------
 
@@ -577,6 +578,7 @@ export interface CompareResult {
     moreSights: CompareWinner;
     longer: CompareWinner;
   };
+}
 
 // ---------- optimize_order ----------
 
@@ -608,6 +610,8 @@ export interface OptimizeOrderResult {
   pace: Pace;
   /** The city the best order starts at, when the caller named one. */
   start?: string;
+  notes?: string[];
+}
 
 // ---------- collection ----------
 
