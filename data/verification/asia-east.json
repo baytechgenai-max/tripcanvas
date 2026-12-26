@@ -753,7 +753,7 @@
     "checked": "2026-12-05",
     "status": "corrected",
     "source": "https://en.wikipedia.org/wiki/Beihai_Park",
-    "note": "Wikipedia gives 39.92444, 116.38306; converting that WGS-84 point to GCJ-02 lands 45 m from the old file point (39.9255, 116.389), so the entry carried the GCJ-02 shift. Corrected to the WGS-84 value."
+    "note": "lat/lon 39.9255, 116.389 -> 39.9244, 116.3831. Wikipedia gives 39.92444, 116.38306; converting that WGS-84 point to GCJ-02 lands 45 m from the old file point (39.9255, 116.389), so the entry carried the GCJ-02 shift. Corrected to the WGS-84 value."
   },
   {
     "id": "beijing-national-museum-of-china",
@@ -781,6 +781,6 @@
     "checked": "2026-12-05",
     "status": "corrected",
     "source": "https://en.wikipedia.org/wiki/Old_Summer_Palace",
-    "note": "Wikipedia gives 40.00722, 116.2925; converting that WGS-84 point to GCJ-02 lands 61 m from the old file point (40.008, 116.2982), so the entry carried the GCJ-02 shift. Corrected to the WGS-84 value."
+    "note": "lat/lon 40.008, 116.2982 -> 40.0072, 116.2925. Wikipedia gives 40.00722, 116.2925; converting that WGS-84 point to GCJ-02 lands 61 m from the old file point (40.008, 116.2982), so the entry carried the GCJ-02 shift. Corrected to the WGS-84 value."
   }
 ]
