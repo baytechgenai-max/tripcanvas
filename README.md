@@ -371,6 +371,14 @@ rest are estimates (see [About the data](#about-the-data)).
   only one carries. Ids, names and aliases all resolve like `plan_trip`; a destination listed
   twice is kept once with a note, and an unknown one is an error with close matches.
 >>>>>>> dc8e2fe (Document compare_destinations and expect seventeen tools)
+- **Walk a city in the hours you have.** Ask "a 3-hour walking tour of Rome" and `walking_tour`
+  starts and ends at the city centre and keeps adding the nearest unvisited sight whose walk out,
+  typical visit time and walk back still fit the hours budget (default 3, 0.25 to 12). Every leg
+  gives the straight-line kilometres and walking minutes at 5 km/h, plus the sight's visit time,
+  the walk back and the totals; at most 8 sights, and the sights that do not fit the time or the
+  cap are named as left out. A tiny budget is an empty tour whose note names the quickest round
+  trip and the smallest budget that works; an unknown city is an error with close matches.
+>>>>>>> bc7290c (Document walking_tour: README, examples, architecture, status and log)
 - **It thinks about time.** With a start date, days are reordered so museums are not planned on the
   day they are closed; day trips start on arrival; sunrise treks and night shows keep their hour.
 - **Small and testable.** The view is one 357 kB HTML file (106 kB gzipped), the server bundle is
@@ -619,6 +627,7 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 | `collection` | A themed shortlist of sights across cities: optional `cities` (1-6, default all), `category` or `interest` (the dataset's sight categories and tags), `free` (only $0 entry) and `limit` (1-50, default 20), ranked must-see first then by city and sight name: id, name, city, country, category, a one-line why, entry price and mustSee, grouped by city in the text | Text only |
 | `rail_options` | How do I get from city A to city B by rail? Direct train links first, then one-change routes via a hub, fastest first: hours on the rails (direct services plus 45 min per change), distance in km, legs and notes; `from` and `to` are destinations or rail hubs, optional `limit` (1-10, default 5) caps the one-change routes. Same city and no route are plain messages (with what is reachable); the fastest 2+ change route is returned as `fastest`; an unknown city is an error with close matches | Text only |
 | `compare_destinations` | 2 to 4 destinations side by side: country, per-person-per-day cost at the budget, mid and luxury tiers (room shared by two), best months, sight count, top 3 sights (category and entry price) and tags, as a Markdown table plus a "Which fits what" summary: cheapest per day (mid tier), most sights, most best months, best months shared by all, shared tags and tags only one carries; duplicates kept once with a note, unknown destination is an error with close matches, fewer than 2 or more than 4 refused | Text only |
+| `walking_tour` | A walking loop over one city's sights: `city` (name, id or alias) and optional `hours` budget (0.25-12, default 3) for walking at 5 km/h plus each sight's typical visit time. Starts and ends at the city centre; each step takes the nearest unvisited sight whose leg out, visit time and walk back still fit; at most 8 sights. Per stop: id, name, category, visit hours, leg km and walking minutes; return leg and totals (distance, walking hours, visit hours, total hours); left-out sights with reason (time, cap); the text names what was left out | Text only |
 | `packing_list` | A packing list from the climate of the months a trip covers: clothing layers by temperature band, rain gear, sun protection and trip basics, each item with the figures behind it (takes the same arguments as `plan_trip`) | Text only |
 | `best_months` | Rank the months for a city or a trip, best first, from the monthly climate: average high (18-26°C is comfortable) and rainy days, scored 0-10 with the per-city figures behind each score; optional `months` (1-12) and `days` (default 7) | Text only |
 | `suggest_trip` | Where should I go? Ranks up to 5 destinations for a month (1-12 or a name) and optional `days` (1-21, default 7), total `budget` in USD, `travellers` (1-6, default 2), `region` (continent, area or country) and `interests`: score, best-month match, estimated mid-tier cost for the party, budget fit, top sights, one or two suggested cities and a reason | Globe with pins and destination cards, each with a Plan this trip button |
@@ -766,6 +775,26 @@ a name escaped) and a "Which fits what" summary: the cheapest per person per day
 and the tags only one destination carries. `structuredContent` is `{ kind:
 "compare-destinations", destinations, fits: { cheapestPerDay, mostSights, mostBestMonths,
 sharedBestMonths, sharedTags, uniqueTags }, notes? }`. It has no view.
+`walking_tour` builds a walking loop over one city's sights. It takes `city` (a name, id or alias,
+resolved like destinations; unknown is an error with close matches) and an optional `hours`
+budget (0.25 to 12, default 3) for the whole loop: starting and ending at the city centre (the
+dataset's `lat`/`lon`), it takes the nearest unvisited sight from the current point whose leg out,
+typical visit time (the sight's `durationHours`) and walk back to the centre still fit, until no
+sight fits or the cap of 8 stops is reached. Distances are straight-line (haversine) from the
+shipped coordinates at 5 km/h; every leg is reported in kilometres (to 0.01) and whole minutes,
+the return leg is reported too, and `totals` gives the sights, total distance, walking hours,
+visit hours and total hours (walking plus visits, never over the budget). Each stop is `{ id,
+name, category, visitHours, walkKm, walkMinutes }`; `leftOut` names every other sight with its
+reason (`time`, `limit` for the 8-sight cap, or `no-coordinates`). The text is a header
+(`Walking tour of Rome, Italy: 3 sights, 4.31 km on foot, 0.86 h walking + 2 h at sights = 2.86 h
+of a 3 h budget.`), `Start and end: Rome centre (41.9028, 12.4964).`, one numbered line per stop
+(`1. Trevi Fountain (rome-trevi-fountain), landmark, 0.5 h visit. 1.1 km, 13 min walk from Rome
+centre.`), the return leg, the left-out line, the distance note and the disclaimer.
+`structuredContent` is `{ city: { id, name, country }, hours, speedKmh, start, end, stops,
+returnLeg?, totals, leftOut, notes? }`. A city with no sights is an empty tour with a note; a
+budget too small for any sight is an empty tour whose note names the quickest round trip and the
+smallest budget that works, not an error. It has no view.
+
 `packing_list` takes the same arguments as `plan_trip` and plans the trip with the same engine,
 then reads the dataset's monthly climate for the months each city's days fall in (a stay that
 crosses into a new month is read for both). Clothing layers follow the average high — warm above

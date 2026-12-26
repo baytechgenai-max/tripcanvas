@@ -6,6 +6,20 @@ First version.
 
 ### Server
 
+- `walking_tour`: "a 3-hour walking tour of Rome". Takes `city` (a name, id or alias) and an
+  optional `hours` budget (0.25 to 12, default 3) for the whole loop. Starting and ending at the
+  city centre (the dataset's coordinates), it takes the nearest unvisited sight from the current
+  point whose straight-line leg at 5 km/h, typical visit time (`durationHours`) and walk back to
+  the centre still fit, until no sight fits or the 8-sight cap is reached. Each stop gives `id`,
+  `name`, `category`, `visitHours`, `walkKm` (to 0.01 km) and `walkMinutes`; the return leg,
+  `totals` (`sights`, `distanceKm`, `walkHours`, `visitHours`, `totalHours`, never over the
+  budget) and `leftOut` (every other sight with reason `time`, `limit` or `no-coordinates`) are
+  included, plus `start`/`end` (the city centre) and `speedKmh`. The text is a header, a
+  `Start and end:` line, one numbered line per stop with its leg, the return leg, the left-out
+  line, the distance note and the disclaimer. A city with no sights is an empty tour with a note;
+  a budget too small for any sight is an empty tour whose note names the quickest round trip and
+  the smallest budget that works; an unknown city is an error with close matches. Text only,
+  read-only and closed-world.
 - Optional live adapters, off by default: `--live weather,fx` (or `TRIPCANVAS_LIVE`) adds live
   weather (Open-Meteo: the forecast within 16 days, otherwise the same dates averaged over the last
   three years of records) and exchange rates (ECB reference rates via Frankfurter: every city's

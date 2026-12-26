@@ -7,7 +7,7 @@ explore destinations, look up a city, export to a calendar, a CSV spreadsheet, a
 list day trips by train, find a sight anywhere in the dataset, list the sights near a city,
 collect a themed shortlist of sights across cities, list the rail routes between two cities, build a packing list from the trip's climate, rank the best months to go, suggest where to go
 from a month and budget, fit a trip to a target budget, check a planned trip for problems,
-find the best order to visit 2 to 8 cities and break down a trip's budget, plus an
+find the best order to visit 2 to 8 cities, build a walking tour of one city and break down a trip's budget, plus an
 interactive globe view for hosts that support MCP Apps (plan, explore, suggest and compare results). So far the view has been tested in the official `AppBridge` in headless Chrome,
 not yet in a real chat host.
 
@@ -94,6 +94,7 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup`
 | `collection` | A themed shortlist of sights across cities: optional `cities` (1-6, default all), `category` or `interest` (the dataset's sight categories and tags), `free` (only $0 entry) and `limit` (1-50, default 20), ranked must-see first then by city and sight name: id, name, city, country, category, a one-line why, entry price and mustSee; grouped by city in the text |
 | `rail_options` | Rail routes between two cities: direct links first, then one-change routes via a hub, fastest first — hours on the rails (45 min per change), distance in km, legs and notes; `from` and `to` are destinations or rail hubs, `limit` (1-10, default 5) caps the one-change routes; same city and no route are plain messages, a multi-change fastest route is `fastest`, unknown cities are errors |
 | `compare_destinations` | 2 to 4 destinations side by side: country, per-person-per-day cost at the budget, mid and luxury tiers (room shared by two), best months, sight count, top 3 sights (category and entry price) and tags; a text table plus a "Which fits what" summary (cheapest per day at mid tier, most sights, most best months, best months shared by all, shared tags, tags only one carries); duplicates kept once with a note, unknown destination errors with close matches, fewer than 2 or more than 4 refused |
+| `walking_tour` | A walking loop over one city's sights: `city` (name, id or alias) and optional `hours` budget (0.25-12, default 3) for walking at 5 km/h plus each sight's typical visit time. Starts and ends at the city centre; each step takes the nearest unvisited sight whose leg out, visit time and walk back still fit; at most 8 sights. Per stop: id, name, category, visit hours, leg km and walking minutes; return leg and totals; left-out sights with reason (time, limit, no-coordinates) |
 | `packing_list` | A packing list from the climate of the months a trip covers: clothing layers by temperature band, rain gear, sun protection and trip basics, each item with the figures behind it; takes the same arguments as `plan_trip` |
 | `best_months` | Rank the months for 1 to 6 cities, best first, from the monthly climate: average high (18-26°C is comfortable) and rainy days, scored 0-10 with the per-city figures behind each score; optional `months` (1-12) and `days` (default 7) |
 | `suggest_trip` | Where should I go? Ranks up to 5 destinations for a month (1-12 or a name) and optional `days` (1-21, default 7), total `budget` in USD, `travellers` (1-6, default 2), `region` (continent, area or country) and `interests`: score, best-month match, estimated mid-tier cost for the party, budget fit, top sights, one or two suggested cities and a reason |
@@ -171,6 +172,17 @@ Markdown table one column per destination, then "Which fits what": cheapest per 
 only one destination carries. `structuredContent` is `{ kind: "compare-destinations",
 destinations, fits: { cheapestPerDay, mostSights, mostBestMonths, sharedBestMonths, sharedTags,
 uniqueTags }, notes? }`.
+`walking_tour` takes `city` (a name, id or alias; unknown is an error with close matches) and an
+optional `hours` budget (0.25 to 12, default 3) for the whole loop. Starting and ending at the
+city centre (the dataset's `lat`/`lon`), it adds the nearest unvisited sight from the current
+point whose leg out, typical visit time (`durationHours`) and walk back still fit, until none
+fits or the cap of 8 stops is reached. Distances are straight-line (haversine) from the shipped
+coordinates at 5 km/h; each stop is `{ id, name, category, visitHours, walkKm, walkMinutes }`,
+`returnLeg` is `{ walkKm, walkMinutes }`, `totals` is `{ sights, distanceKm, walkHours,
+visitHours, totalHours }` (never over the budget) and `leftOut` names every other sight with its
+reason (`time`, `limit` or `no-coordinates`). A city with no sights, or a budget too small for
+any sight, is an empty tour with a note, not an error; `structuredContent` is `{ city, hours,
+speedKmh, start, end, stops, returnLeg?, totals, leftOut, notes? }`. It has no view.
 `packing_list` takes the same arguments as `plan_trip`, plans the trip with the same engine and
 reads the dataset's monthly climate for the months each city's days fall in: clothing layers for
 the average highs (warm above 24°C, mild 14 to 24°C, cool 5 to 14°C, cold below 5°C), rain gear
