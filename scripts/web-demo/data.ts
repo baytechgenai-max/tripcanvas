@@ -11,7 +11,8 @@
 // about every city (how many, and the tags and categories they have); any other read of it is recorded
 // (needed()) and throws NeedData. in-page-server.ts loads what was recorded and runs the request again,
 // so an answer is only ever returned from a run that read real data for everything it needed.
-import type { Destination } from '../../backend/src/types.js';
+import phrasebook from '../../data/phrases.json';
+import type { Destination, PhrasebookData } from '../../backend/src/types.js';
 import { indexRows, unpackChunk, type PackedChunk, type PackedIndex } from './unpack.js';
 
 /** Thrown when the engine reads something of a city whose chunk is not loaded. */
@@ -174,6 +175,17 @@ export function setLenient(on: boolean): void {
 export function dataDir(): string {
   return 'bundled';
 }
+
+/** The phrasebook table (data/phrases.json) is small enough to ship inside host.js. */
+export function phrasebookData(): PhrasebookData {
+  return phrasebook as unknown as PhrasebookData;
+}
+
+export function phrasebookPath(): string {
+  return 'bundled';
+}
+
+export function resetPhrasebookCache(): void {}
 
 /** No file to read: the server falls back to its placeholder for resources/read, which the demo never asks for. */
 export function viewHtmlPath(): string | undefined {

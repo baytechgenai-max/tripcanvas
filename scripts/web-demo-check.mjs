@@ -61,8 +61,9 @@ const gz = (f) => gzipSync(readFileSync(join(dir, f))).length / 1024;
 // Round 37 added `fit_budget` to the server in host.js: host.js is 181.6 kB, so its own budget is
 // 194 kB and the first-load ceiling is 226 kB (219.2 kB). Round 38 added `check_trip`, `optimize_order`, `collection` and the
 // `html` export format: host.js is 190.8 kB (under 194 kB) and the first load is 228.3 kB, so the first-load ceiling is 232 kB.
-// Round 39 added `split_costs` to the server in host.js: host.js is 194.3 kB, so its own budget is 198 kB and the first-load ceiling is 236 kB (231.9 kB).
-const budgets = { 'host.js': 198, 'dataset-index.js': 30, 'view.html': 115, 'index.html': 6 };
+// Round 39 added `phrasebook`: its table data/phrases.json (20 kB gzipped) ships inside host.js, so host.js is
+// 211.9 kB (under 216 kB) and the first load is 249.4 kB, so the first-load ceiling is 254 kB.
+const budgets = { 'host.js': 216, 'dataset-index.js': 30, 'view.html': 115, 'index.html': 6 };
 const CHUNK_BUDGET = 16; // one country's chunk: the largest is ~11 kB (the USA, 9 cities); a country that outgrows this wants splitting
 const chunkFiles = readdirSync(join(dir, 'chunks')).filter((f) => f.endsWith('.js'));
 assert.ok(chunkFiles.length >= 10, `expected the data chunks in ${join(dir, 'chunks')}, found ${chunkFiles.length}`);
@@ -72,7 +73,7 @@ for (const f of chunkFiles) assert.ok(gz(`chunks/${f}`) <= CHUNK_BUDGET, `chunks
 const starterChunk = readFileSync(join(dir, 'index.html'), 'utf8').match(/<link rel="modulepreload" href="(chunks\/[^"?]+\.js)\?v=[0-9a-f]+">/)?.[1];
 assert.ok(starterChunk, "index.html should preload the starter trip's chunk");
 const firstLoad = gz('host.js') + gz('dataset-index.js') + gz(starterChunk);
-assert.ok(firstLoad <= 236, `first load (host.js + index + ${starterChunk}) is ${firstLoad.toFixed(1)} kB gzipped, over the 236 kB budget`);
+assert.ok(firstLoad <= 254, `first load (host.js + index + ${starterChunk}) is ${firstLoad.toFixed(1)} kB gzipped, over the 254 kB budget`);
 assert.equal(
   readFileSync(join(dir, 'view.html'), 'utf8'),
   readFileSync(join(root, 'frontend', 'dist', 'index.html'), 'utf8'),
@@ -158,6 +159,11 @@ try {
   await page.evaluate(() => window.host.ready);
   const tools = await page.evaluate(async () => (await window.HOST_SERVER.listTools()).tools.map((t) => t.name).sort());
   assert.deepEqual(tools, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'phrasebook', 'plan_trip', 'rail_options', 'split_costs', 'suggest_trip', 'walking_tour']);
+  // The phrasebook table rides inside host.js: the tool answers in the page with no extra request.
+  const phrases = await page.evaluate(() => window.HOST_CALL({ name: 'phrasebook', arguments: { destination: 'Kyoto' } }));
+  assert.equal(phrases.isError, undefined, JSON.stringify(phrases).slice(0, 200));
+  assert.equal(phrases.structuredContent.languages[0].code, 'ja');
+  assert.equal(phrases.structuredContent.languages[0].phrases.length, 13);
   assert.equal(datasetRequests, 1, 'the page should load dataset-index.js once, from its own folder');
   // Cloudflare Pages answers /view.html with a 308 to /view (its pretty URLs), so match either.
   const view = page.frames().find((f) => f.parentFrame() === page.mainFrame() && /\/view(\.html)?$/.test(new URL(f.url()).pathname));
