@@ -29,6 +29,15 @@ import {
   compareDestinationsSummary,
 } from './engine/comparedestinations.js';
 import { DAY_TRIP_DEFAULT_HOURS, DAY_TRIP_MAX_HOURS, dayTrips, dayTripsSummary } from './engine/daytrips.js';
+import {
+  DAY_EVENING_FROM,
+  DAY_NIGHTLIFE_FROM,
+  DAY_WALK_MAX_KM,
+  DAY_WALK_SPEED_KMH,
+  dayPlan,
+  dayPlanSummary,
+  type DayPlanParams,
+} from './engine/dayplan.js';
 import { EXPORT_FORMATS, type ExportFormat, exportTrip } from './engine/export.js';
 import { FIT_MAX_OPTIONS, fitBudget, fitBudgetSummary } from './engine/fit.js';
 import { FIND_SIGHT_QUERY_MAX, findSight, findSightSummary } from './engine/findsight.js';
@@ -376,6 +385,27 @@ const walkingTourInput = z.object({
     .describe(
       `Hours budget for the whole loop, ${WALK_MIN_HOURS} to ${WALK_MAX_HOURS} (default ${WALK_DEFAULT_HOURS}): walking at ${WALK_SPEED_KMH} km/h plus each sight's typical visit time from the dataset, including the walk back to the start.`,
     ),
+});
+
+const dayPlanInput = planInput.extend({
+  destinations: planInput.shape.destinations
+    .optional()
+    .describe(
+      'The trip to take the day from (same as plan_trip): names such as Rome, objects with a fixed number of days, or text like "Rome, Florence and Venice". Give with day. For one day in a single city, give city instead.',
+    ),
+  day: z
+    .number()
+    .int()
+    .min(1)
+    .max(MAX_DAYS)
+    .optional()
+    .describe('Which day of the planned trip to lay out hour by hour, 1 to N (default 1). With city, only 1 is allowed.'),
+  city: short()
+    .optional()
+    .describe('Plan one day in this city instead of a day of a trip: a name, id or alias such as Rome or florence. Give city or destinations, not both.'),
+  date: short()
+    .optional()
+    .describe('With city: the date of the day as YYYY-MM-DD, for example 2027-05-03. Its weekday decides which sights are closed. Omit to leave closing days unchecked.'),
 });
 
 const splitMoney = z
@@ -990,6 +1020,21 @@ export function createServer(options: ServerOptions = {}): McpServer {
     guarded((args: z.infer<typeof splitCostsInput>) => {
       const result = splitCosts(args);
       return { content: [{ type: 'text' as const, text: splitCostsSummary(result) }], structuredContent: asStructured(result) };
+    }),
+  );
+
+  server.registerTool(
+    'day_plan',
+    {
+      title: 'Day plan',
+      description:
+        `An hour-by-hour plan for ONE day: day N of a trip (give destinations and day, with any plan_trip arguments such as days, startDate, month, pace, interests, mustSee, avoid, travelMode, excludePois or order) or a single day in a city (give city, with optional date). The trip is planned with the planner's own engine and that day is laid out with the planner's timing rules: it starts at 09:00 (or when you are free after the arrival journey; a day trip starts when you get there and carries its leave-by time), morning sights first, an hour left around noon for lunch, and evening sights from ${DAY_EVENING_FROM}:00 (nightlife from ${DAY_NIGHTLIFE_FROM}:00). Each stop has arrive and depart times, category, entry price, the leg from the previous stop (straight-line km; under ${DAY_WALK_MAX_KM} km on foot at ${DAY_WALK_SPEED_KMH} km/h, otherwise transit at 10 min + 22 km/h; whole minutes) and an opening-hours note from the dataset (closed weekdays, fixed start time, best time of day). Lunch and dinner slots are taken from the planner's rules: the one-hour lunch gap before a noon sight, or a food or market stop at noon; a dinner hour just before the evening stop (the evening hold), or after the last stop. When the day is dated, sights usually closed on that weekday are dropped from the day and named under dropped with the weekday (a must-see closed on its only day included), and the next open sights from the same city fill the gaps; sights that would run past midnight are dropped too. Also carries the arrival leg, the day trip's leave-by note, walking km, sightseeing hours and entry fees. An unknown city, both or neither of city and destinations, a day outside the trip, or a day and days with city are clear errors. Only what the dataset supports: no opening hours beyond closed weekdays and fixed start times, no ticket availability, no seasonal closures.`,
+      inputSchema: dayPlanInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    guarded((args: z.infer<typeof dayPlanInput>) => {
+      const result = dayPlan(args as DayPlanParams);
+      return { content: [{ type: 'text' as const, text: dayPlanSummary(result) }], structuredContent: asStructured(result) };
     }),
   );
 

@@ -36,6 +36,8 @@ const examples = [
   { name: 'collection', arguments: { cities: ['Kyoto', 'Tokyo'], category: 'temple' }, lines: 14 },
   { name: 'rail_options', arguments: { from: 'London', to: 'Paris' }, lines: 5 },
   { name: 'compare_destinations', arguments: { destinations: ['Berlin', 'Tokyo', 'Porto'] }, lines: 17 },
+  { name: 'day_plan', arguments: { destinations: ['Rome'], days: 3, startDate: '2027-05-03', day: 2 }, lines: 16 },
+  { name: 'day_plan', arguments: { city: 'Florence', date: '2027-05-03' }, lines: 18 },
   { name: 'walking_tour', arguments: { city: 'Rome' }, lines: 9 },
   { name: 'split_costs', arguments: { total: 100, travellers: ['Ana', 'Ben', 'Cy'], paidBy: { Ana: 100 } }, lines: 8 },
   { name: 'phrasebook', arguments: { destination: 'Kyoto' }, lines: 16 },

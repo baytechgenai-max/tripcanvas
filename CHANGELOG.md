@@ -6,6 +6,23 @@ First version.
 
 ### Server
 
+- `day_plan`: an hour-by-hour plan for one day. Give `destinations` with `day` (1 to the trip's
+  length, default 1; any `plan_trip` argument such as `days`, `startDate`, `month`, `pace`,
+  `interests`, `mustSee`, `avoid`, `travelMode`, `excludePois` or `order` works) for a day of a
+  trip, or `city` (a name, id or alias) with optional `date` (YYYY-MM-DD) for one day in a city.
+  The trip is planned with the same engine and the day is timed with the planner's clock: 09:00
+  start (or when you are free after the arrival journey), morning sights first, a lunch hour
+  around noon, evening sights from 18:00 and nightlife from 20:00. Each stop has `arrive` and
+  `depart`, category, price, `leg` from the previous stop (straight-line; under 1.2 km on foot at
+  4.5 km/h, otherwise transit at 10 min + 22 km/h) and `hoursNote` (closed weekdays, fixed start,
+  best time of day); `meals` holds the lunch gap (or a food/market stop at noon) and the dinner
+  hour before the evening stop or after the last stop. With a date, sights usually closed that
+  weekday are dropped (`dropped`, reason `closed`) and the next open sights from the same city
+  fill the gaps; sights past midnight are dropped as `time`. Also carries the arrival leg, the day
+  trip's leave-by time, walking km, sightseeing hours and entry fees. `structuredContent` is
+  `{ kind: "day-plan", mode, city, day, totalDays, date?, weekday?, pace, title, startsAt, endsAt?,
+  stops, meals, walkKm, sightseeingHours, costUSD, travel?, returnTravel?, dayTrip?, dropped,
+  notes }` plus `dataQuality`. Text only, read-only and closed-world.
 - `walking_tour`: "a 3-hour walking tour of Rome". Takes `city` (a name, id or alias) and an
   optional `hours` budget (0.25 to 12, default 3) for the whole loop. Starting and ending at the
   city centre (the dataset's coordinates), it takes the nearest unvisited sight from the current

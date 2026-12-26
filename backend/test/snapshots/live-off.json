@@ -2295,6 +2295,221 @@
      "readOnlyHint": true,
      "openWorldHint": false
     }
+   },
+   {
+    "name": "day_plan",
+    "title": "Day plan",
+    "description": "An hour-by-hour plan for ONE day: day N of a trip (give destinations and day, with any plan_trip arguments such as days, startDate, month, pace, interests, mustSee, avoid, travelMode, excludePois or order) or a single day in a city (give city, with optional date). The trip is planned with the planner's own engine and that day is laid out with the planner's timing rules: it starts at 09:00 (or when you are free after the arrival journey; a day trip starts when you get there and carries its leave-by time), morning sights first, an hour left around noon for lunch, and evening sights from 18:00 (nightlife from 20:00). Each stop has arrive and depart times, category, entry price, the leg from the previous stop (straight-line km; under 1.2 km on foot at 4.5 km/h, otherwise transit at 10 min + 22 km/h; whole minutes) and an opening-hours note from the dataset (closed weekdays, fixed start time, best time of day). Lunch and dinner slots are taken from the planner's rules: the one-hour lunch gap before a noon sight, or a food or market stop at noon; a dinner hour just before the evening stop (the evening hold), or after the last stop. When the day is dated, sights usually closed on that weekday are dropped from the day and named under dropped with the weekday (a must-see closed on its only day included), and the next open sights from the same city fill the gaps; sights that would run past midnight are dropped too. Also carries the arrival leg, the day trip's leave-by note, walking km, sightseeing hours and entry fees. An unknown city, both or neither of city and destinations, a day outside the trip, or a day and days with city are clear errors. Only what the dataset supports: no opening hours beyond closed weekdays and fixed start times, no ticket availability, no seasonal closures.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "destinations": {
+       "description": "The trip to take the day from (same as plan_trip): names such as Rome, objects with a fixed number of days, or text like \"Rome, Florence and Venice\". Give with day. For one day in a single city, give city instead.",
+       "anyOf": [
+        {
+         "minItems": 1,
+         "maxItems": 12,
+         "type": "array",
+         "items": {
+          "anyOf": [
+           {
+            "type": "string",
+            "maxLength": 200
+           },
+           {
+            "type": "object",
+            "properties": {
+             "query": {
+              "type": "string",
+              "maxLength": 200
+             },
+             "days": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+             }
+            },
+            "required": [
+             "query"
+            ]
+           }
+          ]
+         }
+        },
+        {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 2000
+        }
+       ]
+      },
+      "days": {
+       "description": "Total trip length. Omit to use the ideal stay per city.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 60
+      },
+      "travellers": {
+       "description": "Party size the budget is priced for, a whole number from 1 to 6: a room is shared by two, food, local transport, activities and the journeys between cities are per person, and the three tiers are totals for the group. Same party as travelers; when both are given this one wins. Default 2.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 6
+      },
+      "travelers": {
+       "description": "Number of people, a whole number from 1 to 12. Default 2. travellers is the same party size (1-6) spelled the way the budget docs use; it wins when both are given.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 12
+      },
+      "style": {
+       "description": "Budget tier. Omit to let budgetUSD pick it, or default to mid.",
+       "type": "string",
+       "enum": [
+        "budget",
+        "mid",
+        "luxury"
+       ]
+      },
+      "budgetUSD": {
+       "description": "Total budget for the whole group in US dollars.",
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pace": {
+       "type": "string",
+       "enum": [
+        "relaxed",
+        "balanced",
+        "packed"
+       ]
+      },
+      "interests": {
+       "description": "For example food, history, nature, art, nightlife, as a list or as text. Everyday words such as temples, museums, beaches or kids are understood; anything that matches no sight is reported in the warnings.",
+       "anyOf": [
+        {
+         "maxItems": 40,
+         "type": "array",
+         "items": {
+          "type": "string",
+          "maxLength": 200
+         }
+        },
+        {
+         "type": "string",
+         "minLength": 0,
+         "maxLength": 2000
+        }
+       ]
+      },
+      "startDate": {
+       "description": "First day as YYYY-MM-DD.",
+       "type": "string",
+       "maxLength": 200
+      },
+      "month": {
+       "description": "Travel month 1-12 when no start date is known.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 12
+      },
+      "optimizeRoute": {
+       "description": "Reorder stops to cut backtracking. Default true; the first stop stays first.",
+       "type": "boolean"
+      },
+      "returnToStart": {
+       "description": "Return to where you started: after the last city, travel back to the first city. The return leg joins the inter-city travel (legs, the between-cities budget, CO2 and distance) and the last day as returnTravel, and shows in the text summary and the Markdown, HTML and calendar exports. A single-city trip has nothing to return from and says so. Default false.",
+       "type": "boolean"
+      },
+      "travelMode": {
+       "description": "How to travel between cities. \"train\" takes the train wherever one exists (most of Europe, Japan, Korea, China), even when a flight or, on a short hop, the drive would be quicker; the other stays on each leg as the alternative. Default auto.",
+       "type": "string",
+       "enum": [
+        "auto",
+        "train"
+       ]
+      },
+      "excludePois": {
+       "description": "Point-of-interest ids to leave out.",
+       "maxItems": 200,
+       "type": "array",
+       "items": {
+        "type": "string",
+        "maxLength": 200
+       }
+      },
+      "mustSee": {
+       "description": "Sights you must see, up to 12 names or ids such as \"Colosseum\" or \"rome-colosseum\". Accents and small typos are tolerated. Each one is scheduled in its city and flagged mustSee on its stop; a sight in a city the request did not name adds that city at the end of the trip and says so. A sight not in the dataset is an error naming it.",
+       "maxItems": 12,
+       "type": "array",
+       "items": {
+        "type": "string",
+        "maxLength": 200
+       }
+      },
+      "avoid": {
+       "description": "Things to leave out, up to 24 sight names or ids and/or city names such as \"Colosseum\", \"rome-colosseum\" or \"Porto\". Accents and small typos are tolerated. Avoided sights never appear in any day; an avoided city is left out of the trip and the plan says so; a city with every sight avoided is dropped too. Unknown text, or a sight that is both mustSee and avoid, is an error naming it.",
+       "maxItems": 24,
+       "type": "array",
+       "items": {
+        "type": "string",
+        "maxLength": 200
+       }
+      },
+      "order": {
+       "description": "Your own order of days and stops per city, as the TripCanvas view sends it when the user moves a day or a stop. Leave it out to let the planner order them; keep it from the trip's echoed request to keep the user's order. Times, travel and the budget are re-planned for the new order.",
+       "maxItems": 12,
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Destination id, as in the trip's cities."
+         },
+         "days": {
+          "maxItems": 60,
+          "type": "array",
+          "items": {
+           "maxItems": 24,
+           "type": "array",
+           "items": {
+            "type": "string",
+            "maxLength": 200
+           }
+          },
+          "description": "The city's days in order; each lists sight ids in visiting order."
+         }
+        },
+        "required": [
+         "city",
+         "days"
+        ]
+       }
+      },
+      "day": {
+       "description": "Which day of the planned trip to lay out hour by hour, 1 to N (default 1). With city, only 1 is allowed.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 60
+      },
+      "city": {
+       "description": "Plan one day in this city instead of a day of a trip: a name, id or alias such as Rome or florence. Give city or destinations, not both.",
+       "type": "string",
+       "maxLength": 200
+      },
+      "date": {
+       "description": "With city: the date of the day as YYYY-MM-DD, for example 2027-05-03. Its weekday decides which sights are closed. Omit to leave closing days unchecked.",
+       "type": "string",
+       "maxLength": 200
+      }
+     },
+     "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "annotations": {
+     "readOnlyHint": true,
+     "openWorldHint": false
+    }
    }
   ]
  },

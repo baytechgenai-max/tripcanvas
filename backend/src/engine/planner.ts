@@ -80,7 +80,7 @@ export interface PlanInput {
   returnToStart?: boolean;
 }
 
-const PACE: Record<Pace, { maxStops: number; hours: number }> = {
+export const PACE: Record<Pace, { maxStops: number; hours: number }> = {
   relaxed: { maxStops: 3, hours: 5.5 },
   balanced: { maxStops: 4, hours: 7.5 },
   packed: { maxStops: 6, hours: 9.5 },
@@ -125,12 +125,12 @@ function parseDate(s?: string): Date | undefined {
 const iso = (d: Date): string => d.toISOString().slice(0, 10);
 const addDays = (d: Date, n: number): Date => new Date(d.getTime() + n * 86_400_000);
 
-const hoursOf = (hhmm: string): number => {
+export const hoursOf = (hhmm: string): number => {
   const [h, m] = hhmm.split(':').map(Number);
   return h + m / 60;
 };
 
-function fmtTime(hours: number): string {
+export function fmtTime(hours: number): string {
   const mins = Math.round((hours * 60) / 5) * 5;
   const h = Math.floor(mins / 60) % 24;
   const m = mins % 60;
@@ -427,11 +427,11 @@ function preferTrain(leg: Leg): Leg {
 // ---------- day building ----------
 
 /** Time to get between two stops inside a city: walk if close, otherwise transit. */
-function hopHours(km: number): number {
+export function hopHours(km: number): number {
   return km < 1.2 ? km / 4.5 : 0.17 + km / 22;
 }
 
-function rankPois(dest: Destination, interests: string[], exclude: Set<string>): Poi[] {
+export function rankPois(dest: Destination, interests: string[], exclude: Set<string>): Poi[] {
   const n = dest.pois.length;
   return dest.pois
     .map((p, idx) => ({
@@ -551,7 +551,7 @@ function groupDays(
   return groups;
 }
 
-const WEEKDAYS = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
+export const WEEKDAYS = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
 
 /**
  * Reorder a city's days so sights do not land on a weekday they are closed. The arrival day stays
@@ -705,7 +705,7 @@ function trimForMustSee(seq: Poi[], startHour: number, must: ReadonlySet<string>
 const TIME_RANK = { morning: 0, any: 1, afternoon: 2, evening: 3 } as const;
 
 /** Morning sights first, evening last, nearest-neighbour inside each band. */
-function orderDay(group: Poi[]): Poi[] {
+export function orderDay(group: Poi[]): Poi[] {
   // Sights with a fixed pre-dawn start (sunrise treks) open the day.
   const early = group.filter((p) => p.startTime !== undefined && p.startTime < '09:00');
   const out: Poi[] = [...early];
@@ -734,7 +734,7 @@ function orderDay(group: Poi[]): Poi[] {
  * Put clock times on an ordered day. A stop that cannot finish by midnight without overlapping the
  * one before it is left out and returned in `dropped`, so the caller can say so.
  */
-function timeDay(ordered: Poi[], startHour: number, must: ReadonlySet<string> = new Set()): { stops: PlannedStop[]; walkKm: number; dropped: Poi[] } {
+export function timeDay(ordered: Poi[], startHour: number, must: ReadonlySet<string> = new Set()): { stops: PlannedStop[]; walkKm: number; dropped: Poi[] } {
   let t = startHour;
   let lunchDone = startHour >= 13.5;
   let walkKm = 0;
@@ -799,7 +799,7 @@ function timeDay(ordered: Poi[], startHour: number, must: ReadonlySet<string> = 
   return { stops, walkKm: round(walkKm, 1), dropped };
 }
 
-function dayTitle(stops: PlannedStop[], city: string): string {
+export function dayTitle(stops: Array<Pick<PlannedStop, 'name' | 'neighborhood'>>, city: string): string {
   if (!stops.length) return `Open day in ${city}`;
   const hoods = [...new Set(stops.map((s) => s.neighborhood).filter((h): h is string => Boolean(h)))];
   if (hoods.length === 1) return hoods[0];

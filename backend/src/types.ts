@@ -931,3 +931,108 @@ export interface PhrasebookResult {
   /** Resolution notes: a country name read as its best-covered city, a language missing from the table. */
   notes?: string[];
 }
+
+// ---------- day_plan ----------
+
+/** One leg between two consecutive stops of a day: on foot under 1.2 km, otherwise transit. */
+export interface DayLeg {
+  /** Name of the stop the leg leaves. */
+  from: string;
+  /** Name of the stop the leg arrives at. */
+  to: string;
+  fromId: string;
+  toId: string;
+  /** Straight-line kilometres (haversine), to 0.01 km. */
+  km: number;
+  mode: 'walk' | 'transit';
+  /** Whole minutes the planner's travel rule allows for this leg (at least 1). */
+  minutes: number;
+}
+
+/** One sight on a day plan, timed with the planner's own clock rules. */
+export interface DayPlanStop {
+  poiId: string;
+  name: string;
+  category: string;
+  /** Arrival time at the sight, HH:MM (the planner's stop start). */
+  arrive: string;
+  /** Departure time from the sight, HH:MM (the planner's stop end). */
+  depart: string;
+  durationHours: number;
+  costUSD: number;
+  slot: 'morning' | 'afternoon' | 'evening';
+  neighborhood?: string;
+  blurb: string;
+  mustSee?: boolean;
+  /** The leg from the previous stop, absent on the first stop. */
+  leg?: DayLeg;
+  /** Opening-hours note from the dataset: closed weekdays, fixed start time, best time of day. */
+  hoursNote?: string;
+  /** Set when a food or market stop at noon is the planner's lunch. */
+  meal?: 'lunch';
+}
+
+/** A lunch or dinner slot in a day plan. */
+export interface DayMealSlot {
+  meal: 'lunch' | 'dinner';
+  start: string;
+  end: string;
+  /** 'break': the planner leaves this hour free; 'stop': a food or market stop is the meal. */
+  kind: 'break' | 'stop';
+  stopId?: string;
+  minutes: number;
+  note: string;
+}
+
+/** A sight that was on the day but left out: closed that weekday, or running past midnight. */
+export interface DayDroppedSight {
+  poiId: string;
+  name: string;
+  reason: 'closed' | 'time';
+  message: string;
+  mustSee?: boolean;
+}
+
+/** A day trip's leave-by note, as plan_trip writes it. */
+export interface DayPlanExcursion {
+  /** Leave the city by this HH:MM time. */
+  leaveBy: string;
+  /** Hours each way at 50 km/h, to 0.1. */
+  hoursEachWay: number;
+  note: string;
+}
+
+export interface DayPlanResult {
+  kind: 'day-plan';
+  /** 'trip-day': day N of a planned trip; 'city-day': one day in a city. */
+  mode: 'trip-day' | 'city-day';
+  city: { id: string; name: string; country: string };
+  /** The day's number in the trip (1 for a city day). */
+  day: number;
+  /** Days in the whole trip (1 for a city day with no must-see elsewhere). */
+  totalDays: number;
+  date?: string;
+  /** Weekday name when the day is dated, e.g. Monday. */
+  weekday?: string;
+  pace: Pace;
+  title: string;
+  /** When the day's clock starts: 09:00, or when you are free after the arrival journey. */
+  startsAt: string;
+  /** When the last stop or meal slot ends; absent when nothing is planned. */
+  endsAt?: string;
+  stops: DayPlanStop[];
+  /** Lunch and dinner slots, in time order. */
+  meals: DayMealSlot[];
+  /** Kilometres walked between stops (legs at least 1.2 km count as transit). */
+  walkKm: number;
+  /** Sum of the stops' visit hours, to 2 decimals. */
+  sightseeingHours: number;
+  /** Paid entry fees for the day, per person. */
+  costUSD: number;
+  travel?: Leg;
+  returnTravel?: Leg;
+  dayTrip?: DayPlanExcursion;
+  /** Sights left out of the day: usually closed on the day's weekday, or past midnight. */
+  dropped: DayDroppedSight[];
+  notes: string[];
+}

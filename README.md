@@ -369,6 +369,13 @@ rest are estimates (see [About the data](#about-the-data)).
   the most sights, the most best months, the best months all of them share, shared tags and tags
   only one carries. Ids, names and aliases all resolve like `plan_trip`; a destination listed
   twice is kept once with a note, and an unknown one is an error with close matches.
+- **See one day hour by hour.** Ask "what does day 2 of my Rome trip look like?" or "plan my
+  Monday in Florence" and `day_plan` lays out a single day: each sight's arrival and departure
+  time, the walking or transit leg from the previous sight, an opening-hours note (closed
+  weekdays, fixed start time, best time of day), and the lunch and dinner slots the planner's
+  rules leave (an hour around noon; dinner before the evening sight or after the last stop). With
+  a date, sights usually closed that weekday are dropped from the day and named, and the next
+  open sights from the same city fill the gaps.
 - **Walk a city in the hours you have.** Ask "a 3-hour walking tour of Rome" and `walking_tour`
   starts and ends at the city centre and keeps adding the nearest unvisited sight whose walk out,
   typical visit time and walk back still fit the hours budget (default 3, 0.25 to 12). Every leg
@@ -636,6 +643,7 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 | `export_trip` | The itinerary as Markdown, a CSV spreadsheet (a header row and one row per stop: day, date, city, country, start and end time, sight id, name, category, mustSee; RFC 4180 quoting, CRLF), a self-contained printable HTML page (inline CSS, no scripts or external resources, every string escaped: title and dates, totals, per person and travel hours, the cost breakdown, each day's sights with times, categories and notes, tips and footer), an iCalendar file with one all-day event per day (the day's sights in the description), or a map file (KML, GPX 1.1 or GeoJSON) with a pin per stop and a route per day | Text only; also behind the view's buttons |
 | `compare_trips` | Two trips side by side: cities, days, all three budget tiers (total and per person), inter-city travel (mode and hours), sights, the must-see sights requested and first-city best months and climate, with a table of the differences (A minus B) | Side-by-side table with the differences highlighted (Classic, Timeline, Compact) |
 | `day_trips` | Day trips by train from one city: every covered city within `maxHours` one way (default 2, at most 6), fastest first, with one-way and round-trip hours, the change cities on the route and the top 5 sights | Text only |
+| `day_plan` | An hour-by-hour plan for one day: day `day` of a trip from `destinations` (same arguments as `plan_trip`, plus `day`, default 1) or one day in a `city` (with optional `date`). Stops with arrive and depart times, category, entry price, the leg from the previous stop (walk under 1.2 km at 4.5 km/h or transit at 10 min + 22 km/h), and an opening-hours note (closed weekdays, fixed start, best time); lunch and dinner slots from the planner's rules (a noon lunch hour or food stop; a dinner hour before the evening stop or after the last stop); sights usually closed that weekday are dropped and named, and open sights from the same city fill the gaps; also the arrival leg and a day trip's leave-by time | Text only |
 | `find_sight` | Find a sight anywhere in the dataset by name or id (case, accents and small typos ignored), optionally narrowed to one `city`: up to 20 matches with id, name, city and country; close suggestions when nothing matches | Text only |
 | `nearby_sights` | Sights of other covered cities within `radiusKm` straight-line kilometres of one city's centre (default 150, 1-1000), nearest first, up to `limit` (default 15, at most 50): id, name, city, country, distance in km and train hours where a rail link exists; the city's own sights are left out | Text only |
 | `collection` | A themed shortlist of sights across cities: optional `cities` (1-6, default all), `category` or `interest` (the dataset's sight categories and tags), `free` (only $0 entry) and `limit` (1-50, default 20), ranked must-see first then by city and sight name: id, name, city, country, category, a one-line why, entry price and mustSee, grouped by city in the text | Text only |
@@ -810,6 +818,31 @@ centre.`), the return leg, the left-out line, the distance note and the disclaim
 returnLeg?, totals, leftOut, notes? }`. A city with no sights is an empty tour with a note; a
 budget too small for any sight is an empty tour whose note names the quickest round trip and the
 smallest budget that works, not an error. It has no view.
+
+`day_plan` lays out one day hour by hour. Give `destinations` with `day` (1 to the trip's length,
+default 1; any `plan_trip` argument such as `days`, `startDate`, `pace`, `interests`, `mustSee`,
+`avoid`, `travelMode`, `excludePois` or `order` works) for a day of a planned trip, or `city` (a
+name, id or alias) with an optional `date` for one day in a city. The trip is planned with the
+same engine and that day is timed with the planner's own rules: it starts at 09:00 (or when you
+are free after an arrival journey), morning sights come first, an hour is left around noon for
+lunch, evening sights start no earlier than 18:00 (nightlife 20:00), and a day trip starts when
+you get there and carries its leave-by time. Each stop is `{ poiId, name, category, arrive,
+depart, durationHours, costUSD, slot, neighborhood?, blurb, mustSee?, leg?, hoursNote?, meal? }`:
+`leg` is `{ from, to, fromId, toId, km, mode, minutes }` (on foot under 1.2 km at 4.5 km/h,
+otherwise transit at 10 min + 22 km/h, straight-line), and `hoursNote` carries the dataset's closed
+weekdays, fixed start time and best time of day. `meals` holds the lunch and dinner slots: the
+one-hour lunch gap before a noon sight (or a food or market stop at noon, `kind: "stop"`) and a
+dinner hour before the evening stop (the evening hold) or after the last stop from 18:00. When the
+day is dated, sights usually closed on that weekday are dropped from the day and named under
+`dropped` (`reason: "closed"`, with the weekday; a must-see closed on its only day included), and
+the next open sights from the same city fill the gaps (each replacement noted); sights that would
+run past midnight are dropped too (`reason: "time"`). Without a date nothing is dropped and the
+notes say closing days were not checked. `structuredContent` is `{ kind: "day-plan", mode
+("trip-day" or "city-day"), city, day, totalDays, date?, weekday?, pace, title, startsAt, endsAt?,
+stops, meals, walkKm, sightseeingHours, costUSD, travel?, returnTravel?, dayTrip?, dropped,
+notes }` plus `dataQuality`. It has no view; only what the dataset supports is shown (no opening
+hours beyond closed weekdays and fixed start times, no ticket availability, no seasonal
+closures).
 
 `split_costs` divides a trip cost among travellers in integer cents. Give the cost as `total` (a
 number or text such as "$1,200.50", 0 to $10,000,000, at most two decimal places) or as

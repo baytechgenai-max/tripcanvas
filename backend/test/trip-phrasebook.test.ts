@@ -418,7 +418,7 @@ test('phrasebook cites no view, never guesses and leaves the other tools alone',
   try {
     const tools = (await client.listTools()).tools;
     assert.equal(tools.filter((t) => t.name === 'phrasebook').length, 1);
-    assert.equal(tools.length, 21);
+    assert.equal(tools.length, 22);
     for (const name of ['plan_trip', 'explore_destinations', 'suggest_trip', 'compare_trips', 'export_trip', 'collection']) {
       assert.ok(tools.find((t) => t.name === name), `${name} is still registered`);
     }

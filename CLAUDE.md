@@ -19,6 +19,7 @@ what the user changed back to the model.
   - `railoptions.ts` `rail_options`: rail routes between two cities — direct links first, then one-change routes via a hub, fastest first, from the shipped rail graph; multi-change fastest route and honest no-route notes.
   - `comparedestinations.ts` `compare_destinations`: 2 to 4 destinations side by side (cost per day by tier, best months, sight count, top sights, tags) with a which-fits-what summary.
   - `walk.ts` `walking_tour`: a walking loop over one city's sights within an hours budget (nearest fitting sight first, 5 km/h, return leg, totals, cap and left-out).
+  - `dayplan.ts` `day_plan`: an hour-by-hour plan for one day of a trip (day N, or a city and date): stop arrive/depart times, opening-hours notes, walk/transit legs, lunch and dinner slots, closed sights dropped and replaced.
   - `split.ts` `split_costs`: split a trip cost among travellers in integer cents, with custom weights, who paid, balances and settle-up transfers.
   - `phrasebook.ts` `phrasebook`: 13 essential phrases for a destination's main local language(s) from `data/phrases.json` (multi-language countries and honest gaps).
 - `backend/src/server.ts` tool registration and the `ui://tripcanvas/view.html` resource.

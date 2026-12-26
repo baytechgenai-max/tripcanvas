@@ -1,7 +1,7 @@
 # tripcanvas-mcp
 
 Plan trips on a live globe inside your AI chat. A travel MCP App built on
-[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): twenty-one tools plan an itinerary,
+[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): twenty-two tools plan an itinerary,
 explore destinations, look up a city, export to a calendar, a CSV spreadsheet, a printable HTML page or a map, compare two trips side by side,
 explore destinations, look up a city, export to a calendar, a CSV spreadsheet, a printable HTML page or a map, compare two trips side by side, compare 2 to 4 destinations side by side,
 list day trips by train, find a sight anywhere in the dataset, list the sights near a city,
@@ -92,6 +92,7 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup`
 | `export_trip` | Markdown, CSV (one row per stop), printable HTML page, iCalendar, KML, GPX or GeoJSON output |
 | `compare_trips` | Two `plan_trip` requests side by side: cities, days, the three budget tiers (total and per person), inter-city travel (mode and hours), sights, the must-see sights requested and first-city best months and climate, with a text table of the differences (A minus B); the view draws it as a side-by-side table |
 | `day_trips` | Day trips by train from one city within `maxHours` one way (default 2, at most 6), fastest first: one-way and round-trip hours, the change cities on the route and the top 5 sights of each city |
+| `day_plan` | An hour-by-hour plan for one day: day `day` of a trip from `destinations` (same arguments as `plan_trip`) or one day in a `city` (with optional `date`). Stops with arrive and depart times, the walk or transit leg from the previous stop (under 1.2 km at 4.5 km/h, otherwise 10 min + 22 km/h), and an opening-hours note (closed weekdays, fixed start, best time); lunch and dinner slots from the planner's rules; closed sights dropped and named, with open sights from the same city filling the gaps; arrival leg and day-trip leave-by time |
 | `find_sight` | Find a sight anywhere in the dataset by name or id (case, accents and small typos ignored), optionally narrowed to one `city`: up to 20 matches with id, name, city and country; close suggestions when nothing matches |
 | `nearby_sights` | Sights of other covered cities within `radiusKm` straight-line kilometres of one city's centre (default 150, 1-1000), nearest first, up to `limit` (default 15, at most 50): id, name, city, country, distance in km and train hours where a rail link exists; the city's own sights are left out |
 | `collection` | A themed shortlist of sights across cities: optional `cities` (1-6, default all), `category` or `interest` (the dataset's sight categories and tags), `free` (only $0 entry) and `limit` (1-50, default 20), ranked must-see first then by city and sight name: id, name, city, country, category, a one-line why, entry price and mustSee; grouped by city in the text |
@@ -187,6 +188,20 @@ Markdown table one column per destination, then "Which fits what": cheapest per 
 only one destination carries. `structuredContent` is `{ kind: "compare-destinations",
 destinations, fits: { cheapestPerDay, mostSights, mostBestMonths, sharedBestMonths, sharedTags,
 uniqueTags }, notes? }`.
+`day_plan` takes `destinations` with `day` (1 to the trip's length, default 1) for a day of a
+planned trip, or `city` (a name, id or alias) with optional `date` (YYYY-MM-DD) for one day in a
+city; the plan arguments of `plan_trip` are accepted. The day is planned with the same engine and
+laid out with the planner's timing rules: it starts at 09:00 (or when you are free after an
+arrival journey), morning sights first, a lunch hour around noon, evening sights from 18:00
+(nightlife 20:00). Each stop is `{ poiId, name, category, arrive, depart, durationHours,
+costUSD, slot, neighborhood?, blurb, mustSee?, leg?, hoursNote?, meal? }` with its `leg` from the
+previous stop and its `hoursNote`; `meals` holds the lunch and dinner slots. When the day is
+dated, sights usually closed that weekday are dropped (`dropped`, reason `closed`) and open sights
+from the same city fill the gaps; sights past midnight are dropped as `time`. Unknown cities, both
+or neither of `city` and `destinations`, a `day` outside the trip, and `days` or `day` above 1
+with `city` are errors. `structuredContent` is `{ kind: "day-plan", mode, city, day, totalDays,
+date?, weekday?, pace, title, startsAt, endsAt?, stops, meals, walkKm, sightseeingHours, costUSD,
+travel?, returnTravel?, dayTrip?, dropped, notes }`. It has no view.
 `walking_tour` takes `city` (a name, id or alias; unknown is an error with close matches) and an
 optional `hours` budget (0.25 to 12, default 3) for the whole loop. Starting and ending at the
 city centre (the dataset's `lat`/`lon`), it adds the nearest unvisited sight from the current
