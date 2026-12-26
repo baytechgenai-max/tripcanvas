@@ -62,6 +62,13 @@ import {
   railOptionsSummary,
 } from './engine/railoptions.js';
 import { dailyPerPerson, exploreDestinations, monthName, resolveDestination } from './engine/search.js';
+import {
+  SPLIT_MAX_CATEGORIES,
+  SPLIT_MAX_TRAVELLERS,
+  SPLIT_NAME_MAX,
+  splitCosts,
+  splitCostsSummary,
+} from './engine/split.js';
 import { SUGGEST_DEFAULT_DAYS, SUGGEST_DEFAULT_TRAVELLERS, SUGGEST_MAX_DAYS, SUGGEST_MAX_RESULTS, SUGGEST_MAX_TRAVELLERS, SUGGEST_MIN_DAYS, suggestTrip, suggestTripSummary } from './engine/suggest.js';
 import {
   WALK_DEFAULT_HOURS,
@@ -367,6 +374,53 @@ const walkingTourInput = z.object({
     .optional()
     .describe(
       `Hours budget for the whole loop, ${WALK_MIN_HOURS} to ${WALK_MAX_HOURS} (default ${WALK_DEFAULT_HOURS}): walking at ${WALK_SPEED_KMH} km/h plus each sight's typical visit time from the dataset, including the walk back to the start.`,
+    ),
+});
+
+const splitMoney = z
+  .union([z.number(), z.string().max(40, { error: 'at most 40 characters' })])
+  .describe('An amount in US dollars, such as 1200.50 (a string like "$1,200.50" also works); at most two decimal places.');
+
+const splitName = z.string().max(SPLIT_NAME_MAX, { error: `at most ${SPLIT_NAME_MAX} characters` });
+
+const splitTravellers = z
+  .union([
+    z.number().int().min(1).max(SPLIT_MAX_TRAVELLERS),
+    sized(list(splitName, SPLIT_MAX_TRAVELLERS).min(1), text(1)),
+  ])
+  .describe(
+    `The travellers, ${SPLIT_MAX_TRAVELLERS} at most: names as a list such as ["Ana", "Ben", "Cy"] or as text like "Ana, Ben and Cy", or a count such as 4 (numbered Traveller 1, Traveller 2, ...). Names must be different; case and spacing are ignored when matching shares and paidBy.`,
+  );
+
+const splitNameMap = z
+  .record(splitName, z.union([z.number(), z.string().max(40, { error: 'at most 40 characters' })]));
+
+const splitCostsInput = z.object({
+  total: splitMoney
+    .optional()
+    .describe('The cost to split, in US dollars, such as 1200 or "$1,200.50". Give total or categories, not both.'),
+  categories: list(
+    z.object({
+      name: splitName.optional().describe('What the money was for, such as Stay or Food; omitted means "Category 1", "Category 2", ...'),
+      amount: splitMoney,
+    }),
+    SPLIT_MAX_CATEGORIES,
+  )
+    .min(1)
+    .optional()
+    .describe(
+      `The cost broken into 1 to ${SPLIT_MAX_CATEGORIES} named parts, such as [{"name": "Stay", "amount": 600}, {"name": "Food", "amount": 300}]; their amounts are added up and split. Give categories or total, not both.`,
+    ),
+  travellers: splitTravellers,
+  shares: splitNameMap
+    .optional()
+    .describe(
+      'Custom shares (weights) by traveller name, such as {"Ana": 2, "Ben": 1} or {"Ana": 50, "Ben": 30, "Cy": 20}. Weights are 0 to 1000000 with at most six decimal places; a traveller not listed counts as 1 and weight 0 pays nothing.',
+    ),
+  paidBy: splitNameMap
+    .optional()
+    .describe(
+      "Who has already paid how much, by traveller name, in US dollars, such as {\"Ana\": 600, \"Ben\": 400}. Unlisted travellers paid 0. The amounts must add up to the total; omit paidBy to see only each traveller's share.",
     ),
 });
 
@@ -898,6 +952,21 @@ export function createServer(options: ServerOptions = {}): McpServer {
         content: [{ type: 'text' as const, text: walkingTourSummary(result) }],
         structuredContent: asStructured(result),
       };
+    }),
+  );
+
+  server.registerTool(
+    'split_costs',
+    {
+      title: 'Split costs among travellers',
+      description:
+        `Split a trip cost among travellers and work out who owes whom, down to the cent. Give the cost as total (one amount in US dollars) or as categories (1 to ${SPLIT_MAX_CATEGORIES} named amounts that are added up), and travellers as names (a list or text like "Ana, Ben and Cy") or a count (numbered Traveller 1, Traveller 2, ...; ${SPLIT_MAX_TRAVELLERS} at most). Optional shares sets custom weights by name: a traveller not listed counts as 1 and weight 0 pays nothing, so {"Ana": 2, "Ben": 1} is a 2:1 split. Optional paidBy says what each traveller has already paid (unlisted pay 0) and must add up to the total. Each traveller gets their share, what they paid and their balance (owes, is owed or settled); with paidBy the answer adds the settle-up transfers, largest debtor to largest creditor first (at most one transfer fewer than the travellers with a balance). All arithmetic is in integer cents, so the shares always add up to the total: leftover cents go to the largest fractional remainders, ties to the earlier traveller in the list. Equal amounts among 3 come out first traveller +1 cent. Amounts are given and shown in US dollars; structuredContent carries every figure in integer cents (shareCents, paidCents, balanceCents, transfers[].cents). Negative or sub-cent amounts, duplicate traveller names, weights all zero, and paidBy that does not add up to the total are clear errors.`,
+      inputSchema: splitCostsInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    guarded((args: z.infer<typeof splitCostsInput>) => {
+      const result = splitCosts(args);
+      return { content: [{ type: 'text' as const, text: splitCostsSummary(result) }], structuredContent: asStructured(result) };
     }),
   );
 

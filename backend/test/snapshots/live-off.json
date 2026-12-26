@@ -2045,26 +2045,124 @@
     }
    },
    {
-    "name": "walking_tour",
-    "title": "Walking tour",
-    "description": "Build a walking loop over one city's sights from the dataset's shipped coordinates. Takes a city (name, id or alias) and an optional hours budget (0.25 to 12, default 3). Starting and ending at the city centre, it repeats: from the current point, go to the nearest unvisited sight whose leg out, typical visit time (the sight's durationHours) and walk back still fit the budget. At most 8 sights; the rest are listed as left out (not enough time, or over the cap). Each stop gives the sight id, name, category, visit hours, and the straight-line kilometres and walking minutes (at 5 km/h) from the previous point; the return leg and totals (distance, walking hours, visit hours, total hours) are included. An unknown city is an error with close matches; a city with no sights or a budget too small for any sight is an empty tour with a note.",
+    "name": "split_costs",
+    "title": "Split costs among travellers",
+    "description": "Split a trip cost among travellers and work out who owes whom, down to the cent. Give the cost as total (one amount in US dollars) or as categories (1 to 20 named amounts that are added up), and travellers as names (a list or text like \"Ana, Ben and Cy\") or a count (numbered Traveller 1, Traveller 2, ...; 20 at most). Optional shares sets custom weights by name: a traveller not listed counts as 1 and weight 0 pays nothing, so {\"Ana\": 2, \"Ben\": 1} is a 2:1 split. Optional paidBy says what each traveller has already paid (unlisted pay 0) and must add up to the total. Each traveller gets their share, what they paid and their balance (owes, is owed or settled); with paidBy the answer adds the settle-up transfers, largest debtor to largest creditor first (at most one transfer fewer than the travellers with a balance). All arithmetic is in integer cents, so the shares always add up to the total: leftover cents go to the largest fractional remainders, ties to the earlier traveller in the list. Equal amounts among 3 come out first traveller +1 cent. Amounts are given and shown in US dollars; structuredContent carries every figure in integer cents (shareCents, paidCents, balanceCents, transfers[].cents). Negative or sub-cent amounts, duplicate traveller names, weights all zero, and paidBy that does not add up to the total are clear errors.",
     "inputSchema": {
      "type": "object",
      "properties": {
-      "city": {
-       "type": "string",
-       "maxLength": 200,
-       "description": "City to walk around, as a name, id or alias, for example Rome."
+      "total": {
+       "description": "The cost to split, in US dollars, such as 1200 or \"$1,200.50\". Give total or categories, not both.",
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "string",
+         "maxLength": 40
+        }
+       ]
       },
-      "hours": {
-       "description": "Hours budget for the whole loop, 0.25 to 12 (default 3): walking at 5 km/h plus each sight's typical visit time from the dataset, including the walk back to the start.",
-       "type": "number",
-       "minimum": 0.25,
-       "maximum": 12
+      "categories": {
+       "description": "The cost broken into 1 to 20 named parts, such as [{\"name\": \"Stay\", \"amount\": 600}, {\"name\": \"Food\", \"amount\": 300}]; their amounts are added up and split. Give categories or total, not both.",
+       "minItems": 1,
+       "maxItems": 20,
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "description": "What the money was for, such as Stay or Food; omitted means \"Category 1\", \"Category 2\", ...",
+          "type": "string",
+          "maxLength": 60
+         },
+         "amount": {
+          "anyOf": [
+           {
+            "type": "number"
+           },
+           {
+            "type": "string",
+            "maxLength": 40
+           }
+          ],
+          "description": "An amount in US dollars, such as 1200.50 (a string like \"$1,200.50\" also works); at most two decimal places."
+         }
+        },
+        "required": [
+         "amount"
+        ]
+       }
+      },
+      "travellers": {
+       "anyOf": [
+        {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 20
+        },
+        {
+         "anyOf": [
+          {
+           "minItems": 1,
+           "maxItems": 20,
+           "type": "array",
+           "items": {
+            "type": "string",
+            "maxLength": 60
+           }
+          },
+          {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 2000
+          }
+         ]
+        }
+       ],
+       "description": "The travellers, 20 at most: names as a list such as [\"Ana\", \"Ben\", \"Cy\"] or as text like \"Ana, Ben and Cy\", or a count such as 4 (numbered Traveller 1, Traveller 2, ...). Names must be different; case and spacing are ignored when matching shares and paidBy."
+      },
+      "shares": {
+       "description": "Custom shares (weights) by traveller name, such as {\"Ana\": 2, \"Ben\": 1} or {\"Ana\": 50, \"Ben\": 30, \"Cy\": 20}. Weights are 0 to 1000000 with at most six decimal places; a traveller not listed counts as 1 and weight 0 pays nothing.",
+       "type": "object",
+       "propertyNames": {
+        "type": "string",
+        "maxLength": 60
+       },
+       "additionalProperties": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "string",
+          "maxLength": 40
+         }
+        ]
+       }
+      },
+      "paidBy": {
+       "description": "Who has already paid how much, by traveller name, in US dollars, such as {\"Ana\": 600, \"Ben\": 400}. Unlisted travellers paid 0. The amounts must add up to the total; omit paidBy to see only each traveller's share.",
+       "type": "object",
+       "propertyNames": {
+        "type": "string",
+        "maxLength": 60
+       },
+       "additionalProperties": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "string",
+          "maxLength": 40
+         }
+        ]
+       }
       }
      },
      "required": [
-      "city"
+      "travellers"
      ],
      "$schema": "https://json-schema.org/draft/2020-12/schema"
     },

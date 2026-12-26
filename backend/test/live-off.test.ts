@@ -45,6 +45,7 @@
 // Refreshed for round 39: rail_options was added to the tools list. No recorded answer changed.
 // Refreshed for round 39: compare_destinations was added to the tools list; no recorded answer changed.
 // Refreshed for round 39: walking_tour was added to the tools list. No recorded answer changed.
+// Refreshed for round 39: split_costs was added to the tools list. No recorded answer changed.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

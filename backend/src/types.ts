@@ -818,3 +818,46 @@ export interface WalkingTourResult {
   leftOut: WalkingTourLeftOut[];
   notes?: string[];
 }
+
+// ---------- split_costs ----------
+
+export interface SplitPerson {
+  name: string;
+  /** The traveller's weight against the others: 1 unless `shares` gave another. */
+  weight: number;
+  /** Their share of the total, in integer cents. */
+  shareCents: number;
+  /** What they have paid so far, in integer cents (0 without `paidBy`). */
+  paidCents: number;
+  /** paidCents minus shareCents: negative means owes, positive means is owed, 0 is settled. */
+  balanceCents: number;
+  status: 'owes' | 'owed' | 'settled';
+}
+
+export interface SplitCategory {
+  name: string;
+  cents: number;
+}
+
+export interface SplitTransfer {
+  /** Who pays. */
+  from: string;
+  /** Who receives. */
+  to: string;
+  cents: number;
+}
+
+export interface SplitCostsResult {
+  /** The total split, in integer cents (the sum of `categories` when given). */
+  totalCents: number;
+  totalUSD: number;
+  /** The per-category amounts in the order given; absent when a single total was split. */
+  categories?: SplitCategory[];
+  /** One entry per traveller, in the order given. */
+  travellers: SplitPerson[];
+  /** Whether `paidBy` was given: without it nobody has paid and there is nothing to settle. */
+  paymentsRecorded: boolean;
+  /** Settle-up transfers, largest debtor to largest creditor first; empty without `paidBy`. */
+  transfers: SplitTransfer[];
+  notes?: string[];
+}
