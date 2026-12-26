@@ -2,7 +2,7 @@
 // Checks the static web demo (scripts/build-web-demo.mjs) the way a visitor gets it:
 //   1. the leak scan (no local paths, secrets, source maps or personal identifiers) and size budgets;
 //   2. the folder served as static files with its own _headers (so the CSP is enforced), opened in
-//      headless Chrome: the MCP server in the page lists its thirteen tools, the starter trip renders in
+//      headless Chrome: the MCP server in the page lists its fourteen tools, the starter trip renders in
 //      the real view, the presets, Explore, Suggest (cards, a card's plan button and a refused call)
 //      and a typed trip work, a switch inside the view re-plans
 //      through the in-page server and updates the model's context, and nothing at all is fetched
@@ -57,7 +57,8 @@ const gz = (f) => gzipSync(readFileSync(join(dir, f))).length / 1024;
 // 215 kB (first load about 213 kB). Round 36 added `suggest_trip` to the server in host.js:
 // host.js is 182.7 kB, so its own budget is 188 kB and the first-load ceiling is 220 kB (216.6 kB).
 // Round 37 added `fit_budget` to the server in host.js: host.js is 181.6 kB, so its own budget is
-// 194 kB and the first-load ceiling is 226 kB (219.2 kB).
+// 194 kB and the first-load ceiling is 226 kB (219.2 kB). Round 38 added `check_trip`: host.js is
+// 183.5 kB of 194 and the first load 221.1 kB of 226, so the budgets stay.
 const budgets = { 'host.js': 194, 'dataset-index.js': 30, 'view.html': 115, 'index.html': 6 };
 const CHUNK_BUDGET = 16; // one country's chunk: the largest is ~11 kB (the USA, 9 cities); a country that outgrows this wants splitting
 const chunkFiles = readdirSync(join(dir, 'chunks')).filter((f) => f.endsWith('.js'));
@@ -153,7 +154,7 @@ try {
   await page.waitForFunction(() => window.host && window.HOST_SERVER);
   await page.evaluate(() => window.host.ready);
   const tools = await page.evaluate(async () => (await window.HOST_SERVER.listTools()).tools.map((t) => t.name).sort());
-  assert.deepEqual(tools, ['best_months', 'budget_breakdown', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'packing_list', 'plan_trip', 'suggest_trip']);
+  assert.deepEqual(tools, ['best_months', 'budget_breakdown', 'check_trip', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'packing_list', 'plan_trip', 'suggest_trip']);
   assert.equal(datasetRequests, 1, 'the page should load dataset-index.js once, from its own folder');
   // Cloudflare Pages answers /view.html with a 308 to /view (its pretty URLs), so match either.
   const view = page.frames().find((f) => f.parentFrame() === page.mainFrame() && /\/view(\.html)?$/.test(new URL(f.url()).pathname));

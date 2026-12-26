@@ -1,11 +1,11 @@
 # tripcanvas-mcp
 
 Plan trips on a live globe inside your AI chat. A travel MCP App built on
-[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): thirteen tools plan an itinerary,
+[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): fourteen tools plan an itinerary,
 explore destinations, look up a city, export to a calendar, a CSV spreadsheet or a map, compare two trips side by side,
 list day trips by train, find a sight anywhere in the dataset, list the sights near a city,
 build a packing list from the trip's climate, rank the best months to go, suggest where to go
-from a month and budget, fit a trip to a target budget and break down a trip's budget, plus an
+from a month and budget, fit a trip to a target budget, check a planned trip for problems and break down a trip's budget, plus an
 interactive globe view for hosts that support MCP Apps (plan, explore and suggest results). So far the view has been tested in the official `AppBridge` in headless Chrome,
 not yet in a real chat host.
 
@@ -87,6 +87,7 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup`
 | `best_months` | Rank the months for 1 to 6 cities, best first, from the monthly climate: average high (18-26°C is comfortable) and rainy days, scored 0-10 with the per-city figures behind each score; optional `months` (1-12) and `days` (default 7) |
 | `suggest_trip` | Where should I go? Ranks up to 5 destinations for a month (1-12 or a name) and optional `days` (1-21, default 7), total `budget` in USD, `travellers` (1-6, default 2), `region` (continent, area or country) and `interests`: score, best-month match, estimated mid-tier cost for the party, budget fit, top sights, one or two suggested cities and a reason |
 | `fit_budget` | Can I do this trip for $X? Plans the trip at the balanced tier and compares the whole-party total with a required `budgetUSD`: headroom when it fits, or the gap and up to 5 options that close it (budget tier, budget tier one day shorter, balanced tier one day shorter at a time, balanced tier without the priciest optional sights), each with its new total, whether it fits and the saving; takes the trip arguments of `plan_trip` |
+| `check_trip` | Does this plan actually work? Plans the trip with the same arguments as `plan_trip` and checks it: `too-packed`, `early-start`, `late-end`, `closed-sight` (with a start date), `empty-day`, `travel-heavy`, `duplicate-sight`, `must-see-unplaced` and `over-budget`, each with severity (warning or info), code and a message; `ok` is true with no warnings |
 | `budget_breakdown` | Where the money goes for a trip: the five budget categories with amount and % of the total (largest first), the total per person and per person per day, the per-city totals and the other two tiers; takes the same arguments as `plan_trip` plus an optional `tier` (`budget`, `mid` or `luxury`) |
 
 `compare_trips` takes `a` and `b`, both `plan_trip` requests, and returns the same numbers
@@ -163,6 +164,19 @@ is not offered (the dataset has no month-by-month prices) and a note says so.
 `structuredContent` is `{ kind, target, total, perPerson, gap, perPersonGap, headroom,
 perPersonHeadroom, fits, travellers, days, cities, options }`; invalid budgets and unknown cities
 are clear errors.
+`check_trip` takes the same arguments as `plan_trip` (including `budgetUSD`), plans the trip with
+`planTrip` and checks the plan against the data the planner already reads. Each issue has a
+`severity` (`warning` or `info`), a `code`, a short `message` naming the day or sight, and where it
+applies `day` and `sight`: `too-packed` (over 10 h of sightseeing, over 8 h at a relaxed pace),
+`early-start` (before 07:00) and `late-end` (after 22:00), `closed-sight` (a sight closed on its
+scheduled weekday, checked when a `startDate` is given), `empty-day`, `travel-heavy` (over 6 h of
+inter-city travel on one day), `duplicate-sight`, `must-see-unplaced` and `over-budget` (the
+total over `budgetUSD` when given). Only what the data supports is checked: opening hours beyond
+the closed weekdays, ticket availability, seasonal closures and day-trip driving hours are not in
+the dataset. The text starts with the one-line summary (`0 warnings, 0 info — the plan works.`)
+and lists the issues grouped by day; `structuredContent` is `{ kind, ok, counts: { warnings,
+info, total }, issues }` and `ok` is true when there are no warnings. A clean trip is `ok: true`
+with no issues; unknown cities and bad input are errors as for `plan_trip`.
 `budget_breakdown` takes the same arguments as `plan_trip` plus an optional `tier` (`budget`,
 `mid` or `luxury`; omit it for the tier `plan_trip` would pick), plans the trip with the same
 engine and reads its budget. It returns the total, `perPerson` and `perPersonPerDay`, the five

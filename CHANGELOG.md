@@ -17,6 +17,26 @@ First version.
   before (snapshot tests) and no fetch happens. `npm run live:probe -- --yes` is the only real call,
   never in CI.
 - Tools: `plan_trip`, `explore_destinations`, `get_destination`, `export_trip` (Markdown, CSV with one row per stop — day, date, city, country, start and end time, sight id, name, category, mustSee; RFC 4180 quoting and CRLF, blank date without a start date, a trip with no stops refused with a message — iCalendar with one all-day event per day, and the map formats KML 2.2, GPX 1.1 and GeoJSON, RFC 7946: a numbered pin per stop, a route line per day, city centres, dataset coordinates; open them in Excel, Google Sheets or Numbers, Google My Maps, Google Earth, Organic Maps, Maps.me, OsmAnd or a GIS tool).
+- `check_trip`: "does this plan actually work?" Takes the same arguments as `plan_trip`
+  (`destinations`, `days`, `startDate`, `month`, `pace`, `travellers`, `interests`, `mustSee`,
+  `avoid`, `returnToStart` and the rest, including `budgetUSD`), plans the trip with `planTrip`
+  and checks the plan for the problems a traveller should know before booking. Each issue has
+  `severity` (`warning` or `info`), `code`, a short `message` naming the day or sight, and where
+  it applies `day` and `sight`: `too-packed` (warning; more than 10 h of sightseeing in a day, or
+  more than 8 h at a relaxed pace), `early-start` and `late-end` (info; first stop before 07:00,
+  last stop after 22:00), `closed-sight` (warning; a sight usually closed on its scheduled
+  weekday, from the dataset's closure days, checked when a `startDate` is given), `empty-day`
+  (info; a day with no sights), `travel-heavy` (warning; more than 6 h of inter-city travel in
+  one day), `duplicate-sight` (warning; the same sight twice), `must-see-unplaced` (warning; a
+  `mustSee` the planner could not place) and `over-budget` (warning; the total over `budgetUSD`
+  when given). The plain text starts with the one-line summary (`0 warnings, 0 info — the plan
+  works.`; `N warning(s), M info — fix these before booking.` otherwise) and lists the issues
+  grouped by day, then a `Trip` group; `structuredContent` is `{ kind, ok, counts: { warnings,
+  info, total }, issues }` plus `dataQuality`, with `ok` true when there are no warnings. A
+  clean trip returns `ok: true` with no issues; unknown cities and bad input are errors as for
+  `plan_trip`. Only what the dataset supports is checked: there are no opening hours beyond the
+  closed weekdays, no ticket availability, no seasonal closures and no day-trip driving hours.
+  Text only, read-only and closed-world.
 - `fit_budget`: "can I do this trip for $X, and what would it take?" Takes the trip arguments of
   `plan_trip` (`destinations`, `days`, `travellers`, `pace`, `interests`, `mustSee`, `avoid`,
   `returnToStart`, `startDate`, `month`) plus a required `budgetUSD`, the target total for the

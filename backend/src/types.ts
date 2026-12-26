@@ -452,3 +452,44 @@ export interface FitBudgetResult {
   options: FitBudgetOption[];
   notes?: string[];
 }
+
+// ---------- check_trip ----------
+
+export type CheckSeverity = 'warning' | 'info';
+/** What a check found: too-packed, early-start, late-end, closed-sight, empty-day, travel-heavy, duplicate-sight, must-see-unplaced or over-budget. */
+export type CheckCode =
+  | 'too-packed'
+  | 'early-start'
+  | 'late-end'
+  | 'closed-sight'
+  | 'empty-day'
+  | 'travel-heavy'
+  | 'duplicate-sight'
+  | 'must-see-unplaced'
+  | 'over-budget';
+
+export interface CheckIssue {
+  severity: CheckSeverity;
+  code: CheckCode;
+  /** Short sentence naming the day or sight (or the budget). */
+  message: string;
+  /** The day number the issue is about; absent for an issue about the whole trip (budget, an unplaced must-see). */
+  day?: number;
+  /** The sight the issue is about, when it is about one. */
+  sight?: string;
+}
+
+export interface CheckCounts {
+  warnings: number;
+  info: number;
+  total: number;
+}
+
+export interface CheckTripResult {
+  kind: 'check';
+  /** True when there are no warnings (info issues do not fail the plan). */
+  ok: boolean;
+  counts: CheckCounts;
+  /** In the order the text prints them: by day, then the whole-trip issues. */
+  issues: CheckIssue[];
+}

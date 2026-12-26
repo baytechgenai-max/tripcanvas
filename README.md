@@ -292,6 +292,18 @@ rest are estimates (see [About the data](#about-the-data)).
   days dropped from the longest city one at a time; and the balanced tier with the most expensive
   optional paid sights left out until it fits or none are left. A cheaper month is not offered:
   the dataset has no month-by-month prices.
+- **Check the plan before you book.** Ask "does this plan actually work?" and `check_trip` plans
+  the trip with the same arguments as `plan_trip` and reads the result for what a traveller
+  should know before booking. Each issue has a severity (warning or info) and a short message
+  naming the day or sight: a day with more than 10 hours of sightseeing (more than 8 at a relaxed
+  pace), a day that starts before 07:00 or ends after 22:00, a sight usually closed on its
+  scheduled weekday (when a start date is given), a day with no sights at all, more than 6 hours
+  of inter-city travel in one day, the same sight twice, a `mustSee` the planner could not place,
+  and a total over `budgetUSD` when one is given. The plain text lists the issues by day with a
+  one-line summary first ("0 warnings, 0 info — the plan works."); `structuredContent` is
+  `{ kind, ok, counts, issues }`, and `ok` is true when there are no warnings. Only what the dataset
+  supports is checked: there are no opening hours beyond the closed weekdays, no ticket
+  availability, no seasonal closures and no day-trip driving hours.
 - **See where the money goes.** Ask "where does the budget go for Tokyo and Kyoto in April?"
   and `budget_breakdown` plans the trip with the same engine and lays out its budget: the five
   categories (stay, food, local transport, activities, between-cities travel) with their amount
@@ -564,6 +576,7 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 | `best_months` | Rank the months for a city or a trip, best first, from the monthly climate: average high (18-26°C is comfortable) and rainy days, scored 0-10 with the per-city figures behind each score; optional `months` (1-12) and `days` (default 7) | Text only |
 | `suggest_trip` | Where should I go? Ranks up to 5 destinations for a month (1-12 or a name) and optional `days` (1-21, default 7), total `budget` in USD, `travellers` (1-6, default 2), `region` (continent, area or country) and `interests`: score, best-month match, estimated mid-tier cost for the party, budget fit, top sights, one or two suggested cities and a reason | Globe with pins and destination cards, each with a Plan this trip button |
 | `fit_budget` | Can I do this trip for $X? Plans the trip at the balanced tier and compares the total for the whole party with a required `budgetUSD`: headroom when it fits, or the gap and up to 5 options that close it (budget tier, budget tier one day shorter, balanced tier one day shorter at a time, balanced tier without the priciest optional sights), each with its new total, whether it fits and the saving (takes the trip arguments of `plan_trip`) | Text only |
+| `check_trip` | Does this plan actually work? Plans the trip with the same arguments as `plan_trip` and checks it: `too-packed` (over 10 h of sightseeing, over 8 h at a relaxed pace), `early-start` (before 07:00) and `late-end` (after 22:00), `closed-sight` (closed on its scheduled weekday, with a start date), `empty-day`, `travel-heavy` (over 6 h of inter-city travel in a day), `duplicate-sight`, `must-see-unplaced` and `over-budget` (over `budgetUSD` when given), each with a severity (warning or info) and a message; `ok` is true with no warnings | Text only |
 | `budget_breakdown` | Where the money goes for a trip: the five budget categories with amount and % of the total (largest first), the total per person and per person per day, the per-city totals and the other two tiers (takes the same arguments as `plan_trip`, plus an optional `tier`) | Text only |
 
 Every tool also returns a plain-text summary, so hosts without MCP Apps support still get a useful
@@ -720,6 +733,39 @@ kept). A cheaper month is not offered because the dataset has no month-by-month 
 says so. `structuredContent` is `{ kind, target, total, perPerson, gap, perPersonGap, headroom,
 perPersonHeadroom, fits, travellers, days, cities: [{ id, name, days }], options }` (plus `notes`
 when over budget). Invalid budgets and unknown cities are clear errors. It has no view.
+
+`check_trip` answers "does this plan actually work?" It takes the same arguments as `plan_trip`
+(`destinations`, `days`, `startDate`, `month`, `pace`, `travellers`, `interests`, `mustSee`,
+`avoid`, `budgetUSD` and the rest), plans the trip with `planTrip` and checks that plan against
+the data the planner already reads. Every issue carries `severity` (`warning` or `info`), `code`,
+a short `message` naming the day or sight, and where it applies `day` and `sight`:
+
+- `too-packed` (warning): a day whose sightseeing (the sum of its stop durations) is more than
+  10 hours, or more than 8 hours at a relaxed pace — too packed for the pace.
+- `early-start` (info) and `late-end` (info): a day whose first stop starts before 07:00, or whose
+  last stop ends after 22:00.
+- `closed-sight` (warning): a sight usually closed on the weekday it is planned, from the
+  dataset's closure days. Only checked when a `startDate` is given; the planner moves sights off
+  closed days where it can, so this fires when it could not (or a custom `order` kept it there).
+- `empty-day` (info): a day with no sights at all (a travel day or an open day).
+- `travel-heavy` (warning): more than 6 hours of inter-city travel on one day (the arrival leg
+  plus a return leg when both fall on that day).
+- `duplicate-sight` (warning): the same sight on two days, or twice on one day.
+- `must-see-unplaced` (warning): a `mustSee` the planner resolved but could not place on any day
+  (the same fact its own warnings report).
+- `over-budget` (warning): when `budgetUSD` is given and the planned total is over it (planned
+  as for `plan_trip`: with no `style`, the planner picks the best tier that fits, so this fires
+  when even the cheapest tier is over, or when the `style` asked for is over).
+
+Only what the existing data supports is checked: opening hours beyond the closed weekdays, ticket
+availability, seasonal closures, crowds and day-trip driving hours are not in the dataset and are
+not checked. The plain text starts with the one-line summary (`0 warnings, 0 info — the plan
+works.` when there are no warnings, or `1 warning, 1 info — fix these before booking.`), then
+lists the issues grouped by day and a `Trip` group for the whole-trip ones, then the data note.
+`structuredContent` is `{ kind, ok, counts: { warnings, info, total }, issues: [{ severity,
+code, message, day?, sight? }] }`, with `ok` true when there are no warnings (`info` issues do not
+fail the plan). A clean trip returns `ok: true`, an empty `issues` list and `counts` all zero.
+Unknown cities and bad input are errors as for `plan_trip`. It has no view.
 
 ## How planning works
 

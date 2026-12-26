@@ -61,12 +61,12 @@ try {
   const { tools } = await request('tools/list', {});
   const names = tools.map((t) => t.name).sort();
   console.log(`tools: ${names.join(', ')}`);
-  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'packing_list', 'plan_trip', 'suggest_trip']);
+  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'check_trip', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'packing_list', 'plan_trip', 'suggest_trip']);
   for (const name of ['plan_trip', 'explore_destinations', 'suggest_trip']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool._meta?.ui?.resourceUri, VIEW, `${name} must point at the view`);
   }
-  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months', 'budget_breakdown', 'nearby_sights', 'suggest_trip', 'fit_budget']) {
+  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months', 'budget_breakdown', 'nearby_sights', 'suggest_trip', 'fit_budget', 'check_trip']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool.inputSchema?.type, 'object');
     assert.equal(tool.annotations?.readOnlyHint, true, `${name} should be read-only`);
@@ -226,6 +226,21 @@ try {
   assert.equal(badFit.isError, true, 'a zero budget should be a tool error');
   assert.match(badFit.content[0].text, /^budgetUSD must be a positive number/);
   console.log(`fit_budget: $${fit.structuredContent.total} vs $${fit.structuredContent.target}, ${fit.structuredContent.options.length} options, ${fit.structuredContent.options.filter((o) => o.fits).length} fit`);
+  const check = await request('tools/call', { name: 'check_trip', arguments: { destinations: ['Beijing'], days: 3, startDate: '2026-03-02', pace: 'packed' } });
+  assert.ok(!check.isError, check.content?.[0]?.text);
+  assert.equal(check.structuredContent.kind, 'check');
+  assert.equal(check.structuredContent.ok, false);
+  assert.ok(check.structuredContent.issues.some((i) => i.code === 'too-packed' && i.severity === 'warning'));
+  assert.equal(check.content[0].text.split('\n')[0], `${check.structuredContent.counts.warnings} warning, ${check.structuredContent.counts.info} info — fix these before booking.`);
+  const cleanCheck = await request('tools/call', { name: 'check_trip', arguments: { destinations: ['Rome'], days: 3, startDate: '2026-03-02' } });
+  assert.ok(!cleanCheck.isError, cleanCheck.content?.[0]?.text);
+  assert.equal(cleanCheck.structuredContent.ok, true);
+  assert.equal(cleanCheck.structuredContent.counts.total, 0);
+  assert.match(cleanCheck.content[0].text, /^0 warnings, 0 info — the plan works\./);
+  const badCheck = await request('tools/call', { name: 'check_trip', arguments: { destinations: ['Atlantis'] } });
+  assert.equal(badCheck.isError, true, 'an unknown city should be a tool error for check_trip');
+  assert.match(badCheck.content[0].text, /^Not in the TripCanvas dataset yet: Atlantis\./);
+  console.log(`check_trip: ${check.structuredContent.counts.warnings} warnings, ${check.structuredContent.counts.info} info on Beijing; clean Rome trip ok ${cleanCheck.structuredContent.ok}`);
   // Country names and everyday interest words work on the built server too.
   const country = await request('tools/call', {
     name: 'plan_trip',
@@ -424,7 +439,7 @@ try {
     // The client opens its server stream in the background after the handshake: give it a moment.
     await new Promise((r) => setTimeout(r, 300));
     await client.close();
-    assert.equal(listed.tools.length, 13, 'the SDK client should list thirteen tools');
+    assert.equal(listed.tools.length, 14, 'the SDK client should list fourteen tools');
     assert.ok(!called.isError, 'the SDK client tool call failed');
     assert.deepEqual(errors, [], 'the SDK client reported errors');
     // fetch() silently drops a custom Host header, so the check goes through node:http.

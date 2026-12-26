@@ -10,6 +10,7 @@ import {
   bestMonthsSummary,
 } from './engine/bestmonths.js';
 import { budgetBreakdown, budgetSummary } from './engine/budget.js';
+import { EARLY_START, LATE_END, TRAVEL_DAY_MAX_HOURS, checkTrip, checkTripSummary } from './engine/checks.js';
 import { compareSummary, compareTrips } from './engine/compare.js';
 import { DAY_TRIP_DEFAULT_HOURS, DAY_TRIP_MAX_HOURS, dayTrips, dayTripsSummary } from './engine/daytrips.js';
 import { EXPORT_FORMATS, type ExportFormat, exportTrip } from './engine/export.js';
@@ -678,6 +679,21 @@ export function createServer(options: ServerOptions = {}): McpServer {
     guarded((args: z.infer<typeof fitBudgetInput>) => {
       const result = fitBudget(args);
       return { content: [{ type: 'text' as const, text: fitBudgetSummary(result) }], structuredContent: asStructured(result) };
+    }),
+  );
+
+  server.registerTool(
+    'check_trip',
+    {
+      title: 'Check a trip',
+      description:
+        `Does this plan actually work? Takes the same arguments as plan_trip (destinations, days, startDate, month, pace, travellers, interests, mustSee, avoid, and the rest, including budgetUSD) and plans the trip with the same engine, then checks the plan for the problems a traveller should know before booking. Each issue has a severity (warning or info), a code and a short message naming the day or sight: too-packed (more than 10 h of sightseeing, or more than 8 h at a relaxed pace), early-start (first stop before ${EARLY_START}) and late-end (last stop after ${LATE_END}), closed-sight (a sight usually closed on its scheduled weekday, when a startDate is given), empty-day (a day with no sights), travel-heavy (more than ${TRAVEL_DAY_MAX_HOURS} h of inter-city travel on one day), duplicate-sight, must-see-unplaced (a mustSee the planner could not place), and over-budget (the total over budgetUSD when given). Only what the dataset supports is checked: there are no opening hours beyond the closed weekdays, no ticket availability and no seasonal closures. Returns ok (true when there are no warnings), counts and the issues grouped by day: an empty list and ok true mean the plan works. Bad input and unknown cities are errors as for plan_trip.`,
+      inputSchema: planInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    guarded((args: z.infer<typeof planInput>) => {
+      const result = checkTrip(args);
+      return { content: [{ type: 'text' as const, text: checkTripSummary(result) }], structuredContent: asStructured(result) };
     }),
   );
 

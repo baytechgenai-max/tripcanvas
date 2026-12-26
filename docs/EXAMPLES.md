@@ -1,6 +1,6 @@
 # What the text looks like
 
-These are real outputs from the built server, captured through MCP calls on 2026-12-03 (the map-format blocks of `export_trip` added on 2026-12-21, the CSV block added on 2026-12-24, the `explore_destinations` block refreshed on 2026-12-21, when 20 cities were added and again when 14 more were and on 2026-12-22 when 15 more were, then 5 more, then when Thimphu's nightly fee was counted and 5 more were added, then when Moscow was added, then when Tehran, Isfahan and Baghdad were added, then when Lusaka, Harare and Maputo were added, then when San Juan and Managua were added, then when Luanda, Gaborone and Suva were added, then when Port Moresby, Apia and Antananarivo were added, then when Tegucigalpa, Yaoundé and Dili were added, then when Lomé, Malé and Castries were added, then when Cotonou, San Marino and Roseau were added, and the train block's last lines on 2026-12-21, when the train times were sourced). They are
+These are real outputs from the built server, captured through MCP calls on 2026-12-03 (the map-format blocks of `export_trip` added on 2026-12-21, the CSV block added on 2026-12-24, the `explore_destinations` block refreshed on 2026-12-21, when 20 cities were added and again when 14 more were and on 2026-12-22 when 15 more were, then 5 more, then when Thimphu's nightly fee was counted and 5 more were added, then when Moscow was added, then when Tehran, Isfahan and Baghdad were added, then when Lusaka, Harare and Maputo were added, then when San Juan and Managua were added, then when Luanda, Gaborone and Suva were added, then when Port Moresby, Apia and Antananarivo were added, then when Tegucigalpa, Yaoundé and Dili were added, then when Lomé, Malé and Castries were added, then when Cotonou, San Marino and Roseau were added, and the train block's last lines on 2026-12-21, when the train times were sourced; the `check_trip` block added on 2026-12-26). They are
 what a host shows when it does no rendering at all; with MCP Apps the same data drives the globe and
 itinerary view. Costs and times are planning estimates, not live prices. Each text result ends with
 a one-line note saying so (2769 of 2783 sights and 145 of 145 train connections checked against a
@@ -453,3 +453,23 @@ Months are not priced in the dataset (there are no month-by-month costs), so a d
 ```
 
 The same figures are in `structuredContent` (`kind: "fit"`, `target`, `total`, `perPerson`, `gap`, `perPersonGap`, `headroom`, `perPersonHeadroom`, `fits`, `travellers`, `days`, `cities` as `{ id, name, days }`, and `options` as `{ kind, label, changes, total, perPerson, saving, perPersonSaving, fits }`, plus `notes` when over budget). `budgetUSD` is required and must be positive; a string such as `"$1,900"` also works. Each option's `total` is a `planTrip` total: `budget-style` is the `budget` tier for the same trip, `budget-shorter` the budget tier one day fewer (never below the cities' minimum days), `mid-shorter` the balanced tier with days dropped from the longest city one at a time until it fits or the minimums are reached, and `mid-drop-sights` the balanced tier with the priciest optional paid sights left out through `avoid` until it fits or none are left (must-see sights and the caller's `avoid` are kept). A cheaper month is not offered: the dataset has no month-by-month prices, and a note says so. When the balanced total is at or under the target, `fits` is true, `gap` is 0 and `options` is empty. Invalid budgets and unknown cities are errors with a clear message.
+
+## `check_trip`: does 3 days in Beijing at a packed pace actually work?
+
+```
+1 warning, 1 info — fix these before booking.
+
+Day 2
+  warning (too-packed): Day 2 in Beijing has 11 h of sightseeing (09:00–22:35) — too packed for a packed pace.
+  info (late-end): Day 2 in Beijing ends at 22:35 — a very late finish.
+```
+
+A clean trip needs no fixing, and its whole text is the summary, the line below and the data note:
+
+```
+0 warnings, 0 info — the plan works.
+
+No problems found.
+```
+
+The same facts are in `structuredContent`: `kind: "check"`, `ok` (true when there are no warnings; `info` issues do not fail the plan), `counts` as `{ warnings, info, total }`, and `issues`, each `{ severity, code, message }` with `day` when it is about a day and `sight` when it is about a sight. The codes are `too-packed` (more than 10 h of sightseeing, or more than 8 h at a relaxed pace), `early-start` (first stop before 07:00) and `late-end` (last stop after 22:00), `closed-sight` (a sight usually closed on the weekday it is planned; only checked when a `startDate` is given), `empty-day` (no sights that day), `travel-heavy` (more than 6 h of inter-city travel on one day), `duplicate-sight`, `must-see-unplaced` (a `mustSee` the planner could not place) and `over-budget` (the total over `budgetUSD` when given, planned as for `plan_trip`). `check_trip` takes the same arguments as `plan_trip`; unknown cities and bad input are errors as for `plan_trip`. Only what the dataset supports is checked: there are no opening hours beyond the closed weekdays, no ticket availability, no seasonal closures and no day-trip driving hours.

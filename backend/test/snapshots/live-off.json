@@ -1713,6 +1713,208 @@
      "readOnlyHint": true,
      "openWorldHint": false
     }
+   },
+   {
+    "name": "check_trip",
+    "title": "Check a trip",
+    "description": "Does this plan actually work? Takes the same arguments as plan_trip (destinations, days, startDate, month, pace, travellers, interests, mustSee, avoid, and the rest, including budgetUSD) and plans the trip with the same engine, then checks the plan for the problems a traveller should know before booking. Each issue has a severity (warning or info), a code and a short message naming the day or sight: too-packed (more than 10 h of sightseeing, or more than 8 h at a relaxed pace), early-start (first stop before 07:00) and late-end (last stop after 22:00), closed-sight (a sight usually closed on its scheduled weekday, when a startDate is given), empty-day (a day with no sights), travel-heavy (more than 6 h of inter-city travel on one day), duplicate-sight, must-see-unplaced (a mustSee the planner could not place), and over-budget (the total over budgetUSD when given). Only what the dataset supports is checked: there are no opening hours beyond the closed weekdays, no ticket availability and no seasonal closures. Returns ok (true when there are no warnings), counts and the issues grouped by day: an empty list and ok true mean the plan works. Bad input and unknown cities are errors as for plan_trip.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "destinations": {
+       "anyOf": [
+        {
+         "minItems": 1,
+         "maxItems": 12,
+         "type": "array",
+         "items": {
+          "anyOf": [
+           {
+            "type": "string",
+            "maxLength": 200
+           },
+           {
+            "type": "object",
+            "properties": {
+             "query": {
+              "type": "string",
+              "maxLength": 200
+             },
+             "days": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+             }
+            },
+            "required": [
+             "query"
+            ]
+           }
+          ]
+         }
+        },
+        {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 2000
+        }
+       ],
+       "description": "Cities to visit: names such as Tokyo, objects with a fixed number of days, or text like \"Tokyo, Kyoto and Osaka\". A country (\"Italy\", \"USA\") also works: alone with enough days it becomes a tour of its covered cities, otherwise its best-covered city is used and the result says which."
+      },
+      "days": {
+       "description": "Total trip length. Omit to use the ideal stay per city.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 60
+      },
+      "travellers": {
+       "description": "Party size the budget is priced for, a whole number from 1 to 6: a room is shared by two, food, local transport, activities and the journeys between cities are per person, and the three tiers are totals for the group. Same party as travelers; when both are given this one wins. Default 2.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 6
+      },
+      "travelers": {
+       "description": "Number of people, a whole number from 1 to 12. Default 2. travellers is the same party size (1-6) spelled the way the budget docs use; it wins when both are given.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 12
+      },
+      "style": {
+       "description": "Budget tier. Omit to let budgetUSD pick it, or default to mid.",
+       "type": "string",
+       "enum": [
+        "budget",
+        "mid",
+        "luxury"
+       ]
+      },
+      "budgetUSD": {
+       "description": "Total budget for the whole group in US dollars.",
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "pace": {
+       "type": "string",
+       "enum": [
+        "relaxed",
+        "balanced",
+        "packed"
+       ]
+      },
+      "interests": {
+       "description": "For example food, history, nature, art, nightlife, as a list or as text. Everyday words such as temples, museums, beaches or kids are understood; anything that matches no sight is reported in the warnings.",
+       "anyOf": [
+        {
+         "maxItems": 40,
+         "type": "array",
+         "items": {
+          "type": "string",
+          "maxLength": 200
+         }
+        },
+        {
+         "type": "string",
+         "minLength": 0,
+         "maxLength": 2000
+        }
+       ]
+      },
+      "startDate": {
+       "description": "First day as YYYY-MM-DD.",
+       "type": "string",
+       "maxLength": 200
+      },
+      "month": {
+       "description": "Travel month 1-12 when no start date is known.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 12
+      },
+      "optimizeRoute": {
+       "description": "Reorder stops to cut backtracking. Default true; the first stop stays first.",
+       "type": "boolean"
+      },
+      "returnToStart": {
+       "description": "Return to where you started: after the last city, travel back to the first city. The return leg joins the inter-city travel (legs, the between-cities budget, CO2 and distance) and the last day as returnTravel, and shows in the text summary and the Markdown, HTML and calendar exports. A single-city trip has nothing to return from and says so. Default false.",
+       "type": "boolean"
+      },
+      "travelMode": {
+       "description": "How to travel between cities. \"train\" takes the train wherever one exists (most of Europe, Japan, Korea, China), even when a flight or, on a short hop, the drive would be quicker; the other stays on each leg as the alternative. Default auto.",
+       "type": "string",
+       "enum": [
+        "auto",
+        "train"
+       ]
+      },
+      "excludePois": {
+       "description": "Point-of-interest ids to leave out.",
+       "maxItems": 200,
+       "type": "array",
+       "items": {
+        "type": "string",
+        "maxLength": 200
+       }
+      },
+      "mustSee": {
+       "description": "Sights you must see, up to 12 names or ids such as \"Colosseum\" or \"rome-colosseum\". Accents and small typos are tolerated. Each one is scheduled in its city and flagged mustSee on its stop; a sight in a city the request did not name adds that city at the end of the trip and says so. A sight not in the dataset is an error naming it.",
+       "maxItems": 12,
+       "type": "array",
+       "items": {
+        "type": "string",
+        "maxLength": 200
+       }
+      },
+      "avoid": {
+       "description": "Things to leave out, up to 24 sight names or ids and/or city names such as \"Colosseum\", \"rome-colosseum\" or \"Porto\". Accents and small typos are tolerated. Avoided sights never appear in any day; an avoided city is left out of the trip and the plan says so; a city with every sight avoided is dropped too. Unknown text, or a sight that is both mustSee and avoid, is an error naming it.",
+       "maxItems": 24,
+       "type": "array",
+       "items": {
+        "type": "string",
+        "maxLength": 200
+       }
+      },
+      "order": {
+       "description": "Your own order of days and stops per city, as the TripCanvas view sends it when the user moves a day or a stop. Leave it out to let the planner order them; keep it from the trip's echoed request to keep the user's order. Times, travel and the budget are re-planned for the new order.",
+       "maxItems": 12,
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "city": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Destination id, as in the trip's cities."
+         },
+         "days": {
+          "maxItems": 60,
+          "type": "array",
+          "items": {
+           "maxItems": 24,
+           "type": "array",
+           "items": {
+            "type": "string",
+            "maxLength": 200
+           }
+          },
+          "description": "The city's days in order; each lists sight ids in visiting order."
+         }
+        },
+        "required": [
+         "city",
+         "days"
+        ]
+       }
+      }
+     },
+     "required": [
+      "destinations"
+     ],
+     "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "annotations": {
+     "readOnlyHint": true,
+     "openWorldHint": false
+    }
    }
   ]
  },
