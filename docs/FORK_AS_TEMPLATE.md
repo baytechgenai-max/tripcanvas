@@ -89,7 +89,7 @@ Do this when you want the layouts, the layout/accessibility/snapshot checks or t
 | Package names `tripcanvas`, `tripcanvas-mcp`, `tripcanvas-view`, the `bin` name | `package.json`, `backend/package.json`, `frontend/package.json` (then `npm install` to refresh `package-lock.json`) |
 | The resource URI `ui://tripcanvas/view.html` and the server name | `VIEW_URI` and `new McpServer(...)` in `backend/src/server.ts` |
 | The App name and the standalone hook `window.tripcanvas` | `frontend/src/main.ts`; the preview and check scripts call `window.tripcanvas.render` |
-| Environment variables `TRIPCANVAS_DATA_DIR`, `TRIPCANVAS_VIEW_HTML`, `TRIPCANVAS_ALLOWED_HOSTS`, `TRIPCANVAS_E2E_VIEW` | `backend/src/data.ts`, `backend/src/index.ts`, `scripts/e2e-host.mjs`, `infra/docker/` |
+| Environment variables `TRIPCANVAS_DATA_DIR`, `TRIPCANVAS_PHRASES_FILE`, `TRIPCANVAS_VIEW_HTML`, `TRIPCANVAS_ALLOWED_HOSTS`, `TRIPCANVAS_E2E_VIEW` | `backend/src/data.ts`, `backend/src/index.ts`, `scripts/e2e-host.mjs`, `infra/docker/` |
 | Layout settings `tripcanvas-ui-theme`, `tripcanvas-ui-narrow` (meta tags and window hooks) | `frontend/src/ui/config.ts` and its test |
 | The test host's name `tripcanvas-test-host` | `scripts/e2e/host.ts` |
 | Titles and copy | `frontend/index.html`, `scripts/web-demo/page.mjs`, `README.md` |

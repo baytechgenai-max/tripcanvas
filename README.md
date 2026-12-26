@@ -1141,7 +1141,12 @@ Be aware of what this dataset is:
   [data/sources/](data/sources/2026-12-21-rail.json)); Madrid-Lisbon has no
   through train, so it is a rail trip with changes via Badajoz. A guide or an encyclopedia is not an operator's timetable: the times are good
   enough to choose between a train and a flight, not to catch a train.
-- Every tool result says this too: its text ends with a one-line note, and its `structuredContent`
+- The traveller phrases in `data/phrases.json` are a small editorial table (58 languages, 13
+  phrases each, in 138 of the 140 countries of the dataset; no entry for Bhutan or Ethiopia). They
+  are not checked against a published source line by line, the romanisation is a simplified
+  reading guide, and a country whose main language the table lacks says so instead of guessing.
+  Corrections are welcome.
+- Every planning tool result says this too: its text ends with a one-line note, and its `structuredContent`
   carries `dataQuality` (`verifiedSights`, `totalSights`, `railLinksVerified`, `railLinksTotal`,
   `railTimesVerified`). A planned trip also says which of its own train times are sourced (a text
   line, `trainTimes: { total, verified }`, and `railTimesVerified: true` only when all of them are).
