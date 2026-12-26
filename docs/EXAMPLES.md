@@ -492,3 +492,24 @@ Travel hours and costs come from the same leg builder plan_trip uses (mid tier; 
 ```
 
 The same figures are in `structuredContent` (`kind: "order"`, `inputOrder`, `bestOrder`, `inputTravelHours`, `bestTravelHours`, `savingHours`, `savingCostUSD` for the party, `savingCostPerPersonUSD`, `inputCostUSD`, `bestCostUSD`, `legs` as the planner's leg objects with their per-person mid-tier `costUSD` and the round trip's return leg last and flagged `return`, `roundTrip`, `travellers`, `days`, `pace`, plus `start` and `notes` when they apply). `cities` takes 2 to 8 names or ids (a list or text like "Florence, Rome and Venice"), resolved like `plan_trip`; every order is checked (8! = 40,320 at most, 7! with a `start` city) and ties go to the alphabetically first order. When the given order is already the best (or as fast as the best) the text says so. Unknown cities, fewer than 2 or more than 8 cities and a `start` city not in the list are clear errors.
+
+## `collection`: temple sights in Kyoto and Tokyo
+
+```
+Temple sights in Kyoto and Tokyo, grouped by city, must-see first (9):
+Kyoto, Japan
+- Fushimi Inari Taisha (kyoto-fushimi-inari), temple, must-see, free — Thousands of vermilion torii gates climbing Mt Inari; start before 8am, the full loop takes about two hours.
+- Kinkaku-ji (Golden Pavilion) (kyoto-kinkakuji), temple, must-see, $3.50 entry — Zen temple whose top two floors are covered in gold leaf, reflected in a pond; a one-way path, about 45 minutes.
+- Kiyomizu-dera (kyoto-kiyomizudera), temple, must-see, $3.50 entry — Hillside temple with a wooden stage built without nails; approach through the Sannenzaka lanes, opens at 6am.
+- Ginkaku-ji (Silver Pavilion) (kyoto-ginkakuji), temple, $3.50 entry — Zen temple with a moss garden and raked sand cone at the north end of the Philosopher's Path; quietest right at opening.
+- Ryoan-ji (kyoto-ryoanji), temple, $4 entry — Zen temple known for its rock garden of 15 stones on raked gravel; about 20 minutes on foot from Kinkaku-ji.
+- Tenryu-ji (kyoto-tenryuji), temple, $3.50 entry — Zen temple with a 14th-century pond garden; its north gate opens straight into the Arashiyama bamboo grove.
+Tokyo, Japan
+- Meiji Shrine (tokyo-meiji-shrine), temple, must-see, free — Shinto shrine in a 70-hectare planted forest beside Harajuku; the gravel walk from the torii takes 10 minutes.
+- Senso-ji Temple (tokyo-sensoji), temple, must-see, free — Tokyo's oldest temple, reached via the Nakamise stall street; arrive before 9am or after dark for thinner crowds.
+- Kamakura Great Buddha (Kotoku-in) (tokyo-kamakura-great-buddha), temple, $2 entry — 11 m bronze Buddha cast in 1252, about an hour south by JR; pair it with Hase-dera temple, a five-minute walk away.
+Must-see means one of the first three sights listed for its city in the dataset (the most iconic; the top-three rule suggest_trip uses). Prices are per-person entry costs; free means an entry cost of $0.
+Costs and times are planning estimates from an offline dataset, not live prices. 2769 of 2783 sights and 145 of 145 train connections are checked against a published source; the rest are unverified estimates.
+```
+
+The same figures are in `structuredContent` (`query` as `{ cities?, category?, interest?, free, limit }`, `total`, `count`, and `sights` as `{ id, name, city, country, category, description?, price?, mustSee }`, plus `dataQuality`). `cities` takes 1 to 6 cities as names or ids, a list or text, resolved like destinations; omit it for all cities (then `query.cities` is absent). `category` must be one of the dataset's sight categories (landmark, museum, food, nature, viewpoint, neighborhood, market, experience, nightlife, beach, temple) and `interest` one of its tags (food, culture, history, nature, beach, adventure, nightlife, art, architecture, shopping, family, romance, wellness, hiking, wildlife, city, budget, luxury, photography, music); case and plurals are fine (`Museums` is museum), and anything else is an error listing the accepted words. `free: true` keeps only sights whose entry cost is $0 where the data has a price. `limit` is 1 to 50 (default 20). The ranking is deterministic — must-see first (one of the first three sights listed for its city in the dataset), then by city name and sight name — and the text is grouped by city, must-see first within each. `description` is the sight's one-line blurb (or its tags when there is no blurb), and `price` is the per-person entry cost when the data has one. Unknown cities, categories and interests are errors; no matching sights is an empty list with a `No sights match: ...` message, not an error.

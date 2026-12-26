@@ -38,6 +38,21 @@ First version.
   closed weekdays, no ticket availability, no seasonal closures and no day-trip driving hours.
   Text only, read-only and closed-world.
 - Tools: `plan_trip`, `explore_destinations`, `get_destination`, `export_trip` (Markdown, CSV with one row per stop — day, date, city, country, start and end time, sight id, name, category, mustSee; RFC 4180 quoting and CRLF, blank date without a start date, a trip with no stops refused with a message — a self-contained printable HTML page, `format: "html"`: inline CSS and a print stylesheet, no scripts and no external resources, every string HTML-escaped, the title and dates, the totals, per person and travel hours, the cost breakdown by category, one section per day with its sights, times, categories and notes, tips and the data-quality footer, no start date needed — iCalendar with one all-day event per day, and the map formats KML 2.2, GPX 1.1 and GeoJSON, RFC 7946: a numbered pin per stop, a route line per day, city centres, dataset coordinates; open them in Excel, Google Sheets or Numbers, Google My Maps, Google Earth, Organic Maps, Maps.me, OsmAnd or a GIS tool).
+- `collection`: a themed shortlist of sights across cities. Optional `cities` (1 to 6 names or
+  ids; omit for all cities), `category` (the dataset's sight categories: landmark, museum, food,
+  nature, viewpoint, neighborhood, market, experience, nightlife, beach, temple) or `interest`
+  (the dataset's tags: food, culture, history, nature, beach, adventure, nightlife, art,
+  architecture, shopping, family, romance, wellness, hiking, wildlife, city, budget, luxury,
+  photography, music), `free` (only sights whose entry cost is $0 where the data has a price)
+  and `limit` (1 to 50, default 20). Matching sights are ranked must-see first (a city's first
+  three sights in the dataset, the same top-three rule `suggest_trip` uses), then by city name
+  and sight name; each has `id`, `name`, `city`, `country`, `category`, `description` (its blurb,
+  or its tags when it has no blurb), `price` when the data has one and `mustSee`. The text is
+  grouped by city (`- Fushimi Inari Taisha (kyoto-fushimi-inari), temple, must-see, free — ...`),
+  and `structuredContent` is `{ query: { cities?, category?, interest?, free, limit }, total,
+  count, sights }` plus `dataQuality`. An unknown city, category or interest is a clear error
+  listing the accepted vocabulary; no matches is a `No sights match` message, not an error. Text
+  only, read-only and closed-world.
 - `fit_budget`: "can I do this trip for $X, and what would it take?" Takes the trip arguments of
   `plan_trip` (`destinations`, `days`, `travellers`, `pace`, `interests`, `mustSee`, `avoid`,
   `returnToStart`, `startDate`, `month`) plus a required `budgetUSD`, the target total for the

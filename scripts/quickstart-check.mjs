@@ -51,7 +51,7 @@ const CHECKS = {
     const { command, args } = JSON.parse(block).mcpServers.tripcanvas;
     const real = args.map((arg) => arg.replace("/absolute/path/to/tripcanvas", root));
     await withStdioClient(command, real, async (client) => {
-      await expectTools(client, ["best_months", "budget_breakdown", "check_trip", "compare_trips", "day_trips", "explore_destinations", "export_trip", "find_sight", "fit_budget", "get_destination", "nearby_sights", "optimize_order", "packing_list", "plan_trip", "suggest_trip"]);
+      await expectTools(client, ["best_months", "budget_breakdown", "check_trip", "collection", "compare_trips", "day_trips", "explore_destinations", "export_trip", "find_sight", "fit_budget", "get_destination", "nearby_sights", "optimize_order", "packing_list", "plan_trip", "suggest_trip"]);
       const kyoto = await client.callTool({ name: "get_destination", arguments: { name: "Kyoto" } });
       if (kyoto.isError || !kyoto.content?.[0]?.text?.includes("Kyoto")) throw new Error(`get_destination failed: ${JSON.stringify(kyoto).slice(0, 300)}`);
     });

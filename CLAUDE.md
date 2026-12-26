@@ -15,6 +15,7 @@ what the user changed back to the model.
   - `checks.ts` `check_trip`: does the planned trip work (too-packed, early/late days, closed sights, empty days, long travel days, duplicate sights, unplaced must-see, over budget).
   - `order.ts` `optimize_order`: best order to visit 2 to 8 cities (exact search with `buildLeg`, least travel time, alphabetical ties).
   - `export.ts` Markdown, iCalendar, CSV and printable HTML output; `maps.ts` KML, GPX and GeoJSON (golden files in `backend/test/golden/`, refresh with `UPDATE_GOLDEN=1`).
+  - `collection.ts` `collection`: a themed shortlist of sights across cities by category, interest and free entry.
 - `backend/src/server.ts` tool registration and the `ui://tripcanvas/view.html` resource.
 - `backend/src/index.ts` stdio (default) and `--http` Streamable HTTP entry point.
 - `frontend/src/` the view. `main.ts` cables the host, the globe and the theme actions; `globe.ts`

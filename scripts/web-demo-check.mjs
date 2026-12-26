@@ -58,8 +58,8 @@ const gz = (f) => gzipSync(readFileSync(join(dir, f))).length / 1024;
 // 215 kB (first load about 213 kB). Round 36 added `suggest_trip` to the server in host.js:
 // host.js is 182.7 kB, so its own budget is 188 kB and the first-load ceiling is 220 kB (216.6 kB).
 // Round 37 added `fit_budget` to the server in host.js: host.js is 181.6 kB, so its own budget is
-// 194 kB and the first-load ceiling is 226 kB (219.2 kB). Round 38 added `check_trip`, `optimize_order` and the
-// `html` export format: host.js is 184.3 kB of 194 kB and the first load 221.8 kB of 226 kB.
+// 194 kB and the first-load ceiling is 226 kB (219.2 kB). Round 38 added `check_trip`, `optimize_order`, `collection` and the
+// `html` export format: host.js is under 194 kB and the first load under 226 kB (budgets held).
 const budgets = { 'host.js': 194, 'dataset-index.js': 30, 'view.html': 115, 'index.html': 6 };
 const CHUNK_BUDGET = 16; // one country's chunk: the largest is ~11 kB (the USA, 9 cities); a country that outgrows this wants splitting
 const chunkFiles = readdirSync(join(dir, 'chunks')).filter((f) => f.endsWith('.js'));
@@ -155,7 +155,7 @@ try {
   await page.waitForFunction(() => window.host && window.HOST_SERVER);
   await page.evaluate(() => window.host.ready);
   const tools = await page.evaluate(async () => (await window.HOST_SERVER.listTools()).tools.map((t) => t.name).sort());
-  assert.deepEqual(tools, ['best_months', 'budget_breakdown', 'check_trip', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'plan_trip', 'suggest_trip']);
+  assert.deepEqual(tools, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'plan_trip', 'suggest_trip']);
   assert.equal(datasetRequests, 1, 'the page should load dataset-index.js once, from its own folder');
   // Cloudflare Pages answers /view.html with a 308 to /view (its pretty URLs), so match either.
   const view = page.frames().find((f) => f.parentFrame() === page.mainFrame() && /\/view(\.html)?$/.test(new URL(f.url()).pathname));

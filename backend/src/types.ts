@@ -608,5 +608,40 @@ export interface OptimizeOrderResult {
   pace: Pace;
   /** The city the best order starts at, when the caller named one. */
   start?: string;
+
+// ---------- collection ----------
+
+export interface CollectionSight {
+  id: string;
+  name: string;
+  city: string;
+  country: string;
+  category: string;
+  /** One line on why it is worth a look: its blurb, or its tags when the data has no blurb. */
+  description?: string;
+  /** Per-person entry price in USD when the data has one; 0 means free. */
+  price?: number;
+  /** One of the first three sights listed for its city in the dataset (the most iconic). */
+  mustSee: boolean;
+}
+
+export interface CollectionQuery {
+  /** Resolved city names in the order given; absent when every city was searched. */
+  cities?: string[];
+  category?: string;
+  interest?: string;
+  /** Whether only free sights were kept. */
+  free: boolean;
+  limit: number;
+}
+
+export interface CollectionResult {
+  query: CollectionQuery;
+  /** How many sights matched before `limit` cut the list. */
+  total: number;
+  /** How many sights are in `sights`. */
+  count: number;
+  /** Up to `limit` sights, must-see first, then by city name, sight name and id. */
+  sights: CollectionSight[];
   notes?: string[];
 }

@@ -1989,6 +1989,60 @@
      "readOnlyHint": true,
      "openWorldHint": false
     }
+   },
+   {
+    "name": "collection",
+    "title": "Sight collection",
+    "description": "A themed shortlist of sights across cities from the offline dataset. Choose 1 to 6 cities (names or ids as a list or text; omit for all cities), an optional category (landmark, museum, food, nature, viewpoint, neighborhood, market, experience, nightlife, beach, temple), an optional interest tag (food, culture, history, nature, beach, adventure, nightlife, art, architecture, shopping, family, romance, wellness, hiking, wildlife, city, budget, luxury, photography, music), free (only sights with an entry cost of $0 where the data has a price) and limit (1 to 50, default 20). Matching sights are ranked must-see first (one of the first three sights listed for its city in the dataset, the most iconic), then by city name and sight name. Each sight has its id, name, city, country, category, a one-line description, its entry price when the data has one and whether it is must-see; the text is grouped by city. An unknown city, category or interest is a clear error; no matches is a plain \"No sights match\" message, not an error.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "cities": {
+       "description": "1 to 6 cities to search, as names or ids: a list such as [\"Tokyo\", \"Kyoto\"] or text like \"Tokyo and Kyoto\". Omit to search all cities. A name not in the dataset is an error with close matches.",
+       "anyOf": [
+        {
+         "minItems": 1,
+         "maxItems": 6,
+         "type": "array",
+         "items": {
+          "type": "string",
+          "maxLength": 200
+         }
+        },
+        {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 2000
+        }
+       ]
+      },
+      "category": {
+       "description": "Only sights in this category: landmark, museum, food, nature, viewpoint, neighborhood, market, experience, nightlife, beach, temple. Anything else is an error listing the accepted categories.",
+       "type": "string",
+       "maxLength": 200
+      },
+      "interest": {
+       "description": "Only sights with this interest tag: food, culture, history, nature, beach, adventure, nightlife, art, architecture, shopping, family, romance, wellness, hiking, wildlife, city, budget, luxury, photography, music. Anything else is an error listing the accepted interests.",
+       "type": "string",
+       "maxLength": 200
+      },
+      "free": {
+       "description": "Only free sights: true keeps sights whose entry cost is $0 where the data has a price. Omit or false for all sights.",
+       "type": "boolean"
+      },
+      "limit": {
+       "description": "Most sights to list, 1 to 50 (default 20), must-see first, then by city name and sight name.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 50
+      }
+     },
+     "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "annotations": {
+     "readOnlyHint": true,
+     "openWorldHint": false
+    }
    }
   ]
  },

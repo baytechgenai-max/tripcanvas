@@ -343,6 +343,21 @@ rest are estimates (see [About the data](#about-the-data)).
   km, 1 to 1000), nearest first, each with its distance in km and — where the rail graph links the
   two cities — the train hours from here. Up to 15 sights by default (at most 50); the city's own
   sights are left out, and nothing in range is a plain message, not an error.
+<<<<<<< HEAD
+=======
+- **Build a themed collection.** Ask "best temples in Kyoto and Tokyo" or "free beaches across
+  the whole dataset" and `collection` shortlists matching sights from up to six cities (or all
+  198): filter by a sight `category` (landmark, museum, food, nature, viewpoint, neighborhood,
+  market, experience, nightlife, beach, temple), an `interest` tag (food, culture, history, nature,
+  beach, adventure, nightlife, art, architecture, shopping, family, romance, wellness, hiking,
+  wildlife, city, budget, luxury, photography, music) and `free` (only sights with a $0 entry
+  cost), up to `limit` sights (default 20, at most 50). Must-see sights (a city's first three in
+  the dataset) come first, then by city name and sight name; each line groups by city and gives
+  the category, entry price and a one-line why from the sight's description. No matches is a plain
+  message; an unknown category, interest or city is a clear error.
+- **Take it with you.** Export to your calendar (.ics: one all-day event per day, with that day's sights, times and travel in the description), as Markdown, or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons, by asking, or from the terminal with `plan ... --ics trip.ics`. From the terminal there is also a printable page for paper or PDF: `plan ... --html trip.html`. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet. To hand someone the trip itself, `plan ... --share` prints a link with the whole request in its fragment (`view.html#t=...`, no account and no stored copy) that reopens the same days, dates, budget and interests in the view; `plan --from-share <link>` plans it again in the terminal.
+- **Take it with you.** Export to your calendar (.ics: one all-day event per day, with that day's sights, times and travel in the description), as Markdown, as a CSV spreadsheet (one row per stop: day, date, city, country, start and end time, sight id, name, category, mustSee; RFC 4180 quoting), or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons, by asking, or from the terminal with `plan ... --ics trip.ics` or `plan ... --csv trip.csv`. From the terminal there is also a printable page for paper or PDF: `plan ... --html trip.html`. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet. To hand someone the trip itself, `plan ... --share` prints a link with the whole request in its fragment (`view.html#t=...`, no account and no stored copy) that reopens the same days, dates, budget and interests in the view; `plan --from-share <link>` plans it again in the terminal.
+>>>>>>> a7d7cba (Add collection: a themed shortlist of sights across cities)
 - **It thinks about time.** With a start date, days are reordered so museums are not planned on the
   day they are closed; day trips start on arrival; sunrise treks and night shows keep their hour.
 - **Small and testable.** The view is one 357 kB HTML file (106 kB gzipped), the server bundle is
@@ -584,6 +599,7 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 | `day_trips` | Day trips by train from one city: every covered city within `maxHours` one way (default 2, at most 6), fastest first, with one-way and round-trip hours, the change cities on the route and the top 5 sights | Text only |
 | `find_sight` | Find a sight anywhere in the dataset by name or id (case, accents and small typos ignored), optionally narrowed to one `city`: up to 20 matches with id, name, city and country; close suggestions when nothing matches | Text only |
 | `nearby_sights` | Sights of other covered cities within `radiusKm` straight-line kilometres of one city's centre (default 150, 1-1000), nearest first, up to `limit` (default 15, at most 50): id, name, city, country, distance in km and train hours where a rail link exists; the city's own sights are left out | Text only |
+| `collection` | A themed shortlist of sights across cities: optional `cities` (1-6, default all), `category` or `interest` (the dataset's sight categories and tags), `free` (only $0 entry) and `limit` (1-50, default 20), ranked must-see first then by city and sight name: id, name, city, country, category, a one-line why, entry price and mustSee, grouped by city in the text | Text only |
 | `packing_list` | A packing list from the climate of the months a trip covers: clothing layers by temperature band, rain gear, sun protection and trip basics, each item with the figures behind it (takes the same arguments as `plan_trip`) | Text only |
 | `best_months` | Rank the months for a city or a trip, best first, from the monthly climate: average high (18-26°C is comfortable) and rainy days, scored 0-10 with the per-city figures behind each score; optional `months` (1-12) and `days` (default 7) | Text only |
 | `suggest_trip` | Where should I go? Ranks up to 5 destinations for a month (1-12 or a name) and optional `days` (1-21, default 7), total `budget` in USD, `travellers` (1-6, default 2), `region` (continent, area or country) and `interests`: score, best-month match, estimated mid-tier cost for the party, budget fit, top sights, one or two suggested cities and a reason | Globe with pins and destination cards, each with a Plan this trip button |
@@ -674,6 +690,21 @@ cities (omitted when none does). The text is a numbered list (`1. Minoo Park and
 (osaka-minoo-park), Osaka, Japan. 32.2 km from Kyoto, 0.5 h by train.`), `structuredContent` is
 `{ city: { name, country }, radiusKm, sights }`, and nothing in range is an empty list with a
 message, not an error. It has no view.
+
+`collection` builds a themed shortlist of sights across cities. It takes optional `cities` (1 to
+6 names or ids as a list or text, resolved like destinations; omit for all 198 cities), optional
+`category` (one of the dataset's sight categories) or `interest` (one of its tags) — case and a
+simple plural are accepted, anything outside the vocabulary is an error listing the accepted
+words — optional `free` (only sights whose entry cost is $0 where the data has a price) and
+optional `limit` (1 to 50, default 20). Matching sights are ranked deterministically: must-see
+first (one of the first three sights listed for its city in the dataset, the same top-three rule
+`suggest_trip` uses), then by city name and sight name. Each sight has `id`, `name`, `city`,
+`country`, `category`, `description` (its blurb, or its tags when it has no blurb),
+`price` (per-person entry cost when the data has one) and `mustSee`. The text is grouped by city
+with one bullet per sight (`- Fushimi Inari Taisha (kyoto-fushimi-inari), temple, must-see, free —
+...`), and `structuredContent` is `{ query: { cities?, category?, interest?, free, limit }, total,
+count, sights }`. An unknown city, category or interest is a clear error; no matching sights is
+an empty list with a `No sights match` message, not an error. It has no view.
 `packing_list` takes the same arguments as `plan_trip` and plans the trip with the same engine,
 then reads the dataset's monthly climate for the months each city's days fall in (a stay that
 crosses into a new month is read for both). Clothing layers follow the average high — warm above

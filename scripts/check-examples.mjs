@@ -33,6 +33,7 @@ const examples = [
   { name: 'fit_budget', arguments: { destinations: ['Tokyo', 'Kyoto'], days: 6, travellers: 2, budgetUSD: 1900 }, lines: 9 },
   { name: 'check_trip', arguments: { destinations: ['Beijing'], days: 3, startDate: '2026-03-02', pace: 'packed' }, lines: 4 },
   { name: 'optimize_order', arguments: { cities: ['Florence', 'Rome', 'Venice'] }, lines: 8 },
+  { name: 'collection', arguments: { cities: ['Kyoto', 'Tokyo'], category: 'temple' }, lines: 14 },
 ];
 
 const child = spawn(process.execPath, [join(root, 'backend', 'dist', 'index.js')], { stdio: ['pipe', 'pipe', 'inherit'] });

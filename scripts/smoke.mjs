@@ -61,12 +61,12 @@ try {
   const { tools } = await request('tools/list', {});
   const names = tools.map((t) => t.name).sort();
   console.log(`tools: ${names.join(', ')}`);
-  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'check_trip', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'plan_trip', 'suggest_trip']);
+  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_trips', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'plan_trip', 'suggest_trip']);
   for (const name of ['plan_trip', 'explore_destinations', 'suggest_trip', 'compare_trips']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool._meta?.ui?.resourceUri, VIEW, `${name} must point at the view`);
   }
-  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months', 'budget_breakdown', 'nearby_sights', 'suggest_trip', 'fit_budget', 'check_trip', 'optimize_order']) {
+  for (const name of ['plan_trip', 'explore_destinations', 'export_trip', 'compare_trips', 'day_trips', 'find_sight', 'packing_list', 'best_months', 'budget_breakdown', 'nearby_sights', 'suggest_trip', 'fit_budget', 'check_trip', 'optimize_order', 'collection']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool.inputSchema?.type, 'object');
     assert.equal(tool.annotations?.readOnlyHint, true, `${name} should be read-only`);
@@ -259,6 +259,22 @@ try {
   assert.equal(badOrder.isError, true, 'an unknown city should be a tool error');
   assert.match(badOrder.content[0].text, /^Not in the TripCanvas dataset yet: Atlantis/);
   console.log(`optimize_order: ${order.structuredContent.bestOrder.join(' > ')} saves ${order.structuredContent.savingHours} h and $${order.structuredContent.savingCostUSD}; already-best order named`);
+  const coll = await request('tools/call', { name: 'collection', arguments: { cities: ['Kyoto', 'Tokyo'], category: 'temple' } });
+  assert.ok(!coll.isError, coll.content?.[0]?.text);
+  assert.equal(coll.structuredContent.total, 9);
+  assert.equal(coll.structuredContent.count, 9);
+  assert.equal(coll.structuredContent.sights.length, 9);
+  assert.deepEqual(coll.structuredContent.sights.map((s) => s.id).slice(0, 5), ['kyoto-fushimi-inari', 'kyoto-kinkakuji', 'kyoto-kiyomizudera', 'tokyo-meiji-shrine', 'tokyo-sensoji']);
+  assert.equal(coll.structuredContent.sights[0].mustSee, true);
+  assert.equal(coll.structuredContent.sights[0].price, 0);
+  assert.match(coll.content[0].text, /^Temple sights in Kyoto and Tokyo, grouped by city, must-see first \(9\):/);
+  const badColl = await request('tools/call', { name: 'collection', arguments: { category: 'castles' } });
+  assert.equal(badColl.isError, true, 'an unknown category should be a tool error');
+  assert.match(badColl.content[0].text, /^Unknown category "castles"\. Use one of: landmark, museum,/);
+  const noneColl = await request('tools/call', { name: 'collection', arguments: { cities: ['Rome'], category: 'museum', free: true } });
+  assert.ok(!noneColl.isError, 'no matching sights is not an error');
+  assert.match(noneColl.content[0].text, /^No sights match: category museum, free only, in Rome\./);
+  console.log(`collection: temple in Kyoto and Tokyo, ${coll.structuredContent.total} sights, ${coll.structuredContent.sights.filter((s) => s.mustSee).length} must-see`);
   // Country names and everyday interest words work on the built server too.
   const country = await request('tools/call', {
     name: 'plan_trip',

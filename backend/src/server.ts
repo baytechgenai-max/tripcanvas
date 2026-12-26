@@ -11,6 +11,15 @@ import {
 } from './engine/bestmonths.js';
 import { budgetBreakdown, budgetSummary } from './engine/budget.js';
 import { EARLY_START, LATE_END, TRAVEL_DAY_MAX_HOURS, checkTrip, checkTripSummary } from './engine/checks.js';
+import {
+  COLLECTION_CATEGORIES,
+  COLLECTION_DEFAULT_LIMIT,
+  COLLECTION_INTERESTS,
+  COLLECTION_MAX_CITIES,
+  COLLECTION_MAX_LIMIT,
+  collection,
+  collectionSummary,
+} from './engine/collection.js';
 import { compareSummary, compareTrips } from './engine/compare.js';
 import { DAY_TRIP_DEFAULT_HOURS, DAY_TRIP_MAX_HOURS, dayTrips, dayTripsSummary } from './engine/daytrips.js';
 import { EXPORT_FORMATS, type ExportFormat, exportTrip } from './engine/export.js';
@@ -283,6 +292,28 @@ const nearbySightsInput = z.object({
     .max(NEARBY_MAX_LIMIT)
     .optional()
     .describe(`Most sights to list, 1 to ${NEARBY_MAX_LIMIT} (default ${NEARBY_DEFAULT_LIMIT}), nearest first.`),
+});
+
+const collectionInput = z.object({
+  cities: sized(list(short(), COLLECTION_MAX_CITIES).min(1), text(1))
+    .optional()
+    .describe(
+      `1 to ${COLLECTION_MAX_CITIES} cities to search, as names or ids: a list such as ["Tokyo", "Kyoto"] or text like "Tokyo and Kyoto". Omit to search all cities. A name not in the dataset is an error with close matches.`,
+    ),
+  category: short()
+    .optional()
+    .describe(`Only sights in this category: ${COLLECTION_CATEGORIES.join(', ')}. Anything else is an error listing the accepted categories.`),
+  interest: short()
+    .optional()
+    .describe(`Only sights with this interest tag: ${COLLECTION_INTERESTS.join(', ')}. Anything else is an error listing the accepted interests.`),
+  free: z.boolean().optional().describe('Only free sights: true keeps sights whose entry cost is $0 where the data has a price. Omit or false for all sights.'),
+  limit: z
+    .number()
+    .int()
+    .min(1)
+    .max(COLLECTION_MAX_LIMIT)
+    .optional()
+    .describe(`Most sights to list, 1 to ${COLLECTION_MAX_LIMIT} (default ${COLLECTION_DEFAULT_LIMIT}), must-see first, then by city name and sight name.`),
 });
 
 const suggestTripInput = z.object({
@@ -744,6 +775,24 @@ export function createServer(options: ServerOptions = {}): McpServer {
     guarded((args: z.infer<typeof optimizeOrderInput>) => {
       const result = optimizeOrder(args);
       return { content: [{ type: 'text' as const, text: optimizeOrderSummary(result) }], structuredContent: asStructured(result) };
+    }),
+  );
+
+  server.registerTool(
+    'collection',
+    {
+      title: 'Sight collection',
+      description:
+        `A themed shortlist of sights across cities from the offline dataset. Choose 1 to ${COLLECTION_MAX_CITIES} cities (names or ids as a list or text; omit for all cities), an optional category (${COLLECTION_CATEGORIES.join(', ')}), an optional interest tag (${COLLECTION_INTERESTS.join(', ')}), free (only sights with an entry cost of $0 where the data has a price) and limit (1 to ${COLLECTION_MAX_LIMIT}, default ${COLLECTION_DEFAULT_LIMIT}). Matching sights are ranked must-see first (one of the first three sights listed for its city in the dataset, the most iconic), then by city name and sight name. Each sight has its id, name, city, country, category, a one-line description, its entry price when the data has one and whether it is must-see; the text is grouped by city. An unknown city, category or interest is a clear error; no matches is a plain "No sights match" message, not an error.`,
+      inputSchema: collectionInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    guarded(({ cities, category, interest, free, limit }: { cities?: string | string[]; category?: string; interest?: string; free?: boolean; limit?: number }) => {
+      const result = collection({ cities, category, interest, free, limit });
+      return {
+        content: [{ type: 'text' as const, text: collectionSummary(result) }],
+        structuredContent: asStructured({ query: result.query, total: result.total, count: result.count, sights: result.sights }),
+      };
     }),
   );
 

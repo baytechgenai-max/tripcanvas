@@ -1,10 +1,10 @@
 # tripcanvas-mcp
 
 Plan trips on a live globe inside your AI chat. A travel MCP App built on
-[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): fifteen tools plan an itinerary,
+[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): sixteen tools plan an itinerary,
 explore destinations, look up a city, export to a calendar, a CSV spreadsheet, a printable HTML page or a map, compare two trips side by side,
 list day trips by train, find a sight anywhere in the dataset, list the sights near a city,
-build a packing list from the trip's climate, rank the best months to go, suggest where to go
+collect a themed shortlist of sights across cities, build a packing list from the trip's climate, rank the best months to go, suggest where to go
 from a month and budget, fit a trip to a target budget, check a planned trip for problems,
 find the best order to visit 2 to 8 cities and break down a trip's budget, plus an
 interactive globe view for hosts that support MCP Apps (plan, explore, suggest and compare results). So far the view has been tested in the official `AppBridge` in headless Chrome,
@@ -86,6 +86,7 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup`
 | `day_trips` | Day trips by train from one city within `maxHours` one way (default 2, at most 6), fastest first: one-way and round-trip hours, the change cities on the route and the top 5 sights of each city |
 | `find_sight` | Find a sight anywhere in the dataset by name or id (case, accents and small typos ignored), optionally narrowed to one `city`: up to 20 matches with id, name, city and country; close suggestions when nothing matches |
 | `nearby_sights` | Sights of other covered cities within `radiusKm` straight-line kilometres of one city's centre (default 150, 1-1000), nearest first, up to `limit` (default 15, at most 50): id, name, city, country, distance in km and train hours where a rail link exists; the city's own sights are left out |
+| `collection` | A themed shortlist of sights across cities: optional `cities` (1-6, default all), `category` or `interest` (the dataset's sight categories and tags), `free` (only $0 entry) and `limit` (1-50, default 20), ranked must-see first then by city and sight name: id, name, city, country, category, a one-line why, entry price and mustSee; grouped by city in the text |
 | `packing_list` | A packing list from the climate of the months a trip covers: clothing layers by temperature band, rain gear, sun protection and trip basics, each item with the figures behind it; takes the same arguments as `plan_trip` |
 | `best_months` | Rank the months for 1 to 6 cities, best first, from the monthly climate: average high (18-26°C is comfortable) and rainy days, scored 0-10 with the per-city figures behind each score; optional `months` (1-12) and `days` (default 7) |
 | `suggest_trip` | Where should I go? Ranks up to 5 destinations for a month (1-12 or a name) and optional `days` (1-21, default 7), total `budget` in USD, `travellers` (1-6, default 2), `region` (continent, area or country) and `interests`: score, best-month match, estimated mid-tier cost for the party, budget fit, top sights, one or two suggested cities and a reason |
@@ -125,6 +126,18 @@ city's centre, nearest first, with the city's own sights left out. Each sight ha
 when a link exists between the two cities (omitted when none does). The text is a numbered list
 and `structuredContent` is `{ city: { name, country }, radiusKm, sights }`; nothing in range is
 an empty list with a message, not an error.
+`collection` builds a themed shortlist of sights across cities. It takes optional `cities` (1 to
+6 names or ids, a list or text; omit for all cities), optional `category` (landmark, museum,
+food, nature, viewpoint, neighborhood, market, experience, nightlife, beach, temple) or
+`interest` (food, culture, history, nature, beach, adventure, nightlife, art, architecture,
+shopping, family, romance, wellness, hiking, wildlife, city, budget, luxury, photography, music)
+— case and a plural are accepted, anything else is an error listing the accepted words —
+optional `free` (only $0 entry where the data has a price) and optional `limit` (1 to 50, default
+20). Matches are ranked must-see first (a city's first three sights in the data), then by city
+name and sight name; each sight has `id`, `name`, `city`, `country`, `category`, `description`,
+`price` and `mustSee`. The text is grouped by city; `structuredContent` is `{ query: { cities?,
+category?, interest?, free, limit }, total, count, sights }`. No match is a `No sights match`
+message, not an error.
 `packing_list` takes the same arguments as `plan_trip`, plans the trip with the same engine and
 reads the dataset's monthly climate for the months each city's days fall in: clothing layers for
 the average highs (warm above 24°C, mild 14 to 24°C, cool 5 to 14°C, cold below 5°C), rain gear
