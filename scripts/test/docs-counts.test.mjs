@@ -82,6 +82,40 @@ test('README quotes the current dataset and rail counts', () => {
   assert.match(md, new RegExp(`All ${rail.total} of its links take the fastest`));
 });
 
+/** Phrasebook coverage from data/phrases.json, counted the way phrasebookCoverage() does. */
+function phraseCounts() {
+  const book = JSON.parse(read('data/phrases.json'));
+  const entries = Object.entries(book.countries);
+  const covered = entries.filter(([, c]) => Array.isArray(c.languages) && c.languages.length > 0);
+  return {
+    languages: Object.keys(book.languages).length,
+    total: entries.length,
+    covered: covered.length,
+    gaps: entries.length - covered.length,
+    partial: covered.filter(([, c]) => Array.isArray(c.notCovered) && c.notCovered.length > 0).length,
+  };
+}
+
+test('README, backend/README, CHANGELOG, STATUS and docs/EXAMPLES quote the current phrasebook coverage', () => {
+  // Round 40: the phrasebook docs still said 58 languages in 138 of 140 countries after four
+  // more countries joined the dataset (144 countries, 142 covered). docs/EXAMPLES failed
+  // check-examples; nothing guarded the phrasebook counts.
+  const p = phraseCounts();
+  assert.ok(p.languages >= 50 && p.gaps > 0 && p.gaps < p.total, JSON.stringify(p));
+  const span = `${p.covered} of the ${p.total}`;
+  const readme = read('README.md');
+  assert.match(readme, new RegExp(`covering ${span} countries in the dataset`), 'README feature bullet');
+  assert.match(readme, new RegExp(`${p.languages} languages, ${p.total} countries`), 'README tools table');
+  assert.match(readme, new RegExp(`${p.languages} languages, ${p.total} countries, ${p.covered}\\s+with an entry`), 'README phrasebook section');
+  assert.match(readme, new RegExp(`in ${span} countries of the dataset`), 'README phrasebook limits');
+  assert.match(read('backend/README.md'), new RegExp(`${p.languages} languages, ${p.total} countries`), 'backend/README tools table');
+  assert.match(read('CHANGELOG.md'), new RegExp(`${p.languages} languages, ${p.total} countries: ${p.covered} with an entry`), 'CHANGELOG');
+  assert.match(read('docs/EXAMPLES.md'), new RegExp(`The table covers ${p.languages} languages in ${span} countries in the dataset`), 'docs/EXAMPLES phrasebook block');
+  const status = read('STATUS.md');
+  assert.match(status, new RegExp(`mapped to all ${p.total} dataset countries: ${p.covered} covered`), 'STATUS phrasebook note');
+  assert.match(status, new RegExp(`${p.partial + p.gaps} countries carry \`notCovered\`: the ${p.gaps} gaps and ${p.partial} countries where`), 'STATUS notCovered count');
+});
+
 test('backend/README, docs/ARCHITECTURE, docs/EXAMPLES and data/SCHEMA quote the current counts', () => {
   assert.match(read('backend/README.md'), new RegExp(`${verified} of ${sights} sights\\s+and ${rail.verified} of ${rail.total} train connections`));
   assert.match(read('docs/ARCHITECTURE.md'), new RegExp(`across all ${cities} cities`));

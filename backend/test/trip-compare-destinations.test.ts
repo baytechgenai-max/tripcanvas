@@ -269,6 +269,30 @@ test('resolution: ids, names, aliases, case, text input, fuzzy and country notes
   assert.deepEqual(compareDestinations({ destinations: ['Porto', 'Berlin', 'Tokyo'] }).destinations.map((d) => d.name), ['Porto', 'Berlin', 'Tokyo']);
 });
 
+test('text input keeps dataset names with commas and "and" together, like plan_trip', () => {
+  // Round 40: the text path split on every comma and "and", so a dataset name with a comma
+  // ("Chicago, Illinois", "Washington, D.C.") or a country with "and" ("Trinidad and Tobago",
+  // "Saint Vincent and the Grenadines") was broken and refused as an unknown place.
+  const cases: Array<[string, string[]]> = [
+    ['Chicago, Illinois and Lisbon', ['chicago', 'lisbon']],
+    ['Washington, D.C. and Lisbon', ['washington-dc', 'lisbon']],
+    ['Trinidad and Tobago and Tokyo', ['port-of-spain', 'tokyo']],
+    ['Port of Spain, Trinidad and Tobago and Tokyo', ['port-of-spain', 'tokyo']],
+    ['Saint Vincent and the Grenadines and Tokyo', ['kingstown', 'tokyo']],
+    ['Tokyo, Japan and Osaka, Japan', ['tokyo', 'osaka']],
+    ['Chicago, Illinois; Washington, D.C. & Tokyo', ['chicago', 'washington-dc', 'tokyo']],
+  ];
+  for (const [text, ids] of cases) {
+    const r = compareDestinations({ destinations: text });
+    assert.deepEqual(r.destinations.map((d) => d.id), ids, text);
+    assert.equal(r.notes, undefined, `${text}: no read note for an exact name`);
+  }
+  // A single place that happens to contain a comma is not enough to compare, and the list limit
+  // still counts places after splitting.
+  assert.throws(() => compareDestinations({ destinations: 'Chicago, Illinois' }), /At least 2 destinations are needed/);
+  assert.throws(() => compareDestinations({ destinations: 'Tokyo, Kyoto, Lisbon, Rome and Paris' }), /Too many destinations/);
+});
+
 test('duplicates are kept once with a note; one unique destination left is an error', async () => {
   const { client, close } = await connect();
   try {
@@ -287,6 +311,12 @@ test('duplicates are kept once with a note; one unique destination left is an er
       'Japan is a country, so Tokyo (its best-covered city) was compared.',
       'Tokyo was listed twice; kept it once.',
     ]);
+    // Listed three or more times: one note, with the real count (round 40: it printed the same
+    // "listed twice" note once per extra copy).
+    const thrice = compareDestinations({ destinations: ['Tokyo', 'Berlin', 'tokyo', 'Tokyo'] });
+    assert.deepEqual(thrice.destinations.map((d) => d.name), ['Tokyo', 'Berlin']);
+    assert.deepEqual(thrice.notes, ['Tokyo was listed 3 times; kept it once.']);
+    assert.equal(compareDestinationsSummary(thrice).split('\n').filter((l) => /kept it once/.test(l)).length, 1);
 
     // Two copies of the same destination leave one: an error naming the duplicate.
     assert.throws(() => compareDestinations({ destinations: ['Tokyo', 'tokyo'] }), (e: unknown) => {
@@ -515,6 +545,13 @@ test('MCP: text equals the summary, structuredContent carries dataQuality, and a
     assert.equal(dup.content[0].text!.split('\n').at(-3), 'Tokyo was listed twice; kept it once.');
     assert.equal(dup.content[0].text!.split('\n').at(-2), COMPARE_DEST_NOTE);
     assert.equal(dup.content[0].text!.split('\n').at(-1), DISCLAIMER);
+
+    // Commas and "and" inside a dataset place name ("Washington, D.C.", "Chicago, Illinois") do
+    // not split the text over MCP either.
+    const dc = (await client.callTool({ name: 'compare_destinations', arguments: { destinations: 'Washington, D.C. and Chicago, Illinois' } })) as ToolResult;
+    assert.ok(!dc.isError, dc.content[0].text);
+    assert.deepEqual(dc.structuredContent!.destinations.map((d) => d.id), ['washington-dc', 'chicago']);
+    assert.ok(dc.content[0].text!.startsWith('Destination comparison: Washington, D.C. (United States) and Chicago (United States).'));
   } finally {
     await close();
   }

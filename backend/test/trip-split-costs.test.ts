@@ -98,8 +98,16 @@ test('parseSplitCents reads numbers and "$1,234.50" text into integer cents and 
   assert.equal(parseSplitCents('$1,200.50', 'x'), 120050);
   assert.equal(parseSplitCents(' $ 1,234.56 ', 'x'), 123456);
   assert.equal(parseSplitCents('0', 'x'), 0);
+  assert.equal(parseSplitCents('1,000,000.00', 'x'), 100000000);
   assert.equal(parseSplitCents(1e7, 'x'), SPLIT_MAX_CENTS);
   assert.equal(parseSplitCents(9999999.99, 'x'), SPLIT_MAX_CENTS - 1, 'largest two-decimal amount');
+  // Round 40: a string with misplaced commas or spaces inside the digits ("$1,2,3" -> $123,
+  // "1 2" -> $12) was silently read as a different amount. Only plain digits or proper thousands
+  // groups are amounts now.
+  for (const bad of ['1,2,3', '1,00', '12,34', '1,,200', '1,2000', '1,200,00', '1 2', '$1 200', '1\u202e2', '1,234.5.6']) {
+    throwsPlan(() => parseSplitCents(bad, 'total'), /^total must be an amount in US dollars from 0 to 10000000/);
+  }
+  assert.ok(Object.is(parseSplitCents(-0, 'x'), 0), 'negative zero is read as zero');
   for (const bad of [-1, '-1', -0.01, 1.234, '1.234', '0.001', 'abc', '', '  ', '$', '1,23.4.5', NaN, Infinity, -Infinity, 1e7 + 0.01, 1e20, true, null, undefined, {}, []]) {
     throwsPlan(() => parseSplitCents(bad, 'total'), /^total must be an amount in US dollars from 0 to 10000000 with at most two decimal places/);
   }
@@ -717,6 +725,9 @@ test('MCP: bad input and PlanErrors come back as tool errors with plain messages
       [{ total: 100, categories: [{ amount: 100 }], travellers: 2 }, /Give either total or categories, not both/, 'both total and categories'],
       [{ total: -5, travellers: 2 }, /total must be an amount in US dollars from 0 to 10000000/, 'negative total'],
       [{ total: '1.234', travellers: 2 }, /total must be an amount in US dollars from 0 to 10000000/, 'three decimals'],
+      [{ total: '$1,2,3', travellers: 2 }, /total must be an amount in US dollars from 0 to 10000000/, 'misplaced comma groups'],
+      [{ total: '1 2', travellers: 2 }, /total must be an amount in US dollars from 0 to 10000000/, 'space inside the digits'],
+      [{ total: 100, travellers: 2, paidBy: { 'Traveller 1': '1,00', 'Traveller 2': 0 } }, /paidBy\["Traveller 1"\] must be an amount/, 'misplaced comma groups in paidBy'],
       [{ total: 100, travellers: ['Ana', 'Ben'], shares: { Cy: 1 } }, /shares names a traveller who is not in travellers: "Cy"/, 'unknown shares name'],
       [{ total: 100, travellers: ['Ana', 'Ben'], shares: { Ana: 0, Ben: 0 } }, /At least one traveller must have a share above zero/, 'all zero weights'],
       [{ total: 100, travellers: ['Ana', 'Ben'], paidBy: { Ana: 90 } }, /paidBy adds up to \$90 but the total is \$100/, 'payments short'],

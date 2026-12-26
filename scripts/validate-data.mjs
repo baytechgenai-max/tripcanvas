@@ -446,32 +446,39 @@ export function validateDataset({ rootDir = root, files, today } = {}) {
 
 
   // The phrasebook table (data/phrases.json) is checked on a full run: every language carries the
-  // 13 phrases with local script and romanisation, and its country list is exactly the dataset's.
+  // 13 phrases in order with clean, one-line local script and romanisation, and its country list
+  // is exactly the dataset's (round 40: trimmed text, control characters, repeated codes, a gap
+  // with no notCovered, a notCovered language that is also shown, and the top-level note are now
+  // checked too, matching the phrasebook test). Runs for any full-run root that has the file, so
+  // the check can be tested on a temp dataset.
   const PHRASE_IDS = ['hello', 'please', 'thank_you', 'yes', 'no', 'excuse_me', 'sorry', 'goodbye', 'how_much', 'where_is', 'help', 'water', 'food'];
+  const plainText = (v, max = 400) => isStr(v, max) && v === v.trim() && !/[\r\n\t\u0000-\u001f]/.test(v);
   let phraseSummary = '';
-  if (fullDataset && rootDir === root) {
+  const phrasesFile = join(rootDir, 'data', 'phrases.json');
+  if (fullDataset && (rootDir === root || existsSync(phrasesFile))) {
     const perr = (m) => errors.push(`phrases.json: ${m}`);
     let book;
     try {
-      book = JSON.parse(readFileSync(join(rootDir, 'data', 'phrases.json'), 'utf8'));
+      book = JSON.parse(readFileSync(phrasesFile, 'utf8'));
     } catch (e) {
       perr(`cannot parse JSON - ${e.message}`);
     }
     if (book) {
       if (!book || typeof book !== 'object' || book.version !== 1) perr('version must be 1');
+      if (!isStr(book.note, 400)) perr('note must say what the table is');
       if (!Array.isArray(book.phrases) || book.phrases.map((p) => p?.id).join(',') !== PHRASE_IDS.join(',')) {
         perr(`phrases must list ${PHRASE_IDS.join(', ')} in order`);
       }
       const langs = book.languages && typeof book.languages === 'object' ? book.languages : {};
       const used = new Set();
       for (const [code, lang] of Object.entries(langs)) {
-        if (!isStr(lang?.name, 60) || !isStr(lang?.nativeName, 80) || !isStr(lang?.script, 80)) perr(`language ${code}: name, nativeName and script are required`);
+        if (!plainText(lang?.name, 60) || !plainText(lang?.nativeName, 80) || !plainText(lang?.script, 80)) perr(`language ${code}: name, nativeName and script are required, trimmed and one line`);
         const keys = Object.keys(lang?.phrases ?? {});
-        if (keys.length !== PHRASE_IDS.length || PHRASE_IDS.some((id) => !keys.includes(id))) perr(`language ${code}: needs exactly ${PHRASE_IDS.length} phrases (${PHRASE_IDS.join(', ')})`);
+        if (keys.join(',') !== PHRASE_IDS.join(',')) perr(`language ${code}: needs exactly ${PHRASE_IDS.length} phrases in order (${PHRASE_IDS.join(', ')})`);
         for (const id of PHRASE_IDS) {
           const p = lang?.phrases?.[id];
-          if (!p || !isStr(p.local, 200) || !isStr(p.romanization, 200)) perr(`language ${code}.${id}: local and romanization are required`);
-          if (p && p.note !== undefined && !isStr(p.note, 300)) perr(`language ${code}.${id}: note must be a non-empty string`);
+          if (!p || !plainText(p.local, 200) || !plainText(p.romanization, 200)) perr(`language ${code}.${id}: local and romanization are required, trimmed and one line`);
+          if (p && p.note !== undefined && !plainText(p.note, 300)) perr(`language ${code}.${id}: note must be a non-empty, trimmed, one-line string`);
         }
       }
       const countries = book.countries && typeof book.countries === 'object' ? book.countries : {};
@@ -485,18 +492,36 @@ export function validateDataset({ rootDir = root, files, today } = {}) {
           continue;
         }
         if (!entry.languages.length && !isStr(entry.note, 400)) perr(`country ${c}: a country with no entry needs a note saying why`);
+        const seenCodes = new Set();
         for (const code of entry.languages) {
+          if (seenCodes.has(code)) perr(`country ${c}: languages repeats "${code}"`);
+          seenCodes.add(code);
           if (!langs[code]) perr(`country ${c}: unknown language "${code}"`);
           used.add(code);
         }
-        if (entry.notCovered !== undefined && !(Array.isArray(entry.notCovered) && entry.notCovered.length && entry.notCovered.every((x) => isStr(x, 60)))) {
-          perr(`country ${c}: notCovered must be non-empty strings`);
+        const shown = entry.languages.map((code) => langs[code]?.name).filter((n) => typeof n === 'string');
+        if (!entry.languages.length && !(Array.isArray(entry.notCovered) && entry.notCovered.length)) {
+          perr(`country ${c}: a country with no entry must name the languages it lacks in notCovered`);
         }
-        if (entry.note !== undefined && !isStr(entry.note, 400)) perr(`country ${c}: note must be a non-empty string`);
+        if (entry.notCovered !== undefined) {
+          if (!(Array.isArray(entry.notCovered) && entry.notCovered.length && entry.notCovered.every((x) => plainText(x, 60)))) {
+            perr(`country ${c}: notCovered must be non-empty, trimmed, one-line strings`);
+          } else {
+            const seen = new Set();
+            for (const x of entry.notCovered) {
+              const key = x.toLowerCase();
+              if (seen.has(key)) perr(`country ${c}: notCovered repeats "${x}"`);
+              seen.add(key);
+              const same = shown.find((n) => n.toLowerCase() === key);
+              if (same) perr(`country ${c}: notCovered lists "${x}" but ${same} is shown`);
+            }
+          }
+        }
+        if (entry.note !== undefined && !plainText(entry.note, 400)) perr(`country ${c}: note must be a non-empty, trimmed, one-line string`);
       }
       for (const code of Object.keys(langs)) if (!used.has(code)) perr(`language ${code} is not used by any country`);
       const total = Object.keys(countries).length;
-      const covered = Object.values(countries).filter((x) => x?.languages?.length).length;
+      const covered = Object.values(countries).filter((x) => Array.isArray(x?.languages) && x.languages.length).length;
       phraseSummary = `, a phrasebook of ${Object.keys(langs).length} languages in ${covered} of ${total} countries (${total - covered} with no entry)`;
     }
   }

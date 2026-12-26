@@ -535,6 +535,95 @@ test('a 4-decimal file point matches a note quoting the 5-decimal source it was 
   assertOk(run(root));
 });
 
+// --- The phrasebook table (data/phrases.json) ---
+
+const PHRASE_IDS = ['hello', 'please', 'thank_you', 'yes', 'no', 'excuse_me', 'sorry', 'goodbye', 'how_much', 'where_is', 'help', 'water', 'food'];
+
+/** A small valid phrasebook for the Testland city makeCity() builds. */
+function makePhraseBook(over = {}) {
+  const phrases = Object.fromEntries(PHRASE_IDS.map((id) => [id, { local: `local ${id}`, romanization: `roman-${id}` }]));
+  return {
+    version: 1,
+    note: 'A small offline traveller phrase table, for tests.',
+    phrases: PHRASE_IDS.map((id) => ({ id, english: `English ${id}` })),
+    languages: { tt: { name: 'Testish', nativeName: 'Testish', script: 'Latin', phrases } },
+    countries: { Testland: { languages: ['tt'] } },
+    ...over,
+  };
+}
+
+function writePhrases(root, book) {
+  writeFileSync(join(root, 'data', 'phrases.json'), JSON.stringify(book, null, 2));
+}
+
+/** A temp root with one Testland city and the given phrasebook written to data/phrases.json. */
+function phraseRoot(book) {
+  const root = makeRoot();
+  writeDataset(root, 'a.json', [makeCity()]);
+  writePhrases(root, book);
+  return root;
+}
+
+test('phrases.json: a valid table passes and is summarised', () => {
+  const r = run(phraseRoot(makePhraseBook()));
+  assertOk(r);
+  assert.equal(r.phraseSummary, ', a phrasebook of 1 languages in 1 of 1 countries (0 with no entry)');
+
+  // No phrases.json in a temp root: the phrasebook check is skipped, the dataset still validates.
+  const plain = makeRoot();
+  writeDataset(plain, 'a.json', [makeCity()]);
+  const skipped = run(plain);
+  assertOk(skipped);
+  assert.equal(skipped.phraseSummary, '');
+});
+
+test('phrases.json: phrase text, language fields and the phrase list must be clean and complete', () => {
+  const mod = (fn) => {
+    const book = makePhraseBook();
+    fn(book);
+    return run(phraseRoot(book));
+  };
+  // Round 40: these were accepted by the validator while the phrasebook test refused them.
+  assertError(mod((b) => { b.languages.tt.phrases.hello.local = ' local hello'; }), /language tt\.hello: local and romanization/);
+  assertError(mod((b) => { b.languages.tt.phrases.hello.romanization = 'roman\nhello'; }), /language tt\.hello: local and romanization/);
+  assertError(mod((b) => { b.languages.tt.phrases.hello.local = 'local\u0000hello'; }), /language tt\.hello: local and romanization/);
+  assertError(mod((b) => { b.languages.tt.phrases.hello.note = '  spaced note '; }), /language tt\.hello: note/);
+  assertError(mod((b) => { b.languages.tt.name = ' Testish '; }), /language tt: name, nativeName and script/);
+  assertError(mod((b) => { b.languages.tt.script = 'Latin\n'; }), /language tt: name, nativeName and script/);
+  // The phrase keys must be the 13 ids in the table's order, not just the same set.
+  assertError(mod((b) => {
+    const { hello, ...rest } = b.languages.tt.phrases;
+    b.languages.tt.phrases = { ...rest, hello };
+  }), /language tt: needs exactly 13 phrases in order/);
+  assertError(mod((b) => { delete b.languages.tt.phrases.water; }), /language tt: needs exactly 13 phrases in order/);
+  assertError(mod((b) => { b.note = '   '; }), /note must say what the table is/);
+});
+
+test('phrases.json: country entries must be honest about gaps and must not repeat or contradict languages', () => {
+  const mod = (fn) => {
+    const book = makePhraseBook();
+    fn(book);
+    return run(phraseRoot(book));
+  };
+  assertOk(run(phraseRoot(makePhraseBook())));
+  // A country with no entry must name the languages it lacks (the phrasebook test requires it).
+  assertError(mod((b) => { b.countries.Testland = { languages: [], note: 'No phrases here yet.' }; }),
+    /country Testland: a country with no entry must name the languages it lacks in notCovered/);
+  // Repeated language codes, in and out of notCovered.
+  assertError(mod((b) => { b.countries.Testland.languages = ['tt', 'tt']; }), /country Testland: languages repeats "tt"/);
+  assertError(mod((b) => { b.countries.Testland.notCovered = ['Romansh', 'Romansh']; }), /country Testland: notCovered repeats "Romansh"/);
+  // notCovered naming a language that is shown (the engine would silently drop the claim).
+  assertError(mod((b) => { b.countries.Testland.notCovered = ['testish']; }), /country Testland: notCovered lists "testish" but Testish is shown/);
+  // notCovered and the country note must be clean.
+  assertError(mod((b) => { b.countries.Testland.notCovered = [' Romansh ']; }), /country Testland: notCovered/);
+  assertError(mod((b) => { b.countries.Testland.notCovered = ['Romansh\n']; }), /country Testland: notCovered/);
+  assertError(mod((b) => { b.countries.Testland.note = '  Spaced note. '; }), /country Testland: note/);
+  // A partial country that names its missing language is fine.
+  const partial = makePhraseBook();
+  partial.countries.Testland = { languages: ['tt'], notCovered: ['Romansh'] };
+  assertOk(run(phraseRoot(partial)));
+});
+
 // --- The command line ---
 
 test('CLI: the real dataset validates and a broken file exits 1 with the record named', () => {

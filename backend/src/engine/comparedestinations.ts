@@ -19,7 +19,7 @@ import { clip, echoList, plain } from './echo.js';
 import { round } from './geo.js';
 import { PlanError } from './planner.js';
 import { DISCLAIMER } from './provenance.js';
-import { dailyPerPerson, monthName, resolveDestination } from './search.js';
+import { dailyPerPerson, monthName, resolveDestination, splitPlaces } from './search.js';
 
 /** Fewest destinations compared side by side. */
 export const COMPARE_DEST_MIN = 2;
@@ -41,16 +41,9 @@ export interface CompareDestinationsParams {
   destinations: string | string[];
 }
 
-/** Split free text on commas, semicolons, ampersands, plus signs and the word "and". */
-const splitList = (s: string): string[] =>
-  s
-    .split(/\s*(?:,|;|&|\+|\band\b)\s*/i)
-    .map((x) => x.trim())
-    .filter(Boolean);
-
-/** Read `destinations` as a list of clean texts: a list is taken item by item, text is split. */
-function readDestinationList(input: unknown): string[] {
-  if (typeof input === 'string') return splitList(plain(input));
+/** Read `destinations` as a list of clean texts: a list is taken item by item, text is split like plan_trip's. */
+function readDestinationList(input: unknown, dests: Destination[]): string[] {
+  if (typeof input === 'string') return splitPlaces(plain(input), dests);
   if (Array.isArray(input)) {
     return input
       .filter((x): x is string => typeof x === 'string')
@@ -123,7 +116,7 @@ export function compareDestinations(
   params: CompareDestinationsParams,
   dests: Destination[] = allDestinations(),
 ): CompareDestinationsResult {
-  const raw = readDestinationList(params?.destinations);
+  const raw = readDestinationList(params?.destinations, dests);
   if (raw.length < COMPARE_DEST_MIN) {
     throw new PlanError(
       raw.length === 0
@@ -137,7 +130,11 @@ export function compareDestinations(
     );
   }
 
-  const notes: string[] = [];
+  // Notes are built in the order places are read; a repeated destination leaves a placeholder where
+  // its second copy sat and is worded once after the loop, with the real count (listed twice, or
+  // listed 3 times).
+  const notes: Array<string | { dupId: string }> = [];
+  const counted = new Map<string, { name: string; count: number; noted: boolean }>();
   const picked: Destination[] = [];
   const unknown: string[] = [];
   const suggestions: string[] = [];
@@ -153,10 +150,16 @@ export function compareDestinations(
     if (r.via === 'country') {
       notes.push(`${clip(text, 40)} is a country, so ${r.match.name} (its best-covered city) was compared.`);
     }
-    if (picked.some((d) => d.id === r.match!.id)) {
-      notes.push(`${r.match.name} was listed twice; kept it once.`);
+    const seen = counted.get(r.match.id);
+    if (seen) {
+      seen.count++;
+      if (!seen.noted) {
+        seen.noted = true;
+        notes.push({ dupId: r.match.id });
+      }
       continue;
     }
+    counted.set(r.match.id, { name: r.match.name, count: 1, noted: false });
     picked.push(r.match);
   }
   if (unknown.length) {
@@ -169,12 +172,17 @@ export function compareDestinations(
     );
   }
 
+  const destinationNotes = notes.map((n) => {
+    if (typeof n === 'string') return n;
+    const c = counted.get(n.dupId)!;
+    return `${c.name} was listed ${c.count === 2 ? 'twice' : `${c.count} times`}; kept it once.`;
+  });
   const destinations = picked.map(factsOf);
   return {
     kind: 'compare-destinations',
     destinations,
     fits: fitsOf(destinations),
-    ...(notes.length ? { notes } : {}),
+    ...(destinationNotes.length ? { notes: destinationNotes } : {}),
   };
 }
 

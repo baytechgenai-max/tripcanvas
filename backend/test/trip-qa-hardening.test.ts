@@ -89,6 +89,10 @@ test('free text "City, Country" stays one city: Tokyo, Japan is Tokyo, not Tokyo
     ['Florence, Italy and Rome', ['florence', 'rome']],
     ['New York, USA and Boston, USA', ['new-york', 'boston']],
     ['Washington, D.C. and New York', ['washington-dc', 'new-york']],
+    ['Chicago, Illinois and Tokyo', ['chicago', 'tokyo']],
+    // Round 40: a country with "and" whose name spans more than one word per side.
+    ['Saint Vincent and the Grenadines and Tokyo', ['kingstown', 'tokyo']],
+    ['Port of Spain, Trinidad and Tobago and Tokyo', ['port-of-spain', 'tokyo']],
   ];
   for (const [text, want] of cases) {
     const t = planTrip({ destinations: text, days: 4 }, dests);

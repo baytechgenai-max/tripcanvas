@@ -306,6 +306,35 @@ function placeIndex(dests: Destination[]): PlaceIndex {
 }
 
 /**
+ * The country with 'and' in its name that starts at `chunks[i]`, re-joined, or null. The words
+ * around the 'and' can be spread over several chunks ('Saint Vincent' + 'the Grenadines') and the
+ * first chunk can carry a comma prefix ('Port of Spain, Trinidad' + 'Tobago').
+ */
+function andCountryPhrase(
+  chunks: readonly string[],
+  i: number,
+  andCountries: readonly string[][],
+): { phrase: string; take: number } | null {
+  const first = chunks[i];
+  const comma = first.lastIndexOf(',');
+  const head = comma >= 0 ? first.slice(0, comma).trim() : '';
+  const tail = (comma >= 0 ? first.slice(comma + 1) : first).trim();
+  for (const words of andCountries) {
+    const want = words.join(' ');
+    let joined = norm(tail);
+    for (let take = 1; take <= words.length && i + take <= chunks.length; take++) {
+      if (take > 1) joined += ` ${norm(chunks[i + take - 1])}`;
+      if (joined === want) {
+        const groups = [tail, ...chunks.slice(i + 1, i + take)];
+        return { phrase: `${head ? `${head}, ` : ''}${groups.join(' and ')}`, take };
+      }
+      if (joined.length >= want.length) break;
+    }
+  }
+  return null;
+}
+
+/**
  * Split free text that names places into its places. Commas, 'and', '&', ';' and '+' separate
  * places, but a comma or 'and' that belongs to a place name does not: 'Tokyo, Japan' and
  * 'Washington, D.C.' stay one place each, 'Trinidad and Tobago' stays a country, and
@@ -319,16 +348,11 @@ export function splitPlaces(text: string, dests: Destination[]): string[] {
   const chunks = raw.split(PLACE_SEPARATOR).map((x) => x.trim()).filter(Boolean);
   const out: string[] = [];
   for (let i = 0; i < chunks.length; ) {
-    // A country name can contain 'and' ('Trinidad and Tobago'): join those chunks back.
-    let take = 1;
-    for (const words of idx.andCountries) {
-      if (i + words.length <= chunks.length && words.every((w, k) => norm(chunks[i + k]) === w)) {
-        take = words.length;
-        break;
-      }
-    }
-    const phrase = chunks.slice(i, i + take).join(' and ');
-    i += take;
+    // A country name can contain 'and' ('Trinidad and Tobago', 'Saint Vincent and the Grenadines',
+    // 'Port of Spain, Trinidad and Tobago'): join the chunks that spell it back into one place.
+    const country = andCountryPhrase(chunks, i, idx.andCountries);
+    const phrase = country ? country.phrase : chunks[i];
+    i += country ? country.take : 1;
     if (!phrase.includes(',') || namesOnePlace(phrase, dests)) {
       out.push(phrase);
       continue;

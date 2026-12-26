@@ -293,6 +293,42 @@ test('too many sights: at most 8 stops, the rest are named as left out over the 
   }
 });
 
+test('fractional hours budgets: the reported totals never exceed the budget', () => {
+  // Round 40: rounding walk hours and visit hours each to 0.01 could push totalHours over a budget
+  // with more than two decimals (Abidjan at 2.8875 h totalled 2.89 h).
+  const cases: Array<[string, number, number]> = [
+    ['abidjan', 2.8875, 2.89],
+    ['almaty', 3.0483, 3.05],
+    ['antananarivo', 2.9972, 3],
+    ['roseau', 2.836, 2.84],
+    ['sofia', 4.966, 4.97],
+    ['barcelona', 5.9869, 5.99],
+  ];
+  for (const [city, hours, before] of cases) {
+    const r = walkingTour({ city, hours });
+    assert.ok(r.stops.length > 0, `${city} has stops`);
+    assert.ok(r.totals.totalHours <= hours, `${city} at ${hours} h totals ${r.totals.totalHours} h`);
+    assert.ok(r.totals.totalHours <= before, `${city} total`);
+    assert.equal(r.totals.totalHours, round(r.totals.walkHours + r.totals.visitHours, 2));
+    const head = walkingTourSummary(r).split('\n')[0];
+    assert.ok(head.endsWith(`= ${r.totals.totalHours} h of a ${Number(hours.toFixed(2))} h budget.`), head);
+  }
+  // Every city and a spread of sub-cent budgets: the budget always holds, and when nothing fits
+  // the smallest budget the note suggests really does fit a tour.
+  for (const d of dests) {
+    for (const hours of [0.333, 0.777, 1.234, 2.345, 3.456, 4.567, 5.678, 7.891, 9.999, 11.111]) {
+      const r = walkingTour({ city: d.id, hours });
+      assert.ok(r.totals.totalHours <= hours + 1e-9, `${d.name} at ${hours} h totals ${r.totals.totalHours}`);
+      assert.equal(r.totals.totalHours, round(r.totals.walkHours + r.totals.visitHours, 2), `${d.name} ${hours} h adds up`);
+      if (!r.stops.length) {
+        const m = /Try at least ([\d.]+) h\./.exec(r.notes?.[0] ?? '');
+        assert.ok(m, `${d.name} at ${hours} h names the smallest budget`);
+        assert.ok(walkingTour({ city: d.id, hours: Number(m![1]) }).stops.length > 0, `${d.name}: the suggested ${m![1]} h fits`);
+      }
+    }
+  }
+});
+
 test('a city with no sights is an empty tour with a note, not an error', () => {
   const base = byId.get('rome')!;
   const empty: Destination = { ...base, id: 'emptyville', name: 'Emptyville', country: 'Testland', countryCode: 'TL', lat: 0, lon: 0, pois: [] };

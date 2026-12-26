@@ -71,17 +71,17 @@ const shown = (input: unknown): string => {
 };
 
 /**
- * A dollar amount as integer cents. Accepts a number or text such as "$1,200.50" (plain digits
- * with optional commas, a leading $ and up to two decimal places). Zero is allowed; negative,
- * fractional cents and anything over $10,000,000 are refused.
+ * A dollar amount as integer cents. Accepts a number or text such as "$1,200.50" (plain digits,
+ * or proper thousands groups of three after the first group, with optional leading $ and up to two
+ * decimal places). Zero is allowed; negative, fractional cents, misplaced commas or spaces inside
+ * the digits, and anything over $10,000,000 are refused.
  */
 export function parseSplitCents(input: unknown, label: string): number {
   let n: number | undefined;
   if (typeof input === 'number') n = input;
   else if (typeof input === 'string') {
-    const cleaned = plain(input).replace(/^\$\s*/, '').replace(/,/g, '').replace(/\s+/g, '');
-    const m = /^(\d+)(?:\.(\d+))?$/.exec(cleaned);
-    if (m && (m[2] === undefined || m[2].length <= 2)) n = Number(cleaned);
+    const digits = plain(input).replace(/^\$\s*/, '');
+    if (/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test(digits)) n = Number(digits.replace(/,/g, ''));
   }
   const bad =
     `${label} must be an amount in US dollars from 0 to ${SPLIT_MAX_USD} with at most two decimal places, such as 1200.50` +
@@ -91,7 +91,7 @@ export function parseSplitCents(input: unknown, label: string): number {
   const rounded = Math.round(scaled);
   // A float such as 19.99 * 100 is 1998.9999999999998: allow float noise, refuse real sub-cent values.
   if (Math.abs(scaled - rounded) > 1e-5) throw new PlanError(bad);
-  return rounded;
+  return rounded === 0 ? 0 : rounded;
 }
 
 /** A share weight as a number and as whole millionths (so allocation is exact integer arithmetic). */

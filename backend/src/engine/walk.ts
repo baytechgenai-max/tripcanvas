@@ -108,7 +108,6 @@ export function walkingTour(params: WalkingTourParams, dests: Destination[] = al
   let current: LatLon = startPoint;
   const remaining = [...routable];
   const stops: WalkingTourStop[] = [];
-  let used = 0;
   let totalKm = 0;
   let visitTotal = 0;
   let capped = false;
@@ -125,8 +124,12 @@ export function walkingTour(params: WalkingTourParams, dests: Destination[] = al
       const legKm = round(haversineKm(current, p), 2);
       const returnKm = round(haversineKm(p, startPoint), 2);
       const visit = visitOf(p);
-      const need = legKm / WALK_SPEED_KMH + visit + returnKm / WALK_SPEED_KMH;
-      if (used + need <= hours + 1e-9) {
+      // Fit the loop the way the totals are reported: distance and visit hours are each rounded to
+      // 0.01, so checking only the unrounded sum could report a totalHours just over the budget
+      // (a budget with more than two decimals: 2.8875 h came out as 2.89 h).
+      const fits =
+        round(round(round(totalKm + legKm + returnKm, 2) / WALK_SPEED_KMH, 2) + round(visitTotal + visit, 2), 2) <= hours + 1e-9;
+      if (fits) {
         chosen = { p, legKm, visit };
         break;
       }
@@ -141,7 +144,6 @@ export function walkingTour(params: WalkingTourParams, dests: Destination[] = al
       walkKm: chosen.legKm,
       walkMinutes: minutesOf(chosen.legKm),
     });
-    used += chosen.legKm / WALK_SPEED_KMH + chosen.visit;
     totalKm = round(totalKm + chosen.legKm, 2);
     visitTotal = round(visitTotal + chosen.visit, 2);
     current = chosen.p;
