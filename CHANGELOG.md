@@ -225,7 +225,7 @@ First version.
   read-only and closed-world.
 - `find_sight`: find a sight anywhere in the dataset. Takes `query` (a sight name or id, or part
   of one, 1 to 60 characters) and optional `city` (a name, id or alias to narrow the search;
-  unknown is an error with close matches). Searches every sight's name and id across all 198
+  unknown is an error with close matches). Searches every sight's name and id across all 202
   cities, ignoring case, accents and punctuation and tolerating small typos like `mustSee`
   (`Sacre Coeur` finds "Sacre-Coeur and Montmartre" in Paris and "Sacré-Cœur Cathedral" in
   Algiers; `Coloseum`, `Eifel Tower`). Exact names and ids rank first, then the parts of a
@@ -461,7 +461,6 @@ First version.
   timetables, and Madrid-Lisbon is a rail trip with changes via Badajoz, not a through train). The record, with each URL, page
   revision and quote, is `data/sources/2026-12-21-rail.json`, and a test holds the graph to it
   (see `data/SCHEMA.md`, "Rail timetable").
-- Every tool result labels what is unverified: its text ends with "2770 of 2783 sights and 145 of
 - Every tool result labels what is unverified: its text ends with "2830 of 2843 sights and 145 of
   145 train connections are checked against a published source; the rest are unverified
   estimates", the Markdown export ends with the same note, and `structuredContent.dataQuality`
