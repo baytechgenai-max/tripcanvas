@@ -104,7 +104,7 @@ function expectStatus(url, status, host, method = "GET") {
 
 /** The commands in README code blocks marked `<!-- quickstart -->`, in order. */
 function quickstartCommands(markdown) {
-  const lines = markdown.split("\n");
+  const lines = markdown.replace(/\r\n?/g, "\n").split("\n");
   const commands = [];
   lines.forEach((line, i) => {
     if (line.trim() !== "<!-- quickstart -->") return;

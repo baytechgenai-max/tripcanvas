@@ -157,7 +157,9 @@ test('the HTTP entry point applies the limits to /mcp when TRIPCANVAS_RATE_LIMIT
   const port: number = await freePort('127.0.0.1');
   const child = spawn(process.execPath, ['--import', 'tsx', entry, '--http', '--port', String(port)], {
     stdio: ['ignore', 'ignore', 'pipe'],
-    env: { ...process.env, TRIPCANVAS_RATE_LIMIT: 'on', TRIPCANVAS_RATE_PER_CLIENT: '60/3' },
+    // 6 per minute (one token every 10 s) with a burst of 3: the fourth request is over the limit however slow
+    // the machine is. 60/3 let a slow runner refill a token between requests (macos-15-intel, 27 Dec).
+    env: { ...process.env, TRIPCANVAS_RATE_LIMIT: 'on', TRIPCANVAS_RATE_PER_CLIENT: '6/3' },
   });
   try {
     let log = '';
