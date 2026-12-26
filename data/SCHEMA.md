@@ -13,6 +13,32 @@ node scripts/validate-data.mjs data/destinations/x.json   # one file
 A complete example lives in `data/examples/destination.example.json` (truncated to 2 POIs;
 real entries need at least 6, ideally 8). Allowed vocabulary lives in `data/vocabulary.json`.
 
+Besides the fields below, `scripts/validate-data.mjs` checks across files and against the
+verification logs (every failure names the file, record and sight):
+
+- **Unique ids and names.** Destination ids, sight ids and destination names and aliases are
+  unique (names and aliases compared ignoring case, spacing and accents; a sight name may repeat
+  in another city but not in its own). Accented and plain spellings of one alias (`Quebec`,
+  `Québec`) are both fine; exact repeats are not. A country name and its `countryCode` must mean
+  the same thing in every file.
+- **Coordinates.** `lat` in -90 to 90, `lon` in -180 to 180, at most **4 decimal places**, not
+  `0, 0`, and every sight within 90 km of its city centre.
+- **Shared sights.** Two sights of different cities within 100 m of each other fail: it is
+  either one place listed twice or a coordinate slip. A place that really is a day trip from
+  both cities is listed in `KNOWN_SHARED_SIGHTS` in the validator with the reason; the run
+  prints it as a `note` (today: Chillon Castle for Geneva and Lausanne, and Nara Park and
+  Todai-ji for Kyoto and Nara). Remove the entry when the pair is deduplicated.
+- **Verification logs** (`data/verification/<file>.json`, checked for files in
+  `data/destinations/`): the log exists and has one entry per sight in the file; every entry is a
+  sight of that same file (no unknown ids, no duplicate entries); `checked` is a real
+  `YYYY-MM-DD` date not in the future; `status` is `confirmed`, `corrected` or `unconfirmed`;
+  `confirmed` and `corrected` entries cite a `source` (a plain-text citation from older logs is
+  still accepted, an `http(s)` URL must parse); a `corrected` entry's `note` records
+  `lat/lon <oldLat>, <oldLon> -> <newLat>, <newLon>`, its new point is the point in the file
+  (within 4-decimal rounding) and its old point is at least 10 m away; an `unconfirmed` entry
+  says in `note` what was searched. A verification directory file with no destination file fails
+  in a full run.
+
 ## Destination
 
 | Field | Type | Notes |

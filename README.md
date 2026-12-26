@@ -915,7 +915,7 @@ from Natural Earth outlines bundled at build time, so it needs no tiles and no n
 
 ```bash
 npm test                 # engine tests (fuzz, dataset invariants, rail graph) and view tests
-npm run validate:data    # schema and sanity checks for every destination
+npm run validate:data    # schema, cross-file and verification-log checks for every destination
 npm run verification     # how much of the dataset is checked against outside sources
 npm run report           # dataset summary: cities, sights, categories, costs
 npm run smoke            # the built server over real MCP on stdio
