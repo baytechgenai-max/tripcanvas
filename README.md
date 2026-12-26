@@ -775,8 +775,10 @@ and `fits`: `budget-style` (the `budget` tier for the same trip), `budget-shorte
 tier with one day fewer, never below the cities' minimum days), `mid-shorter` (the balanced tier
 with days dropped from the longest city one at a time until it fits or the minimums are reached)
 and `mid-drop-sights` (the balanced tier with the most expensive optional paid sights left out
-through `avoid` until it fits or none are left; must-see sights and the caller's own `avoid` are
-kept). A cheaper month is not offered because the dataset has no month-by-month prices; a note
+through `avoid` until it fits or none are left, offered only when that costs less than the
+balanced plan — leaving a sight out can let a lower-ranked but pricier one take its place; must-see
+sights and the caller's own `avoid` are kept). A cheaper month is not offered because the dataset
+has no month-by-month prices; a note
 says so. `structuredContent` is `{ kind, target, total, perPerson, gap, perPersonGap, headroom,
 perPersonHeadroom, fits, travellers, days, cities: [{ id, name, days }], options }` (plus `notes`
 when over budget). Invalid budgets and unknown cities are clear errors. It has no view.
@@ -842,7 +844,10 @@ has no view.
 
 1. **Resolve** free text to a city: names, ids, aliases, accents, small typos. Country names and
    common forms ("USA", "UK", "two weeks in Italy") work too: a country on its own with enough days
-   becomes a tour of its cities. Everyday interest words ("temples", "kids") map onto the data's tags.
+   becomes a tour of its cities. A city written with its country or region stays one city ("Tokyo,
+   Japan", "New York, USA", "Washington, D.C.", "Chicago, Illinois"), in a list and in free text
+   alike; commas, "and", "&", ";" and "+" separate cities otherwise. Everyday interest words
+   ("temples", "kids") map onto the data's tags.
    Must-see sights (`mustSee`, up to 12) are matched against every sight the same way: a sight in a
    city not named adds that city at the end of the trip, and an unknown sight is an error. Things to
    leave out (`avoid`, up to 24) are read as a sight or a city: an avoided city is left out, as is

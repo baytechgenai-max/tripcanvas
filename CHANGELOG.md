@@ -248,6 +248,21 @@ First version.
   echoed. The HTTP body cap is now stated (100 kB, as before; a request at every limit is about
   52 kB) and its 413 says "the limit is 100 kB". Pending owner review
   (`key_decisions/2026-12-12-optimize-calls.md`).
+- Planning-engine hardening (round 39 QA): a city written with its country or region stays one
+  city in free text and in lists — `"Tokyo, Japan"` plans Tokyo only (it used to add Kyoto),
+  `"New York, USA"` plans New York only (it used to add San Francisco), `"Washington, D.C."` and
+  `"Port of Spain, Trinidad and Tobago"` no longer fail on the comma, and `"Chicago, Illinois"`
+  works; `resolveDestination` accepts a country code or alias after a city and a small typo
+  (`"Barcelna, Spain"` is Barcelona). `optimize_order` no longer splits a list item on its comma
+  and counts its 2-to-8 limit on different cities, so a repeated name does not make eight cities
+  "too many". `fit_budget`'s `mid-drop-sights` option is offered only when leaving sights out
+  costs less than the balanced plan (removing a planned sight can let a lower-ranked but pricier
+  one take its place: 108 of 1,782 single-city fits used to offer an option that raised the
+  total). Wrong-typed engine input (a bad `pace` or `style`, a null or non-string destination
+  item, non-string interests, a numeric `startDate`) is a `PlanError` or ignored instead of a
+  `TypeError`. `startDate` years 0-99 no longer silently become 1900-1999 (`0050-06-15` was
+  planned as 1950-06-15), and a trip whose last day would pass 9999 is planned undated instead of
+  returning a malformed `endDate` (`+010000-02`). `best_months` reads city text the same way.
 
 ### Planning
 

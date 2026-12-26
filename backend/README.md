@@ -178,7 +178,8 @@ balanced tier and compares the total with the target. At or under it returns `fi
 `headroom` (and `perPersonHeadroom`); over, the `gap` and up to 5 `options` that close it, each
 re-planned by `planTrip`: `budget-style`, `budget-shorter` (one day fewer, never below the
 cities' minimum days), `mid-shorter` (days dropped from the longest city one at a time) and
-`mid-drop-sights` (the priciest optional paid sights left out through `avoid`). Each option has
+`mid-drop-sights` (the priciest optional paid sights left out through `avoid`, offered only while
+that costs less than the balanced plan). Each option has
 `label`, `changes`, `total`, `perPerson`, `saving`, `perPersonSaving` and `fits`. A cheaper month
 is not offered (the dataset has no month-by-month prices) and a note says so.
 `structuredContent` is `{ kind, target, total, perPerson, gap, perPersonGap, headroom,
