@@ -63,7 +63,7 @@ const KNOWN_ELSEWHERE = new Set(['paros', 'vence', 'kobe', 'xian', 'venice beach
 // A resolve asks for every city's keys up to six times, and norm() is the costly part of that
 // (Unicode decomposition plus two regular expressions), so each destination's keys are kept.
 const keyCache = new WeakMap<Destination, string[]>();
-function keysOf(d: Destination): string[] {
+export function keysOf(d: Destination): string[] {
   let keys = keyCache.get(d);
   if (!keys) keyCache.set(d, (keys = [d.id.replace(/-/g, ' '), d.name, ...(d.aliases ?? [])].map(norm).filter(Boolean)));
   return keys;

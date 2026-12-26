@@ -195,13 +195,16 @@ laid out with the planner's timing rules: it starts at 09:00 (or when you are fr
 arrival journey), morning sights first, a lunch hour around noon, evening sights from 18:00
 (nightlife 20:00). Each stop is `{ poiId, name, category, arrive, depart, durationHours,
 costUSD, slot, neighborhood?, blurb, mustSee?, leg?, hoursNote?, meal? }` with its `leg` from the
-previous stop and its `hoursNote`; `meals` holds the lunch and dinner slots. When the day is
-dated, sights usually closed that weekday are dropped (`dropped`, reason `closed`) and open sights
-from the same city fill the gaps; sights past midnight are dropped as `time`. Unknown cities, both
-or neither of `city` and `destinations`, a `day` outside the trip, and `days` or `day` above 1
-with `city` are errors. `structuredContent` is `{ kind: "day-plan", mode, city, day, totalDays,
-date?, weekday?, pace, title, startsAt, endsAt?, stops, meals, walkKm, sightseeingHours, costUSD,
-travel?, returnTravel?, dayTrip?, dropped, notes }`. It has no view.
+previous stop and its `hoursNote`; `meals` holds the lunch and dinner slots on the 5-minute
+clock (no slot starts before the leg from the previous sight arrives; a dinner before the evening
+stop needs at least 30 minutes). When the day is dated, sights usually closed that weekday are
+dropped (`dropped`, reason `closed`) and open sights from the same city fill the gaps; sights
+past midnight are dropped as `time`, both the day plan's own and the planner's (reported with
+`(must-see)` in the text when one was asked for). Unknown cities, a `city` that names two or more
+places, both or neither of `city` and `destinations`, a `day` outside the trip, and `days` or
+`day` above 1 with `city` are errors. `structuredContent` is `{ kind: "day-plan", mode, city, day,
+totalDays, date?, weekday?, pace, title, startsAt, endsAt?, stops, meals, walkKm,
+sightseeingHours, costUSD, travel?, returnTravel?, dayTrip?, dropped, notes }`. It has no view.
 `walking_tour` takes `city` (a name, id or alias; unknown is an error with close matches) and an
 optional `hours` budget (0.25 to 12, default 3) for the whole loop. Starting and ending at the
 city centre (the dataset's `lat`/`lon`), it adds the nearest unvisited sight from the current

@@ -373,7 +373,7 @@ try {
   assert.ok(dayPlan.structuredContent.stops[1].leg, 'the second stop carries its leg');
   assert.deepEqual(dayPlan.structuredContent.meals.map((m) => m.meal), ['lunch', 'dinner']);
   assert.match(dayPlan.content[0].text, /^Day 2 of 3 in Rome, Italy, Tue 2027-05-04: /);
-  assert.match(dayPlan.content[0].text, /Lunch 12:35-13:35/);
+  assert.match(dayPlan.content[0].text, /Lunch 12:40-13:40/);
   const mondayFlorence = await request('tools/call', { name: 'day_plan', arguments: { city: 'Florence', date: '2027-05-03' } });
   assert.ok(!mondayFlorence.isError, mondayFlorence.content?.[0]?.text);
   assert.deepEqual(mondayFlorence.structuredContent.dropped.map((d) => d.name), ['Uffizi Gallery', "Galleria dell'Accademia"]);

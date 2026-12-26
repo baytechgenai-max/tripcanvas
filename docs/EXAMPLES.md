@@ -559,7 +559,7 @@ Day 2 of 3 in Rome, Italy, Tue 2027-05-04: Vatican, Centro Storico & more
 Starts 09:00, ends 19:00. 4 sights, 7 h sightseeing, 3.2 km walked, $27 in entry fees.
 09:00-12:30 Vatican Museums and Sistine Chapel (rome-vatican-museums, museum; usually closed on Sundays; open on this date; best in the morning)
    -> 0.48 km, 6 min walk from Vatican Museums and Sistine Chapel
-   Lunch 12:35-13:35: An hour left free around noon before the next sight (the planner's lunch gap).
+   Lunch 12:40-13:40: An hour left free around noon before the next sight (the planner's lunch gap).
 13:40-15:10 St Peter's Basilica (rome-st-peters-basilica, landmark; best in the morning)
    -> 1.62 km, 15 min transit from St Peter's Basilica
 15:25-16:25 Piazza Navona (rome-piazza-navona, landmark)
@@ -589,7 +589,7 @@ Replaced Galleria dell'Accademia (closed on Mondays) with Piazzale Michelangelo.
 Times follow the planner's rules: a day starts at 09:00 (or when you are free after an arrival journey), morning sights come first, an hour is left around noon for lunch, and evening sights start no earlier than 18:00 (nightlife 20:00). Legs are straight-line between the dataset's coordinates: under 1.2 km on foot at 4.5 km/h, otherwise 10 minutes plus 22 km/h for transit. The dataset has no opening hours beyond closed weekdays and fixed start times, so check current hours before you go.
 ```
 
-With a date (`startDate` for a trip, `date` for a city), sights usually closed on that weekday are dropped from the day and named under `dropped` (reason `closed`, with the weekday; a must-see closed on its only day is included), and the next open sights from the same city fill the gaps, each replacement noted. Sights that would run past midnight are dropped too (reason `time`). Without a date, nothing is dropped and the notes say closing days were not checked. `day` picks the day of a trip planned from `destinations` (default 1); `city` plans one day in that city. An unknown city, both or neither of `city` and `destinations`, a `day` outside the trip, and `days` or `day` above 1 with `city` are clear errors.
+With a date (`startDate` for a trip, `date` for a city), sights usually closed on that weekday are dropped from the day and named under `dropped` (reason `closed`, with the weekday; a must-see closed on its only day is included), and the next open sights from the same city fill the gaps, each replacement noted. Sights that would run past midnight are dropped too (reason `time`). Without a date, nothing is dropped and the notes say closing days were not checked. `day` picks the day of a trip planned from `destinations` (default 1); `city` plans one day in that city. An unknown city, a `city` that names two or more places, both or neither of `city` and `destinations`, a `day` outside the trip, and `days` or `day` above 1 with `city` are clear errors.
 
 ## `walking_tour`: a 3-hour walking tour of Rome
 

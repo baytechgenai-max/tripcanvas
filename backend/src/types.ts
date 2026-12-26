@@ -1023,7 +1023,10 @@ export interface DayPlanResult {
   stops: DayPlanStop[];
   /** Lunch and dinner slots, in time order. */
   meals: DayMealSlot[];
-  /** Kilometres walked between stops (legs at least 1.2 km count as transit). */
+  /**
+   * Kilometres walked between stops, by the planner's rule: every leg under 2.5 km counts here,
+   * including the legs from 1.2 km to 2.5 km that the day plan shows as transit.
+   */
   walkKm: number;
   /** Sum of the stops' visit hours, to 2 decimals. */
   sightseeingHours: number;

@@ -830,16 +830,21 @@ you get there and carries its leave-by time. Each stop is `{ poiId, name, catego
 depart, durationHours, costUSD, slot, neighborhood?, blurb, mustSee?, leg?, hoursNote?, meal? }`:
 `leg` is `{ from, to, fromId, toId, km, mode, minutes }` (on foot under 1.2 km at 4.5 km/h,
 otherwise transit at 10 min + 22 km/h, straight-line), and `hoursNote` carries the dataset's closed
-weekdays, fixed start time and best time of day. `meals` holds the lunch and dinner slots: the
-one-hour lunch gap before a noon sight (or a food or market stop at noon, `kind: "stop"`) and a
-dinner hour before the evening stop (the evening hold) or after the last stop from 18:00. When the
-day is dated, sights usually closed on that weekday are dropped from the day and named under
+weekdays, fixed start time and best time of day. `meals` holds the lunch and dinner slots on the
+same 5-minute clock: the one-hour lunch gap before a noon sight (or a food or market stop at noon,
+`kind: "stop"`) and a dinner hour before the evening stop (the evening hold) or after the last
+stop from 18:00; a slot never starts before the leg from the previous sight arrives, and a dinner
+before the evening stop is shown only when at least 30 minutes are left. When the day is dated,
+sights usually closed on that weekday are dropped from the day and named under
 `dropped` (`reason: "closed"`, with the weekday; a must-see closed on its only day included), and
 the next open sights from the same city fill the gaps (each replacement noted); sights that would
-run past midnight are dropped too (`reason: "time"`). Without a date nothing is dropped and the
-notes say closing days were not checked. `structuredContent` is `{ kind: "day-plan", mode
-("trip-day" or "city-day"), city, day, totalDays, date?, weekday?, pace, title, startsAt, endsAt?,
-stops, meals, walkKm, sightseeingHours, costUSD, travel?, returnTravel?, dayTrip?, dropped,
+run past midnight are dropped too (`reason: "time"`, whether the planner or the day plan leaves
+them out, with `(must-see)` when one was asked for). Without a date nothing is dropped and the
+notes say closing days were not checked. A `city` that names more than one place (for example
+"Rome and Florence") is an error pointing at `destinations`. `structuredContent` is `{ kind:
+"day-plan", mode ("trip-day" or "city-day"), city, day, totalDays, date?, weekday?, pace, title,
+startsAt, endsAt?, stops, meals, walkKm, sightseeingHours, costUSD, travel?, returnTravel?,
+dayTrip?, dropped,
 notes }` plus `dataQuality`. It has no view; only what the dataset supports is shown (no opening
 hours beyond closed weekdays and fixed start times, no ticket availability, no seasonal
 closures).

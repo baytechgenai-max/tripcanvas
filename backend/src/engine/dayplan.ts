@@ -38,7 +38,7 @@ import {
   type PlanInput,
 } from './planner.js';
 import { DISCLAIMER } from './provenance.js';
-import { resolveDestination } from './search.js';
+import { keysOf, norm, resolveDestination, splitPlaces } from './search.js';
 
 /** The rule notes, said once in every text answer. */
 export const DAY_PLAN_NOTE =
@@ -158,7 +158,10 @@ export function timeDayDetailed(
     let lunchAtStop = false;
     if (!lunch && ready >= 12) {
       if (p.category !== 'food' && p.category !== 'market') {
-        const start = Math.max(ready, DAY_LUNCH_FROM);
+        // Snap the gap up to the clock's 5-minute marks, as the stop times are: a gap rounded down
+        // would start before the traveller arrives. The stop after it still starts at the same
+        // time (snapUp(m + 1 h) = snapUp(m) + 1 h), so the planner's clock does not move.
+        const start = snapUp(Math.max(ready, DAY_LUNCH_FROM));
         lunchBreak = { start, end: start + DAY_LUNCH_HOURS };
         ready = start + DAY_LUNCH_HOURS;
       } else {
@@ -217,7 +220,9 @@ export function timeDayDetailed(
       events.push({ kind: 'meal', meal });
     }
     if (!dinnerPlaced && p.bestTime === 'evening') {
-      const startH = Math.max(ready, at - 1);
+      // On the clock's 5-minute marks and no earlier than arriving; if that leaves under the
+      // minimum, the evening's dinner is placed after the day's sights below instead.
+      const startH = snapUp(Math.max(ready, at - 1));
       if (at - startH >= DAY_DINNER_MIN_HOURS - 1e-9) {
         const meal: DayMealSlot = {
           meal: 'dinner',
@@ -327,6 +332,7 @@ function replacementPois(
   kept: Poi[],
   count: number,
   weekday: number,
+  skip: ReadonlySet<string> = new Set(),
 ): Poi[] {
   const excluded = new Set<string>([...(trip.request.excludePois ?? []), ...(trip.request.avoid ?? [])]);
   for (const d of trip.days) {
@@ -340,7 +346,7 @@ function replacementPois(
   const out: Poi[] = [];
   for (const p of pool) {
     if (out.length >= count) break;
-    if (p.closedDays?.includes(weekday)) continue;
+    if (skip.has(p.id) || p.closedDays?.includes(weekday)) continue;
     if (p.bestTime === 'evening' && (hasEvening(kept) || hasEvening(out))) continue;
     if (kept.length) {
       // Keep a day trip a day trip and a city day in town, as groupDays does.
@@ -356,9 +362,58 @@ function replacementPois(
 }
 
 /**
+ * Sights planTrip dropped for running past midnight on the chosen day. The trip's day holds only
+ * the stops that fit, and the planner names each drop in its warnings ("<name>[ (must-see)] did not
+ * fit on day N in <city>: <reason>"), so the day plan reads them back to report them under
+ * `dropped` (reason "time") exactly as it reports its own midnight drops.
+ */
+function plannerTimeDrops(trip: Trip, dayNo: number, dest: Destination): DayDroppedSight[] {
+  const lead = `did not fit on day ${dayNo} in ${dest.name}: `;
+  const out: DayDroppedSight[] = [];
+  for (const w of trip.warnings) {
+    const at = w.indexOf(lead);
+    if (at <= 0) continue;
+    const label = w.slice(0, at).trimEnd();
+    const mustSee = label.endsWith(' (must-see)');
+    const name = mustSee ? label.slice(0, -' (must-see)'.length) : label;
+    const p = dest.pois.find((x) => x.name === name);
+    if (!p || out.some((d) => d.poiId === p.id)) continue;
+    out.push({
+      poiId: p.id,
+      name: p.name,
+      reason: 'time',
+      message: `${p.name}${mustSee ? ' (must-see)' : ''} did not fit on this day: it would run past midnight after the day's other stops, so it was left out. A slower pace or an extra day makes room.`,
+      ...(mustSee ? { mustSee: true } : {}),
+    });
+  }
+  return out;
+}
+
+/**
+ * Destinations a `city` text names. splitPlaces reads the places in it, and when the whole text
+ * only matched a city mentioned inside it ('Rome/Florence', 'Rome Italy Florence') every city
+ * whose own name, id or alias appears as a whole word is added too. Two or more means the caller
+ * named a trip, not one city.
+ */
+function namedCities(city: string, dests: Destination[]): Destination[] {
+  const out: Destination[] = [];
+  const add = (d: Destination | undefined): void => {
+    if (d && !out.some((x) => x.id === d.id)) out.push(d);
+  };
+  for (const place of splitPlaces(city, dests)) add(resolveDestination(place, dests).match);
+  const whole = resolveDestination(city, dests);
+  if (whole.via === 'contains' || whole.via === 'prefix') {
+    const words = ` ${norm(city)} `;
+    for (const d of dests) if (keysOf(d).some((k) => k.length >= 3 && words.includes(` ${k} `))) add(d);
+  }
+  return out;
+}
+
+/**
  * An hour-by-hour plan for one day: day `day` of a trip planned from `destinations`, or one day
- * in a `city` (with an optional `date`). Unknown cities, a day outside the trip, both or neither
- * of city and destinations are PlanErrors with a message the caller can act on.
+ * in a `city` (with an optional `date`). Unknown cities, a city that names several places, a day
+ * outside the trip, both or neither of city and destinations are PlanErrors with a message the
+ * caller can act on.
  */
 export function dayPlan(params: DayPlanParams, dests: Destination[] = allDestinations()): DayPlanResult {
   const hasCity = typeof params.city === 'string' && params.city.trim().length > 0;
@@ -397,6 +452,8 @@ export function dayPlan(params: DayPlanParams, dests: Destination[] = allDestina
   let trip: Trip;
   let picked: Trip['days'][number];
   let mode: DayPlanResult['mode'];
+  /** A real date the caller asked to apply; set only when it was a valid YYYY-MM-DD. */
+  let givenDate: string | undefined;
 
   if (hasCity) {
     const city = params.city!.trim();
@@ -405,6 +462,12 @@ export function dayPlan(params: DayPlanParams, dests: Destination[] = allDestina
     }
     if (params.day !== undefined && params.day !== 1) {
       throw new PlanError(`city plans one day; omit day or give day: 1. To see day ${params.day} of a trip, give destinations with days instead.`);
+    }
+    const several = namedCities(city, dests);
+    if (several.length > 1) {
+      throw new PlanError(
+        `city plans one city, but that names ${several.length}: ${several.map((d) => d.name).join(', ')}. Give one city, or use destinations with days and day for a day of a planned trip.`,
+      );
     }
     let dateStr: string | undefined;
     if (params.date !== undefined) {
@@ -417,6 +480,7 @@ export function dayPlan(params: DayPlanParams, dests: Destination[] = allDestina
       throw new PlanError(`Give date or startDate, not both: they differ (${dateStr} and ${clip(String(params.startDate))}).`);
     }
     dateStr = dateStr ?? (params.startDate !== undefined && isoDate(String(params.startDate)) ? String(params.startDate).trim() : undefined);
+    givenDate = dateStr;
     // An unknown city is plan_trip's PlanError with close matches.
     const cityInput: PlanInput = { ...base, destinations: [{ query: city, days: 1 }], days: 1, startDate: dateStr };
     trip = planTrip(cityInput, dests);
@@ -430,6 +494,7 @@ export function dayPlan(params: DayPlanParams, dests: Destination[] = allDestina
       throw new PlanError('day must be a whole number from 1 to the trip\'s length.');
     }
     const dayNo = params.day ?? 1;
+    if (params.startDate !== undefined && isoDate(String(params.startDate)) !== undefined) givenDate = String(params.startDate).trim();
     trip = planTrip(base, dests);
     if (dayNo > trip.days.length) {
       throw new PlanError(`day ${dayNo} is not in this trip: it has ${trip.days.length} day${trip.days.length === 1 ? '' : 's'} (day must be 1 to ${trip.days.length}).`);
@@ -444,6 +509,8 @@ export function dayPlan(params: DayPlanParams, dests: Destination[] = allDestina
   const date = picked.date;
   const weekday = date ? weekdayOf(date) : undefined;
   const mustIds = new Set(trip.request.mustSee ?? []);
+  // Sights the planner itself left off this day past midnight (not in picked.stops): reported too.
+  const plannedTimeDrops = plannerTimeDrops(trip, picked.day, dest);
 
   // The day's sights in the planner's order, then anything closed on this weekday.
   const plannedPois: Poi[] = [];
@@ -471,7 +538,7 @@ export function dayPlan(params: DayPlanParams, dests: Destination[] = allDestina
 
   let added: Poi[] = [];
   if (closedStops.length && weekday !== undefined) {
-    added = replacementPois(dest, trip, kept, closedStops.length, weekday);
+    added = replacementPois(dest, trip, kept, closedStops.length, weekday, new Set(plannedTimeDrops.map((d) => d.poiId)));
     added.forEach((p, i) => {
       notes.push(`Replaced ${closedStops[i].name} (closed on ${WEEKDAYS[weekday]}) with ${p.name}.`);
     });
@@ -487,7 +554,7 @@ export function dayPlan(params: DayPlanParams, dests: Destination[] = allDestina
   const timeStart = startHour + (excursion ? outKm / 50 : 0);
 
   const timed = timeDayDetailed(ordered, timeStart, mustIds, weekday);
-  dropped.push(...timed.dropped);
+  dropped.push(...plannedTimeDrops, ...timed.dropped);
 
   const stops = timed.stops;
   const sightseeingHours = round(stops.reduce((n, s) => n + s.durationHours, 0), 2);
@@ -509,11 +576,16 @@ export function dayPlan(params: DayPlanParams, dests: Destination[] = allDestina
     notes.push(`Every sight planned for this day is closed on ${WEEKDAYS[weekday!]} (${DAY_SHORT[weekday!]} ${date}); nothing is left to visit.`);
   }
   if (weekday === undefined) {
-    notes.push(
-      params.startDate !== undefined || params.date !== undefined
-        ? 'No date could be applied (startDate must be a real date as YYYY-MM-DD), so closing days were not checked.'
-        : 'No date given, so closing days were not checked; add startDate (or date with city) to check them.',
-    );
+    if (givenDate !== undefined) {
+      // The planner leaves the trip undated only when its dates would run past 9999-12-31.
+      notes.push(`No date could be applied: a ${trip.days.length}-day trip from ${givenDate} would run past 31 December 9999, so closing days were not checked.`);
+    } else {
+      notes.push(
+        params.startDate !== undefined || params.date !== undefined
+          ? 'No date could be applied (startDate must be a real date as YYYY-MM-DD), so closing days were not checked.'
+          : 'No date given, so closing days were not checked; add startDate (or date with city) to check them.',
+      );
+    }
   }
   if (stops.length && startHour >= 13.5) {
     notes.push(`The day starts at ${fmtTime(startHour)}, after lunchtime, so no lunch break is planned.`);
@@ -602,7 +674,9 @@ export function dayPlanSummary(r: DayPlanResult): string {
     const day = wd !== undefined ? WEEKDAYS[wd] : 'that day';
     lines.push(`Dropped because closed: ${closed.map((d) => `${d.name}${d.mustSee ? ' (must-see)' : ''}, usually closed on ${day}`).join('; ')}.`);
   }
-  if (late.length) lines.push(`Dropped (would run past midnight): ${late.map((d) => d.name).join(', ')}.`);
-  lines.push(...r.notes, DAY_PLAN_NOTE, DISCLAIMER);
+  if (late.length) lines.push(`Dropped (would run past midnight): ${late.map((d) => `${d.name}${d.mustSee ? ' (must-see)' : ''}`).join(', ')}.`);
+  // The day-trip note is printed above the timeline; notes still carries it for structuredContent.
+  const tailNotes = r.dayTrip ? r.notes.filter((n) => n !== r.dayTrip!.note) : r.notes;
+  lines.push(...tailNotes, DAY_PLAN_NOTE, DISCLAIMER);
   return lines.join('\n');
 }

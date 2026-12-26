@@ -16,10 +16,13 @@ First version.
   `depart`, category, price, `leg` from the previous stop (straight-line; under 1.2 km on foot at
   4.5 km/h, otherwise transit at 10 min + 22 km/h) and `hoursNote` (closed weekdays, fixed start,
   best time of day); `meals` holds the lunch gap (or a food/market stop at noon) and the dinner
-  hour before the evening stop or after the last stop. With a date, sights usually closed that
+  hour before the evening stop or after the last stop, on the same 5-minute clock (no slot starts
+  before the leg from the previous sight arrives). With a date, sights usually closed that
   weekday are dropped (`dropped`, reason `closed`) and the next open sights from the same city
-  fill the gaps; sights past midnight are dropped as `time`. Also carries the arrival leg, the day
-  trip's leave-by time, walking km, sightseeing hours and entry fees. `structuredContent` is
+  fill the gaps; sights past midnight are dropped as `time`, whether the day plan or the planner
+  leaves them out. A `city` that names more than one place ("Rome and Florence") is an error.
+  Also carries the arrival leg, the day trip's leave-by time, walking km, sightseeing hours and
+  entry fees. `structuredContent` is
   `{ kind: "day-plan", mode, city, day, totalDays, date?, weekday?, pace, title, startsAt, endsAt?,
   stops, meals, walkKm, sightseeingHours, costUSD, travel?, returnTravel?, dayTrip?, dropped,
   notes }` plus `dataQuality`. Text only, read-only and closed-world.

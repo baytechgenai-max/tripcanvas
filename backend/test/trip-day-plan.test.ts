@@ -25,7 +25,7 @@ import {
   timeDayDetailed,
 } from '../src/engine/dayplan.js';
 import { haversineKm, round } from '../src/engine/geo.js';
-import { fmtTime, hopHours, hoursOf, PACE, planTrip, timeDay, WEEKDAYS } from '../src/engine/planner.js';
+import { fmtTime, hopHours, hoursOf, PACE, planTrip, timeDay, WEEKDAYS, type PlanInput } from '../src/engine/planner.js';
 import { DISCLAIMER } from '../src/engine/provenance.js';
 import { createServer } from '../src/server.js';
 import type { DayPlanResult, Destination, Leg, Pace, Poi } from '../src/types.js';
@@ -143,7 +143,7 @@ test('Rome day 2 dated: stops, times, legs, opening-hours notes, lunch and dinne
     assert.equal(lines[1], 'Starts 09:00, ends 19:00. 4 sights, 7 h sightseeing, 3.2 km walked, $27 in entry fees.');
     assert.equal(lines[2], "09:00-12:30 Vatican Museums and Sistine Chapel (rome-vatican-museums, museum; usually closed on Sundays; open on this date; best in the morning)");
     assert.equal(lines[3], '   -> 0.48 km, 6 min walk from Vatican Museums and Sistine Chapel');
-    assert.match(lines[4], /^   Lunch 12:35-13:35: An hour left free around noon before the next sight/);
+    assert.match(lines[4], /^   Lunch 12:40-13:40: An hour left free around noon before the next sight/);
     assert.match(lines[5], /^13:40-15:10 St Peter's Basilica \(rome-st-peters-basilica, landmark; /);
     assert.match(lines[6], /^   -> 1\.62 km, 15 min transit from St Peter's Basilica$/);
     assert.match(lines[7], /^15:25-16:25 Piazza Navona \(rome-piazza-navona, landmark\)$/);
@@ -667,4 +667,322 @@ test('wrong types are refused by the schema, not crashed into', async () => {
   } finally {
     await close();
   }
+});
+
+test('meal slots sit on the clock: 5-minute marks, minutes match the times, and no break starts before you arrive', () => {
+  // Round 41 QA: the lunch gap and the dinner hour before an evening stop used the raw planner
+  // hour, so the displayed time (rounded to the nearest 5 minutes) could start before the traveller
+  // got there and disagree with `minutes` (Amsterdam dinner 17:20-18:00, minutes 38; Addis Ababa
+  // lunch 12:15-13:15 while the 17-minute transit from Merkato only arrives at 12:17).
+  const dates = ['2027-05-02', '2027-05-03', '2027-05-04', '2027-05-05', '2027-05-06', '2027-05-07', '2027-05-08'];
+  let checked = 0;
+  for (const d of dests) {
+    for (const pace of ['relaxed', 'balanced', 'packed'] as Pace[]) {
+      for (const date of dates) {
+        const r = dayPlan({ city: d.id, date, pace });
+        for (const m of r.meals) {
+          assert.equal(Math.round(mins(m.start)) % 5, 0, `${d.id} ${pace} ${date} ${m.meal} starts on a 5-minute mark (${m.start})`);
+          assert.equal(Math.round(mins(m.end)) % 5, 0, `${d.id} ${pace} ${date} ${m.meal} ends on a 5-minute mark (${m.end})`);
+          assert.equal(Math.round(mins(m.end) - mins(m.start)), m.minutes, `${d.id} ${pace} ${date} ${m.meal} ${m.start}-${m.end} lasts the minutes it says (${m.minutes})`);
+          if (m.kind !== 'break') continue;
+          // A break never overlaps a sight.
+          for (const s of r.stops) {
+            assert.ok(mins(m.start) >= mins(s.depart) || mins(m.end) <= mins(s.arrive), `${d.id} ${pace} ${date} ${m.meal} ${m.start}-${m.end} overlaps ${s.poiId} ${s.arrive}-${s.depart}`);
+          }
+          // The break starts no earlier than the leg from the stop before it arrives.
+          const prev = r.stops.filter((s) => mins(s.depart) <= mins(m.start)).at(-1);
+          const next = r.stops.find((s) => mins(s.arrive) >= mins(m.end));
+          if (prev) {
+            assert.ok(mins(m.start) >= mins(prev.depart) + (next?.leg?.minutes ?? 0) - 1e-6, `${d.id} ${pace} ${date} ${m.meal} starts at ${m.start}, before the leg from ${prev.poiId} (departs ${prev.depart}, ${next?.leg?.minutes ?? 0} min) arrives`);
+          }
+          if (m.meal === 'lunch' && m.note === LUNCH_BREAK_NOTE) assert.ok(next, `${d.id} ${pace} ${date}: the lunch gap is followed by a sight`);
+        }
+        checked++;
+      }
+    }
+  }
+  assert.ok(checked > 4000, `checked ${checked}`);
+
+  // The exact cases the sweep found.
+  const amsterdam = dayPlan({ city: 'Amsterdam', date: '2027-05-03' });
+  const amsDinner = amsterdam.meals.find((m) => m.meal === 'dinner')!;
+  assert.deepEqual([amsDinner.start, amsDinner.end, amsDinner.minutes], ['17:25', '18:00', 35]);
+  const miami = dayPlan({ city: 'Miami', date: '2027-05-03' }).meals.find((m) => m.meal === 'dinner')!;
+  assert.deepEqual([miami.start, miami.end, miami.minutes], ['17:05', '18:00', 55]);
+  const riyadh = dayPlan({ city: 'Riyadh', date: '2027-05-03' }).meals.find((m) => m.meal === 'dinner')!;
+  assert.deepEqual([riyadh.start, riyadh.end, riyadh.minutes], ['17:20', '18:00', 40]);
+  const dc = dayPlan({ city: 'Washington, D.C.', date: '2027-05-03' }).meals.find((m) => m.meal === 'dinner')!;
+  assert.deepEqual([dc.start, dc.end, dc.minutes], ['17:30', '18:00', 30]);
+  // The dinner starts no earlier than the transit from the previous sight arrives.
+  const amsEve = amsterdam.stops.find((s) => s.arrive === amsDinner.end)!;
+  const amsPrev = amsterdam.stops[amsterdam.stops.indexOf(amsEve) - 1];
+  assert.ok(mins(amsDinner.start) >= mins(amsPrev.depart) + amsEve.leg!.minutes - 1e-6);
+
+  // Addis Ababa relaxed: Merkato ends 12:00, the 17-minute transit ends at 12:17, so the lunch hour
+  // is 12:20-13:20 and the museum still starts at 13:20 (the planner's own stop time).
+  const addis = dayPlan({ city: 'Addis Ababa', date: '2027-05-03', pace: 'relaxed' });
+  const addisLunch = addis.meals.find((m) => m.meal === 'lunch')!;
+  assert.deepEqual([addisLunch.start, addisLunch.end, addisLunch.minutes], ['12:20', '13:20', 60]);
+  assert.deepEqual(addis.stops.map((s) => `${s.poiId} ${s.arrive}-${s.depart}`), ['addis-ababa-merkato 09:00-12:00', 'addis-ababa-national-museum 13:20-15:20']);
+  assert.match(dayPlanSummary(addis), /^   Lunch 12:20-13:20: /m);
+
+  // A dinner hour that would be shorter than the 30-minute minimum after snapping is not shown as
+  // a dinner before the evening stop; the evening's dinner comes after the day's sights instead.
+  const base = { lat: 0, lon: 0, category: 'viewpoint', costUSD: 0, tags: [], blurb: '' };
+  const evening: Poi = { ...base, id: 'eve', name: 'Eve', durationHours: 1, bestTime: 'evening' };
+  // A fixed 17:00 stop ends at 17:30: the dinner hour before Eve is 17:30-18:00, exactly the
+  // 30-minute minimum and on the 5-minute clock.
+  const late: Poi = { ...base, id: 'late', name: 'Late', durationHours: 0.5, bestTime: 'any', startTime: '17:00' };
+  const timed = timeDayDetailed([late, evening], 13.5);
+  assert.deepEqual(timed.stops.map((s) => `${s.poiId} ${s.arrive}-${s.depart}`), ['late 17:00-17:30', 'eve 18:00-19:00']);
+  assert.deepEqual(timed.meals.map((m) => `${m.meal} ${m.start}-${m.end} ${m.minutes}`), ['dinner 17:30-18:00 30']);
+  // A fixed 17:10 stop ends at 17:40: only 20 minutes before Eve, under the minimum, so dinner is
+  // after the evening sight instead.
+  const later: Poi = { ...base, id: 'later', name: 'Later', durationHours: 0.5, bestTime: 'any', startTime: '17:10' };
+  const timed2 = timeDayDetailed([later, evening], 13.5);
+  assert.deepEqual(timed2.stops.map((s) => `${s.poiId} ${s.arrive}-${s.depart}`), ['later 17:10-17:40', 'eve 18:00-19:00']);
+  assert.deepEqual(timed2.meals.map((m) => `${m.meal} ${m.start}-${m.end} ${m.minutes} ${m.note === DINNER_AFTER_NOTE ? 'after' : 'before'}`), ['dinner 19:00-20:00 60 after']);
+});
+
+test('a sight the planner drops past midnight is reported, not silently left out of the day', async () => {
+  // Round 41 QA: planTrip's own timeDay drops sights past midnight and says so in its warnings, but
+  // the day it returns only holds the stops that fit, so day_plan showed nothing under `dropped`.
+  // Cusco, one packed day: the planner leaves out Plaza de Armas and Cusco Cathedral.
+  const cusco = dayPlan({ city: 'Cusco', pace: 'packed' });
+  assert.deepEqual(cusco.stops.map((s) => s.poiId), ['cusco-machu-picchu']);
+  assert.deepEqual(cusco.dropped.map((d) => [d.poiId, d.name, d.reason, d.mustSee]), [['cusco-plaza-de-armas', 'Plaza de Armas and Cusco Cathedral', 'time', undefined]]);
+  assert.equal(
+    cusco.dropped[0].message,
+    "Plaza de Armas and Cusco Cathedral did not fit on this day: it would run past midnight after the day's other stops, so it was left out. A slower pace or an extra day makes room.",
+  );
+  assert.match(dayPlanSummary(cusco), /^Dropped \(would run past midnight\): Plaza de Armas and Cusco Cathedral\.$/m);
+
+  // A trip day with a must-see in the same city: Abidjan for 2 days with Assinie as the must-see,
+  // day 1 leaves out La Pyramide and the Henri Konan Bédié Bridge.
+  const abidjan = dayPlan({ destinations: ['Abidjan'], days: 2, pace: 'balanced', mustSee: ['Assinie'], day: 1 });
+  assert.deepEqual(abidjan.dropped.map((d) => [d.poiId, d.reason, d.mustSee]), [
+    ['abidjan-la-pyramide', 'time', undefined],
+    ['abidjan-hkb-bridge', 'time', undefined],
+  ]);
+  assert.ok(abidjan.dropped.every((d) => !abidjan.stops.some((s) => s.poiId === d.poiId)), 'nothing reported as dropped is planned');
+  assert.match(dayPlanSummary(abidjan), /^Dropped \(would run past midnight\): La Pyramide, Henri Konan Bédié Bridge\.$/m);
+
+  // A must-see left off past midnight keeps its must-see flag in structuredContent and in the text.
+  // Abidjan with days: 1 and two must-sees gets days added; day 3 cannot fit Assinie.
+  const mustDrop = dayPlan({ destinations: ['Abidjan'], days: 1, pace: 'balanced', mustSee: ['Assinie', 'Grand-Bassam'], day: 3 });
+  assert.equal(mustDrop.totalDays, 3);
+  assert.deepEqual(mustDrop.dropped.map((d) => [d.poiId, d.reason, d.mustSee]), [['abidjan-assinie', 'time', true]]);
+  assert.match(mustDrop.dropped[0].message, /^Assinie \(must-see\) did not fit on this day: /);
+  assert.match(dayPlanSummary(mustDrop), /^Dropped \(would run past midnight\): Assinie \(must-see\)\.$/m);
+
+  // The same on the tool, with text and structuredContent agreeing.
+  const { client, close } = await connect();
+  try {
+    const res = (await client.callTool({ name: 'day_plan', arguments: { city: 'Cusco', pace: 'packed' } })) as ToolResult;
+    assert.ok(!res.isError, res.content[0].text);
+    assert.deepEqual(res.structuredContent!.dropped.map((d) => d.poiId), ['cusco-plaza-de-armas']);
+    assert.match(res.content[0].text!, /^Dropped \(would run past midnight\): Plaza de Armas and Cusco Cathedral\.$/m);
+  } finally {
+    await close();
+  }
+});
+
+test('a city that names more than one place is a clear error, not a silent pick; one city with a region or country still works', async () => {
+  const multi: Array<[string, string[]]> = [
+    ['Rome, Florence', ['Rome', 'Florence']],
+    ['Rome and Florence', ['Rome', 'Florence']],
+    ['Rome; Florence', ['Rome', 'Florence']],
+    ['Rome/Florence', ['Florence', 'Rome']],
+    ['Rome-Florence', ['Florence', 'Rome']],
+    ['Rome Italy Florence', ['Florence', 'Rome']],
+    ['Rome, Florence, Venice', ['Rome', 'Florence', 'Venice']],
+    ['Italy and Spain', ['Rome', 'Barcelona']],
+    ['Tokyo, Japan and Osaka, Japan', ['Tokyo', 'Osaka']],
+    ['a week in tokyo and kyoto', ['Tokyo', 'Kyoto']],
+  ];
+  for (const [text, names] of multi) {
+    const re = new RegExp(`^city plans one city, but that names ${names.length}: ${names.join(', ')}\\. Give one city, or use destinations with days and day for a day of a planned trip\\.$`);
+    assert.throws(() => dayPlan({ city: text }), (e: unknown) => e instanceof Error && re.test(e.message), JSON.stringify(text));
+  }
+  // Single cities still resolve, with their country, region, state or filler around the name.
+  const singles: Array<[string, string]> = [
+    ['Rome, Italy', 'rome'],
+    ['Rome Italy', 'rome'],
+    ['New York, NY', 'new-york'],
+    ['Washington, D.C.', 'washington-dc'],
+    ['Port of Spain, Trinidad and Tobago', 'port-of-spain'],
+    ['Saint Vincent and the Grenadines', 'kingstown'],
+    ['Florence, Tuscany', 'florence'],
+    ['A week in Rome', 'rome'],
+    ['Kyoto, Japan', 'kyoto'],
+    ['Italy', 'rome'],
+  ];
+  for (const [text, id] of singles) {
+    assert.equal(dayPlan({ city: text }).city.id, id, JSON.stringify(text));
+  }
+  // Unknown text still gets plan_trip's error with close matches.
+  assert.throws(() => dayPlan({ city: 'Atlantis' }), (e: unknown) => e instanceof Error && /^Not in the TripCanvas dataset yet: Atlantis\. Did you mean: /.test(e.message));
+
+  const { client, close } = await connect();
+  try {
+    const res = (await client.callTool({ name: 'day_plan', arguments: { city: 'Rome, Florence' } })) as ToolResult;
+    assert.equal(res.isError, true);
+    assert.match(res.content[0].text!, /^city plans one city, but that names 2: Rome, Florence\./);
+    const ok = (await client.callTool({ name: 'day_plan', arguments: { city: 'Washington, D.C.', date: '2027-05-03' } })) as ToolResult;
+    assert.ok(!ok.isError, ok.content[0].text);
+    assert.equal(ok.structuredContent!.city.id, 'washington-dc');
+  } finally {
+    await close();
+  }
+});
+
+test('a day trip\'s leave-by note is printed once in the text, though notes still carries it', () => {
+  // Round 41 QA: the note was pushed before the timeline and again with the notes at the end.
+  const sintra = dayPlan({ destinations: ['Lisbon'], days: 4, startDate: '2027-05-10', day: 3 });
+  assert.ok(sintra.dayTrip);
+  assert.equal(sintra.notes[0], sintra.dayTrip!.note);
+  const text = dayPlanSummary(sintra);
+  assert.equal(text.split(sintra.dayTrip!.note).length - 1, 1, 'the day-trip note is printed once');
+  assert.match(text, /^Day trip: leave Lisbon by about 08:45 \(about 0\.5 h each way\)\.$/m);
+  for (const city of ['Beijing', 'Belize City', 'Cairns', 'Koror', 'Mumbai', 'Naples', 'San Salvador', 'Yogyakarta']) {
+    const r = dayPlan({ city });
+    assert.ok(r.dayTrip, `${city} has a day trip`);
+    assert.equal(dayPlanSummary(r).split(r.dayTrip!.note).length - 1, 1, `${city}: the day-trip note is printed once`);
+  }
+  // A note that is not a day-trip note (here, an undated day) is still printed once, from notes.
+  const undated = dayPlan({ destinations: ['Rome'], days: 1, day: 1 });
+  assert.equal(undated.notes.at(-1), 'No date given, so closing days were not checked; add startDate (or date with city) to check them.');
+  for (const n of undated.notes) assert.equal(dayPlanSummary(undated).split(n).length - 1, 1, `note printed once: ${n}`);
+  // A travel day (arrival, no stops) keeps its planner note once, with no day trip.
+  const travel = dayPlan({ destinations: ['Rome', 'Venice'], days: 8, startDate: '2027-05-10', day: 5 });
+  if (travel.notes.length && !travel.dayTrip) for (const n of travel.notes) assert.equal(dayPlanSummary(travel).split(n).length - 1, 1, `note printed once: ${n}`);
+});
+
+test('dates at month and year edges, leap day and DST days use UTC weekdays; a trip past year 9999 says why it is undated', () => {
+  const weekday = (date: string): string => ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date(`${date}T00:00:00Z`).getUTCDay()];
+  const cases: Array<[string[], number, string, number, string]> = [
+    // [destinations, days, startDate, day, expected date]
+    [['Rome', 'Florence'], 5, '2027-12-29', 4, '2028-01-01'], // year edge
+    [['Rome', 'Florence'], 5, '2028-02-27', 3, '2028-02-29'], // leap day
+    [['New York', 'Boston'], 4, '2027-03-12', 3, '2027-03-14'], // US DST starts 02:00 (Sunday)
+    [['Paris', 'Amsterdam'], 5, '2027-03-25', 4, '2027-03-28'], // EU DST starts 01:00 (Sunday)
+    [['London', 'Paris'], 9, '2027-10-29', 6, '2027-11-03'], // EU DST ends on 2027-10-31 (Sunday)
+    [['Rome'], 3, '2027-01-31', 2, '2027-02-01'], // month edge
+  ];
+  for (const [destinations, days, startDate, day, expected] of cases) {
+    const r = dayPlan({ destinations, days, startDate, day });
+    assert.equal(r.date, expected, `${startDate} + day ${day}`);
+    assert.equal(r.weekday, weekday(expected), `${expected} weekday`);
+    assert.match(dayPlanSummary(r).split('\n')[0], new RegExp(`, ${r.weekday!.slice(0, 3)} ${expected}: `));
+  }
+  // A date in the past is a normal dated day (deterministic: no clock is read).
+  const past = dayPlan({ city: 'Florence', date: '1999-05-03' });
+  assert.equal(past.date, '1999-05-03');
+  assert.equal(past.weekday, 'Monday');
+  assert.deepEqual(past.dropped.map((d) => d.name), ['Uffizi Gallery', "Galleria dell'Accademia"]);
+  assert.match(dayPlanSummary(past).split('\n')[0], /^Day plan for Florence, Italy, Mon 1999-05-03: /);
+  // Extreme but real years still read in UTC.
+  for (const [date, wd] of [['0999-05-03', 'Friday'], ['9999-12-31', 'Friday']] as const) {
+    const r = dayPlan({ city: 'Florence', date });
+    assert.equal(r.date, date);
+    assert.equal(r.weekday, wd);
+    assert.match(dayPlanSummary(r).split('\n')[0], new RegExp(`^Day plan for Florence, Italy, ${wd.slice(0, 3)} ${date}: `));
+  }
+
+  // A real startDate whose trip would run past 9999-12-31 is not applied; the note says so instead
+  // of claiming the date was not a real date.
+  const over = dayPlan({ destinations: ['Rome'], days: 4, startDate: '9999-12-30', day: 2 });
+  assert.equal(over.date, undefined);
+  assert.equal(over.weekday, undefined);
+  assert.deepEqual(over.dropped, []);
+  assert.equal(over.notes.at(-1), 'No date could be applied: a 4-day trip from 9999-12-30 would run past 31 December 9999, so closing days were not checked.');
+  // The last day that still fits is dated.
+  const fits = dayPlan({ destinations: ['Rome'], days: 4, startDate: '9999-12-28', day: 2 });
+  assert.equal(fits.date, '9999-12-29');
+  // A startDate that is not a real date keeps the old note.
+  const bad = dayPlan({ destinations: ['Rome'], days: 4, startDate: '9999-12-32', day: 2 });
+  assert.equal(bad.notes.at(-1), 'No date could be applied (startDate must be a real date as YYYY-MM-DD), so closing days were not checked.');
+  // A city with a date that cannot be applied (must-see elsewhere extends the trip past 9999): same reason.
+  const cityOver = dayPlan({ city: 'Rome', startDate: '9999-12-31', mustSee: ['Eiffel Tower'] });
+  assert.equal(cityOver.date, undefined);
+  assert.match(cityOver.notes.at(-1)!, /^No date could be applied: a 2-day trip from 9999-12-31 would run past 31 December 9999/);
+});
+
+test('hostile sizes: the longest trip and the longest day plan still answer quickly and cleanly', () => {
+  const cities = ['Rome', 'Paris', 'London', 'Lisbon', 'Madrid', 'Tokyo', 'Kyoto', 'Bangkok', 'Berlin', 'Prague', 'Vienna', 'Athens'];
+  const t0 = Date.now();
+  const last = dayPlan({ destinations: cities, days: 60, startDate: '2027-05-01', day: 60, travelMode: 'train' });
+  const elapsed = Date.now() - t0;
+  assert.equal(last.day, 60);
+  assert.equal(last.totalDays, 60);
+  assert.equal(last.date, '2027-06-29');
+  assert.ok(elapsed < 5000, `day 60 of a 12-city 60-day trip took ${elapsed} ms`);
+  assert.ok(!/undefined|NaN|Infinity/.test(dayPlanSummary(last)));
+  // The first day is day 1 and the day after the last is the same clear error.
+  assert.throws(() => dayPlan({ destinations: cities, days: 60, startDate: '2027-05-01', day: 61 }), (e: unknown) => e instanceof Error && /^day 61 is not in this trip: it has 60 days \(day must be 1 to 60\)\.$/.test(e.message));
+  assert.throws(() => dayPlan({ destinations: cities, days: 60, startDate: '2027-05-01', day: 0 }), (e: unknown) => e instanceof Error && /day must be a whole number/.test(e.message));
+  assert.throws(() => dayPlan({ destinations: [...cities, 'Dublin'], days: 60, day: 1 }), (e: unknown) => e instanceof Error && /^Too many stops: the limit is 12 per trip\.$/.test(e.message));
+});
+
+test('options from plan_trip passed together with day or city agree with the trip plan_trip builds', () => {
+  const optionTrips: PlanInput[] = [
+    { destinations: ['Rome'], days: 3, avoid: ['Colosseum'] },
+    { destinations: ['Rome'], days: 3, excludePois: ['rome-vatican-museums'] },
+    { destinations: ['Rome'], days: 3, mustSee: ['Ostia Antica', 'Vatican Museums'] },
+    { destinations: ['Rome'], days: 3, order: [{ city: 'rome', days: [['rome-colosseum'], ['rome-trevi-fountain'], ['rome-pantheon']] }] },
+    { destinations: ['Rome', 'Florence'], days: 5, optimizeRoute: false },
+    { destinations: ['Lisbon', 'Porto'], days: 6, returnToStart: true },
+    { destinations: ['Tokyo', 'Kyoto'], days: 5, travelMode: 'train', startDate: '2027-04-12', pace: 'packed' },
+    { destinations: ['Rome', 'Naples'], days: 6, month: 5, interests: 'food, history', travellers: 3, style: 'luxury', budgetUSD: 1500, travelers: 4, returnToStart: true },
+    // A country alone becomes a tour when there are days for it; the day plan reads the same trip.
+    { destinations: 'Italy', days: 10, optimizeRoute: false },
+    { destinations: [{ query: 'Rome', days: 2 }, { query: 'Florence', days: 2 }] },
+  ];
+  for (const opts of optionTrips) {
+    const trip = planTrip(opts);
+    for (const dayNo of [1, Math.ceil(trip.days.length / 2), trip.days.length]) {
+      const planned = trip.days[dayNo - 1];
+      const r = dayPlan({ ...opts, day: dayNo });
+      assert.equal(r.mode, 'trip-day', JSON.stringify(opts).slice(0, 80));
+      assert.equal(r.day, dayNo);
+      assert.equal(r.totalDays, trip.days.length);
+      assert.equal(r.city.id, planned.destinationId);
+      assert.equal(r.date, planned.date);
+      if (!r.dropped.length) {
+        // Undropped: the day's stops and times are the planner's own.
+        assert.deepEqual(r.stops.map((s) => `${s.poiId} ${s.arrive}-${s.depart}`), planned.stops.map((s) => `${s.poiId} ${s.start}-${s.end}`), `${JSON.stringify(opts).slice(0, 70)} day ${dayNo}`);
+        assert.equal(r.costUSD, planned.costUSD);
+        assert.equal(r.title, planned.title);
+        assert.equal(r.walkKm, planned.walkKm);
+      }
+      if (planned.travel) assert.deepEqual(r.travel, planned.travel);
+      if (planned.returnTravel) assert.deepEqual(r.returnTravel, planned.returnTravel);
+    }
+  }
+  // The same options on a city day: avoid and excludePois keep sights out, interests narrow the day,
+  // pace adds stops, and an order is kept (with the planner's own trimming).
+  const avoided = dayPlan({ city: 'Rome', avoid: ['Colosseum'] });
+  assert.ok(!avoided.stops.some((s) => s.poiId === 'rome-colosseum'));
+  const excluded = dayPlan({ city: 'Rome', excludePois: ['rome-colosseum'] });
+  assert.ok(!excluded.stops.some((s) => s.poiId === 'rome-colosseum'));
+  const foodie = dayPlan({ city: 'Rome', interests: 'food' });
+  assert.ok(foodie.stops.some((s) => s.category === 'food' || s.category === 'market'));
+  const packed = dayPlan({ city: 'Rome', pace: 'packed' });
+  const relaxed = dayPlan({ city: 'Rome', pace: 'relaxed' });
+  assert.ok(packed.stops.length >= relaxed.stops.length);
+  // A custom order (the view's reorder, as plan_trip takes it) is kept on the city day.
+  const cityTrip = planTrip({ destinations: [{ query: 'Rome', days: 1 }], days: 1 });
+  const natural = cityTrip.days[0].stops.map((s) => s.poiId);
+  const reversed = [...natural].reverse();
+  const ordered = dayPlan({ city: 'Rome', order: [{ city: 'rome', days: [reversed] }] });
+  assert.deepEqual(ordered.stops.map((s) => s.poiId), reversed);
+  // A city day ignores budget tier, party size and month (they do not change the day, and do not crash).
+  const plain = dayPlan({ city: 'Rome' });
+  for (const extra of [{ budgetUSD: 500 }, { style: 'luxury' as const }, { travellers: 4 }, { travelers: 4 }, { month: 1 }, { returnToStart: true }, { travelMode: 'train' as const }]) {
+    assert.deepEqual(dayPlan({ city: 'Rome', ...extra }), plain, JSON.stringify(extra));
+  }
+  // Disagreeing plan options still fail clearly through day_plan.
+  assert.throws(() => dayPlan({ destinations: ['Rome'], days: 2, mustSee: ['Colosseum'], avoid: ['Colosseum'], day: 1 }), (e: unknown) => e instanceof Error && /^Both must-see and avoided: /.test(e.message));
+  assert.throws(() => dayPlan({ destinations: ['Rome'], days: 2, mustSee: ['Moon Base'], day: 1 }), (e: unknown) => e instanceof Error && /^Must-see not in the TripCanvas dataset: Moon Base/.test(e.message));
+  assert.throws(() => dayPlan({ destinations: ['Rome'], days: 2, avoid: ['Nowhereville'], day: 1 }), (e: unknown) => e instanceof Error && /^Avoid not in the TripCanvas dataset: Nowhereville/.test(e.message));
 });
