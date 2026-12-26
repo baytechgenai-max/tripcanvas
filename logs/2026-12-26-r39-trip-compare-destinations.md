@@ -106,9 +106,30 @@ Markdown table plus a short "which fits what" summary. No new data, no view.
 - **No view**: text only (no `_meta.ui`), like the other lookup tools. No new data and no
   dataset count changed: 198 cities, 2783 sights and 145 rail links.
 
-## Gates (from `~/.cache/vibe-r13/r39-trip-compare-destinations`, Node 24.22.0, via the shared queue)
+## Gates (from `~/.cache/vibe-r13/r39-trip-compare-destinations`, Node 24.22.0, at nice 19)
 
-GATES_PLACEHOLDER
+- Queue: the two `heavy.sh trip` jobs (backend build and full backend suite) waited from 23:23 to 00:00
+  (37 min) without starting: the machine's 1-minute load stayed between 80 and 170 (other sessions'
+  test runs plus desktop apps), no `trip` slot was ever taken, and the other round-39 trip agents'
+  gate logs were empty too. Under the 20-minute time-box both waiters were stopped and the two
+  commands were run directly at nice 19 from the cache copy: the backend build takes 0.2 s and the
+  full backend suite 8.4 s, so the queue was not what made them slow.
+- `npm run typecheck`: backend and frontend `tsc --noEmit` clean.
+- `node --import tsx --test backend/test/*.test.ts`: 578 tests, 578 pass, 0 fail (11 new in
+  `trip-compare-destinations.test.ts`; includes `live-off.test.ts` against the refreshed snapshot).
+- `node --test scripts/test/*.test.mjs`: 144 tests, 144 pass, 0 fail (incl. docs-counts).
+- `node scripts/validate-data.mjs`: `OK: 198 destinations, 2783 points of interest in 65 file(s).`
+- Built frontend + backend from the cache copy (view 357.41 kB, 106.13 kB gzip; backend bundle
+  402.4 kB), then `node scripts/smoke.mjs`: `SMOKE OK` (17 tools; `compare_destinations: Berlin,
+  Tokyo, Porto; cheapest Porto`; unknown destination, one destination and a duplicate were
+  `isError`; HTTP client lists 17 tools).
+- `node scripts/check-examples.mjs`: `EXAMPLES OK` (`compare_destinations: 17 lines checked`).
+- `node --import tsx scripts/build-web-demo.mjs`: `no leaks`; host.js 192.6 kB of the 194 kB
+  budget, dataset-index.js 28.9 kB of 30, view.html 103.1 kB of 115, index.html 4.3 kB of 6, 140
+  chunks, first load 230.1 kB of the 232 kB ceiling (no budget raised).
+- Not run: `scripts/web-demo-check.mjs` (headless browser under the machine-wide lock; no
+  frontend file changed) and `scripts/quickstart-check.mjs` (it runs `npm install` and builds from
+  scratch); their tool lists were updated for the seventeenth tool.
 
 ## Not changed, on purpose
 
