@@ -6,7 +6,7 @@
 // plans from such a link instead of flags. The terminal is wired in index.ts; tests pass their own io.
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { exportTrip, tripToHtml, tripToIcs, tripToMarkdown } from './engine/export.js';
+import { exportTrip, tripToHtml, tripToMarkdown } from './engine/export.js';
 import { MAX_DAYS, PlanError, planTrip, type PlanInput } from './engine/planner.js';
 import { decodeShare, encodeShare, normalizeShareBase, planInputFromShare, shareRequestFromTrip, shareTokenFromText, shareUrl } from './share.js';
 import type { BudgetTier, Pace } from './types.js';
@@ -16,7 +16,7 @@ export const PLAN_USAGE = `Usage: tripcanvas-mcp plan [options] [cities...]
 Plan a trip from the command line and print the itinerary as Markdown.
 
 Options:
-  --destinations <list>  Cities to visit, such as "Kyoto, Osaka" or "Tokyo and Kyoto" (cities may also be arguments)
+  --destinations <list>  Cities to visit, such as "Kyoto, Osaka" or "Tokyo and Kyoto" (also -d; cities may also be arguments)
   --days <n>             Trip length (default: the ideal stay per city)
   --start-date <date>    First day, YYYY-MM-DD (needed for --ics)
   --travelers <n>        Number of people (default 2)
@@ -42,7 +42,10 @@ Examples:
   tripcanvas-mcp plan "Kyoto, Osaka" --days 5 --start-date 2027-04-12 --share
   tripcanvas-mcp plan --from-share <token>
   tripcanvas-mcp plan Lisbon --days 4 --start-date 2027-05-10 --interests food --budget 2000
-  tripcanvas-mcp plan Tokyo --days 3 --json > trip.json`;
+  tripcanvas-mcp plan Tokyo --days 3 --json > trip.json
+
+Exit status: 0 when the plan was printed (or the link made), 1 when a file could not be written,
+2 for a bad option or a trip that cannot be planned (the message says why, then this help).`;
 
 export interface PlanCliOptions {
   input: PlanInput;
@@ -98,6 +101,15 @@ const VALUE_FLAGS = new Set([
 
 class UsageError extends Error {}
 
+/**
+ * True when a word given where a value belongs is really another option (`--ics --share`, `--days
+ * --json`): the value is missing, not that flag. A bare `-` (stdout) and a negative number still
+ * reach the flag's own check, which gives the better message (`--budget -5`).
+ */
+function optionLike(value: string): boolean {
+  return value !== '-' && value.startsWith('-') && !/^-\d/.test(value);
+}
+
 function intFlag(name: string, raw: string, min: number, max: number): number {
   if (!/^-?\d+$/.test(raw)) throw new UsageError(`${name} needs a whole number, not "${raw}"`);
   const n = Number(raw);
@@ -134,6 +146,8 @@ export function parsePlanArgs(args: string[]): PlanCliOptions | { help: true } {
     else {
       value = args[++i];
       if (value === undefined) throw new UsageError(`${name} needs a value`);
+      // `--ics --share` is a missing value, not a file named "--share" (nor a silent --share).
+      if (optionLike(value)) throw new UsageError(`${name} needs a value (got the option "${value}" instead)`);
     }
     if (value === '') throw new UsageError(`${name} needs a value`);
     switch (name) {
@@ -166,7 +180,8 @@ export function parsePlanArgs(args: string[]): PlanCliOptions | { help: true } {
       case '--budget':
       case '--budget-usd': {
         given.push(name);
-        const n = Number(value);
+        // Plain dollars only: Number("0x10") is 16 and Number("1e3") is 1000, which nobody typed as a price.
+        const n = /^\d+(\.\d+)?$/.test(value) ? Number(value) : NaN;
         if (!Number.isFinite(n) || n <= 0) throw new UsageError(`${name} needs a positive number of US dollars, not "${value}"`);
         opts.input.budgetUSD = n;
         break;
@@ -218,6 +233,9 @@ export function parsePlanArgs(args: string[]): PlanCliOptions | { help: true } {
   if (toStdout.length > 1) {
     const names = toStdout.map((f) => `${f} -`);
     throw new UsageError(`${names.slice(0, -1).join(' and ')} and ${names[names.length - 1]} cannot both print to stdout; send one to a file`);
+  }
+  if (opts.json && toStdout.length) {
+    throw new UsageError(`${toStdout[0]} - and --json cannot both print to stdout; leave out --json`);
   }
   if (opts.fromShare !== undefined) {
     // The token is the whole request: cities or planning flags beside it could only be ignored,
@@ -273,9 +291,9 @@ export function planMain(args: string[], io: PlanCliIo = realPlanIo()): number {
   let link: string | undefined;
   try {
     trip = planTrip(input);
-    // exportTrip checks the start date the same way the export_trip tool does.
-    if (parsed.ics && parsed.ics !== '-') ics = exportTrip(trip, 'ics').text;
-    if (parsed.ics === '-') ics = tripToIcs(trip);
+    // exportTrip checks the start date the same way the export_trip tool does, for `--ics -` too
+    // (an undated calendar would be an empty VCALENDAR with no events).
+    if (parsed.ics) ics = exportTrip(trip, 'ics').text;
     // CSV needs no start date; exportTrip also refuses a trip with no stops (the tool's message).
     if (parsed.csv) csv = exportTrip(trip, 'csv').text;
     if (parsed.html) html = tripToHtml(trip);

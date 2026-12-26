@@ -2,7 +2,7 @@
 // engine as the MCP tools, print Markdown or JSON, write an iCalendar file with --ics, a printable,
 // self-contained HTML page with --html, and a share link with --share (reopened by --from-share).
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
@@ -168,19 +168,118 @@ test('a city not in the dataset exits 2 with a suggestion', () => {
   assert.match(r.err, /Not in the TripCanvas dataset yet: Atlantis/);
 });
 
-test('a write failure exits 1 and still prints the itinerary', () => {
-  const io: PlanCliIo = {
+test('a write failure exits 1 with the reason and prints nothing to stdout', () => {
+  let out = '';
+  let err = '';
+  const code = planMain(['Kyoto', '--days', '2', '--start-date', '2027-04-12', '--ics', 'x.ics'], {
     cwd: tmpdir(),
-    out: () => {},
-    err: () => {},
+    out: (t) => (out += t),
+    err: (t) => (err += t),
     writeFile: () => {
       throw new Error('EACCES: permission denied');
     },
-  };
-  let err = '';
-  const code = planMain(['Kyoto', '--days', '2', '--start-date', '2027-04-12', '--ics', 'x.ics'], { ...io, err: (t) => (err += t) });
+  });
   assert.equal(code, 1);
+  assert.equal(out, '', 'the itinerary is not printed after a failed write');
   assert.match(err, /cannot write x\.ics: EACCES/);
+});
+
+test('a real write failure (a folder that does not exist) exits 1 and says which file failed', () => {
+  const r = run(['Kyoto', '--days', '2', '--start-date', '2027-04-12', '--ics', 'no-such-folder/trip.ics']);
+  assert.equal(r.code, 1);
+  assert.equal(r.out, '');
+  assert.match(r.err, /^tripcanvas plan: cannot write no-such-folder\/trip\.ics: ENOENT/);
+  assert.ok(!existsSync(join(r.io.cwd, 'no-such-folder')), 'nothing was created');
+});
+
+test('--ics - without a start date is refused like --ics <file>, not an empty calendar', () => {
+  const r = run(['Kyoto', '--days', '2', '--ics', '-']);
+  assert.equal(r.code, 2, 'exit 2: a calendar cannot be made without a date');
+  assert.equal(r.out, '', 'no empty VCALENDAR on stdout');
+  assert.match(r.err, /A calendar export needs a start date\. Pass startDate as YYYY-MM-DD\./);
+  // The same for a share link that carries no date, and for a calendar with an empty itinerary.
+  const undated = encodeShare(shareRequestFromTrip(planTrip({ destinations: 'Kyoto', days: 2 })));
+  const fromShare = run(['--from-share', undated, '--ics', '-']);
+  assert.equal(fromShare.code, 2);
+  assert.equal(fromShare.out, '');
+  assert.match(fromShare.err, /A calendar export needs a start date/);
+  // With a date it prints the calendar on stdout, as before.
+  const dated = run(['Kyoto', '--days', '2', '--start-date', '2027-04-12', '--ics', '-']);
+  assert.equal(dated.code, 0, dated.err);
+  assert.match(dated.out, /BEGIN:VEVENT\r\n[\s\S]*DTSTART;VALUE=DATE:20270412/);
+});
+
+test('--ics - and --csv - reach exportTrip, so an undated or empty itinerary is refused, never printed blank', () => {
+  // exportTrip's own rules for the two stdout exports: a calendar needs a start date, CSV needs a stop.
+  const trip = planTrip({ destinations: 'Kyoto', days: 2, startDate: '2027-04-12' });
+  trip.days = [];
+  assert.throws(() => exportTrip(trip, 'csv'), /This trip has no stops to export as CSV\./);
+  const undated = planTrip({ destinations: 'Kyoto', days: 2 });
+  assert.throws(() => exportTrip(undated, 'ics'), /A calendar export needs a start date\. Pass startDate as YYYY-MM-DD\./);
+});
+
+test('a value flag followed by another option is a missing value, not a file named after the flag', () => {
+  const cases: Array<[string[], RegExp]> = [
+    [['Kyoto', '--days', '2', '--start-date', '2027-04-12', '--ics', '--share'], /--ics needs a value \(got the option "--share" instead\)/],
+    [['Kyoto', '--days', '2', '--start-date', '2027-04-12', '--ics', '--html', 'x.html'], /--ics needs a value \(got the option "--html" instead\)/],
+    [['Kyoto', '--csv', '--json'], /--csv needs a value \(got the option "--json" instead\)/],
+    [['Kyoto', '--html', '-h'], /--html needs a value \(got the option "-h" instead\)/],
+    [['Kyoto', '--days', '2', '--base', '--share'], /--base needs a value \(got the option "--share" instead\)/],
+    [['--from-share', '--json'], /--from-share needs a value \(got the option "--json" instead\)/],
+    [['Kyoto', '--days', '--json'], /--days needs a value \(got the option "--json" instead\)/],
+    [['Kyoto', '-d', '--json'], /-d needs a value \(got the option "--json" instead\)/],
+  ];
+  for (const [args, message] of cases) {
+    const r = run(args);
+    assert.equal(r.code, 2, `exit code for ${JSON.stringify(args)}`);
+    assert.match(r.err, message, JSON.stringify(args));
+    assert.match(r.err, /Usage: tripcanvas-mcp plan/, 'usage follows the message');
+    assert.equal(r.out, '', `nothing on stdout for ${JSON.stringify(args)}`);
+    assert.equal(r.files.size, 0, `no file written for ${JSON.stringify(args)}`);
+    assert.deepEqual(readdirSync(r.io.cwd), [], `nothing created in the working folder for ${JSON.stringify(args)}`);
+  }
+  // A file named "-" (stdout), a negative number and a plain value are still values, with their own checks.
+  assert.throws(() => parsePlanArgs(['Kyoto', '--budget', '-5']), /--budget needs a positive number/);
+  assert.throws(() => parsePlanArgs(['Kyoto', '--days', '-5']), /--days must be from 1 to 60/);
+  const stdoutIcs = parsePlanArgs(['Kyoto', '--ics', '-']);
+  assert.ok(!('help' in stdoutIcs));
+  assert.equal(stdoutIcs.ics, '-');
+});
+
+test('--json cannot share stdout with --ics - / --csv - / --html -, and still combines with file exports', () => {
+  for (const flag of ['--ics', '--csv', '--html']) {
+    const r = run(['Kyoto', '--days', '2', '--json', flag, '-']);
+    assert.equal(r.code, 2, flag);
+    assert.equal(r.out, '', flag);
+    assert.match(r.err, new RegExp(`\\${flag} - and --json cannot both print to stdout; leave out --json`), flag);
+    assert.match(r.err, /Usage: tripcanvas-mcp plan/, flag);
+  }
+  // With a file, --json still prints the whole trip and the file is written.
+  const ok = run(['Kyoto', '--days', '2', '--start-date', '2027-04-12', '--json', '--csv', 'k.csv']);
+  assert.equal(ok.code, 0, ok.err);
+  assert.equal(JSON.parse(ok.out).title, '2 days in Kyoto');
+  assert.ok(ok.files.has(join(ok.io.cwd, 'k.csv')));
+  assert.match(ok.err, /^Wrote k\.csv: CSV, \d+ stops, \d+ bytes\.\n$/);
+});
+
+test('--budget takes plain dollars: hex and exponent forms are refused with the same message', () => {
+  for (const value of ['0x10', '0b101', '1e3', 'Infinity', 'NaN', '$2000', '12,00']) {
+    const r = run(['Kyoto', '--budget', value]);
+    assert.equal(r.code, 2, value);
+    assert.equal(r.out, '');
+    assert.match(r.err, new RegExp(`--budget needs a positive number of US dollars, not "${value.replace('$', '\\$')}"`), value);
+  }
+  for (const value of ['2000', '1499.5', '0.99']) {
+    const r = run(['Kyoto', '--days', '2', '--budget', value, '--json']);
+    assert.equal(r.code, 0, `${value}: ${r.err}`);
+    // The planner echoes the budget it planned with, rounded to whole dollars (at least 1).
+    assert.equal(JSON.parse(r.out).request.budgetUSD, Math.max(1, Math.round(Number(value))));
+  }
+});
+
+test('the usage documents the -d alias and the exit codes', () => {
+  assert.match(PLAN_USAGE, /\(also -d; cities may also be arguments\)/);
+  assert.match(PLAN_USAGE, /Exit status: 0 when the plan was printed \(or the link made\), 1 when a file could not be written,\n2 for a bad option or a trip that cannot be planned/);
 });
 
 test('parsePlanArgs rejects what planMain rejects and builds the planner input', () => {
