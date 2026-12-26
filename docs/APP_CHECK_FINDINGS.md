@@ -14,7 +14,7 @@ Run on the 20 published official examples that start over stdio
 - **`transcript`**: `WARN The view is 376 px wide in a 360 px frame (phone width)`, detail
   `<div.controls-right> is 198 px wide and ends at 376 px`: its control row does not wrap.
 
-TripCanvas fits (`npm run check:app`: 21 of 21 pass). A warning, not a failure: a host may scale
+TripCanvas fits (`npm run check:app`: 30 of 30 pass on 2026-12-26 after round 38; 21 of 21 on 2026-12-20). A warning, not a failure: a host may scale
 or scroll an inline frame, and 360 px is one phone width, not every host's.
 
 ## 2026-12-19 rerun (check 0.2.0: generated arguments, ext-apps 2.2.0 checks)

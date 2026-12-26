@@ -116,9 +116,8 @@ writes a step summary. Exit status: 0 nothing failed, 1 a check failed (or warne
 under `--json` still one JSON error object). A composite GitHub Action runs it from this repository, with no npm
 package (`uses: baytechgenai-max/tripcanvas/tools/mcp-app-check@<commit sha>`); the copy-paste
 workflow is in [tools/mcp-app-check](tools/mcp-app-check/README.md#in-github-actions). TripCanvas runs the check on itself (`npm run check:app`,
-which builds the server first when `backend/dist` is missing or older than its sources: 21 of 21
-pass in about 2 s, or about 6 s with that build on the first run after `npm ci`; measured
-2026-12-20), and the fork skeleton ships it.
+which builds the server first when `backend/dist` is missing or older than its sources: 30 of 30
+pass on 2026-12-26 after round 38, 4 of 16 tools called, about 10 s; 21 of 21 on 2026-12-20), and the fork skeleton ships it.
 
 **How it compares.** It is not the only checker. [`mcp-app-debug`](https://www.npmjs.com/package/mcp-app-debug)
 renders the view through App Bridge in a browser with 8 PASS/FAIL checks (real CSP header,
@@ -148,7 +147,7 @@ this repository with no build tool, but it is **not on npm yet**. `npm run check
 packs it, installs it in an empty folder, runs it on TripCanvas, then runs the GitHub Action's
 two steps with bash twice: with that tarball, and with no package (the check from a copy of this
 repository, as `uses:` gets it). TripCanvas's own CI runs the Action on itself on every push
-(`uses: ./tools/mcp-app-check`, no package: `npm ci` 1 s, 21 of 21 pass; first run 2026-12-20, 20 of 20 before the phone-width check).
+(`uses: ./tools/mcp-app-check`, no package: `npm ci` 1 s, 21 of 21 pass; first run 2026-12-20, 20 of 20 before the phone-width check; 21 of 21 was measured on 2026-12-20).
 
 ## Start a new MCP App in one command
 
@@ -370,7 +369,6 @@ rest are estimates (see [About the data](#about-the-data)).
   the most sights, the most best months, the best months all of them share, shared tags and tags
   only one carries. Ids, names and aliases all resolve like `plan_trip`; a destination listed
   twice is kept once with a note, and an unknown one is an error with close matches.
->>>>>>> dc8e2fe (Document compare_destinations and expect seventeen tools)
 - **Walk a city in the hours you have.** Ask "a 3-hour walking tour of Rome" and `walking_tour`
   starts and ends at the city centre and keeps adding the nearest unvisited sight whose walk out,
   typical visit time and walk back still fit the hours budget (default 3, 0.25 to 12). Every leg
@@ -378,7 +376,6 @@ rest are estimates (see [About the data](#about-the-data)).
   the walk back and the totals; at most 8 sights, and the sights that do not fit the time or the
   cap are named as left out. A tiny budget is an empty tour whose note names the quickest round
   trip and the smallest budget that works; an unknown city is an error with close matches.
->>>>>>> bc7290c (Document walking_tour: README, examples, architecture, status and log)
 - **Split the bill.** Ask "split $1,200 among Ana, Ben and Cy; Ana paid $650" and `split_costs`
   divides a trip cost among travellers in integer cents: one `total` or a list of named
   `categories` that add up to it, travellers as names or a count, optional custom weights
@@ -387,7 +384,6 @@ rest are estimates (see [About the data](#about-the-data)).
   what they paid and whether they owe or are owed; with `paidBy` it adds the settle-up
   transfers. Leftover cents go to the largest fractional remainders, ties to the earlier
   traveller, so the shares always add up to the total.
-- **Take it with you.** Export to your calendar (.ics: one all-day event per day, with that day's sights, times and travel in the description), as Markdown, as a CSV spreadsheet (one row per stop: day, date, city, country, start and end time, sight id, name, category, mustSee; RFC 4180 quoting), or as a map: KML for Google My Maps and Google Earth, GPX for Organic Maps, Maps.me and OsmAnd, GeoJSON for GIS tools. From the view's buttons, by asking, or from the terminal with `plan ... --ics trip.ics` or `plan ... --csv trip.csv`. From the terminal there is also a printable page for paper or PDF: `plan ... --html trip.html`. A map file has a numbered pin for every stop, one route line per day in visit order, one colour per day and the city centres, with the dataset's own coordinates and no network lookup. Open it on your phone: in Google My Maps choose Import and pick the `.kml`; in Organic Maps or OsmAnd open the `.gpx` from the Files app or the share sheet. To hand someone the trip itself, `plan ... --share` prints a link with the whole request in its fragment (`view.html#t=...`, no account and no stored copy) that reopens the same days, dates, budget and interests in the view; `plan --from-share <link>` plans it again in the terminal.
 - **Speak a few words of the local language.** Ask "how do I say thank you in Japanese?" or
   "phrases for Morocco" and `phrasebook` returns 13 essential phrases — hello, please, thank
   you, yes, no, excuse me, sorry, goodbye, how much is this, where is the toilet, help, water,
@@ -397,11 +393,10 @@ rest are estimates (see [About the data](#about-the-data)).
   every language the table has (German, French and Italian for Switzerland; Arabic and French
   for Morocco) and say which local languages it lacks; a country with no entry (Bhutan,
   Ethiopia) answers "No phrasebook entry" with the languages it lacks instead of guessing.
->>>>>>> acbbfd5 (Wire phrasebook into smoke, quickstart, examples, validate-data and docs)
 - **It thinks about time.** With a start date, days are reordered so museums are not planned on the
   day they are closed; day trips start on arrival; sunrise treks and night shows keep their hour.
 - **Small and testable.** The view is one 357 kB HTML file (106 kB gzipped), the server bundle is
-  about 78 kB, the engine answers in well under a millisecond, and a settled globe redraws only its
+  about 400 kB (112 kB gzipped), the engine answers in well under a millisecond, and a settled globe redraws only its
   moving route.
 
 ## Quick start

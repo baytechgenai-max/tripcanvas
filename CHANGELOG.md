@@ -44,7 +44,6 @@ First version.
   plan whole and says what is unavailable. With the adapters off every answer is byte-identical to
   before (snapshot tests) and no fetch happens. `npm run live:probe -- --yes` is the only real call,
   never in CI.
-- Tools: `plan_trip`, `explore_destinations`, `get_destination`, `export_trip` (Markdown, CSV with one row per stop — day, date, city, country, start and end time, sight id, name, category, mustSee; RFC 4180 quoting and CRLF, blank date without a start date, a trip with no stops refused with a message — iCalendar with one all-day event per day, and the map formats KML 2.2, GPX 1.1 and GeoJSON, RFC 7946: a numbered pin per stop, a route line per day, city centres, dataset coordinates; open them in Excel, Google Sheets or Numbers, Google My Maps, Google Earth, Organic Maps, Maps.me, OsmAnd or a GIS tool).
 - `check_trip`: "does this plan actually work?" Takes the same arguments as `plan_trip`
   (`destinations`, `days`, `startDate`, `month`, `pace`, `travellers`, `interests`, `mustSee`,
   `avoid`, `returnToStart` and the rest, including `budgetUSD`), plans the trip with `planTrip`

@@ -310,4 +310,4 @@ also says which of its own train times are sourced (`trainTimes`, `railTimesVeri
 ## License
 
 MIT, copyright TripCanvas contributors. Source: https://github.com/baytechgenai-max/tripcanvas
-(the interim home until the project's GitHub organization is named; the repository is private for now).
+(the interim home until the project's GitHub organization is named; the repository is public since 2026-12-20).
