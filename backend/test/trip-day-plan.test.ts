@@ -372,6 +372,107 @@ test('meal slots: a food or market stop at noon is lunch; nightlife gets dinner 
   assert.equal(dinners, dests.length);
 });
 
+test('no lunch slot is shown at dinner time: a lunch never starts at or after 18:00 or after dinner', () => {
+  // Round 46 QA: the planner's noon rule fires when a stop after noon is reached, before the
+  // evening hold moves it to 18:00. A long morning (Beijing packed, Los Angeles packed) left a
+  // "Lunch 18:05-19:05" gap before the evening stop, and an evening food or market stop reached
+  // after noon was labelled lunch at 18:00 (Cairo relaxed: "Dinner 17:00-18:00" then
+  // "Lunch 18:00-20:00"). The sight times are the planner's and stay; the meal label no longer
+  // claims lunch at dinner time.
+  const cairo = dayPlan({ city: 'Cairo', date: '2027-05-03', pace: 'relaxed' });
+  assert.deepEqual(cairo.stops.map((s) => `${s.arrive}-${s.depart} ${s.poiId}${s.meal ? ' [lunch]' : ''}`), [
+    '09:00-12:00 cairo-pyramids-of-giza',
+    '18:00-20:00 cairo-khan-el-khalili',
+  ]);
+  assert.deepEqual(cairo.meals.map((m) => `${m.meal} ${m.kind} ${m.start}-${m.end}`), ['dinner break 17:00-18:00']);
+  assert.doesNotMatch(dayPlanSummary(cairo), /Lunch|, lunch/);
+  assert.match(dayPlanSummary(cairo), /^18:00-20:00 Khan el-Khalili \(cairo-khan-el-khalili, market; best in the evening\)$/m);
+
+  // Beijing packed: Great Wall 10:15-15:15, the planner's hour gap 18:05-19:05, evening hutongs
+  // 19:05-21:35. The gap is the planner's clock and the stop keeps 19:05, but no lunch is shown.
+  const beijing = dayPlan({ city: 'Beijing', date: '2027-05-03', pace: 'packed' });
+  assert.deepEqual(beijing.stops.map((s) => `${s.arrive}-${s.depart}`), ['10:15-15:15', '19:05-21:35']);
+  assert.deepEqual(beijing.meals.map((m) => `${m.meal} ${m.kind} ${m.start}-${m.end}`), ['dinner break 21:35-22:35']);
+  assert.equal(beijing.endsAt, '22:35');
+  assert.doesNotMatch(dayPlanSummary(beijing), /Lunch|, lunch/);
+
+  // Los Angeles packed: Universal 10:50-17:50, then Griffith Observatory 19:15-21:15 (was "Lunch 18:15-19:15").
+  const la = dayPlan({ city: 'Los Angeles', date: '2027-05-03', pace: 'packed' });
+  assert.deepEqual(la.stops.map((s) => `${s.arrive}-${s.depart}`), ['09:00-10:30', '10:50-17:50', '19:15-21:15']);
+  assert.deepEqual(la.meals.map((m) => `${m.meal} ${m.kind} ${m.start}-${m.end}`), ['dinner break 21:15-22:15']);
+
+  // The stop times are still exactly the planner's (timeDay) for these three days.
+  for (const r of [cairo, beijing, la]) {
+    const dest = byId.get(r.city.id)!;
+    const pois = new Map(dest.pois.map((p) => [p.id, p]));
+    const ordered = r.stops.map((s) => pois.get(s.poiId)!);
+    const trip = planTrip({ destinations: [r.city.id], days: 1, startDate: r.date, pace: r.pace });
+    assert.deepEqual(r.stops.map((s) => `${s.poiId}@${s.arrive}-${s.depart}`), trip.days[0].stops.map((s) => `${s.poiId}@${s.start}-${s.end}`));
+    const outKm = haversineKm(dest, ordered[0]);
+    const plain = timeDay(ordered, hoursOf(r.startsAt) + (outKm > 15 ? outKm / 50 : 0));
+    assert.deepEqual(plain.stops.map((s) => `${s.poiId}@${s.start}-${s.end}`), r.stops.map((s) => `${s.poiId}@${s.arrive}-${s.depart}`));
+  }
+
+  // Synthetic: a food evening stop reached after noon is lunch at noon, not at its 18:00 start.
+  const base = { lat: 0, lon: 0, costUSD: 0, tags: [], blurb: '' };
+  const morning: Poi = { ...base, id: 'm', name: 'Morning', category: 'museum', durationHours: 2, bestTime: 'morning' };
+  const foodEve: Poi = { ...base, id: 'f', name: 'Food evening', category: 'food', durationHours: 2, bestTime: 'evening' };
+  const marketEve: Poi = { ...base, id: 'k', name: 'Market evening', category: 'market', durationHours: 1.5, bestTime: 'evening' };
+  const museumEve: Poi = { ...base, id: 'n', name: 'Museum evening', category: 'museum', durationHours: 2, bestTime: 'evening' };
+  // 09:00-11:00 morning, walk 0 km, ready 11:00 (< noon so no noon rule), held to 18:00: no lunch.
+  const none = timeDayDetailed([morning, foodEve], 9);
+  assert.deepEqual(none.meals.map((m) => `${m.meal} ${m.kind} ${m.start}-${m.end}`), ['dinner break 17:00-18:00']);
+  assert.equal(none.stops[1].meal, undefined);
+  // A morning ending after noon (09:00-12:30) makes the noon rule fire for the evening stop held to 18:00.
+  const lateMorning: Poi = { ...base, id: 'l', name: 'Late morning', category: 'museum', durationHours: 3.5, bestTime: 'morning' };
+  const foodHeld = timeDayDetailed([lateMorning, foodEve], 9);
+  assert.deepEqual(foodHeld.stops.map((s) => `${s.arrive}-${s.depart}`), ['09:00-12:30', '18:00-20:00']);
+  assert.equal(foodHeld.stops[1].meal, undefined, 'an evening food stop is not lunch');
+  assert.deepEqual(foodHeld.meals.map((m) => `${m.meal} ${m.kind} ${m.start}-${m.end}`), ['dinner break 17:00-18:00']);
+  const marketHeld = timeDayDetailed([lateMorning, marketEve], 9);
+  assert.equal(marketHeld.stops[1].meal, undefined);
+  assert.deepEqual(marketHeld.meals.map((m) => `${m.meal} ${m.start}-${m.end}`), ['dinner 17:00-18:00']);
+  // A non-food evening stop after noon keeps the planner's 1 h gap before it (12:30-13:30), which
+  // is a real lunch-time gap and still shown, then dinner before the evening stop.
+  const museumHeld = timeDayDetailed([lateMorning, museumEve], 9);
+  assert.deepEqual(museumHeld.stops.map((s) => `${s.arrive}-${s.depart}`), ['09:00-12:30', '18:00-20:00']);
+  assert.deepEqual(museumHeld.meals.map((m) => `${m.meal} ${m.kind} ${m.start}-${m.end}`), ['lunch break 12:30-13:30', 'dinner break 17:00-18:00']);
+  assert.deepEqual(museumHeld.dropped, []);
+  // And the clock still agrees with the planner's timeDay on all three.
+  for (const [detail, order] of [[foodHeld, [lateMorning, foodEve]], [marketHeld, [lateMorning, marketEve]], [museumHeld, [lateMorning, museumEve]]] as const) {
+    const plain = timeDay([...order], 9);
+    assert.deepEqual(detail.stops.map((s) => `${s.poiId}@${s.arrive}-${s.depart}`), plain.stops.map((s) => `${s.poiId}@${s.start}-${s.end}`));
+  }
+  // A control: a food stop that really is at noon is still lunch (Athens packed, Monastiraki Flea Market).
+  const athens = dayPlan({ city: 'Athens', pace: 'packed' });
+  const lunch = athens.meals.find((m) => m.meal === 'lunch')!;
+  assert.equal(lunch.kind, 'stop');
+  assert.ok(hoursOf(lunch.start) < DAY_EVENING_FROM, 'a real lunch is before 18:00');
+
+  // Every city, Monday, three paces: no lunch starts at or after 18:00, none is an evening stop,
+  // and no lunch follows dinner.
+  let lunches = 0;
+  for (const d of dests) {
+    for (const pace of ['relaxed', 'balanced', 'packed'] as Pace[]) {
+      const r = dayPlan({ city: d.id, date: '2027-05-03', pace });
+      for (const s of r.stops) {
+        if (s.meal === 'lunch') {
+          assert.ok(hoursOf(s.arrive) < DAY_EVENING_FROM, `${d.id} ${pace}: lunch stop ${s.name} at ${s.arrive}`);
+        }
+      }
+      const lunchMeal = r.meals.find((m) => m.meal === 'lunch');
+      const dinner = r.meals.find((m) => m.meal === 'dinner');
+      if (lunchMeal) {
+        lunches++;
+        assert.ok(hoursOf(lunchMeal.start) < DAY_EVENING_FROM, `${d.id} ${pace}: lunch at ${lunchMeal.start}`);
+        assert.ok(hoursOf(lunchMeal.end) <= DAY_EVENING_FROM + 1e-9 || lunchMeal.kind === 'stop', `${d.id} ${pace}: lunch break ends at ${lunchMeal.end}`);
+        if (dinner) assert.ok(hoursOf(lunchMeal.start) < hoursOf(dinner.start), `${d.id} ${pace}: lunch ${lunchMeal.start} after dinner ${dinner.start}`);
+      }
+    }
+  }
+  assert.ok(lunches > 400, `${lunches} lunches across the sweep`);
+});
+
 test('arrival day and day trip: the day starts when you are free, the leave-by note is kept', () => {
   // Train Tokyo -> Kyoto on day 4: the day starts after the journey, with the arrival leg attached.
   const arrive = dayPlan({ destinations: ['Tokyo', 'Kyoto'], days: 5, startDate: '2027-04-12', travelMode: 'train', day: 4 });

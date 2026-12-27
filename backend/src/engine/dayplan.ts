@@ -176,6 +176,12 @@ export function timeDayDetailed(
       if (!prev || fixed > at) at = fixed;
     }
     at = snapUp(at);
+    // A meal slot is not lunch at dinner time: a food or market stop that the evening hold moves
+    // to 18:00 or later (after a long morning, or an evening stop reached after noon) is not
+    // lunch, and the planner's noon gap is not shown as lunch when it falls at or after 18:00
+    // (the stop keeps the planner's time; only the meal label is left out). A lunch that really
+    // is before 18:00 is still shown, even before an evening stop.
+    const lunchShown = at < DAY_EVENING_FROM;
     if (at + p.durationHours > 23.95) {
       // A long evening stop would run past midnight; the planner starts it early enough to finish.
       const latest = Math.floor((23.95 - p.durationHours) * 12 + 1e-9) / 12;
@@ -207,7 +213,7 @@ export function timeDayDetailed(
       };
       events.push({ kind: 'leg', leg });
     }
-    if (lunchBreak) {
+    if (lunchBreak && lunchBreak.start < DAY_EVENING_FROM) {
       const meal: DayMealSlot = {
         meal: 'lunch',
         start: fmtTime(lunchBreak.start),
@@ -256,11 +262,11 @@ export function timeDayDetailed(
       ...(must.has(p.id) ? { mustSee: true } : {}),
       ...(leg ? { leg } : {}),
       ...(hoursNoteFor(p, weekday) ? { hoursNote: hoursNoteFor(p, weekday) } : {}),
-      ...(lunchAtStop ? { meal: 'lunch' as const } : {}),
+      ...(lunchAtStop && lunchShown ? { meal: 'lunch' as const } : {}),
     };
     stops.push(stop);
     events.push({ kind: 'stop', index: stops.length - 1 });
-    if (lunchAtStop) {
+    if (lunchAtStop && lunchShown) {
       const meal: DayMealSlot = {
         meal: 'lunch',
         start: stop.arrive,

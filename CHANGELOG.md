@@ -17,7 +17,9 @@ First version.
   4.5 km/h, otherwise transit at 10 min + 22 km/h) and `hoursNote` (closed weekdays, fixed start,
   best time of day); `meals` holds the lunch gap (or a food/market stop at noon) and the dinner
   hour before the evening stop or after the last stop, on the same 5-minute clock (no slot starts
-  before the leg from the previous sight arrives). With a date, sights usually closed that
+  before the leg from the previous sight arrives, and no lunch is shown at or after 18:00: an
+  evening food or market stop held to 18:00, or the planner's noon gap landing at dinner time,
+  keeps the planner's stop time but gets no lunch slot). With a date, sights usually closed that
   weekday are dropped (`dropped`, reason `closed`) and the next open sights from the same city
   fill the gaps; sights past midnight are dropped as `time`, whether the day plan or the planner
   leaves them out. A `city` that names more than one place ("Rome and Florence") is an error.

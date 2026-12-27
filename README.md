@@ -834,7 +834,9 @@ weekdays, fixed start time and best time of day. `meals` holds the lunch and din
 same 5-minute clock: the one-hour lunch gap before a noon sight (or a food or market stop at noon,
 `kind: "stop"`) and a dinner hour before the evening stop (the evening hold) or after the last
 stop from 18:00; a slot never starts before the leg from the previous sight arrives, and a dinner
-before the evening stop is shown only when at least 30 minutes are left. When the day is dated,
+before the evening stop is shown only when at least 30 minutes are left. No lunch is shown at or
+after 18:00: a food or market stop the evening hold puts at 18:00, or the planner's noon gap
+landing at dinner time, keeps the planner's clock but gets no lunch slot. When the day is dated,
 sights usually closed on that weekday are dropped from the day and named under
 `dropped` (`reason: "closed"`, with the weekday; a must-see closed on its only day included), and
 the next open sights from the same city fill the gaps (each replacement noted); sights that would

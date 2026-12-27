@@ -197,7 +197,9 @@ arrival journey), morning sights first, a lunch hour around noon, evening sights
 costUSD, slot, neighborhood?, blurb, mustSee?, leg?, hoursNote?, meal? }` with its `leg` from the
 previous stop and its `hoursNote`; `meals` holds the lunch and dinner slots on the 5-minute
 clock (no slot starts before the leg from the previous sight arrives; a dinner before the evening
-stop needs at least 30 minutes). When the day is dated, sights usually closed that weekday are
+stop needs at least 30 minutes; no lunch is shown at or after 18:00, so a food or market stop the
+evening hold puts at 18:00, or the planner's noon gap at dinner time, gets no lunch slot). When
+the day is dated, sights usually closed that weekday are
 dropped (`dropped`, reason `closed`) and open sights from the same city fill the gaps; sights
 past midnight are dropped as `time`, both the day plan's own and the planner's (reported with
 `(must-see)` in the text when one was asked for). Unknown cities, a `city` that names two or more
