@@ -21,8 +21,9 @@ First version.
   weekday are dropped (`dropped`, reason `closed`) and the next open sights from the same city
   fill the gaps; sights past midnight are dropped as `time`, whether the day plan or the planner
   leaves them out. A `city` that names more than one place ("Rome and Florence") is an error.
-  Also carries the arrival leg, the day trip's leave-by time, walking km, sightseeing hours and
-  entry fees. `structuredContent` is
+  Also carries the arrival leg, the day trip's leave-by time (only when the day laid out is a day
+  trip: a closed day-trip sight replaced by a sight in town drops the planner's leave-by note),
+  walking km, sightseeing hours and entry fees. `structuredContent` is
   `{ kind: "day-plan", mode, city, day, totalDays, date?, weekday?, pace, title, startsAt, endsAt?,
   stops, meals, walkKm, sightseeingHours, costUSD, travel?, returnTravel?, dayTrip?, dropped,
   notes }` plus `dataQuality`. Text only, read-only and closed-world.

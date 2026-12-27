@@ -858,6 +858,54 @@ test('a day trip\'s leave-by note is printed once in the text, though notes stil
   if (travel.notes.length && !travel.dayTrip) for (const n of travel.notes) assert.equal(dayPlanSummary(travel).split(n).length - 1, 1, `note printed once: ${n}`);
 });
 
+test('a closed day-trip sight replaced by a sight in town does not keep the planner\'s leave-by note', async () => {
+  // Paris, Monday 2027-05-03, relaxed, with the Palace of Versailles (closed Mondays) as a must-see:
+  // the planner keeps it on day 1 as a day trip ("leave Paris by about 08:50"). day_plan drops it
+  // and fills the day with a sight in town (the Eiffel Tower on a one-day trip, the Louvre on a
+  // two-day trip), so the day it lays out is no longer a day trip: no dayTrip and no leave-by note.
+  const paris = byId.get('paris')!;
+  for (const days of [1, 2]) {
+    const r = dayPlan({ destinations: ['Paris'], days, startDate: '2027-05-03', pace: 'relaxed', mustSee: ['paris-versailles'], day: 1 });
+    assert.equal(r.dayTrip, undefined, `days ${days}: the replaced day is in town, not a day trip`);
+    assert.deepEqual(r.dropped.map((d) => [d.poiId, d.reason]), [['paris-versailles', 'closed']]);
+    assert.ok(r.stops.length >= 1 && r.stops.every((s) => haversineKm(paris, paris.pois.find((p) => p.id === s.poiId)!) <= 15), `days ${days}: every stop is in town`);
+    assert.equal(r.startsAt, '09:00', `days ${days}: an in-town day starts at 09:00`);
+    assert.ok(!r.notes.some((n) => n.startsWith('Day trip:')), `days ${days}: no stale leave-by note`);
+    assert.ok(r.notes.some((n) => /^Replaced Palace of Versailles \(closed on Mondays\) with /.test(n)), `days ${days}: the replacement is noted`);
+    const text = dayPlanSummary(r);
+    assert.doesNotMatch(text, /Day trip: leave Paris/, `days ${days}: the text has no leave-by line`);
+    assert.match(text, /^Dropped because closed: Palace of Versailles \(must-see\), usually closed on Mondays\.$/m);
+  }
+  // Over MCP too: structuredContent carries no dayTrip and the text has no leave-by line.
+  const { client, close } = await connect();
+  try {
+    const res = (await client.callTool({
+      name: 'day_plan',
+      arguments: { destinations: ['Paris'], days: 1, startDate: '2027-05-03', pace: 'relaxed', mustSee: ['paris-versailles'], day: 1 },
+    })) as ToolResult;
+    assert.ok(!res.isError, res.content[0].text);
+    assert.equal(res.structuredContent!.dayTrip, undefined);
+    assert.ok(!res.structuredContent!.notes.some((n) => n.startsWith('Day trip:')));
+    assert.doesNotMatch(res.content[0].text!, /Day trip:/);
+  } finally {
+    await close();
+  }
+  // Control: the same day with Versailles open (Tuesday) is still a day trip with its leave-by note.
+  const open = dayPlan({ destinations: ['Paris'], days: 1, startDate: '2027-05-04', pace: 'relaxed', mustSee: ['paris-versailles'], day: 1 });
+  assert.equal(open.dropped.length, 0);
+  assert.equal(open.dayTrip?.note, 'Day trip: leave Paris by about 08:50 (about 0.4 h each way).');
+  assert.equal(open.notes[0], open.dayTrip!.note);
+  assert.equal(open.stops[0].arrive, '09:25');
+  // Control: the planner's own non-day-trip notes (open day, arrival travel day) are still carried.
+  const openDay = dayPlan({ destinations: ['Lima'], days: 6, day: 6 });
+  assert.equal(openDay.dayTrip, undefined);
+  assert.equal(openDay.notes[0], 'Nothing booked: wander, rest, or take a day trip.');
+  const travel = dayPlan({ destinations: ['Paris', 'Rome'], days: 2, startDate: '2027-05-03', travelMode: 'train', day: 2 });
+  assert.equal(travel.dayTrip, undefined);
+  assert.equal(travel.stops.length, 0);
+  assert.equal(travel.notes[0], 'Travel day: arrive from Paris and settle in.');
+});
+
 test('dates at month and year edges, leap day and DST days use UTC weekdays; a trip past year 9999 says why it is undated', () => {
   const weekday = (date: string): string => ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date(`${date}T00:00:00Z`).getUTCDay()];
   const cases: Array<[string[], number, string, number, string]> = [

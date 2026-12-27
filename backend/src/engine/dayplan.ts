@@ -560,8 +560,9 @@ export function dayPlan(params: DayPlanParams, dests: Destination[] = allDestina
   const sightseeingHours = round(stops.reduce((n, s) => n + s.durationHours, 0), 2);
   const costUSD = round(stops.reduce((n, s) => n + s.costUSD, 0));
 
-  // Notes: the planner's own day note (a day trip's leave-by time, a travel day, an open day),
-  // then what this tool adds.
+  // Notes: the planner's own day note for a day it booked no stops on (a travel day, an open day),
+  // then what this tool adds. The planner's leave-by note is re-derived above from the day laid
+  // out here, so a closed day-trip sight replaced by a sight in town does not keep it.
   let dayTrip: DayPlanExcursion | undefined;
   if (excursion && stops.length) {
     const leaveBy = Math.max(0, hoursOf(stops[0].arrive) - outKm / 50 - 0.25);
@@ -569,7 +570,7 @@ export function dayPlan(params: DayPlanParams, dests: Destination[] = allDestina
     const note = `Day trip: leave ${dest.name} by about ${fmtTime(leaveBy)} (about ${hoursEachWay} h each way).`;
     dayTrip = { leaveBy: fmtTime(leaveBy), hoursEachWay, note };
     notes.unshift(note);
-  } else if (picked.note) {
+  } else if (picked.note && picked.stops.length === 0) {
     notes.unshift(picked.note);
   }
   if (!stops.length && picked.stops.length) {
