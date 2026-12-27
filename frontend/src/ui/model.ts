@@ -17,6 +17,14 @@ const TEXT_MAX = 2000;
 
 const str: Check = (v, p) => (typeof v === 'string' && v.length <= TEXT_MAX ? undefined : p);
 const num: Check = (v, p) => (typeof v === 'number' && Number.isFinite(v) ? undefined : p);
+/** A calendar month (1-12): `monthName()` formats the weather month, and blows up on a huge number. */
+const monthOf: Check = (v, p) => (typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 12 ? undefined : p);
+/** A real YYYY-MM-DD date: `fmtDate()` throws on any string that is not one, or not a real day. */
+const dateStr: Check = (v, p) => {
+  if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return p;
+  const d = new Date(`${v}T00:00:00Z`);
+  return Number.isFinite(d.getTime()) && d.toISOString().slice(0, 10) === v ? undefined : p;
+};
 const bool: Check = (v, p) => (typeof v === 'boolean' ? undefined : p);
 const oneOf = (...values: string[]): Check => (v, p) => (typeof v === 'string' && values.includes(v) ? undefined : p);
 const opt = (c: Check): Check => (v, p) => (v === undefined ? undefined : c(v, p));
@@ -42,7 +50,7 @@ const obj = (shape: Record<string, Check>): Check => (v, p) => {
 // Bounds follow the planner: 60 days, 12 cities, 24 explore results.
 const tier = oneOf('budget', 'mid', 'luxury');
 const mode = oneOf('flight', 'train', 'drive');
-const weather = opt(obj({ month: num, avgHighC: num, rainyDays: num }));
+const weather = opt(obj({ month: monthOf, avgHighC: num, rainyDays: num }));
 const months = arr(num, 12);
 
 const legFigures = { mode, hours: num, costUSD: num, co2Kg: num, via: opt(arr(str, 12)) };
@@ -80,8 +88,8 @@ const trip = obj({
   totalDays: num,
   travelers: num,
   pace: oneOf('relaxed', 'balanced', 'packed'),
-  startDate: opt(str),
-  endDate: opt(str),
+  startDate: opt(dateStr),
+  endDate: opt(dateStr),
   cities: arr(
     obj({ id: str, name: str, country: str, countryCode: str, days: num, tagline: str, bestMonths: months, inSeason: opt(bool), weather, lat: num, lon: num }),
     12,
@@ -90,7 +98,7 @@ const trip = obj({
   days: arr(
     obj({
       day: num,
-      date: opt(str),
+      date: opt(dateStr),
       destinationId: str,
       city: str,
       title: str,

@@ -91,8 +91,11 @@ A theme owns nothing else in the document.
   same cards but leave focus on the globe.
 - `move({ kind: 'stop', day, from, to })` / `move({ kind: 'day', day, to })` — re-plan with a stop
   moved inside its day or a day moved among its city's days (see "Reordering days and stops").
-- `can('fullscreen' | 'download' | 'reorder')` — whether the host supports a control; hide controls
-  that would only toast. `reorder` is the reorder switch, off by default.
+- `can('fullscreen' | 'download' | 'reorder')` — whether the host supports a feature. `fullscreen`
+  hides the Full screen button; `reorder` is the reorder switch, off by default; `download` is true
+  when the host has `downloadFile`, and is not used to hide the export buttons: those stay in the
+  actions row and, without `downloadFile`, a press explains why nothing was saved (see "When the
+  chat app refuses the view's calls").
 - `describeLeg(leg)` — the text for a journey between cities (`LegText`: `chip`, `alt`, `short`,
   `via`), including where a train changes: `Train from Edinburgh via London · 9.7 h · $110 per
   person`, `or Train via London · 9.7 h · $110`. Layouts show this text rather than building their
@@ -104,7 +107,8 @@ A theme owns nothing else in the document.
 Themes never call the server, the globe or the MCP client directly, and never use `innerHTML`; all
 user-facing text is set as text nodes. A theme can trust the model's shape: `main.ts` hands it only
 results that pass `readModel` (`frontend/src/ui/model.ts`: every field a layout reads, finite
-numbers, known enum values, at most 60 days, 12 cities, 24 explore results, 5 suggestions, a comparison of two trips and 2 000 characters per text). A field a new theme starts to read belongs in that check; `frontend/test/hostile-model.test.mjs`
+numbers, known enum values, at most 60 days, 12 cities, 24 explore results, 5 suggestions, a comparison of two trips and 2 000 characters per text; dates are real `YYYY-MM-DD` days and a weather
+month is a whole number 1-12, because `fmtDate()` and `monthName()` throw on anything else). A field a new theme starts to read belongs in that check; `frontend/test/hostile-model.test.mjs`
 renders seeded malformed and markup-laden results in every registered theme.
 
 ## Which theme loads (`frontend/src/ui/config.ts`)
@@ -225,6 +229,21 @@ Themes get this for free as long as controls keep
 stable names and classes (the DOM contract below). `frontend/test/focus.test.mjs` covers the choice;
 the e2e's "keyboard flow" step drives every case with Enter or Space in all three layouts.
 
+## Host context and full screen (`main.ts`)
+
+The shell follows `hostContext.displayMode` whenever the host sends one (`applyContext` and
+`syncDisplayMode`): a host may open the view already full screen, or leave full screen from its own
+chrome (Esc, its own close button), and `#app.fs`, the panel's `data-fs` and the `Full screen` /
+`Exit full screen` label follow, keeping focus on the button. `requestDisplayMode`'s answer is what
+the view sets when the toggle itself asks for a change. The e2e's "full screen" step has the host
+set `fullscreen` and then `inline` through `bridge.setHostContext` (round 46: the view used to keep
+`.fs` and "Exit full screen" after the host went inline, and ignored a host that started full
+screen).
+
+While a call is in flight the panel carries `aria-busy="true"` (and `#app.busy` dims it and takes
+pointer input away). A re-render during the call — the layout picker or the full-screen toggle used
+from the keyboard — keeps `aria-busy` until the call lands, as `callTool`'s `finally` clears it.
+
 A filter that re-queries Explore or Suggest re-renders the panel and returns focus to the filter,
 so the new list would otherwise change silently for a screen reader. `#result-status` is a polite
 live region (`role="status"`) filled by `resultSummary()` in `frontend/src/ui/announce.ts`:
@@ -261,9 +280,24 @@ below and the stylesheets are read as source:
   button per stop and named reorder controls (first stop's Earlier and last stop's Later disabled);
 - the empty Explore and Suggest results keep their filters and layout picker, show the no-match
   line or the server's note, and draw no Plan button; `resultSummary()` says what each announces;
+- a trip with no cities and no days (accepted by `readModel`) renders its heading, facts, budget
+  and picker in every layout and draws no day card, `+1 day` button or day stepper (round 46:
+  Classic threw on `last.name` while building `+1 day in <city>`, and its panel stayed blank);
+- the day steppers stop at the 60-day cap: `One more day in <city>` is disabled when the city has
+  60 days or the trip already totals 60 (as `+1 day in <last city>` is hidden), `One day fewer` is
+  disabled at one day (round 46: a 60-day trip's stepper stayed enabled and asked the server for 61
+  days, which it refuses);
+- the model gate (`frontend/test/hostile-model.test.mjs`): `readModel` names a bad date
+  (`startDate`, `endDate`, `days[].date` must be real `YYYY-MM-DD` days) and a weather month outside
+  1-12, because `fmtDate()` and `monthName()` throw RangeError on them; leap days and the year
+  edges pass. Before round 46 a string like `"next week"` or a month of `1e308` reached every
+  layout and threw, leaving the previous result on screen;
 - CSS: `.panel` wraps long unbroken words (`overflow-wrap: anywhere`), journey chips wrap and the
   city strip scrolls sideways in every layout, the switch pill scrolls inside itself instead of
-  widening a narrow frame (Classic and Timeline on `.seg`, Compact on its scrolling `.controls` row),
+  widening a narrow frame (Classic and Timeline on `.seg`, Compact on its scrolling `.controls` row)
+  and its buttons keep their width (`flex: none` on `.seg button`, or the `.seg` itself unshrunk in
+  the scrolling row; round 46: Timeline let the buttons shrink, so a 60-day luxury trip for 12
+  travellers at 320 px drew the three prices on top of each other),
   the remove `×` keeps the secondary-text token at full opacity (AA in light and dark; it was
   2.1:1 at 50% opacity), pressed switches have a forced-colours `Highlight` rule, focus rings on
   controls inside a horizontal scroller (the switch pill, the city-strip chips) draw inside the
@@ -417,6 +451,10 @@ they are in the DOM and day headings stay outside `<summary>`, where they keep t
 - `div.actions` with `button.ghost` texts `Calendar (.ics)`, `Markdown`, `Spreadsheet (.csv)`, `Printable page (.html)`, `Map (.kml)`, `Route (.gpx)` and `GeoJSON` (`exportButtons(actions)`; each has a `title` saying what it is for or which apps open it); `Full screen` /
   `Exit full screen` only when `actions.can('fullscreen')`; `Undo N removal(s)` while
   `excludePois` is non-empty; `+1 day in <last city>` when the trip is under 60 days.
+- The day stepper on each city's first day (`.cityline`, inside the city's first day card): `One day
+  fewer in <city>` (`− day`, disabled at one day) and `One more day in <city>` (`+ day`, disabled
+  when the city has 60 days or the trip already totals 60 — the server plans up to 60 days, the same
+  cap as `+1 day in <last city>`). Both re-plan with that city's `days` changed by one.
 - `ul.warn > li` for warnings.
 - One `section.day` per day, with `h2.cardtitle` reading `Day N · City · Title`; the first day of
   each city has `id="city-<destinationId>"`.

@@ -69,11 +69,14 @@ function cityLine(t: Trip, id: string, actions: ThemeActions): HTMLElement | nul
         x.query === id ? { ...x, days: Math.max(1, Math.min(MAX_DAYS, (x.days ?? c.days) + delta)) } : x,
       ),
     });
+  // The trip cap is 60 days, so a city at 60 or a trip already at 60 cannot take another day
+  // (the same rule as the "+1 day in <city>" button in the actions row).
+  const full = c.days >= MAX_DAYS || t.totalDays >= MAX_DAYS;
   const stepper = h(
     'span',
     { class: 'stepper' },
     h('button', { type: 'button', class: 'ghost mini', 'aria-label': `One day fewer in ${c.name}`, disabled: c.days <= 1, onclick: () => step(-1) }, '− day'),
-    h('button', { type: 'button', class: 'ghost mini', 'aria-label': `One more day in ${c.name}`, onclick: () => step(1) }, '+ day'),
+    h('button', { type: 'button', class: 'ghost mini', 'aria-label': `One more day in ${c.name}`, disabled: full, onclick: () => step(1) }, '+ day'),
   );
   return h('p', { class: 'blurb cityline' }, parts.length ? `${parts.join(' · ')} ` : null, season, season ? ' ' : null, stepper);
 }
@@ -96,18 +99,20 @@ function cityStrip(t: Trip, actions: ThemeActions): HTMLElement {
 function actionsBar(t: Trip, actions: ThemeActions, isFullscreen: boolean): HTMLElement {
   // Every city already has an explicit day count, so a total would be ignored: add to the last city.
   const last = t.cities[t.cities.length - 1];
-  const addDay = (): void =>
+  const addDay = (): void => {
+    if (!last) return;
     actions.replan({
       destinations: t.request.destinations.map((x, i) =>
         i === t.request.destinations.length - 1 ? { ...x, days: Math.min(MAX_DAYS, (x.days ?? last.days) + 1) } : x,
       ),
     });
+  };
   const removed = t.request.excludePois.length;
   return h(
     'div',
     { class: 'actions' },
     removed ? h('button', { type: 'button', class: 'ghost', onclick: () => actions.replan({ excludePois: [] }) }, `Undo ${removed} removal${removed === 1 ? '' : 's'}`) : null,
-    t.totalDays < 60
+    t.totalDays < 60 && last
       ? h('button', { type: 'button', class: 'ghost', onclick: addDay }, `+1 day in ${last.name}`)
       : null,
     ...exportButtons(actions),

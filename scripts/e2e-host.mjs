@@ -548,6 +548,25 @@ try {
   assert.equal(modes, 'fullscreen,inline');
   console.log(`full screen: requested ${modes}`);
 
+  // A host can change the display mode on its own too (Esc, its own close button, opening the view
+  // full screen): the view follows hostContext.displayMode instead of keeping a stale button and a
+  // full-screen layout after the host has gone inline.
+  await page.evaluate(() => window.host.setContext({ displayMode: 'fullscreen' }));
+  await view.waitForFunction(
+    () =>
+      document.getElementById('app').classList.contains('fs') &&
+      document.querySelector('.panel')?.dataset.fs === 'true' &&
+      document.querySelector('.actions')?.textContent?.includes('Exit full screen'),
+  );
+  await page.evaluate(() => window.host.setContext({ displayMode: 'inline' }));
+  await view.waitForFunction(
+    () =>
+      !document.getElementById('app').classList.contains('fs') &&
+      document.querySelector('.panel')?.dataset.fs === 'false' &&
+      !document.querySelector('.actions')?.textContent?.includes('Exit full screen'),
+  );
+  console.log('full screen: follows the host context (host set fullscreen, then inline)');
+
   await page.evaluate(() => (window.HOST_DENY_DOWNLOAD = true));
   await view.locator('button.ghost', { hasText: 'Markdown' }).click();
   // A previous export may still be showing its own toast, so wait for this text.
@@ -735,6 +754,22 @@ try {
     check(now === was, `after a failed re-plan the tier should go back to ${was}, got ${now}`);
     check(f.group === 'Budget tier', `after a failed re-plan focus should stay in the tier group, got ${JSON.stringify(f)}`);
     arrowLog.push(`failed re-plan: tier back to ${now}, focus on ${f.text?.split(' ')[0]} in ${f.group}`);
+  }
+  // A layout switch made with the keyboard while a re-plan is held: the panel keeps saying
+  // aria-busy until the call lands (a re-render used to clear it early).
+  {
+    await page.evaluate(() => (window.HOST_DELAY_MS = 400));
+    const n0 = await page.evaluate(() => window.host.calls.length);
+    await view.locator('.seg[aria-label="Budget tier"] button[aria-checked="false"]').first().click();
+    await page.waitForFunction((k) => window.host.calls.length > k, n0);
+    await view.waitForFunction(() => document.getElementById('app').classList.contains('busy'));
+    const other = (await view.locator('.panel').getAttribute('data-theme-id')) === 'timeline' ? 'compact' : 'timeline';
+    await view.locator('select[aria-label="UI theme"]').selectOption(other);
+    await view.waitForFunction((t) => document.querySelector('.panel')?.dataset.themeId === t, other);
+    assert.equal(await view.locator('.panel').getAttribute('aria-busy'), 'true', 'a re-render during a call keeps aria-busy');
+    await notBusy();
+    await page.evaluate(() => (window.HOST_DELAY_MS = 0));
+    console.log(`aria-busy: kept across a layout switch (${other}) while the re-plan was in flight`);
   }
   assert.deepEqual(misses, [], 'keyboard focus was lost or misplaced');
   console.log(`keyboard flow:\n  ${keyboard.join('\n  ')}`);

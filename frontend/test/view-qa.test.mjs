@@ -77,6 +77,32 @@ assert.equal(samples.long.trip.totalDays, 20);
 assert.equal(samples.nothing.explore.results.length, 0);
 assert.equal(samples.none.suggest.destinations.length, 0);
 
+// A trip with no cities and no days: readModel accepts it (both lists may be empty), and a host or
+// a future server could send one. Every layout must draw its heading, budget and picker.
+const emptyTrip = model({
+  ...samples.trip.trip,
+  totalDays: 0,
+  cities: [],
+  days: [],
+  legs: [],
+  tips: [],
+  warnings: [],
+  request: { ...samples.trip.trip.request, destinations: [], excludePois: [], order: undefined },
+  totals: { distanceKm: 0, co2Kg: 0, stops: 0, walkKm: 0 },
+  budget: {
+    ...samples.trip.trip.budget,
+    total: 0,
+    perPerson: 0,
+    perPersonPerDay: 0,
+    breakdown: { stay: 0, food: 0, localTransport: 0, activities: 0, intercity: 0 },
+    byCity: [],
+    alternatives: { budget: 0, mid: 0, luxury: 0 },
+    limit: undefined,
+    fits: undefined,
+    delta: undefined,
+  },
+});
+
 function actionsFor(themeId, { reorder = false } = {}) {
   return {
     plan() {},
@@ -270,6 +296,22 @@ for (const theme of themes) {
     assert.ok(text.includes('Where to go in April'), `${theme.id}: h1 missing`);
     assert.equal(pick(panel, (e) => hasClass(e, 'cta')).length, 0, `${theme.id}: no plan buttons without destinations`);
     assert.equal(pick(panel, (e) => e.getAttribute('aria-label') === 'UI theme').length, 1, `${theme.id}: layout picker`);
+  });
+
+  test(`${theme.id}: a trip with no cities and no days renders its empty itinerary instead of throwing`, () => {
+    // Classic threw on `last.name` while building its "+1 day in <city>" button; the panel stayed
+    // blank. Every layout draws the heading, facts, budget and picker, and offers no day controls.
+    const panel = renderIn(theme, emptyTrip);
+    assert.equal(pick(panel, (e) => e.tagName === 'H1').length, 1, `${theme.id}: one h1`);
+    assert.ok(textOf(panel).includes('0 stops'), `${theme.id}: facts line`);
+    assert.equal(
+      pick(panel, (e) => e.tagName === 'SECTION' && hasClass(e, 'day') && pick(e, (c) => c.tagName === 'H2' && hasClass(c, 'cardtitle')).length > 0).length,
+      0,
+      `${theme.id}: no day cards`,
+    );
+    assert.equal(pick(panel, (e) => e.tagName === 'BUTTON' && /^\+1 day in /.test(e.textContent)).length, 0, `${theme.id}: no "+1 day" button without a city`);
+    assert.equal(pick(panel, (e) => e.tagName === 'BUTTON' && /^One (more|day fewer) /.test(e.getAttribute('aria-label') ?? '')).length, 0, `${theme.id}: no day stepper without a city`);
+    assert.equal(pick(panel, (e) => e.tagName === 'SELECT' && e.getAttribute('aria-label') === 'UI theme').length, 1, `${theme.id}: layout picker`);
   });
 }
 
@@ -585,6 +627,13 @@ test('long names and narrow screens: wrapping, scrolling pills and a wrapping ci
     const segScrolls = rules.some((r) => /\.seg\b/.test(r.selector) && decl(r.body, 'overflow-x') === 'auto' && decl(r.body, 'max-width') === '100%');
     const controlsScroll = rules.some((r) => /\.controls\b/.test(r.selector) && decl(r.body, 'overflow-x') === 'auto') && rules.some((r) => /\.seg\b/.test(r.selector) && decl(r.body, 'flex') === 'none');
     assert.ok(segScrolls || controlsScroll, `${file}: the switch pill has no narrow-frame overflow guard`);
+    // Scrolling inside the pill only works while its buttons keep their width: a flex item with the
+    // default flex-shrink shrinks to fit, and its nowrap label then paints over the next button
+    // (Timeline at 320 px: a 60-day luxury trip for 12 travellers). Either the buttons refuse to
+    // shrink, or the pill itself is a non-shrinking item of a scrolling row (Compact).
+    const buttonsKeepWidth = rules.some((r) => /\.seg\s+button\b/.test(r.selector) && (decl(r.body, 'flex') === 'none' || decl(r.body, 'flex-shrink') === '0'));
+    const segKeepsWidth = controlsScroll && rules.some((r) => /\.seg\b(?!\s+button)/.test(r.selector) && decl(r.body, 'flex') === 'none');
+    assert.ok(buttonsKeepWidth || segKeepsWidth, `${file}: the switch buttons can shrink, so long price labels would overlap; add flex: none to .seg button`);
   }
 });
 
