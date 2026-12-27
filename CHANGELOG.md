@@ -489,6 +489,21 @@ First version.
 
 ### View
 
+- Adversarial QA of the view (round 45), seven fixes with failing-first tests: Classic no longer
+  throws on a trip with no cities (an empty, zero-day itinerary left the panel blank); `readModel`
+  now names a bad `startDate` / `endDate` / `days[].date` (must be a real `YYYY-MM-DD` day) and a
+  weather month outside 1-12, instead of letting `fmtDate` / `monthName` throw RangeError in every
+  layout; the per-city `+ day` stepper is disabled when the city has 60 days or the trip already
+  totals 60 (it used to ask the server for a 61st day, which it refuses); Timeline's switch
+  buttons keep their width (`flex: none`), so long price labels scroll inside the pill instead of
+  shrinking and overlapping at 320 px (a 60-day luxury trip for 12 travellers); the view follows
+  the host's `hostContext.displayMode` (a host that opens the view full screen, or leaves full
+  screen on its own, no longer leaves a stale "Exit full screen" button and `.fs` layout); and a
+  re-render during an in-flight call (a layout switch by keyboard, a full-screen toggle) keeps
+  `aria-busy` until the call lands. e2e: host-driven `setContext({ displayMode })` step and an
+  `aria-busy`-across-layout-switch step. `docs/UI.md`: host context and full screen, the day
+  stepper contract, gate dates/months and the QA guards. Tests: view-qa 43, hostile-model 11,
+  long-stay 6 (view suite 210 → 217).
 - QA of the view for keyboard and assistive-technology use with the round-39 tools (round 40):
   a `compare_trips` result is now announced once in the `#result-status` live region as "Trip
   comparison of <A> (A) and <B> (B). <first headline difference>" (it arrives from the host with

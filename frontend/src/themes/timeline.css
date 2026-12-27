@@ -151,6 +151,9 @@
 }
 
 .panel[data-theme-id='timeline'] .seg button {
+  /* Without this the buttons shrink to fit the pill and their nowrap labels overlap each other
+     (a 60-day luxury trip for 12 travellers at 320 px); flex: none makes the pill scroll instead. */
+  flex: none;
   padding: 5px 10px;
   font-size: 12.5px;
   white-space: nowrap;

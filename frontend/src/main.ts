@@ -451,7 +451,10 @@ function renderPanel(): void {
   panel.dataset.themeId = theme.id;
   panel.dataset.themeSource = themeChoice.source;
   panel.dataset.fs = fullscreen ? 'true' : 'false';
-  panel.removeAttribute('aria-busy');
+  // A re-render while a call is in flight (a layout switch by keyboard, a full-screen toggle) keeps
+  // saying "wait" until the call lands; callTool clears it in its finally.
+  if (busy) panel.setAttribute('aria-busy', 'true');
+  else panel.removeAttribute('aria-busy');
   theme.render(panel, current, buildActions());
 }
 
@@ -514,11 +517,30 @@ function render(data: unknown): boolean {
 
 // ---------- host wiring ----------
 
+/**
+ * Follow the display mode the host reports (`hostContext.displayMode`): a host may open the view
+ * full screen, or leave full screen from its own chrome (Esc, its own close button). Without this
+ * the button kept saying "Exit full screen" and the layout stayed wide after the host went inline.
+ * `requestDisplayMode`'s answer says what the host actually set when the view asks for a change.
+ */
+function syncDisplayMode(mode: McpUiHostContext['displayMode']): void {
+  if (mode === undefined) return;
+  const next = mode === 'fullscreen';
+  if (next === fullscreen) return;
+  fullscreen = next;
+  root.classList.toggle('fs', fullscreen);
+  // Redraw so the full-screen button reads right; the panel is rebuilt, so keep keyboard focus.
+  const focused = focusMark();
+  renderPanel();
+  restoreFocus(focused);
+}
+
 function applyContext(ctx: McpUiHostContext | undefined): void {
   if (!ctx) return;
   if (ctx.theme) applyDocumentTheme(ctx.theme);
   if (ctx.styles?.variables) applyHostStyleVariables(ctx.styles.variables);
   if (ctx.styles?.css?.fonts) applyHostFonts(ctx.styles.css.fonts);
+  syncDisplayMode(ctx.displayMode);
   globe.refresh();
 }
 

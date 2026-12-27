@@ -136,8 +136,34 @@ test('malformed results are named, not thrown', () => {
     [{ kind: 'comparison' }, 'comparison.a'],
     [{ ...sampleCompare, a: { ...sampleCompare.a, budget: undefined } }, 'comparison.a.budget'],
     [{ ...sampleCompare, differences: { ...sampleCompare.differences, cheaperPerDay: 'c' } }, 'comparison.differences.cheaperPerDay'],
+    // Dates are formatted with Intl (which throws on an invalid Date) and months with monthName
+    // (which throws on a huge number): the gate names them instead of letting a layout throw.
+    [{ ...sampleTrip, startDate: 'next week' }, 'trip.startDate'],
+    [{ ...sampleTrip, endDate: '2027-13-45' }, 'trip.endDate'],
+    [{ ...sampleTrip, days: [{ ...sampleTrip.days[0], date: '2027-02-30' }, ...sampleTrip.days.slice(1)] }, 'trip.days[0].date'],
+    [{ ...sampleTrip, cities: [{ ...sampleTrip.cities[0], weather: { ...sampleTrip.cities[0].weather, month: 1e308 } }, ...sampleTrip.cities.slice(1)] }, 'trip.cities[0].weather.month'],
+    [{ ...sampleTrip, cities: [{ ...sampleTrip.cities[0], weather: { ...sampleTrip.cities[0].weather, month: 13 } }, ...sampleTrip.cities.slice(1)] }, 'trip.cities[0].weather.month'],
   ];
   for (const [data, path] of cases) assert.deepEqual(readModel(data), { error: path });
+});
+
+test('the date gate takes every real calendar date the server writes and refuses impossible ones', () => {
+  // planTrip writes dates with toISOString().slice(0, 10): leap days and the year edges are real.
+  for (const d of ['2028-02-29', '0001-01-01', '9999-12-31']) {
+    assert.ok(!('error' in readModel({ ...sampleTrip, startDate: d, endDate: d, days: [{ ...sampleTrip.days[0], date: d }, ...sampleTrip.days.slice(1)] })), `${d} should pass the gate`);
+  }
+  for (const d of ['2027-02-29', '2027-02-30', '2027-13-01', '2027-4-5', ' 2027-04-05 ', '2027-04-05T00:00:00Z', '10000-01-01']) {
+    assert.equal(readModel({ ...sampleTrip, startDate: d }).error, 'trip.startDate', `${JSON.stringify(d)} is not a date the layout can format`);
+  }
+  // Every month the weather can carry (1-12, whole numbers) passes; monthName() throws on 1e308.
+  for (let m = 1; m <= 12; m++) {
+    const data = { ...sampleTrip, cities: [{ ...sampleTrip.cities[0], weather: { ...sampleTrip.cities[0].weather, month: m } }, ...sampleTrip.cities.slice(1)] };
+    assert.ok(!('error' in readModel(data)), `month ${m} should pass the gate`);
+  }
+  for (const m of [0, 13, -1, 2.5, 1e308]) {
+    const data = { ...sampleTrip, cities: [{ ...sampleTrip.cities[0], weather: { ...sampleTrip.cities[0].weather, month: m } }, ...sampleTrip.cities.slice(1)] };
+    assert.equal(readModel(data).error, 'trip.cities[0].weather.month', `month ${m} should be turned away`);
+  }
 });
 
 test('oversized results are turned away, so the DOM stays bounded', () => {

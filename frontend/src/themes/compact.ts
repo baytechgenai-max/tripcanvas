@@ -60,11 +60,14 @@ function cityLine(t: Trip, id: string, actions: ThemeActions): HTMLElement | nul
         x.query === id ? { ...x, days: Math.max(1, Math.min(MAX_DAYS, (x.days ?? c.days) + delta)) } : x,
       ),
     });
+  // The trip cap is 60 days, so a city at 60 or a trip already at 60 cannot take another day
+  // (the same rule as the "+1 day in <city>" button in the actions row).
+  const full = c.days >= MAX_DAYS || t.totalDays >= MAX_DAYS;
   const stepper = h(
     'span',
     { class: 'stepper' },
     h('button', { type: 'button', class: 'ghost mini', 'aria-label': `One day fewer in ${c.name}`, disabled: c.days <= 1, onclick: () => step(-1) }, '− day'),
-    h('button', { type: 'button', class: 'ghost mini', 'aria-label': `One more day in ${c.name}`, onclick: () => step(1) }, '+ day'),
+    h('button', { type: 'button', class: 'ghost mini', 'aria-label': `One more day in ${c.name}`, disabled: full, onclick: () => step(1) }, '+ day'),
   );
   return h('p', { class: 'blurb cityline' }, parts.length ? `${parts.join(' · ')} ` : null, season, season ? ' ' : null, stepper);
 }

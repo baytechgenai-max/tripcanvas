@@ -49,4 +49,28 @@ for (const theme of themes) {
       }
     }
   });
+
+  test(`${theme.id}: a 60-day trip cannot take another day (the buttons are disabled), 59 still can`, () => {
+    // The trip cap is 60 days: "+1 day in <city>" in the actions row is hidden at 60, while the day
+    // stepper stayed enabled and sent 61 days, which the server refuses with a PlanError toast.
+    const full = planTrip({ destinations: ['Tokyo', 'Kyoto'], days: 60 });
+    assert.equal(full.totalDays, 60);
+    const { panel } = render(theme, full);
+    for (const city of full.cities) {
+      const more = byLabel(panel, `One more day in ${city.name}`);
+      assert.equal(more.length, 1, `${theme.id}: one "One more day in ${city.name}" button`);
+      assert.ok(more[0].attrs.has('disabled'), `${theme.id}: ${city.name} cannot take a day on a 60-day trip`);
+      assert.equal(byLabel(panel, `One day fewer in ${city.name}`)[0].attrs.has('disabled'), false, `${theme.id}: ${city.name} can still give a day back`);
+    }
+    assert.equal([...panel.all()].filter((el) => el.tagName === 'BUTTON' && /^\+1 day in /.test(el.textContent)).length, 0, `${theme.id}: the whole-trip "+1 day" button is hidden at 60 days`);
+    // One city alone at 60 days is the same edge.
+    const oneCity = planTrip({ destinations: ['Tokyo'], days: 60 });
+    assert.ok(byLabel(render(theme, oneCity).panel, 'One more day in Tokyo')[0].attrs.has('disabled'), `${theme.id}: a 60-day single city cannot take a day`);
+    // At 59 days the next day is still on offer; at one day, "− day" is off.
+    const almost = planTrip({ destinations: ['Tokyo', 'Kyoto'], days: 59 });
+    assert.equal(byLabel(render(theme, almost).panel, `One more day in ${almost.cities[0].name}`)[0].attrs.has('disabled'), false, `${theme.id}: 59 days can still take one more`);
+    const single = planTrip({ destinations: ['Tokyo'], days: 1 });
+    assert.ok(byLabel(render(theme, single).panel, 'One day fewer in Tokyo')[0].attrs.has('disabled'), `${theme.id}: a one-day stay cannot drop to zero days`);
+    assert.equal(byLabel(render(theme, single).panel, 'One more day in Tokyo')[0].attrs.has('disabled'), false, `${theme.id}: a one-day stay can take another`);
+  });
 }

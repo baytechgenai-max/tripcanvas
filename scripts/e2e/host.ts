@@ -174,6 +174,10 @@ iframe.src = `view.html${reorderParam ? `?reorder=${encodeURIComponent(reorderPa
     await ready;
     await bridge.sendToolResult(result as any);
   },
+  /** A change the host makes on its own (for example displayMode when it leaves full screen itself). */
+  setContext(ctx: Json): void {
+    bridge.setHostContext(ctx as any);
+  },
   /** What a host does when the model calls a tool that has a UI. */
   async show(name: string, args: Json): Promise<boolean> {
     await ready;
