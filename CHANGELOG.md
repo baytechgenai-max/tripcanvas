@@ -650,8 +650,8 @@ First version.
 
 ### Data
 
-- 86 cities and 1139 points of interest, with closing days where well known (66 and 888 until
-  2026-12-21).
+- 202 cities and 2843 points of interest, with closing days where well known (86 and 1139 until
+  2026-12-21; 66 and 888 before that).
 - 20 cities added on 2026-12-21 so common multi-city routes can be planned: Ljubljana, Zagreb,
   Split, Kotor, Sarajevo, Belgrade (the Balkans, with Dubrovnik); Stockholm, Oslo, Helsinki,
   Tallinn (with Copenhagen); Berlin and Krakow; Lima, La Paz, Quito, Santiago (with Cusco); Hue and
