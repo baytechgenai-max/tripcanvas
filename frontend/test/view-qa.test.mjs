@@ -38,6 +38,7 @@ const { walkingTour } = await import('../../backend/src/engine/walk.ts');
 const { splitCosts } = await import('../../backend/src/engine/split.ts');
 const { phrasebook } = await import('../../backend/src/engine/phrasebook.ts');
 const { compareDestinations } = await import('../../backend/src/engine/comparedestinations.ts');
+const { starterItineraries } = await import('../../backend/src/engine/starters.ts');
 const { compareHeadline, COMPARE_SUBTITLE } = await import('../src/ui/compare.ts');
 const { allDestinations } = await import('../../backend/src/data.ts');
 
@@ -346,7 +347,7 @@ test('resultSummary announces a comparison: both trips and the headline differen
 });
 
 test('round-39 text-only tools have no view: their results are ignored and announce nothing', () => {
-  // rail_options, walking_tour, split_costs, phrasebook and compare_destinations are plain text
+  // rail_options, walking_tour, split_costs, phrasebook, compare_destinations and starter_itineraries are plain text
   // tools (no _meta.ui, so no host opens the view for them). If a host ever passes one of their
   // results to the open view, the model gate turns it away and the trip on screen stays; nothing
   // is announced, so the model's own reply is the only thing a screen reader hears.
@@ -356,6 +357,7 @@ test('round-39 text-only tools have no view: their results are ignored and annou
     splitCosts({ total: 1200, travellers: ['Ana', 'Ben', 'Cy'] }),
     phrasebook({ destination: 'Kyoto' }),
     compareDestinations({ destinations: ['Tokyo', 'Lisbon'] }),
+    starterItineraries({}),
   ];
   for (const r of results) {
     const payload = plain({ ...r, dataQuality: 'test' });

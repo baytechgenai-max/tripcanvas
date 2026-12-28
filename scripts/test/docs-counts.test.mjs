@@ -195,3 +195,21 @@ test('both live-off snapshots carry the current dataQuality and explore total', 
   const frontend = read('frontend/test/snapshots/live-off-dom.json');
   assert.match(frontend, new RegExp(`Top 5 of ${cities} matches`));
 });
+
+/** Starter itineraries from data/starter-itineraries.json, counted the way the tool lists them. */
+function starterCounts() {
+  const table = JSON.parse(read('data/starter-itineraries.json'));
+  const items = table.itineraries;
+  return { count: items.length, regions: new Set(items.map((s) => s.region)).size };
+}
+
+test('README, backend/README, CHANGELOG and docs/EXAMPLES quote the current starter itinerary count', () => {
+  const s = starterCounts();
+  assert.ok(s.count >= 4 && s.count <= 12 && s.regions === 6, JSON.stringify(s));
+  assert.match(read('README.md'), new RegExp(`${s.count} ready-made starter itineraries across all six regions`), 'README feature bullet');
+  assert.match(read('README.md'), new RegExp(`lists the ready-made starter itineraries in \`data/starter-itineraries\\.json\`:\\s*${s.count} named example trips across all six regions`), 'README tools paragraph');
+  assert.match(read('backend/README.md'), new RegExp(`${s.count} named itineraries from \`data/starter-itineraries\\.json\` across all six regions`), 'backend/README tools row');
+  assert.match(read('backend/README.md'), new RegExp(`${s.count} named example trips across all six regions`), 'backend/README tools paragraph');
+  assert.match(read('CHANGELOG.md'), new RegExp(`Lists the ${s.count} named\\s+starter itineraries in \`data/starter-itineraries\\.json\` across all six regions`), 'CHANGELOG');
+  assert.match(read('docs/EXAMPLES.md'), new RegExp(`TripCanvas starter itineraries \\(${s.count}\\):`), 'docs/EXAMPLES block');
+});

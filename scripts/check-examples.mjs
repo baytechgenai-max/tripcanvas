@@ -42,6 +42,8 @@ const examples = [
   { name: 'split_costs', arguments: { total: 100, travellers: ['Ana', 'Ben', 'Cy'], paidBy: { Ana: 100 } }, lines: 8 },
   { name: 'phrasebook', arguments: { destination: 'Kyoto' }, lines: 16 },
   { name: 'phrasebook', arguments: { destination: 'Thimphu' }, lines: 3 },
+  { name: 'starter_itineraries', arguments: {}, lines: 10 },
+  { name: 'starter_itineraries', arguments: { id: 'japan-first-trip' }, lines: 5 },
 ];
 
 const child = spawn(process.execPath, [join(root, 'backend', 'dist', 'index.js')], { stdio: ['pipe', 'pipe', 'inherit'] });

@@ -1,7 +1,7 @@
 # tripcanvas-mcp
 
 Plan trips on a live globe inside your AI chat. A travel MCP App built on
-[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): twenty-two tools plan an itinerary,
+[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): twenty-three tools plan an itinerary,
 explore destinations, look up a city, export to a calendar, a CSV spreadsheet, a printable HTML
 page or a map, compare two trips side by side, compare 2 to 4 destinations side by side, list day
 trips by train, find a sight anywhere in the dataset, list the sights near a city, collect a
@@ -9,8 +9,8 @@ themed shortlist of sights across cities, list the rail routes between two citie
 traveller phrases for a destination's language, build a packing list from the trip's climate, rank
 the best months to go, suggest where to go from a month and budget, fit a trip to a target budget,
 check a planned trip for problems, find the best order to visit 2 to 8 cities, plan one day hour
-by hour, build a walking tour of one city, break down a trip's budget and split a trip cost among
-travellers, plus an interactive globe view for hosts that support MCP Apps (plan, explore, suggest
+by hour, build a walking tour of one city, break down a trip's budget, split a trip cost among
+travellers and list ready-made starter itineraries to begin from, plus an interactive globe view for hosts that support MCP Apps (plan, explore, suggest
 and compare results). So far the view has been tested in the official `AppBridge` in headless
 Chrome, not yet in a real chat host.
 
@@ -80,7 +80,7 @@ will do the same without a checkout.
 
 Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup` and `plan`. Environment: `PORT`, `HOST`,
 `TRIPCANVAS_ALLOWED_HOSTS` (comma-separated Host allow-list), `TRIPCANVAS_DATA_DIR`,
-`TRIPCANVAS_PHRASES_FILE`, `TRIPCANVAS_VIEW_HTML`.
+`TRIPCANVAS_PHRASES_FILE`, `TRIPCANVAS_STARTERS_FILE`, `TRIPCANVAS_VIEW_HTML`.
 
 ## Tools
 
@@ -108,6 +108,7 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup`
 | `optimize_order` | What is the best order to visit these cities? Takes 2 to 8 cities (names or ids, resolved like `plan_trip`), optional `days` (default 7), `travellers` (1-6, default 2), `start` (a city from the list to start at), `roundTrip` (default false) and `pace`. Costs every pair with the planner's leg builder (train, flight or drive; balanced mid-tier cost), checks every order (8! = 40,320 at most) and returns the least-total-travel-time order, ties broken alphabetically, against the order given: both orders' hours and cost, the saving in hours and for the party in USD (per person too), and each leg's mode and hours; says so when the given order is already the best |
 | `budget_breakdown` | Where the money goes for a trip: the five budget categories with amount and % of the total (largest first), the total per person and per person per day, the per-city totals and the other two tiers; takes the same arguments as `plan_trip` plus an optional `tier` (`budget`, `mid` or `luxury`) |
 | `split_costs` | Split a trip cost among travellers in integer cents: a `total` or a list of named `categories` (summed), `travellers` as names or a count, optional custom weights `shares` (unlisted count as 1, weight 0 pays nothing) and optional `paidBy` (must add up to the total): each traveller's share, paid and balance (owes, is owed or settled) plus the settle-up transfers; leftover cents go to the largest fractional remainders, ties to the earlier traveller |
+| `starter_itineraries` | Ready-made example trips to start from: 9 named itineraries from `data/starter-itineraries.json` across all six regions (Classic Japan 8 days: Tokyo → Kyoto → Osaka, and eight more), each with its cities in visit order, `days`, a one-line pitch, the months that are best for every city and the `plan_trip` arguments to plan it; optional `id` (id or name, small typos read), `region` (asia, europe, americas, africa, middle-east, oceania) and `maxDays` (1-60); every city is resolved from the shipped dataset |
 
 `compare_trips` takes `a` and `b`, both `plan_trip` requests, and returns the same numbers
 `plan_trip` gives for each (differences are A minus B), plus `mustSee` on each side: the names of
@@ -227,6 +228,22 @@ guide and the English meaning. Multi-language countries list every language the 
 country without an entry (Bhutan, Ethiopia) returns `covered: false` and its `notCovered`
 languages, not an error. `structuredContent` is `{ destination: { id, name, country }, country,
 covered, languages, notCovered?, countryNote?, notes? }`.
+`starter_itineraries` lists the ready-made starter itineraries in `data/starter-itineraries.json`:
+9 named example trips across all six regions (Classic Japan, 8 days: Tokyo → Kyoto → Osaka;
+Vietnam north to south, 10 days; Italy's big three, 9 days; Central Europe by rail, 8 days;
+Morocco's imperial cities, 8 days; Peru: Lima and the Andes, 7 days; Eastern Canada, 8 days;
+Jerusalem and Petra, 6 days; Australia's east coast, 10 days). Each is `{ id, name, pitch,
+region, days, destinations: [{ id, name, country }], plan: { destinations, days }, bestMonths }`:
+cities in visit order resolved from the dataset (never invented), the days the trip takes, a
+one-line pitch, the months that are among the dataset's best months for every city (empty when
+the cities share none) and the arguments for `plan_trip`. Optional `id` (an id or name, case,
+accents and hyphens folded; a small typo read when one starter is clearly closest; a name that
+matches none is an error with close matches), `region` (`asia`, `europe`, `americas`, `africa`,
+`middle-east` or `oceania`; unknown is an error listing them) and `maxDays` (1 to 60) narrow the
+list; no match is an empty list with a message. `structuredContent` is `{ kind:
+"starter-itineraries", query, total, count, itineraries }`. The MCP prompt `starter-trip`
+(optional `itinerary`, `details`) picks a starter from the tool and plans it with `plan_trip`.
+It has no view.
 `packing_list` takes the same arguments as `plan_trip`, plans the trip with the same engine and
 reads the dataset's monthly climate for the months each city's days fall in: clothing layers for
 the average highs (warm above 24°C, mild 14 to 24°C, cool 5 to 14°C, cold below 5°C), rain gear

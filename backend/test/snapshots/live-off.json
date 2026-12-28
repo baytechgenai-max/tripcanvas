@@ -2510,6 +2510,37 @@
      "readOnlyHint": true,
      "openWorldHint": false
     }
+   },
+   {
+    "name": "starter_itineraries",
+    "title": "Starter itineraries",
+    "description": "Ready-made example trips a new user can start from: a small set of named itineraries across regions (for example Classic Japan, 8 days: Tokyo → Kyoto → Osaka), each with its cities in visit order, its length in days, a one-line pitch, the months that are best for every city (from the dataset's climate) and the exact plan_trip arguments to plan it. Every city is resolved from the shipped dataset; nothing is invented. Optional id picks one starter by id or name (a small typo is read when one is clearly closest), region narrows to asia, europe, americas, africa, middle-east or oceania, and maxDays keeps starters of at most that many days (1 to 60). Pass a starter's destinations and days to plan_trip to get its day-by-day itinerary and change them there. An unknown id or region is a clear error; no starter matching the filters is an empty list with a message, not an error.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "description": "One starter itinerary by id or name, for example japan-first-trip or \"Classic Japan\"; a small typo is read when one is clearly closest. Omit to list them all.",
+       "type": "string",
+       "maxLength": 200
+      },
+      "region": {
+       "description": "Only starters in this region: asia, europe, americas, africa, middle-east or oceania (case, hyphens and a leading \"the\" are ignored).",
+       "type": "string",
+       "maxLength": 200
+      },
+      "maxDays": {
+       "description": "Only starters of at most this many days (1 to 60).",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 60
+      }
+     },
+     "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "annotations": {
+     "readOnlyHint": true,
+     "openWorldHint": false
+    }
    }
   ]
  },
@@ -2555,6 +2586,23 @@
      {
       "name": "budget",
       "description": "Daily budget per person in US dollars",
+      "required": false
+     }
+    ]
+   },
+   {
+    "name": "starter-trip",
+    "title": "Start from a ready-made trip",
+    "description": "Pick a ready-made starter itinerary (cities, days and a one-line pitch) and plan it.",
+    "arguments": [
+     {
+      "name": "itinerary",
+      "description": "A starter itinerary id or name, for example japan-first-trip; omit to pick one",
+      "required": false
+     },
+     {
+      "name": "details",
+      "description": "Travelers, budget, dates and interests",
       "required": false
      }
     ]

@@ -6,6 +6,27 @@ First version.
 
 ### Server
 
+- `starter_itineraries`: ready-made example trips a new user can start from. Lists the 9 named
+  starter itineraries in `data/starter-itineraries.json` across all six regions — Classic Japan
+  (8 days: Tokyo → Kyoto → Osaka), Vietnam north to south (10 days), Italy's big three (9 days),
+  Central Europe by rail (8 days), Morocco's imperial cities (8 days), Peru: Lima and the Andes
+  (7 days), Eastern Canada (8 days), Jerusalem and Petra (6 days) and Australia's east coast
+  (10 days). Each is `{ id, name, pitch, region, days, destinations: [{ id, name, country }],
+  plan: { destinations, days }, bestMonths }`: the cities in visit order resolved from the shipped
+  dataset (never invented), the days the trip takes, a one-line pitch, the months that are among
+  the dataset's best months for every city on the trip (empty when the cities share none, as Lima
+  and Cusco do) and `plan`, the arguments to give `plan_trip`. Optional `id` picks one starter by
+  id or name (case, accents and hyphens folded; a small typo is read when one is clearly closest;
+  a name that matches none is an error with close matches), `region` narrows to `asia`, `europe`,
+  `americas`, `africa`, `middle-east` or `oceania` (a leading "the" and "Middle East" accepted; an
+  unknown region is an error listing them) and `maxDays` (1 to 60) keeps starters of at most that
+  many days. No match is an empty list with a message, not an error. `structuredContent` is
+  `{ kind: "starter-itineraries", query, total, count, itineraries }` plus `dataQuality`. Text
+  only, read-only and closed-world. Also adds the MCP prompt `starter-trip` (optional `itinerary`
+  and `details`): it calls `starter_itineraries`, picks a starter and passes its destinations and
+  days to `plan_trip`. The build copies `data/starter-itineraries.json` into `backend/assets/data`,
+  `scripts/validate-data.mjs` checks every destination id against the dataset, and the static web
+  demo bundles the table.
 - `day_plan`: an hour-by-hour plan for one day. Give `destinations` with `day` (1 to the trip's
   length, default 1; any `plan_trip` argument such as `days`, `startDate`, `month`, `pace`,
   `interests`, `mustSee`, `avoid`, `travelMode`, `excludePois` or `order` works) for a day of a

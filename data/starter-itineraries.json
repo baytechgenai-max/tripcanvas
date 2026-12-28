@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "note": "Ready-made starter itineraries for a first trip. destinations are city ids from data/destinations in visit order, days is the whole trip length, and pitch is one line on why to go.",
+  "itineraries": [
+    {
+      "id": "japan-first-trip",
+      "name": "Classic Japan",
+      "pitch": "Tokyo's neon, Kyoto's temples and Osaka's street food, joined by short bullet-train hops.",
+      "region": "asia",
+      "destinations": ["tokyo", "kyoto", "osaka"],
+      "days": 8
+    },
+    {
+      "id": "vietnam-north-to-south",
+      "name": "Vietnam north to south",
+      "pitch": "Hanoi's Old Quarter, Hue's citadel, Hoi An's lantern-lit lanes and Ho Chi Minh City's energy.",
+      "region": "asia",
+      "destinations": ["hanoi", "hue", "hoi-an", "ho-chi-minh-city"],
+      "days": 10
+    },
+    {
+      "id": "italy-big-three",
+      "name": "Italy's big three",
+      "pitch": "Ancient Rome, Renaissance Florence and Venice's canals on Italy's classic rail line.",
+      "region": "europe",
+      "destinations": ["rome", "florence", "venice"],
+      "days": 9
+    },
+    {
+      "id": "central-europe-by-rail",
+      "name": "Central Europe by rail",
+      "pitch": "Prague's old town, Vienna's palaces and Budapest's thermal baths, three capitals by train.",
+      "region": "europe",
+      "destinations": ["prague", "vienna", "budapest"],
+      "days": 8
+    },
+    {
+      "id": "morocco-imperial-cities",
+      "name": "Morocco's imperial cities",
+      "pitch": "Fez's medina, Rabat and Casablanca on the Atlantic, and Marrakech's souks, all linked by train.",
+      "region": "africa",
+      "destinations": ["fez", "rabat", "casablanca", "marrakech"],
+      "days": 8
+    },
+    {
+      "id": "peru-lima-and-cusco",
+      "name": "Peru: Lima and the Andes",
+      "pitch": "Lima's food scene and Cusco's Inca heartland, gateway to Machu Picchu.",
+      "region": "americas",
+      "destinations": ["lima", "cusco"],
+      "days": 7
+    },
+    {
+      "id": "eastern-canada",
+      "name": "Eastern Canada",
+      "pitch": "Toronto's skyline, Montreal's neighbourhoods and Quebec City's walled old town.",
+      "region": "americas",
+      "destinations": ["toronto", "montreal", "quebec-city"],
+      "days": 8
+    },
+    {
+      "id": "jerusalem-and-petra",
+      "name": "Jerusalem and Petra",
+      "pitch": "Jerusalem's Old City and the rock-cut ruins of Petra in one trip.",
+      "region": "middle-east",
+      "destinations": ["jerusalem", "petra"],
+      "days": 6
+    },
+    {
+      "id": "australia-east-coast",
+      "name": "Australia's east coast",
+      "pitch": "Sydney Harbour, Melbourne's laneways and the Great Barrier Reef from Cairns.",
+      "region": "oceania",
+      "destinations": ["sydney", "melbourne", "cairns"],
+      "days": 10
+    }
+  ]
+}
