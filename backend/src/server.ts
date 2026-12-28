@@ -41,6 +41,7 @@ import {
 import { EXPORT_FORMATS, type ExportFormat, exportTrip } from './engine/export.js';
 import { FIT_MAX_OPTIONS, fitBudget, fitBudgetSummary } from './engine/fit.js';
 import { FIND_SIGHT_QUERY_MAX, findSight, findSightSummary } from './engine/findsight.js';
+import { EARLY_END_MARGIN_MINUTES, GAP_MIN_MINUTES, planGaps, planGapsSummary } from './engine/gaps.js';
 import {
   ORDER_DEFAULT_DAYS,
   ORDER_DEFAULT_TRAVELLERS,
@@ -899,6 +900,21 @@ export function createServer(options: ServerOptions = {}): McpServer {
     guarded((args: z.infer<typeof planInput>) => {
       const result = checkTrip(args);
       return { content: [{ type: 'text' as const, text: checkTripSummary(result) }], structuredContent: asStructured(result) };
+    }),
+  );
+
+  server.registerTool(
+    'plan_gaps',
+    {
+      title: 'Find gaps in a plan',
+      description:
+        `Where is this plan thin? Takes the same arguments as plan_trip (destinations, days, startDate, month, pace, travellers, interests, mustSee, avoid, and the rest, including budgetUSD) and plans the trip with the same engine. Each day is laid out with the same clock day_plan uses (09:00 start or when free after the arrival journey, the planner's noon lunch hour, evening sights held to ${DAY_EVENING_FROM}:00 and nightlife to ${DAY_NIGHTLIFE_FROM}:00, dinner before an evening sight or from ${DAY_EVENING_FROM}:00 after the last, legs by the planner's walk or transit rule), on the plan's own stops. Then it reports the holes a traveller would notice, each with a code, a message naming the day and city (or the sight), and where they apply day, start, end, minutes and sight: unplanned-time (a free stretch of at least ${GAP_MIN_MINUTES} minutes inside a day taken by no sight, leg or meal slot, between the day's start and the end of its last stop or meal slot, with start, end and minutes), no-sights (a day with no sights: a travel day or an open day), no-meals (a day with no meal slots at all), no-lunch (a day with sights that starts before lunchtime and has no lunch slot, the meal gap: the last sight ends before noon, every sight is reached before noon, or the noon stop is held to the evening), no-dinner (a day with sights and no dinner slot: the last sight ends too late for a dinner hour before midnight), ends-early (the last sight ends at least ${EARLY_END_MARGIN_MINUTES} minutes before the ${DAY_EVENING_FROM}:00 evening hold, with end and minutes), closed-sight (a sight usually closed on its scheduled weekday, when a startDate is given), sight-unplaced (a sight the planner dropped from a day because it would run past midnight) and must-see-unplaced (a mustSee the planner could not place on any day). Also returns days, daysWithGaps, unplannedMinutes (the sum of the unplanned-time gaps) and counts (total and by code). Every time and minute is read from the plan_trip plan and the same day clock day_plan gives: no new estimates. Bad input and unknown cities are errors as for plan_trip.`,
+      inputSchema: planInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    guarded((args: z.infer<typeof planInput>) => {
+      const result = planGaps(args);
+      return { content: [{ type: 'text' as const, text: planGapsSummary(result) }], structuredContent: asStructured(result) };
     }),
   );
 

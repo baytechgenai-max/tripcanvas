@@ -494,6 +494,59 @@ export interface CheckTripResult {
   issues: CheckIssue[];
 }
 
+// ---------- plan_gaps ----------
+
+/** What a gap is: unplanned time in a day, a missing sight or meal slot, an early end, or a sight the plan could not place. */
+export type GapCode =
+  | 'unplanned-time'
+  | 'no-sights'
+  | 'no-meals'
+  | 'no-lunch'
+  | 'no-dinner'
+  | 'ends-early'
+  | 'closed-sight'
+  | 'sight-unplaced'
+  | 'must-see-unplaced';
+
+export interface PlanGap {
+  code: GapCode;
+  /** Short sentence naming the day and city (or the sight). */
+  message: string;
+  /** The day the gap is on; absent for a whole-trip gap (a must-see that could not be placed). */
+  day?: number;
+  /** HH:MM: start of an unplanned stretch (unplanned-time only). */
+  start?: string;
+  /** HH:MM: end of an unplanned stretch, or when the last sight ends (unplanned-time, ends-early). */
+  end?: string;
+  /**
+   * Whole minutes: the length of the unplanned stretch (unplanned-time), or how long before the
+   * planner's 18:00 evening hold the last sight ends (ends-early).
+   */
+  minutes?: number;
+  /** The sight the gap is about, when it is about one. */
+  sight?: string;
+}
+
+export interface GapCounts {
+  /** All gaps found. */
+  total: number;
+  /** Gaps of each code (every code is present; 0 when none). */
+  byCode: Record<GapCode, number>;
+}
+
+export interface PlanGapsResult {
+  kind: 'plan-gaps';
+  /** Days in the plan that were laid out. */
+  days: number;
+  /** Days with at least one gap. */
+  daysWithGaps: number;
+  /** Whole minutes left unplanned across the trip: the sum of the unplanned-time gaps. */
+  unplannedMinutes: number;
+  counts: GapCounts;
+  /** In the order the text prints them: by day, then the whole-trip gaps. */
+  gaps: PlanGap[];
+}
+
 // ---------- compare_trips ----------
 
 export type CompareSideKey = 'a' | 'b';

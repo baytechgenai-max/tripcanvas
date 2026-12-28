@@ -315,14 +315,14 @@ export function timeDayDetailed(
 }
 
 /** The days a city has in a trip, in order, so an arrival day is recognised. */
-function cityDayIndex(trip: Trip, day: number): number {
+export function cityDayIndex(trip: Trip, day: number): number {
   const picked = trip.days.find((d) => d.day === day);
   if (!picked) return 0;
   return trip.days.filter((d) => d.destinationId === picked.destinationId).findIndex((d) => d.day === day);
 }
 
 /** The planner's start hour for a day: 09:00, or when you are free after the arrival journey. */
-function startHourOf(day: { travel?: Leg }, arriving: boolean): number {
+export function startHourOf(day: { travel?: Leg }, arriving: boolean): number {
   if (!arriving || !day.travel) return 9;
   return Math.min(day.travel.mode === 'train' ? 21 : 16, Math.max(9, 8 + day.travel.hours + 1));
 }
@@ -373,7 +373,7 @@ function replacementPois(
  * fit on day N in <city>: <reason>"), so the day plan reads them back to report them under
  * `dropped` (reason "time") exactly as it reports its own midnight drops.
  */
-function plannerTimeDrops(trip: Trip, dayNo: number, dest: Destination): DayDroppedSight[] {
+export function plannerTimeDrops(trip: Trip, dayNo: number, dest: Destination): DayDroppedSight[] {
   const lead = `did not fit on day ${dayNo} in ${dest.name}: `;
   const out: DayDroppedSight[] = [];
   for (const w of trip.warnings) {
