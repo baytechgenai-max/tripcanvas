@@ -61,12 +61,12 @@ try {
   const { tools } = await request('tools/list', {});
   const names = tools.map((t) => t.name).sort();
   console.log(`tools: ${names.join(', ')}`);
-  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_plan', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'phrasebook', 'plan_trip', 'rail_options', 'split_costs', 'suggest_trip', 'walking_tour']);
+  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_plan', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'phrasebook', 'plan_trip', 'rail_options', 'split_costs', 'starter_itineraries', 'suggest_trip', 'walking_tour']);
   for (const name of ['plan_trip', 'explore_destinations', 'suggest_trip', 'compare_trips']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool._meta?.ui?.resourceUri, VIEW, `${name} must point at the view`);
   }
-  for (const name of ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_plan', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'nearby_sights', 'optimize_order', 'packing_list', 'phrasebook', 'plan_trip', 'rail_options', 'split_costs', 'suggest_trip', 'walking_tour']) {
+  for (const name of ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_plan', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'nearby_sights', 'optimize_order', 'packing_list', 'phrasebook', 'plan_trip', 'rail_options', 'split_costs', 'starter_itineraries', 'suggest_trip', 'walking_tour']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool.inputSchema?.type, 'object');
     assert.equal(tool.annotations?.readOnlyHint, true, `${name} should be read-only`);
@@ -552,10 +552,28 @@ try {
   assert.ok(page.includes('Senso-ji') || page.includes('Fushimi Inari'), 'a known sight on the page');
   console.log(`export_trip html: ${html.structuredContent.filename}, ${page.length} chars, 4 days`);
 
+  const starters = await request('tools/call', { name: 'starter_itineraries', arguments: {} });
+  assert.ok(!starters.isError, starters.content?.[0]?.text);
+  assert.equal(starters.structuredContent.kind, 'starter-itineraries');
+  assert.equal(starters.structuredContent.total, 9);
+  assert.equal(starters.structuredContent.count, 9);
+  assert.deepEqual(starters.structuredContent.itineraries[0].plan, { destinations: ['Tokyo', 'Kyoto', 'Osaka'], days: 8 });
+  assert.match(starters.content[0].text, /^TripCanvas starter itineraries \(9\):\n1\. Classic Japan \(japan-first-trip\) — 8 days, Asia: Tokyo → Kyoto → Osaka, Japan\./);
+  const oneStarter = await request('tools/call', { name: 'starter_itineraries', arguments: { region: 'Europe', maxDays: 8 } });
+  assert.ok(!oneStarter.isError, oneStarter.content?.[0]?.text);
+  assert.deepEqual(oneStarter.structuredContent.itineraries.map((s) => s.id), ['central-europe-by-rail']);
+  const badStarter = await request('tools/call', { name: 'starter_itineraries', arguments: { id: 'atlantis' } });
+  assert.equal(badStarter.isError, true, 'an unknown starter id should be a tool error');
+  assert.match(badStarter.content[0].text, /^No starter itinerary "atlantis"\. Available: /);
+  console.log(`starter_itineraries: ${starters.structuredContent.count} starters, first ${starters.structuredContent.itineraries[0].name}`);
+
   const { prompts } = await request('prompts/list', {});
-  assert.deepEqual(prompts.map((p) => p.name).sort(), ['plan-a-trip', 'where-to-go']);
+  assert.deepEqual(prompts.map((p) => p.name).sort(), ['plan-a-trip', 'starter-trip', 'where-to-go']);
   const prompt = await request('prompts/get', { name: 'plan-a-trip', arguments: { destinations: 'Tokyo, Kyoto', days: '6' } });
   assert.match(prompt.messages[0].content.text, /plan_trip/);
+  const starterPrompt = await request('prompts/get', { name: 'starter-trip', arguments: { itinerary: 'japan-first-trip' } });
+  assert.match(starterPrompt.messages[0].content.text, /starter_itineraries/);
+  assert.match(starterPrompt.messages[0].content.text, /plan_trip/);
   console.log(`prompts: ${prompts.map((p) => p.name).join(', ')}`);
 
   const { resources } = await request('resources/list', {});
@@ -603,7 +621,7 @@ try {
     // The client opens its server stream in the background after the handshake: give it a moment.
     await new Promise((r) => setTimeout(r, 300));
     await client.close();
-    assert.equal(listed.tools.length, 22, 'the SDK client should list twenty-two tools');
+    assert.equal(listed.tools.length, 23, 'the SDK client should list twenty-three tools');
     assert.ok(!called.isError, 'the SDK client tool call failed');
     assert.deepEqual(errors, [], 'the SDK client reported errors');
     // fetch() silently drops a custom Host header, so the check goes through node:http.

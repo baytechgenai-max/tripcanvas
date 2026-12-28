@@ -1092,3 +1092,53 @@ export interface DayPlanResult {
   dropped: DayDroppedSight[];
   notes: string[];
 }
+
+// ---------- starter_itineraries ----------
+
+/** One starter itinerary in the shipped table (data/starter-itineraries.json). */
+export interface StarterItineraryData {
+  id: string;
+  name: string;
+  pitch: string;
+  region: string;
+  /** City ids from data/destinations, in visit order. */
+  destinations: string[];
+  days: number;
+}
+
+export interface StarterItinerariesData {
+  version: number;
+  note: string;
+  itineraries: StarterItineraryData[];
+}
+
+/** One city of a starter itinerary, resolved from the dataset. */
+export interface StarterItineraryPlace {
+  id: string;
+  name: string;
+  country: string;
+}
+
+export interface StarterItinerary {
+  id: string;
+  name: string;
+  pitch: string;
+  region: string;
+  days: number;
+  destinations: StarterItineraryPlace[];
+  /** The arguments to give plan_trip to plan this starter: city names in visit order and the days. */
+  plan: { destinations: string[]; days: number };
+  /** Months that are among the dataset's best months for every city on the trip (may be empty). */
+  bestMonths: number[];
+}
+
+export interface StarterItinerariesResult {
+  kind: 'starter-itineraries';
+  query: { id?: string; region?: string; maxDays?: number };
+  /** How many starter itineraries the table holds. */
+  total: number;
+  /** How many matched the query and are listed in `itineraries`. */
+  count: number;
+  itineraries: StarterItinerary[];
+  notes?: string[];
+}

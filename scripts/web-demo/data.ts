@@ -12,7 +12,8 @@
 // (needed()) and throws NeedData. in-page-server.ts loads what was recorded and runs the request again,
 // so an answer is only ever returned from a run that read real data for everything it needed.
 import phrasebook from '../../data/phrases.json';
-import type { Destination, PhrasebookData } from '../../backend/src/types.js';
+import starters from '../../data/starter-itineraries.json';
+import type { Destination, PhrasebookData, StarterItinerariesData } from '../../backend/src/types.js';
 import { indexRows, unpackChunk, type PackedChunk, type PackedIndex } from './unpack.js';
 
 /** Thrown when the engine reads something of a city whose chunk is not loaded. */
@@ -186,6 +187,17 @@ export function phrasebookPath(): string {
 }
 
 export function resetPhrasebookCache(): void {}
+
+/** The starter itineraries table (data/starter-itineraries.json) is tiny: it ships inside host.js too. */
+export function starterItinerariesData(): StarterItinerariesData {
+  return starters as unknown as StarterItinerariesData;
+}
+
+export function starterItinerariesPath(): string {
+  return 'bundled';
+}
+
+export function resetStarterItinerariesCache(): void {}
 
 /** No file to read: the server falls back to its placeholder for resources/read, which the demo never asks for. */
 export function viewHtmlPath(): string | undefined {

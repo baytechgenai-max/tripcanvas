@@ -81,6 +81,7 @@ import {
   splitCostsSummary,
 } from './engine/split.js';
 import { SUGGEST_DEFAULT_DAYS, SUGGEST_DEFAULT_TRAVELLERS, SUGGEST_MAX_DAYS, SUGGEST_MAX_RESULTS, SUGGEST_MAX_TRAVELLERS, SUGGEST_MIN_DAYS, suggestTrip, suggestTripSummary } from './engine/suggest.js';
+import { starterItineraries, starterItinerariesSummary } from './engine/starters.js';
 import {
   WALK_DEFAULT_HOURS,
   WALK_MAX_HOURS,
@@ -454,6 +455,22 @@ const splitCostsInput = z.object({
     .describe(
       "Who has already paid how much, by traveller name, in US dollars, such as {\"Ana\": 600, \"Ben\": 400}. Unlisted travellers paid 0. The amounts must add up to the total; omit paidBy to see only each traveller's share.",
     ),
+});
+
+const starterItinerariesInput = z.object({
+  id: short()
+    .optional()
+    .describe('One starter itinerary by id or name, for example japan-first-trip or "Classic Japan"; a small typo is read when one is clearly closest. Omit to list them all.'),
+  region: short()
+    .optional()
+    .describe('Only starters in this region: asia, europe, americas, africa, middle-east or oceania (case, hyphens and a leading "the" are ignored).'),
+  maxDays: z
+    .number()
+    .int()
+    .min(1)
+    .max(MAX_DAYS)
+    .optional()
+    .describe(`Only starters of at most this many days (1 to ${MAX_DAYS}).`),
 });
 
 const suggestTripInput = z.object({
@@ -1054,6 +1071,24 @@ export function createServer(options: ServerOptions = {}): McpServer {
     }),
   );
 
+  server.registerTool(
+    'starter_itineraries',
+    {
+      title: 'Starter itineraries',
+      description:
+        "Ready-made example trips a new user can start from: a small set of named itineraries across regions (for example Classic Japan, 8 days: Tokyo → Kyoto → Osaka), each with its cities in visit order, its length in days, a one-line pitch, the months that are best for every city (from the dataset's climate) and the exact plan_trip arguments to plan it. Every city is resolved from the shipped dataset; nothing is invented. Optional id picks one starter by id or name (a small typo is read when one is clearly closest), region narrows to asia, europe, americas, africa, middle-east or oceania, and maxDays keeps starters of at most that many days (1 to 60). Pass a starter's destinations and days to plan_trip to get its day-by-day itinerary and change them there. An unknown id or region is a clear error; no starter matching the filters is an empty list with a message, not an error.",
+      inputSchema: starterItinerariesInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    guarded((args: z.infer<typeof starterItinerariesInput>) => {
+      const result = starterItineraries(args);
+      return {
+        content: [{ type: 'text' as const, text: starterItinerariesSummary(result) }],
+        structuredContent: asStructured(result),
+      };
+    }),
+  );
+
   // Prompts give hosts a one-tap way to start; they only tell the model which tool to call.
   server.registerPrompt(
     'plan-a-trip',
@@ -1097,6 +1132,29 @@ export function createServer(options: ServerOptions = {}): McpServer {
           content: {
             type: 'text' as const,
             text: `Where should I go${month ? ` in ${month}` : ''}${interests ? ` for ${interests}` : ''}${budget ? `, under ${budget} US dollars per person per day` : ''}? Use explore_destinations, then explain the top few and offer to plan one.`,
+          },
+        },
+      ],
+    }),
+  );
+
+  server.registerPrompt(
+    'starter-trip',
+    {
+      title: 'Start from a ready-made trip',
+      description: 'Pick a ready-made starter itinerary (cities, days and a one-line pitch) and plan it.',
+      argsSchema: z.object({
+        itinerary: z.string().optional().describe('A starter itinerary id or name, for example japan-first-trip; omit to pick one'),
+        details: z.string().optional().describe('Travelers, budget, dates and interests'),
+      }),
+    },
+    ({ itinerary, details }) => ({
+      messages: [
+        {
+          role: 'user' as const,
+          content: {
+            type: 'text' as const,
+            text: `Plan a trip with TripCanvas from a ready-made starter itinerary. Call starter_itineraries${itinerary ? ` and use the itinerary "${itinerary}"` : ', then pick the starter that best fits (or the first one)'}; pass its destinations and days to plan_trip${details ? ` with these details: ${details}` : ''}. Then summarise the itinerary and point out anything worth changing.`,
           },
         },
       ],

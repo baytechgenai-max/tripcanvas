@@ -1,6 +1,6 @@
 # What the text looks like
 
-These are real outputs from the built server, captured through MCP calls on 2026-12-03 (the map-format blocks of `export_trip` added on 2026-12-21, the CSV block added on 2026-12-24, the printable HTML page also reachable as `export_trip` with `format: "html"` since 2026-12-26, the `explore_destinations` block refreshed on 2026-12-21, when 20 cities were added and again when 14 more were and on 2026-12-22 when 15 more were, then 5 more, then when Thimphu's nightly fee was counted and 5 more were added, then when Moscow was added, then when Tehran, Isfahan and Baghdad were added, then when Lusaka, Harare and Maputo were added, then when San Juan and Managua were added, then when Luanda, Gaborone and Suva were added, then when Port Moresby, Apia and Antananarivo were added, then when Tegucigalpa, Yaoundé and Dili were added, then when Lomé, Malé and Castries were added, then when Cotonou, San Marino and Roseau were added, then when St. George's, Kingstown, Koror and South Tarawa were added, and the train block's last lines on 2026-12-21, when the train times were sourced; the `check_trip`, `optimize_order` and `collection` blocks added on 2026-12-26, the `rail_options`, `compare_destinations`, `walking_tour` and `split_costs` blocks added on 2026-12-26, the `phrasebook` blocks added on 2026-12-26, the `day_plan` blocks added on 2026-12-27). They are
+These are real outputs from the built server, captured through MCP calls on 2026-12-03 (the map-format blocks of `export_trip` added on 2026-12-21, the CSV block added on 2026-12-24, the printable HTML page also reachable as `export_trip` with `format: "html"` since 2026-12-26, the `explore_destinations` block refreshed on 2026-12-21, when 20 cities were added and again when 14 more were and on 2026-12-22 when 15 more were, then 5 more, then when Thimphu's nightly fee was counted and 5 more were added, then when Moscow was added, then when Tehran, Isfahan and Baghdad were added, then when Lusaka, Harare and Maputo were added, then when San Juan and Managua were added, then when Luanda, Gaborone and Suva were added, then when Port Moresby, Apia and Antananarivo were added, then when Tegucigalpa, Yaoundé and Dili were added, then when Lomé, Malé and Castries were added, then when Cotonou, San Marino and Roseau were added, then when St. George's, Kingstown, Koror and South Tarawa were added, and the train block's last lines on 2026-12-21, when the train times were sourced; the `check_trip`, `optimize_order` and `collection` blocks added on 2026-12-26, the `rail_options`, `compare_destinations`, `walking_tour` and `split_costs` blocks added on 2026-12-26, the `phrasebook` blocks added on 2026-12-26, the `day_plan` blocks added on 2026-12-27, the `starter_itineraries` blocks added on 2026-12-28). They are
 what a host shows when it does no rendering at all; with MCP Apps the same data drives the globe and
 itinerary view. Costs and times are planning estimates, not live prices. Each text result ends with
 a one-line note saying so (2831 of 2843 sights and 145 of 145 train connections checked against a
@@ -656,3 +656,60 @@ The table covers 58 languages in 142 of the 144 countries in the dataset; it doe
 ```
 
 `structuredContent` is `{ destination: { id, name, country }, country, covered: false, languages: [], notCovered: ["Dzongkha"], countryNote }` plus `dataQuality`: the table says what it lacks instead of guessing a phrase.
+
+## `starter_itineraries`: ready-made trips to start from
+
+```
+TripCanvas starter itineraries (9):
+1. Classic Japan (japan-first-trip) — 8 days, Asia: Tokyo → Kyoto → Osaka, Japan.
+   Tokyo's neon, Kyoto's temples and Osaka's street food, joined by short bullet-train hops.
+   Best months for every city: March, April, May, October, November.
+   Plan it: plan_trip with destinations ["Tokyo", "Kyoto", "Osaka"], days 8.
+2. Vietnam north to south (vietnam-north-to-south) — 10 days, Asia: Hanoi → Hue → Hoi An → Ho Chi Minh City, Vietnam.
+   Hanoi's Old Quarter, Hue's citadel, Hoi An's lantern-lit lanes and Ho Chi Minh City's energy.
+   Best months for every city: March.
+   Plan it: plan_trip with destinations ["Hanoi", "Hue", "Hoi An", "Ho Chi Minh City"], days 10.
+3. Italy's big three (italy-big-three) — 9 days, Europe: Rome → Florence → Venice, Italy.
+   Ancient Rome, Renaissance Florence and Venice's canals on Italy's classic rail line.
+   Best months for every city: April, May, June, September, October.
+   Plan it: plan_trip with destinations ["Rome", "Florence", "Venice"], days 9.
+4. Central Europe by rail (central-europe-by-rail) — 8 days, Europe: Prague, Czechia → Vienna, Austria → Budapest, Hungary.
+   Prague's old town, Vienna's palaces and Budapest's thermal baths, three capitals by train.
+   Best months for every city: May, June, September, October.
+   Plan it: plan_trip with destinations ["Prague", "Vienna", "Budapest"], days 8.
+5. Morocco's imperial cities (morocco-imperial-cities) — 8 days, Africa: Fez → Rabat → Casablanca → Marrakech, Morocco.
+   Fez's medina, Rabat and Casablanca on the Atlantic, and Marrakech's souks, all linked by train.
+   Best months for every city: April, May, October.
+   Plan it: plan_trip with destinations ["Fez", "Rabat", "Casablanca", "Marrakech"], days 8.
+6. Peru: Lima and the Andes (peru-lima-and-cusco) — 7 days, Americas: Lima → Cusco, Peru.
+   Lima's food scene and Cusco's Inca heartland, gateway to Machu Picchu.
+   No month is a best month for every city; best_months can rank the months for this trip.
+   Plan it: plan_trip with destinations ["Lima", "Cusco"], days 7.
+7. Eastern Canada (eastern-canada) — 8 days, Americas: Toronto → Montreal → Quebec City, Canada.
+   Toronto's skyline, Montreal's neighbourhoods and Quebec City's walled old town.
+   Best months for every city: June, July, August, September.
+   Plan it: plan_trip with destinations ["Toronto", "Montreal", "Quebec City"], days 8.
+8. Jerusalem and Petra (jerusalem-and-petra) — 6 days, Middle East: Jerusalem, Israel → Petra, Jordan.
+   Jerusalem's Old City and the rock-cut ruins of Petra in one trip.
+   Best months for every city: March, April, May, October, November.
+   Plan it: plan_trip with destinations ["Jerusalem", "Petra"], days 6.
+9. Australia's east coast (australia-east-coast) — 10 days, Oceania: Sydney → Melbourne → Cairns, Australia.
+   Sydney Harbour, Melbourne's laneways and the Great Barrier Reef from Cairns.
+   Best months for every city: October.
+   Plan it: plan_trip with destinations ["Sydney", "Melbourne", "Cairns"], days 10.
+Starter itineraries are ready-made examples, not fixed plans: call plan_trip with a starter's destinations and days to get its day-by-day itinerary, then change days, dates, travellers, pace, budget or interests there. Every city is a destination in the offline dataset; best months are the months that are among the dataset's best months for every city on the trip.
+```
+
+The same nine starters are in `structuredContent` (`kind: "starter-itineraries"`, `query`, `total`, `count` and `itineraries` as `{ id, name, pitch, region, days, destinations: [{ id, name, country }], plan: { destinations, days }, bestMonths }`, plus `dataQuality`). Every destination is a city id from the shipped dataset in visit order (never invented), `days` is the whole trip length, and `plan` holds the arguments to give `plan_trip` — each starter plans with no warnings in the order listed. `bestMonths` is the months that are among the dataset's best months for every city on the trip; Peru's Lima and Cusco share none, so `bestMonths` is empty and the text says so instead of picking a month. Optional filters narrow the list: `id` (an id or name, case, accents and hyphens folded; a small typo is read when one starter is clearly closest; an unknown name is an error with close matches), `region` (`asia`, `europe`, `americas`, `africa`, `middle-east` or `oceania`) and `maxDays` (1 to 60).
+
+## `starter_itineraries`: one starter by id
+
+```
+TripCanvas starter itineraries (1 of 9, matching "japan-first-trip"):
+1. Classic Japan (japan-first-trip) — 8 days, Asia: Tokyo → Kyoto → Osaka, Japan.
+   Tokyo's neon, Kyoto's temples and Osaka's street food, joined by short bullet-train hops.
+   Best months for every city: March, April, May, October, November.
+   Plan it: plan_trip with destinations ["Tokyo", "Kyoto", "Osaka"], days 8.
+```
+
+`query` is `{ id: "japan-first-trip" }`, `total` 9 and `count` 1. An `id` with filters that exclude it (or a `maxDays` or `region` no starter fits) returns an empty list with a `No starter itineraries match` message, not an error; an unknown `id`, `region` or out-of-range `maxDays` is a clear error.

@@ -526,7 +526,68 @@ export function validateDataset({ rootDir = root, files, today } = {}) {
     }
   }
 
-  return { errors, unreadable, notes, destCount, poiCount, phraseSummary, fileCount: list.length };
+
+  // The starter itineraries table (data/starter-itineraries.json) is checked on a full run: every
+  // destination must be a city id in data/destinations (never an invented city), in the starter's
+  // region, listed once, with whole days from 1 to 60 and at least the cities' minimum days; ids
+  // and names are unique and the text is clean. Runs for any full-run root that has the file.
+  let starterSummary = '';
+  const startersFile = join(rootDir, 'data', 'starter-itineraries.json');
+  if (fullDataset && (rootDir === root || existsSync(startersFile))) {
+    const serr = (m) => errors.push(`starter-itineraries.json: ${m}`);
+    let table;
+    try {
+      table = JSON.parse(readFileSync(startersFile, 'utf8'));
+    } catch (e) {
+      serr(`cannot parse JSON - ${e.message}`);
+    }
+    if (table) {
+      if (!table || typeof table !== 'object' || Array.isArray(table) || table.version !== 1) serr('version must be 1');
+      if (!isStr(table.note, 400)) serr('note must say what the table is');
+      if (!Array.isArray(table.itineraries) || !table.itineraries.length) {
+        serr('itineraries must be a non-empty list');
+      } else {
+        const cityById = new Map();
+        for (const e of loaded) if (e && e.d && typeof e.d.id === 'string') cityById.set(e.d.id, e.d);
+        const ids = new Set();
+        const names = new Set();
+        table.itineraries.forEach((it, i) => {
+          const tag = `[${i}] ${it && typeof it === 'object' && typeof it.id === 'string' ? it.id : ''}`.trim();
+          const ierr = (m) => serr(`${tag}: ${m}`);
+          if (!it || typeof it !== 'object' || Array.isArray(it)) return ierr('not an object');
+          if (!plainText(it.id, 60) || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(it.id)) ierr('id must be kebab-case');
+          else if (ids.has(it.id)) ierr(`duplicate id '${it.id}'`);
+          else ids.add(it.id);
+          if (!plainText(it.name, 60)) ierr('name is required, trimmed and one line');
+          else if (names.has(fold(it.name))) ierr(`duplicate name '${it.name}'`);
+          else names.add(fold(it.name));
+          if (!plainText(it.pitch, 220)) ierr('pitch is required, trimmed and one line');
+          if (!vocabOf.regions.includes(it.region)) ierr(`region must be one of ${vocabOf.regions.join(', ')}`);
+          let minDays = 0;
+          if (!Array.isArray(it.destinations) || !it.destinations.length || it.destinations.length > 12) {
+            ierr('destinations must list 1-12 city ids');
+          } else {
+            const seenCities = new Set();
+            for (const id of it.destinations) {
+              const city = typeof id === 'string' ? cityById.get(id) : undefined;
+              if (!city) {
+                ierr(`destination ${JSON.stringify(id)} is not a city id in data/destinations`);
+                continue;
+              }
+              if (seenCities.has(id)) ierr(`destination '${id}' is listed twice`);
+              seenCities.add(id);
+              if (city.region !== it.region) ierr(`destination '${id}' is in ${city.region}, not ${it.region}`);
+              if (isInt(city.minDays)) minDays += city.minDays;
+            }
+          }
+          if (!isInt(it.days) || it.days < 1 || it.days > 60) ierr('days must be a whole number from 1 to 60');
+          else if (it.days < minDays) ierr(`days ${it.days} is fewer than the destinations' minimum of ${minDays}`);
+        });
+        starterSummary = `, ${table.itineraries.length} starter itineraries`;
+      }
+    }
+  }
+  return { errors, unreadable, notes, destCount, poiCount, phraseSummary, starterSummary, fileCount: list.length };
 }
 
 function main() {
@@ -553,7 +614,7 @@ function main() {
     console.error(`\nFAILED: ${result.errors.length} problem(s) in ${result.fileCount} file(s).`);
     process.exit(1);
   }
-  console.log(`OK: ${result.destCount} destinations, ${result.poiCount} points of interest in ${result.fileCount} file(s)${result.phraseSummary}.`);
+  console.log(`OK: ${result.destCount} destinations, ${result.poiCount} points of interest in ${result.fileCount} file(s)${result.phraseSummary}${result.starterSummary}.`);
 }
 
 const direct = (() => {

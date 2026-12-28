@@ -117,7 +117,7 @@ under `--json` still one JSON error object). A composite GitHub Action runs it f
 package (`uses: baytechgenai-max/tripcanvas/tools/mcp-app-check@<commit sha>`); the copy-paste
 workflow is in [tools/mcp-app-check](tools/mcp-app-check/README.md#in-github-actions). TripCanvas runs the check on itself (`npm run check:app`,
 which builds the server first when `backend/dist` is missing or older than its sources: 30 of 30
-pass on 2026-12-27 after round 40, 4 of 22 tools called, about 5 s; 21 of 21 on 2026-12-20), and the fork skeleton ships it.
+pass on 2026-12-27 after round 40, 4 of 23 tools called, about 5 s; 21 of 21 on 2026-12-20), and the fork skeleton ships it.
 
 **How it compares.** It is not the only checker. [`mcp-app-debug`](https://www.npmjs.com/package/mcp-app-debug)
 renders the view through App Bridge in a browser with 8 PASS/FAIL checks (real CSP header,
@@ -400,10 +400,20 @@ rest are estimates (see [About the data](#about-the-data)).
   every language the table has (German, French and Italian for Switzerland; Arabic and French
   for Morocco) and say which local languages it lacks; a country with no entry (Bhutan,
   Ethiopia) answers "No phrasebook entry" with the languages it lacks instead of guessing.
+- **Start from a ready-made trip.** New here? Ask "show me some ready-made trips" and
+  `starter_itineraries` lists 9 ready-made starter itineraries across all six regions, each with
+  its cities in visit order, its length in days, a one-line pitch and the months that are best
+  for every city (for example Classic Japan, 8 days: Tokyo → Kyoto → Osaka; Italy's big three,
+  9 days: Rome → Florence → Venice; Morocco's imperial cities, 8 days: Fez → Rabat → Casablanca
+  → Marrakech). Every city is resolved from the shipped dataset (never invented). Narrow the
+  list with `id` (an id or name, small typos read), `region` (asia, europe, americas, africa,
+  middle-east or oceania) or `maxDays`; each starter carries the exact `plan_trip` arguments to
+  plan it, so you can start there and then change days, dates, pace or budget. The
+  `starter-trip` prompt picks one and plans it in one tap.
 - **It thinks about time.** With a start date, days are reordered so museums are not planned on the
   day they are closed; day trips start on arrival; sunrise treks and night shows keep their hour.
 - **Small and testable.** The view is one 359 kB HTML file (106 kB gzipped), the server bundle is
-  about 495 kB (137 kB gzipped), the engine answers in well under a millisecond, and a settled globe redraws only its
+  about 506 kB (140 kB gzipped), the engine answers in well under a millisecond, and a settled globe redraws only its
   moving route.
 
 ## Quick start
@@ -561,6 +571,8 @@ Then try:
 
 > Where should I go in October for food and history under $120 a day?
 
+> Show me some ready-made trips to start from.
+
 ## Use it in your chat app
 
 **Not yet run inside Claude, ChatGPT or VS Code themselves.** [A robot has run it in two open-source MCP Apps hosts (MCP Inspector and Open WebUI)](docs/HOST_RUNS.md); the real apps are next. The steps below follow each app's
@@ -659,6 +671,7 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 | `optimize_order` | What is the best order to visit these cities? Takes 2 to 8 cities (names or ids, resolved like `plan_trip`), optional `days` (default 7), `travellers` (1-6, default 2), `start` (a city from the list to start at), `roundTrip` (default false) and `pace`. Costs every pair with the planner's leg builder (train, flight or drive; balanced mid-tier cost), checks every order (8! = 40,320 at most) and returns the least-total-travel-time order, ties broken alphabetically, against the order given: both orders' hours and cost, the saving in hours and for the party in USD (per person too), and each leg's mode and hours; says so when the given order is already the best | Text only |
 | `budget_breakdown` | Where the money goes for a trip: the five budget categories with amount and % of the total (largest first), the total per person and per person per day, the per-city totals and the other two tiers (takes the same arguments as `plan_trip`, plus an optional `tier`) | Text only |
 | `split_costs` | Split a trip cost among travellers in integer cents: a `total` or a list of named `categories` (summed), `travellers` as names (list or text) or a count (numbered Traveller 1, Traveller 2, ...), optional custom weights `shares` (unlisted count as 1, weight 0 pays nothing) and optional `paidBy` (who paid how much; must add up to the total). Each traveller's share, paid and balance (owes, is owed or settled) plus the settle-up transfers (largest debtor to largest creditor first, at most one fewer than travellers with a balance); leftover cents go to the largest fractional remainders, ties to the earlier traveller | Text only |
+| `starter_itineraries` | Ready-made example trips a new user can start from: 9 named itineraries across all six regions (Classic Japan 8 days Tokyo → Kyoto → Osaka, Vietnam north to south 10 days, Italy's big three 9 days, Central Europe by rail 8 days, Morocco's imperial cities 8 days, Peru: Lima and the Andes 7 days, Eastern Canada 8 days, Jerusalem and Petra 6 days, Australia's east coast 10 days), each with its cities in visit order, days, a one-line pitch, the months that are best for every city (from the dataset's climate) and the `plan_trip` arguments to plan it; optional `id` (id or name, small typos read), `region` (asia, europe, americas, africa, middle-east, oceania) and `maxDays` (1-60); every city is resolved from the shipped dataset | Text only |
 
 Every tool also returns a plain-text summary, so hosts without MCP Apps support still get a useful
 answer. See [docs/EXAMPLES.md](docs/EXAMPLES.md) for real tool output.
@@ -1022,6 +1035,26 @@ savingHours, savingCostUSD, savingCostPerPersonUSD, inputCostUSD, bestCostUSD, l
 travellers, days, pace, start?, notes? }`. Unknown cities, fewer than 2 or more than 8 cities, a
 `start` city not in the list and out-of-range `days`, `travellers` or `pace` are clear errors. It
 has no view.
+
+`starter_itineraries` lists the ready-made starter itineraries in `data/starter-itineraries.json`:
+9 named example trips across all six regions (Classic Japan, 8 days: Tokyo → Kyoto → Osaka;
+Vietnam north to south, 10 days; Italy's big three, 9 days; Central Europe by rail, 8 days;
+Morocco's imperial cities, 8 days; Peru: Lima and the Andes, 7 days; Eastern Canada, 8 days;
+Jerusalem and Petra, 6 days; Australia's east coast, 10 days). Each is `{ id, name, pitch,
+region, days, destinations: [{ id, name, country }], plan: { destinations, days }, bestMonths }`:
+the cities in visit order (resolved from the dataset, never invented), the days the trip takes,
+a one-line pitch, the months that are among the dataset's best months for every city on the trip
+(empty when the cities share none, as Lima and Cusco do) and `plan`, the arguments to give
+`plan_trip`. `structuredContent` is `{ kind: "starter-itineraries", query, total, count,
+itineraries }` plus `dataQuality`. Every optional filter narrows the list: `id` (an id or name,
+case, accents and hyphens folded, a small typo read when one starter is clearly closest; a name
+that matches none is an error with close matches), `region` (`asia`, `europe`, `americas`,
+`africa`, `middle-east` or `oceania`, with a leading "the" and "Middle East" accepted; anything
+else is an error listing the regions) and `maxDays` (1 to 60). No match is an empty list with a
+message, not an error. The MCP prompt `starter-trip` (optional `itinerary` and `details`) asks
+the model to call `starter_itineraries`, pick one and pass its destinations and days to
+`plan_trip`. It has no view.
+
 
 ## How planning works
 

@@ -624,13 +624,101 @@ test('phrases.json: country entries must be honest about gaps and must not repea
   assertOk(run(phraseRoot(partial)));
 });
 
+// --- The starter itineraries table (data/starter-itineraries.json) ---
+
+/** A small valid starter-itineraries table for the Testland city makeCity() builds. */
+function makeStarters(over = {}) {
+  return {
+    version: 1,
+    note: 'Ready-made starter itineraries, for tests.',
+    itineraries: [
+      {
+        id: 'testland-week',
+        name: 'A week in Testland',
+        pitch: 'One city, a few days and a short pitch.',
+        region: 'europe',
+        destinations: ['testville'],
+        days: 4,
+      },
+    ],
+    ...over,
+  };
+}
+
+function writeStarters(root, table) {
+  writeFileSync(join(root, 'data', 'starter-itineraries.json'), JSON.stringify(table, null, 2));
+}
+
+/** A temp root with one Testland city and the given starter-itineraries table. */
+function starterRoot(table) {
+  const root = makeRoot();
+  writeDataset(root, 'a.json', [makeCity()]);
+  writeStarters(root, table);
+  return root;
+}
+
+test('starter-itineraries.json: a valid table passes and is summarised', () => {
+  const r = run(starterRoot(makeStarters()));
+  assertOk(r);
+  assert.equal(r.starterSummary, ', 1 starter itineraries');
+  // No starter-itineraries.json in a temp root: the check is skipped, the dataset still validates.
+  const plain = makeRoot();
+  writeDataset(plain, 'a.json', [makeCity()]);
+  const skipped = run(plain);
+  assertOk(skipped);
+  assert.equal(skipped.starterSummary, '');
+});
+
+test('starter-itineraries.json: every destination must be a real city in the table region with enough days', () => {
+  const mod = (fn) => {
+    const table = makeStarters();
+    fn(table);
+    return run(starterRoot(table));
+  };
+  // An invented city is refused (the table may never name a city the dataset lacks).
+  assertError(mod((t) => { t.itineraries[0].destinations = ['testville', 'atlantis']; }), /destination "atlantis" is not a city id in data\/destinations/);
+  assertError(mod((t) => { t.itineraries[0].destinations = ['testville', 'testville']; }), /destination 'testville' is listed twice/);
+  assertError(mod((t) => { t.itineraries[0].destinations = []; }), /destinations must list 1-12 city ids/);
+  assertError(mod((t) => { t.itineraries[0].destinations = 7; }), /destinations must list 1-12 city ids/);
+  // A city outside the starter's region.
+  assertError(mod((t) => { t.itineraries[0].region = 'asia'; }), /destination 'testville' is in europe, not asia/);
+  assertError(mod((t) => { t.itineraries[0].region = 'mars'; }), /region must be one of/);
+  // Days: whole, 1-60, and at least the cities' minDays (2 for Testville).
+  assertError(mod((t) => { t.itineraries[0].days = 1; }), /days 1 is fewer than the destinations' minimum of 2/);
+  assertError(mod((t) => { t.itineraries[0].days = 61; }), /days must be a whole number from 1 to 60/);
+  assertError(mod((t) => { t.itineraries[0].days = 4.5; }), /days must be a whole number from 1 to 60/);
+  assertError(mod((t) => { delete t.itineraries[0].days; }), /days must be a whole number from 1 to 60/);
+});
+
+test('starter-itineraries.json: ids, names and text must be clean and unique', () => {
+  const mod = (fn) => {
+    const table = makeStarters();
+    fn(table);
+    return run(starterRoot(table));
+  };
+  assertError(mod((t) => { t.version = 2; }), /version must be 1/);
+  assertError(mod((t) => { t.note = '  '; }), /note must say what the table is/);
+  assertError(mod((t) => { t.itineraries = []; }), /itineraries must be a non-empty list/);
+  assertError(mod((t) => { t.itineraries[0].id = 'Test Land!'; }), /id must be kebab-case/);
+  assertError(mod((t) => { t.itineraries[0].name = ' Padded '; }), /name is required, trimmed and one line/);
+  assertError(mod((t) => { t.itineraries[0].pitch = 'two\nlines'; }), /pitch is required, trimmed and one line/);
+  assertError(mod((t) => { t.itineraries[0].pitch = ''; }), /pitch is required, trimmed and one line/);
+  assertError(mod((t) => {
+    t.itineraries.push({ ...t.itineraries[0], name: 'Another week' });
+  }), /duplicate id 'testland-week'/);
+  assertError(mod((t) => {
+    t.itineraries.push({ ...t.itineraries[0], id: 'another-week', name: 'A week in TESTLAND' });
+  }), /duplicate name 'A week in TESTLAND'/);
+  assertError(mod((t) => { t.itineraries[0] = 'not an object'; }), /not an object/);
+});
+
 // --- The command line ---
 
 test('CLI: the real dataset validates and a broken file exits 1 with the record named', () => {
   const cli = join(repoRoot, 'scripts', 'validate-data.mjs');
   const ok = spawnSync(process.execPath, [cli], { cwd: repoRoot, encoding: 'utf8' });
   assert.equal(ok.status, 0, ok.stderr);
-  assert.match(ok.stdout, /OK: \d+ destinations, \d+ points of interest in \d+ file\(s\)(?:, a phrasebook of .*)?\./);
+  assert.match(ok.stdout, /OK: \d+ destinations, \d+ points of interest in \d+ file\(s\)(?:, a phrasebook of .*)?(?:, \d+ starter itineraries)?\./);
 
   const tmp = mkdtempSync(join(tmpdir(), 'tripcanvas-validate-cli-'));
   roots.push(tmp);

@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { Destination, PhrasebookData } from './types.js';
+import type { Destination, PhrasebookData, StarterItinerariesData } from './types.js';
 
 // Works from source (backend/src), from the bundle (backend/dist) and from the published
 // npm package (dist + assets), so the repo's live data always wins when it is present.
@@ -98,4 +98,39 @@ export function phrasebookData(): PhrasebookData {
 /** For tests. */
 export function resetPhrasebookCache(): void {
   bookCache = undefined;
+}
+
+/**
+ * The shipped starter itineraries table, data/starter-itineraries.json (next to the destinations
+ * directory in the repo and in the packaged assets). `TRIPCANVAS_STARTERS_FILE` points at another
+ * copy, and `TRIPCANVAS_DATA_DIR` also looks beside the destinations directory it names.
+ */
+export function starterItinerariesPath(): string {
+  const env = process.env.TRIPCANVAS_STARTERS_FILE;
+  const dataEnv = process.env.TRIPCANVAS_DATA_DIR;
+  const found = firstExisting([
+    ...(env ? [resolve(env)] : []),
+    ...(dataEnv ? [resolve(dirname(resolve(dataEnv)), 'starter-itineraries.json')] : []),
+    resolve(here, '../../data/starter-itineraries.json'),
+    resolve(here, '../assets/data/starter-itineraries.json'),
+  ]);
+  if (!found) throw new Error('TripCanvas starter itineraries data/starter-itineraries.json not found. Set TRIPCANVAS_STARTERS_FILE.');
+  return found;
+}
+
+let startersCache: StarterItinerariesData | undefined;
+
+export function starterItinerariesData(): StarterItinerariesData {
+  if (startersCache) return startersCache;
+  const parsed: unknown = JSON.parse(readFileSync(starterItinerariesPath(), 'utf8'));
+  if (!parsed || typeof parsed !== 'object' || !Array.isArray((parsed as StarterItinerariesData).itineraries)) {
+    throw new Error('data/starter-itineraries.json: expected an object with an itineraries list');
+  }
+  startersCache = parsed as StarterItinerariesData;
+  return startersCache;
+}
+
+/** For tests. */
+export function resetStarterItinerariesCache(): void {
+  startersCache = undefined;
 }
