@@ -56,6 +56,16 @@ export function replanAsk(patch: Record<string, unknown>, t: Trip): string {
     const stop = t.days.flatMap((d) => d.stops).find((s) => s.poiId === id);
     return stop ? `re-plan without ${stop.name}` : 'put back the stops I removed';
   }
+  if (Array.isArray(patch.mustSee)) {
+    const next = (patch.mustSee as unknown[]).filter((x): x is string => typeof x === 'string');
+    const was = Array.isArray(t.request.mustSee) ? t.request.mustSee : [];
+    const named = (key: string): string =>
+      t.days.flatMap((d) => d.stops).find((s) => s.poiId === key || s.name.toLowerCase() === key.toLowerCase())?.name ?? key;
+    const added = next.find((x) => !was.includes(x));
+    if (added) return `pin ${named(added)} as a must-see`;
+    const removed = was.find((x) => !next.includes(x));
+    if (removed) return `unpin ${named(removed)} as a must-see`;
+  }
   if (Array.isArray(patch.destinations)) {
     const next = patch.destinations as Trip['request']['destinations'];
     for (const [i, x] of next.entries()) {

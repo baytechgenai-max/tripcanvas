@@ -2,6 +2,7 @@ import { DISCLAIMER, exportButtons, fmtDate, h, MAX_DAYS, money, monthName, part
 import type { Child } from '../ui/dom';
 import { exploreSubtitle, reachLine } from '../ui/legs';
 import { liveCard } from '../ui/live';
+import { stopButtons } from '../ui/mustsee';
 import { dayDrag, dayMover, stopDrag, stopMover } from '../ui/reorder';
 import { COMPARE_SUBTITLE, compareClimates, compareHeadline, compareRows, compareTable, compareVerdicts } from '../ui/compare';
 import { budgetFitText, sightsLine, suggestPlanArgs, suggestSubtitle } from '../ui/suggest';
@@ -105,17 +106,7 @@ function stopList(t: Trip, d: DayPlan, actions: ThemeActions): HTMLElement {
           h('div', { class: 'blurb' }, s.blurb),
           stopMover(actions, d, i),
         ),
-        h(
-          'button',
-          {
-            type: 'button',
-            class: 'x',
-            title: 'Remove from plan',
-            'aria-label': `Remove ${s.name}`,
-            onclick: () => actions.replan({ excludePois: [...t.request.excludePois, s.poiId] }),
-          },
-          '×',
-        ),
+          stopButtons(t, s, actions),
       ),
     ),
   );

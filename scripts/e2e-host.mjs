@@ -516,6 +516,45 @@ try {
   assert.ok((await view.textContent('.panel')).includes('Senso-ji'), 'the removed stop should be back');
   console.log('undo removals: restored the removed stop');
 
+  // 3a3. Pinning a stop as must-see re-plans with mustSee and the server flags its stop; unpinning
+  //      takes it back out. The live region says so and the model is told where it is kept.
+  {
+    const row = (label) => view.locator(`button.pin[aria-label="${label}"]`).locator('xpath=ancestor::li[contains(@class,"stop")]');
+    const pin = view.locator('button.pin').first();
+    const pinLabel = await pin.getAttribute('aria-label');
+    const pinName = pinLabel.replace(/^Must-see: /, '');
+    assert.equal(await pin.getAttribute('aria-pressed'), 'false');
+    assert.ok(!(await row(pinLabel).textContent()).includes('Must-see'), 'an ordinary stop has no Must-see chip');
+    let n0 = await page.evaluate(() => window.host.calls.length);
+    await pin.click();
+    await page.waitForFunction((k) => window.host.calls.length > k, n0);
+    await notBusy();
+    const pinCall = (await page.evaluate(() => window.host.calls)).at(-1);
+    assert.equal(pinCall.name, 'plan_trip');
+    assert.equal(pinCall.arguments.mustSee.length, 1, 'the pin sends the sight id in mustSee');
+    await view.waitForFunction((l) => document.querySelector(`button.pin[aria-label="${l}"]`)?.getAttribute('aria-pressed') === 'true', pinLabel);
+    assert.ok((await row(pinLabel).textContent()).includes('Must-see'), 'the pinned stop shows the Must-see chip');
+    await view.waitForFunction(() => /^Pinned .+ as a must-see/.test(document.getElementById('move-status').textContent));
+    const pinnedSaid = await view.evaluate(() => document.getElementById('move-status').textContent);
+    assert.ok(pinnedSaid.startsWith(`Pinned ${pinName} as a must-see`), `pin status names the stop: ${pinnedSaid}`);
+    await page.waitForFunction((t) => (window.host.contexts.at(-1)?.content?.[0]?.text ?? '').includes(t), pinName);
+    const pinCtx = await page.evaluate(() => window.host.contexts.at(-1).content[0].text);
+    assert.ok(pinCtx.includes(pinName) && pinCtx.includes('request.mustSee'), `model context should name the pinned sight and mustSee: ${pinCtx}`);
+    // Unpin: mustSee is emptied again and the chip goes.
+    n0 = await page.evaluate(() => window.host.calls.length);
+    await view.locator(`button.pin[aria-label="${pinLabel}"]`).click();
+    await page.waitForFunction((k) => window.host.calls.length > k, n0);
+    await notBusy();
+    const unpinCall = (await page.evaluate(() => window.host.calls)).at(-1);
+    assert.deepEqual(unpinCall.arguments.mustSee, [], 'unpinning sends an empty mustSee');
+    await view.waitForFunction((l) => document.querySelector(`button.pin[aria-label="${l}"]`)?.getAttribute('aria-pressed') === 'false', pinLabel);
+    assert.ok(!(await row(pinLabel).textContent()).includes('Must-see'), 'the chip goes after unpinning');
+    await view.waitForFunction(() => /^Unpinned /.test(document.getElementById('move-status').textContent));
+    const unpinnedSaid = await view.evaluate(() => document.getElementById('move-status').textContent);
+    assert.ok(unpinnedSaid.startsWith(`Unpinned ${pinName}; it is no longer a must-see`), `unpin status: ${unpinnedSaid}`);
+    console.log(`must-see: pin "${pinName}" -> "${pinnedSaid}" -> unpin -> "${unpinnedSaid}"`);
+  }
+
   // 3c. Adding a day to the first city re-plans with the new split.
   await view.locator('button.mini', { hasText: '+ day' }).first().click();
   await view.waitForFunction(() => document.querySelector('h1')?.textContent?.startsWith('9 days'));
@@ -712,6 +751,22 @@ try {
     check(f.label === 'One more day in Kyoto', `${id}: focus should stay on "+ day", got ${JSON.stringify(f)}`);
     f = await keyReplan(view.locator('button[aria-label="One day fewer in Kyoto"]'));
     check(f.label === 'One day fewer in Kyoto', `${id}: focus should stay on "− day", got ${JSON.stringify(f)}`);
+
+    // Must-see pin with Enter, then unpin with Space: the toggle keeps its name, so focus stays on
+    // it across the re-plan, the live region names the stop and the model is told.
+    const pinLbl = await view.locator('button.pin').first().getAttribute('aria-label');
+    f = await keyReplan(view.locator('button.pin').first(), 'Enter');
+    check(f.where === 'panel' && f.label === pinLbl && f.pressed === 'true', `${id}: after pinning focus should stay on "${pinLbl}" pressed, got ${JSON.stringify(f)}`);
+    check(
+      (await view.evaluate(() => document.getElementById('move-status').textContent)).startsWith(`Pinned ${pinLbl.replace(/^Must-see: /, '')} as a must-see`),
+      `${id}: pinning should be announced in #move-status`,
+    );
+    f = await keyReplan(view.locator(`button.pin[aria-label="${pinLbl}"]`), ' ');
+    check(f.where === 'panel' && f.label === pinLbl && f.pressed === 'false', `${id}: after unpinning focus should stay on "${pinLbl}", got ${JSON.stringify(f)}`);
+    check(
+      (await view.evaluate(() => document.getElementById('move-status').textContent)).startsWith(`Unpinned ${pinLbl.replace(/^Must-see: /, '')}; it is no longer a must-see`),
+      `${id}: unpinning should be announced in #move-status`,
+    );
 
     // Remove a stop: focus moves to the stop that took its place, not to the body.
     const firstX = view.locator('button.x').first();

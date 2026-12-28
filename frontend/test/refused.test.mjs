@@ -91,6 +91,13 @@ test('what to ask for instead, for every control that calls the server', () => {
   assert.equal(replanAsk({ destinations: more }, t), `add a day in ${t.cities[1].name}`);
   const fewer = t.request.destinations.map((x, i) => (i === 0 ? { ...x, days: (x.days ?? t.cities[0].days) - 1 } : x));
   assert.equal(replanAsk({ destinations: fewer }, t), `make the stay in ${t.cities[0].name} one day shorter`);
+  // A must-see pin sends mustSee; the ask names the sight. Removing a pinned stop sends both,
+  // and the ask is still "without <sight>" (the stop is what goes).
+  assert.equal(replanAsk({ mustSee: [stop.poiId] }, t), `pin ${stop.name} as a must-see`);
+  assert.equal(replanAsk({ excludePois: [stop.poiId], mustSee: [stop.poiId] }, t), `re-plan without ${stop.name}`);
+  const pinned = { ...t, request: { ...t.request, mustSee: [stop.poiId] } };
+  assert.equal(replanAsk({ mustSee: [] }, pinned), `unpin ${stop.name} as a must-see`);
+  assert.equal(replanAsk({ excludePois: [stop.poiId], mustSee: [] }, pinned), `re-plan without ${stop.name}`);
   assert.equal(replanAsk({}, t), 're-plan the trip');
   assert.equal(moveAsk({ kind: 'stop', day: 2, from: 1, to: 0 }, t), `move ${t.days[1].stops[1].name} to stop 1 on day 2`);
   assert.equal(moveAsk({ kind: 'day', day: 2, to: 3 }, t), 'move day 2 to day 3');
