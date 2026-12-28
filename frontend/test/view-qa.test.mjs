@@ -14,7 +14,9 @@
 //  - Tab order (round 40): the picker and one stop per switch group first, closed Compact days out
 //    of the order until opened, a comparison with the picker as its only stop, no dialogs;
 //  - the stylesheets: long text wraps, the switch pills scroll instead of widening a narrow frame,
-//    the remove × keeps AA text contrast (no opacity on .x), forced-colour rules exist, and every
+//    the remove × keeps AA text contrast (no opacity on .x), the must-see toggle `.pin` shared by
+//    every layout is a 44 px target, takes the secondary-text token at full opacity and has a
+//    forced-colour rule for its pressed state; forced-colour rules exist, and every
 //    animation/transition has a `prefers-reduced-motion: reduce` stand-in.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -648,6 +650,26 @@ test('phones: compact counts its disclosure summaries as touch targets too', () 
   assert.ok(covers.includes('summary'), 'compact phone targets: summary');
   const compact = renderIn(themes.find((t) => t.id === 'compact'), samples.explore);
   assert.ok(pick(compact, (e) => e.tagName === 'SUMMARY').length > 0, 'compact explore has a <summary>');
+});
+
+test('the must-see toggle .pin is a 44 px target that takes the secondary-text token at full opacity', () => {
+  const rules = sheets['style.css'];
+  const base = rules.find((r) => r.selector === '.pin');
+  assert.ok(base, 'style.css: no .pin rule');
+  assert.equal(decl(base.body, 'min-width'), '44px', '.pin should be at least 44 px wide on every screen');
+  assert.equal(decl(base.body, 'min-height'), '44px', '.pin should be at least 44 px tall on every screen');
+  assert.equal(decl(base.body, 'color'), 'var(--fg2)', '.pin takes the secondary text token (AA in light and dark)');
+  assert.equal(decl(base.body, 'opacity'), undefined, '.pin must not dim its icon with opacity');
+  // The pressed star takes the accent token, and forced colours keep a system highlight on it.
+  const pressed = rules.find((r) => r.selector === ".pin[aria-pressed='true']");
+  assert.ok(pressed, 'style.css: no pressed .pin rule');
+  assert.equal(decl(pressed.body, 'color'), 'var(--accent)');
+  const forced = rules.filter((r) => /forced-colors\s*:\s*active/.test(r.media.join(' ')) && /\.pin\[aria-pressed='true'\]/.test(r.selector));
+  assert.ok(forced.some((r) => /forced-color-adjust\s*:\s*none/.test(r.body) && /Highlight\b/.test(r.body)), 'style.css: pressed .pin has no forced-colour Highlight pair');
+  // Every stop's controls share one group, stacked so the toggle keeps its size at 320 px.
+  const ctl = rules.find((r) => r.selector === '.stopctl');
+  assert.ok(ctl, 'style.css: no .stopctl rule');
+  assert.equal(decl(ctl.body, 'display'), 'flex');
 });
 
 test('forced colours: pressed switches keep a system highlight in every sheet', () => {

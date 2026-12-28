@@ -243,8 +243,11 @@ rest are estimates (see [About the data](#about-the-data)).
 - **Zero setup.** 202 cities and 2843 points of interest ship in the repo as plain JSON. Nothing to
   sign up for, nothing to rate-limit.
 - **The UI talks back.** Switch budget tier, pace or how you travel between cities (train or the
-  quickest way), add or drop a day in a city, remove a stop, or filter destinations, and the view
-  re-plans through the server and updates what the model knows.
+  quickest way), add or drop a day in a city, remove a stop, pin a stop as a must-see (or unpin
+  it) so the plan keeps it and marks it Must-see, or filter destinations, and the view re-plans
+  through the server and updates what the model knows. Every stop has a 44 px star toggle beside
+  its Remove button (at most 12 must-see sights; removing a pinned stop unpins it too), and the
+  screen reader hears what changed ([docs/UI.md](docs/UI.md#pinning-stops-as-must-see-frontendsrcuimustseets)).
 - **Switchable layouts.** The itinerary pane can be a Classic sidebar, a reading-first Timeline or
   a Compact one-line-per-day summary; the Layout picker remembers your choice. Frames 480 px wide
   or less open in Timeline unless someone chose. `?theme=` overrides a remembered choice, while a
@@ -650,7 +653,7 @@ the tools and their text replies work. The interactive view does not render in c
 The community host plugin [`dsh-mcp-apps`](https://www.npmjs.com/package/dsh-mcp-apps) (0.3.1)
 renders MCP App views. From reading its code (not run with TripCanvas): it drops a result's `_meta`
 but keeps `structuredContent`, which is what this view draws from, so the first itinerary should
-show. Every change you make in the view (tier, pace, days, export) is a call from the view to the
+show. Every change you make in the view (tier, pace, days, removing or pinning a stop, export) is a call from the view to the
 server, and the plugin denies those by default; set `allowAppToolCalls` to `'allow'` or
 `'approve'` for this server to use them. When the chat app refuses one, the view says so, that
 nothing changed, and what to ask the assistant instead ("re-plan with the Budget tier").

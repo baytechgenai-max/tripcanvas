@@ -28,8 +28,10 @@ what the user changed back to the model.
 - `backend/src/index.ts` stdio (default) and `--http` Streamable HTTP entry point.
 - `frontend/src/` the view. `main.ts` cables the host, the globe and the theme actions; `globe.ts`
   is the canvas globe; `ui/` holds the theme seam (`types.ts` contract, `dom.ts` helpers,
-  `config.ts` theme resolution, `registry.ts` list); `themes/` holds the layouts (`classic.ts`,
-  `timeline.ts`) and their scoped CSS. The build is a single self-contained HTML file; it must stay
+  `config.ts` theme resolution, `registry.ts` list) and the shared controls every layout places
+  (`reorder.ts` the reorder movers, `mustsee.ts` each stop's must-see toggle and Remove button,
+  `live.ts` the live card); `themes/` holds the layouts (`classic.ts`, `timeline.ts`,
+  `compact.ts`) and their scoped CSS. The build is a single self-contained HTML file; it must stay
   free of network requests.
 - `data/destinations/*.json` the dataset (schema in `data/SCHEMA.md`, vocabulary in
   `data/vocabulary.json`, verification logs in `data/verification/`); `data/phrases.json` the

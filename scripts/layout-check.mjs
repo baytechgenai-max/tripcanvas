@@ -105,8 +105,9 @@ async function checkCombo(scheme, width) {
           wide.push(`${el.tagName.toLowerCase()}.${el.className || '-'} [${Math.round(r.left)}..${Math.round(r.right)}]`);
         }
       }
-      // Reorder controls are touch targets: at least 44 by 44 px wherever they are shown.
-      const small = [...document.querySelectorAll('.panel .mv button, .panel .grip')]
+      // Reorder controls and the must-see toggle are touch targets: at least 44 by 44 px wherever
+      // they are shown.
+      const small = [...document.querySelectorAll('.panel .mv button, .panel .grip, .panel .pin')]
         .map((el) => el.getBoundingClientRect())
         .filter((r) => r.width > 0 && (r.width < 43.5 || r.height < 43.5))
         .map((r) => `target ${Math.round(r.width)}x${Math.round(r.height)}`);

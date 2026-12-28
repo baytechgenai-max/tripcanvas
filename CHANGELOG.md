@@ -531,6 +531,37 @@ First version.
 
 ### View
 
+- Pin a stop as a must-see right in the view (round 48): every stop now ends with a shared pair
+  of controls (`stopButtons()` in `frontend/src/ui/mustsee.ts`): a 44 by 44 px star toggle
+  (`button.pin`, `aria-label="Must-see: <sight>"`, `aria-pressed`, `☆` / `★`) beside the Remove
+  button, in a `.stopctl` column in all three layouts. Pressing it re-plans through the server
+  with the sight's id added to `plan_trip`'s `mustSee` (up to 12, the planner's limit: at the cap
+  an unpinned stop's toggle is disabled with `title="Up to 12 must-see sights"`); pressing it
+  again takes the sight out. The server guarantees the sight a day, keeps it when the day fills
+  and flags its stop `mustSee: true`, which is the existing `Must-see` chip (`span.chip.must`),
+  so pinning an ordinary stop shows the chip at once. The view keeps no pin state: a stop is
+  pinned when the plan flags it or the echoed `request.mustSee` lists it (by id or, from an older
+  echo or share link, by name). Removing a pinned stop also unpins it in the same patch
+  (`removePatch`), because the planner lets a must-see win over `excludePois` and the stop would
+  come back otherwise. `#move-status` announces the result once the new plan lands ("Pinned
+  <sight> as a must-see; it is on day 2 at 09:00.", "… it moved to …", "… but it no longer fits
+  in the plan; see the notes.", "Unpinned <sight>; it is no longer a must-see.", "… and left the
+  plan.", "Left out of the plan: <sights>." when the re-plan dropped other stops), and
+  `ui/update-model-context` tells the model what was pinned and the new `request.mustSee` to pass
+  back to `plan_trip`. The toggle's class and accessible name do not change with its state, so
+  focus stays on it after the re-render (Enter or Space, in every layout); a call made while
+  another is in flight waits and re-reads the toggle on the plan that lands. A refused call says
+  what to ask instead ("pin Gion as a must-see", "unpin Gion as a must-see"; removing a pinned
+  stop still says "re-plan without Gion"). `.pin` and `.stopctl` are shared base components
+  (`frontend/src/style.css`: 44 px target, secondary-text token at full opacity, accent when
+  pressed, forced-colour `Highlight` pair). `readModel` now bounds the echoed
+  `request.mustSee` to 12 entries. Tests: new `frontend/test/pin.test.mjs` (16), one more in
+  `view-qa.test.mjs` (44), and new assertions in `refused.test.mjs` and
+  `hostile-model.test.mjs` (view suite 217 → 234); the `live-off` DOM snapshot refreshed for the
+  new `.stopctl` group. e2e: a
+  `must-see` step (pin, chip, announcement, model context, unpin) and Enter / Space pin and
+  unpin in the keyboard flow of all three layouts; `layout-check.mjs` measures every `.pin` at
+  44 px. `docs/UI.md`: "Pinning stops as must-see" and the contract updates.
 - Adversarial QA of the view (round 45), seven fixes with failing-first tests: Classic no longer
   throws on a trip with no cities (an empty, zero-day itinerary left the panel blank); `readModel`
   now names a bad `startDate` / `endDate` / `days[].date` (must be a real `YYYY-MM-DD` day) and a

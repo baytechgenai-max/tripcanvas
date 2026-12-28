@@ -174,6 +174,9 @@ test('oversized results are turned away, so the DOM stays bounded', () => {
   assert.equal(readModel({ ...sampleCompare, a: { ...sampleCompare.a, cities: Array.from({ length: 10_000 }, () => 'Rome') } }).error, 'comparison.a.cities');
   assert.equal(readModel({ ...sampleCompare, b: { ...sampleCompare.b, mustSee: Array.from({ length: 10_000 }, () => 'x') } }).error, 'comparison.b.mustSee');
   assert.equal(readModel({ ...sampleTrip, title: 'x'.repeat(1_000_000) }).error, 'trip.title');
+  // The echoed must-see list a pin reads is bounded to the planner's 12 sights.
+  assert.equal(readModel({ ...sampleTrip, request: { ...sampleTrip.request, mustSee: Array.from({ length: 13 }, () => 'x') } }).error, 'trip.request.mustSee');
+  assert.ok(!('error' in readModel({ ...sampleTrip, request: { ...sampleTrip.request, mustSee: Array.from({ length: 12 }, () => 'x') } })), '12 must-see ids pass');
   // The largest real trip renders in a bounded number of elements in every layout.
   const big = planTrip({ destinations: dests.slice(0, 12).map((d) => d.id), days: 60, pace: 'packed' });
   for (const theme of themes) assert.ok(count(renderIn(theme, readModel(big))) < 6000, `${theme.id}: ${count(renderIn(theme, readModel(big)))} elements`);

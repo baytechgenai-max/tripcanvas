@@ -79,7 +79,9 @@ A theme owns nothing else in the document.
 `ThemeActions` is the only way out of a theme:
 
 - `plan(args)` / `explore(args)` — ask the server to plan a trip (explore and suggest cards) or re-rank destinations.
-- `replan(patch)` — re-plan the current trip with a patch to its echoed request.
+- `replan(patch, done?)` — re-plan the current trip with a patch to its echoed request. `done`
+  is an optional `PlannedPin` (from the must-see toggle, `ui/mustsee.ts`): once the new plan is on
+  screen its `announce(next)` is written to `#move-status` and its `note` goes to the model.
 - `exportTrip('markdown' | 'ics' | 'csv' | 'html' | 'kml' | 'gpx' | 'geojson')`, `requestFullscreen()` — host features. Spread `exportButtons(actions)` (from `ui/dom.ts`) into the actions row for the seven export buttons rather than writing them by hand: one list of labels, one download path.
 - `setTheme(id)` — switch layouts; `themePicker(actions)` calls this and main.ts remembers the choice.
 - `focusCity(lat, lon)` — turn the globe to a city. Explore and suggest cards call it on hover and
@@ -198,6 +200,47 @@ order does not list joins the end of the day the plan gave it; a city whose numb
 gets the planner's order back, with a warning saying so. A day overfilled by moves keeps what fits
 before midnight and names the rest in the warnings.
 
+## Pinning stops as must-see (`frontend/src/ui/mustsee.ts`)
+
+Every stop in every layout has a must-see toggle beside its Remove button: pin a stop the
+traveller does not want to lose and the view re-plans through `plan_trip` with that sight's id
+added to `mustSee` (up to 12, the planner's `MAX_MUST_SEE`); unpin it and the id comes out. The
+server decides what a must-see does: it guarantees the sight a day in its city, keeps it when a
+day fills up, moves it off a day it is usually closed on, and sets `mustSee: true` on its stop,
+which is the `Must-see` chip (`span.chip.must`) all three layouts already draw. The view keeps no
+pin state of its own: a stop is pinned when the plan flags it or the echoed `request.mustSee`
+lists it (by id, or by name from an older echo or a share link).
+
+`planPin(t, stop)` is pure and returns the `PlannedPin`: the `mustSee` list to send (`patch`),
+the direction (`pin`), the note for the model (it names the sights in the new `mustSee` and says
+to pass `request.mustSee` back to `plan_trip`), and `announce(next)`, which reads the new plan:
+`Pinned Gion as a must-see; it is on day 2 at 09:00.` (`it moved to …` when the pin did move
+it), `Unpinned Gion; it is no longer a must-see.` (or `… and moved to …` / `… and left the
+plan.`), and `Left out of the plan: <sights>.` when the re-plan dropped other stops. A pinned
+stop that no longer fits is announced as such (`… but it no longer fits in the plan; see the
+notes.`) rather than pretending it is on a day. The announcement goes to `#move-status` (the
+shell's live region), the note goes to the host through `ui/update-model-context`, and the panel
+carries `aria-busy="true"` (dimmed, no pointer input) while the call is in flight, the same as
+every other re-plan.
+
+The cap: when the echoed `mustSee` already lists 12 sights, the toggle of a stop that is not
+pinned is `disabled` with `title="Up to 12 must-see sights"`; a pinned stop can always be
+unpinned. Removing a pinned stop sends both `excludePois` and the shortened `mustSee` in one
+patch (`removePatch`), so the stop is really removed; removing an ordinary stop sends only
+`excludePois`. A re-plan made while another call is in flight waits as before and is applied to
+the plan on screen when the current one lands.
+
+The control is a shared component like the reorder movers: `.pin` and `.stopctl` live in
+`frontend/src/style.css`, built only by `ui/mustsee.ts`. The toggle is 44 by 44 px on every
+screen (`.pin`), takes the secondary-text token at full opacity and the accent token when
+pressed (`aria-pressed="true"`), has a `Highlight` pair under `forced-colors: active`, and sits
+above the Remove button in the stop's `.stopctl` column so the text column keeps its width at
+320 px. `frontend/test/pin.test.mjs` covers the pure half and the DOM in every layout; the e2e's
+`must-see` step pins and unpins in Classic and its keyboard flow does the same with Enter and
+Space in all three layouts; `layout-check.mjs` measures every `.pin` at 44 px. A refused call
+says what to ask instead (`pin Gion as a must-see`, `unpin Gion as a must-see`, or for removing a
+pinned stop `re-plan without Gion`).
+
 ## Live values (`frontend/src/ui/live.ts`, only when the server sends them)
 
 When the server runs with its optional live adapters (`--live weather,fx`, off by default; see the
@@ -252,8 +295,8 @@ the suggested destinations (or the server's no-match note), or for a comparison 
 and the first headline difference ("Trip comparison of 6 days in Tokyo & Kyoto (A) and 5 days in
 Lisbon & Porto (B). Cheaper per person per day (mid tier): B, ...") — a comparison arrives from the
 host with no control focused, so that line is its only announcement. A trip result clears it,
-because the focused switch carries the change and reorder moves have their own `#move-status`
-line. The shell (`main.ts`) owns every live region — toast, globe pick, move, result and the
+because the focused switch carries the change and reorder moves and must-see pins have their own
+`#move-status` line. The shell (`main.ts`) owns every live region — toast, globe pick, move, result and the
 placeholder caption; a layout draws none, so one event is never announced twice. The round-39
 tools `rail_options`, `walking_tour`, `split_costs`, `phrasebook` and `compare_destinations`, and
 round 47's `starter_itineraries` and `plan_gaps`, are text only (no `_meta.ui`, so no view opens for them); should a host pass one of their results to
@@ -268,6 +311,11 @@ below and the stylesheets are read as source:
 - every button has an accessible name (`aria-label` or text) and `type="button"`; every `select`,
   `nav`, `role="group"` and `role="radiogroup"` is labelled; a radio group has one checked option and
   one tab stop; no positive `tabindex`; nothing focusable inside an `aria-hidden` subtree;
+- every stop has its two controls in one `.stopctl` group: the must-see toggle `button.pin`
+  (`aria-label="Must-see: <sight>"`, `aria-pressed` matching its star and chip, disabled with a
+  reason at the 12 must-see cap) and `button.x` (`frontend/test/pin.test.mjs`), and `.pin` in
+  `style.css` is 44 by 44 px, takes the secondary-text token without opacity and has a
+  forced-colour `Highlight` rule when pressed;
 - one `h1` per view and no skipped heading levels; Compact keeps every day heading outside `<summary>`;
 - tab order (round 40): the first four Tab stops of a trip are the layout picker and the checked
   option of each switch group (Classic: picker last in its controls row; Timeline and Compact:
@@ -314,8 +362,8 @@ below and the stylesheets are read as source:
 ## When the chat app refuses the view's calls (`frontend/src/ui/refused.ts`)
 
 Every control that reaches the server (a tier, pace or travel-mode switch, `+ day` / `− day`,
-removing a stop and `Undo`, a move, an explore filter or plan button, a suggest card's Plan this trip
-button, an export) goes through the
+removing a stop and `Undo`, pinning or unpinning a must-see stop, a move, an explore filter or
+plan button, a suggest card's Plan this trip button, an export) goes through the
 host, and a host may refuse it: DeepSeek Harness with `dsh-mcp-apps` does by default
 (`allowAppToolCalls: deny`), and under `approve` once the model's turn is over. `isRefusedCall()`
 reads the thrown error: dsh-mcp-apps's wordings (`not permitted for this session`, `Cannot request
@@ -332,8 +380,11 @@ A refusal is said in the toast (the shared live region, `role="status"`), in eve
 > allow).
 
 The example names what was pressed (`replanAsk()`, `moveAsk()`, `exploreAsk()`: "re-plan at a
-Relaxed pace", "re-plan without Gion", "add a day in Osaka", "move Gion to stop 1 on day 2", "plan 4
-days in Kyoto", "plan 7 days in Lima" from a suggest card, "show where to go in Europe in October", "export the trip as Markdown", "export the trip as a KML map file for Google My Maps"). The panel
+Relaxed pace", "re-plan without Gion", "pin Gion as a must-see", "unpin Gion as a must-see", "add a
+day in Osaka", "move Gion to stop 1 on day 2", "plan 4 days in Kyoto", "plan 7 days in Lima" from
+a suggest card, "show where to go in Europe in October", "export the trip as Markdown", "export
+the trip as a KML map file for Google My Maps"). Removing a pinned stop sends both `excludePois`
+and `mustSee`, and the ask is still "re-plan without <sight>". The panel
 is redrawn from the plan on screen, so a switch goes back to the tier that is really planned, and a
 request that was waiting for the refused one (a second arrow press, a held move) is dropped rather
 than sent; `#move-status` is cleared, so it no longer says "Moving … once the current change
@@ -464,8 +515,18 @@ they are in the DOM and day headings stay outside `<summary>`, where they keep t
 - A round trip's leg back to the first city (`DayPlan.returnTravel`, `request.returnToStart`) is not
   drawn by any layout: the view echoes the request, so a re-plan keeps the flag, and `readModel`
   accepts the return fields (up to 12 legs).
+- Every stop ends with `stopButtons(t, stop, actions)` (`ui/mustsee.ts`) in a `div.stopctl`
+  column: the must-see toggle `button.pin` and the remove button `button.x` (see "Pinning stops
+  as must-see").
 - Removing a stop: `button.x` with `aria-label="Remove <name>"` calling
-  `actions.replan({ excludePois: [...current, poiId] })`.
+  `actions.replan(removePatch(t, stop))` — `excludePois: [...current, poiId]` and, when the stop
+  is pinned, `mustSee` without it in the same patch (the planner lets a must-see win over
+  `excludePois`, so the stop would come back otherwise).
+- Pinning a stop: `button.pin` with `aria-label="Must-see: <name>"`, `aria-pressed="true|false"`,
+  text `★` / `☆`, `title` `Pin as must-see` / `Unpin from must-see` (or `Up to 12 must-see sights`
+  when the toggle is disabled at the cap), calling `actions.replan({ mustSee: next }, plan)`.
+  The toggle's class (`pin`) and accessible name never change with its state, so focus stays on it
+  after the re-plan.
 - A must-see stop (`stop.mustSee`) carries an extra `span.chip.must` reading `Must-see` after the
   price chip, in all three layouts; ordinary stops do not.
 - Reorder switch on only: each stop `li` carries `data-drag-group="stops-<day>"` and a `.mv` with
@@ -563,8 +624,9 @@ pick at each width.
   `frontend/test/tokens.test.mjs` checks that each fill/ink pair meets WCAG AA in light and dark;
 - page chrome: `body`, `#app`, the globe, the toast, the busy/full-screen states, print chrome;
 - focus rings (`button:focus-visible`, `select:focus-visible`);
-- the two components every theme gets from `ui/dom.ts`: `.seg` (`segmented()`) and `.themepick`
-  (`themePicker()`);
+- the shared components every theme gets from `ui/`: `.seg` (`segmented()`) and `.themepick`
+  (`themePicker()`) from `ui/dom.ts`, `.mv` and `.grip` from `ui/reorder.ts`, `.pin` and
+  `.stopctl` from `ui/mustsee.ts`, and `.livecard` from `ui/live.ts`;
 - the shell's placeholder (`.skeleton`, `.sk-*`, `.empty`, `.sr-only`).
 
 Everything else is a theme's. Each layout's stylesheet lives in `frontend/src/themes/<id>.css`, is
@@ -590,7 +652,9 @@ Three checks keep this true:
   theme sheet, a literal colour outside a print rule, any theme-owned class in `style.css`, or a
   theme missing from the registry or `scripts/themes.mjs`.
 - `node scripts/ui-snapshot.mjs probe` lists the rules that reach the panel of a layout that ships
-  no CSS. Today that is 8 (`*`, `.seg`, `.themepick` and the print rule). Before the move it was 56.
+  no CSS. Today those are the base reset (`*`), `.seg` and `.themepick`, the reorder movers
+  (`.mv`, `.grip`), the must-see toggle (`.pin`, `.stopctl`), the live card (`.livecard`) and the
+  print rule. Before the 2026-12-11 move it was 56.
 - `node --import tsx scripts/ui-snapshot.mjs save|compare [record.json]` records every panel
   element's computed style, box and a pixel hash, in every layout, at 320 and 768 px, light and
   dark, and fails on any difference. Run `save` before a CSS refactor and `compare` after it

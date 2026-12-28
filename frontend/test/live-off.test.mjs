@@ -5,7 +5,9 @@
 // the 20 new cities; again 2026-12-23: the budget card now names the party, `party of N`, and
 // nothing else changed; again 2026-12-24 for round 35: one more export button, `Spreadsheet
 // (.csv)`, in every trip layout and nothing else; again 2026-12-26 for round 39: Classic's cost
-// bar is aria-hidden like Timeline's and Compact's, and nothing else). Refresh it (only when a
+// bar is aria-hidden like Timeline's and Compact's, and nothing else; again 2026-12-28 for round
+// 48: every stop's Remove button is now in a .stopctl group next to the new must-see toggle
+// button.pin, in all three layouts, and nothing else). Refresh it (only when a
 // layout or the dataset changes on purpose) with:
 //   UPDATE_SNAPSHOTS=1 node --import tsx --test frontend/test/live-off.test.mjs
 import assert from 'node:assert/strict';

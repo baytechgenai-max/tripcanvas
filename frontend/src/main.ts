@@ -15,6 +15,8 @@ import { readModel } from './ui/model';
 import { exploreAsk, isRefusedCall, moveAsk, refusedText, replanAsk } from './ui/refused';
 import { holdMove, mergeHeld, planMove, resolveHeld } from './ui/reorder';
 import type { HeldMove, PlannedMove } from './ui/reorder';
+import { planPin } from './ui/mustsee';
+import type { PlannedPin } from './ui/mustsee';
 import { DEFAULT_THEME_ID, themeById, themeInfos } from './ui/registry';
 import { sharePlanArgs, shareRedirectUrl, shareTripFromHash } from './ui/share';
 import type { ExportFormat, MoveRequest, ThemeActions, ViewModel } from './ui/types';
@@ -204,7 +206,7 @@ function restoreFocus(mark: FocusMark | undefined): void {
   heading.focus();
 }
 
-const callPlan = (args: Record<string, unknown>, done?: PlannedMove, ask?: string): Promise<void> => callTool('plan_trip', args, done, ask);
+const callPlan = (args: Record<string, unknown>, done?: PlannedMove | PlannedPin, ask?: string): Promise<void> => callTool('plan_trip', args, done, ask);
 
 /**
  * Redraw the last good result after a call that did not land, so a switch that already showed the
@@ -227,7 +229,7 @@ function focusMovedDay(day: number, dir: string | undefined): void {
  * Call a server tool from the view. `ask` is what the traveller can type in the chat instead, said
  * when the chat app refuses the call (ui/refused.ts).
  */
-async function callTool(name: string, args: Record<string, unknown>, done?: PlannedMove, ask?: string): Promise<void> {
+async function callTool(name: string, args: Record<string, unknown>, done?: PlannedMove | PlannedPin, ask?: string): Promise<void> {
   if (busy) {
     queued = () => void callTool(name, args, done, ask);
     return;
@@ -260,12 +262,14 @@ async function callTool(name: string, args: Record<string, unknown>, done?: Plan
     restoreFocus(focused);
     const t = current && current.kind === 'trip' ? current.trip : undefined;
     // A moved day changes number, so its buttons are found by the day it landed on, not by name.
-    if (done?.focusDay !== undefined && focused) focusMovedDay(done.focusDay, dir);
+    if (done && 'focusDay' in done && done.focusDay !== undefined && focused) focusMovedDay(done.focusDay, dir);
     if (t && done) moveStatus.textContent = done.announce(t);
     if (t) {
       // Keep the model in sync with what the user changed in the UI.
       const moved = done
-        ? `${done.note} Their order of days and stops is in the trip's request.order: pass it back to plan_trip to keep it. `
+        ? 'patch' in done
+          ? `${done.note} `
+          : `${done.note} Their order of days and stops is in the trip's request.order: pass it back to plan_trip to keep it. `
         : '';
       const text = `${moved}The user adjusted the plan in the TripCanvas view. Current plan: ${t.title}, ${t.budget.tier} budget, ${t.pace} pace${t.request.travelMode === 'train' ? ', by train between cities' : ''}, estimated total ${money(t.budget.total)}.`;
       app.updateModelContext({ content: [{ type: 'text', text }] }).catch(() => undefined);
@@ -292,14 +296,29 @@ async function callTool(name: string, args: Record<string, unknown>, done?: Plan
   }
 }
 
-/** Re-plan from the echoed request, so a patch never has to restate the whole trip. */
-function replan(patch: Record<string, unknown>): void {
+/**
+ * Re-plan from the echoed request, so a patch never has to restate the whole trip. `done` is set
+ * for a must-see pin (the stop stays on the server's new plan, which may move it and its times).
+ */
+function replan(patch: Record<string, unknown>, done?: PlannedPin): void {
   if (busy) {
-    // Applied to whatever plan is on screen when the current call lands, not the one now.
-    queued = () => replan(patch);
+    // Applied to whatever plan is on screen when the current call lands, not the one now. A
+    // must-see toggle is read again on that plan (by sight), so a second press toggles the same
+    // sight back instead of resending a stale mustSee list.
+    queued = done
+      ? () => {
+          const t = current?.kind === 'trip' ? current.trip : undefined;
+          const stop = t?.days.flatMap((d) => d.stops).find((s) => s.poiId === done.poiId);
+          const now = t && stop ? planPin(t, stop) : undefined;
+          if (now) replan(now.patch, now);
+        }
+      : () => replan(patch);
     return;
   }
-  if (current?.kind === 'trip') void callPlan({ ...current.trip.request, ...liveArgs(current.trip), ...patch }, undefined, replanAsk(patch, current.trip));
+  if (current?.kind === 'trip') {
+    const ask = replanAsk(patch, current.trip);
+    void callPlan({ ...current.trip.request, ...liveArgs(current.trip), ...patch }, done, ask);
+  }
 }
 
 /** Re-plan with a stop or a day moved (the reorder switch); waits like a re-plan when busy. */

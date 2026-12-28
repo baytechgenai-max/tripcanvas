@@ -142,6 +142,9 @@ const trip = obj({
     returnToStart: opt(bool),
     // The traveller's order of days and stops (ui/reorder.ts reads it to build the next move).
     order: opt(arr(obj({ city: str, days: arr(arr(str, 24), 60) }), 12)),
+    // Must-see sights the request lists (ui/mustsee.ts reads it to pin and unpin stops): at most
+    // 12, the planner's limit, each a sight id or a name.
+    mustSee: opt(arr(str, 12)),
   }),
 });
 

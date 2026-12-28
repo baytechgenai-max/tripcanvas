@@ -1,5 +1,6 @@
 import type { CompareResult } from '../../../backend/src/types';
 import type { ExploreResult, Leg, SuggestTripResult, Trip } from '../../../backend/src/types';
+import type { PlannedPin } from './mustsee';
 
 /** What a theme renders. The globe and the MCP wiring stay outside every theme. */
 export type ViewModel =
@@ -49,8 +50,11 @@ export interface ThemeActions {
   plan(args: Record<string, unknown>): void;
   /** Ask the server to rank destinations (used by explore filters). */
   explore(args: Record<string, unknown>): void;
-  /** Re-plan the current trip with a patch to its echoed request. */
-  replan(patch: Record<string, unknown>): void;
+  /**
+   * Re-plan the current trip with a patch to its echoed request. `done` describes the change in
+   * words when the new plan lands (the must-see toggle: `PlannedPin` in ui/mustsee.ts).
+   */
+  replan(patch: Record<string, unknown>, done?: PlannedPin): void;
   exportTrip(format: ExportFormat): void;
   requestFullscreen(): void;
   setTheme(id: string): void;
@@ -90,7 +94,9 @@ export interface ThemeActions {
  *   `id="city-<destinationId>"`, and explore cards have `id="x-<cityId>"` (the globe scrolls to them).
  * - Controls keep these accessible names: "Budget tier", "Pace", "Between cities", "UI theme";
  *   explore filters keep "Month", "Region" and "Travel style". Actions are `button.ghost`.
- * - Removing a stop is `button.x` with an aria-label starting "Remove ".
+ * - Every stop ends with `stopButtons()` (ui/mustsee.ts): the must-see toggle `button.pin`
+ *   (`aria-label="Must-see: <sight>"`, `aria-pressed`) and the remove button `button.x` with an
+ *   aria-label starting "Remove ".
  * - With `can('reorder')`, each stop's `li` carries `stopDrag()` and `stopMover()`, and each day's
  *   `section.day` carries `dayDrag()` and `dayMover()` (ui/reorder.ts); with it off, nothing.
  * - An arrival day shows `div.travel` with `span.chip` = `describeLeg(leg).chip` and, when there

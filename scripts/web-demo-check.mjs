@@ -474,6 +474,43 @@ try {
   await rp.close();
   console.log(`reorder: off by default; ?reorder=on: "${stopLabel}" -> "${said}", model told, controls 44 px`);
 
+  // Pinning a stop as must-see works in the static demo too: the in-page server re-plans with
+  // mustSee, flags the stop, the view announces it and tells the model; unpinning takes it back.
+  {
+    const pp = await browser.newPage({ viewport: { width: 1100, height: 900 } });
+    pp.setDefaultTimeout(20_000);
+    pp.on('pageerror', (e) => problems.push(`page error (pin): ${e}`));
+    await pp.goto(`${base}/`);
+    await pp.waitForFunction(() => window.host && window.HOST_SERVER);
+    let pv2;
+    for (let i = 0; i < 100 && !pv2; i++) {
+      pv2 = pp.frames().find((f) => f.parentFrame() === pp.mainFrame() && /\/view(\.html)?$/.test(new URL(f.url()).pathname));
+      if (!pv2) await pp.waitForTimeout(100);
+    }
+    await pv2.waitForFunction(() => /^8 days: Tokyo/.test(document.querySelector('h1')?.textContent ?? ''));
+    await pv2.waitForFunction(() => !document.getElementById('app').classList.contains('busy'));
+    const pin = pv2.locator('button.pin').first();
+    const label = await pin.getAttribute('aria-label');
+    const name = label.replace(/^Must-see: /, '');
+    const before = await pp.evaluate(() => window.host.calls.length);
+    await pin.click();
+    await pp.waitForFunction((n) => window.host.calls.length > n, before);
+    await pv2.waitForFunction((l) => document.querySelector(`button.pin[aria-label="${l}"]`)?.getAttribute('aria-pressed') === 'true', label);
+    const call = await pp.evaluate(() => window.host.calls.at(-1));
+    assert.equal(call.name, 'plan_trip');
+    assert.equal(call.arguments.mustSee.length, 1, 'the pin sends mustSee to the in-page server');
+    await pv2.waitForFunction(() => /^Pinned .+ as a must-see/.test(document.querySelector('#move-status')?.textContent ?? ''));
+    const saidPin = await pv2.evaluate(() => document.querySelector('#move-status').textContent);
+    assert.ok(saidPin.startsWith(`Pinned ${name} as a must-see`), saidPin);
+    await pp.waitForFunction(() => /request\.mustSee/.test(document.getElementById('context-text').textContent));
+    await pv2.locator(`button.pin[aria-label="${label}"]`).click();
+    await pv2.waitForFunction((l) => document.querySelector(`button.pin[aria-label="${l}"]`)?.getAttribute('aria-pressed') === 'false', label);
+    const saidUnpin = await pv2.evaluate(() => document.querySelector('#move-status').textContent);
+    assert.ok(saidUnpin.startsWith(`Unpinned ${name}; it is no longer a must-see`), saidUnpin);
+    await pp.close();
+    console.log(`must-see: static demo pin "${name}" -> "${saidPin}" -> unpin -> "${saidUnpin}"`);
+  }
+
   // A share link (`plan --share`: view.html#t=<token>): the view file hands the token to this page,
   // the host passes it on in the iframe's address and the view plans that trip instead of the
   // starter trip. The token is Lisbon, 4 days from 2027-05-10 for 3, food (backend/src/share.ts).
