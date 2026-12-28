@@ -61,12 +61,12 @@ try {
   const { tools } = await request('tools/list', {});
   const names = tools.map((t) => t.name).sort();
   console.log(`tools: ${names.join(', ')}`);
-  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_plan', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'phrasebook', 'plan_trip', 'rail_options', 'split_costs', 'starter_itineraries', 'suggest_trip', 'walking_tour']);
+  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_plan', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'phrasebook', 'plan_gaps', 'plan_trip', 'rail_options', 'split_costs', 'starter_itineraries', 'suggest_trip', 'walking_tour']);
   for (const name of ['plan_trip', 'explore_destinations', 'suggest_trip', 'compare_trips']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool._meta?.ui?.resourceUri, VIEW, `${name} must point at the view`);
   }
-  for (const name of ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_plan', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'nearby_sights', 'optimize_order', 'packing_list', 'phrasebook', 'plan_trip', 'rail_options', 'split_costs', 'starter_itineraries', 'suggest_trip', 'walking_tour']) {
+  for (const name of ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_plan', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'nearby_sights', 'optimize_order', 'packing_list', 'phrasebook', 'plan_gaps', 'plan_trip', 'rail_options', 'split_costs', 'starter_itineraries', 'suggest_trip', 'walking_tour']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool.inputSchema?.type, 'object');
     assert.equal(tool.annotations?.readOnlyHint, true, `${name} should be read-only`);
@@ -386,6 +386,26 @@ try {
   assert.equal(lateDay.isError, true, 'a day outside the trip should be a tool error');
   assert.match(lateDay.content[0].text, /^day 4 is not in this trip: it has 3 days/);
   console.log(`day_plan: Rome day 2 ${dayPlan.structuredContent.stops.length} sights with ${dayPlan.structuredContent.meals.length} meal slots; Florence Monday drops ${mondayFlorence.structuredContent.dropped.length} closed sights`);
+  const gaps = await request('tools/call', { name: 'plan_gaps', arguments: { destinations: ['Rome'], days: 3, startDate: '2027-05-03' } });
+  assert.ok(!gaps.isError, gaps.content?.[0]?.text);
+  assert.equal(gaps.structuredContent.kind, 'plan-gaps');
+  assert.equal(gaps.structuredContent.counts.total, 1);
+  assert.deepEqual(gaps.structuredContent.gaps.map((g) => g.code), ['unplanned-time']);
+  assert.equal(gaps.structuredContent.unplannedMinutes, 205);
+  assert.match(gaps.content[0].text, /^1 gap in 3 days — 1 day with gaps: 1 unplanned-time \(3 h 25 m\)\./);
+  const tokyoGaps = await request('tools/call', { name: 'plan_gaps', arguments: { destinations: ['Tokyo'], days: 3, startDate: '2027-05-03' } });
+  assert.ok(!tokyoGaps.isError, tokyoGaps.content?.[0]?.text);
+  assert.ok(tokyoGaps.structuredContent.gaps.some((g) => g.code === 'closed-sight' && g.sight === 'Tokyo National Museum'));
+  assert.ok(tokyoGaps.structuredContent.gaps.some((g) => g.code === 'unplanned-time' && g.day === 1 && g.minutes === 115));
+  assert.ok(tokyoGaps.structuredContent.gaps.some((g) => g.code === 'ends-early' && g.day === 1));
+  const cleanGaps = await request('tools/call', { name: 'plan_gaps', arguments: { destinations: ['Berlin'], days: 3, pace: 'packed', startDate: '2027-05-03' } });
+  assert.ok(!cleanGaps.isError, cleanGaps.content?.[0]?.text);
+  assert.equal(cleanGaps.structuredContent.counts.total, 0);
+  assert.match(cleanGaps.content[0].text, /^0 gaps in 3 days — the plan has no holes to fill\./);
+  const badGaps = await request('tools/call', { name: 'plan_gaps', arguments: { destinations: ['Atlantis'] } });
+  assert.equal(badGaps.isError, true, 'an unknown city should be a tool error for plan_gaps');
+  assert.match(badGaps.content[0].text, /^Not in the TripCanvas dataset yet: Atlantis\./);
+  console.log(`plan_gaps: Rome 3 days ${gaps.structuredContent.counts.total} gap (${gaps.structuredContent.unplannedMinutes} min unplanned); Tokyo 3 days ${tokyoGaps.structuredContent.counts.total} gaps; Berlin packed clean ${cleanGaps.structuredContent.counts.total === 0}`);
   const badPhrases = await request('tools/call', { name: 'phrasebook', arguments: { destination: 'Atlantis' } });
   assert.equal(badPhrases.isError, true, 'an unknown destination should be a tool error');
   console.log(`phrasebook: Kyoto, Japan ${phrases.structuredContent.languages[0].phrases.length} phrases; Thimphu, Bhutan no entry (${noPhrases.structuredContent.notCovered.join(', ')})`);
@@ -621,7 +641,7 @@ try {
     // The client opens its server stream in the background after the handshake: give it a moment.
     await new Promise((r) => setTimeout(r, 300));
     await client.close();
-    assert.equal(listed.tools.length, 23, 'the SDK client should list twenty-three tools');
+    assert.equal(listed.tools.length, 24, 'the SDK client should list twenty-four tools');
     assert.ok(!called.isError, 'the SDK client tool call failed');
     assert.deepEqual(errors, [], 'the SDK client reported errors');
     // fetch() silently drops a custom Host header, so the check goes through node:http.

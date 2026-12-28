@@ -6,6 +6,25 @@ First version.
 
 ### Server
 
+- `plan_gaps`: "where is the plan thin?" Takes the same arguments as `plan_trip`, plans the trip
+  with the same engine and lays each day out with `day_plan`'s clock (`timeDayDetailed` on the
+  plan's own sights: 09:00 start or when free after the arrival journey, the planner's noon lunch
+  hour, evening sights held to 18:00 and nightlife to 20:00, dinner before an evening sight or
+  from 18:00 after the last, the walk or transit leg between stops and a day trip's drive out and
+  back), and reports the holes a traveller would notice without adding any estimate of its own:
+  `unplanned-time` (a free stretch of at least 30 minutes inside a day taken by no sight, leg or
+  meal slot, with `start`, `end` and `minutes`; the lunch gap and dinner hour are planned meal
+  time), `no-sights` (a travel day or an open day), `no-meals` (no meal slot at all), `no-lunch`
+  (the meal gap: a day that starts before 13:30 and has no lunch slot because the last sight ends
+  before noon, every sight is reached before noon, or the noon stop is held to 18:00), `no-dinner`
+  (the last sight ends too late for a dinner hour before midnight), `ends-early` (the last sight
+  ends at least 30 minutes before the 18:00 evening hold, with `end` and `minutes`),
+  `closed-sight` (the same check and message as `check_trip`), `sight-unplaced` (a sight dropped
+  from a day past midnight) and `must-see-unplaced` (on no day). Gaps come in day order, then the
+  whole-trip ones; `structuredContent` is `{ kind: "plan-gaps", days, daysWithGaps,
+  unplannedMinutes, counts: { total, byCode }, gaps }` plus `dataQuality`, and the text starts
+  with the one-line summary and groups the gaps by day and a `Trip` heading. Read-only,
+  closed-world, text only, no view.
 - `starter_itineraries`: ready-made example trips a new user can start from. Lists the 9 named
   starter itineraries in `data/starter-itineraries.json` across all six regions — Classic Japan
   (8 days: Tokyo → Kyoto → Osaka), Vietnam north to south (10 days), Italy's big three (9 days),

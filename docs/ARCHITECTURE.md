@@ -62,6 +62,12 @@ checks live in `scripts/`. A fork that wants the engine as its own package can m
   `planTrip`), check a planned trip for problems (`checks.ts`: `planTrip`, then too-packed,
   early-start and late-end days, closed sights, empty days, travel-heavy days, duplicate sights,
   an unplaced must-see and an over-budget total, each a warning or info with a day or sight),
+  find the gaps in a plan (`gaps.ts`: `planTrip` and each day laid out with `dayplan.ts`'s clock
+  `timeDayDetailed`, then unplanned stretches of 30+ minutes between the day's own stops, legs
+  and meal slots, days with no sights or no meals, a missing lunch or dinner slot, a last sight
+  ending 30+ minutes before the 18:00 evening hold, sights dropped past midnight and
+  check_trip's closed sights and unplaced must-see, each with a code and message; no estimates of
+  its own),
   find the best order to visit a list of cities (`order.ts`: every pair costed with the planner's
   `buildLeg`, every permutation checked up to 8!, least total travel time with alphabetical ties,
   the saving over the order given), collect a themed shortlist of sights across cities
@@ -91,7 +97,7 @@ checks live in `scripts/`. A fork that wants the engine as its own package can m
   straight from the dataset, no I/O, no clock). `provenance.ts` holds the verified share and the
   data note that closes every text result (`dataQuality` in `structuredContent`). The engine
   takes the dataset as an argument, so tests can pass a synthetic city.
-- **`backend/src/server.ts`** registers twenty-three tools (four of them with the view attached: `plan_trip`, `explore_destinations`, `suggest_trip` and `compare_trips`), three prompts (`plan-a-trip`, `where-to-go`, `starter-trip`), and the
+- **`backend/src/server.ts`** registers twenty-four tools (four of them with the view attached: `plan_trip`, `explore_destinations`, `suggest_trip` and `compare_trips`), three prompts (`plan-a-trip`, `where-to-go`, `starter-trip`), and the
   `ui://tripcanvas/view.html` resource. Every result carries a plain-text summary as well, so hosts
   without MCP Apps still work. Text a caller typed is only ever quoted back cleaned and capped
   (`engine/echo.ts`: control and reordering characters removed, 40 characters, five items and "N

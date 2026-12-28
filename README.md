@@ -303,6 +303,16 @@ rest are estimates (see [About the data](#about-the-data)).
   `{ kind, ok, counts, issues }`, and `ok` is true when there are no warnings. Only what the dataset
   supports is checked: there are no opening hours beyond the closed weekdays, no ticket
   availability, no seasonal closures and no day-trip driving hours.
+- **Find the gaps in a plan.** Ask "where is the plan thin?" and `plan_gaps` plans the trip with
+  the same arguments as `plan_trip`, lays each day out with the same clock `day_plan` uses, and
+  reports the holes a traveller would notice: stretches of 30 minutes or more left unplanned
+  between the day's sights and meals (including the hours an evening sight or dinner held to
+  18:00 leaves free), days with no sights or no meals, a day with no lunch or no dinner slot,
+  days whose last sight ends before the 18:00 evening hold, a sight the planner could not place,
+  a must-see that fits on no day, and a sight closed on its scheduled weekday. Every time and
+  minute is read from the same plan and day layout, with no new estimates; the text groups the
+  gaps by day, and `structuredContent` is `{ kind, days, daysWithGaps, unplannedMinutes, counts,
+  gaps }`.
 - **Find the best order to visit cities.** Ask "what order should I visit Florence, Rome and
   Venice?" and `optimize_order` costs every pair of 2 to 8 cities with the planner's own leg
   builder (train, flight or drive, at the balanced tier) and checks every order (8! = 40,320 at
@@ -668,6 +678,7 @@ nothing changed, and what to ask the assistant instead ("re-plan with the Budget
 | `suggest_trip` | Where should I go? Ranks up to 5 destinations for a month (1-12 or a name) and optional `days` (1-21, default 7), total `budget` in USD, `travellers` (1-6, default 2), `region` (continent, area or country) and `interests`: score, best-month match, estimated mid-tier cost for the party, budget fit, top sights, one or two suggested cities and a reason | Globe with pins and destination cards, each with a Plan this trip button |
 | `fit_budget` | Can I do this trip for $X? Plans the trip at the balanced tier and compares the total for the whole party with a required `budgetUSD`: headroom when it fits, or the gap and up to 5 options that close it (budget tier, budget tier one day shorter, balanced tier one day shorter at a time, balanced tier without the priciest optional sights), each with its new total, whether it fits and the saving (takes the trip arguments of `plan_trip`) | Text only |
 | `check_trip` | Does this plan actually work? Plans the trip with the same arguments as `plan_trip` and checks it: `too-packed` (over 10 h of sightseeing, over 8 h at a relaxed pace), `early-start` (before 07:00) and `late-end` (after 22:00), `closed-sight` (closed on its scheduled weekday, with a start date), `empty-day`, `travel-heavy` (over 6 h of inter-city travel in a day), `duplicate-sight`, `must-see-unplaced` and `over-budget` (over `budgetUSD` when given), each with a severity (warning or info) and a message; `ok` is true with no warnings | Text only |
+| `plan_gaps` | Where is the plan thin? Plans the trip with the same arguments as `plan_trip` and lays each day out with `day_plan`'s clock, then reports the holes a traveller would notice: `unplanned-time` (30 minutes or more taken by no sight, leg or meal slot, with `start`, `end`, `minutes`), `no-sights`, `no-meals`, `no-lunch` (the meal gap), `no-dinner`, `ends-early` (last sight 30+ min before the 18:00 evening hold), `closed-sight`, `sight-unplaced` (dropped past midnight) and `must-see-unplaced`, each with a message; `days`, `daysWithGaps`, `unplannedMinutes` and `counts` by code | Text only |
 | `optimize_order` | What is the best order to visit these cities? Takes 2 to 8 cities (names or ids, resolved like `plan_trip`), optional `days` (default 7), `travellers` (1-6, default 2), `start` (a city from the list to start at), `roundTrip` (default false) and `pace`. Costs every pair with the planner's leg builder (train, flight or drive; balanced mid-tier cost), checks every order (8! = 40,320 at most) and returns the least-total-travel-time order, ties broken alphabetically, against the order given: both orders' hours and cost, the saving in hours and for the party in USD (per person too), and each leg's mode and hours; says so when the given order is already the best | Text only |
 | `budget_breakdown` | Where the money goes for a trip: the five budget categories with amount and % of the total (largest first), the total per person and per person per day, the per-city totals and the other two tiers (takes the same arguments as `plan_trip`, plus an optional `tier`) | Text only |
 | `split_costs` | Split a trip cost among travellers in integer cents: a `total` or a list of named `categories` (summed), `travellers` as names (list or text) or a count (numbered Traveller 1, Traveller 2, ...), optional custom weights `shares` (unlisted count as 1, weight 0 pays nothing) and optional `paidBy` (who paid how much; must add up to the total). Each traveller's share, paid and balance (owes, is owed or settled) plus the settle-up transfers (largest debtor to largest creditor first, at most one fewer than travellers with a balance); leftover cents go to the largest fractional remainders, ties to the earlier traveller | Text only |
@@ -1011,6 +1022,53 @@ lists the issues grouped by day and a `Trip` group for the whole-trip ones, then
 code, message, day?, sight? }] }`, with `ok` true when there are no warnings (`info` issues do not
 fail the plan). A clean trip returns `ok: true`, an empty `issues` list and `counts` all zero.
 Unknown cities and bad input are errors as for `plan_trip`. It has no view.
+`plan_gaps` answers "where is the plan thin?" It takes the same arguments as `plan_trip`, plans
+the trip with `planTrip` and lays each day out with the clock `day_plan` uses (`timeDayDetailed`:
+09:00 start or when free after the arrival journey, the planner's noon lunch hour, evening sights
+held to 18:00 and nightlife to 20:00, dinner before an evening sight or from 18:00 after the last,
+the walk or transit leg between stops and a day trip's drive out and back), on the plan's own
+sights. It then reports the holes a traveller would notice — every time and minute is read from
+those results, with no estimates added. Each gap has a `code`, a `message` naming the day and city
+(or the sight), and where they apply `day`, `start`, `end`, `minutes` and `sight`:
+
+- `unplanned-time`: a free stretch of at least 30 minutes inside a day, between the day's start
+  and the end of its last stop or meal slot, taken by no sight, leg or meal slot. Carries `start`
+  and `end` (HH:MM) and `minutes`; the message names what it comes after and before (for example
+  `Day 2 in Tokyo has 1 h 16 m unplanned, 15:44–17:00 (after Harajuku and Omotesando, before
+  dinner).`). The planner's lunch gap and dinner hour are planned meal time, not gaps; an evening
+  sight or dinner held to 18:00 (or a nightlife sight held to 20:00) leaves the stretch before it
+  unplanned.
+- `no-sights`: a day with no sights booked — a travel day (`Day 4 in Kyoto has no sights: travel
+  day from Tokyo.`) or an open day (`Day 9 in Abidjan has no sights booked.`).
+- `no-meals`: a day with no meal slots at all (an open day, or a day whose one long sight leaves
+  no room for a noon lunch hour or a dinner hour).
+- `no-lunch`: the meal gap — a day with sights that starts before lunchtime (13:30, when the
+  planner's noon rule is off) and has no lunch slot: the last sight ends before noon, every sight
+  is reached before noon, or the noon stop is a food or market stop held to 18:00 by the evening
+  rule.
+- `no-dinner`: a day with sights and no dinner slot (the last sight ends after 22:57, too late
+  for the planner's 1-hour dinner before midnight).
+- `ends-early`: the last sight ends at least 30 minutes before the planner's 18:00 evening hold
+  (`end` and `minutes`).
+- `closed-sight`: a sight usually closed on its scheduled weekday (the same check and message
+  `check_trip` gives; only when a `startDate` is given).
+- `sight-unplaced`: a sight the planner dropped from a day because it would run past midnight
+  (`day` and `sight`).
+- `must-see-unplaced`: a `mustSee` the planner could not place on any day (no `day`; listed
+  under `Trip`).
+
+`days` is the number of days in the plan, `daysWithGaps` how many have a gap, `unplannedMinutes`
+the sum of the `unplanned-time` gaps, and `counts` is `{ total, byCode }` with every code present
+(zero when none). Gaps come in day order, then the whole-trip ones; within a day in the fixed
+order above and in time order for unplanned stretches. The plain text starts with the one-line
+summary (`0 gaps in 3 days — the plan has no holes to fill.` or `5 gaps in 3 days — 3 days with
+gaps: 1 closed-sight, 3 unplanned-time (5 h 58 m), 1 ends-early.`), then lists the gaps under
+each day and a `Trip` group, then the data note. `structuredContent` is `{ kind: "plan-gaps",
+days, daysWithGaps, unplannedMinutes, counts, gaps }`. A plan with no holes returns zero counts,
+an empty `gaps` list and the line `No gaps found.` Unknown cities and bad input are errors as for
+`plan_trip`. It has no view. `check_trip` is about overload (too packed, too long a day, over
+budget); `plan_gaps` is about holes — where the two meet (an empty day, a closed sight, an
+unplaced must-see) they report the same fact.
 `optimize_order` answers "what is the best order to visit these cities?" It takes `cities` (2 to 8
 names or ids, as a list or text like "Florence, Rome and Venice", resolved like `plan_trip`),
 optional `days` (1 to 60, default 7, framing only), `travellers` (1 to 6, default 2, the party

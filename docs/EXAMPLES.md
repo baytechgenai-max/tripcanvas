@@ -1,6 +1,6 @@
 # What the text looks like
 
-These are real outputs from the built server, captured through MCP calls on 2026-12-03 (the map-format blocks of `export_trip` added on 2026-12-21, the CSV block added on 2026-12-24, the printable HTML page also reachable as `export_trip` with `format: "html"` since 2026-12-26, the `explore_destinations` block refreshed on 2026-12-21, when 20 cities were added and again when 14 more were and on 2026-12-22 when 15 more were, then 5 more, then when Thimphu's nightly fee was counted and 5 more were added, then when Moscow was added, then when Tehran, Isfahan and Baghdad were added, then when Lusaka, Harare and Maputo were added, then when San Juan and Managua were added, then when Luanda, Gaborone and Suva were added, then when Port Moresby, Apia and Antananarivo were added, then when Tegucigalpa, Yaoundé and Dili were added, then when Lomé, Malé and Castries were added, then when Cotonou, San Marino and Roseau were added, then when St. George's, Kingstown, Koror and South Tarawa were added, and the train block's last lines on 2026-12-21, when the train times were sourced; the `check_trip`, `optimize_order` and `collection` blocks added on 2026-12-26, the `rail_options`, `compare_destinations`, `walking_tour` and `split_costs` blocks added on 2026-12-26, the `phrasebook` blocks added on 2026-12-26, the `day_plan` blocks added on 2026-12-27, the `starter_itineraries` blocks added on 2026-12-28). They are
+These are real outputs from the built server, captured through MCP calls on 2026-12-03 (the map-format blocks of `export_trip` added on 2026-12-21, the CSV block added on 2026-12-24, the printable HTML page also reachable as `export_trip` with `format: "html"` since 2026-12-26, the `explore_destinations` block refreshed on 2026-12-21, when 20 cities were added and again when 14 more were and on 2026-12-22 when 15 more were, then 5 more, then when Thimphu's nightly fee was counted and 5 more were added, then when Moscow was added, then when Tehran, Isfahan and Baghdad were added, then when Lusaka, Harare and Maputo were added, then when San Juan and Managua were added, then when Luanda, Gaborone and Suva were added, then when Port Moresby, Apia and Antananarivo were added, then when Tegucigalpa, Yaoundé and Dili were added, then when Lomé, Malé and Castries were added, then when Cotonou, San Marino and Roseau were added, then when St. George's, Kingstown, Koror and South Tarawa were added, and the train block's last lines on 2026-12-21, when the train times were sourced; the `check_trip`, `optimize_order` and `collection` blocks added on 2026-12-26, the `rail_options`, `compare_destinations`, `walking_tour` and `split_costs` blocks added on 2026-12-26, the `phrasebook` blocks added on 2026-12-26, the `day_plan` blocks added on 2026-12-27, the `starter_itineraries` blocks added on 2026-12-28, the `plan_gaps` blocks added on 2026-12-28). They are
 what a host shows when it does no rendering at all; with MCP Apps the same data drives the globe and
 itinerary view. Costs and times are planning estimates, not live prices. Each text result ends with
 a one-line note saying so (2831 of 2843 sights and 145 of 145 train connections checked against a
@@ -713,3 +713,27 @@ TripCanvas starter itineraries (1 of 9, matching "japan-first-trip"):
 ```
 
 `query` is `{ id: "japan-first-trip" }`, `total` 9 and `count` 1. An `id` with filters that exclude it (or a `maxDays` or `region` no starter fits) returns an empty list with a `No starter itineraries match` message, not an error; an unknown `id`, `region` or out-of-range `maxDays` is a clear error.
+
+## `plan_gaps`: gaps in 3 days in Rome starting Monday 3 May 2027
+
+```
+1 gap in 3 days — 1 day with gaps: 1 unplanned-time (3 h 25 m).
+Day 3
+  unplanned-time: Day 3 in Rome has 3 h 25 m unplanned, 13:35–17:00 (after lunch, before dinner).
+```
+
+## `plan_gaps`: gaps in 3 days in Tokyo starting Monday 3 May 2027
+
+```
+5 gaps in 3 days — 3 days with gaps: 1 closed-sight, 3 unplanned-time (5 h 58 m), 1 ends-early.
+Day 1
+  closed-sight: Day 1 in Tokyo: Tokyo National Museum is usually closed on Mondays (Mon 2027-05-03).
+  unplanned-time: Day 1 in Tokyo has 1 h 55 m unplanned, 16:05–18:00 (after Tokyo National Museum, before dinner).
+  ends-early: Day 1 in Tokyo: the last sight, Tokyo National Museum, ends at 16:05, 1 h 55 m before the 18:00 evening hold.
+Day 2
+  unplanned-time: Day 2 in Tokyo has 1 h 16 m unplanned, 15:44–17:00 (after Harajuku and Omotesando, before dinner).
+Day 3
+  unplanned-time: Day 3 in Tokyo has 2 h 47 m unplanned, 16:13–19:00 (after Yanaka Old Town and Yanaka Ginza, before dinner).
+```
+
+The same gaps are in `structuredContent` (`kind: "plan-gaps"`, `days`, `daysWithGaps`, `unplannedMinutes`, `counts: { total, byCode }` and `gaps` as `{ code, message, day?, start?, end?, minutes?, sight? }`, plus `dataQuality`). `plan_gaps` takes the same arguments as `plan_trip`, plans the trip with `planTrip` and lays each day out with the clock `day_plan` uses (`timeDayDetailed` on the plan's own stops) — adding no estimates: every time and minute comes from that plan and day layout. Each gap has a code and a message naming the day and city (or the sight): `unplanned-time` (a free stretch of at least 30 minutes inside a day, between the day's start and the end of its last stop or meal slot, taken by no sight, leg or meal slot; `start`, `end` and `minutes`; the planner's lunch gap and dinner hour are planned meal time), `no-sights` (a travel day or an open day), `no-meals` (no meal slots at all), `no-lunch` (the meal gap: a day with sights that starts before 13:30 and has no lunch slot), `no-dinner` (the last sight ends too late for a dinner hour before midnight), `ends-early` (the last sight ends at least 30 minutes before the 18:00 evening hold; `end` and `minutes`), `closed-sight` (the same check and message as `check_trip`, only with a `startDate`), `sight-unplaced` (a sight dropped from a day because it would run past midnight) and `must-see-unplaced` (a `mustSee` the planner could not place on any day; no `day`, listed under `Trip`). Gaps come in day order then the whole-trip ones; the text starts with the one-line summary (`0 gaps in 3 days — the plan has no holes to fill.` for a plan with none, then `No gaps found.`) and groups the gaps by day and a `Trip` heading. Unknown cities and bad input are errors as for `plan_trip`.
