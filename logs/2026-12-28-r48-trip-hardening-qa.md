@@ -39,7 +39,9 @@ docs' claims against the tree; fix every real bug with a failing-first test.
 - **Prompts and resources**: unknown prompt and resource names, a missing required prompt argument,
   a non-text prompt argument, an unknown tool name.
 - **The static web demo** with the real in-page server: export a trip with a must-see, import it
-  back, compare the reopened trip with `plan_trip`, and a malformed file.
+  back on a **fresh page** (only the starter trip's chunk loaded, so a missing preload shows), a
+  hostile file, and the run repeated against the demo built before and after the fix. The fresh
+  page matters: on the main page earlier steps have loaded every chunk, which hides the bug.
 - **The view's pin toggle and must-see chip** with fresh Playwright runs in the scratch mirror
   (Classic / Timeline / Compact at 320/390/768/1100 px, light and dark; keyboard pin and unpin;
   axe-core; 390 px phone widths).
@@ -95,7 +97,12 @@ the answer.
    not retry (the retry loop only handles its own `NeedData`): the visitor got "internal error".
    Fixed: `import_trip` loads every chunk before the run, like `suggest_trip` (the request inside
    the file can name any city and any sight, so nothing narrower is safe). `scripts/web-demo-check.mjs`
-   gained the failing-first step described above.
+   gained the failing-first step: on the demo built before the fix it fails with
+   `TripCanvas hit an internal error on this request` (`isError: true`, line 535 of the check); on
+   the demo built after it passes (`import_trip: static demo reopened "3 days in Tokyo" with its
+   must-see; a malformed file refused`). The step opened its own page for this: run on the main
+   page (where earlier steps loaded every chunk) it passed even without the fix, which is how the
+   first attempt missed the bug.
 
 Nothing else broke: no other tool logged, threw, leaked control characters, echoed an unbounded
 answer or polluted `Object.prototype` in 1,726 hostile calls through the client (175 non-record
@@ -133,7 +140,28 @@ runs (including for prompts and resources).
 - `node --test scripts/test/docs-counts.test.mjs`: 10/10.
 - `node --test scripts/test/leaks.test.mjs`: 5/5.
 - `npm run web:build`: OK (`.web-demo`: host.js 831.6 kB raw, dataset-index.js 145.2 kB, 144
-  chunks 753.7 kB, view.html 354.0 kB).
+  chunks 753.7 kB, view.html 354.0 kB), rebuilt after the in-page server fix.
+- Browser checks (mirror of the worktree under
+  `~/.cache/vibe-r14/r48-trip-hardening-qa-mirror`, `scripts/` copied with the four launch lines set
+  to the cached Playwright Chromium 1259, each run under `lockf /tmp/headless-browser.lock`, nothing
+  in the repo changed for this; the machine-wide lock was held by another project's e2e sweep for
+  about 40 minutes, so the runs waited and retried):
+  - `e2e`: E2E OK — every earlier step, the `must-see` pin/unpin step (pin sends `mustSee`, the
+    chip appears, `#move-status` announces it, the model context names the sight and
+    `request.mustSee`; unpin sends `[]` and removes the chip), and Enter/Space pin and unpin with
+    focus kept on the toggle in all three layouts (the e2e asserts it per layout; only failures
+    print, and there were none).
+  - `layout`: LAYOUT OK — 320 overflow cases (72 with the reorder switch on, 44 px targets,
+    every `.pin`) + 4 auto-pick cases.
+  - `a11y`: A11Y OK — 80/80 ok lines, 0 violations: 74 axe scans (ten preview pages in three
+    layouts, trip/over with the reorder switch on, the placeholder; light and dark at 390 px) plus
+    6 forced-colours cases (3/3/3/3/3/1 chosen switches, 0 filled like the rest).
+  - `web:check`: `web demo OK` — 25 tools listed, every earlier step, the must-see step, and the
+    new `import_trip` step (reopened trip equals `plan_trip`, the must-see survives, a malformed
+    file refused); no outside requests, no CSP violations, no page errors; leak scan clean
+    (host.js 241.2 kB gzip of the 243 kB budget, dataset-index.js 29.4 of 30, view.html 104.4 of
+    115, index.html 4.3 of 6, first load 279.4 kB of the 282 kB ceiling); axe-core clean in light
+    and dark; phone at 390 px: every control at least 44 px, the globe canvas named with a role.
 
 ## Limits
 

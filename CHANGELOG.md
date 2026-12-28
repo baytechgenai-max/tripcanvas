@@ -831,14 +831,17 @@ First version.
 ### Tooling
 
 - The static web demo reopens saved trips (round 48 hardening QA): `scripts/web-demo-check.mjs`
-  gained an `import_trip` step (export a Tokyo trip with a must-see in the page, read it back,
-  compare the reopened trip with `plan_trip`'s `structuredContent`, and a malformed file refused)
-  and found a
-  demo-only bug of the same class as round 48's `mustSee`/`avoid` fix: the in-page server preloaded
-  chunks only for `plan_trip`/`export_trip`/`compare_trips` and requests with a top-level `mustSee`
-  or `avoid`, so a trip file whose request carries a must-see made the planner resolve sights
-  against unloaded stand-in cities and fail with a `TypeError` ("internal error"). `import_trip`
-  now loads every chunk first (`scripts/web-demo/in-page-server.ts`, like `suggest_trip`). The
+  gained an `import_trip` step — on a fresh page, export a Tokyo trip with a must-see, reopen it,
+  compare the reopened trip with `plan_trip`'s `structuredContent` and the request and summary
+  with the file's, and check a malformed file is refused — and found a demo-only bug of the same
+  class as round 48's `mustSee`/`avoid` fix: the in-page server preloaded chunks only for
+  `plan_trip`/`export_trip`/`compare_trips` and requests with a top-level `mustSee` or `avoid`, so
+  a trip file whose request carries a must-see made the planner resolve sights against unloaded
+  stand-in cities and fail with a `TypeError` ("TripCanvas hit an internal error"). The step
+  failed that way on the demo built before the fix (and passed when first placed on the main page,
+  where earlier steps had loaded every chunk: the committed step opens its own page), and passes
+  after it: `import_trip` now loads every chunk first (`scripts/web-demo/in-page-server.ts`, like
+  `suggest_trip`), which also covers a trip file naming cities or sights no argument reveals. The
   server-side fixes and the new fuzz test are in the Server section.
 - Round-47 merged-tree QA of `starter_itineraries`, the `starter-trip` prompt and `plan_gaps` (2026-12-28):
   no behaviour change and no new bug found; docs and STATUS only. README and
