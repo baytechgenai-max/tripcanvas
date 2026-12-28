@@ -561,7 +561,11 @@ First version.
   new `.stopctl` group. e2e: a
   `must-see` step (pin, chip, announcement, model context, unpin) and Enter / Space pin and
   unpin in the keyboard flow of all three layouts; `layout-check.mjs` measures every `.pin` at
-  44 px. `docs/UI.md`: "Pinning stops as must-see" and the contract updates.
+  44 px; the static web demo check (`scripts/web-demo-check.mjs`) pins and unpins through the
+  in-page server, which now loads every data chunk when a request carries `mustSee` or `avoid`
+  (the planner resolves sights across every city, and unloaded cities in the demo are stand-ins
+  without ids, so a must-see request used to fail there with an internal error; found by the new
+  pin step). `docs/UI.md`: "Pinning stops as must-see" and the contract updates.
 - Adversarial QA of the view (round 45), seven fixes with failing-first tests: Classic no longer
   throws on a trip with no cities (an empty, zero-day itinerary left the panel blank); `readModel`
   now names a bad `startDate` / `endDate` / `days[].date` (must be a real `YYYY-MM-DD` day) and a

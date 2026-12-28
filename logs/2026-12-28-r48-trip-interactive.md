@@ -61,6 +61,13 @@ unpin sights from the view, re-planned by the server like every other change.
   `[]` and removes the chip) and Enter / Space pin and unpin in the keyboard flow of all three
   layouts (focus stays on the toggle, pressed flips, `#move-status` announces both). Also in the
   static web demo check (`scripts/web-demo-check.mjs`): pin and unpin through the in-page server.
+- `scripts/web-demo/in-page-server.ts`: a request that carries a non-empty `mustSee` or `avoid`
+  (`plan_trip`, `export_trip`, `compare_trips`, ...) now loads every data chunk before running
+  (`looksUpSights()`), as `suggest_trip` already did. Found by the new web-demo pin step: the
+  planner's sight resolution reads every city's sights, and in the static demo an unloaded city
+  is a stand-in whose sights have no id, so `plan_trip` with `mustSee` failed there with a
+  TypeError ("internal error") — a pre-existing bug in the demo, first reached from the view
+  by the pin toggle.
 - `scripts/layout-check.mjs`: measures `.pin` at 44 × 44 px with the reorder movers.
 - Docs: `docs/UI.md` ("Pinning stops as must-see", the `replan(patch, done?)` contract, the stop
   controls and removed-pinned behaviour, the refused ask, the shared components list, the QA
