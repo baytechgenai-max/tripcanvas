@@ -109,6 +109,8 @@ async function withLogs<T>(f: (logged: string[]) => Promise<T>): Promise<T> {
 const repeat = (ch: string, n: number): string => ch.repeat(n);
 const nestArrays = (depth: number, inner = '1'): string => `${repeat('[', depth)}${inner}${repeat(']', depth)}`;
 const nestObjects = (depth: number): string => `${repeat('{"a":', depth)}1${repeat('}', depth)}`;
+/** Deep enough to be over TRIP_FILE_MAX_DEPTH (16), shallow enough for JSON.stringify on Windows (smaller stack than macOS/Linux). */
+const SIGNED_DEEP = 64;
 
 /** A valid trip file exported through the tool, as text and as an object. */
 async function validTripFile(client: Client): Promise<{ text: string; file: TripFile }> {
@@ -593,12 +595,12 @@ test('import_trip: hostile trip files come back as PlanError results, including 
     req('unknown key', (r) => { r.extra = 1; });
     req('proto key', (r) => { Object.defineProperty(r, '__proto__', { value: 1, enumerable: true, configurable: true, writable: true }); });
     req('constructor key', (r) => { Object.defineProperty(r, 'constructor', { value: 1, enumerable: true, configurable: true, writable: true }); });
-    req('destinations deep', (r) => { r.destinations = JSON.parse(nestArrays(3000)); });
-    req('interests deep', (r) => { r.interests = JSON.parse(nestArrays(3000)); });
-    req('order deep', (r) => { r.order = JSON.parse(nestArrays(3000)); });
-    signed('request nested deep object', (f) => { (f as unknown as { request: unknown }).request = JSON.parse(nestObjects(3000)); });
-    signed('request deep inside', (f) => { (f.request as unknown as Record<string, unknown>).interests = JSON.parse(nestArrays(3000)); });
-    signed('summary deep inside', (f) => { (f.summary as unknown as Record<string, unknown>).cities = JSON.parse(nestArrays(3000)); });
+    req('destinations deep', (r) => { r.destinations = JSON.parse(nestArrays(SIGNED_DEEP)); });
+    req('interests deep', (r) => { r.interests = JSON.parse(nestArrays(SIGNED_DEEP)); });
+    req('order deep', (r) => { r.order = JSON.parse(nestArrays(SIGNED_DEEP)); });
+    signed('request nested deep object', (f) => { (f as unknown as { request: unknown }).request = JSON.parse(nestObjects(SIGNED_DEEP)); });
+    signed('request deep inside', (f) => { (f.request as unknown as Record<string, unknown>).interests = JSON.parse(nestArrays(SIGNED_DEEP)); });
+    signed('summary deep inside', (f) => { (f.summary as unknown as Record<string, unknown>).cities = JSON.parse(nestArrays(SIGNED_DEEP)); });
 
     // Summary values out of range or inconsistent, re-signed.
     const sum = (label: string, fn: (s: Record<string, unknown>) => void): void => signed(`summary ${label}`, (f) => fn(f.summary as unknown as Record<string, unknown>));
@@ -667,10 +669,10 @@ test('import_trip: hostile trip files come back as PlanError results, including 
 
     // Deep nesting is refused by name (a PlanError), never a stack overflow, at the engine and the tool.
     for (const [where, f] of [
-      ['request.destinations', { ...file, request: { ...file.request, destinations: JSON.parse(nestArrays(3000)) } }],
-      ['request.interests', { ...file, request: { ...file.request, interests: JSON.parse(nestArrays(3000)) } }],
-      ['request', { ...file, request: JSON.parse(nestObjects(3000)) }],
-      ['summary.cities', { ...file, summary: { ...file.summary, cities: JSON.parse(nestArrays(3000)) } }],
+      ['request.destinations', { ...file, request: { ...file.request, destinations: JSON.parse(nestArrays(SIGNED_DEEP)) } }],
+      ['request.interests', { ...file, request: { ...file.request, interests: JSON.parse(nestArrays(SIGNED_DEEP)) } }],
+      ['request', { ...file, request: JSON.parse(nestObjects(SIGNED_DEEP)) }],
+      ['summary.cities', { ...file, summary: { ...file.summary, cities: JSON.parse(nestArrays(SIGNED_DEEP)) } }],
     ] as Array<[string, { format: unknown; version: unknown; request: unknown; summary: unknown }]>) {
       const text = resigned(f);
       assert.throws(() => importTripFile(text), (e: unknown) => e instanceof PlanError && /nested too deeply/i.test((e as Error).message), where);
