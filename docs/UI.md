@@ -256,7 +256,7 @@ because the focused switch carries the change and reorder moves have their own `
 line. The shell (`main.ts`) owns every live region — toast, globe pick, move, result and the
 placeholder caption; a layout draws none, so one event is never announced twice. The round-39
 tools `rail_options`, `walking_tour`, `split_costs`, `phrasebook` and `compare_destinations`, and
-round 47's `starter_itineraries`, are text only (no `_meta.ui`, so no view opens for them); should a host pass one of their results to
+round 47's `starter_itineraries` and `plan_gaps`, are text only (no `_meta.ui`, so no view opens for them); should a host pass one of their results to
 an open view, `readModel` turns it away (its `kind` is not a view model, or it has none), the view
 on screen stays and nothing is announced.
 

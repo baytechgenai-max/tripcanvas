@@ -13,6 +13,7 @@ what the user changed back to the model.
   - `suggest.ts` `suggest_trip`: where to go for a month and constraints (month fit, budget, region, interests).
   - `fit.ts` `fit_budget`: can this trip be done for a target budget, and what changes close the gap.
   - `checks.ts` `check_trip`: does the planned trip work (too-packed, early/late days, closed sights, empty days, long travel days, duplicate sights, unplaced must-see, over budget).
+  - `gaps.ts` `plan_gaps`: where the plan has holes (unplanned stretches of 30+ minutes in a day, no sights or no meals, no lunch or no dinner slot, days ending before the 18:00 evening hold, sights dropped past midnight, closed sights and unplaced must-see).
   - `order.ts` `optimize_order`: best order to visit 2 to 8 cities (exact search with `buildLeg`, least travel time, alphabetical ties).
   - `export.ts` Markdown, iCalendar, CSV and printable HTML output; `maps.ts` KML, GPX and GeoJSON (golden files in `backend/test/golden/`, refresh with `UPDATE_GOLDEN=1`).
   - `collection.ts` `collection`: a themed shortlist of sights across cities by category, interest and free entry.

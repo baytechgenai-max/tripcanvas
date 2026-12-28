@@ -42,6 +42,8 @@ const examples = [
   { name: 'split_costs', arguments: { total: 100, travellers: ['Ana', 'Ben', 'Cy'], paidBy: { Ana: 100 } }, lines: 8 },
   { name: 'phrasebook', arguments: { destination: 'Kyoto' }, lines: 16 },
   { name: 'phrasebook', arguments: { destination: 'Thimphu' }, lines: 3 },
+  { name: 'plan_gaps', arguments: { destinations: ['Rome'], days: 3, startDate: '2027-05-03' }, lines: 3 },
+  { name: 'plan_gaps', arguments: { destinations: ['Tokyo'], days: 3, startDate: '2027-05-03' }, lines: 9 },
   { name: 'starter_itineraries', arguments: {}, lines: 10 },
   { name: 'starter_itineraries', arguments: { id: 'japan-first-trip' }, lines: 5 },
 ];
