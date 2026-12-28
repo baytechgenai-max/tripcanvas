@@ -231,7 +231,7 @@ test('tool: export_trip format=html lists the format and returns the page in tex
   try {
     const tool = (await client.listTools()).tools.find((t) => t.name === 'export_trip')!;
     const props = tool.inputSchema.properties as Record<string, { enum?: string[]; description?: string }>;
-    assert.deepEqual(props.format?.enum, ['markdown', 'ics', 'kml', 'gpx', 'geojson', 'csv', 'html']);
+    assert.deepEqual(props.format?.enum, ['markdown', 'ics', 'kml', 'gpx', 'geojson', 'csv', 'html', 'json']);
     assert.match(props.format?.description ?? '', /html for a self-contained printable page/);
     assert.match(tool.description ?? '', /printable HTML page/);
     const res = (await client.callTool({

@@ -50,6 +50,7 @@
 // Refreshed for round 40: only the day_plan tool joined the tools list; no recorded answer changed.
 // Refreshed for round 47: only the plan_gaps tool joined the tools list; no recorded answer changed.
 // Refreshed for round 47: only the starter_itineraries tool and the starter-trip prompt joined the tools and prompts lists; no recorded answer changed.
+// Refreshed for round 48: only the import_trip tool joined the tools list and the export_trip description and format enum gained its json format; no recorded answer changed.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

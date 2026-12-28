@@ -213,3 +213,40 @@ test('README, backend/README, CHANGELOG and docs/EXAMPLES quote the current star
   assert.match(read('CHANGELOG.md'), new RegExp(`Lists the ${s.count} named\\s+starter itineraries in \`data/starter-itineraries\\.json\` across all six regions`), 'CHANGELOG');
   assert.match(read('docs/EXAMPLES.md'), new RegExp(`TripCanvas starter itineraries \\(${s.count}\\):`), 'docs/EXAMPLES block');
 });
+
+/** Tools and prompts as backend/src/server.ts registers them (4 registerAppTool + 21 registerTool = 25; 3 prompts). */
+function surfaceCounts() {
+  const src = read('backend/src/server.ts');
+  const tools = [...src.matchAll(/register(?:App)?Tool\(\s*(?:server,\s*)?'([a-z_]+)'/g)].map((m) => m[1]);
+  const prompts = [...src.matchAll(/server\.registerPrompt\(\s*'([a-z-]+)'/g)].map((m) => m[1]);
+  return { tools: tools.sort(), prompts: prompts.sort() };
+}
+
+test('README, backend/README, docs/ARCHITECTURE, STATUS and the scripts list every registered tool and prompt', () => {
+  // Round 47 left 24 tools in the docs; round 48's import_trip makes 25 (3 prompts). Every list a
+  // client or reader sees must name them all, so a new tool cannot be registered and left out.
+  const { tools, prompts } = surfaceCounts();
+  assert.equal(tools.length, 25, `25 tools registered in server.ts, found ${tools.join(', ')}`);
+  assert.deepEqual(prompts, ['plan-a-trip', 'starter-trip', 'where-to-go'], '3 prompts registered in server.ts');
+  const readme = read('README.md');
+  const back = read('backend/README.md');
+  for (const name of tools) {
+    assert.ok(readme.includes(`| \`${name}\` |`), `README tools table has a row for ${name}`);
+    assert.ok(back.includes(`| \`${name}\` |`), `backend/README tools table has a row for ${name}`);
+  }
+  assert.match(back, /twenty-five tools/, 'backend/README intro quotes 25 tools');
+  assert.match(read('docs/ARCHITECTURE.md'), /registers twenty-five tools/, 'docs/ARCHITECTURE quotes 25 tools');
+  assert.match(read('docs/ARCHITECTURE.md'), /three prompts \(\`plan-a-trip\`, \`where-to-go\`, \`starter-trip\`\)/, 'docs/ARCHITECTURE quotes the 3 prompts');
+  const status = read('STATUS.md');
+  assert.match(status, /\*\*MCP surface:\*\* twenty-five tools/, 'STATUS MCP surface quotes 25 tools');
+  for (const name of tools) assert.ok(status.includes(`\`${name}\``), `STATUS MCP surface names ${name}`);
+  const quickstart = read('scripts/quickstart-check.mjs');
+  const smoke = read('scripts/smoke.mjs');
+  const web = read('scripts/web-demo-check.mjs');
+  for (const name of tools) {
+    assert.ok(quickstart.includes(`"${name}"`), `quickstart-check lists ${name}`);
+    assert.ok(smoke.includes(`'${name}'`), `smoke lists ${name}`);
+    assert.ok(web.includes(`'${name}'`), `web-demo-check lists ${name}`);
+  }
+  assert.match(smoke, /assert\.equal\(listed\.tools\.length, 25,/, 'smoke SDK client expects 25 tools');
+});

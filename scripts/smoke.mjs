@@ -61,12 +61,12 @@ try {
   const { tools } = await request('tools/list', {});
   const names = tools.map((t) => t.name).sort();
   console.log(`tools: ${names.join(', ')}`);
-  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_plan', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'phrasebook', 'plan_gaps', 'plan_trip', 'rail_options', 'split_costs', 'starter_itineraries', 'suggest_trip', 'walking_tour']);
+  assert.deepEqual(names, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_plan', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'import_trip', 'nearby_sights', 'optimize_order', 'packing_list', 'phrasebook', 'plan_gaps', 'plan_trip', 'rail_options', 'split_costs', 'starter_itineraries', 'suggest_trip', 'walking_tour']);
   for (const name of ['plan_trip', 'explore_destinations', 'suggest_trip', 'compare_trips']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool._meta?.ui?.resourceUri, VIEW, `${name} must point at the view`);
   }
-  for (const name of ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_plan', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'nearby_sights', 'optimize_order', 'packing_list', 'phrasebook', 'plan_gaps', 'plan_trip', 'rail_options', 'split_costs', 'starter_itineraries', 'suggest_trip', 'walking_tour']) {
+  for (const name of ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_plan', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'import_trip', 'nearby_sights', 'optimize_order', 'packing_list', 'phrasebook', 'plan_gaps', 'plan_trip', 'rail_options', 'split_costs', 'starter_itineraries', 'suggest_trip', 'walking_tour']) {
     const tool = tools.find((t) => t.name === name);
     assert.equal(tool.inputSchema?.type, 'object');
     assert.equal(tool.annotations?.readOnlyHint, true, `${name} should be read-only`);
@@ -518,7 +518,7 @@ try {
 
   // The map formats: right file name and MIME type, a start date not needed, coordinates as lon,lat.
   const exportTool = tools.find((t) => t.name === 'export_trip');
-  assert.deepEqual(exportTool.inputSchema.properties.format.enum, ['markdown', 'ics', 'kml', 'gpx', 'geojson', 'csv', 'html']);
+  assert.deepEqual(exportTool.inputSchema.properties.format.enum, ['markdown', 'ics', 'kml', 'gpx', 'geojson', 'csv', 'html', 'json']);
   const maps = {};
   for (const [format, mime, ext] of [
     ['kml', 'application/vnd.google-earth.kml+xml', '.kml'],
@@ -571,6 +571,43 @@ try {
   assert.equal((page.match(/<section class="day"/g) ?? []).length, 4, 'one section per day');
   assert.ok(page.includes('Senso-ji') || page.includes('Fushimi Inari'), 'a known sight on the page');
   console.log(`export_trip html: ${html.structuredContent.filename}, ${page.length} chars, 4 days`);
+
+  // JSON trip file: versioned, deterministic, and import_trip re-plans the same trip through plan_trip.
+  const jsonArgs = { destinations: ['Tokyo', 'Kyoto'], days: 4, startDate: '2027-04-05', format: 'json' };
+  const jf = await request('tools/call', { name: 'export_trip', arguments: jsonArgs });
+  assert.ok(!jf.isError, jf.content?.[0]?.text);
+  assert.equal(jf.structuredContent.mimeType, 'application/json');
+  assert.ok(jf.structuredContent.filename.endsWith('.json'), jf.structuredContent.filename);
+  assert.equal(jf.content[0].text, jf.structuredContent.text);
+  const jfFile = JSON.parse(jf.structuredContent.text);
+  assert.deepEqual(Object.keys(jfFile), ['format', 'version', 'request', 'summary', 'checksum']);
+  assert.equal(jfFile.format, 'tripcanvas-trip');
+  assert.equal(jfFile.version, 1);
+  assert.deepEqual(jfFile.request, { destinations: ['Tokyo', 'Kyoto'], days: 4, startDate: '2027-04-05' });
+  assert.match(jfFile.checksum, /^sha256:[0-9a-f]{64}$/);
+  assert.equal(jfFile.summary.totalDays, 4);
+  assert.equal(jfFile.summary.startDate, '2027-04-05');
+  assert.deepEqual(jfFile.summary.cities.map((c) => c.id), ['tokyo', 'kyoto']);
+  const jfAgain = await request('tools/call', { name: 'export_trip', arguments: jsonArgs });
+  assert.equal(jfAgain.content[0].text, jf.structuredContent.text, 'export_trip json is deterministic');
+  const plan4 = await request('tools/call', { name: 'plan_trip', arguments: { destinations: ['Tokyo', 'Kyoto'], days: 4, startDate: '2027-04-05' } });
+  const imported = await request('tools/call', { name: 'import_trip', arguments: { file: jf.structuredContent.text } });
+  assert.ok(!imported.isError, imported.content?.[0]?.text);
+  const { imported: importedMeta, ...importedTrip } = imported.structuredContent;
+  assert.deepEqual(importedTrip, plan4.structuredContent, 'import_trip returns the plan_trip trip exactly');
+  assert.equal(importedMeta.format, 'tripcanvas-trip');
+  assert.equal(importedMeta.version, 1);
+  assert.equal(importedMeta.checksum, jfFile.checksum);
+  assert.deepEqual(importedMeta.request, jfFile.request);
+  assert.ok(imported.content[0].text.startsWith('Imported TripCanvas trip file (tripcanvas-trip v1, checksum verified, '));
+  assert.ok(imported.content[0].text.endsWith(plan4.content[0].text), 'import text ends with the plan_trip summary');
+  const tampered = await request('tools/call', { name: 'import_trip', arguments: { file: jf.structuredContent.text.replace('"days": 4', '"days": 5') } });
+  assert.equal(tampered.isError, true, 'a tampered trip file should be a tool error');
+  assert.match(tampered.content[0].text, /^Checksum mismatch/);
+  const notTrip = await request('tools/call', { name: 'import_trip', arguments: { file: 'not a trip file' } });
+  assert.equal(notTrip.isError, true);
+  assert.match(notTrip.content[0].text, /^The trip file is not valid JSON/);
+  console.log(`export_trip json -> import_trip: ${jf.structuredContent.filename}, ${jf.structuredContent.text.length} chars, checksum ${jfFile.checksum.slice(0, 15)}..., imported ${importedMeta.bytes} bytes`);
 
   const starters = await request('tools/call', { name: 'starter_itineraries', arguments: {} });
   assert.ok(!starters.isError, starters.content?.[0]?.text);
@@ -641,7 +678,7 @@ try {
     // The client opens its server stream in the background after the handshake: give it a moment.
     await new Promise((r) => setTimeout(r, 300));
     await client.close();
-    assert.equal(listed.tools.length, 24, 'the SDK client should list twenty-four tools');
+    assert.equal(listed.tools.length, 25, 'the SDK client should list twenty-five tools');
     assert.ok(!called.isError, 'the SDK client tool call failed');
     assert.deepEqual(errors, [], 'the SDK client reported errors');
     // fetch() silently drops a custom Host header, so the check goes through node:http.

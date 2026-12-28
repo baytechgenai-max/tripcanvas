@@ -295,6 +295,92 @@ day,date,city,country,start time,end time,sight id,sight name,category,mustSee
 A trip with no stops cannot be exported as CSV and says so (`This trip has no stops to export as
 CSV.`).
 
+## `export_trip` format `json`: a portable trip file, and `import_trip` reopening it
+
+JSON (`application/json`, `.json`): a versioned trip file (`format: "tripcanvas-trip"`, `version: 1`)
+that `import_trip` reads back and plans again, so a saved trip reopens exactly. It needs no start
+date (the summary simply has none). The whole file for the same two days in Kyoto
+(`export_trip` with `format: "json"` for `{ destinations: ["Kyoto"], days: 2, startDate:
+"2027-04-12" }`, 843 bytes, two-space indentation, a final newline):
+
+```json
+{
+  "format": "tripcanvas-trip",
+  "version": 1,
+  "request": {
+    "destinations": [
+      "Kyoto"
+    ],
+    "days": 2,
+    "startDate": "2027-04-12"
+  },
+  "summary": {
+    "title": "2 days in Kyoto",
+    "totalDays": 2,
+    "travelers": 2,
+    "pace": "balanced",
+    "budgetTier": "mid",
+    "startDate": "2027-04-12",
+    "endDate": "2027-04-13",
+    "totalCostUSD": 570,
+    "cities": [
+      {
+        "id": "kyoto",
+        "name": "Kyoto",
+        "country": "Japan",
+        "days": 2
+      }
+    ],
+    "days": [
+      {
+        "day": 1,
+        "date": "2027-04-12",
+        "city": "Kyoto",
+        "stops": 4
+      },
+      {
+        "day": 2,
+        "date": "2027-04-13",
+        "city": "Kyoto",
+        "stops": 4
+      }
+    ]
+  },
+  "checksum": "sha256:6becc13e31c6562b74e5e185c53097be7eeeffdf10b0713f403f69fec52761e3"
+}
+```
+
+`request` is the `plan_trip` arguments that produced the trip (here `destinations`, `days` and
+`startDate`; with live exchange rates the optional `currency` is kept too), in the schema's own key
+order, so `import_trip` can plan the same trip again. `summary` is the resolved plan: title,
+length, party, pace, budget tier, dates, total cost, the cities with their days, and each day with
+its date, city and stop count. `checksum` is `sha256:` and the digest of the canonical JSON (object
+keys sorted at every depth, no whitespace) of `format`, `version`, `request` and `summary`, so the
+same trip and request always give the same bytes and a reformatted copy still verifies. There is no
+clock, randomness or network in it. A currency passed to `export_trip` on a live server is carried
+in `request`; it never changes the plan.
+
+`import_trip` takes `{ "file": "<the whole file as text>" }`, checks the file strictly (at most
+131072 UTF-8 bytes, only the known keys at every level, every value of the right type and in range
+for the `plan_trip` arguments, a consistent summary, the checksum, then the planner's own rules) and
+plans it again through the same engine as `plan_trip`. It returns the same `structuredContent` as
+`plan_trip` plus `imported` (`format`, `version`, `checksum`, `bytes`, `request`, `summary`), and its
+text is one line saying what it read followed by `plan_trip`'s own summary. For the file above:
+
+```text
+Imported TripCanvas trip file (tripcanvas-trip v1, checksum verified, 843 bytes): 2 days in Kyoto.
+2 days in Kyoto for 2 (balanced pace, mid budget).
+Estimated total: $570, about $143 per person per day.
+Day 1 - Kyoto: Fushimi, Higashiyama & more. 09:00 Fushimi Inari Taisha; 11:50 Kiyomizu-dera; 13:40 Nishiki Market; 18:00 Gion District
+```
+
+and the rest is identical to `plan_trip` for the same arguments, down to the trip `id`, warnings and
+left-out items. Bad files are a plain error result, never a crash: not JSON (`The trip file is not
+valid JSON.`), another format or version, a missing or unknown field, a value out of range, an
+unknown city or sight (`Not in the TripCanvas dataset yet: Atlantis.`), a file over the size limit,
+or a changed value (`Checksum mismatch: the file was changed or damaged after it was exported
+(expected sha256:..., found sha256:...).`).
+
 ## `get_destination`: Kyoto (first lines)
 
 ```
