@@ -28,6 +28,35 @@ First version.
   byte-identical on disk and through the tools; no file written, the destination table
   unchanged, a second import identical). One existing boundary-values test now sets a summary
   that matches its boundary request.
+- Security hardening of the exporters, the CLI's file writes and the setup parsers (round 49). The
+  eight `export_trip` formats were driven with a hostile trip (tags, quotes, a Markdown link, a
+  CDATA end, NUL, bidi in every field, and non-numeric day numbers), CSV formula cells, hostile
+  calendar dates and ids, prototype keys in trip files, share tokens and planner arguments, the
+  CLI/setup/`app-check` file writes, and the engine's and setup parsers' timings; seven real gaps
+  found and fixed, each pinned by a failing-first test. (1) The Markdown export escaped only the
+  warnings: the title, city, day, note, sight fields, travel lines and tips went out raw, so a
+  field carrying `<script>` or `[x](javascript:...)` became live Markdown HTML; every field is
+  escaped now (`mdLine`/`mdBlock`: control and reordering marks dropped, marks backslash-escaped;
+  `backend/test/golden/trip.md` refreshed for the one fixture sight named `<fado>`). (2) CSV cells
+  starting with `=`, `+`, `-`, `@`, a tab or a CR are read as spreadsheet formulas; `csvField`
+  prefixes those with an apostrophe before RFC 4180 quoting (no plain trip value starts with one).
+  (3) The iCalendar export took dates and the trip id on trust: a bad day date threw a `RangeError`
+  from `addDays`, a hostile start date or trip id added its own lines to the file; dates must now
+  be real YYYY-MM-DD (an unusable day date falls back to the start date; `export_trip` refuses a
+  calendar without one) and the UID id is cut to one token. (4) The HTML and GPX exports wrote the
+  day number and other numbers raw (`id="day-…"`, `<number>`), and a non-numeric day got no KML
+  colour; they are escaped now. `backend/test/exporters-hardening.test.ts` (4 tests) pins these.
+  (5) `plan --ics/--csv/--html` wrote with `writeFileSync`, which follows a symbolic link, so a
+  link planted at the output name redirected the write; it now refuses a symlink (and any
+  non-regular file) and its "cannot write" message carries a plain reason, no absolute local
+  path. (6) `setup --write`'s `<file>.tripcanvas-<pid>.tmp` was created with `writeFileSync` and
+  renamed over the config, so a link planted at that name sent the config to its target and was
+  renamed into place; the temp file is created new (`O_EXCL`, counter on a leftover).
+  (7) `setup-yaml.ts` counted line numbers by slicing and splitting the whole text on every line
+  and searched the line list per entry: a 180 kB config took 22.4 s of CPU; line numbers and
+  positions now come from the single scan (linear). Probes that found nothing: prototype keys
+  (refused or ignored, `Object.prototype` untouched), JSON/TOML/YAML timings, max-size exports and
+  `import_trip`, and MCP error results (no paths or stacks).
 - Hardening QA of every tool handler (round 48): all 25 tools driven through a real MCP client
   with garbage arguments — non-record values, wrong types, unknown and prototype keys, oversized
   strings and arrays, deeply nested JSON, bad dates and enums, control and bidi characters — and
@@ -875,6 +904,9 @@ First version.
     trip up, then the exported file reopens, the view renders the 3-day itinerary and the globe
     with the Must-see chip, and the model panel shows the `Imported TripCanvas trip file …`
     line — still with no outside requests, no CSP violations and no page errors.
+- `mcp-app-check --output` refuses a symbolic link (or anything that is not a regular file) at the
+  report path, which `writeFileSync` would follow (round 49; `writeOutputFile` in
+  `scripts/app-check.mjs`, one script test).
 - The static web demo reopens saved trips (round 48 hardening QA): `scripts/web-demo-check.mjs`
   gained an `import_trip` step — on a fresh page, export a Tokyo trip with a must-see, reopen it,
   compare the reopened trip with `plan_trip`'s `structuredContent` and the request and summary

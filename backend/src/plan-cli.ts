@@ -4,7 +4,7 @@
 // spreadsheet (`--csv <file>`, one row per stop) or the printable HTML page (`--html <file>`), and
 // print a share link (`--share`) that reopens the same trip in the view; `--from-share <token>`
 // plans from such a link instead of flags. The terminal is wired in index.ts; tests pass their own io.
-import { writeFileSync } from 'node:fs';
+import { closeSync, constants, lstatSync, openSync, writeSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { exportTrip, tripToHtml, tripToMarkdown } from './engine/export.js';
 import { MAX_DAYS, PlanError, planTrip, type PlanInput } from './engine/planner.js';
@@ -100,6 +100,62 @@ const VALUE_FLAGS = new Set([
 ]);
 
 class UsageError extends Error {}
+
+/**
+ * Writes a file at the path the user gave, without following symbolic links and without writing
+ * to anything that is not a regular file. `writeFileSync` follows a link, so in a shared or
+ * downloaded folder a planted `out.ics -> ~/.zshrc` redirected the write to its target; here the
+ * link is refused instead. The open also passes O_NOFOLLOW where the platform has it, so a link
+ * swapped in after the check fails too. An existing regular file is still overwritten in place.
+ */
+function writeFileSafely(path: string, text: string): void {
+  let stat: ReturnType<typeof lstatSync> | undefined;
+  try {
+    stat = lstatSync(path);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+  }
+  // lstat sees a dangling link too (the link itself), so a missing path is really missing.
+  if (stat) {
+    if (stat.isSymbolicLink()) throw new Error('ELOOP: refusing to write through a symbolic link');
+    if (stat.isDirectory()) throw new Error('EISDIR: it is a directory');
+    if (!stat.isFile()) throw new Error('EINVAL: refusing to write to something that is not a regular file');
+  }
+  const nofollow = typeof constants.O_NOFOLLOW === 'number' ? constants.O_NOFOLLOW : 0;
+  const fd = openSync(path, constants.O_WRONLY | constants.O_CREAT | constants.O_TRUNC | nofollow, 0o666);
+  try {
+    const buf = Buffer.from(text, 'utf8');
+    let off = 0;
+    while (off < buf.length) off += writeSync(fd, buf, off, buf.length - off);
+  } finally {
+    closeSync(fd);
+  }
+}
+
+/**
+ * Why a write failed, in plain words: Node's own message ends with the absolute path it tried
+ * (`ENOENT: no such file or directory, open '/some/abs/path/trip.ics'`), which the CLI printed. The
+ * caller already names the file the user typed; this adds the reason and no local path.
+ */
+function writeErrorReason(error: unknown): string {
+  const code = error && typeof (error as NodeJS.ErrnoException).code === 'string' ? (error as NodeJS.ErrnoException).code! : '';
+  const words: Record<string, string> = {
+    ENOENT: 'no such file or directory',
+    EACCES: 'permission denied',
+    EPERM: 'operation not permitted',
+    EISDIR: 'it is a directory',
+    ENOTDIR: 'a parent is not a directory',
+    ENOSPC: 'no space left on device',
+    EROFS: 'read-only file system',
+    ELOOP: 'refusing to write through a symbolic link',
+    ENAMETOOLONG: 'the path is too long',
+    EINVAL: 'refusing to write to something that is not a regular file',
+    EEXIST: 'file exists',
+  };
+  if (code && Object.hasOwn(words, code)) return `${code}: ${words[code]}`;
+  if (error instanceof Error) return error.message.split('\n')[0]!;
+  return String(error);
+}
 
 /**
  * True when a word given where a value belongs is really another option (`--ics --share`, `--days
@@ -311,12 +367,12 @@ export function planMain(args: string[], io: PlanCliIo = realPlanIo()): number {
     return 2;
   }
   // Files first, so `--ics trip.ics --html -` writes the calendar and prints the page.
-  const write = io.writeFile ?? ((p: string, t: string) => writeFileSync(p, t, 'utf8'));
+  const write = io.writeFile ?? writeFileSafely;
   if (parsed.ics && parsed.ics !== '-') {
     try {
       write(resolve(io.cwd, parsed.ics), ics!);
     } catch (error) {
-      io.err(`tripcanvas plan: cannot write ${parsed.ics}: ${(error as Error).message}\n`);
+      io.err(`tripcanvas plan: cannot write ${parsed.ics}: ${writeErrorReason(error)}\n`);
       return 1;
     }
     io.err(`Wrote ${parsed.ics}: ${trip.days.length} all-day event${trip.days.length === 1 ? '' : 's'}, ${Buffer.byteLength(ics!)} bytes.\n`);
@@ -325,7 +381,7 @@ export function planMain(args: string[], io: PlanCliIo = realPlanIo()): number {
     try {
       write(resolve(io.cwd, parsed.csv), csv!);
     } catch (error) {
-      io.err(`tripcanvas plan: cannot write ${parsed.csv}: ${(error as Error).message}\n`);
+      io.err(`tripcanvas plan: cannot write ${parsed.csv}: ${writeErrorReason(error)}\n`);
       return 1;
     }
     io.err(`Wrote ${parsed.csv}: CSV, ${trip.totals.stops} stop${trip.totals.stops === 1 ? '' : 's'}, ${Buffer.byteLength(csv!)} bytes.\n`);
@@ -334,7 +390,7 @@ export function planMain(args: string[], io: PlanCliIo = realPlanIo()): number {
     try {
       write(resolve(io.cwd, parsed.html), html!);
     } catch (error) {
-      io.err(`tripcanvas plan: cannot write ${parsed.html}: ${(error as Error).message}\n`);
+      io.err(`tripcanvas plan: cannot write ${parsed.html}: ${writeErrorReason(error)}\n`);
       return 1;
     }
     io.err(`Wrote ${parsed.html}: printable HTML, ${trip.days.length} day${trip.days.length === 1 ? '' : 's'}, ${Buffer.byteLength(html!)} bytes.\n`);

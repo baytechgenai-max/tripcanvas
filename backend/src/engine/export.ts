@@ -1,4 +1,5 @@
 import type { DayPlan, Trip } from '../types.js';
+import { plain } from './echo.js';
 import { PlanError } from './planner.js';
 import { tripToGeoJson, tripToGpx, tripToKml } from './maps.js';
 import { DISCLAIMER, trainTimesNote } from './provenance.js';
@@ -41,14 +42,29 @@ function slug(s: string): string {
 /** Plain text for a Markdown line: emphasis, code, link, HTML and table marks are backslash-escaped. */
 export const mdText = (s: string): string => s.replace(/[\\`*_[\]<>|]/g, (c) => `\\${c}`);
 
+/**
+ * One line of export text (a heading, a table cell, a bullet): control and reordering marks are
+ * dropped and white space collapsed (`plain`), then the Markdown marks are backslash-escaped, so
+ * typed `<script>`, `<img ...>` or `[x](javascript:...)` shows as text in any viewer.
+ */
+const mdLine = (s: string): string => mdText(plain(s));
+
+/** A block (a note, a blurb, a tip): every line escaped with `mdLine`, the line breaks kept. */
+const mdBlock = (s: string): string =>
+  s
+    .replace(/\r\n|\r/g, '\n')
+    .split('\n')
+    .map(mdLine)
+    .join('\n');
+
 export function tripToMarkdown(t: Trip): string {
   const b = t.budget;
-  const out: string[] = [`# ${t.title}`, ''];
+  const out: string[] = [`# ${mdLine(t.title)}`, ''];
   const facts = [
-    t.startDate && t.endDate ? `${t.startDate} to ${t.endDate}` : null,
-    `${t.travelers} traveler${t.travelers === 1 ? '' : 's'}`,
-    `${t.pace} pace`,
-    `${b.tier} budget`,
+    t.startDate && t.endDate ? `${mdLine(t.startDate)} to ${mdLine(t.endDate)}` : null,
+    `${mdLine(String(t.travelers))} traveler${t.travelers === 1 ? '' : 's'}`,
+    `${mdLine(t.pace)} pace`,
+    `${mdLine(b.tier)} budget`,
     t.legs.length ? `about ${Math.round(t.totals.co2Kg)} kg CO2e between cities` : null,
   ].filter(Boolean);
   out.push(facts.join(' · '), '');
@@ -65,47 +81,47 @@ export function tripToMarkdown(t: Trip): string {
   ];
   for (const [name, value] of rows) if (value > 0) out.push(`| ${name} | ${money(value)} |`);
   out.push('');
-  if (b.byCity.length > 1) out.push(`By city: ${b.byCity.map((c) => `${c.name} ${money(c.total)}`).join(', ')}.`, '');
+  if (b.byCity.length > 1) out.push(`By city: ${b.byCity.map((c) => `${mdLine(c.name)} ${money(c.total)}`).join(', ')}.`, '');
 
   out.push('## Itinerary', '');
   for (const d of t.days) {
-    out.push(`### Day ${d.day} - ${d.city}: ${d.title}${d.date ? ` (${d.date})` : ''}`, '');
+    out.push(`### Day ${mdLine(String(d.day))} - ${mdLine(d.city)}: ${mdLine(d.title)}${d.date ? ` (${mdLine(d.date)})` : ''}`, '');
     if (d.travel) {
       const alt = d.travel.alternatives?.[0];
-      const other = alt ? ` (${MODE[alt.mode].toLowerCase()} would be ${alt.hours} h${alt.via?.length ? ` via ${alt.via.join(', ')}` : ''}, ${money(alt.costUSD)})` : '';
-      const via = d.travel.via?.length ? ` via ${d.travel.via.join(', ')}` : '';
-      out.push(`_${MODE[d.travel.mode]} from ${d.travel.from}${via}: about ${d.travel.hours} h, ${money(d.travel.costUSD)} per person${other}._`, '');
+      const other = alt ? ` (${MODE[alt.mode].toLowerCase()} would be ${mdLine(String(alt.hours))} h${alt.via?.length ? ` via ${alt.via.map(mdLine).join(', ')}` : ''}, ${money(alt.costUSD)})` : '';
+      const via = d.travel.via?.length ? ` via ${d.travel.via.map(mdLine).join(', ')}` : '';
+      out.push(`_${MODE[d.travel.mode]} from ${mdLine(d.travel.from)}${via}: about ${mdLine(String(d.travel.hours))} h, ${money(d.travel.costUSD)} per person${other}._`, '');
     }
-    if (d.note) out.push(d.note, '');
+    if (d.note) out.push(mdBlock(d.note), '');
     for (const s of d.stops) {
       const cost = s.costUSD > 0 ? price(s.costUSD) : 'free';
-      out.push(`- **${s.start}-${s.end}** ${s.name}${s.mustSee ? ' (must-see)' : ''} (${cost}): ${s.blurb}`);
+      out.push(`- **${mdLine(s.start)}-${mdLine(s.end)}** ${mdLine(s.name)}${s.mustSee ? ' (must-see)' : ''} (${cost}): ${mdBlock(s.blurb)}`);
     }
     if (d.stops.length) out.push('');
     if (d.returnTravel) {
       const r = d.returnTravel;
       const alt = r.alternatives?.[0];
-      const other = alt ? ` (${MODE[alt.mode].toLowerCase()} would be ${alt.hours} h${alt.via?.length ? ` via ${alt.via.join(', ')}` : ''}, ${money(alt.costUSD)})` : '';
-      const via = r.via?.length ? ` via ${r.via.join(', ')}` : '';
-      out.push(`_Return: ${MODE[r.mode]} back to ${r.to} from ${r.from}${via}: about ${r.hours} h, ${money(r.costUSD)} per person${other}._`, '');
+      const other = alt ? ` (${MODE[alt.mode].toLowerCase()} would be ${mdLine(String(alt.hours))} h${alt.via?.length ? ` via ${alt.via.map(mdLine).join(', ')}` : ''}, ${money(alt.costUSD)})` : '';
+      const via = r.via?.length ? ` via ${r.via.map(mdLine).join(', ')}` : '';
+      out.push(`_Return: ${MODE[r.mode]} back to ${mdLine(r.to)} from ${mdLine(r.from)}${via}: about ${mdLine(String(r.hours))} h, ${money(r.costUSD)} per person${other}._`, '');
     }
   }
 
   if (t.warnings.length) {
     out.push('## Notes', '');
-    // Warnings quote what the caller typed ('No sights are tagged "<img ...>"'), so they are
-    // escaped: a typed link or HTML tag shows as text wherever the Markdown is rendered.
-    for (const w of t.warnings) out.push(`- ${mdText(w)}`);
+    // Warnings quote what the caller typed ('No sights are tagged "<img ...>"'), and every other
+    // field above is escaped the same way: a typed link or HTML tag shows as text everywhere.
+    for (const w of t.warnings) out.push(`- ${mdBlock(w)}`);
     out.push('');
   }
   if (t.tips.length) {
     out.push('## Good to know', '');
-    for (const tip of t.tips) out.push(`- ${tip}`);
+    for (const tip of t.tips) out.push(`- ${mdBlock(tip)}`);
     out.push('');
   }
   const trains = trainTimesNote(t.legs);
-  if (trains) out.push(`_${trains}_`, '');
-  out.push(`_${DISCLAIMER}_`, '');
+  if (trains) out.push(`_${mdLine(trains)}_`, '');
+  out.push(`_${mdLine(DISCLAIMER)}_`, '');
   return out.join('\n');
 }
 
@@ -141,6 +157,18 @@ function fold(line: string): string[] {
   return out;
 }
 
+/** A real calendar date as YYYY-MM-DD (the same rule the planner and the trip file use). */
+function isIsoDate(v: unknown): v is string {
+  if (typeof v !== 'string') return false;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+  if (!m) return false;
+  const y = Number(m[1]);
+  const mo = Number(m[2]);
+  const d = Number(m[3]);
+  const date = new Date(Date.UTC(y, mo - 1, d));
+  return date.getUTCFullYear() === y && date.getUTCMonth() === mo - 1 && date.getUTCDate() === d;
+}
+
 const compactDate = (isoDate: string): string => isoDate.replace(/-/g, '');
 
 /** Add days to a YYYY-MM-DD date in UTC, so local time zones never shift it. */
@@ -149,6 +177,13 @@ function addDays(isoDate: string, days: number): string {
   d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
 }
+
+/**
+ * The trip id as one token for a UID: letters, digits and `. _ @ -` only, so nothing in it (a line
+ * break, a colon, a space) can end the property line or start another. Planner ids are base-36
+ * already, so a real trip's UID is unchanged.
+ */
+const uidToken = (s: unknown): string => String(s).replace(/[^A-Za-z0-9._@-]+/g, '') || 'trip';
 
 /** The one event title for a day: "Rome, day 2: Ancient Rome". */
 export function icsDayTitle(d: Pick<DayPlan, 'city' | 'day' | 'title'>): string {
@@ -165,11 +200,16 @@ export function icsDayTitle(d: Pick<DayPlan, 'city' | 'day' | 'title'>): string 
  * clock read either: DTSTAMP is the start date at 00:00:00Z (or 1970-01-01 when undated).
  */
 export function tripToIcs(t: Trip): string {
-  const stamp = `${compactDate(t.startDate ?? '1970-01-01')}T000000Z`;
+  // Only a real YYYY-MM-DD date is ever written into DTSTART/DTEND/DTSTAMP: a hostile value there
+  // could add its own lines to the calendar, and a bad day date made addDays throw a RangeError.
+  const start = isIsoDate(t.startDate) ? t.startDate : undefined;
+  const stamp = `${compactDate(start ?? '1970-01-01')}T000000Z`;
+  const tripId = uidToken(t.id);
   const lines: string[] = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//TripCanvas//Trip export//EN', 'CALSCALE:GREGORIAN', `X-WR-CALNAME:${esc(t.title)}`];
-  for (const d of t.days) {
-    const date = d.date ?? (t.startDate ? addDays(t.startDate, d.day - 1) : undefined);
-    if (!date) continue;
+  t.days.forEach((d, i) => {
+    const n = Number.isSafeInteger(d.day) && d.day >= 1 ? d.day : i + 1;
+    const date = isIsoDate(d.date) ? d.date : start ? addDays(start, n - 1) : undefined;
+    if (!date) return;
     const desc: string[] = [];
     if (d.travel) {
       const alt = d.travel.alternatives?.[0];
@@ -197,7 +237,7 @@ export function tripToIcs(t: Trip): string {
     }
     lines.push(
       'BEGIN:VEVENT',
-      `UID:${t.id}-day-${d.day}@tripcanvas`,
+      `UID:${tripId}-day-${n}@tripcanvas`,
       `DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${compactDate(date)}`,
       `DTEND;VALUE=DATE:${compactDate(addDays(date, 1))}`,
@@ -206,7 +246,7 @@ export function tripToIcs(t: Trip): string {
     );
     if (desc.length) lines.push(`DESCRIPTION:${esc(desc.join('\n'))}`);
     lines.push('END:VEVENT');
-  }
+  });
   lines.push('END:VCALENDAR');
   return `${lines.flatMap(fold).join('\r\n')}\r\n`;
 }
@@ -299,7 +339,7 @@ export function tripToHtml(t: Trip): string {
   const travelHours = Math.round((t.legs.reduce((n, l) => n + l.hours, 0) + Number.EPSILON) * 10) / 10;
   const facts = [
     t.startDate && t.endDate ? `${h(t.startDate)} to ${h(t.endDate)}` : null,
-    `${t.travelers} traveler${t.travelers === 1 ? '' : 's'}`,
+    `${h(String(t.travelers))} traveler${t.travelers === 1 ? '' : 's'}`,
     `${h(t.pace)} pace`,
     `${h(b.tier)} budget`,
     t.legs.length ? `about ${travelHours} h travelling between cities` : null,
@@ -330,21 +370,24 @@ export function tripToHtml(t: Trip): string {
 
   out.push('<section class="itinerary" id="itinerary">', '<h2>Itinerary</h2>');
   for (const d of t.days) {
-    out.push(`<section class="day" id="day-${d.day}">`);
-    const head = `Day ${d.day} — ${h(d.city)}${d.title ? `: ${h(d.title)}` : ''}`;
+    // d.day and the other numbers are escaped too: the export is a pure function of the trip, and
+    // a value that is not a number (a string with a quote in it) must not leave its attribute.
+    const day = h(String(d.day));
+    out.push(`<section class="day" id="day-${day}">`);
+    const head = `Day ${day} — ${h(d.city)}${d.title ? `: ${h(d.title)}` : ''}`;
     out.push(`<h3>${head}${d.date ? ` <span class="day-date">(${h(d.date)})</span>` : ''}</h3>`);
     const meta = [`${d.stops.length} sight${d.stops.length === 1 ? '' : 's'}`];
-    if (d.walkKm > 0) meta.push(`${d.walkKm} km walk`);
+    if (d.walkKm > 0) meta.push(`${h(String(d.walkKm))} km walk`);
     if (d.costUSD > 0) meta.push(`${money(d.costUSD)} activities per person`);
     out.push(`<p class="day-meta">${meta.join(' &middot; ')}</p>`);
     if (d.travel) {
       const alt = d.travel.alternatives?.[0];
       const via = d.travel.via?.length ? ` via ${d.travel.via.map(h).join(', ')}` : '';
       const other = alt
-        ? ` (${MODE[alt.mode].toLowerCase()} would be ${alt.hours} h${alt.via?.length ? ` via ${alt.via.map(h).join(', ')}` : ''}, ${money(alt.costUSD)})`
+        ? ` (${MODE[alt.mode].toLowerCase()} would be ${h(String(alt.hours))} h${alt.via?.length ? ` via ${alt.via.map(h).join(', ')}` : ''}, ${money(alt.costUSD)})`
         : '';
       out.push(
-        `<p class="travel"><strong>${MODE[d.travel.mode]}</strong> from ${h(d.travel.from)}${via}: about ${d.travel.hours} h, ${money(d.travel.costUSD)} per person${other}.</p>`,
+        `<p class="travel"><strong>${MODE[d.travel.mode]}</strong> from ${h(d.travel.from)}${via}: about ${h(String(d.travel.hours))} h, ${money(d.travel.costUSD)} per person${other}.</p>`,
       );
     }
     if (d.note) out.push(`<p class="note">${h(d.note)}</p>`);
@@ -366,10 +409,10 @@ export function tripToHtml(t: Trip): string {
       const alt = r.alternatives?.[0];
       const via = r.via?.length ? ` via ${r.via.map(h).join(', ')}` : '';
       const other = alt
-        ? ` (${MODE[alt.mode].toLowerCase()} would be ${alt.hours} h${alt.via?.length ? ` via ${alt.via.map(h).join(', ')}` : ''}, ${money(alt.costUSD)})`
+        ? ` (${MODE[alt.mode].toLowerCase()} would be ${h(String(alt.hours))} h${alt.via?.length ? ` via ${alt.via.map(h).join(', ')}` : ''}, ${money(alt.costUSD)})`
         : '';
       out.push(
-        `<p class="travel"><strong>Return: ${MODE[r.mode]}</strong> back to ${h(r.to)} from ${h(r.from)}${via}: about ${r.hours} h, ${money(r.costUSD)} per person${other}.</p>`,
+        `<p class="travel"><strong>Return: ${MODE[r.mode]}</strong> back to ${h(r.to)} from ${h(r.from)}${via}: about ${h(String(r.hours))} h, ${money(r.costUSD)} per person${other}.</p>`,
       );
     }
     out.push('</section>');
@@ -399,14 +442,21 @@ export function tripToHtml(t: Trip): string {
 /** The CSV header row: one column per stop field, in this order. */
 export const CSV_COLUMNS = ['day', 'date', 'city', 'country', 'start time', 'end time', 'sight id', 'sight name', 'category', 'mustSee'] as const;
 
+/** The lead characters a spreadsheet reads as the start of a formula (=cmd, +1, -1, @SUM, a tab or CR). */
+const FORMULA_LEAD = /^[=+\-@\t\r]/;
+
 /**
  * One CSV field (RFC 4180 section 2.6): a field with a comma, a double quote or a line break is
  * wrapped in double quotes and its own quotes are doubled. Line breaks inside a field are written
  * as CRLF like the row separators (so the file is CRLF throughout), and control characters the
- * format does not allow are dropped, as in the calendar export.
+ * format does not allow are dropped, as in the calendar export. A field that starts with a
+ * spreadsheet formula character (=, +, -, @, a tab or a CR) gets a leading apostrophe first, so
+ * Excel, Sheets and LibreOffice show it as text instead of running it as a formula; quoting alone
+ * does not stop that. No plain trip or sight value starts with one of those characters.
  */
 function csvField(value: string): string {
-  const clean = value.replace(/\r\n|\r|\n/g, '\r\n').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, '');
+  let clean = value.replace(/\r\n|\r|\n/g, '\r\n').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, '');
+  if (FORMULA_LEAD.test(clean)) clean = `'${clean}`;
   return /[",\r\n]/.test(clean) ? `"${clean.replace(/"/g, '""')}"` : clean;
 }
 
@@ -457,7 +507,7 @@ export function exportTrip(t: Trip, format: ExportFormat, request?: TripFileRequ
   }
   if (format === 'html') return { filename: `${slug(t.title)}.html`, mimeType: 'text/html', text: tripToHtml(t) };
   if (format === 'ics') {
-    if (!t.startDate) throw new PlanError('A calendar export needs a start date. Pass startDate as YYYY-MM-DD.');
+    if (!isIsoDate(t.startDate)) throw new PlanError('A calendar export needs a start date. Pass startDate as YYYY-MM-DD.');
     return { filename: `${slug(t.title)}.ics`, mimeType: 'text/calendar', text: tripToIcs(t) };
   }
   return { filename: `${slug(t.title)}.md`, mimeType: 'text/markdown', text: tripToMarkdown(t) };

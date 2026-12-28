@@ -3,7 +3,7 @@
 // against a real config. The `claude` CLI is a fake that edits the temporary file; nothing real runs.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path, { basename, dirname, join } from 'node:path';
 import { test } from 'node:test';
@@ -2260,6 +2260,43 @@ test('crush through setupMain: write with --yes, write again, remove; --global c
     assert.equal(servers('crush', readFileSync(file, 'utf8')).tripcanvas, undefined);
     assert.equal(await setupMain(['--write', 'crush', '--global'], s.input.script, io), 2);
     assert.match(err, /--global is for/);
+  } finally {
+    rmSync(s.root, { recursive: true, force: true });
+  }
+});
+
+
+test('a symbolic link planted at the temporary file name is not written through or renamed over the config', async () => {
+  // writeAtomic wrote its `<file>.tripcanvas-<pid>.tmp` with writeFileSync and renamed it over the
+  // config: a link planted at that exact name sent the config text to its target and then put the
+  // link itself in the config's place. The temp file is now created new (O_EXCL) with a counter.
+  const { symlinkSync } = await import('node:fs');
+  const s = sandbox();
+  try {
+    const file = fileOf(s, 'cursor');
+    put(file, '{\n  "mcpServers": {}\n}\n');
+    const victim = join(s.root, 'victim.txt');
+    writeFileSync(victim, 'keep me\n');
+    const planted = `${file}.tripcanvas-${process.pid}.tmp`;
+    let linked = true;
+    try {
+      symlinkSync(victim, planted, 'file');
+    } catch (e) {
+      linked = false; // Windows without developer mode cannot make symlinks.
+      const code = (e as NodeJS.ErrnoException | undefined)?.code;
+      assert.ok(['EPERM', 'EACCES', 'ENOTSUP', 'ENOSYS', 'UNKNOWN'].includes(String(code)), String(code));
+    }
+    const r = await run(s, 'cursor', 'write');
+    assert.equal(r.code, 0, r.out);
+    assert.equal(readFileSync(victim, 'utf8'), 'keep me\n', 'the planted link target is untouched');
+    const text = readFileSync(file, 'utf8');
+    assert.match(text, /"tripcanvas"/, 'the config is a real file with the entry');
+    if (linked) {
+      assert.ok(!statSync(file).isSymbolicLink(), 'the config is a regular file');
+      assert.match(text, /"mcpServers"/);
+      assert.ok(lstatSync(planted).isSymbolicLink(), 'the planted link is left where it was and never renamed over the config');
+      assert.deepEqual(readdirSync(dirname(file)).filter((f) => f.endsWith('.tmp')), [basename(planted)], 'the report went to the counter-named temp file, which was renamed away');
+    }
   } finally {
     rmSync(s.root, { recursive: true, force: true });
   }

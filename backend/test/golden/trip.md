@@ -22,7 +22,7 @@ By city: Lisbon $500, Madrid $700, Paris $800.
 
 - **09:00-10:30** Belem Tower ($8): Belem Tower: go early.
 - **11:00-13:00** Jeronimos Monastery ($12): Jeronimos Monastery: go early.
-- **19:30-21:30** Tasca "Zé" & Sons <fado> (free): Fado, tapas; book ahead - it's small.
+- **19:30-21:30** Tasca "Zé" & Sons \<fado\> (free): Fado, tapas; book ahead - it's small.
 
 ### Day 2 - Madrid: Arrive in Madrid (2027-05-11)
 

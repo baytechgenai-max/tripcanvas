@@ -196,3 +196,23 @@ test('goose yaml: what it does not edit it refuses, with the line, and writes no
   assert.throws(() => planGooseConfig(null, SERVER), /does not exist/);
   assert.deepEqual(removeGooseConfig(null), { status: 'absent', text: '' });
 });
+
+test('a large config file is read in linear time: line numbers are kept from the scan, not counted again per line', () => {
+  // Round 49: `lineNo` did `text.slice(0, at).split('\n').length` on every line, and each entry
+  // searched the whole line list with `indexOf`: a 200 kB config took seconds (quadratic) before a
+  // single error. CPU time, not wall-clock, so a busy machine does not fail the bound.
+  const manyFields = `extensions:\n  other:\n${'    k: v\n'.repeat(20_000)}`;
+  const manyEntries = `extensions:\n${Array.from({ length: 12_000 }, (_, i) => `  ext${i}:\n    enabled: true\n`).join('')}`;
+  for (const [name, text] of [['20 000 fields', manyFields], ['12 000 entries', manyEntries]] as const) {
+    assert.ok(text.length > 120_000, name);
+    const t0 = process.cpuUsage();
+    const edit = planGooseConfig(text, SERVER);
+    const removed = removeGooseConfig(text);
+    const d = process.cpuUsage(t0);
+    const ms = (d.user + d.system) / 1000;
+    assert.ok(ms < 1500, `${name}: ${ms.toFixed(0)} ms of CPU for ${text.length} characters`);
+    // Still correct: the entry is added (or updated) and removing it is a no-op for a file without it.
+    assert.ok(edit.text.includes('tripcanvas') && edit.text.length > text.length - 100, name);
+    assert.equal(removed.status, 'absent', name);
+  }
+});
