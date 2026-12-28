@@ -117,7 +117,7 @@ under `--json` still one JSON error object). A composite GitHub Action runs it f
 package (`uses: baytechgenai-max/tripcanvas/tools/mcp-app-check@<commit sha>`); the copy-paste
 workflow is in [tools/mcp-app-check](tools/mcp-app-check/README.md#in-github-actions). TripCanvas runs the check on itself (`npm run check:app`,
 which builds the server first when `backend/dist` is missing or older than its sources: 30 of 30
-pass on 2026-12-27 after round 40, 4 of 23 tools called, about 5 s; 21 of 21 on 2026-12-20), and the fork skeleton ships it.
+pass on 2026-12-28 after round 47, 4 of 24 tools called, 5.3 s; 21 of 21 on 2026-12-20), and the fork skeleton ships it.
 
 **How it compares.** It is not the only checker. [`mcp-app-debug`](https://www.npmjs.com/package/mcp-app-debug)
 renders the view through App Bridge in a browser with 8 PASS/FAIL checks (real CSP header,

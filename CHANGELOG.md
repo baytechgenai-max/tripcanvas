@@ -747,6 +747,12 @@ First version.
 
 ### Tooling
 
+- Round-47 merged-tree QA of `starter_itineraries`, the `starter-trip` prompt and `plan_gaps` (2026-12-28):
+  no behaviour change and no new bug found; docs and STATUS only. README and
+  `docs/APP_CHECK_FINDINGS.md`: the MCP App check line is now the round-47 run (30 of 30, 4 of 24 tools
+  called, 5.3 s; the new tools have no view, so `scripts/app-check.calls.json` still names the four UI
+  tools). STATUS: one Health table again (rounds 45-46 had left two copies of the Types to Visual
+  regression rows) with the round-47 numbers. [Log](logs/2026-12-28-r47-trip-qa.md).
 - Command-line hardening across the scripts (round 39, 2026-12-26): `scripts/validate-data.mjs`
   gains `--help`/`-h` (exit 0) and refuses an unknown option with exit 2 and the usage (it used to
   treat `--nope` as a file name and report `cannot parse JSON - ENOENT`); a file it cannot read
