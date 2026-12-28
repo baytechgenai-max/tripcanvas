@@ -22,6 +22,7 @@ what the user changed back to the model.
   - `dayplan.ts` `day_plan`: an hour-by-hour plan for one day of a trip (day N, or a city and date): stop arrive/depart times, opening-hours notes, walk/transit legs, lunch and dinner slots, closed sights dropped and replaced.
   - `split.ts` `split_costs`: split a trip cost among travellers in integer cents, with custom weights, who paid, balances and settle-up transfers.
   - `phrasebook.ts` `phrasebook`: 13 essential phrases for a destination's main local language(s) from `data/phrases.json` (multi-language countries and honest gaps).
+  - `starters.ts` `starter_itineraries`: ready-made example trips from `data/starter-itineraries.json` (cities in visit order, days, a one-line pitch, shared best months, plan_trip arguments; id/name, region and maxDays filters).
 - `backend/src/server.ts` tool registration and the `ui://tripcanvas/view.html` resource.
 - `backend/src/index.ts` stdio (default) and `--http` Streamable HTTP entry point.
 - `frontend/src/` the view. `main.ts` cables the host, the globe and the theme actions; `globe.ts`
@@ -31,7 +32,8 @@ what the user changed back to the model.
   free of network requests.
 - `data/destinations/*.json` the dataset (schema in `data/SCHEMA.md`, vocabulary in
   `data/vocabulary.json`, verification logs in `data/verification/`); `data/phrases.json` the
-  phrasebook table (languages, 13 phrases each, and a country map).
+  phrasebook table (languages, 13 phrases each, and a country map); `data/starter-itineraries.json`
+  the starter itineraries table (city ids, days and a one-line pitch each).
 - `scripts/` data validator, build, smoke, e2e, demo, layout check, preview, verification report.
 - `infra/` Dockerfile, compose file and CI workflow (copy `infra/github/workflows/ci.yml` to
   `.github/workflows/` to enable).

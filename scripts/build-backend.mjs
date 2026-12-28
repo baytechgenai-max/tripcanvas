@@ -33,6 +33,7 @@ rmSync(assets, { recursive: true, force: true });
 mkdirSync(join(assets, 'data'), { recursive: true });
 cpSync(join(root, 'data', 'destinations'), join(assets, 'data', 'destinations'), { recursive: true });
 cpSync(join(root, 'data', 'phrases.json'), join(assets, 'data', 'phrases.json'));
+cpSync(join(root, 'data', 'starter-itineraries.json'), join(assets, 'data', 'starter-itineraries.json'));
 // npm only ships a licence file that sits in the package folder, so copy the project's MIT text in.
 cpSync(join(root, 'LICENSE'), join(backend, 'LICENSE'));
 

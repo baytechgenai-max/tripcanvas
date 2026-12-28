@@ -2,7 +2,7 @@
 // Checks the static web demo (scripts/build-web-demo.mjs) the way a visitor gets it:
 //   1. the leak scan (no local paths, secrets, source maps or personal identifiers) and size budgets;
 //   2. the folder served as static files with its own _headers (so the CSP is enforced), opened in
-//      headless Chrome: the MCP server in the page lists its twenty-two tools, the starter trip renders in
+//      headless Chrome: the MCP server in the page lists its twenty-three tools, the starter trip renders in
 //      headless Chrome: the MCP server in the page lists every tool, the starter trip renders in
 //      the real view, the presets, Explore, Suggest (cards, a card's plan button and a refused call),
 //      Compare (the side-by-side table, highlighted differences, a malformed result ignored)
@@ -66,6 +66,8 @@ const gz = (f) => gzipSync(readFileSync(join(dir, f))).length / 1024;
 // 223.7 kB and the first load is 261.9 kB, so host.js gets 228 kB and the first-load ceiling 266 kB.
 // Round 40 added `day_plan` to the server in host.js: host.js is 228.8 kB and the first load is
 // 267.0 kB, so host.js gets 233 kB and the first-load ceiling 271 kB.
+// Round 47 added starter_itineraries with its small bundled table: host.js is 232.2 kB (under 233 kB)
+// and the first load 270.3 kB (under the 271 kB ceiling), so the budgets stay.
 const budgets = { 'host.js': 233, 'dataset-index.js': 30, 'view.html': 115, 'index.html': 6 };
 const CHUNK_BUDGET = 16; // one country's chunk: the largest is ~11 kB (the USA, 9 cities); a country that outgrows this wants splitting
 const chunkFiles = readdirSync(join(dir, 'chunks')).filter((f) => f.endsWith('.js'));
@@ -161,12 +163,17 @@ try {
   await page.waitForFunction(() => window.host && window.HOST_SERVER);
   await page.evaluate(() => window.host.ready);
   const tools = await page.evaluate(async () => (await window.HOST_SERVER.listTools()).tools.map((t) => t.name).sort());
-  assert.deepEqual(tools, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_plan', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'phrasebook', 'plan_trip', 'rail_options', 'split_costs', 'suggest_trip', 'walking_tour']);
+  assert.deepEqual(tools, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_plan', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'phrasebook', 'plan_trip', 'rail_options', 'split_costs', 'starter_itineraries', 'suggest_trip', 'walking_tour']);
   // The phrasebook table rides inside host.js: the tool answers in the page with no extra request.
   const phrases = await page.evaluate(() => window.HOST_CALL({ name: 'phrasebook', arguments: { destination: 'Kyoto' } }));
   assert.equal(phrases.isError, undefined, JSON.stringify(phrases).slice(0, 200));
   assert.equal(phrases.structuredContent.languages[0].code, 'ja');
   assert.equal(phrases.structuredContent.languages[0].phrases.length, 13);
+  // The starter itineraries table is bundled too: nine starters, every city resolved from the index.
+  const starters = await page.evaluate(() => window.HOST_CALL({ name: 'starter_itineraries', arguments: {} }));
+  assert.equal(starters.isError, undefined, JSON.stringify(starters).slice(0, 200));
+  assert.equal(starters.structuredContent.itineraries.length, 9);
+  assert.deepEqual(starters.structuredContent.itineraries[0].plan, { destinations: ['Tokyo', 'Kyoto', 'Osaka'], days: 8 });
   assert.equal(datasetRequests, 1, 'the page should load dataset-index.js once, from its own folder');
   // Cloudflare Pages answers /view.html with a 308 to /view (its pretty URLs), so match either.
   const view = page.frames().find((f) => f.parentFrame() === page.mainFrame() && /\/view(\.html)?$/.test(new URL(f.url()).pathname));

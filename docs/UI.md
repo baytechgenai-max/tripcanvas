@@ -255,8 +255,8 @@ host with no control focused, so that line is its only announcement. A trip resu
 because the focused switch carries the change and reorder moves have their own `#move-status`
 line. The shell (`main.ts`) owns every live region — toast, globe pick, move, result and the
 placeholder caption; a layout draws none, so one event is never announced twice. The round-39
-tools `rail_options`, `walking_tour`, `split_costs`, `phrasebook` and `compare_destinations` are
-text only (no `_meta.ui`, so no view opens for them); should a host pass one of their results to
+tools `rail_options`, `walking_tour`, `split_costs`, `phrasebook` and `compare_destinations`, and
+round 47's `starter_itineraries`, are text only (no `_meta.ui`, so no view opens for them); should a host pass one of their results to
 an open view, `readModel` turns it away (its `kind` is not a view model, or it has none), the view
 on screen stays and nothing is announced.
 
@@ -308,8 +308,8 @@ below and the stylesheets are read as source:
 - focus rings in `style.css` cover the globe (`[tabindex]` canvas), headings main.ts focuses with
   `tabindex="-1"` (the city-strip jump, a new view), buttons, selects and `<summary>`;
 - `resultSummary()` for a comparison: both trip titles and the first headline difference, the
-  table's `cmp-climate` list labelled, and the round-39 text-only results (`rail-options`,
-  `walking-tour`, `split-costs`, `phrasebook`, `compare-destinations`) ignored by `readModel`.
+  table's `cmp-climate` list labelled, and the text-only results (`rail-options`,
+  `walking-tour`, `split-costs`, `phrasebook`, `compare-destinations`, `starter-itineraries`) ignored by `readModel`.
 
 ## When the chat app refuses the view's calls (`frontend/src/ui/refused.ts`)
 
