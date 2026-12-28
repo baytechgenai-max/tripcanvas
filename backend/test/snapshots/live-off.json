@@ -318,7 +318,7 @@
    {
     "name": "export_trip",
     "title": "Export a trip",
-    "description": "Export an itinerary as Markdown, a CSV spreadsheet (a header row and one row per stop: day, date, city, country, start time, end time, sight id, sight name, category, mustSee; RFC 4180 quoting, CRLF), a self-contained printable HTML page (one file with inline CSS, no scripts or external resources, every string escaped: title, dates, totals and travel hours, the cost breakdown, the day-by-day plan with times, sights, categories and notes, tips and the data-quality footer), an iCalendar (.ics) file (one all-day event per day), or a map file: KML (Google My Maps, Google Earth), GPX (Organic Maps, Maps.me, OsmAnd) or GeoJSON (GIS tools). Takes the same arguments as plan_trip plus a format. The calendar needs a startDate; the maps, CSV and HTML do not (the CSV date column is blank without one, and the page shows no dates). A trip with no stops cannot be exported as CSV and says so. A map file has a numbered pin for every stop, a route line per day in visit order, and the city centres, with coordinates from the offline dataset.",
+    "description": "Export an itinerary as Markdown, a CSV spreadsheet (a header row and one row per stop: day, date, city, country, start time, end time, sight id, sight name, category, mustSee; RFC 4180 quoting, CRLF), a self-contained printable HTML page (one file with inline CSS, no scripts or external resources, every string escaped: title, dates, totals and travel hours, the cost breakdown, the day-by-day plan with times, sights, categories and notes, tips and the data-quality footer), an iCalendar (.ics) file (one all-day event per day), a map file: KML (Google My Maps, Google Earth), GPX (Organic Maps, Maps.me, OsmAnd) or GeoJSON (GIS tools), or a portable JSON trip file (format \"tripcanvas-trip\", version 1: the plan_trip arguments that produced the trip, the resolved plan summary of days, cities and dates, and a sha256 checksum over the normalized payload, deterministic so the same trip and request always give the same bytes; import_trip reads it back and re-plans the same trip exactly). Takes the same arguments as plan_trip plus a format. The calendar needs a startDate; the maps, CSV, HTML and JSON do not (the CSV date column is blank without one, the page shows no dates, and the JSON summary has no dates). A trip with no stops cannot be exported as CSV and says so. A map file has a numbered pin for every stop, a route line per day in visit order, and the city centres, with coordinates from the offline dataset.",
     "inputSchema": {
      "type": "object",
      "properties": {
@@ -515,14 +515,38 @@
         "gpx",
         "geojson",
         "csv",
-        "html"
+        "html",
+        "json"
        ],
-       "description": "markdown for a readable document, ics for a calendar file, kml for Google My Maps or Google Earth, gpx for Organic Maps, Maps.me or OsmAnd, geojson for GIS tools, csv for a spreadsheet with one row per stop, html for a self-contained printable page."
+       "description": "markdown for a readable document, ics for a calendar file, kml for Google My Maps or Google Earth, gpx for Organic Maps, Maps.me or OsmAnd, geojson for GIS tools, csv for a spreadsheet with one row per stop, html for a self-contained printable page, json for a portable trip file that import_trip reopens exactly (the request, the resolved summary and a sha256 checksum)."
       }
      },
      "required": [
       "destinations",
       "format"
+     ],
+     "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "annotations": {
+     "readOnlyHint": true,
+     "openWorldHint": false
+    }
+   },
+   {
+    "name": "import_trip",
+    "title": "Import a saved trip",
+    "description": "Reopen a trip saved as a TripCanvas trip file: takes the JSON that export_trip with format \"json\" writes (format \"tripcanvas-trip\", version 1) and plans it again through the same engine as plan_trip, so a saved trip comes back exactly as it was planned: the same days, cities, stops, dates, budget and warnings. The file is checked strictly before anything is planned: at most 131072 UTF-8 bytes, only the known fields (no unknown keys at any level), every value of the right type and in range for the plan_trip arguments, the resolved summary consistent, the sha256 checksum verified, and then the planner's own rules (an unknown city or sight is an error naming it). Read-only and offline. Returns the same trip text and structuredContent as plan_trip, plus imported: the format, version, checksum, byte size, request and summary read from the file. A malformed file is a plain error result, never a crash.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "file": {
+       "type": "string",
+       "maxLength": 262144,
+       "description": "The complete trip file as text, exactly as export_trip wrote it with format \"json\": a JSON object with format \"tripcanvas-trip\", version 1, the request, the summary and the checksum."
+      }
+     },
+     "required": [
+      "file"
      ],
      "$schema": "https://json-schema.org/draft/2020-12/schema"
     },

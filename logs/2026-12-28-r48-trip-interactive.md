@@ -74,20 +74,31 @@ unpin sights from the view, re-planned by the server like every other change.
   guards and the `ui-snapshot probe` sentence), README (the UI-talks-back bullet and the DeepSeek
   Harness paragraph), CHANGELOG, STATUS, CLAUDE.md.
 
-## Gates (worktree, Node 20.19.4, macOS; scratch HOME/XDG under `~/.cache/vibe-r14/home-trip-r48`, heavy work through `sh ~/.cache/vibe-r13/heavy.sh trip ...`)
+## Merge with main
+
+While this branch was in progress `r48/trip-export-import` was merged into `main` (`627dac2`:
+`export_trip` format `json`, `import_trip`, 25 tools, 3 prompts, backend 728 tests, scripts 194).
+The branch was committed first (`1feb172`, `15819cf`, `e6927c5`), then `git merge main` was run:
+only `STATUS.md` conflicted (the same health rows edited by both rounds); it was resolved keeping
+both rounds' entries with the merged numbers, and every file the other round owns
+(`backend/src/server.ts`, `backend/src/engine/export.ts`, `tripfile.ts`, its tests, smoke and
+examples) is untouched by this branch. All gates and browser checks below were then re-run on
+the merged tree.
+
+## Gates (merged tree, Node 20.19.4, macOS; scratch HOME/XDG under `~/.cache/vibe-r14/home-trip-r48`, heavy work through `sh ~/.cache/vibe-r13/heavy.sh trip ...`)
 
 - `npm run typecheck`: exit 0 (backend + frontend).
 - `npm run validate:data`: OK — 202 destinations, 2843 points of interest in 69 file(s), a
   phrasebook of 58 languages in 142 of 144 countries, 9 starter itineraries.
-- `npm run build`: view `dist/index.html` 362.44 kB (107.46 kB gzip); server
-  `backend/dist/index.js` 506.4kb (esbuild).
-- `npm test`: backend **705/705**, UI **234/234** (217 + 16 `pin.test.mjs` + 1 `view-qa.test.mjs`),
-  scripts **193** (192 pass, 1 skipped: the SARIF schema is not downloaded), worker **5/5** —
-  1,137 tests, 0 fail.
-- `npm run smoke`: SMOKE OK (24 tools, 3 prompts).
-- `npm run examples`: EXAMPLES OK.
-- `npm run web:build`: OK — `.web-demo` built (host.js 813.7 kB, view.html, dataset-index.js
-  145.2 kB, chunks).
+- `npm run build`: view `dist/index.html` 362,447 bytes = 362.45 kB (107.46 kB gzip); server
+  `backend/dist/index.js` 544,323 bytes = 544.3 kB (150,139 bytes gzip -9; esbuild 531.6kb).
+- `npm test`: backend **728/728**, UI **234/234** (217 + 16 `pin.test.mjs` + 1
+  `view-qa.test.mjs`), scripts **194** (193 pass, 1 skipped: the SARIF schema is not
+  downloaded), worker **5/5** — 1,161 tests, 0 fail.
+- `npm run smoke`: SMOKE OK (25 tools, 3 prompts).
+- `npm run examples`: EXAMPLES OK (25 tools' 31 tool-call blocks, 4 CLI blocks).
+- `npm run web:build`: OK — `.web-demo` built (host.js 830.6 kB raw / 239.7 kB gzip of the 243 kB
+  budget, dataset-index.js 29.5 kB gzip, view.html 103.6 kB gzip, 144 chunks; leak scan clean).
 - Browser checks (mirror of the worktree under `~/.cache/vibe-r14/r48-trip-browser`, `scripts/`
   copied with the launch lines set to the cached Playwright Chromium 1259, under
   `lockf -t 600 /tmp/headless-browser.lock`, nothing in the repo changed for this):
@@ -95,7 +106,11 @@ unpin sights from the view, re-planned by the server like every other change.
   - `layout`: LAYOUT OK — 320 overflow cases (72 with the reorder switch on, 44 px targets
     including every `.pin`), 4 auto-pick cases.
   - `a11y`: A11Y OK — 80/80 ok lines, 0 violations.
-  - `web:check`: web demo OK (including the new pin / unpin step).
+  - `web:check`: `web demo OK` — 25 tools listed in the page, every earlier step, and the new
+    `must-see` step: pin "Tsukiji Outer Market" -> "Pinned Tsukiji Outer Market as a must-see; it
+    is on day 1 at 09:00." -> unpin -> "Unpinned Tsukiji Outer Market; it is no longer a
+    must-see."; no outside requests, no CSP violations, no page errors; leak scan clean
+    (host.js 240.8 kB gzip, view.html 104.4 kB gzip, first load 278.9 kB).
 
 ## Limits
 

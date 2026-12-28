@@ -15,7 +15,8 @@ what the user changed back to the model.
   - `checks.ts` `check_trip`: does the planned trip work (too-packed, early/late days, closed sights, empty days, long travel days, duplicate sights, unplaced must-see, over budget).
   - `gaps.ts` `plan_gaps`: where the plan has holes (unplanned stretches of 30+ minutes in a day, no sights or no meals, no lunch or no dinner slot, days ending before the 18:00 evening hold, sights dropped past midnight, closed sights and unplaced must-see).
   - `order.ts` `optimize_order`: best order to visit 2 to 8 cities (exact search with `buildLeg`, least travel time, alphabetical ties).
-  - `export.ts` Markdown, iCalendar, CSV and printable HTML output; `maps.ts` KML, GPX and GeoJSON (golden files in `backend/test/golden/`, refresh with `UPDATE_GOLDEN=1`).
+  - `export.ts` Markdown, iCalendar, CSV, printable HTML and the JSON trip file (`format: "json"`); `maps.ts` KML, GPX and GeoJSON (golden files in `backend/test/golden/`, refresh with `UPDATE_GOLDEN=1`).
+  - `tripfile.ts` the versioned portable JSON trip file (`tripcanvas-trip` v1: plan_trip arguments, resolved summary, canonical-JSON sha256 checksum; pure JS sha256) that `export_trip` writes and `import_trip` checks strictly and re-plans through `planTrip`.
   - `collection.ts` `collection`: a themed shortlist of sights across cities by category, interest and free entry.
   - `railoptions.ts` `rail_options`: rail routes between two cities — direct links first, then one-change routes via a hub, fastest first, from the shipped rail graph; multi-change fastest route and honest no-route notes.
   - `comparedestinations.ts` `compare_destinations`: 2 to 4 destinations side by side (cost per day by tier, best months, sight count, top sights, tags) with a which-fits-what summary.

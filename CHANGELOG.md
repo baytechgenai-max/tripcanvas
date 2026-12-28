@@ -6,6 +6,37 @@ First version.
 
 ### Server
 
+- `export_trip` format `json` and the new `import_trip` tool: a trip can be saved as a portable
+  JSON file and reopened exactly. `export_trip` with `format: "json"` writes
+  `<trip-slug>.json` (`application/json`): a JSON object with exactly `format`
+  (`"tripcanvas-trip"`), `version` (`1`), `request` (the `plan_trip` arguments that produced the
+  trip, in the schema's own key order, plus the live server's optional `currency`, which never
+  changes the plan), `summary` (the resolved plan: title, `totalDays`, travelers, pace,
+  `budgetTier`, `startDate`/`endDate` when dated, `totalCostUSD`, the cities with id, name,
+  country and days, and each day with its day, date when dated, city and stop count) and
+  `checksum` (`sha256:` plus the digest of the canonical JSON — object keys sorted at every
+  depth — of the first four fields). No clock, randomness or network goes into it: the same trip
+  and request always give the same bytes (two-space indentation, final newline), without a start
+  date too. `import_trip` (`file`: the whole file as text) is read-only, closed-world and text
+  only. It checks the file strictly before planning — at most 131072 UTF-8 bytes, valid JSON, a
+  JSON object with exactly those five fields (no missing or unknown key at any level, including
+  inside `request`, `summary`, cities, days, destinations and `order`), `format` and `version`,
+  the checksum format and value, every `request` value against the same types, limits and enums
+  as the `plan_trip` tool schema, and the `summary` shape and arithmetic (days numbered 1 to
+  `totalDays`, city days adding up, real `YYYY-MM-DD` dates) — then runs the same `planTrip` on
+  the request it carried, so an unknown city or sight is the planner's own error. Every refusal
+  is a `PlanError` (a plain error result, never a crash): not text, empty, too large, not JSON,
+  wrong format or version, missing or unknown field, out-of-range or wrong-typed value, checksum
+  mismatch, unknown city or sight. On success the text is `Imported TripCanvas trip file
+  (tripcanvas-trip v1, checksum verified, N bytes): <title>.` followed by `plan_trip`'s summary,
+  and `structuredContent` is `plan_trip`'s exact trip (same `id`, days, stops, budget, warnings,
+  `avoid`/`leftOut`, `request` echo and `dataQuality`) plus `imported: { format, version,
+  checksum, bytes, request, summary }`; re-exporting the imported trip with the request the file
+  carried gives the same bytes. Engine: `backend/src/engine/tripfile.ts` (`TRIP_FILE_FORMAT`,
+  `TRIP_FILE_VERSION`, `TRIP_FILE_MAX_BYTES`, `buildTripFile`, `tripToJsonFile`, `readTripFile`,
+  `importTripFile`, `tripFileSummary`, `tripFileChecksum`, `canonicalJson`, `sha256Hex` — pure JS,
+  no Buffer or node:crypto — and `canonicalTripRequest`); `export.ts` gains `json` in
+  `EXPORT_FORMATS` and an optional third `request` argument to `exportTrip`. 25 tools, 3 prompts.
 - `plan_gaps`: "where is the plan thin?" Takes the same arguments as `plan_trip`, plans the trip
   with the same engine and lays each day out with `day_plan`'s clock (`timeDayDetailed` on the
   plan's own sights: 09:00 start or when free after the arrival journey, the planner's noon lunch

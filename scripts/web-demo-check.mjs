@@ -2,7 +2,7 @@
 // Checks the static web demo (scripts/build-web-demo.mjs) the way a visitor gets it:
 //   1. the leak scan (no local paths, secrets, source maps or personal identifiers) and size budgets;
 //   2. the folder served as static files with its own _headers (so the CSP is enforced), opened in
-//      headless Chrome: the MCP server in the page lists its twenty-four tools, the starter trip renders in
+//      headless Chrome: the MCP server in the page lists its twenty-five tools, the starter trip renders in
 //      headless Chrome: the MCP server in the page lists every tool, the starter trip renders in
 //      the real view, the presets, Explore, Suggest (cards, a card's plan button and a refused call),
 //      Compare (the side-by-side table, highlighted differences, a malformed result ignored)
@@ -70,7 +70,10 @@ const gz = (f) => gzipSync(readFileSync(join(dir, f))).length / 1024;
 // and the first load 270.3 kB (under the 271 kB ceiling), so the budgets stay. Round 47 also added
 // `plan_gaps` (its day layout and check come from the server code already in host.js): host.js is
 // 235.0 kB and the first load 273.2 kB, so host.js gets 238 kB and the first-load ceiling 276 kB.
-const budgets = { 'host.js': 238, 'dataset-index.js': 30, 'view.html': 115, 'index.html': 6 };
+// Round 48 added the JSON trip file and `import_trip` (`tripfile.ts`: the strict file reader and
+// the pure-JS sha256): host.js is 239.7 kB and the first load 278.0 kB, so host.js gets 243 kB and
+// the first-load ceiling 282 kB.
+const budgets = { 'host.js': 243, 'dataset-index.js': 30, 'view.html': 115, 'index.html': 6 };
 const CHUNK_BUDGET = 16; // one country's chunk: the largest is ~11 kB (the USA, 9 cities); a country that outgrows this wants splitting
 const chunkFiles = readdirSync(join(dir, 'chunks')).filter((f) => f.endsWith('.js'));
 assert.ok(chunkFiles.length >= 10, `expected the data chunks in ${join(dir, 'chunks')}, found ${chunkFiles.length}`);
@@ -80,7 +83,7 @@ for (const f of chunkFiles) assert.ok(gz(`chunks/${f}`) <= CHUNK_BUDGET, `chunks
 const starterChunk = readFileSync(join(dir, 'index.html'), 'utf8').match(/<link rel="modulepreload" href="(chunks\/[^"?]+\.js)\?v=[0-9a-f]+">/)?.[1];
 assert.ok(starterChunk, "index.html should preload the starter trip's chunk");
 const firstLoad = gz('host.js') + gz('dataset-index.js') + gz(starterChunk);
-assert.ok(firstLoad <= 276, `first load (host.js + index + ${starterChunk}) is ${firstLoad.toFixed(1)} kB gzipped, over the 276 kB budget`);
+assert.ok(firstLoad <= 282, `first load (host.js + index + ${starterChunk}) is ${firstLoad.toFixed(1)} kB gzipped, over the 282 kB budget`);
 assert.equal(
   readFileSync(join(dir, 'view.html'), 'utf8'),
   readFileSync(join(root, 'frontend', 'dist', 'index.html'), 'utf8'),
@@ -165,7 +168,7 @@ try {
   await page.waitForFunction(() => window.host && window.HOST_SERVER);
   await page.evaluate(() => window.host.ready);
   const tools = await page.evaluate(async () => (await window.HOST_SERVER.listTools()).tools.map((t) => t.name).sort());
-  assert.deepEqual(tools, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_plan', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'nearby_sights', 'optimize_order', 'packing_list', 'phrasebook', 'plan_gaps', 'plan_trip', 'rail_options', 'split_costs', 'starter_itineraries', 'suggest_trip', 'walking_tour']);
+  assert.deepEqual(tools, ['best_months', 'budget_breakdown', 'check_trip', 'collection', 'compare_destinations', 'compare_trips', 'day_plan', 'day_trips', 'explore_destinations', 'export_trip', 'find_sight', 'fit_budget', 'get_destination', 'import_trip', 'nearby_sights', 'optimize_order', 'packing_list', 'phrasebook', 'plan_gaps', 'plan_trip', 'rail_options', 'split_costs', 'starter_itineraries', 'suggest_trip', 'walking_tour']);
   // The phrasebook table rides inside host.js: the tool answers in the page with no extra request.
   const phrases = await page.evaluate(() => window.HOST_CALL({ name: 'phrasebook', arguments: { destination: 'Kyoto' } }));
   assert.equal(phrases.isError, undefined, JSON.stringify(phrases).slice(0, 200));

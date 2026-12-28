@@ -2,11 +2,16 @@ import type { DayPlan, Trip } from '../types.js';
 import { PlanError } from './planner.js';
 import { tripToGeoJson, tripToGpx, tripToKml } from './maps.js';
 import { DISCLAIMER, trainTimesNote } from './provenance.js';
+import { tripToJsonFile, type TripFileRequest } from './tripfile.js';
 
 export { tripToGeoJson, tripToGpx, tripToKml } from './maps.js';
+export { TRIP_FILE_FORMAT, TRIP_FILE_VERSION, tripToJsonFile } from './tripfile.js';
 
-/** Every format `export_trip` writes: documents (markdown, csv, html), a calendar (ics) and maps (kml, gpx, geojson). */
-export const EXPORT_FORMATS = ['markdown', 'ics', 'kml', 'gpx', 'geojson', 'csv', 'html'] as const;
+/**
+ * Every format `export_trip` writes: documents (markdown, csv, html), a calendar (ics), maps (kml,
+ * gpx, geojson) and the portable JSON trip file (json) that `import_trip` reopens.
+ */
+export const EXPORT_FORMATS = ['markdown', 'ics', 'kml', 'gpx', 'geojson', 'csv', 'html', 'json'] as const;
 export type ExportFormat = (typeof EXPORT_FORMATS)[number];
 
 export interface ExportFile {
@@ -435,8 +440,14 @@ export function tripToCsv(t: Trip): string {
   return `${rows.map((r) => r.map(csvField).join(',')).join('\r\n')}\r\n`;
 }
 
-export function exportTrip(t: Trip, format: ExportFormat): ExportFile {
+/**
+ * The itinerary as a file of the requested format. `request` is the plan_trip arguments that
+ * produced the trip: the JSON trip file carries them so `import_trip` can plan the same trip
+ * again; without them the JSON file rebuilds the request from the trip's echoed request.
+ */
+export function exportTrip(t: Trip, format: ExportFormat, request?: TripFileRequest): ExportFile {
   // Map files need no dates: they are places and an order, so they work for a trip with no start date.
+  if (format === 'json') return { filename: `${slug(t.title)}.json`, mimeType: 'application/json', text: tripToJsonFile(t, request) };
   if (format === 'kml') return { filename: `${slug(t.title)}.kml`, mimeType: 'application/vnd.google-earth.kml+xml', text: tripToKml(t) };
   if (format === 'gpx') return { filename: `${slug(t.title)}.gpx`, mimeType: 'application/gpx+xml', text: tripToGpx(t) };
   if (format === 'geojson') return { filename: `${slug(t.title)}.geojson`, mimeType: 'application/geo+json', text: tripToGeoJson(t) };

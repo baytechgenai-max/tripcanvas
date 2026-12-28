@@ -93,11 +93,15 @@ checks live in `scripts/`. A fork that wants the engine as its own package can m
   shared best months and the plan_trip arguments), break down a trip's budget
   into its five categories, per-city totals and other tiers (`budget.ts`: reads the plan's own
   budget, with an optional tier override), export Markdown, iCalendar, CSV and the printable
-  HTML page (`export.ts`) and the map formats KML, GPX 1.1 and GeoJSON (`maps.ts`: coordinates
+  HTML page (`export.ts`), the portable JSON trip file (`tripfile.ts`: format `tripcanvas-trip`
+  version 1 — the plan_trip arguments, the resolved summary of days, cities and dates, and a
+  sha256 checksum over the canonical JSON, written by `export_trip` format `json` and read back
+  by `import_trip` with a strict schema check before the same `planTrip` runs; pure JS sha256, no
+  Buffer or node:crypto) and the map formats KML, GPX 1.1 and GeoJSON (`maps.ts`: coordinates
   straight from the dataset, no I/O, no clock). `provenance.ts` holds the verified share and the
   data note that closes every text result (`dataQuality` in `structuredContent`). The engine
   takes the dataset as an argument, so tests can pass a synthetic city.
-- **`backend/src/server.ts`** registers twenty-four tools (four of them with the view attached: `plan_trip`, `explore_destinations`, `suggest_trip` and `compare_trips`), three prompts (`plan-a-trip`, `where-to-go`, `starter-trip`), and the
+- **`backend/src/server.ts`** registers twenty-five tools (four of them with the view attached: `plan_trip`, `explore_destinations`, `suggest_trip` and `compare_trips`), three prompts (`plan-a-trip`, `where-to-go`, `starter-trip`), and the
   `ui://tripcanvas/view.html` resource. Every result carries a plain-text summary as well, so hosts
   without MCP Apps still work. Text a caller typed is only ever quoted back cleaned and capped
   (`engine/echo.ts`: control and reordering characters removed, 40 characters, five items and "N
