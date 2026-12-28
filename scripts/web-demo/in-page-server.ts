@@ -82,6 +82,23 @@ function named(name: string, args: Json): string[] {
   return [...ids];
 }
 
+/** A non-empty list of strings at `key` (mustSee / avoid: sight names or ids). */
+function hasList(args: unknown, key: string): boolean {
+  if (!args || typeof args !== 'object') return false;
+  const v = (args as Json)[key];
+  return Array.isArray(v) && v.some((x) => typeof x === 'string' && x.trim());
+}
+
+/**
+ * True when the request looks sights up by name or id across the dataset (mustSee, avoid): the
+ * planner matches them against every city's sights, and a city whose chunk is not loaded yet
+ * only carries stand-ins without ids. Load every chunk first (as suggest_trip does).
+ */
+function looksUpSights(name: string, args: Json): boolean {
+  const sides = name === 'compare_trips' ? [args.a, args.b] : [args];
+  return sides.some((s) => hasList(s, 'mustSee') || hasList(s, 'avoid'));
+}
+
 /** City ids in an explore_destinations answer. */
 const shown = (res: Json): string[] => {
   const r = (res.structuredContent as { results?: { id?: string }[] } | undefined)?.results;
@@ -94,7 +111,7 @@ async function run(params: Json): Promise<Json> {
   const args = (params.arguments ?? {}) as Json;
   const explore = name === 'explore_destinations';
   if (!explore) await loadCities(named(name, args));
-  if (name === 'suggest_trip') await loadAll();
+  if (name === 'suggest_trip' || looksUpSights(name, args)) await loadAll();
   for (let round = 0; round < 12; round++) {
     takeNeeded();
     setLenient(explore);
