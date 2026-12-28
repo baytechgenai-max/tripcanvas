@@ -35,7 +35,7 @@
 // Exit status: 0 when nothing failed, 1 when a check failed (or warned, with --strict), 2 when the
 // check could not run (bad usage, no connection, no browser for --render, or an internal error);
 // with --json that is an { error } object, never an empty stdout or a stack trace.
-import { appendFileSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { appendFileSync, lstatSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { protocolChecks } from './app-check/checks.mjs';
@@ -46,6 +46,26 @@ import { artifactFor, sarifError, sarifReport } from './app-check/sarif.mjs';
 import { defaultWatchPaths, readWatchOption, reapProbeSiblings, serverEntry, stopProcessTree, watchLoop } from './app-check/watch.mjs';
 
 export { report };
+
+/**
+ * Writes a report to the `--output` path. A symbolic link there is refused: `writeFileSync`
+ * follows one, so a link planted at the report path (a shared checkout or CI workspace) would
+ * write the report over its target outside the folder. An existing regular file is overwritten
+ * as before.
+ */
+export function writeOutputFile(path, text) {
+  let stat;
+  try {
+    stat = lstatSync(path);
+  } catch (e) {
+    if (e?.code !== 'ENOENT') throw e;
+  }
+  if (stat) {
+    if (stat.isSymbolicLink()) throw new Error(`refusing to write the report through a symbolic link (${path})`);
+    if (!stat.isFile()) throw new Error(`the output path is not a regular file (${path})`);
+  }
+  writeFileSync(path, text);
+}
 
 const FORMATS = ['text', 'json', 'github', 'junit', 'sarif'];
 
@@ -286,7 +306,7 @@ function printReport(opts, { findings, server, target, seconds, coverage }, { no
   };
   // --output: the file's format follows its extension (else --format); the terminal keeps --format.
   const fileFormat = opts.output && outputFormat(opts.output, opts.format);
-  if (opts.output) writeFileSync(opts.output, `${formatted(fileFormat)}\n`);
+  if (opts.output) writeOutputFile(opts.output, `${formatted(fileFormat)}\n`);
   if (['json', 'junit', 'sarif'].includes(opts.format) && !(opts.output && fileFormat === opts.format)) {
     console.log(formatted(opts.format));
   } else if (opts.format === 'github') {

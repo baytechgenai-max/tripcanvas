@@ -143,7 +143,11 @@ const el = (tag: string, text: string): string => `<${tag}>${xmlText(text)}</${t
 const KML_COLORS = ['ff3c14dc', 'ffe16941', 'ff2e8b57', 'ff0b86f5', 'ffb4309b', 'ffc8a600', 'ff2f4fdb', 'ff5f7a2b'];
 /** The same colours as #rrggbb, for GeoJSON properties that map tools read as "stroke" and "marker-color". */
 const HEX_COLORS = KML_COLORS.map((c) => `#${c.slice(6, 8)}${c.slice(4, 6)}${c.slice(2, 4)}`);
-const colorIndex = (day: number): number => (((day - 1) % KML_COLORS.length) + KML_COLORS.length) % KML_COLORS.length;
+/** The palette slot for a day number; anything that is not a finite number (a hostile value) gets the first colour. */
+const colorIndex = (day: number): number => {
+  const n = Number.isFinite(day) ? Math.trunc(day) : 1;
+  return (((n - 1) % KML_COLORS.length) + KML_COLORS.length) % KML_COLORS.length;
+};
 
 const kmlCoord = (lat: number, lon: number): string => `${dec(lon)},${dec(lat)},0`;
 
@@ -272,7 +276,7 @@ export function tripToGpx(t: Trip): string {
   }
   for (const md of days) {
     if (!md.points.length) continue;
-    o.push('<rte>', el('name', oneLine(dayTitle(md.day))), el('desc', [...dayLines(md.day), `${md.points.length} stops in visit order.`].join('\n')), `<number>${md.day.day}</number>`);
+    o.push('<rte>', el('name', oneLine(dayTitle(md.day))), el('desc', [...dayLines(md.day), `${md.points.length} stops in visit order.`].join('\n')), el('number', String(md.day.day)));
     for (const m of md.points) o.push(gpxPoint('rtept', m, [el('name', gpxLabel(m)), el('type', oneLine(m.stop.category))]));
     o.push('</rte>');
   }

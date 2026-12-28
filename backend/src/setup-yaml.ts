@@ -51,13 +51,12 @@ interface Line {
   end: number;
   indent: number;
   kind: "blank" | "comment" | "content";
+  /** 1-based line number and 0-based position, kept from the scan: a file is walked once, never re-counted. */
+  number: number;
+  index: number;
 }
 
 const KEY = /^("(?:[^"\\]|\\.)*"|'(?:[^']|'')*'|[^\s"'#\[\]{},&*!|>%@`:?-][^:#]*?|-[^\s:#][^:#]*?)\s*:(?=\s|$)/;
-
-function lineNo(text: string, at: number): number {
-  return text.slice(0, at).split("\n").length;
-}
 
 function scan(text: string): Line[] {
   const lines: Line[] = [];
@@ -70,8 +69,8 @@ function scan(text: string): Line[] {
     const indent = raw.length - raw.trimStart().length;
     const trimmed = raw.trim();
     const kind = trimmed === "" ? "blank" : trimmed.startsWith("#") ? "comment" : "content";
-    if (kind === "content" && /^[ ]*\t/.test(raw)) throw new YamlError(`line ${lineNo(text, at)} is indented with a tab, which YAML does not allow.`);
-    lines.push({ text: raw, start: at, end, indent, kind });
+    if (kind === "content" && /^[ ]*\t/.test(raw)) throw new YamlError(`line ${lines.length + 1} is indented with a tab, which YAML does not allow.`);
+    lines.push({ text: raw, start: at, end, indent, kind, number: lines.length + 1, index: lines.length });
     at = end;
   }
   return lines;
@@ -199,7 +198,7 @@ interface Field {
 }
 
 /** Reads the body of one entry (its inner lines) into fields. */
-function readFields(inner: Line[], text: string): Field[] {
+function readFields(inner: Line[]): Field[] {
   const content = inner.filter((l) => l.kind === "content");
   if (content.length === 0) return [];
   const base = content[0]!.indent;
@@ -211,7 +210,7 @@ function readFields(inner: Line[], text: string): Field[] {
       i++;
       continue;
     }
-    const where = `line ${lineNo(text, line.start)}`;
+    const where = `line ${line.number}`;
     if (line.indent !== base) throw new YamlError(`${where} is indented unlike the lines around it.`);
     const m = KEY.exec(line.text.slice(line.indent));
     if (!m) throw new YamlError(`${where} is not a "key: value" line, which is all this reads inside an entry.`);
@@ -237,8 +236,8 @@ function readFields(inner: Line[], text: string): Field[] {
       else if (/^-(\s|$)/.test(children[0]!.text.slice(children[0]!.indent))) {
         const items: Scalar[] = [];
         for (const c of children) {
-          if (c.indent !== children[0]!.indent || !/^-(\s|$)/.test(c.text.slice(c.indent))) throw new YamlError(`line ${lineNo(text, c.start)}: a list this does not read.`);
-          items.push(scalar(stripComment(c.text.slice(c.indent + 1)).value, `line ${lineNo(text, c.start)}`));
+          if (c.indent !== children[0]!.indent || !/^-(\s|$)/.test(c.text.slice(c.indent))) throw new YamlError(`line ${c.number}: a list this does not read.`);
+          items.push(scalar(stripComment(c.text.slice(c.indent + 1)).value, `line ${c.number}`));
         }
         value = items;
       } else {
@@ -246,8 +245,8 @@ function readFields(inner: Line[], text: string): Field[] {
         const cb = children[0]!.indent;
         for (const c of children) {
           const cm = KEY.exec(c.text.slice(c.indent));
-          if (c.indent !== cb || !cm) throw new YamlError(`line ${lineNo(text, c.start)}: a mapping this does not read.`);
-          map[keyName(cm[1]!, `line ${lineNo(text, c.start)}`)] = scalar(stripComment(c.text.slice(c.indent + cm[0].length)).value, `line ${lineNo(text, c.start)}`);
+          if (c.indent !== cb || !cm) throw new YamlError(`line ${c.number}: a mapping this does not read.`);
+          map[keyName(cm[1]!, `line ${c.number}`)] = scalar(stripComment(c.text.slice(c.indent + cm[0].length)).value, `line ${c.number}`);
         }
         value = map;
       }
@@ -322,7 +321,7 @@ function parse(text: string): { lines: Line[]; ext: Extensions | null } {
   let last = header;
   for (const line of block) {
     if (line.kind !== "content") continue;
-    const where = `line ${lineNo(text, line.start)}`;
+    const where = `line ${line.number}`;
     last = line;
     if (line.indent < childIndent) throw new YamlError(`${where} is indented less than the entries before it.`);
     if (line.indent === childIndent) {
@@ -334,8 +333,9 @@ function parse(text: string): { lines: Line[]; ext: Extensions | null } {
   }
   // An entry runs from its header to its last content line; the comments and blank lines between those belong to it.
   for (const entry of entries) {
-    const from = lines.indexOf(entry.header);
-    const to = lines.indexOf(entry.lines[entry.lines.length - 1]!);
+    // Both lines were scanned in this file, so their index is their place: no search through `lines`.
+    const from = entry.header.index;
+    const to = entry.lines[entry.lines.length - 1]!.index;
     entry.lines = lines.slice(from, to + 1);
     entry.inner = entry.lines.slice(1);
   }
@@ -343,17 +343,17 @@ function parse(text: string): { lines: Line[]; ext: Extensions | null } {
 }
 
 /** The `tripcanvas` entry of a parse, with the fields it holds; undefined when there is none. */
-function ours(ext: Extensions | null, name: string, text: string): { entry: Entry; fields: Field[] } | undefined {
+function ours(ext: Extensions | null, name: string): { entry: Entry; fields: Field[] } | undefined {
   const matches = ext?.entries.filter((e) => e.key === name) ?? [];
-  if (matches.length > 1) throw new YamlError(`the "${name}" entry is there twice (line ${lineNo(text, matches[1]!.header.start)}): this does not edit that.`);
+  if (matches.length > 1) throw new YamlError(`the "${name}" entry is there twice (line ${matches[1]!.header.number}): this does not edit that.`);
   const entry = matches[0];
   if (!entry) return undefined;
   const km = KEY.exec(entry.header.text.slice(entry.header.indent))!;
   const rest = stripComment(entry.header.text.slice(entry.header.indent + km[0].length)).value;
-  const where = `line ${lineNo(text, entry.header.start)}`;
+  const where = `line ${entry.header.number}`;
   if (rest !== "") throw new YamlError(`${where}: the "${name}" entry is written inline ("${rest}"), not as a block: this does not edit it.`);
   if (entry.lines.some((l) => l.kind === "content" && /(^|[\s:\[{,-])[&*!][^\s]/.test(stripCommentAll(l.text)))) throw new YamlError(`${where}: the "${name}" entry uses an anchor, alias or tag, which this does not edit.`);
-  return { entry, fields: readFields(entry.inner, text) };
+  return { entry, fields: readFields(entry.inner) };
 }
 
 /** The line without its trailing comment and without what is inside quotes (for looking for anchors). */
@@ -444,7 +444,7 @@ function check(oldText: string, newText: string, name: string, wanted: YamlServe
   let ok: boolean;
   try {
     const { ext } = parse(newText);
-    const mine = ours(ext, name, newText);
+    const mine = ours(ext, name);
     ok = wanted ? mine !== undefined && sameEntry(mine.fields, wanted, name) : mine === undefined;
     if (ok) ok = same(untouched(oldText, name), untouched(newText, name));
   } catch {
@@ -458,7 +458,7 @@ export function planGooseConfig(text: string | null, server: YamlServer, name = 
   if (text === null) throw new YamlError("the file does not exist.");
   const nl = newline(text);
   const { ext } = parse(text);
-  const mine = ours(ext, name, text);
+  const mine = ours(ext, name);
   if (mine && sameEntry(mine.fields, server, name)) return { status: "same", text };
   let next: string;
   let status: YamlEdit["status"];
@@ -498,7 +498,7 @@ export function planGooseConfig(text: string | null, server: YamlServer, name = 
 export function removeGooseConfig(text: string | null, name = NAME): YamlEdit {
   if (text === null) return { status: "absent", text: "" };
   const { ext } = parse(text);
-  const mine = ours(ext, name, text);
+  const mine = ours(ext, name);
   if (!mine || !ext) return { status: "absent", text };
   const first = mine.entry.lines[0]!;
   const last = mine.entry.lines[mine.entry.lines.length - 1]!;
