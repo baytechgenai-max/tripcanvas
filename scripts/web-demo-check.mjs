@@ -425,6 +425,43 @@ try {
     (await window.axe.run(document, { runOnly: ['label-content-name-mismatch'] })).violations.flatMap((v) => v.nodes.map((n) => n.target.join(' '))),
   );
   assert.deepEqual(mismatch, [], `buttons whose name leaves out their visible text: ${mismatch.join(', ')}`);
+  // Keyboard at 390 px (round 48): focus the first must-see toggle, Enter pins and Space unpins;
+  // the star is 44 px, aria-pressed flips, the live region announces it, focus stays on the
+  // toggle, the Must-see chip appears and the row still fits the phone without overflow.
+  {
+    const ppin = pv.locator('button.pin').first();
+    const pl = await ppin.getAttribute('aria-label');
+    const pname = pl.replace(/^Must-see: /, '');
+    await ppin.focus();
+    await ppin.press('Enter');
+    await pv.waitForFunction((l) => document.querySelector(`button.pin[aria-label="${l}"]`)?.getAttribute('aria-pressed') === 'true', pl);
+    await pv.waitForFunction(() => !document.getElementById('app').classList.contains('busy'));
+    const after = await pv.evaluate(() => {
+      const pin = document.querySelector('button.pin[aria-pressed="true"]');
+      const r = pin.getBoundingClientRect();
+      return {
+        w: Math.round(r.width),
+        h: Math.round(r.height),
+        sw: document.documentElement.scrollWidth,
+        vw: document.documentElement.clientWidth,
+        chips: document.querySelectorAll('.panel .chip.must').length,
+        status: document.getElementById('move-status').textContent,
+        focused: document.activeElement === pin,
+      };
+    });
+    assert.equal(after.w, 44, `the pinned toggle is ${after.w} px wide`);
+    assert.equal(after.h, 44, `the pinned toggle is ${after.h} px tall`);
+    assert.ok(after.sw <= after.vw, `phone pinned row overflows: ${after.sw} > ${after.vw}`);
+    assert.equal(after.chips, 1, 'the Must-see chip fits at 390 px');
+    assert.ok(after.focused, 'focus stays on the toggle after Enter');
+    assert.ok(after.status.startsWith(`Pinned ${pname} as a must-see`), after.status);
+    await pv.locator(`button.pin[aria-label="${pl}"]`).press(' ');
+    await pv.waitForFunction((l) => document.querySelector(`button.pin[aria-label="${l}"]`)?.getAttribute('aria-pressed') === 'false', pl);
+    await pv.waitForFunction(() => !document.getElementById('app').classList.contains('busy'));
+    const off = await pv.evaluate(() => document.getElementById('move-status').textContent);
+    assert.ok(off.startsWith(`Unpinned ${pname}; it is no longer a must-see`), off);
+    console.log(`phone (390 px) must-see: Enter pin "${pname}" -> "${after.status}" -> Space unpin "${off}"; 44 px, no overflow`);
+  }
   await phone.close();
   console.log('phone (390 px): every control at least 44 px, globe canvas named with a role, labels in names');
 
@@ -492,11 +529,33 @@ try {
     }
     await pv2.waitForFunction(() => /^8 days: Tokyo/.test(document.querySelector('h1')?.textContent ?? ''));
     await pv2.waitForFunction(() => !document.getElementById('app').classList.contains('busy'));
+    // The view is a cross-origin sandboxed frame: a click sent in the same instant as the scroll
+    // that brings the button on screen is routed by the old picture to the host page's <iframe>
+    // element (see the reorder step). Scroll first, let both documents draw, and click again
+    // when the host page got the click: a person clicks what is already drawn.
+    const clickInView = async (frame, locator) => {
+      await locator.scrollIntoViewIfNeeded();
+      const drawn = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      for (let attempt = 0; attempt < 4; attempt++) {
+        await pp.evaluate(drawn);
+        await frame.evaluate(drawn);
+        await pp.evaluate(() => {
+          window.missedClick = '';
+          document.addEventListener('click', (e) => { if (e.target.id === 'view') window.missedClick = `${e.clientX},${e.clientY}`; }, { capture: true, once: true });
+        });
+        const n = await pp.evaluate(() => window.host.calls.length);
+        await locator.click();
+        await pp.waitForFunction((k) => window.host.calls.length > k || window.missedClick, n);
+        if (!(await pp.evaluate(() => window.missedClick))) return;
+        await pp.waitForTimeout(150);
+      }
+      throw new Error('the click on the must-see toggle reached the host page\'s <iframe> element, not the view, in 4 tries');
+    };
     const pin = pv2.locator('button.pin').first();
     const label = await pin.getAttribute('aria-label');
     const name = label.replace(/^Must-see: /, '');
     const before = await pp.evaluate(() => window.host.calls.length);
-    await pin.click();
+    await clickInView(pv2, pin);
     await pp.waitForFunction((n) => window.host.calls.length > n, before);
     await pv2.waitForFunction((l) => document.querySelector(`button.pin[aria-label="${l}"]`)?.getAttribute('aria-pressed') === 'true', label);
     const call = await pp.evaluate(() => window.host.calls.at(-1));
@@ -506,7 +565,7 @@ try {
     const saidPin = await pv2.evaluate(() => document.querySelector('#move-status').textContent);
     assert.ok(saidPin.startsWith(`Pinned ${name} as a must-see`), saidPin);
     await pp.waitForFunction(() => /request\.mustSee/.test(document.getElementById('context-text').textContent));
-    await pv2.locator(`button.pin[aria-label="${label}"]`).click();
+    await clickInView(pv2, pv2.locator(`button.pin[aria-label="${label}"]`));
     await pv2.waitForFunction((l) => document.querySelector(`button.pin[aria-label="${l}"]`)?.getAttribute('aria-pressed') === 'false', label);
     const saidUnpin = await pv2.evaluate(() => document.querySelector('#move-status').textContent);
     assert.ok(saidUnpin.startsWith(`Unpinned ${name}; it is no longer a must-see`), saidUnpin);
@@ -548,8 +607,35 @@ try {
     const bad = await ip.evaluate(() => window.HOST_CALL({ name: 'import_trip', arguments: { file: '{"format":"tripcanvas-trip"}' } }));
     assert.equal(bad.isError, true, 'a malformed file is refused');
     assert.match(bad.content[0].text, /Missing field in the trip file|not valid JSON/);
+    // Through the host, the way a model's tool call reaches an open view: a damaged file is an
+    // error that is toasted while the trip on screen stays, then the exported file reopens and
+    // the view renders the itinerary and the globe, with the must-see chip; the model panel says
+    // what was imported. Nothing extra is requested (the CSP and the request log are checked at
+    // the end of the run as for every other step).
+    let iv;
+    for (let i = 0; i < 100 && !iv; i++) {
+      iv = ip.frames().find((f) => f.parentFrame() === ip.mainFrame() && /\/view(\.html)?$/.test(new URL(f.url()).pathname));
+      if (!iv) await ip.waitForTimeout(100);
+    }
+    assert.ok(iv, 'the import page view iframe');
+    await iv.waitForFunction(() => /^8 days: Tokyo/.test(document.querySelector('h1')?.textContent ?? ''));
+    await iv.waitForFunction(() => !document.getElementById('app').classList.contains('busy'));
+    const badShow = await ip.evaluate(() => window.host.show('import_trip', { file: '{"format":"tripcanvas-trip","version":1}' }));
+    assert.equal(badShow, true, 'a damaged file is an error result through the host');
+    await iv.waitForSelector('.toast.show');
+    assert.match(await iv.evaluate(() => document.querySelector('.toast').textContent), /Missing field in the trip file/);
+    assert.match(await iv.evaluate(() => document.querySelector('h1')?.textContent ?? ''), /^8 days/, 'a failed import leaves the trip on screen');
+    const goodShow = await ip.evaluate((text) => window.host.show('import_trip', { file: text }), file);
+    assert.equal(goodShow, false, 'the exported file imports through the host');
+    await iv.waitForFunction(() => /^3 days in Tokyo/.test(document.querySelector('h1')?.textContent ?? ''));
+    await iv.waitForFunction(() => !document.getElementById('app').classList.contains('busy'));
+    assert.equal(await iv.locator('.panel .chip.must').count(), 1, 'the imported must-see shows its chip in the view');
+    assert.equal(await iv.locator('canvas.globe').count(), 1, 'the globe renders beside the reopened itinerary');
+    assert.deepEqual(await iv.locator('section.day h2.cardtitle').count(), 3, 'the reopened itinerary lists its 3 days (Classic draws the tips as a section.day too)');
+    assert.match(await ip.evaluate(() => document.getElementById('model-meta').textContent), /^import_trip: /);
+    assert.match(await ip.evaluate(() => document.getElementById('model-text').textContent), /^Imported TripCanvas trip file \(tripcanvas-trip v1, checksum verified, \d+ bytes\): 3 days in Tokyo\./);
     await ip.close();
-    console.log(`import_trip: static demo reopened "${reopened.title}" with its must-see; a malformed file refused`);
+    console.log(`import_trip: static demo reopened "${reopened.title}" with its must-see; a malformed file refused; through the host the reopened trip rendered (3 days, globe, Must-see chip) and a damaged file toasted the error`);
   }
   // A share link (`plan --share`: view.html#t=<token>): the view file hands the token to this page,
   // the host passes it on in the iframe's address and the view plans that trip instead of the

@@ -6,6 +6,28 @@ First version.
 
 ### Server
 
+- Trip-file recovery and resilience QA (round 49): `import_trip` now refuses a checksum-valid
+  trip file whose summary contradicts the request on the parts the request alone fixes — party
+  size (`travelers`), `pace`, `budgetTier` and `startDate`/`endDate` — because no export from any
+  dataset can disagree with the re-plan on those, so a summary that does says the file was edited
+  after export (a checksum is not a signature). `checkSummaryAgreesWithPlan` in
+  `backend/src/engine/tripfile.ts` runs right after `planTrip` and raises
+  `Invalid summary in the trip file: …`; the dataset-derived summary fields (title, total cost,
+  cities, stop counts and the day split) are still carried verbatim under `imported.summary` and
+  never used to build the trip, so a file exported by an older dataset still re-plans with the
+  shipped data (its summary is reported as read). `backend/test/trip-export-import.test.ts`
+  gained 7 recovery tests (30 total): every truncation offset of two exported files (843-
+  character and a multi-byte/emoji one), trailing garbage vs whitespace / CRLF / CR / BOM /
+  re-indented copies and the exact byte-limit boundary, wrong versions (0, 2, `"1"`, 1.5, null,
+  true, list, object) and `1.0` as the number 1, older/other-schema shapes (each missing summary
+  field, legacy keys at every level, a v0 root, `cities` instead of `destinations`, day stops as
+  a list, a v0 format string), lying summaries (the refused request-fixed fields; accepted
+  dataset lies that leave the re-planned trip equal to `plan_trip`), files from another dataset
+  (unknown city / must-see / avoid refused by the planner, unknown `excludePois` / `order` and
+  summary ids ignored), and atomicity (export → corrupt → import fails → export again is
+  byte-identical on disk and through the tools; no file written, the destination table
+  unchanged, a second import identical). One existing boundary-values test now sets a summary
+  that matches its boundary request.
 - Hardening QA of every tool handler (round 48): all 25 tools driven through a real MCP client
   with garbage arguments — non-record values, wrong types, unknown and prototype keys, oversized
   strings and arrays, deeply nested JSON, bad dates and enums, control and bidi characters — and
@@ -830,6 +852,29 @@ First version.
 
 ### Tooling
 
+- Round 48 workflow coverage extended in the browser checks (round 49):
+  - `scripts/preview.mjs` adds a `pinned` preview sample (the 8-day Japan trip with two stops
+    pinned as must-see: pressed `.pin` toggles and two `Must-see` chips); `layout-check.mjs` and
+    `a11y-check.mjs` walk it in every layout at 320/390/768/1100 px (and axe at 390 px, light and
+    dark), and the forced-colours pass compares a pressed star's fill with an unpressed one
+    (`Highlight` / `HighlightText`).
+  - `scripts/e2e-host.mjs` has a 390 px phone section with touch in every layout: `.pin` targets
+    are 44 px, a tap pins and unpins (pressed state, chip, `#move-status` with `role="status"`,
+    model context naming the sight and `request.mustSee`) with no horizontal overflow before or
+    after the chip, and Enter / Space pin and unpin with focus kept on the toggle. It also runs
+    `export_trip` json → `import_trip` through the host (the reopened trip renders with its
+    Must-see chip) and checks that a damaged file is an error result that leaves the trip on
+    screen. The held-call `aria-busy` step now holds the call for 1500 ms instead of 400 ms
+    (a layout switch took longer than 400 ms under load and the step timed out).
+  - `scripts/web-demo-check.mjs`: the must-see click step scrolls first, lets both documents
+    draw and retries when the click is routed to the host page's `<iframe>` element (the
+    cross-origin scroll race the reorder step already documents; it timed out on one of two
+    baseline runs on this machine); the phone section pins and unpins with the keyboard at 390 px (44 px,
+    no overflow, focus kept, live region); and the `import_trip` step now goes through
+    `window.host.show` as a model's call would: a damaged file is toasted and leaves the starter
+    trip up, then the exported file reopens, the view renders the 3-day itinerary and the globe
+    with the Must-see chip, and the model panel shows the `Imported TripCanvas trip file …`
+    line — still with no outside requests, no CSP violations and no page errors.
 - The static web demo reopens saved trips (round 48 hardening QA): `scripts/web-demo-check.mjs`
   gained an `import_trip` step — on a fresh page, export a Tokyo trip with a must-see, reopen it,
   compare the reopened trip with `plan_trip`'s `structuredContent` and the request and summary

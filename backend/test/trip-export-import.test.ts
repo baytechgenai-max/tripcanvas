@@ -7,9 +7,13 @@
 // read from the file. Malformed files are refused with an error result, never an exception.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { Client } from '@modelcontextprotocol/client';
 import { InMemoryTransport } from '@modelcontextprotocol/server';
+import { allDestinations } from '../src/data.js';
 import {
   EXPORT_FORMATS,
   exportTrip,
@@ -515,15 +519,34 @@ test('out-of-range and wrong-typed request values are refused', () => {
     ['currency not a code', (f) => { (f.request as unknown as Record<string, unknown>).currency = 'EURO'; }, /currency/],
   ];
   for (const [label, patch, pattern] of bad) refuses(reseal(patch), pattern, label);
-  // Valid boundary values still import (and plan).
+  // Valid boundary values still import (and plan): the summary is the plan for the same request.
+  const edgeArgs: TripFileRequest = {
+    destinations: [{ query: 'Tokyo', days: 2 }],
+    travellers: 6,
+    style: 'mid',
+    pace: 'relaxed',
+    month: 1,
+    optimizeRoute: false,
+    travelMode: 'auto',
+    excludePois: [],
+    returnToStart: false,
+    mustSee: [],
+    avoid: [],
+    interests: [],
+    order: [],
+  };
+  const edgeTrip = planTrip(edgeArgs);
+  assert.equal(edgeTrip.totalDays, 2);
   const edges = reseal((f) => {
-    f.request = { destinations: [{ query: 'Tokyo', days: 2 }], travellers: 6, style: 'mid', pace: 'relaxed', month: 1, optimizeRoute: false, travelMode: 'auto', excludePois: [], returnToStart: false };
-    f.request.mustSee = [];
-    f.request.avoid = [];
-    f.request.interests = [];
-    f.request.order = [];
+    f.request = edgeArgs;
+    f.summary = tripFileSummary(edgeTrip);
   });
   assert.equal(importTripFile(edges).trip.totalDays, 2);
+  // The empty lists are carried in the file and read back as empty lists.
+  const edgesParsed = JSON.parse(tripToJsonFile(edgeTrip, edgeArgs)) as TripFile;
+  assert.deepEqual(edgesParsed.request.excludePois, []);
+  assert.deepEqual(edgesParsed.request.order, []);
+  assert.deepEqual(importTripFile(tripToJsonFile(edgeTrip, edgeArgs)).trip, edgeTrip);
 });
 
 test('summary values are checked strictly against the plan shape', () => {
@@ -734,4 +757,251 @@ test('truncated, mutated and adversarial files only ever raise a PlanError', () 
   // refused by name if no city matches): a PlanError, never a crash.
   const ctrl = reseal((f) => { f.request.destinations = ['At\u0000lantis\u202e']; });
   assert.throws(() => importTripFile(ctrl), (e: unknown) => e instanceof PlanError && /Not in the TripCanvas dataset yet/.test((e as Error).message));
+});
+
+// ---------- recovery: truncated, trailing, old-schema, lying and foreign-dataset files ----------
+
+test('a trip file truncated at any offset is refused cleanly: every offset but the final newline', () => {
+  // Every prefix of the exported file: a PlanError with a named reason, never another exception.
+  // (Only the last character is the final newline; without it the file is still the whole JSON.)
+  for (let cut = 0; cut < validText.length - 1; cut++) {
+    const prefix = validText.slice(0, cut);
+    assert.throws(
+      () => importTripFile(prefix),
+      (e: unknown) => e instanceof PlanError && /empty|not valid JSON|Missing field|Unknown field|checksum|Invalid|format|version/i.test((e as Error).message),
+      `cut at ${cut} (…${JSON.stringify(prefix.slice(-12))})`,
+    );
+  }
+  assert.deepEqual(importTripFile(validText.slice(0, validText.length - 1)).trip, validTrip, 'without the final newline');
+  assert.deepEqual(importTripFile(validText).trip, validTrip, 'the whole file');
+  // A larger file whose text carries multi-byte characters and an emoji: every offset too, including
+  // cuts that split a surrogate pair.
+  const bigArgs: TripFileRequest = { destinations: ['Tokyo', 'Kyoto'], days: 6, startDate: '2027-04-12', interests: ['food', 'art & culture — 日本 🍜'] };
+  const bigTrip = planTrip(bigArgs);
+  const bigText = tripToJsonFile(bigTrip, bigArgs);
+  assert.ok(bigText.length > validText.length && bigText.includes('🍜'));
+  for (let cut = 0; cut < bigText.length - 1; cut++) {
+    assert.throws(() => importTripFile(bigText.slice(0, cut)), (e: unknown) => e instanceof PlanError, `large cut at ${cut}`);
+  }
+  assert.deepEqual(importTripFile(bigText).trip, bigTrip);
+  // Through the tool: a truncated paste is an error result with no structuredContent and no crash.
+  return (async () => {
+    const { client, close } = await connect();
+    try {
+      for (const cut of [0, 1, Math.floor(validText.length / 3), validText.length - 2]) {
+        const res = (await client.callTool({ name: 'import_trip', arguments: { file: validText.slice(0, cut) } })) as ToolResult;
+        assert.equal(res.isError, true, `tool cut ${cut}`);
+        assert.equal(res.structuredContent, undefined);
+        assert.equal(typeof res.content[0]!.text, 'string');
+        assert.ok(res.content[0]!.text!.length < 400);
+      }
+    } finally {
+      await close();
+    }
+  })();
+});
+
+test('trailing garbage is refused; whitespace, CRLF and a BOM around the JSON import the same trip', () => {
+  for (const tail of ['x', '{}', '[]', 'null', '1', '"x"', ',', ']', '}', ' // comment', '/* c */', '\u0000', '\uFEFF', '\u200b', '  x']) {
+    refuses(`${validText}${tail}`, /not valid JSON/i, `tail ${JSON.stringify(tail)}`);
+  }
+  refuses(`${validText.replace(/\n$/, '')},`, /not valid JSON/i, 'trailing comma');
+  refuses(`${validText}${validText}`, /not valid JSON/i, 'a second copy of the file appended');
+  refuses(` \uFEFF${validText}`, /not valid JSON/i, 'a BOM after whitespace');
+  refuses(`\uFEFF\uFEFF${validText}`, /not valid JSON/i, 'two BOMs');
+  // Whitespace anywhere JSON allows it, CRLF or CR line endings and a leading BOM change no value:
+  // the checksum is over the canonical payload, so all of these are the same trip.
+  for (const [label, text] of [
+    ['trailing newlines', `${validText}\n\n`],
+    ['trailing CRLF and tabs', `${validText}\r\n\t `],
+    ['leading whitespace', ` \r\n\t${validText}`],
+    ['CRLF line endings', validText.replace(/\n/g, '\r\n')],
+    ['CR line endings', validText.replace(/\n/g, '\r')],
+    ['BOM with CRLF and surrounding whitespace', `\uFEFF  \r\n${validText.replace(/\n/g, '\r\n')}\r\n`],
+    ['re-serialised with one-space indentation', `${JSON.stringify(JSON.parse(validText), null, 1)}\n`],
+  ] as Array<[string, string]>) {
+    assert.deepEqual(importTripFile(text).trip, validTrip, label);
+  }
+  // A file exactly at the byte limit with the padding before the JSON still imports.
+  const pad = ' '.repeat(TRIP_FILE_MAX_BYTES - new TextEncoder().encode(validText).length);
+  assert.equal(new TextEncoder().encode(pad + validText).length, TRIP_FILE_MAX_BYTES);
+  assert.deepEqual(importTripFile(pad + validText).trip, validTrip);
+  refuses(`${pad} ${validText}`, /too large/i, 'one byte over the limit');
+});
+
+test('a file with a version other than the number 1 is refused, naming the version', () => {
+  const versions: Array<[string, unknown]> = [
+    ['version 0', 0],
+    ['version 2', 2],
+    ['version as text', '1'],
+    ['version 1.5', 1.5],
+    ['version null', null],
+    ['version true', true],
+    ['version list', [1]],
+    ['version object', { v: 1 }],
+  ];
+  for (const [label, version] of versions) {
+    const f = JSON.parse(validText) as TripFile;
+    (f as unknown as Record<string, unknown>).version = version;
+    f.checksum = tripFileChecksum({ format: f.format, version: f.version, request: f.request, summary: f.summary });
+    refuses(JSON.stringify(f, null, 2), /Unsupported trip file version: .*This TripCanvas reads version 1/, label);
+  }
+  // The JSON number 1 written with a decimal part is the number 1 (the checksum covers the value).
+  const decimal = validText.replace('"version": 1', '"version": 1.0');
+  assert.notEqual(decimal, validText);
+  assert.deepEqual(importTripFile(decimal).trip, validTrip);
+});
+
+test('a file in an older or other schema is refused by name, never crashed on', () => {
+  // A required summary field missing.
+  for (const key of ['title', 'totalDays', 'travelers', 'pace', 'budgetTier', 'totalCostUSD', 'cities', 'days']) {
+    refuses(
+      reseal((f) => { delete (f.summary as unknown as Record<string, unknown>)[key]; }),
+      new RegExp(`Invalid summary in the trip file: missing field "${key}"`),
+      `summary without ${key}`,
+    );
+  }
+  // Extra or legacy keys at every level (re-signed so the unknown key is what is refused).
+  const legacy: Array<[string, (f: Record<string, any>) => void]> = [
+    ['root exportedAt', (f) => { f.exportedAt = '2026-12-01T00:00:00Z'; }],
+    ['root generator', (f) => { f.generator = 'tripcanvas 0.0.9'; }],
+    ['request budget (old name)', (f) => { f.request.budget = 2000; }],
+    ['request date (old name)', (f) => { f.request.date = '2027-04-12'; }],
+    ['request travellerCount', (f) => { f.request.travellerCount = 2; }],
+    ['summary currency', (f) => { f.summary.currency = 'USD'; }],
+    ['summary generatedAt', (f) => { f.summary.generatedAt = '2026-12-01'; }],
+    ['summary version', (f) => { f.summary.version = 1; }],
+    ['summary pacing (old pace key)', (f) => { f.summary.pacing = 'balanced'; }],
+    ['city lat', (f) => { f.summary.cities[0].lat = 35; }],
+    ['day notes', (f) => { f.summary.days[0].notes = []; }],
+    ['destination alias', (f) => { f.request.destinations = [{ query: 'Tokyo', days: 3, name: 'Tokyo' }, { query: 'Kyoto' }]; }],
+  ];
+  for (const [label, patch] of legacy) refuses(reseal(patch as never), /unknown field/i, label);
+  // A v0-style document: everything at the root, no request, summary or checksum.
+  refuses(JSON.stringify({ format: 'tripcanvas-trip', version: 0, cities: ['Tokyo'], days: 3 }), /Missing field in the trip file: "request"/, 'v0 root');
+  // An older request that named its cities instead of destinations.
+  refuses(reseal((f) => { f.request = { cities: ['Tokyo'], days: 3 } as unknown as TripFileRequest; }), /Invalid request in the trip file: (unknown field "cities"|destinations)/, 'request with cities');
+  // Older summary shapes: the trip's own day objects (stops as a list), cities as names, a null pace.
+  refuses(reseal((f) => { (f.summary.days as unknown as Array<Record<string, unknown>>)[0].stops = ['x']; }), /Invalid summary in the trip file: .*stops/i, 'day stops as a list');
+  refuses(reseal((f) => { (f.summary as unknown as Record<string, unknown>).cities = ['Tokyo', 'Kyoto']; }), /Invalid summary in the trip file: cities\[0\]/i, 'cities as names');
+  refuses(reseal((f) => { (f.summary as unknown as Record<string, unknown>).pace = null; }), /Invalid summary in the trip file: pace/i, 'null pace');
+  // The format string itself is exact: a v0/other product's format is refused with both names.
+  refuses(reseal((f) => { (f as { format: string }).format = 'tripcanvas-trip-v0'; }), /Not a TripCanvas trip file: format is "tripcanvas-trip-v0", expected "tripcanvas-trip"/, 'v0 format');
+});
+
+test('a checksum-valid summary that contradicts the request is refused; dataset figures stay informational', () => {
+  // Party size, pace, budget tier and dates come from the request alone: no export from any
+  // dataset can disagree with the re-plan, so a file that does was edited after export.
+  const dated: Array<[string, (f: TripFile) => void, RegExp]> = [
+    ['travelers', (f) => { f.summary.travelers = 4; }, /Invalid summary in the trip file: it says 4 travelers but the request plans for 2 travelers\./],
+    ['pace', (f) => { f.summary.pace = 'packed'; }, /Invalid summary in the trip file: it says pace "packed" but the request plans at pace "balanced"\./],
+    ['budgetTier', (f) => { f.summary.budgetTier = 'luxury'; }, /Invalid summary in the trip file: it says budgetTier "luxury" but the request plans "mid"\./],
+    ['startDate', (f) => { f.summary.startDate = '2030-01-01'; }, /Invalid summary in the trip file: it says startDate "2030-01-01" but the request plans startDate "2027-04-12"\./],
+    ['endDate', (f) => { f.summary.endDate = '2030-01-06'; }, /Invalid summary in the trip file: it says endDate "2030-01-06" but the request plans endDate "2027-04-17"\./],
+    ['endDate dropped', (f) => { delete (f.summary as unknown as Record<string, unknown>).endDate; }, /Invalid summary in the trip file: it has no endDate but the request plans endDate "2027-04-17"\./],
+    ['startDate dropped', (f) => { delete (f.summary as unknown as Record<string, unknown>).startDate; }, /Invalid summary in the trip file: it has no startDate but the request plans startDate "2027-04-12"\./],
+  ];
+  for (const [label, patch, pattern] of dated) refuses(reseal(patch), pattern, label);
+  // An undated request with a dated summary is a lie too.
+  const undatedArgs: TripFileRequest = { destinations: ['Kyoto'], days: 2 };
+  const undatedTrip = planTrip(undatedArgs);
+  const undated = JSON.parse(tripToJsonFile(undatedTrip, undatedArgs)) as TripFile;
+  undated.summary.startDate = '2027-04-12';
+  undated.summary.endDate = '2027-04-13';
+  undated.checksum = tripFileChecksum({ format: undated.format, version: undated.version, request: undated.request, summary: undated.summary });
+  refuses(JSON.stringify(undated), /Invalid summary in the trip file: it says startDate "2027-04-12" but the request is not dated\./, 'dated summary for an undated request');
+
+  // Dataset-derived figures (title, cost, cities, stop counts, the day split) may legitimately
+  // differ for a file exported by an older dataset: they are reported as read, and the trip is
+  // always the plan for the request, never what the summary claims.
+  const lying = JSON.parse(validText) as TripFile;
+  lying.summary.title = '6 days in Atlantis';
+  lying.summary.totalCostUSD = 1;
+  lying.summary.cities[0].id = 'tokyo-old-dataset';
+  lying.summary.cities[0].name = 'Old Tokyo';
+  lying.summary.days[0].stops = 0;
+  lying.checksum = tripFileChecksum({ format: lying.format, version: lying.version, request: lying.request, summary: lying.summary });
+  const res = importTripFile(JSON.stringify(lying, null, 2));
+  assert.deepEqual(res.trip, validTrip, 'the trip is the plan for the request, not the summary');
+  assert.deepEqual(res.imported.summary, lying.summary, 'the summary is reported verbatim');
+  assert.equal(exportTrip(res.trip, 'json', res.imported.request).text, validText, 're-exporting gives the honest file');
+  // A summary claiming a longer trip than the request asks for (internally consistent, re-signed).
+  const longer = JSON.parse(validText) as TripFile;
+  longer.summary.totalDays = 9;
+  longer.summary.cities = [{ id: 'tokyo', name: 'Tokyo', country: 'Japan', days: 5 }, { id: 'kyoto', name: 'Kyoto', country: 'Japan', days: 4 }];
+  longer.summary.days = Array.from({ length: 9 }, (_, i) => ({ day: i + 1, date: `2027-04-${String(12 + i).padStart(2, '0')}`, city: i < 5 ? 'Tokyo' : 'Kyoto', stops: 3 }));
+  longer.checksum = tripFileChecksum({ format: longer.format, version: longer.version, request: longer.request, summary: longer.summary });
+  const longerRes = importTripFile(JSON.stringify(longer, null, 2));
+  assert.equal(longerRes.trip.totalDays, 6, 'the request asks for 6 days');
+  assert.equal(longerRes.imported.summary.totalDays, 9, 'the file says 9, and that is what is reported');
+});
+
+test('a file from another dataset: unknown city and sight ids are the planner\'s errors; unknown summary ids are reported', () => {
+  refuses(reseal((f) => { f.request.destinations = ['Atlantis']; }), /Not in the TripCanvas dataset yet: Atlantis/, 'unknown destination');
+  refuses(reseal((f) => { f.request.destinations = [{ query: 'Atlantis', days: 2 }]; }), /Not in the TripCanvas dataset yet: Atlantis/, 'unknown destination object');
+  refuses(reseal((f) => { f.request.mustSee = ['Nonexistent Tower']; }), /Must-see not in the TripCanvas dataset: Nonexistent Tower/, 'unknown must-see');
+  refuses(reseal((f) => { f.request.avoid = ['Nonexistent Tower']; }), /Avoid not in the TripCanvas dataset: Nonexistent Tower/, 'unknown avoid');
+  // Ids the planner has nothing to match (excludePois, order) leave the plan to the request.
+  const ignored = reseal((f) => { f.request.excludePois = ['atlantis-old-sight']; f.request.order = [{ city: 'atlantis', days: [['atlantis-old-sight']] }]; });
+  assert.deepEqual(importTripFile(ignored).trip, planTrip(JSON.parse(ignored).request as TripFileRequest));
+  // Summary city ids from another dataset are carried, not trusted: the trip still comes from the request.
+  const foreign = reseal((f) => { f.summary.cities.forEach((c) => { c.id = `old-${c.id}`; c.country = 'Old Japan'; }); });
+  const res = importTripFile(foreign);
+  assert.deepEqual(res.trip, validTrip);
+  assert.deepEqual(res.imported.summary.cities.map((c) => `${c.id}/${c.country}`), ['old-tokyo/Old Japan', 'old-kyoto/Old Japan']);
+});
+
+test('importing a bad file changes nothing: no files, no dataset, and a fresh export is byte-identical', async () => {
+  // On disk: export to a file, corrupt it, the import fails, export again -> the old bytes come back.
+  const dir = mkdtempSync(join(tmpdir(), 'tripcanvas-r49-'));
+  try {
+    const filePath = join(dir, 'trip.json');
+    const first = exportTrip(validTrip, 'json', validArgs).text;
+    writeFileSync(filePath, first);
+    writeFileSync(filePath, first.slice(0, Math.floor(first.length / 2)));
+    assert.throws(() => importTripFile(readFileSync(filePath, 'utf8')), PlanError);
+    writeFileSync(filePath, exportTrip(validTrip, 'json', validArgs).text);
+    assert.equal(readFileSync(filePath, 'utf8'), first, 'the re-export is byte-identical');
+    // Importing (good or bad) creates no file and touches nothing in the working directory.
+    assert.deepEqual(readdirSync(dir), ['trip.json']);
+    const cwd = process.cwd();
+    const cwdBefore = readdirSync(cwd).sort();
+    process.chdir(dir);
+    try {
+      const badFiles = ['', 'x', first.slice(0, 100), first.replace('"days": 6', '"days": 5'), `${first}x`, JSON.stringify({ format: 'tripcanvas-trip', version: 2 })];
+      for (const text of badFiles) assert.throws(() => importTripFile(text), PlanError);
+      assert.doesNotThrow(() => importTripFile(first));
+      assert.deepEqual(readdirSync('.'), ['trip.json'], 'no file was written');
+    } finally {
+      process.chdir(cwd);
+    }
+    assert.deepEqual(readdirSync(cwd).sort(), cwdBefore);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+  // In memory: the dataset passed in is not changed by good or bad imports, and importing twice
+  // gives the same result; a corrupt file leaves no trace on the next export.
+  const dests = allDestinations();
+  const snapshot = JSON.stringify(dests);
+  const good = importTripFile(validText, dests);
+  assert.throws(() => importTripFile(reseal((f) => { f.request.destinations = ['Atlantis']; }), dests), PlanError);
+  assert.throws(() => importTripFile(`${validText}x`, dests), PlanError);
+  assert.throws(() => importTripFile(reseal((f) => { f.summary.travelers = 5; }), dests), PlanError);
+  assert.equal(JSON.stringify(dests), snapshot, 'the dataset is untouched');
+  assert.deepEqual(importTripFile(validText, dests), good, 'a second import gives the same result');
+  // Through the tools: export -> corrupt copy fails -> export again is the same bytes and data.
+  const { client, close } = await connect();
+  try {
+    const args = { destinations: ['Tokyo', 'Kyoto'], days: 6, startDate: '2027-04-12', interests: ['food'] };
+    const before = (await client.callTool({ name: 'export_trip', arguments: { ...args, format: 'json' } })) as ToolResult;
+    const corrupt = before.content[0]!.text!.replace('"days": 6', '"days": 5');
+    const bad = (await client.callTool({ name: 'import_trip', arguments: { file: corrupt } })) as ToolResult;
+    assert.equal(bad.isError, true);
+    assert.equal(bad.structuredContent, undefined);
+    const after = (await client.callTool({ name: 'export_trip', arguments: { ...args, format: 'json' } })) as ToolResult;
+    assert.equal(after.content[0]!.text, before.content[0]!.text, 'the export after the failed import is byte-identical');
+    assert.deepEqual(after.structuredContent, before.structuredContent);
+  } finally {
+    await close();
+  }
 });
