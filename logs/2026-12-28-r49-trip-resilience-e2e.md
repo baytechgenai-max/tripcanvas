@@ -107,22 +107,38 @@ new refusal, `live-off` snapshots are unchanged (no tool description changed), `
   then the 3-day itinerary, the globe and the Must-see chip rendered, model panel showing the
   import line), still under the demo's CSP with no outside requests and no page errors.
 
-## Gates (Node 20.19.4, macOS worktree, branch `r49/trip-resilience-e2e` on `3aac1ef`; scratch HOME/XDG under `~/.cache/vibe-r14/r49-trip-e2e-scratch`; heavy work through `sh ~/.cache/vibe-r13/heavy.sh trip ...`)
+## Merge with main
+
+While this branch was in progress `main` moved to `f5dc778` (merge of `r49/trip-security`: security
+and parser hardening of the exporters, the CLI and setup file writes, and `mcp-app-check`). It was
+merged into `r49/trip-resilience-e2e` after the branch's own commit (`097e82b`): only `CHANGELOG.md`
+and `STATUS.md` conflicted (both rounds added entries at the top) and both sides were kept. Every
+gate below was re-run on the merged tree: the backend suite (749), scripts (195), build, smoke,
+examples, `web:build`, `web:check` and `e2e`; `layout` and `a11y` read only the view bundle,
+`data/` and `scripts/preview.mjs`, none of which `main` changed, so their 344/89 numbers stand.
+
+## Gates (Node 20.19.4, macOS worktree, branch `r49/trip-resilience-e2e` merged with main `f5dc778`; scratch HOME/XDG under `~/.cache/vibe-r14/r49-trip-e2e-scratch`; heavy work through `sh ~/.cache/vibe-r13/heavy.sh trip ...`)
 
 - `npm run typecheck`: clean (backend + frontend).
 - `npm run validate:data`: OK — 202 destinations, 2843 points of interest in 69 file(s), a
   phrasebook of 58 languages in 142 of 144 countries, 9 starter itineraries.
-- `npm run build`: view unchanged at 362,447 bytes; server `backend/dist/index.js` 547,207 bytes
-  (150,866 bytes gzip -9; esbuild reports 534.4kb), +1,047 bytes over `3aac1ef`.
+- `npm run build`: view unchanged at 362,447 bytes; server `backend/dist/index.js` 550,338 bytes
+  (151,874 bytes gzip -9; esbuild reports 537.4kb) on the merged tree — 547,207 bytes (150,866
+  gzip -9) on this branch alone, +1,047 bytes for `checkSummaryAgreesWithPlan`, the rest from
+  `main`'s security hardening.
 - `npm test` (clean second run at load ~30): backend **742/742** (735 + 7 recovery tests), UI
   **234/234**, scripts **194** (193 pass, 1 skipped: the SARIF schema is not downloaded), worker
   **5/5** — **1,175 tests, 0 fail**. (An earlier run at load 80–100 hit two pre-existing load
   timeouts in `allow-origin.test.ts` and `setup.test.ts`; those two files alone: 154/154 pass.)
+  On the merged tree (`main` moved to `f5dc778` = `r49/trip-security` while this branch was in
+  progress; merged keeping both sides of CHANGELOG and STATUS): backend **749/749** (742 + 7 new
+  exporter/CLI/setup tests), UI **234/234**, scripts **195** (194 pass, 1 skipped), worker **5/5**
+  — **1,183 tests, 0 fail**.
 - `npm run smoke`: SMOKE OK (25 tools, 3 prompts, the JSON export → `import_trip` round trip).
 - `npm run examples`: EXAMPLES OK (25 tools' 31 tool-call blocks, 4 CLI blocks).
 - `node --test scripts/test/docs-counts.test.mjs scripts/test/leaks.test.mjs`: 15/15.
-- `npm run web:build`: OK (`.web-demo`: host.js 832.2 kB raw, dataset-index.js 145.2 kB, 144
-  chunks 753.7 kB, view.html 354.0 kB, index.html 11.3 kB; no leaks).
+- `npm run web:build`: OK (`.web-demo`: host.js 833.0 kB raw, dataset-index.js 145.2 kB, 144
+  chunks 753.7 kB, view.html 354.0 kB, index.html 11.3 kB; no leaks; merged tree).
 - Browser checks (mirror of the worktree under `~/.cache/vibe-r14/r49-trip-e2e-mirror`, `scripts/`
   copied with the four launch lines set to the cached Playwright Chromium 1259, each run under
   `lockf /tmp/headless-browser.lock` with a retry on exit 75, nothing in the repo changed for
@@ -138,15 +154,15 @@ new refusal, `live-off` snapshots are unchanged (no tool description changed), `
   - `a11y`: `A11Y OK` — 89/89 ok lines, 0 violations (80 axe scans: 40 cases × light/dark; 9
     forced-colours cases: trip/explore 3/3/3/3/3/1 chosen switches and pinned 4/4/3, the pressed
     and unpressed stars filling differently in Classic and Timeline).
-  - `web:check`: `web demo OK` — every earlier step, the phone keyboard pin/unpin at 390 px, the
+  - `web:check` (re-run on the merged tree): `web demo OK` — every earlier step, the phone keyboard pin/unpin at 390 px, the
     must-see step (with the scroll-first click), and `import_trip` through the host: a damaged
     file toasted `Missing field in the trip file` and left "8 days: Tokyo → Kyoto → Osaka" up,
     then the exported 3-day Tokyo file reopened and the view rendered its 3 days, the globe and
     the Must-see chip, the model panel showed `Imported TripCanvas trip file (tripcanvas-trip v1,
     checksum verified, … bytes): 3 days in Tokyo.`; no outside requests, no CSP violations, no
-    page errors; leak scan clean (host.js 241.4 kB gzip of the 243 kB budget, dataset-index.js
-    29.4 of 30, view.html 104.4 of 115, index.html 4.3 of 6, first load 279.5 kB of the 282 kB
-    ceiling).
+    page errors; leak scan clean (host.js 241.7 kB gzip of the 243 kB budget, dataset-index.js
+    29.4 of 30, view.html 104.4 of 115, index.html 4.3 of 6, first load 279.8 kB of the 282 kB
+    ceiling). `e2e` was re-run on the merged tree too: `E2E OK` (same steps, same numbers).
 
 ## Limits
 

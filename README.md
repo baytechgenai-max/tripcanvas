@@ -426,7 +426,7 @@ rest are estimates (see [About the data](#about-the-data)).
 - **It thinks about time.** With a start date, days are reordered so museums are not planned on the
   day they are closed; day trips start on arrival; sunrise treks and night shows keep their hour.
 - **Small and testable.** The view is one 362 kB HTML file (107 kB gzipped), the server bundle is
-  about 547 kB (151 kB gzipped), the engine answers in well under a millisecond, and a settled globe redraws only its
+  about 550 kB (152 kB gzipped), the engine answers in well under a millisecond, and a settled globe redraws only its
   moving route.
 
 ## Quick start
