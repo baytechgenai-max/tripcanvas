@@ -236,8 +236,13 @@ screen (`.pin`), takes the secondary-text token at full opacity and the accent t
 pressed (`aria-pressed="true"`), has a `Highlight` pair under `forced-colors: active`, and sits
 above the Remove button in the stop's `.stopctl` column so the text column keeps its width at
 320 px. `frontend/test/pin.test.mjs` covers the pure half and the DOM in every layout; the e2e's
-`must-see` step pins and unpins in Classic and its keyboard flow does the same with Enter and
-Space in all three layouts; `layout-check.mjs` measures every `.pin` at 44 px. A refused call
+`must-see` step pins and unpins in Classic, its keyboard flow does the same with Enter and Space
+in all three layouts, and its 390 px touch section taps and presses Enter/Space on the toggle in
+every layout (44 px targets, no horizontal overflow, focus kept, `#move-status` announcing);
+`layout-check.mjs` measures every `.pin` at 44 px on the `pinned` preview (two pinned stops, so
+the Must-see chips are laid out at 320/390/768/1100 px) and `a11y-check.mjs` scans that preview
+and checks its pressed and unpressed stars differ under forced colours; the static web demo check
+pins and unpins through the in-page server and with the keyboard at 390 px. A refused call
 says what to ask instead (`pin Gion as a must-see`, `unpin Gion as a must-see`, or for removing a
 pinned stop `re-plan without Gion`).
 
@@ -299,9 +304,14 @@ because the focused switch carries the change and reorder moves and must-see pin
 `#move-status` line. The shell (`main.ts`) owns every live region — toast, globe pick, move, result and the
 placeholder caption; a layout draws none, so one event is never announced twice. The round-39
 tools `rail_options`, `walking_tour`, `split_costs`, `phrasebook` and `compare_destinations`, and
-round 47's `starter_itineraries` and `plan_gaps`, and round 48's `import_trip`, are text only (no `_meta.ui`, so no view opens for them); should a host pass one of their results to
+round 47's `starter_itineraries` and `plan_gaps`, are text only (no `_meta.ui`, so no view opens
+for them); should a host pass one of their results to
 an open view, `readModel` turns it away (its `kind` is not a view model, or it has none), the view
-on screen stays and nothing is announced.
+on screen stays and nothing is announced. Round 48's `import_trip` is text only too (no view
+opens for it), but its `structuredContent` is a `trip` — the same as `plan_trip`, plus
+`imported` — so if a host passes it to an open view, the view renders the reopened trip (the
+three layouts ignore the extra `imported` field); an error result (a refused file) is toasted as
+a re-plan's error is and the view on screen stays.
 
 ## QA guards in `npm test` (`frontend/test/view-qa.test.mjs`)
 
@@ -598,7 +608,9 @@ they are in the DOM and day headings stay outside `<summary>`, where they keep t
 
 `scripts/preview.mjs` writes one preview page per sample and layout (registered in
 `scripts/themes.mjs`: `trip.html`, `trip-timeline.html`, `trip-compact.html`, etc.) plus
-`empty.html`, the view before any result. The samples are `trip` (8 days in Japan), `explore`,
+`empty.html`, the view before any result. The samples are `trip` (8 days in Japan), `pinned` (the
+same trip with two stops pinned as must-see — pressed toggles and Must-see chips in every
+width), `explore`,
 `suggest` (April, 7 days, 2 travellers, $2,500, food), `compare` (Tokyo and Kyoto, 6 days, with a
 must-see sight, against Lisbon and Porto, 5 days and 3 travellers, budget $2,500, with a must-see
 sight), `world` (40 days, 12 cities), `over` (over

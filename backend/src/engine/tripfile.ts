@@ -684,6 +684,31 @@ export function readTripFile(text: unknown): ReadTripFile {
 }
 
 /**
+ * The parts of the summary that a truthful export can never contradict, whatever dataset it was
+ * written with: the party size, pace, budget tier and dates come from the request alone, so the
+ * re-planned trip fixes them, and a file that says otherwise was edited after export (the
+ * checksum is not a signature). The title, total cost, cities, stop counts and the day split are
+ * derived from the dataset: a file exported by an older dataset may legitimately record them
+ * differently, so they are reported as read and never compared.
+ */
+function checkSummaryAgreesWithPlan(summary: TripFileSummary, trip: Trip): void {
+  const count = (n: number): string => `${n} traveler${n === 1 ? '' : 's'}`;
+  if (summary.travelers !== trip.travelers) {
+    badSummary(`it says ${count(summary.travelers)} but the request plans for ${count(trip.travelers)}.`);
+  }
+  if (summary.pace !== trip.pace) badSummary(`it says pace "${summary.pace}" but the request plans at pace "${trip.pace}".`);
+  if (summary.budgetTier !== trip.budget.tier) badSummary(`it says budgetTier "${summary.budgetTier}" but the request plans "${trip.budget.tier}".`);
+  for (const key of ['startDate', 'endDate'] as const) {
+    const said: string | undefined = summary[key];
+    const planned: string | undefined = trip[key];
+    if (said === planned) continue;
+    if (planned === undefined) badSummary(`it says ${key} ${describeValue(said)} but the request is not dated.`);
+    if (said === undefined) badSummary(`it has no ${key} but the request plans ${key} "${planned}".`);
+    badSummary(`it says ${key} "${said}" but the request plans ${key} "${planned}".`);
+  }
+}
+
+/**
  * Read a trip file and plan it again through the same engine as plan_trip. The trip is identical
  * to plan_trip on the arguments the file carries (same id, days, stops, warnings, budget, leftOut);
  * `imported` is what was read from the file. Throws PlanError for anything wrong with the file.
@@ -691,6 +716,7 @@ export function readTripFile(text: unknown): ReadTripFile {
 export function importTripFile(text: unknown, dests: Destination[] = allDestinations()): TripFileImport {
   const read = readTripFile(text);
   const trip = planTrip(read.request, dests);
+  checkSummaryAgreesWithPlan(read.summary, trip);
   return {
     trip,
     imported: {

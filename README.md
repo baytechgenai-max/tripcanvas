@@ -425,8 +425,8 @@ rest are estimates (see [About the data](#about-the-data)).
   `starter-trip` prompt picks one and plans it in one tap.
 - **It thinks about time.** With a start date, days are reordered so museums are not planned on the
   day they are closed; day trips start on arrival; sunrise treks and night shows keep their hour.
-- **Small and testable.** The view is one 359 kB HTML file (106 kB gzipped), the server bundle is
-  about 506 kB (140 kB gzipped), the engine answers in well under a millisecond, and a settled globe redraws only its
+- **Small and testable.** The view is one 362 kB HTML file (107 kB gzipped), the server bundle is
+  about 550 kB (152 kB gzipped), the engine answers in well under a millisecond, and a settled globe redraws only its
   moving route.
 
 ## Quick start
@@ -1138,15 +1138,20 @@ JSON object; exactly the five fields (no missing, no unknown key, including insi
 `request` value against the same types, limits and enums as the `plan_trip` tool schema (1 to 60 days, 1 to 6 `travellers`,
 1 to 12 `travelers`, 1 to 12 cities, 40 interests, 200 `excludePois`, 12 `mustSee`, 24 `avoid`,
 the custom `order` bounds, dates and a three-letter `currency`); and the `summary` shape
-(days numbered 1 to `totalDays`, city days adding up, real `YYYY-MM-DD` dates). Then the planner's
-own rules apply, so an unknown city or sight is the same error `plan_trip` gives
+(days numbered 1 to `totalDays`, city days adding up, real `YYYY-MM-DD` dates), including the
+parts the request alone fixes: a summary whose party size (`travelers`), `pace`, budget tier or
+`startDate`/`endDate` disagrees with the re-plan is refused, because no export from any dataset
+can differ there (a checksum is not a signature: a file edited after export and re-signed is
+still a lie). Then the planner's own rules apply, so an unknown city or sight is the same error `plan_trip` gives
 (`Not in the TripCanvas dataset yet: Atlantis.`). On success the text is one line saying what it
 read (`Imported TripCanvas trip file (tripcanvas-trip v1, checksum verified, 843 bytes): 2 days
 in Kyoto.`) followed by `plan_trip`'s own summary, and `structuredContent` is `plan_trip`'s
 exactly — same `id`, days, stops, budget, warnings, `avoid`/`leftOut` and `request` echo — plus
 `imported: { format, version, checksum, bytes, request, summary }`. Re-exporting the imported trip
 with the request the file carried gives the same bytes. A file exported by an older dataset may
-plan differently after a dataset update; what it carries is re-planned with the shipped data.
+plan differently after a dataset update; what it carries is re-planned with the shipped data, and
+its dataset-derived summary fields (title, total cost, cities, stop counts, the day split) are
+reported as read and never used to build the trip.
 
 ## How planning works
 

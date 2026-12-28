@@ -29,6 +29,16 @@ const samples = {
     interests: ['food'],
     budgetUSD: 4000,
   }),
+  // Pinned stops as must-see (round 48): two pressed toggles and two Must-see chips, so the
+  // layout, a11y and forced-colours checks cover the pinned state at every width.
+  pinned: planTrip({
+    destinations: ['Tokyo', 'Kyoto', 'Osaka'],
+    days: 8,
+    startDate: '2027-04-05',
+    interests: ['food'],
+    budgetUSD: 4000,
+    mustSee: ['Senso-ji Temple', 'Fushimi Inari Taisha'],
+  }),
   explore: exploreDestinations({ month: 10, interests: ['food', 'history'], limit: 6 }, allDestinations()),
   // Suggest cards: a budget fit, top sights and a plan button on each destination.
   suggest: suggestTrip({ month: 4, days: 7, travellers: 2, budget: 2500, interests: ['food'] }, allDestinations()),
@@ -64,6 +74,7 @@ const samples = {
   none: suggestTrip({ month: 4, days: 7, region: 'Oceania', interests: ['luxury'] }, allDestinations()),
 };
 if (!samples.rail.legs.some((l) => l.via?.length)) throw new Error('the "rail" sample must have a train that changes');
+if (samples.pinned.days.flatMap((d) => d.stops).filter((st) => st.mustSee).length !== 2) throw new Error('the "pinned" sample must have two must-see stops');
 if (!samples.long.title.includes('Bandar Seri Begawan') || samples.long.totalDays !== 20) throw new Error('the "long" sample must be a 20-day trip with long city names');
 if (samples.nothing.results.length) throw new Error('the "nothing" sample must have no explore results');
 if (samples.none.destinations.length) throw new Error('the "none" sample must have no suggest destinations');

@@ -267,8 +267,10 @@ cities, days, destinations, order), another `format` or
 1 to 6 `travellers`, 1 to 12 `travelers`, 1 to 12 destinations, 40 interests, 200 `excludePois`,
 12 `mustSee`, 24 `avoid`, the `order` bounds, a three-letter `currency`), and a `summary` whose
 shape or arithmetic is wrong (days numbered 1 to `totalDays`, city days adding up, real
-`YYYY-MM-DD` dates). Then the planner's own rules apply (unknown city or sight, a sight both
-must-see and avoided). On success the text is `Imported TripCanvas trip file (tripcanvas-trip v1,
+`YYYY-MM-DD` dates) or whose party size, pace, budget tier or dates disagree with the re-planned
+trip (what the request alone fixes; title, cost, cities, stops and the day split are
+dataset-derived, reported as read and never compared). Then the planner's own rules apply
+(unknown city or sight, a sight both must-see and avoided). On success the text is `Imported TripCanvas trip file (tripcanvas-trip v1,
 checksum verified, N bytes): <title>.` followed by `plan_trip`'s summary, and `structuredContent`
 is `plan_trip`'s exactly (same id, days, stops, budget, warnings, `avoid`/`leftOut`, `request`
 echo, `dataQuality`) plus `imported: { format, version, checksum, bytes, request, summary }`.

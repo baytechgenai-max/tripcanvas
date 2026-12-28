@@ -811,9 +811,10 @@ try {
     arrowLog.push(`failed re-plan: tier back to ${now}, focus on ${f.text?.split(' ')[0]} in ${f.group}`);
   }
   // A layout switch made with the keyboard while a re-plan is held: the panel keeps saying
-  // aria-busy until the call lands (a re-render used to clear it early).
+  // aria-busy until the call lands (a re-render used to clear it early). The hold is 1500 ms so
+  // the layout switch still finishes inside it on a busy machine (400 ms timed out under load).
   {
-    await page.evaluate(() => (window.HOST_DELAY_MS = 400));
+    await page.evaluate(() => (window.HOST_DELAY_MS = 1500));
     const n0 = await page.evaluate(() => window.host.calls.length);
     await view.locator('.seg[aria-label="Budget tier"] button[aria-checked="false"]').first().click();
     await page.waitForFunction((k) => window.host.calls.length > k, n0);
@@ -1411,6 +1412,151 @@ try {
     console.log(`reorder (switch on):\n  ${lines.join('\n  ')}`);
   } finally {
     await reorderCtx.close();
+  }
+
+  // 9b. A phone at 390 px wide with touch (round 48): in every layout the must-see toggle is a
+  //     44 px target, a tap pins and unpins without horizontal overflow (the Must-see chip fits
+  //     in the stop row), Enter and Space pin and unpin with focus kept on the toggle and
+  //     #move-status (role=status) announcing it, and the model hears where the sight is kept.
+  //     Then the trip file through the host: export_trip json -> import_trip shows the reopened
+  //     trip in the view (its must-see chip included), and a damaged file is an error result
+  //     that leaves the trip on screen.
+  const mobileCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, deviceScaleFactor: 2 });
+  try {
+    const mp = await mobileCtx.newPage();
+    mp.setDefaultTimeout(15_000);
+    mp.on('pageerror', (e) => pageErrors.push(`mobile: ${e}`));
+    await mp.goto(`${base}/`);
+    await mp.waitForFunction(() => Boolean(window.host));
+    await mp.evaluate(() => window.host.ready);
+    const mo = mp.frames().find((f) => new URL(f.url()).pathname === '/view.html');
+    assert.ok(mo, 'mobile view iframe not found');
+    const mIdle = () => mo.waitForFunction(() => !document.getElementById('app').classList.contains('busy'));
+    const mCalls = () => mp.evaluate(() => window.host.calls.length);
+    const mStatus = () => mo.evaluate(() => document.getElementById('move-status').textContent);
+    const mFocused = () =>
+      mo.evaluate(() => {
+        const a = document.activeElement;
+        return {
+          where: a && document.querySelector('.panel').contains(a) ? 'panel' : 'other',
+          label: a?.getAttribute('aria-label') ?? '',
+          pressed: a?.getAttribute('aria-pressed'),
+          cls: a?.getAttribute('class') ?? '',
+        };
+      });
+    const mMetrics = () =>
+      mo.evaluate(() => {
+        const vw = document.documentElement.clientWidth;
+        const pins = Array.from(document.querySelectorAll('.panel .pin'))
+          .filter((el) => el.getClientRects().length)
+          .map((el) => {
+            const r = el.getBoundingClientRect();
+            return [Math.round(r.width), Math.round(r.height)];
+          });
+        return {
+          vw,
+          sw: document.documentElement.scrollWidth,
+          pins,
+          chips: document.querySelectorAll('.panel .chip.must').length,
+          status: document.getElementById('move-status').textContent,
+          statusRole: document.getElementById('move-status').getAttribute('role'),
+        };
+      });
+    const mDrawn = () =>
+      mp
+        .evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(undefined)))))
+        .then(() => mo.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(undefined))))));
+    const mLines = [];
+    await mp.evaluate(() => window.host.show('plan_trip', { destinations: ['Tokyo', 'Kyoto', 'Osaka'], days: 8, startDate: '2027-04-05' }));
+    await mo.waitForSelector('h1');
+    await mIdle();
+    assert.equal(await mo.evaluate(() => document.querySelector('.panel')?.dataset.themeId), 'timeline', '390 px should start in Timeline');
+    for (const id of ['timeline', 'compact', 'classic']) {
+      await mo.locator('select[aria-label="UI theme"]').selectOption(id);
+      await mo.waitForFunction((t) => document.querySelector('.panel')?.dataset.themeId === t, id);
+      // Compact folds days: open them all so every stop's toggle is laid out and tappable.
+      await mo.evaluate(() => document.querySelectorAll('.panel details').forEach((d) => (d.open = true)));
+      let m = await mMetrics();
+      assert.ok(m.sw <= m.vw, `${id} at 390 px: horizontal overflow (${m.sw} > ${m.vw})`);
+      assert.ok(m.pins.length > 0 && m.pins.every(([w, h]) => w >= 44 && h >= 44), `${id}: every .pin is at least 44 px, got ${JSON.stringify(m.pins.slice(0, 4))}`);
+      assert.equal(m.chips, 0, `${id}: no Must-see chip before pinning`);
+      // A touch tap pins the first stop; the chip appears, the toggle says pressed, the live region
+      // names the day and time, the model is told, and the row still fits 390 px.
+      const firstPin = mo.locator('button.pin').first();
+      const pinLbl = await firstPin.getAttribute('aria-label');
+      const pinName = pinLbl.replace(/^Must-see: /, '');
+      let n0 = await mCalls();
+      await firstPin.scrollIntoViewIfNeeded();
+      await mDrawn();
+      await firstPin.tap();
+      await mp.waitForFunction((k) => window.host.calls.length > k, n0);
+      await mIdle();
+      const pinCall = await mp.evaluate(() => window.host.calls.at(-1));
+      assert.equal(pinCall.name, 'plan_trip');
+      assert.equal(pinCall.arguments.mustSee.length, 1, `${id}: the tap sends the sight id in mustSee`);
+      await mo.waitForFunction((l) => document.querySelector(`button.pin[aria-label="${l}"]`)?.getAttribute('aria-pressed') === 'true', pinLbl);
+      m = await mMetrics();
+      assert.ok(m.sw <= m.vw, `${id} at 390 px: the pinned row overflows (${m.sw} > ${m.vw})`);
+      assert.equal(m.chips, 1, `${id}: the pinned stop shows its Must-see chip`);
+      assert.equal(m.statusRole, 'status', `${id}: #move-status is a status region`);
+      assert.ok(m.status.startsWith(`Pinned ${pinName} as a must-see`), `${id}: the live region says "${m.status}"`);
+      const pinnedSaid = m.status;
+      const ctxText = await mp.evaluate(() => window.host.contexts.at(-1)?.content?.[0]?.text ?? '');
+      assert.ok(ctxText.includes(pinName) && ctxText.includes('request.mustSee'), `${id}: the model context names ${pinName} and request.mustSee`);
+      // A second tap unpins it: the chip goes and the live region says so.
+      n0 = await mCalls();
+      await mo.locator(`button.pin[aria-label="${pinLbl}"]`).tap();
+      await mp.waitForFunction((k) => window.host.calls.length > k, n0);
+      await mIdle();
+      await mo.waitForFunction((l) => document.querySelector(`button.pin[aria-label="${l}"]`)?.getAttribute('aria-pressed') === 'false', pinLbl);
+      const unpinnedSaid = await mStatus();
+      assert.ok(unpinnedSaid.startsWith(`Unpinned ${pinName}; it is no longer a must-see`), `${id}: unpin status "${unpinnedSaid}"`);
+      assert.equal((await mMetrics()).chips, 0, `${id}: the chip goes after unpinning`);
+      // Keyboard at 390 px: Enter pins, Space unpins; focus stays on the toggle, whose name never
+      // changes, and both are announced.
+      n0 = await mCalls();
+      await mo.locator(`button.pin[aria-label="${pinLbl}"]`).focus();
+      await mo.locator(`button.pin[aria-label="${pinLbl}"]`).press('Enter');
+      await mp.waitForFunction((k) => window.host.calls.length > k, n0);
+      await mIdle();
+      let f = await mFocused();
+      assert.equal(f.where, 'panel', `${id}: focus left the panel after Enter`);
+      assert.equal(f.label, pinLbl, `${id}: focus should stay on the toggle after Enter, got ${JSON.stringify(f)}`);
+      assert.equal(f.pressed, 'true', `${id}: aria-pressed after Enter`);
+      assert.ok((await mStatus()).startsWith(`Pinned ${pinName} as a must-see`), `${id}: Enter is announced`);
+      n0 = await mCalls();
+      await mo.locator(`button.pin[aria-label="${pinLbl}"]`).press(' ');
+      await mp.waitForFunction((k) => window.host.calls.length > k, n0);
+      await mIdle();
+      f = await mFocused();
+      assert.equal(f.label, pinLbl, `${id}: focus should stay on the toggle after Space, got ${JSON.stringify(f)}`);
+      assert.equal(f.pressed, 'false', `${id}: aria-pressed after Space`);
+      assert.ok((await mStatus()).startsWith(`Unpinned ${pinName}; it is no longer a must-see`), `${id}: Space is announced`);
+      mLines.push(`${id}: tap -> "${pinnedSaid}" -> tap -> "${unpinnedSaid}"; Enter/Space kept focus on "${pinLbl}"; pins ${m.pins.length}, 44 px, no overflow at 390 px`);
+    }
+    // The trip file through the host: a JSON export reopens in the view, a damaged file is an
+    // error result that leaves the trip on screen (the view is told, not crashed).
+    const fileArgs = { destinations: ['Tokyo', 'Kyoto'], days: 5, startDate: '2027-04-05', mustSee: ['Fushimi Inari Taisha'] };
+    const exportedJson = await mp.evaluate((a) => window.host.showJson('export_trip', { ...a, format: 'json' }), fileArgs);
+    assert.equal(exportedJson.isError, undefined, JSON.stringify(exportedJson).slice(0, 200));
+    const tripFile = exportedJson.content[0].text;
+    assert.match(tripFile, /"format": "tripcanvas-trip"/);
+    const badImport = await mp.evaluate(() => window.host.show('import_trip', { file: '{"format":"tripcanvas-trip","version":1}' }));
+    assert.equal(badImport, true, 'a damaged trip file is an error result');
+    await mo.waitForSelector('.toast.show');
+    assert.match(await mo.evaluate(() => document.querySelector('.toast').textContent), /Missing field in the trip file/);
+    const h1Before = await mo.evaluate(() => document.querySelector('h1')?.textContent ?? '');
+    assert.match(h1Before, /^8 days/, 'a failed import leaves the trip on screen');
+    const goodImport = await mp.evaluate((text) => window.host.show('import_trip', { file: text }), tripFile);
+    assert.equal(goodImport, false, 'the exported file imports');
+    await mo.waitForFunction(() => /^5 days in Tokyo/.test(document.querySelector('h1')?.textContent ?? ''));
+    await mIdle();
+    assert.ok((await mo.evaluate(() => document.querySelector('.panel')?.textContent ?? '')).includes('Must-see'), 'the imported trip shows its Must-see chip');
+    assert.ok(!(await mp.evaluate(() => window.host.calls)).some((c) => c.name === 'import_trip'), 'import_trip is the host\'s call, not one the view makes');
+    mLines.push('import_trip through the host: exported file reopened in the view with its must-see chip; a damaged file toasted "Missing field in the trip file" and left the trip up');
+    console.log(`phone 390 px (touch) + trip file:\n  ${mLines.join('\n  ')}`);
+  } finally {
+    await mobileCtx.close();
   }
 
   // 10. Live adapters (off by default), switched on in a second built server that talks to a local
