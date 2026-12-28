@@ -629,3 +629,60 @@ test('parsePlanArgs reads --share, --base and --from-share', () => {
   assert.equal(both.input.destinations, '', 'the token is the request');
   assert.throws(() => parsePlanArgs(['--from-share']), /needs a value/);
 });
+
+test('a symlink at an output path is refused, so a write never lands outside where the user pointed', async () => {
+  // Round 49: --ics / --csv / --html used writeFileSync directly, which follows a symbolic link.
+  // In a shared or downloaded folder a planted link (out.ics -> ~/.zshrc) redirected the write.
+  const { symlinkSync, lstatSync, rmSync } = await import('node:fs');
+  const parent = mkdtempSync(join(tmpdir(), 'tripcanvas-link-'));
+  const dir = join(parent, 'work');
+  const { mkdirSync } = await import('node:fs');
+  mkdirSync(dir);
+  const victim = join(parent, 'victim.txt');
+  writeFileSync(victim, 'keep me\n', 'utf8');
+  try {
+    let linked = true;
+    try {
+      symlinkSync(victim, join(dir, 'out.ics'), 'file');
+    } catch (e) {
+      linked = false; // Windows without developer mode cannot make symlinks: nothing to test there.
+      const code = (e as NodeJS.ErrnoException).code;
+      if (!['EPERM', 'EACCES', 'ENOTSUP', 'ENOSYS', 'UNKNOWN'].includes(String(code))) throw e;
+    }
+    if (linked) {
+      let out = '';
+      let err = '';
+      // No writeFile override: the real default writer runs.
+      const code = planMain(['Kyoto', '--days', '2', '--start-date', '2027-04-12', '--ics', 'out.ics'], { cwd: dir, out: (t) => (out += t), err: (t) => (err += t) });
+      assert.equal(code, 1, err);
+      assert.equal(out, '');
+      assert.match(err, /^tripcanvas plan: cannot write out\.ics: ELOOP: refusing to write through a symbolic link/);
+      assert.equal(readFileSync(victim, 'utf8'), 'keep me\n', 'the link target outside the folder is untouched');
+      assert.ok(lstatSync(join(dir, 'out.ics')).isSymbolicLink(), 'the link itself is left as it was');
+      assert.ok(!err.includes(parent), 'no absolute local path in the error');
+    }
+    // A directory in place of the file, and a path through a missing folder, are clean failures
+    // that never print Node's own message (which carries the absolute path).
+    mkdirSync(join(dir, 'sub'));
+    for (const [target, want] of [
+      ['sub', /cannot write sub: EISDIR: it is a directory/],
+      ['no-such-folder/trip.ics', /cannot write no-such-folder\/trip\.ics: ENOENT: no such file or directory/],
+      ['.', /cannot write \.: EISDIR: it is a directory/],
+    ] as const) {
+      let out = '';
+      let err = '';
+      const code = planMain(['Kyoto', '--days', '2', '--start-date', '2027-04-12', '--ics', target], { cwd: dir, out: (t) => (out += t), err: (t) => (err += t) });
+      assert.equal(code, 1, `${target}: ${err}`);
+      assert.equal(out, '');
+      assert.match(err, want, target);
+      assert.ok(!err.includes(parent), `no absolute local path in the error for ${target}: ${err}`);
+    }
+    // A regular existing file is still overwritten in place.
+    writeFileSync(join(dir, 'trip.ics'), 'old', 'utf8');
+    const ok = planMain(['Kyoto', '--days', '2', '--start-date', '2027-04-12', '--ics', 'trip.ics'], { cwd: dir, out: () => {}, err: () => {} });
+    assert.equal(ok, 0);
+    assert.match(readFileSync(join(dir, 'trip.ics'), 'utf8'), /^BEGIN:VCALENDAR/);
+  } finally {
+    rmSync(parent, { recursive: true, force: true });
+  }
+});

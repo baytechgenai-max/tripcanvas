@@ -12,7 +12,7 @@ import { McpServer, InMemoryTransport } from '@modelcontextprotocol/server';
 import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE } from '@modelcontextprotocol/ext-apps/server';
 import { z } from 'zod';
 import { protocolChecks } from '../app-check/checks.mjs';
-import { parseArgs, report } from '../app-check.mjs';
+import { parseArgs, report, writeOutputFile } from '../app-check.mjs';
 import {
   MCP_APP_MIME,
   isDeclared,
@@ -422,4 +422,35 @@ test('coverage: an app-only tool opened with {} through its entrypoints counts a
   assert.deepEqual(p.coverage.notCalled, [{ tool: 'show', reason: 'app-only', view: true }]);
   assert.equal(byId(p.findings, 'coverage').length, 0, 'an app-only tool is reported, not warned about');
   assert.deepEqual(byId(p.findings, 'calls-unused').map((f) => [f.level, f.title]), [['skip', '--call gives arguments for show, which the check does not call: only the view calls it (visibility: ["app"])']]);
+});
+
+
+test('--output refuses a symbolic link at the report path, so a planted link cannot redirect the write', async () => {
+  const { lstatSync, readFileSync, symlinkSync } = await import('node:fs');
+  const dir = mkdtempSync(join(tmpdir(), 'app-check-out-'));
+  try {
+    // A regular file (new or existing) is written as before.
+    const plain = join(dir, 'report.json');
+    writeOutputFile(plain, '{"a":1}\n');
+    writeOutputFile(plain, '{"a":2}\n');
+    assert.equal(readFileSync(plain, 'utf8'), '{"a":2}\n');
+    const victim = join(dir, 'victim.txt');
+    writeFileSync(victim, 'keep me\n');
+    const link = join(dir, 'out.sarif');
+    let linked = true;
+    try {
+      symlinkSync(victim, link, 'file');
+    } catch (e) {
+      linked = false; // Windows without developer mode cannot make symlinks.
+      assert.ok(['EPERM', 'EACCES', 'ENOTSUP', 'ENOSYS', 'UNKNOWN'].includes(String(e?.code)), String(e?.code));
+    }
+    if (linked) {
+      assert.throws(() => writeOutputFile(link, 'report'), /symbolic link/);
+      assert.equal(readFileSync(victim, 'utf8'), 'keep me\n', 'the link target is untouched');
+      assert.ok(lstatSync(link).isSymbolicLink(), 'the link is left as it was');
+    }
+    assert.throws(() => writeOutputFile(dir, 'report'), /not a regular file/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

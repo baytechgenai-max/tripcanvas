@@ -1217,8 +1217,26 @@ function writeAtomic(file: string, text: string, newMode?: number): void {
   } catch {
     mode = newMode;
   }
-  const temp = `${file}.tripcanvas-${process.pid}.tmp`;
-  fs.writeFileSync(temp, text, mode === undefined ? undefined : { mode });
+  // The temporary file is created new and never written through a link someone planted at its
+  // path (the name carries the process id): `writeFileSync` would follow a symbolic link and the
+  // rename would then put the link itself in place of the config. A leftover from a crashed run
+  // gets a counter, as a backup does.
+  const base = `${file}.tripcanvas-${process.pid}`;
+  let temp = `${base}.tmp`;
+  let fd: number | undefined;
+  for (let n = 2; fd === undefined; n++) {
+    try {
+      fd = fs.openSync(temp, fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL, mode);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "EEXIST" || n > 100) throw error;
+      temp = `${base}-${n}.tmp`;
+    }
+  }
+  try {
+    fs.writeFileSync(fd, text);
+  } finally {
+    fs.closeSync(fd);
+  }
   if (mode !== undefined) fs.chmodSync(temp, mode);
   fs.renameSync(temp, file);
 }
