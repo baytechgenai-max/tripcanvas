@@ -25,10 +25,12 @@ import { PlanError, planTrip, type PlanInput } from '../src/engine/planner.js';
 import {
   TRIP_FILE_FORMAT,
   TRIP_FILE_MAX_BYTES,
+  TRIP_FILE_MAX_DEPTH,
   TRIP_FILE_VERSION,
   buildTripFile,
   canonicalJson,
   canonicalTripRequest,
+  exceedsJsonDepth,
   importTripFile,
   importedTripLine,
   readTripFile,
@@ -197,6 +199,20 @@ test('canonicalJson sorts object keys at every depth and matches JSON.stringify 
   assert.equal(canonicalJson(12.5), '12.5');
   assert.equal(canonicalJson('a"b'), '"a\\"b"');
   assert.equal(canonicalJson({ z: undefined, a: true }), '{"a":true}');
+  // Empty containers, nested empties and undefined inside arrays and objects, as JSON.stringify does.
+  for (const v of [[], {}, [[], {}, [1, [2, [3]]]], { a: [1, 2, { b: undefined, c: [] }], d: { e: {}, f: [true, false, null] } }, { b: { y: 1, x: 2 }, a: [] }]) {
+    const reference = (x: unknown): string => {
+      if (x === null || typeof x !== 'object') return JSON.stringify(x) ?? 'null';
+      if (Array.isArray(x)) return `[${x.map((y) => (y === undefined ? 'null' : reference(y))).join(',')}]`;
+      const o = x as Record<string, unknown>;
+      return `{${Object.keys(o).filter((k) => o[k] !== undefined).sort().map((k) => `${JSON.stringify(k)}:${reference(o[k])}`).join(',')}}`;
+    };
+    assert.equal(canonicalJson(v), reference(v), JSON.stringify(v));
+  }
+  // Iterative, not recursive: a value thousands of levels deep is hashed without a stack overflow.
+  let deep: unknown = 1;
+  for (let i = 0; i < 20_000; i++) deep = [deep];
+  assert.equal(canonicalJson(deep).length, 40_001);
 });
 
 test('exportTrip picks the JSON file name and MIME type, with or without the request arguments', () => {
@@ -672,11 +688,48 @@ test('truncated, mutated and adversarial files only ever raise a PlanError', () 
     const raw = JSON.stringify(copy);
     assert.throws(() => importTripFile(raw), (e: unknown) => e instanceof PlanError, `path ${i}`);
   }
-  // Deeply nested JSON is not a trip file: refused, no stack overflow.
+  // Deeply nested JSON is not a trip file: refused by the depth check, no stack overflow, wherever
+  // it nests (round 48 hardening QA: 3000 levels inside a re-signed request used to be a RangeError).
   const deep = `${'['.repeat(5000)}${']'.repeat(5000)}`;
-  assert.throws(() => importTripFile(deep), PlanError);
+  assert.throws(() => importTripFile(deep), (e: unknown) => e instanceof PlanError && /nested too deeply/.test((e as Error).message));
   const deepObject = '{"format":"tripcanvas-trip","version":1,"request":' + '{"a":'.repeat(2000) + '1' + '}'.repeat(2000) + ',"summary":{},"checksum":"sha256:' + '0'.repeat(64) + '"}';
-  assert.throws(() => importTripFile(deepObject), PlanError);
+  assert.throws(() => importTripFile(deepObject), (e: unknown) => e instanceof PlanError && /nested too deeply/.test((e as Error).message));
+  for (const where of ['destinations', 'interests', 'summary']) {
+    const nested = `${'['.repeat(3000)}${']'.repeat(3000)}`;
+    const file = where === 'summary'
+      ? `{"format":"tripcanvas-trip","version":1,"request":{"destinations":["Tokyo"]},"summary":${nested},"checksum":"sha256:${'0'.repeat(64)}"}`
+      : `{"format":"tripcanvas-trip","version":1,"request":{"destinations":["Tokyo"],"${where}":${nested}},"summary":{},"checksum":"sha256:${'0'.repeat(64)}"}`;
+    assert.throws(() => importTripFile(file), (e: unknown) => e instanceof PlanError && /nested too deeply/.test((e as Error).message), where);
+  }
+  // Legal files are far shallower than the limit, so the depth check never refuses a real export.
+  const legalLevels = (text: string): number => {
+    let level = 0;
+    let max = 0;
+    let inString = false;
+    let escaped = false;
+    for (const ch of text) {
+      if (inString) {
+        if (escaped) escaped = false;
+        else if (ch === '\\') escaped = true;
+        else if (ch === '"') inString = false;
+      } else if (ch === '"') inString = true;
+      else if (ch === '[' || ch === '{') max = Math.max(max, ++level);
+      else if (ch === ']' || ch === '}') level--;
+    }
+    return max;
+  };
+  assert.ok(legalLevels(validText) < TRIP_FILE_MAX_DEPTH, `a real file is ${legalLevels(validText)} levels deep`);
+  assert.equal(TRIP_FILE_MAX_DEPTH, 16);
+  // exceedsJsonDepth: the value itself is level 1; braces and brackets inside strings are not containers.
+  assert.equal(exceedsJsonDepth('1', 0), false, 'a primitive is no container at all');
+  assert.equal(exceedsJsonDepth('[]', 1), false, 'one level is not more than one');
+  assert.equal(exceedsJsonDepth('[[]]', 1), true);
+  assert.equal(exceedsJsonDepth('[[]]', 2), false);
+  assert.equal(exceedsJsonDepth('{"a":"[[[[{"', 1), false);
+  assert.equal(exceedsJsonDepth('{"a":"\\"]"}', 1), false);
+  assert.equal(exceedsJsonDepth('{"a":["\\"]]"]}', 2), false);
+  assert.equal(exceedsJsonDepth('{"a":["\\"]]"]}', 1), true);
+  assert.equal(exceedsJsonDepth(`${'['.repeat(20_000)}${']'.repeat(20_000)}`, TRIP_FILE_MAX_DEPTH), true);
   // Control characters and bidi overrides in a value are handled like plan_trip handles them (cleaned, then
   // refused by name if no city matches): a PlanError, never a crash.
   const ctrl = reseal((f) => { f.request.destinations = ['At\u0000lantis\u202e']; });

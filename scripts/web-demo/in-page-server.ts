@@ -111,7 +111,12 @@ async function run(params: Json): Promise<Json> {
   const args = (params.arguments ?? {}) as Json;
   const explore = name === 'explore_destinations';
   if (!explore) await loadCities(named(name, args));
-  if (name === 'suggest_trip' || looksUpSights(name, args)) await loadAll();
+  // suggest_trip scores every city. import_trip's request is inside the file, so nothing here can
+  // be resolved from the arguments: it may name any city and any must-see or avoided sight (the
+  // planner reads sights of every city to resolve those), so load every chunk first as well; a
+  // stand-in city has no sight ids, and resolving a must-see against one throws instead of raising
+  // NeedData, which this loop cannot retry.
+  if (name === 'suggest_trip' || name === 'import_trip' || looksUpSights(name, args)) await loadAll();
   for (let round = 0; round < 12; round++) {
     takeNeeded();
     setLenient(explore);

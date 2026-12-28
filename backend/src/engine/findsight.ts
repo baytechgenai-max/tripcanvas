@@ -177,6 +177,10 @@ export function findSight(params: FindSightParams, dests: Destination[] = allDes
   const raw = typeof params.query === 'string' ? params.query : '';
   const query = head(plain(raw), FIND_SIGHT_QUERY_MAX);
   if (!query) throw new PlanError('Give a sight name or id to search for, for example Louvre.');
+  const q = foldKey(query);
+  // A query that normalizes to nothing ("%", "...", "—", an emoji) would be a substring of every
+  // key and matched the whole dataset; ask for a name instead.
+  if (!q) throw new PlanError('Give a sight name or id to search for, for example Louvre.');
   const cityText = typeof params.city === 'string' ? plain(params.city) : '';
   let city: Destination | undefined;
   if (cityText) {
@@ -187,7 +191,6 @@ export function findSight(params: FindSightParams, dests: Destination[] = allDes
     }
     city = resolved.match;
   }
-  const q = foldKey(query);
   const scope = city ? [city] : dests;
   const sights: Array<{ dest: Destination; poi: Poi }> = [];
   for (const dest of scope) for (const poi of dest.pois) sights.push({ dest, poi });

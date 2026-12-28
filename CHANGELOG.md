@@ -6,6 +6,23 @@ First version.
 
 ### Server
 
+- Hardening QA of every tool handler (round 48): all 25 tools driven through a real MCP client
+  with garbage arguments — non-record values, wrong types, unknown and prototype keys, oversized
+  strings and arrays, deeply nested JSON, bad dates and enums, control and bidi characters — and
+  `import_trip` with hostile files (re-signed so the checksum passes). Two real bugs found and
+  fixed with failing-first tests. (1) A deeply nested request inside a trip file (a few kB of `[[[`
+  or `{"a":{"a":...`) overflowed the stack in the checksum's canonical JSON and came back as an
+  internal error; `readTripFile` now refuses a file nested more than `TRIP_FILE_MAX_DEPTH` (16)
+  levels deep with a named `PlanError` before anything walks it (`exceedsJsonDepth`, a single
+  non-recursive scan that skips strings), and `canonicalJson` is iterative (explicit stack), so no
+  depth can overflow it. (2) A `find_sight` query with no letters or digits (`%`, `...`, `—`, an
+  emoji) normalized to nothing and matched every sight in the dataset (all 2843); it is now the
+  same `Give a sight name or id to search for, for example Louvre.` error as a blank query, while
+  punctuation around real letters still searches. `backend/test/fuzz-tools.test.ts` (7 tests,
+  1,726 hostile calls: 175 non-record requests, 858 matrix cells over 39 argument fields, 547
+  targeted cases, 130 hostile files, and the find_sight/prompt cases) pins both and the rest; `trip-export-import`
+  and `trip-find-sight` gained the depth, canonical-JSON and punctuation cases; the `live-off`
+  snapshot carries the two description updates.
 - `export_trip` format `json` and the new `import_trip` tool: a trip can be saved as a portable
   JSON file and reopened exactly. `export_trip` with `format: "json"` writes
   `<trip-slug>.json` (`application/json`): a JSON object with exactly `format`
@@ -813,6 +830,16 @@ First version.
 
 ### Tooling
 
+- The static web demo reopens saved trips (round 48 hardening QA): `scripts/web-demo-check.mjs`
+  gained an `import_trip` step (export a Tokyo trip with a must-see in the page, read it back,
+  compare the reopened trip with `plan_trip`'s `structuredContent`, and a malformed file refused)
+  and found a
+  demo-only bug of the same class as round 48's `mustSee`/`avoid` fix: the in-page server preloaded
+  chunks only for `plan_trip`/`export_trip`/`compare_trips` and requests with a top-level `mustSee`
+  or `avoid`, so a trip file whose request carries a must-see made the planner resolve sights
+  against unloaded stand-in cities and fail with a `TypeError` ("internal error"). `import_trip`
+  now loads every chunk first (`scripts/web-demo/in-page-server.ts`, like `suggest_trip`). The
+  server-side fixes and the new fuzz test are in the Server section.
 - Round-47 merged-tree QA of `starter_itineraries`, the `starter-trip` prompt and `plan_gaps` (2026-12-28):
   no behaviour change and no new bug found; docs and STATUS only. README and
   `docs/APP_CHECK_FINDINGS.md`: the MCP App check line is now the round-47 run (30 of 30, 4 of 24 tools

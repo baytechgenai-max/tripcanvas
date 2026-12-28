@@ -361,9 +361,10 @@ clock, randomness or network in it. A currency passed to `export_trip` on a live
 in `request`; it never changes the plan.
 
 `import_trip` takes `{ "file": "<the whole file as text>" }`, checks the file strictly (at most
-131072 UTF-8 bytes, only the known keys at every level, every value of the right type and in range
-for the `plan_trip` arguments, a consistent summary, the checksum, then the planner's own rules) and
-plans it again through the same engine as `plan_trip`. It returns the same `structuredContent` as
+131072 UTF-8 bytes and at most 16 levels of nested lists and objects, only the known keys at every
+level, every value of the right type and in range for the `plan_trip` arguments, a consistent
+summary, the checksum, then the planner's own rules) and plans it again through the same engine as
+`plan_trip`. It returns the same `structuredContent` as
 `plan_trip` plus `imported` (`format`, `version`, `checksum`, `bytes`, `request`, `summary`), and its
 text is one line saying what it read followed by `plan_trip`'s own summary. For the file above:
 
