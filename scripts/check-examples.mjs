@@ -10,6 +10,30 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const doc = readFileSync(join(root, 'docs', 'EXAMPLES.md'), 'utf8');
 
+// The trip file docs/EXAMPLES.md prints for two days in Kyoto (two-space indent, final newline),
+// passed to import_trip below.
+const jsonTripFile = `${JSON.stringify({
+  format: 'tripcanvas-trip',
+  version: 1,
+  request: { destinations: ['Kyoto'], days: 2, startDate: '2027-04-12' },
+  summary: {
+    title: '2 days in Kyoto',
+    totalDays: 2,
+    travelers: 2,
+    pace: 'balanced',
+    budgetTier: 'mid',
+    startDate: '2027-04-12',
+    endDate: '2027-04-13',
+    totalCostUSD: 570,
+    cities: [{ id: 'kyoto', name: 'Kyoto', country: 'Japan', days: 2 }],
+    days: [
+      { day: 1, date: '2027-04-12', city: 'Kyoto', stops: 4 },
+      { day: 2, date: '2027-04-13', city: 'Kyoto', stops: 4 },
+    ],
+  },
+  checksum: 'sha256:6becc13e31c6562b74e5e185c53097be7eeeffdf10b0713f403f69fec52761e3',
+}, null, 2)}\n`;
+
 // Each documented example: the call, and how many leading lines of its text the page shows.
 const examples = [
   { name: 'plan_trip', arguments: { destinations: ['Lisbon'], days: 4, startDate: '2027-05-10', travelers: 2, interests: ['food'], budgetUSD: 2000 } },
@@ -46,6 +70,7 @@ const examples = [
   { name: 'plan_gaps', arguments: { destinations: ['Tokyo'], days: 3, startDate: '2027-05-03' }, lines: 9 },
   { name: 'starter_itineraries', arguments: {}, lines: 10 },
   { name: 'starter_itineraries', arguments: { id: 'japan-first-trip' }, lines: 5 },
+  { name: 'import_trip', arguments: { file: jsonTripFile }, lines: 4 },
 ];
 
 const child = spawn(process.execPath, [join(root, 'backend', 'dist', 'index.js')], { stdio: ['pipe', 'pipe', 'inherit'] });

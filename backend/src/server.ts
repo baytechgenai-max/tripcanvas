@@ -39,6 +39,7 @@ import {
   type DayPlanParams,
 } from './engine/dayplan.js';
 import { EXPORT_FORMATS, type ExportFormat, exportTrip } from './engine/export.js';
+import { TRIP_FILE_MAX_BYTES, TRIP_FILE_VERSION, importTripFile, importedTripLine } from './engine/tripfile.js';
 import { FIT_MAX_OPTIONS, fitBudget, fitBudgetSummary } from './engine/fit.js';
 import { FIND_SIGHT_QUERY_MAX, findSight, findSightSummary } from './engine/findsight.js';
 import { EARLY_END_MARGIN_MINUTES, GAP_MIN_MINUTES, planGaps, planGapsSummary } from './engine/gaps.js';
@@ -727,23 +728,46 @@ export function createServer(options: ServerOptions = {}): McpServer {
     {
       title: 'Export a trip',
       description:
-        'Export an itinerary as Markdown, a CSV spreadsheet (a header row and one row per stop: day, date, city, country, start time, end time, sight id, sight name, category, mustSee; RFC 4180 quoting, CRLF), a self-contained printable HTML page (one file with inline CSS, no scripts or external resources, every string escaped: title, dates, totals and travel hours, the cost breakdown, the day-by-day plan with times, sights, categories and notes, tips and the data-quality footer), an iCalendar (.ics) file (one all-day event per day), or a map file: KML (Google My Maps, Google Earth), GPX (Organic Maps, Maps.me, OsmAnd) or GeoJSON (GIS tools). Takes the same arguments as plan_trip plus a format. The calendar needs a startDate; the maps, CSV and HTML do not (the CSV date column is blank without one, and the page shows no dates). A trip with no stops cannot be exported as CSV and says so. A map file has a numbered pin for every stop, a route line per day in visit order, and the city centres, with coordinates from the offline dataset.',
+        'Export an itinerary as Markdown, a CSV spreadsheet (a header row and one row per stop: day, date, city, country, start time, end time, sight id, sight name, category, mustSee; RFC 4180 quoting, CRLF), a self-contained printable HTML page (one file with inline CSS, no scripts or external resources, every string escaped: title, dates, totals and travel hours, the cost breakdown, the day-by-day plan with times, sights, categories and notes, tips and the data-quality footer), an iCalendar (.ics) file (one all-day event per day), a map file: KML (Google My Maps, Google Earth), GPX (Organic Maps, Maps.me, OsmAnd) or GeoJSON (GIS tools), or a portable JSON trip file (format "tripcanvas-trip", version 1: the plan_trip arguments that produced the trip, the resolved plan summary of days, cities and dates, and a sha256 checksum over the normalized payload, deterministic so the same trip and request always give the same bytes; import_trip reads it back and re-plans the same trip exactly). Takes the same arguments as plan_trip plus a format. The calendar needs a startDate; the maps, CSV, HTML and JSON do not (the CSV date column is blank without one, the page shows no dates, and the JSON summary has no dates). A trip with no stops cannot be exported as CSV and says so. A map file has a numbered pin for every stop, a route line per day in visit order, and the city centres, with coordinates from the offline dataset.',
       inputSchema: planSchema.extend({
         format: z
           .enum(EXPORT_FORMATS)
-          .describe('markdown for a readable document, ics for a calendar file, kml for Google My Maps or Google Earth, gpx for Organic Maps, Maps.me or OsmAnd, geojson for GIS tools, csv for a spreadsheet with one row per stop, html for a self-contained printable page.'),
+          .describe('markdown for a readable document, ics for a calendar file, kml for Google My Maps or Google Earth, gpx for Organic Maps, Maps.me or OsmAnd, geojson for GIS tools, csv for a spreadsheet with one row per stop, html for a self-contained printable page, json for a portable trip file that import_trip reopens exactly (the request, the resolved summary and a sha256 checksum).'),
       }),
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
-    guarded(({ format, currency: _currency, ...args }: z.infer<typeof planInput> & { format: ExportFormat; currency?: string }) => {
+    guarded(({ format, currency, ...args }: z.infer<typeof planInput> & { format: ExportFormat; currency?: string }) => {
       const trip = planTrip(args);
-      const file = exportTrip(trip, format);
+      const file = exportTrip(trip, format, format === 'json' ? { ...args, ...(currency ? { currency } : {}) } : undefined);
       return {
         content: [{ type: 'text' as const, text: file.text }],
         structuredContent: tripStructured(
           { kind: 'export', format, ...file, ...(trip.avoid ? { avoid: trip.avoid, leftOut: trip.leftOut } : {}) },
           trip,
         ),
+      };
+    }),
+  );
+
+  server.registerTool(
+    'import_trip',
+    {
+      title: 'Import a saved trip',
+      description:
+        `Reopen a trip saved as a TripCanvas trip file: takes the JSON that export_trip with format "json" writes (format "tripcanvas-trip", version ${TRIP_FILE_VERSION}) and plans it again through the same engine as plan_trip, so a saved trip comes back exactly as it was planned: the same days, cities, stops, dates, budget and warnings. The file is checked strictly before anything is planned: at most ${TRIP_FILE_MAX_BYTES} UTF-8 bytes, only the known fields (no unknown keys at any level), every value of the right type and in range for the plan_trip arguments, the resolved summary consistent, the sha256 checksum verified, and then the planner's own rules (an unknown city or sight is an error naming it). Read-only and offline. Returns the same trip text and structuredContent as plan_trip, plus imported: the format, version, checksum, byte size, request and summary read from the file. A malformed file is a plain error result, never a crash.`,
+      inputSchema: z.object({
+        file: z
+          .string()
+          .max(TRIP_FILE_MAX_BYTES * 2, { error: `at most ${TRIP_FILE_MAX_BYTES * 2} characters; a trip file is at most ${TRIP_FILE_MAX_BYTES} bytes` })
+          .describe('The complete trip file as text, exactly as export_trip wrote it with format "json": a JSON object with format "tripcanvas-trip", version 1, the request, the summary and the checksum.'),
+      }),
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    guarded(({ file }: { file: string }) => {
+      const { trip, imported } = importTripFile(file);
+      return {
+        content: [{ type: 'text' as const, text: `${importedTripLine(imported)}\n${tripSummary(trip)}` }],
+        structuredContent: tripStructured({ ...trip, imported }, trip),
       };
     }),
   );

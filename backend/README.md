@@ -1,9 +1,9 @@
 # tripcanvas-mcp
 
 Plan trips on a live globe inside your AI chat. A travel MCP App built on
-[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): twenty-four tools plan an itinerary,
+[MCP Apps](https://github.com/modelcontextprotocol/ext-apps): twenty-five tools plan an itinerary,
 explore destinations, look up a city, export to a calendar, a CSV spreadsheet, a printable HTML
-page or a map, compare two trips side by side, compare 2 to 4 destinations side by side, list day
+page, a map or a portable JSON trip file that `import_trip` reopens exactly, compare two trips side by side, compare 2 to 4 destinations side by side, list day
 trips by train, find a sight anywhere in the dataset, list the sights near a city, collect a
 themed shortlist of sights across cities, list the rail routes between two cities, look up
 traveller phrases for a destination's language, build a packing list from the trip's climate, rank
@@ -89,7 +89,8 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup`
 | `plan_trip` | Day-by-day itinerary with route, timings, opening-day awareness and a three-tier budget |
 | `explore_destinations` | Rank cities by month, interests, region and daily cost; with `fromCity` and `maxHours`, the cities reachable by train from there, fastest first |
 | `get_destination` | Details for one city: climate, costs, sights, tips |
-| `export_trip` | Markdown, CSV (one row per stop), printable HTML page, iCalendar, KML, GPX or GeoJSON output |
+| `export_trip` | Markdown, CSV (one row per stop), printable HTML page, iCalendar, KML, GPX or GeoJSON output, or a portable JSON trip file (`format: "json"`: format `tripcanvas-trip`, version 1, the `plan_trip` arguments, the resolved summary of days, cities and dates, and a deterministic sha256 checksum) |
+| `import_trip` | Reopen a saved trip: takes the JSON trip file `export_trip` writes (`file`, text), checks it strictly (131072 UTF-8 bytes at most, known fields only, every value in range, checksum verified) and plans it again through the same engine as `plan_trip`, returning the same text and `structuredContent` plus `imported` (format, version, checksum, bytes, request, summary) |
 | `compare_trips` | Two `plan_trip` requests side by side: cities, days, the three budget tiers (total and per person), inter-city travel (mode and hours), sights, the must-see sights requested and first-city best months and climate, with a text table of the differences (A minus B); the view draws it as a side-by-side table |
 | `day_trips` | Day trips by train from one city within `maxHours` one way (default 2, at most 6), fastest first: one-way and round-trip hours, the change cities on the route and the top 5 sights of each city |
 | `day_plan` | An hour-by-hour plan for one day: day `day` of a trip from `destinations` (same arguments as `plan_trip`) or one day in a `city` (with optional `date`). Stops with arrive and depart times, the walk or transit leg from the previous stop (under 1.2 km at 4.5 km/h, otherwise 10 min + 22 km/h), and an opening-hours note (closed weekdays, fixed start, best time); lunch and dinner slots from the planner's rules; closed sights dropped and named, with open sights from the same city filling the gaps; arrival leg and day-trip leave-by time |
@@ -244,6 +245,31 @@ matches none is an error with close matches), `region` (`asia`, `europe`, `ameri
 list; no match is an empty list with a message. `structuredContent` is `{ kind:
 "starter-itineraries", query, total, count, itineraries }`. The MCP prompt `starter-trip`
 (optional `itinerary`, `details`) picks a starter from the tool and plans it with `plan_trip`.
+`export_trip` with `format: "json"` writes a portable trip file and `import_trip` reopens it. The
+file is a JSON object with exactly `format` (`"tripcanvas-trip"`), `version` (`1`), `request` (the
+`plan_trip` arguments that produced the trip, in the schema's key order, plus the live server's
+optional `currency`, which never changes the plan), `summary` (title, `totalDays`, travelers,
+pace, budget tier, `startDate`/`endDate` when dated, `totalCostUSD`, the cities with id, name,
+country and days, and each day with its day number, date when dated, city and stop count) and
+`checksum` (`sha256:` and the digest of the canonical JSON — object keys sorted at every depth —
+of the first four fields). Nothing reads a clock, randomness or the network, so the same trip and
+request always give the same bytes (two-space indentation, final newline; the file name is the
+trip slug and `.json`, MIME type `application/json`). `import_trip` takes `{ "file": "<the whole
+file as text>" }` and calls `planTrip` on the request it carried. Read-only, closed-world, no
+view. Before planning it refuses, with a `PlanError` (a plain error result, never a crash): not
+text, empty, over 131072 UTF-8 bytes, invalid JSON, not a JSON object, a missing or unknown field
+at any level (root, `request`, `summary`, cities, days, destinations, order), another `format` or
+`version`, a checksum that is not `sha256:` + 64 lowercase hex digits or does not match, a
+`request` value of the wrong type or out of range for the `plan_trip` arguments (1 to 60 days,
+1 to 6 `travellers`, 1 to 12 `travelers`, 1 to 12 destinations, 40 interests, 200 `excludePois`,
+12 `mustSee`, 24 `avoid`, the `order` bounds, a three-letter `currency`), and a `summary` whose
+shape or arithmetic is wrong (days numbered 1 to `totalDays`, city days adding up, real
+`YYYY-MM-DD` dates). Then the planner's own rules apply (unknown city or sight, a sight both
+must-see and avoided). On success the text is `Imported TripCanvas trip file (tripcanvas-trip v1,
+checksum verified, N bytes): <title>.` followed by `plan_trip`'s summary, and `structuredContent`
+is `plan_trip`'s exactly (same id, days, stops, budget, warnings, `avoid`/`leftOut`, `request`
+echo, `dataQuality`) plus `imported: { format, version, checksum, bytes, request, summary }`.
+Re-exporting the imported trip with the request the file carried gives the same bytes.
 It has no view.
 `packing_list` takes the same arguments as `plan_trip`, plans the trip with the same engine and
 reads the dataset's monthly climate for the months each city's days fall in: clothing layers for
