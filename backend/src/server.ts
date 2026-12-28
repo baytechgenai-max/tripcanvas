@@ -39,7 +39,7 @@ import {
   type DayPlanParams,
 } from './engine/dayplan.js';
 import { EXPORT_FORMATS, type ExportFormat, exportTrip } from './engine/export.js';
-import { TRIP_FILE_MAX_BYTES, TRIP_FILE_VERSION, importTripFile, importedTripLine } from './engine/tripfile.js';
+import { TRIP_FILE_MAX_BYTES, TRIP_FILE_MAX_DEPTH, TRIP_FILE_VERSION, importTripFile, importedTripLine } from './engine/tripfile.js';
 import { FIT_MAX_OPTIONS, fitBudget, fitBudgetSummary } from './engine/fit.js';
 import { FIND_SIGHT_QUERY_MAX, findSight, findSightSummary } from './engine/findsight.js';
 import { EARLY_END_MARGIN_MINUTES, GAP_MIN_MINUTES, planGaps, planGapsSummary } from './engine/gaps.js';
@@ -754,7 +754,7 @@ export function createServer(options: ServerOptions = {}): McpServer {
     {
       title: 'Import a saved trip',
       description:
-        `Reopen a trip saved as a TripCanvas trip file: takes the JSON that export_trip with format "json" writes (format "tripcanvas-trip", version ${TRIP_FILE_VERSION}) and plans it again through the same engine as plan_trip, so a saved trip comes back exactly as it was planned: the same days, cities, stops, dates, budget and warnings. The file is checked strictly before anything is planned: at most ${TRIP_FILE_MAX_BYTES} UTF-8 bytes, only the known fields (no unknown keys at any level), every value of the right type and in range for the plan_trip arguments, the resolved summary consistent, the sha256 checksum verified, and then the planner's own rules (an unknown city or sight is an error naming it). Read-only and offline. Returns the same trip text and structuredContent as plan_trip, plus imported: the format, version, checksum, byte size, request and summary read from the file. A malformed file is a plain error result, never a crash.`,
+        `Reopen a trip saved as a TripCanvas trip file: takes the JSON that export_trip with format "json" writes (format "tripcanvas-trip", version ${TRIP_FILE_VERSION}) and plans it again through the same engine as plan_trip, so a saved trip comes back exactly as it was planned: the same days, cities, stops, dates, budget and warnings. The file is checked strictly before anything is planned: at most ${TRIP_FILE_MAX_BYTES} UTF-8 bytes and at most ${TRIP_FILE_MAX_DEPTH} levels of nested lists and objects, only the known fields (no unknown keys at any level), every value of the right type and in range for the plan_trip arguments, the resolved summary consistent, the sha256 checksum verified, and then the planner's own rules (an unknown city or sight is an error naming it). Read-only and offline. Returns the same trip text and structuredContent as plan_trip, plus imported: the format, version, checksum, byte size, request and summary read from the file. A malformed file is a plain error result, never a crash.`,
       inputSchema: z.object({
         file: z
           .string()
@@ -812,7 +812,7 @@ export function createServer(options: ServerOptions = {}): McpServer {
     {
       title: 'Find a sight',
       description:
-        'Find a sight anywhere in the dataset by name or id, across all 202 cities. Case, accents and punctuation are ignored and small typos are tolerated; exact names and ids come first, then prefix and substring hits, then by city name. Returns up to 20 matches, each with the sight id (for mustSee or avoid), name, city and country; an optional city narrows the search to one city. With no match the text names up to 3 close suggestions.',
+        'Find a sight anywhere in the dataset by name or id, across all 202 cities. Case, accents and punctuation are ignored and small typos are tolerated; exact names and ids come first, then prefix and substring hits, then by city name. Returns up to 20 matches, each with the sight id (for mustSee or avoid), name, city and country; an optional city narrows the search to one city. With no match the text names up to 3 close suggestions. A query with no letters or digits (only punctuation, symbols or spaces) is an error asking for a sight name.',
       inputSchema: findSightInput,
       annotations: { readOnlyHint: true, openWorldHint: false },
     },

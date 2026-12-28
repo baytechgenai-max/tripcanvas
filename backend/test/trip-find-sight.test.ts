@@ -295,6 +295,17 @@ test('an empty or overlong query is rejected', async () => {
     assert.equal(blank.content[0].text, 'Give a sight name or id to search for, for example Louvre.');
     assert.throws(() => findSight({ query: '' }), (e: unknown) => e instanceof PlanError && /Give a sight name or id/.test((e as Error).message));
     assert.throws(() => findSight({ query: ' \n\t ' }), (e: unknown) => e instanceof PlanError);
+    // A query with no letters or digits normalizes to nothing and used to be a substring of every
+    // sight, so "%" or an emoji matched all 2843 of them (round 48 hardening QA). It now asks for a
+    // name; punctuation around real letters still searches.
+    for (const q of ['%', '.*', '...', '—', '?', '😀', '\u0000\u202e']) {
+      assert.throws(() => findSight({ query: q }), (e: unknown) => e instanceof PlanError && /Give a sight name or id/.test((e as Error).message), q);
+      const res = (await client.callTool({ name: 'find_sight', arguments: { query: q } })) as ToolResult;
+      assert.equal(res.isError, true, q);
+      assert.equal(res.content[0].text, 'Give a sight name or id to search for, for example Louvre.');
+    }
+    const punctuated = findSight({ query: 'louvre!' });
+    assert.equal(punctuated.matches[0]?.id, 'paris-louvre');
 
     // A query at the 60-character limit is accepted (and finds nothing).
     const longest = 'x'.repeat(FIND_SIGHT_QUERY_MAX);

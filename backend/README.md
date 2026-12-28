@@ -90,11 +90,11 @@ Flags: `--http`, `--port <n>`, `--host <address>`, `--help`; subcommands `setup`
 | `explore_destinations` | Rank cities by month, interests, region and daily cost; with `fromCity` and `maxHours`, the cities reachable by train from there, fastest first |
 | `get_destination` | Details for one city: climate, costs, sights, tips |
 | `export_trip` | Markdown, CSV (one row per stop), printable HTML page, iCalendar, KML, GPX or GeoJSON output, or a portable JSON trip file (`format: "json"`: format `tripcanvas-trip`, version 1, the `plan_trip` arguments, the resolved summary of days, cities and dates, and a deterministic sha256 checksum) |
-| `import_trip` | Reopen a saved trip: takes the JSON trip file `export_trip` writes (`file`, text), checks it strictly (131072 UTF-8 bytes at most, known fields only, every value in range, checksum verified) and plans it again through the same engine as `plan_trip`, returning the same text and `structuredContent` plus `imported` (format, version, checksum, bytes, request, summary) |
+| `import_trip` | Reopen a saved trip: takes the JSON trip file `export_trip` writes (`file`, text), checks it strictly (131072 UTF-8 bytes at most, at most 16 levels of nested lists and objects, known fields only, every value in range, checksum verified) and plans it again through the same engine as `plan_trip`, returning the same text and `structuredContent` plus `imported` (format, version, checksum, bytes, request, summary) |
 | `compare_trips` | Two `plan_trip` requests side by side: cities, days, the three budget tiers (total and per person), inter-city travel (mode and hours), sights, the must-see sights requested and first-city best months and climate, with a text table of the differences (A minus B); the view draws it as a side-by-side table |
 | `day_trips` | Day trips by train from one city within `maxHours` one way (default 2, at most 6), fastest first: one-way and round-trip hours, the change cities on the route and the top 5 sights of each city |
 | `day_plan` | An hour-by-hour plan for one day: day `day` of a trip from `destinations` (same arguments as `plan_trip`) or one day in a `city` (with optional `date`). Stops with arrive and depart times, the walk or transit leg from the previous stop (under 1.2 km at 4.5 km/h, otherwise 10 min + 22 km/h), and an opening-hours note (closed weekdays, fixed start, best time); lunch and dinner slots from the planner's rules; closed sights dropped and named, with open sights from the same city filling the gaps; arrival leg and day-trip leave-by time |
-| `find_sight` | Find a sight anywhere in the dataset by name or id (case, accents and small typos ignored), optionally narrowed to one `city`: up to 20 matches with id, name, city and country; close suggestions when nothing matches |
+| `find_sight` | Find a sight anywhere in the dataset by name or id (case, accents and small typos ignored), optionally narrowed to one `city`: up to 20 matches with id, name, city and country; close suggestions when nothing matches; a query with no letters or digits is an error asking for a sight name |
 | `nearby_sights` | Sights of other covered cities within `radiusKm` straight-line kilometres of one city's centre (default 150, 1-1000), nearest first, up to `limit` (default 15, at most 50): id, name, city, country, distance in km and train hours where a rail link exists; the city's own sights are left out |
 | `collection` | A themed shortlist of sights across cities: optional `cities` (1-6, default all), `category` or `interest` (the dataset's sight categories and tags), `free` (only $0 entry) and `limit` (1-50, default 20), ranked must-see first then by city and sight name: id, name, city, country, category, a one-line why, entry price and mustSee; grouped by city in the text |
 | `rail_options` | Rail routes between two cities: direct links first, then one-change routes via a hub, fastest first — hours on the rails (45 min per change), distance in km, legs and notes; `from` and `to` are destinations or rail hubs, `limit` (1-10, default 5) caps the one-change routes; same city and no route are plain messages, a multi-change fastest route is `fastest`, unknown cities are errors |
@@ -133,7 +133,9 @@ all 202 cities. Case, accents and punctuation are ignored and small typos are to
 hits, then typos, ties by city name. Up to 20 matches come back as a numbered list with the sight
 id, name, city and country; `structuredContent` is `{ query, city, matches }` (`city` is null when
 every city was searched). With no match the text names up to 3 close sights (from the city
-searched, or from the whole dataset labelled with the city when the city has none).
+searched, or from the whole dataset labelled with the city when the city has none). A query with
+no letters or digits (`%`, `...`, an emoji) is a `PlanError` asking for a sight name instead of a
+search that matches every sight.
 
 `nearby_sights` takes `city` (a name, id or alias; unknown is an error with close matches),
 optional `radiusKm` (1 to 1000, default 150) and optional `limit` (1 to 50, default 15). It lists
@@ -257,8 +259,9 @@ request always give the same bytes (two-space indentation, final newline; the fi
 trip slug and `.json`, MIME type `application/json`). `import_trip` takes `{ "file": "<the whole
 file as text>" }` and calls `planTrip` on the request it carried. Read-only, closed-world, no
 view. Before planning it refuses, with a `PlanError` (a plain error result, never a crash): not
-text, empty, over 131072 UTF-8 bytes, invalid JSON, not a JSON object, a missing or unknown field
-at any level (root, `request`, `summary`, cities, days, destinations, order), another `format` or
+text, empty, over 131072 UTF-8 bytes, nested more than 16 levels deep (lists and objects), invalid
+JSON, not a JSON object, a missing or unknown field at any level (root, `request`, `summary`,
+cities, days, destinations, order), another `format` or
 `version`, a checksum that is not `sha256:` + 64 lowercase hex digits or does not match, a
 `request` value of the wrong type or out of range for the `plan_trip` arguments (1 to 60 days,
 1 to 6 `travellers`, 1 to 12 `travelers`, 1 to 12 destinations, 40 interests, 200 `excludePois`,

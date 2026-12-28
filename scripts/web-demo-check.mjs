@@ -514,6 +514,43 @@ try {
     console.log(`must-see: static demo pin "${name}" -> "${saidPin}" -> unpin -> "${saidUnpin}"`);
   }
 
+  // Saving and reopening a trip works in the static demo: export_trip writes the JSON file in the page,
+  // import_trip re-plans it with the same engine, and a file whose request carries `mustSee` must load
+  // every data chunk first (the planner resolves must-see sights against every city), not fail with a
+  // TypeError inside the in-page server. The import runs as the FIRST call of a fresh page (only the
+  // starter trip's Japan chunk loaded), which is the only state that can show a missing preload: on the
+  // main page earlier steps have loaded every chunk already. A malformed file is a plain error result.
+  {
+    const args = { destinations: ['Tokyo'], days: 3, startDate: '2027-04-05', mustSee: ['Senso-ji'] };
+    const exported = await page.evaluate((a) => window.HOST_CALL({ name: 'export_trip', arguments: { ...a, format: 'json' } }), args);
+    assert.equal(exported.isError, undefined, JSON.stringify(exported).slice(0, 300));
+    const file = exported.content[0].text;
+    assert.match(file, /"format": "tripcanvas-trip"/);
+    const ip = await browser.newPage({ viewport: { width: 1100, height: 900 } });
+    ip.setDefaultTimeout(20_000);
+    ip.on('pageerror', (e) => problems.push(`page error (import): ${e}`));
+    await ip.goto(`${base}/`);
+    await ip.waitForFunction(() => window.host && window.HOST_SERVER);
+    const imported = await ip.evaluate((text) => window.HOST_CALL({ name: 'import_trip', arguments: { file: text } }), file);
+    assert.equal(imported.isError, undefined, JSON.stringify(imported).slice(0, 300));
+    const planned = await ip.evaluate((a) => window.HOST_CALL({ name: 'plan_trip', arguments: a }), args);
+    assert.equal(planned.isError, undefined, JSON.stringify(planned).slice(0, 300));
+    const { imported: read, ...reopened } = imported.structuredContent;
+    // The trip file carries the request as given (a must-see by name); plan_trip echoes must-see as
+    // resolved sight ids, so compare the request with the file and the trip with plan_trip's.
+    const saved = JSON.parse(file);
+    assert.deepEqual(read.request, saved.request, 'imported.request is the request the file carries');
+    assert.deepEqual(read.summary, saved.summary, 'imported.summary is the summary the file carries');
+    assert.deepEqual(reopened, planned.structuredContent, 'the imported trip is the plan_trip trip');
+    const pinned = reopened.days.flatMap((d) => d.stops).filter((s) => s.mustSee);
+    assert.ok(pinned.length === 1 && /Senso/.test(pinned[0].name), `the must-see survives the round trip, got ${JSON.stringify(pinned)}`);
+    assert.match(imported.content[0].text, /^Imported TripCanvas trip file \(tripcanvas-trip v1, checksum verified, \d+ bytes\): 3 days in Tokyo\./);
+    const bad = await ip.evaluate(() => window.HOST_CALL({ name: 'import_trip', arguments: { file: '{"format":"tripcanvas-trip"}' } }));
+    assert.equal(bad.isError, true, 'a malformed file is refused');
+    assert.match(bad.content[0].text, /Missing field in the trip file|not valid JSON/);
+    await ip.close();
+    console.log(`import_trip: static demo reopened "${reopened.title}" with its must-see; a malformed file refused`);
+  }
   // A share link (`plan --share`: view.html#t=<token>): the view file hands the token to this page,
   // the host passes it on in the iframe's address and the view plans that trip instead of the
   // starter trip. The token is Lisbon, 4 days from 2027-05-10 for 3, food (backend/src/share.ts).

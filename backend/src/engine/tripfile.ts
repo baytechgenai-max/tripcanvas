@@ -43,6 +43,14 @@ export const TRIP_FILE_FORMAT = 'tripcanvas-trip';
 export const TRIP_FILE_VERSION = 1;
 /** A whole trip file, in UTF-8 bytes: the largest legal request (12 cities, 200 ordered sight ids, 40 interests of 200 characters) is far under this. */
 export const TRIP_FILE_MAX_BYTES = 128 * 1024;
+/**
+ * How deep, in nested arrays and objects, a trip file may go (the root object counts as 1). The
+ * deepest legal file is 7: root, request or summary, a city or day list, an item, order days, a
+ * day, a sight id. Past this a file is refused by name before anything walks it, so a hostile file
+ * (`{"a":{"a":{...`, a few kB of brackets) is a PlanError, not a stack overflow in JSON.parse or in
+ * the checksum's canonical JSON.
+ */
+export const TRIP_FILE_MAX_DEPTH = 16;
 
 /** The plan_trip arguments a trip file carries, plus the live server's optional currency (it never changes the plan). */
 export type TripFileRequest = PlanInput & { currency?: string };
@@ -111,15 +119,55 @@ export interface TripFileImport {
  * JSON with object keys sorted at every depth and no whitespace, so two values with the same
  * content and different key order give the same text. Undefined object members are skipped and
  * undefined array items become null, as JSON.stringify does. Inputs come from JSON or from us.
+ * Iterative (an explicit stack), so however deeply a value nests it cannot overflow the call stack.
  */
 export function canonicalJson(value: unknown): string {
-  if (value === null || typeof value !== 'object') return JSON.stringify(value) ?? 'null';
-  if (Array.isArray(value)) return `[${value.map((v) => (v === undefined ? 'null' : canonicalJson(v))).join(',')}]`;
-  const obj = value as Record<string, unknown>;
-  const keys = Object.keys(obj)
-    .filter((k) => obj[k] !== undefined)
-    .sort();
-  return `{${keys.map((k) => `${JSON.stringify(k)}:${canonicalJson(obj[k])}`).join(',')}}`;
+  const out: string[] = [];
+  // Work in a stack of either a literal piece of output or a value still to write, so the order of
+  // `out` is the order of a recursive walk (keys in write order, values in between).
+  const stack: Array<{ text: string } | { value: unknown }> = [{ value }];
+  const literal = (text: string): void => {
+    stack.push({ text });
+  };
+  while (stack.length) {
+    const item = stack.pop()!;
+    if ('text' in item) {
+      out.push(item.text);
+      continue;
+    }
+    const v = item.value;
+    if (v === null || typeof v !== 'object') {
+      out.push(JSON.stringify(v) ?? 'null');
+    } else if (Array.isArray(v)) {
+      if (!v.length) {
+        out.push('[]');
+        continue;
+      }
+      out.push('[');
+      literal(']');
+      for (let i = v.length - 1; i >= 0; i--) {
+        stack.push({ value: v[i] === undefined ? null : v[i] });
+        if (i > 0) literal(',');
+      }
+    } else {
+      const obj = v as Record<string, unknown>;
+      const keys = Object.keys(obj)
+        .filter((k) => obj[k] !== undefined)
+        .sort();
+      if (!keys.length) {
+        out.push('{}');
+        continue;
+      }
+      out.push('{');
+      literal('}');
+      for (let i = keys.length - 1; i >= 0; i--) {
+        stack.push({ value: obj[keys[i]] });
+        stack.push({ text: `${JSON.stringify(keys[i])}:` });
+        if (i > 0) literal(',');
+      }
+    }
+  }
+  return out.join('');
 }
 
 const SHA256_K = new Uint32Array([
@@ -557,6 +605,32 @@ function validateSummary(raw: unknown): TripFileSummary {
   };
 }
 
+/**
+ * Whether JSON text goes deeper than `maxLevels` nested arrays or objects (the value itself is
+ * level 1). A single scan of the text: no recursion, so it cannot overflow the stack however
+ * deep the text goes, and the text is already bounded by TRIP_FILE_MAX_BYTES. Braces or brackets
+ * inside JSON strings are skipped by following the string quoting rules.
+ */
+export function exceedsJsonDepth(text: string, maxLevels: number): boolean {
+  let level = 0;
+  let inString = false;
+  let escaped = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (c === 0x5c) escaped = true; // backslash
+      else if (c === 0x22) inString = false; // closing quote
+    } else if (c === 0x22) inString = true;
+    else if (c === 0x5b || c === 0x7b) {
+      // "[" or "{"
+      level++;
+      if (level > maxLevels) return true;
+    } else if (c === 0x5d || c === 0x7d) level--; // "]" or "}"
+  }
+  return false;
+}
+
 const ROOT_KEYS = ['format', 'version', 'request', 'summary', 'checksum'] as const;
 
 /**
@@ -574,6 +648,9 @@ export function readTripFile(text: unknown): ReadTripFile {
   }
   const body = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
   if (!body.trim()) throw new PlanError('The trip file is empty. Pass the whole file export_trip wrote with format "json".');
+  if (exceedsJsonDepth(body, TRIP_FILE_MAX_DEPTH)) {
+    throw new PlanError(`The trip file is nested too deeply: lists and objects may be at most ${TRIP_FILE_MAX_DEPTH} levels deep. Export the trip again with export_trip, format "json".`);
+  }
 
   let data: unknown;
   try {
